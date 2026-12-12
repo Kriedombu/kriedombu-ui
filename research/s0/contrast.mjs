@@ -1,7 +1,7 @@
-// 미리보기(견본2)에 실제로 그려진 글자 · 경계의 명암비 — WCAG 2.2 AA(글자 4.5 · 큰 글자 3 · 입력 경계 · 초점 3). 결과를 명암비.json으로
+// 미리보기(데모2)에 실제로 그려진 글자 · 경계의 명암비 — WCAG 2.2 AA(글자 4.5 · 큰 글자 3 · 입력 경계 · 포커스 3). 결과를 명암비.json으로
 import { createRequire } from "node:module"; import fs from "node:fs"
 const { chromium } = createRequire("/Users/clarko/Documents/외주/ddd/b2b-order/ddd-b2b-order-web/package.json")("playwright")
-const base = new URL("./미리보기/견본2.html", import.meta.url).href
+const base = new URL("./미리보기/데모2.html", import.meta.url).href
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 } }), out = [], err = []
 p.on("pageerror", (e) => err.push(String(e))); p.on("requestfailed", (r) => err.push("실패 " + decodeURI(r.url())))
 const measure = () => {
@@ -16,11 +16,11 @@ const measure = () => {
   const w = document.createTreeWalker(document.getElementById("app"), NodeFilter.SHOW_TEXT)
   while (w.nextNode()) { const e = w.currentNode.parentElement; if (!w.currentNode.nodeValue.trim() || e.closest("script,style") || e.closest("button:disabled") || !e.getClientRects().length) continue
     const c = getComputedStyle(e), big = parseFloat(c.fontSize) >= 24 || (parseFloat(c.fontSize) >= 18.66 && +c.fontWeight >= 700), bg = bgOf(e), fg = over(rgb(c.color), bg)
-    const cls = e.closest(".button") ? "단추 " + [...e.closest(".button").classList].find((x) => /--(primary|secondary|outline|ghost|danger)/.test(x))?.split("--")[1] : e.closest(".chip") ? "칩 " + [...e.closest(".chip").classList].find((x) => /--(success|warning|danger|accent|default)/.test(x))?.split("--")[1] : e.closest(".err") ? "오류 글" : e.closest(".x,.description,.label,th") ? "보조 글" : "본문 · 제목"
+    const cls = e.closest(".button") ? "버튼 " + [...e.closest(".button").classList].find((x) => /--(primary|secondary|outline|ghost|danger)/.test(x))?.split("--")[1] : e.closest(".chip") ? "칩 " + [...e.closest(".chip").classList].find((x) => /--(success|warning|danger|accent|default)/.test(x))?.split("--")[1] : e.closest(".err") ? "오류 글" : e.closest(".x,.description,.label,th") ? "보조 글" : "본문 · 제목"
     put(cls, big ? 3 : 4.5, fg, bg) }
   for (const e of document.querySelectorAll(".input")) { const c = getComputedStyle(e); put("입력 글", 4.5, over(rgb(c.color), bgOf(e)), bgOf(e)); const pb = bgOf(e.parentElement); put(e.dataset.invalid ? "입력 경계(오류 · 테두리 또는 테)" : "입력 경계", 3, over(rgb(e.dataset.invalid ? c.outlineColor === "rgba(0, 0, 0, 0)" ? c.borderTopColor : c.borderTopColor : c.borderTopColor), pb), pb); const pl = getComputedStyle(e, "::placeholder"); if (e.placeholder) put("자리표시 글", 4.5, over(rgb(pl.color), bgOf(e)), bgOf(e)) }
   const pg = bgOf(document.body), v = (n) => rgb(getComputedStyle(Object.assign(document.body.appendChild(document.createElement("i")), { style: `color:var(${n})` })).color)
-  put("초점 고리(쪽)", 3, over(v("--focus"), pg), pg); put("강조 · 링크 글(쪽)", 4.5, over(v("--link"), pg), pg); put("단추 올림", 4.5, v("--action-foreground"), over(v("--action-hover"), pg))
+  put("포커스 링(쪽)", 3, over(v("--focus"), pg), pg); put("강조 · 링크 글(쪽)", 4.5, over(v("--link"), pg), pg); put("버튼 올림", 4.5, v("--action-foreground"), over(v("--action-hover"), pg))
   return [...res.values()]
 }
 for (const tm of ["web-light", "web-dark", "admin-light", "admin-dark"]) { const all = new Map()

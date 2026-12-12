@@ -1,5 +1,5 @@
-// 빈줄 검사(결정 183 N2) — NVDA 열람 모드가 「빈줄」로 읽는 감춘 글 자리를 문서에서 찾는다. check:a11y가 장마다 부른다(Chromium만).
-// 근거: 감춘 글(.kui-sr-only)의 앞뒤 공백 의사 요소(::before · ::after "\00a0" — 결정 177 띄어쓰기)는 줄바꿈 없는 공백뿐이라,
+// 빈줄 검사(결정 183 N2) — NVDA 브라우즈 모드가 「빈줄」로 읽는 시각적으로 숨긴 텍스트 자리를 문서에서 찾는다. check:a11y가 장마다 부른다(Chromium만).
+// 근거: 시각적으로 숨긴 텍스트(.kui-sr-only)의 앞뒤 공백 의사 요소(::before · ::after "\00a0" — 결정 177 띄어쓰기)는 줄바꿈 없는 공백뿐이라,
 //   그것만 한 줄이 되면 NVDA가 「빈줄」로 읽는다(NVDA speech — 공백뿐인 줄).
 //   스팀덱 NVDA 2026.3.2 빈줄 탐침(tests/sr/blank-probe.spec.mjs · 4차)과 원인 가르기(tests/sr/blank-cause.spec.mjs · 2026-12-10):
 //     블록 사이 빈 감춘 요소 → 빈줄(banner 제목 h → 설명 div 12곳 · 의사 요소를 끄면 0) · 감춘 표 싸개 → 빈줄(chart-bars 16 · chart-area-donut 6 · 의사 요소를 끄면 0)
@@ -8,15 +8,15 @@
 // 보는 것(셋):
 //   ① 블록 싸개 — .kui-sr-only 안에 블록으로 그려지는 요소(표 · div · 목록 …)가 있다 → .kui-sr-block
 //   ② 블록 사이 빈 감춘 요소 — 글 없는 .kui-sr-only(SrGap 등)의 양옆(공백 · 주석 마디를 건넌 가장 가까운 마디)에 글 마디도 글 안 요소도 없다
-//      → 지운다(블록 사이는 줄이 나뉘어 띄울 일이 없다). 이름을 내용에서 만드는 요소(링크 · 단추 …) 안에서 블록 둘을 띄워야 하면
+//      → 지운다(블록 사이는 줄이 나뉘어 띄울 일이 없다). 이름을 내용에서 만드는 요소(링크 · 버튼 …) 안에서 블록 둘을 띄워야 하면
 //      SrGap을 뒤 블록의 글 첫머리에 둔다(banner 판 전체 링크 — 제목 ↔ 설명)
 //   글 안 요소는 태그로 가른다 — flex · grid 칸이 된 span도 NVDA는 한 줄로 이어 읽었다(list 「2026.11.23 4,920,000원」 · 의사 요소를 끄면 붙음)
 //   비어 있는 알림 자리(aria-live · status · alert · log) 안과 입력 요소는 뺀다(NVDA 3차 전체 기록: line-card · file-field에 빈줄 없음)
-//   ③ 빈 초점 자리 — 글 · 그림 · 컨트롤이 없는데 tabindex(-1 포함)가 붙은 요소. NVDA는 초점을 받는 요소가 비어 있으면 그 자리에 빈칸을 그린다
-//      (nvaccess/nvda gecko_ia2.cpp 「If the node is interactive or otherwise relevant even when empty … render a space」 — 초점 · 막힘 · 클릭 · 이름 · 설명)
-//      → 비었을 때는 tabindex를 떼고, 옮길 때만 붙였다 초점이 떠나면 뗀다(GOV.UK Frontend setFocus). 역할을 읽어 주는 것(구분선 · 막대 등)은 빈줄이 아니라 뺀다
+//   ③ 빈 포커스 자리 — 글 · 그림 · 컨트롤이 없는데 tabindex(-1 포함)가 붙은 요소. NVDA는 포커스를 받는 요소가 비어 있으면 그 자리에 빈칸을 그린다
+//      (nvaccess/nvda gecko_ia2.cpp 「If the node is interactive or otherwise relevant even when empty … render a space」 — 포커스 · 막힘 · 클릭 · 이름 · 설명)
+//      → 비었을 때는 tabindex를 떼고, 옮길 때만 붙였다 포커스가 떠나면 뗀다(GOV.UK Frontend setFocus). 역할을 읽어 주는 것(구분선 · 막대 등)은 빈줄이 아니라 뺀다
 //      스팀덱 NVDA 빈줄 2차 탐침(2026-12-11): command-result 빈 자리 3 · tabs 모두 막힌 판 1 — tabindex를 떼면 0
-// 낭독기가 실제로 그렇게 읽는지는 sr:record로 다시 기록해 확인한다 — 이 검사는 다시 생기는 것을 막는 그물이다
+// 스크린 리더가 실제로 그렇게 읽는지는 sr:record로 다시 기록해 확인한다 — 이 검사는 다시 생기는 것을 막는 그물이다
 
 /** 글 안 요소(HTML phrasing content 가운데 그려지는 것) — 계산된 display가 flex · grid 칸으로 블록이 되어도 NVDA는 줄을 나누지 않았다 */
 const PHRASING = [
@@ -69,7 +69,7 @@ function findBlanks(PHRASING) {
     const pc = p ? [...p.classList].slice(0, 2).join(".") : ""
     return `${p?.tagName.toLowerCase() ?? ""}${pc ? `.${pc}` : ""} > ${el.tagName.toLowerCase()}.${el.classList[0]}${slot ? ` [data-slot=${slot}]` : ""}${tid ? ` [data-testid=${tid}]` : ""}`
   }
-  /** 제 이름부터 — 감춘 글이 아닌 요소(클래스가 없을 수 있음) */
+  /** 제 이름부터 — 시각적으로 숨긴 텍스트가 아닌 요소(클래스가 없을 수 있음) */
   const whereOwn = (el) => {
     const slot = el.getAttribute("data-slot")
     const tid = el.closest("[data-testid]")?.getAttribute("data-testid")
@@ -87,7 +87,7 @@ function findBlanks(PHRASING) {
       c = c[dir]
     return c
   }
-  /** 글 줄로 이어지는 이웃인가 — 글 마디 · 글 안 요소(태그) · 인라인으로 그려지는 요소(감춘 글 · 숨긴 것은 빼고) */
+  /** 글 줄로 이어지는 이웃인가 — 글 마디 · 글 안 요소(태그) · 인라인으로 그려지는 요소(시각적으로 숨긴 텍스트 · 숨긴 것은 빼고) */
   const PRESS =
     'a[href],button,input,select,textarea,summary,[tabindex],[role="button"],[role="link"]'
   const joins = (c, el) => {
@@ -100,7 +100,7 @@ function findBlanks(PHRASING) {
       !inlineDisplay(getComputedStyle(c).display)
     )
       return false
-    // 초점을 받는 것은 NVDA가 제 줄로 읽어 감춘 공백과 이어지지 않는다 — 그 밖의 글이 있어야 이웃(file-button 잘린 이름 ↔ 단추 · 2026-12-11)
+    // 포커스를 받는 것은 NVDA가 제 줄로 읽어 감춘 공백과 이어지지 않는다 — 그 밖의 글이 있어야 이웃(file-button 잘린 이름 ↔ 버튼 · 2026-12-11)
     if (c.matches("img,svg,canvas")) return true
     const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT)
     for (let t = walker.nextNode(); t; t = walker.nextNode())
@@ -114,12 +114,12 @@ function findBlanks(PHRASING) {
         return true
     return false
   }
-  // .sr-only(Tailwind — 견본 · 앱의 감춘 글)는 빈 것만 본다 — 결정 194 뒤 rail 견본에서 빠져나갔다
+  // .sr-only(Tailwind — 데모 · 앱의 시각적으로 숨긴 텍스트)는 빈 것만 본다 — 결정 194 뒤 rail 데모에서 빠져나갔다
   for (const el of document.querySelectorAll(".kui-sr-only, .sr-only")) {
     if (hidden(el)) continue
     if (!el.classList.contains("kui-sr-only") && el.textContent.trim()) continue
     // ① 블록 싸개
-    //   글 안 요소는 블록이 아니다 — 감춘 글 안 감춘 글(「필수」 span)은 절대 위치라 계산된 display가 block이어도 한 줄로 읽혔다(select)
+    //   글 안 요소는 블록이 아니다 — 시각적으로 숨긴 텍스트 안 시각적으로 숨긴 텍스트(「필수」 span)는 절대 위치라 계산된 display가 block이어도 한 줄로 읽혔다(select)
     const block = [...el.querySelectorAll("*")].find(
       (d) =>
         !hidden(d) &&
@@ -155,7 +155,7 @@ function findBlanks(PHRASING) {
       continue
     out.push({ kind: "lone", where: where(el) })
   }
-  // ③ 빈 초점 자리
+  // ③ 빈 포커스 자리
   const SPEAKS =
     "a[href],button,input,select,textarea,summary,iframe,img[alt]:not([alt='']),video,audio,canvas,[role='img'],svg[aria-label]"
   for (const el of document.querySelectorAll("[tabindex]")) {
@@ -175,7 +175,7 @@ function findBlanks(PHRASING) {
   return out
 }
 
-/** [{ kind, where, inner? }] — 빈줄이 날 감춘 글 자리 */
+/** [{ kind, where, inner? }] — 빈줄이 날 시각적으로 숨긴 텍스트 자리 */
 export async function srBlanks(page) {
   return page.evaluate(
     `(${findBlanks.toString()})(${JSON.stringify(PHRASING)})`

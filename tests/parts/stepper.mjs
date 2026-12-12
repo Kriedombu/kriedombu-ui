@@ -1,4 +1,4 @@
-// 79 Stepper — 명세 60의 시험 줄 · UC-79 · 05 60-3 · 60·70-6 · 7
+// 79 Stepper — 명세 60의 테스트 줄 · UC-79 · 05 60-3 · 60·70-6 · 7
 import { axe } from "../axe.mjs"
 import { WAIT_MS, ease, holdTransition, motionS, srText } from "../lib.mjs"
 
@@ -45,7 +45,7 @@ const fillNow = (t, n) =>
       const x = s.scale === "none" ? 1 : parseFloat(s.scale.split(" ")[0])
       return r.width > 0 ? Math.round(x * 1000) / 1000 : 0
     })
-/** 채움 몫 — 막대의 움직임이 끝난 뒤 */
+/** 채움 몫 — 막대의 모션이 끝난 뒤 */
 const fill = async (t, n) => {
   await t.page.waitForFunction(
     () =>
@@ -53,7 +53,7 @@ const fill = async (t, n) => {
   )
   return fillNow(t, n)
 }
-/** 늦음 주입 — 막대 채움 전환을 60초로. 문서가 그려지기 전에 넣는다 */
+/** 지연 주입 — 막대 채움 전환을 60초로. 문서가 그려지기 전에 넣는다 */
 const slowBar = (t) =>
   t.page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
@@ -67,7 +67,7 @@ const slowBar = (t) =>
 export default {
   slug: "stepper",
   tests: {
-    "끝남 · 지금 · 아직 — 같은 폭 칸 · 사이 8 · 막대 4 모서리 2 · 색과 굵기 · 강조색 0":
+    "끝남 · 지금 · 아직 — 같은 너비 칸 · 사이 8 · 막대 4 radius 2 · 색과 굵기 · 강조색 0":
       async (t) => {
         await t.open({ theme: "web" })
         const s = await steps(t, "basic")
@@ -104,7 +104,7 @@ export default {
           "강조색 없음"
         )
         const ws = s.map((x) => x.w)
-        t.ok(Math.max(...ws) - Math.min(...ws) < 1, `같은 폭 ${ws}`)
+        t.ok(Math.max(...ws) - Math.min(...ws) < 1, `같은 너비 ${ws}`)
         t.near(s[1].x - (s[0].x + s[0].w), 8, 0.5, "사이")
         t.ok(
           s.every((x) => x.nameH >= 24),
@@ -209,7 +209,7 @@ export default {
           "첫 것"
         )
       },
-    "부모 328 · 다섯 단계 — 넘침 0 · 이름 한 줄 말줄임 · 잘린 이름은 풍선 · 지금 단계는 자르지 않음":
+    "부모 328 · 다섯 단계 — 넘침 0 · 이름 한 줄 말줄임 · 잘린 이름은 툴팁 · 지금 단계는 자르지 않음":
       async (t) => {
         await t.open()
         const box = await t.rect("@w328")
@@ -236,13 +236,13 @@ export default {
         await t.page.waitForSelector('[role="tooltip"]', { timeout: WAIT_MS })
         t.eq(await t.page.locator("[title]").count(), 0, "title 없음")
       },
-    "링크가 아닌 잘린 단계는 Tab으로 닿고 풍선": async (t) => {
+    "링크가 아닌 잘린 단계는 Tab으로 닿고 툴팁": async (t) => {
       await t.open()
       const cut = t.page.locator(
         '[data-testid="narrow-long"] li[data-state="todo"] .kui-truncate[data-cut]'
       )
       t.ok((await cut.count()) > 0, "잘린 아직 단계")
-      // 초점이 가며 스크롤되면 풍선(63)이 닫힌다 — 화면 안에 둔 채 잰다
+      // 포커스가 가며 스크롤되면 툴팁(63)이 닫힌다 — 화면 안에 둔 채 잰다
       await cut.first().scrollIntoViewIfNeeded()
       await cut.first().focus()
       await t.page.keyboard.press("Shift+Tab")
@@ -253,13 +253,13 @@ export default {
         "Tab"
       )
       // 뜨고 닫히는 것을 조건으로 기다린다 — 3초 한도는 부하의 파이어폭스에서 시각에 매였다(재현 못 함 · 추정)
-      // Esc 뒤 「닫힘」을 30초 기다려도 안 닫히던 흔들림(크로미움 부하 40벌에 1)은 시험이 아니라 풍선 탓 — focus()와 Tab의 두 초점이 미뤄 둔 열기 둘 중
-      // 늦은 것이 Esc 뒤 다시 열었다. 닫힘이 미뤄 둔 열기를 지우게 고침(D10 ⑤ · tooltip 「뜨기 전에 닫음」이 늦음 주입으로 잰다)
+      // Esc 뒤 「닫힘」을 30초 기다려도 안 닫히던 불안정(크로미움 부하 40벌에 1)은 테스트가 아니라 툴팁 탓 — focus()와 Tab의 두 포커스가 미뤄 둔 열기 둘 중
+      // 늦은 것이 Esc 뒤 다시 열었다. 닫힘이 미뤄 둔 열기를 지우게 고침(D10 ⑤ · tooltip 「뜨기 전에 닫음」이 지연 주입으로 잰다)
       await t.page.waitForSelector('[role="tooltip"]')
       await t.page.keyboard.press("Escape")
       await t.page.waitForSelector('[role="tooltip"]', { state: "detached" })
     },
-    "지금 단계가 옮겨도 칸 폭 · 높이 변화 0": async (t) => {
+    "지금 단계가 옮겨도 칸 너비 · 높이 변화 0": async (t) => {
       await t.open()
       const a = await steps(t, "move")
       await t.$("@next").click()
@@ -270,7 +270,7 @@ export default {
         "옮김"
       )
       for (let i = 0; i < a.length; i++) {
-        t.near(b[i].w, a[i].w, 0.5, `폭 ${i}`)
+        t.near(b[i].w, a[i].w, 0.5, `너비 ${i}`)
         t.near(b[i].h, a[i].h, 0.5, `높이 ${i}`)
       }
     },
@@ -298,20 +298,20 @@ export default {
                 .filter((a) => a.effect?.target?.closest(".kui-stepper")).length
           ),
           0,
-          "처음 그림 — 도는 움직임 없음"
+          "처음 그림 — 도는 모션 없음"
         )
         await t.$("@next").click()
         t.eq(await fill(t, 4), 1, "다음 — 다 참")
         await t.$("@prev").click()
         t.eq(await fill(t, 4), 0, "이전 — 다 빔")
       },
-    "늦음 주입 — 다음 · 이전으로 갈 때 채움이 0과 1 사이(W2 D2 79)": async (
+    "지연 주입 — 다음 · 이전으로 갈 때 채움이 0과 1 사이(W2 D2 79)": async (
       t
     ) => {
       await slowBar(t)
       await t.open()
       t.eq(await fillNow(t, 4), 0, "처음 — 빔")
-      // 움직임 붙잡기 — 다음 · 이전을 한 일감 안에서 누르고 전환을 길이의 몫 지점에 둬 읽는다. 예전에는 몇 틀 뒤 읽은 「늘어남」과 「줄어듦」을
+      // 모션 붙잡기 — 다음 · 이전을 한 일감 안에서 누르고 전환을 길이의 몫 지점에 둬 읽는다. 예전에는 몇 템플릿 뒤 읽은 「늘어남」과 「줄어듦」을
       // 여유 0.01로 견줬는데 두 누름 사이의 실제 시간만큼 더 차 있어 부하(크로미움 동시 4)에서 빨강이었다(0.029 · 2026-12-04 — tests/lib.mjs holdTransition)
       const [next, prev] = await holdTransition(t.page, {
         target: '[data-testid="move"] > li:nth-child(4) .kui-step-bar',
@@ -329,7 +329,7 @@ export default {
       const down = await fillNow(t, 4)
       t.ok(down > 0 && down < up, `이전 — 줄어드는 중(${down} < ${up})`)
     },
-    "움직임 줄이기 — 채움이 바로(W2 D2 79)": Object.assign(
+    "동작 줄이기 — 채움이 바로(W2 D2 79)": Object.assign(
       async (t) => {
         await t.open()
         t.eq(
@@ -375,20 +375,21 @@ export default {
       await t.open()
       t.eq(await t.overflow(), 0, "넘침")
     },
-    "강제 색 — 오류 단계가 색 없이도 갈림(× + 글) · 막대가 보임": Object.assign(
-      async (t) => {
-        if (t.engine !== "chromium") return
-        await t.open()
-        const s = await steps(t, "error")
-        t.eq(s[1].icon, "danger", "×")
-        const bw = await t.css(
-          '[data-testid="error"] .kui-step-bar >> nth=0',
-          "border-top-width"
-        )
-        t.eq(bw, "4px", "막대 테두리")
-      },
-      { context: { forcedColors: "active" } }
-    ),
+    "강제 색상 — 오류 단계가 색 없이도 갈림(× + 글) · 막대가 보임":
+      Object.assign(
+        async (t) => {
+          if (t.engine !== "chromium") return
+          await t.open()
+          const s = await steps(t, "error")
+          t.eq(s[1].icon, "danger", "×")
+          const bw = await t.css(
+            '[data-testid="error"] .kui-step-bar >> nth=0',
+            "border-top-width"
+          )
+          t.eq(bw, "4px", "막대 테두리")
+        },
+        { context: { forcedColors: "active" } }
+      ),
     "axe — 네 테마": async (t) => {
       if (t.engine !== "chromium") return
       for (const theme of ["web", "admin"])

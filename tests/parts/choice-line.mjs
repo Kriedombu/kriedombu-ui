@@ -1,4 +1,4 @@
-// 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 시험 줄과 유즈케이스
+// 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 테스트 줄과 유즈케이스
 import { beforeHydration } from "../input-tools.mjs"
 import { NEW_TAB_TIMEOUT, WAIT_MS, hydratedPage, srText } from "../lib.mjs"
 
@@ -56,7 +56,7 @@ const desc = (t, sel) =>
       .join("|")
   )
 /** 링크 미리 부르기가 끝난 뒤 — 도중에 옮기면 웹킷이 끊긴 요청을 오류로 적는다 */
-// networkidle: 미리 받기가 끝나기를 기다리는 것이 뜻 — 견본 쪽 링크는 모두 있는 주소라 끝난다(줄마다 runUnit이 묶음)
+// networkidle: 미리 받기가 끝나기를 기다리는 것이 뜻 — 데모 쪽 링크는 모두 있는 주소라 끝난다(줄마다 runUnit이 묶음)
 const idle = (t) => t.page.waitForLoadState("networkidle")
 const noOverflow = async (t) => {
   for (const [d] of DENS)
@@ -105,7 +105,7 @@ const bgMove = (t, sel, pseudo = null) =>
 const segmented = {
   slug: "segmented-control",
   tests: {
-    "05 20-5 붙기 전에 누른 칸 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐 · 마감은 받지 않음":
+    "05 20-5 하이드레이션 전에 누른 칸 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐 · 마감은 받지 않음":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
         const on = (sel) => t.$(sel).isChecked()
@@ -116,11 +116,11 @@ const segmented = {
         t.eq(
           await t.$("@early-out").textContent(),
           "q|1",
-          "조절됨 — 3개월 · 알림 한 번"
+          "제어됨 — 3개월 · 알림 한 번"
         )
         t.ok(
           await on('[data-testid="early"] input[value="q"]'),
-          "조절됨 — 켜짐"
+          "제어됨 — 켜짐"
         )
         t.ok(
           await on('[data-testid="early-u"] input[value="q"]'),
@@ -143,7 +143,7 @@ const segmented = {
           "조절 안 됨 — 이어짐(새 칸 켜짐)"
         )
       },
-    "UC-35-01 누르면 흰 칸(segment) + 선 · 다른 글 muted · onChange 1 · 폭 변화 0":
+    "UC-35-01 누르면 흰 칸(segment) + 선 · 다른 글 muted · onChange 1 · 너비 변화 0":
       async (t) => {
         for (const mode of ["light", "dark"]) {
           await t.open({ theme: "web", mode })
@@ -177,9 +177,9 @@ const segmented = {
           t.eq(
             await t.css(frame("base"), "background-color"),
             await t.token("@base", "surface-secondary"),
-            `${mode} 틀`
+            `${mode} 템플릿`
           )
-          t.eq(await t.rect(frame("base")), f, "틀 상자")
+          t.eq(await t.rect(frame("base")), f, "템플릿 상자")
           for (const i of [0, 1, 2])
             t.eq((await t.rect(item("base", i))).w, w[i], `칸 ${i}`)
         }
@@ -212,11 +212,11 @@ const segmented = {
       t.eq(await t.css(item("base", 1), "outline-width"), "2px", "고리")
       t.eq(await t.css(item("base", 1), "outline-offset"), "2px", "띄움")
     },
-    "UC-35-04 안 고른 묶음 — 첫 칸에 초점 · Space로 선택 · 비활성 건너뜀":
+    "UC-35-04 안 고른 묶음 — 첫 칸에 포커스 · Space로 선택 · 비활성 건너뜀":
       async (t) => {
         await t.open()
         await t.$(input("none")).focus()
-        t.eq(await t.$("@none-value").textContent(), "null", "초점만")
+        t.eq(await t.$("@none-value").textContent(), "null", "포커스만")
         await t.page.keyboard.press("Space")
         t.eq(await t.$("@none-value").textContent(), "ko", "Space")
         await t.page.keyboard.press("ArrowRight")
@@ -280,7 +280,7 @@ const segmented = {
         const c = await t.rect(item("score"))
         t.ok(c.w >= 24 && c.h >= 24, "24")
       },
-    "UC-35-08 점수 선택 — sel + sel-border + 600 · 폭 변화 0": async (t) => {
+    "UC-35-08 점수 선택 — sel + sel-border + 600 · 너비 변화 0": async (t) => {
       await t.open({ theme: "web" })
       const a = await t.rect(item("score", 9))
       await t.$(item("score", 9)).click()
@@ -299,35 +299,36 @@ const segmented = {
       const b = await t.rect(item("score", 9))
       t.eq([b.w, b.h], [a.w, a.h], "크기")
     },
-    "UC-35-09 같은 폭으로 채움": async (t) => {
+    "UC-35-09 같은 너비로 채움": async (t) => {
       await t.open()
       const w = []
       for (const i of [0, 1, 2]) w.push((await t.rect(item("full", i))).w)
-      t.near(w[0], w[1], 0.5, "같은 폭")
-      t.near(w[1], w[2], 0.5, "같은 폭")
+      t.near(w[0], w[1], 0.5, "같은 너비")
+      t.near(w[1], w[2], 0.5, "같은 너비")
       t.eq((await t.rect(frame("full"))).w, (await t.rect("@full")).w, "채움")
     },
-    "UC-35-10 360 · 320 — 넘침 0 · 안 들어가면 줄을 바꿈(틀은 그대로)": async (
+    "UC-35-10 360 · 320 — 넘침 0 · 안 들어가면 줄을 바꿈(템플릿은 그대로)":
+      async (t) => {
+        await noOverflow(t)
+        t.ok(
+          (await t.rect(item("five", 4))).y > (await t.rect(item("five", 0))).y,
+          "줄바꿈"
+        )
+        t.eq(
+          await t.css(frame("five"), "background-color"),
+          await t.token("@five", "surface-secondary"),
+          "템플릿"
+        )
+      },
+    "UC-35-11 거절 — 첫 칸에 포커스 · 오류가 도움말 자리 · 이어짐": async (
       t
     ) => {
-      await noOverflow(t)
-      t.ok(
-        (await t.rect(item("five", 4))).y > (await t.rect(item("five", 0))).y,
-        "줄바꿈"
-      )
-      t.eq(
-        await t.css(frame("five"), "background-color"),
-        await t.token("@five", "surface-secondary"),
-        "틀"
-      )
-    },
-    "UC-35-11 거절 — 첫 칸에 초점 · 오류가 도움말 자리 · 이어짐": async (t) => {
       await t.open()
       await t.page
         .locator('[data-testid="req-form"] button[type="submit"]')
         .click()
       await t.wait(150)
-      t.ok(await isFocus(t, input("req")), "초점")
+      t.ok(await isFocus(t, input("req")), "포커스")
       t.ok(/결제 주기를 선택/.test(await desc(t, input("req"))), "이어짐")
       t.ok(!/나중에 바꿀/.test(await t.$("@req").innerText()), "도움말")
       t.ok(
@@ -365,7 +366,7 @@ const segmented = {
       t.eq(await t.$("@echo-action-out").textContent(), "period=q", "폼 동작")
     },
     "UC-35-12 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/segmented-control`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "1주" })
@@ -374,39 +375,38 @@ const segmented = {
       await t.page.waitForURL(/period=/)
       t.eq(new URL(t.page.url()).searchParams.get("period"), "w", "값")
     }),
-    "UC-35-13 밀도 — 틀이 옆 단추와 같은 높이 · 칸은 4 작음 · 글 x 500": async (
-      t
-    ) => {
-      for (const [d, h] of DENS) {
-        await t.open({ density: d })
-        t.eq((await t.rect(frame("base"))).h, h, `${d} 틀`)
-        t.eq((await t.rect("@btn")).h, h, `${d} 단추`)
-        t.eq((await t.rect(item("base"))).h, h - 4, `${d} 칸`)
-        t.eq(
-          await t.css(item("base"), "font-size"),
-          d === "compact" ? "12px" : "14px",
-          `${d} 글`
-        )
-        t.eq(await t.css(item("base"), "font-weight"), "500", `${d} 굵기`)
-        t.eq((await t.rect(item("score"))).h, h, `${d} 점수 칸`)
-      }
-    },
+    "UC-35-13 밀도 — 템플릿이 옆 버튼과 같은 높이 · 칸은 4 작음 · 글 x 500":
+      async (t) => {
+        for (const [d, h] of DENS) {
+          await t.open({ density: d })
+          t.eq((await t.rect(frame("base"))).h, h, `${d} 템플릿`)
+          t.eq((await t.rect("@btn")).h, h, `${d} 버튼`)
+          t.eq((await t.rect(item("base"))).h, h - 4, `${d} 칸`)
+          t.eq(
+            await t.css(item("base"), "font-size"),
+            d === "compact" ? "12px" : "14px",
+            `${d} 글`
+          )
+          t.eq(await t.css(item("base"), "font-weight"), "500", `${d} 굵기`)
+          t.eq((await t.rect(item("score"))).h, h, `${d} 점수 칸`)
+        }
+      },
     "보기 0개는 글": async (t) => {
       await t.open()
       t.ok(/항목이 없습니다/.test(await t.$("@empty").innerText()), "빈 글")
     },
-    "UC-35-14 강제 색 — 선택이 2px": forced(async (t) => {
+    "UC-35-14 강제 색상 — 선택이 2px": forced(async (t) => {
       await t.open()
       t.eq(await t.css(item("base", 0), "border-top-width"), "2px", "선택")
       t.eq(await t.css(item("base", 1), "border-top-width"), "1px", "평소")
       const a = (await t.rect(item("base", 1))).h
       t.eq((await t.rect(item("base", 0))).h, a, "높이 같음")
     }),
-    "UC-35-14 움직임 줄이기": reduced(async (t) => {
+    "UC-35-14 동작 줄이기": reduced(async (t) => {
       await t.open()
       t.ok(
         parseFloat(await t.css(item("base"), "transition-duration")) < 0.001,
-        "움직임"
+        "모션"
       )
     }),
   },
@@ -461,7 +461,7 @@ const filterChips = {
         t.eq(await chips(t, "state"), ["재고 있음", "묶음 할인"], "남은 칩")
         t.eq(await t.$("@state-log").textContent(), "box", "onRemove")
         await t.wait(150)
-        t.ok(await isFocus(t, chip("state", 1)), "마우스도 다음 칩에 초점")
+        t.ok(await isFocus(t, chip("state", 1)), "마우스도 다음 칩에 포커스")
       },
     "UC-37-02 링크 꼴 — 그 조건만 뺀 주소 · ul · 새 문서 아님 · 이동 뒤 첫 링크":
       async (t) => {
@@ -492,7 +492,7 @@ const filterChips = {
         )
       },
     "UC-37-02 자바스크립트 없이 · 새 탭": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/filter-chips?cond=stock.box`)
       await t.page.locator('[data-testid="link"] li a').first().click()
       await t.page.waitForURL(/cond=box/)
@@ -505,7 +505,7 @@ const filterChips = {
       await t.page.waitForURL(/cond=$/)
       t.eq(await t.page.locator('[data-testid="link"] li a').count(), 0, "모두")
     }),
-    "UC-37-03 상태 꼴 — Tab 한 번 · 방향키 · Delete · Backspace · 초점 · 다 풀면 검색 칸":
+    "UC-37-03 상태 꼴 — Tab 한 번 · 방향키 · Delete · Backspace · 포커스 · 다 풀면 검색 칸":
       async (t) => {
         await t.open()
         await t.$("@search").focus()
@@ -533,7 +533,7 @@ const filterChips = {
         t.ok(await isFocus(t, "@search"), "다 풀면 검색 칸")
       },
     "05 10-29 검색 칸이 없으면 결과 수 자리 · 같은 칩은 한 번만": async (t) => {
-      // 견본 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 초점(두 그림 틀 rAF) — 쥔 시계로. 세 번 누름이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
+      // 데모 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 포커스(두 그림 템플릿 rAF) — 쥔 시계로. 세 번 누름이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
       await t.openHeld()
       await t.dbl(t.$(x("slow", 0)))
       await t.$(x("slow", 0)).click()
@@ -545,7 +545,7 @@ const filterChips = {
       await t.tick(700)
       await chipsAre(t, "slow", [])
       t.eq(await chips(t, "slow"), [], "다 풂")
-      // 그린 뒤의 초점 옮김(두 그림 틀)
+      // 그린 뒤의 포커스 옮김(두 그림 템플릿)
       await t.tick(50)
       await t.page
         .waitForFunction(
@@ -574,10 +574,10 @@ const filterChips = {
       await t.page.keyboard.press("Enter")
       await t.page.waitForURL(/cond=stock\.sale/)
     },
-    "UC-37-05 이름표 · × 이름(Remove tag 아님)": async (t) => {
+    "UC-37-05 라벨 · × 이름(Remove tag 아님)": async (t) => {
       await t.open()
       const a = await t.aria("@state")
-      t.ok(/grid "적용된 필터"/.test(a), `이름표 ${a.slice(0, 80)}`)
+      t.ok(/grid "적용된 필터"/.test(a), `라벨 ${a.slice(0, 80)}`)
       t.ok(/button "재고 있음 필터 해제"/.test(a), `× ${a}`)
       t.ok(!/Remove/.test(a), "영어")
       const l = await t.aria("@link")
@@ -609,7 +609,7 @@ const filterChips = {
         "읽는 자리 하나"
       )
     },
-    "UC-37-07 0개면 칩 · 이름표 · 초기화 없음 · 줄 32 남음 · 목록 위치 변화 0":
+    "UC-37-07 0개면 칩 · 라벨 · 초기화 없음 · 줄 32 남음 · 목록 위치 변화 0":
       async (t) => {
         await t.open()
         const gap = async () =>
@@ -624,7 +624,7 @@ const filterChips = {
             .locator('[data-testid="state"] .kui-chips-label')
             .count(),
           0,
-          "이름표 없음"
+          "라벨 없음"
         )
         t.eq(await t.page.locator(clear("state")).count(), 0, "초기화 없음")
         t.near(await gap(), y, 0.5, "0개")
@@ -649,7 +649,7 @@ const filterChips = {
         await t.open()
         const w = (await t.rect(clear("state"))).w
         await t.$(clear("state")).focus()
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.page.keyboard.press("Enter")
         await t.wait(150)
@@ -661,14 +661,14 @@ const filterChips = {
           "실행 취소",
           "글"
         )
-        t.eq((await t.rect(clear("state"))).w, w, "폭 그대로")
-        t.ok(await isFocus(t, clear("state")), "초점 그대로")
+        t.eq((await t.rect(clear("state"))).w, w, "너비 그대로")
+        t.ok(await isFocus(t, clear("state")), "포커스 그대로")
         await t.wait(1500)
         t.eq(await t.page.locator(clear("state")).count(), 1, "초를 세지 않음")
         await t.page.keyboard.press("Enter")
         await t.wait(150)
         t.eq((await chips(t, "state")).length, 3, "되살아남")
-        t.ok(await isFocus(t, clear("state")), "초점")
+        t.ok(await isFocus(t, clear("state")), "포커스")
         // 다음 조건을 걸면 사라진다
         await t.$(clear("state")).click()
         await t.$("@add").click()
@@ -752,17 +752,17 @@ const filterChips = {
         "끝"
       )
     },
-    "UC-37-11 긴 조건 — 부모 폭까지 + 말줄임 + 풍선(05 30-32) · 칩은 다음 줄로 · 넘침 0":
+    "UC-37-11 긴 조건 — 부모 너비까지 + 말줄임 + 툴팁(05 30-32) · 칩은 다음 줄로 · 넘침 0":
       async (t) => {
         await noOverflow(t)
         const p = await t.rect("@long-box")
         const c = await t.rect(chip("long"))
-        t.ok(c.w <= p.w + 0.5, "부모 폭까지")
+        t.ok(c.w <= p.w + 0.5, "부모 너비까지")
         t.eq(c.h, 24, "한 줄(W2 판정 1 — 칩 24)")
         t.ok((await t.rect(chip("long", 5))).y > c.y, "다음 줄로")
         await t.page.setViewportSize({ width: 800, height: 900 })
         await t.open()
-        // 칩(줄)에 초점이 오면 풍선
+        // 칩(줄)에 포커스가 오면 툴팁
         await t.$(chip("long")).focus()
         await t.page.keyboard.press("ArrowRight")
         await t.page
@@ -770,17 +770,17 @@ const filterChips = {
           .waitFor({ timeout: WAIT_MS })
         t.ok(
           /Pneumono/.test(await t.$('[data-slot="tooltip"]').textContent()),
-          "초점 풍선"
+          "포커스 툴팁"
         )
         await t.page.keyboard.press("Escape")
         await t.$('[data-testid="long"] .kui-chip-text >> nth=0').hover()
         await t.wait(500)
         t.ok(
           /온누리농산물/.test(await t.$('[data-slot="tooltip"]').textContent()),
-          "올림 풍선"
+          "올림 툴팁"
         )
       },
-    "UC-37-12 밀도 — 칩 24(W2 판정 1) · 글 x · 모서리 · 다크 · 옆의 정렬 32":
+    "UC-37-12 밀도 — 칩 24(W2 판정 1) · 글 x · radius · 다크 · 옆의 정렬 32":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d, radius: "base" })
@@ -794,7 +794,7 @@ const filterChips = {
           t.eq(
             await t.css(chip("state"), "border-top-left-radius"),
             { compact: "4px", regular: "6px", roomy: "8px" }[d],
-            `${d} 모서리`
+            `${d} radius`
           )
           t.eq((await t.rect("@sort")).h, 32, `${d} 정렬`)
         }
@@ -833,7 +833,7 @@ const filterChips = {
               const cx = (inkL + inkR) / 2
               const cy = (inkT + inkB) / 2
               const isLink = c.tagName === "A"
-              // 누르는 자리 — 상태 꼴은 × 단추(::after 24 상자), 링크 꼴은 칩 전체가 링크(×는 장식)
+              // 누르는 자리 — 상태 꼴은 × 버튼(::after 24 상자), 링크 꼴은 칩 전체가 링크(×는 장식)
               const hit = (px, py) => {
                 const e = document.elementFromPoint(px, py)
                 return (
@@ -873,7 +873,7 @@ const filterChips = {
               0.1,
               `${d} ${id} × 그림 끝 → 칩 끝 = 칩 끝 → 글`
             )
-            t.near(m.ink[0], 7, 0.1, `${d} ${id} × 그림 폭 7`)
+            t.near(m.ink[0], 7, 0.1, `${d} ${id} × 그림 너비 7`)
             t.near(m.ink[1], 7, 0.1, `${d} ${id} × 그림 높이 7`)
             t.ok(
               m.box[0] >= 24 && m.box[1] >= 24,
@@ -883,11 +883,11 @@ const filterChips = {
           }
         }
       },
-    "UC-37-12 강제 색 — 칩이 2px": forced(async (t) => {
+    "UC-37-12 강제 색상 — 칩이 2px": forced(async (t) => {
       await t.open()
       t.eq(await t.css(chip("state"), "border-top-width"), "2px", "칩")
     }),
-    "W2 판정 4-1 링크 칩 — 칩 전체 올림 hover · 누름 sel · × 쪽 올림 없음 · 상태 칩 × 원 · 전환은 단추와 같음(바탕 100ms)":
+    "W2 판정 4-1 링크 칩 — 칩 전체 올림 hover · 누름 sel · × 쪽 올림 없음 · 상태 칩 × 원 · 전환은 버튼과 같음(바탕 100ms)":
       async (t) => {
         await t.open({ theme: "web" })
         const hover = await t.token("@link", "hover")
@@ -917,13 +917,13 @@ const filterChips = {
         // 떼기 전에 비켜 이동하지 않는다
         await t.page.mouse.move(0, 0)
         await t.page.mouse.up()
-        // 전환 — 같은 줄의 단추(초기화 · button kui-button)가 받는 바탕 전환과 같음
+        // 전환 — 같은 줄의 버튼(초기화 · button kui-button)이 받는 바탕 전환과 같음
         const btn = await bgMove(t, '[data-testid="link"] [data-chips-clear]')
-        t.eq(btn, ["0.1s", "cubic-bezier(0, 0, 0.2, 1)"], "단추 바탕 전환")
-        t.eq(await bgMove(t, chip("link")), btn, "링크 칩 = 단추")
-        t.eq(await bgMove(t, x("state"), "::before"), btn, "× 원 = 단추")
+        t.eq(btn, ["0.1s", "cubic-bezier(0, 0, 0.2, 1)"], "버튼 바탕 전환")
+        t.eq(await bgMove(t, chip("link")), btn, "링크 칩 = 버튼")
+        t.eq(await bgMove(t, x("state"), "::before"), btn, "× 원 = 버튼")
       },
-    "W2 판정 4-1 움직임 줄이기 — 링크 칩 · × 원 전환 0": reduced(async (t) => {
+    "W2 판정 4-1 동작 줄이기 — 링크 칩 · × 원 전환 0": reduced(async (t) => {
       await t.open({ theme: "web" })
       for (const [s, ps] of [
         [chip("link"), null],
@@ -933,7 +933,7 @@ const filterChips = {
         t.ok(m && parseFloat(m[0]) < 0.001, `${ps ?? "링크 칩"} 전환 ${m}`)
       }
     }),
-    "W2 판정 4-1 강제 색 — 링크 칩 올려도 선 2px · × 쪽 원 없음 · × 원 15":
+    "W2 판정 4-1 강제 색상 — 링크 칩 올려도 선 2px · × 쪽 원 없음 · × 원 15":
       forced(async (t) => {
         await t.open()
         await t.$('[data-testid="link"] .kui-chip-text >> nth=0').hover()
@@ -958,7 +958,7 @@ const filterChips = {
     "05 70-7 링크 꼴은 기록을 더하지 않는다 — 풀기 · 초기화 · 실행 취소":
       async (t) => {
         // 미리 받기가 없는 앞 화면
-        // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+        // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
         await t.page.goto(`${t.base}/icon.svg`)
         await t.open()
         const before = await t.page.evaluate(() => history.length)
@@ -1020,7 +1020,7 @@ const tabs = {
         // 글자 배열의 반올림(0.1 아래) 말고는 밀리지 않는다
         for (const [i, [bx, bw]] of (await xs()).entries()) {
           t.near(bx, a[i][0], 0.3, `이웃 ${i} 자리`)
-          t.near(bw, a[i][1], 0.3, `이웃 ${i} 폭`)
+          t.near(bw, a[i][1], 0.3, `이웃 ${i} 너비`)
         }
         t.eq(
           await t.css(chip("live", 1), "background-color"),
@@ -1073,7 +1073,7 @@ const tabs = {
       t.eq(await t.page.evaluate(() => window.scrollY), y, "스크롤")
     },
     "UC-38-05 자바스크립트 없이 이동": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/status-tabs`)
       await t.page
         .locator('[data-testid="live"] a', { hasText: "배송 중" })
@@ -1085,7 +1085,7 @@ const tabs = {
         "선택"
       )
     }),
-    "UC-38-05 새 탭 열기(플랫폼 글쇠) — 원래 탭은 그대로": async (t) => {
+    "UC-38-05 새 탭 열기(플랫폼 키) — 원래 탭은 그대로": async (t) => {
       await t.open()
       // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 재지 않음 — 36 UC-36-06과 같음). 시각 한도로 끊지 않는다
       const wait = t.page
@@ -1104,7 +1104,7 @@ const tabs = {
       t
     ) => {
       // 미리 받기가 없는 앞 화면
-      // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+      // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
       await t.page.goto(`${t.base}/icon.svg`)
       await t.open()
       const before = await t.page.evaluate(() => history.length)
@@ -1164,7 +1164,9 @@ const tabs = {
       )
       t.ok((await t.rect(chip("live", 6))).h >= 24, "24")
     },
-    "UC-38-09 평소 선 lite · 바탕 surface · 올림 hover · 초점 2": async (t) => {
+    "UC-38-09 평소 선 lite · 바탕 surface · 올림 hover · 포커스 2": async (
+      t
+    ) => {
       await t.open({ theme: "web" })
       t.eq(
         await t.css(chip("live", 1), "border-top-color"),
@@ -1189,7 +1191,7 @@ const tabs = {
       t.eq(await t.css(chip("live", 1), "outline-width"), "2px", "고리")
       t.eq(await t.css(chip("live", 1), "outline-offset"), "2px", "띄움")
     },
-    "UC-38-10 단위 묶음과 기간 묶음 사이에 세로 나눔선(95)": async (t) => {
+    "UC-38-10 단위 묶음과 기간 묶음 사이에 세로 구분선(95)": async (t) => {
       await t.open()
       const [u, d, p] = await t
         .$("@groups")
@@ -1238,7 +1240,7 @@ const tabs = {
         )
       }
     },
-    "UC-38-13 한 줄(wrap={false}) — 줄을 안 바꿈 · 막대 높이 안 · 제 안 가로 스크롤 · Tab으로 끝 칩까지 — 가려지지 않음(WCAG 2.4.11 AA) · 위아래 초점 테두리가 안 잘림(D10 F3)":
+    "UC-38-13 한 줄(wrap={false}) — 줄을 안 바꿈 · 막대 높이 안 · 제 안 가로 스크롤 · Tab으로 끝 칩까지 — 가려지지 않음(WCAG 2.4.11 AA) · 위아래 포커스 테두리가 안 잘림(D10 F3)":
       async (t) => {
         for (const w of [360, 1280]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -1273,8 +1275,8 @@ const tabs = {
           )
           await t.$(chip("oneline", 0)).focus()
           for (let i = 1; i < 7; i++) await tab(t)
-          t.ok(await isFocus(t, chip("oneline", 6)), `${w} 끝 칩 초점`)
-          // 초점이 건 칩 줄 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          t.ok(await isFocus(t, chip("oneline", 6)), `${w} 끝 칩 포커스`)
+          // 포커스가 건 칩 줄 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           const box = await t.$(row).evaluate((e) => {
             const r = e.getBoundingClientRect()
@@ -1292,11 +1294,11 @@ const tabs = {
           )
           t.ok(
             c.y - 4 >= box.t - 0.5 && c.y + c.h + 4 <= box.b + 0.5,
-            `${w} 위아래 초점 테두리 칩 ${c.y}–${c.y + c.h} · 칩 줄 ${box.t}–${box.b}`
+            `${w} 위아래 포커스 테두리 칩 ${c.y}–${c.y + c.h} · 칩 줄 ${box.t}–${box.b}`
           )
         }
       },
-    "UC-38-12 강제 색 — 지금 것 2px · 높이 그대로": forced(async (t) => {
+    "UC-38-12 강제 색상 — 지금 것 2px · 높이 그대로": forced(async (t) => {
       await t.open()
       t.eq(await t.css(chip("live", 0), "border-top-width"), "2px", "지금")
       t.eq(await t.css(chip("live", 1), "border-top-width"), "1px", "평소")

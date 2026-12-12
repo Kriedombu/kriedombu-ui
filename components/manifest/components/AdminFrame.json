@@ -3,15 +3,15 @@
   "name": "AdminFrame",
   "path": "dist/templates/AdminFrame.d.ts",
   "import": "import { AdminFrame } from \"kriedombu-ui\"",
-  "summary": "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람 · 사용자 메뉴) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나. 사용자 메뉴 · 접힘 · 지금 위치는 자료와 평평한 속성으로 받음(결정 161 G2)",
-  "avoid": "웹은 SiteFrame. SideNav.Root · Shell을 앱이 손으로 짜지 않음(kui/no-page-skeleton). 사용자 메뉴(Menu · Button · Person)를 손으로 조립하지 않음 — user.items 자료로. 접힘 쿠키는 패키지가 쓰지 않음 — 앱이 읽고 적음",
-  "description": "어드민 셸 틀",
+  "summary": "어드민 셸 — 사이드바(로고 · 메뉴 · 사람 · 사용자 메뉴) · 상단 바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나. 사용자 메뉴 · 접힘 · 지금 위치는 자료와 플랫 속성으로 받음(결정 161 G2)",
+  "avoid": "웹은 SiteFrame. SideNav.Root · Shell을 앱이 직접 짜지 않음(kui/no-page-skeleton). 사용자 메뉴(Menu · Button · Person)를 손으로 구성하지 않음 — user.items 자료로. 접힘 쿠키는 패키지가 쓰지 않음 — 앱이 읽고 적음",
+  "description": "어드민 셸 템플릿",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",
   "part": {
     "slug": "admin-frame",
-    "title": "어드민 셸 틀(옆 막대 · 상단바 · 본문)"
+    "title": "어드민 셸 템플릿(사이드바 · 상단 바 · 본문)"
   },
   "props": {
     "id": {
@@ -46,7 +46,7 @@
       "tsType": {
         "name": "readonly Crumb[]"
       },
-      "description": "상단바의 지금 위치 — 마지막 조각은 화면이 SetCrumb으로 바꿈"
+      "description": "상단 바의 지금 위치 — 마지막 조각은 화면이 SetCrumb으로 바꿈"
     },
     "isRail": {
       "required": false,
@@ -59,7 +59,7 @@
       "tsType": {
         "name": "boolean"
       },
-      "description": "첫 접힘 — 서버 레이아웃이 쿠키를 읽어 넘기면 첫 그림부터 그 폭. 바꿀 때는 onRailChange(앱이 쿠키에 적음) · 제어는 isRail"
+      "description": "첫 접힘 — 서버 레이아웃이 쿠키를 읽어 넘기면 첫 렌더부터 그 너비. 바꿀 때는 onRailChange(앱이 쿠키에 적음) · 제어는 isRail"
     },
     "onRailChange": {
       "required": false,
@@ -113,18 +113,18 @@
   "stories": [
     {
       "id": "admin-frame--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n// 접힘 기억은 앱 몫 — 서버 레이아웃이 (await cookies()).get(\"adminnav\")로 읽어 initialRail을 넘기고, 바뀌면 쿠키에 적는다\n<AdminFrame\n  brand={{ name: \"관리\" }}\n  nav={groups}\n  crumbs={[{ label: \"대시보드\" }]}\n  user={{\n    name: me.name,\n    description: me.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: signOut }],\n    ],\n  }}\n  defaultIsRail={initialRail}\n  onRailChange={(rail) => {\n    document.cookie = `adminnav=${rail ? \"rail\" : \"open\"}; path=/; max-age=31536000; samesite=lax`\n  }}\n>\n  {children}\n</AdminFrame>"
     },
     {
       "id": "admin-frame--2",
-      "name": "황금 페이지 admin-frame",
+      "name": "예제 페이지 admin-frame",
       "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n<AdminFrame\n  brand={{ name: \"자재몰 관리\" }}\n  nav={NAV}\n  user={{\n    name: \"김담당\",\n    description: \"관리자\",\n    items: [\n      [{ label: \"내 계정\", href: \"/golden/overview-page\" }],\n      [{ label: \"로그아웃\", onPress: logout }],\n    ],\n  }}\n  crumbs={crumbsOf(pathname)}\n>\n  {children}\n</AdminFrame>"
     },
     {
       "id": "admin-frame--3",
       "name": "데모 앱 /frame-demo/[slug]",
-      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n<AdminFrame\n  brand={{ name: \"견본 관리\" }}\n  nav={ADMIN_NAV}\n  user={\n    q.shell === \"bare\" ? { name: \"김담당\", description: \"관리자\" } : ADMIN_USER\n  }\n  defaultIsRail={rail}\n  onRailChange={rememberRail}\n  current={q.current ? HERE(\"admin-frame\", `?at=${q.current}`) : undefined}\n  crumbs={[{ label: \"홈\", href: HERE(\"admin-frame\") }, { label: \"대시보드\" }]}\n>\n  <>{/* … */}</>\n</AdminFrame>"
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n<AdminFrame\n  brand={{ name: \"데모 관리\" }}\n  nav={ADMIN_NAV}\n  user={\n    q.shell === \"bare\" ? { name: \"김담당\", description: \"관리자\" } : ADMIN_USER\n  }\n  defaultIsRail={rail}\n  onRailChange={rememberRail}\n  current={q.current ? HERE(\"admin-frame\", `?at=${q.current}`) : undefined}\n  crumbs={[{ label: \"홈\", href: HERE(\"admin-frame\") }, { label: \"대시보드\" }]}\n>\n  <>{/* … */}</>\n</AdminFrame>"
     }
   ]
 }

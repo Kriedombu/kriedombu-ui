@@ -1,7 +1,7 @@
 "use client"
 
-// 86 숫자 글 · 빈 값(명세 60의 86) — 숫자 폭을 고르게(tabular-nums), 빈 값은 「—」를 보이고 「값 없음」을 읽는다
-// 견본은 역할 없는 span에 aria-label을 달았으나 ARIA가 금해 숨은 글로 바꿨다([만든 쪽])
+// 86 숫자 글 · 빈 값(명세 60의 86) — 숫자 너비를 고르게(tabular-nums), 빈 값은 「—」를 보이고 「값 없음」을 읽는다
+// 데모는 역할 없는 span에 aria-label을 달았으나 ARIA가 금해 숨은 글로 바꿨다([만든 쪽])
 import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
@@ -27,7 +27,7 @@ export function Num({ children, isStrong = false, ...rest }: NumProps) {
 }
 
 export type EmptyValueProps = DomProps & {
-  /** 읽는 글 — 기본 empty.value. 뜻이 있는 빈 값(없음 · 해당 없음)은 이 부품 대신 그 글을 적는다 */
+  /** 읽는 글 — 기본 empty.value. 뜻이 있는 빈 값(없음 · 해당 없음)은 이 컴포넌트 대신 그 글을 적는다 */
   label?: string
 }
 

@@ -1,14 +1,14 @@
 import type { Part } from "../registry"
 
-// 틀(D10 ④ — 원칙 1 「배치 셋」을 패키지 templates 층에) — 셸 틀 셋 + 페이지 틀 일곱. 층은 템플릿(Atomic Design — 부품을 영역에 놓는 뼈대)
-// 번호는 명세 부품 번호와 겹치지 않게 T1-T10. 셸 틀 셋은 main을 그리므로 견본이 /frame-demo/<slug>(iframe)에 있다
-const group = "틀"
+// 템플릿(D10 ④ — 원칙 1 「배치 셋」을 패키지 templates 층에) — 셸 템플릿 셋 + 페이지 템플릿 일곱. 층은 템플릿(Atomic Design — 컴포넌트를 영역에 놓는 뼈대)
+// 번호는 명세 컴포넌트 번호와 겹치지 않게 T1-T10. 셸 템플릿 셋은 main을 그리므로 데모가 /frame-demo/<slug>(iframe)에 있다
+const group = "템플릿"
 export const FRAME: Part[] = [
   {
     no: "T1",
     slug: "site-frame",
     name: "SiteFrame",
-    title: "웹 셸 틀(헤더 · 본문 · 푸터)",
+    title: "웹 셸 템플릿(헤더 · 본문 · 푸터)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/site-frame"),
@@ -17,7 +17,7 @@ export const FRAME: Part[] = [
     no: "T2",
     slug: "admin-frame",
     name: "AdminFrame",
-    title: "어드민 셸 틀(옆 막대 · 상단바 · 본문)",
+    title: "어드민 셸 템플릿(사이드바 · 상단 바 · 본문)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/admin-frame"),
@@ -26,7 +26,7 @@ export const FRAME: Part[] = [
     no: "T3",
     slug: "plain-frame",
     name: "PlainFrame",
-    title: "셸 없는 틀(본문 하나)",
+    title: "셸 없는 템플릿(본문 하나)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/plain-frame"),
@@ -35,7 +35,7 @@ export const FRAME: Part[] = [
     no: "T4",
     slug: "list-page",
     name: "ListPage · ListPageFilterToggle",
-    title: "목록 틀(여러 객체)",
+    title: "목록 템플릿(여러 객체)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/list-page"),
@@ -44,7 +44,7 @@ export const FRAME: Part[] = [
     no: "T5",
     slug: "detail-page",
     name: "DetailPage",
-    title: "상세 틀(한 객체)",
+    title: "상세 템플릿(한 객체)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/detail-page"),
@@ -53,7 +53,7 @@ export const FRAME: Part[] = [
     no: "T6",
     slug: "form-page",
     name: "FormPage",
-    title: "폼 틀(입력 · 제출)",
+    title: "폼 템플릿(입력 · 제출)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/form-page"),
@@ -62,7 +62,7 @@ export const FRAME: Part[] = [
     no: "T7",
     slug: "overview-page",
     name: "OverviewPage",
-    title: "개요 틀(판 여럿)",
+    title: "개요 템플릿(판 여럿)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/overview-page"),
@@ -71,7 +71,7 @@ export const FRAME: Part[] = [
     no: "T8",
     slug: "list-detail-page",
     name: "ListDetailPage",
-    title: "목록 옆 상세 틀",
+    title: "목록 옆 상세 템플릿",
     group,
     layer: "템플릿",
     load: () => import("../_demos/list-detail-page"),
@@ -80,7 +80,7 @@ export const FRAME: Part[] = [
     no: "T9",
     slug: "document-page",
     name: "DocumentPage",
-    title: "문서 + 패널 틀",
+    title: "문서 + 패널 템플릿",
     group,
     layer: "템플릿",
     load: () => import("../_demos/document-page"),
@@ -89,7 +89,7 @@ export const FRAME: Part[] = [
     no: "T10",
     slug: "focus-page",
     name: "FocusPage",
-    title: "가운데 한 장 틀",
+    title: "가운데 한 장 템플릿",
     group,
     layer: "템플릿",
     load: () => import("../_demos/focus-page"),

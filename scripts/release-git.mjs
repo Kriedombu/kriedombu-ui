@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// 판 내기(D7) — 묶음(`pnpm pack` 결과)만 담은 커밋을 `release` 줄기에 쌓고 `v<판>` 태그를 붙인다.
+// 릴리스(D7) — 묶음(`pnpm pack` 결과)만 담은 커밋을 `release` 줄기에 쌓고 `v<판>` 태그를 붙인다.
 // 앱은 `pnpm add github:Kriedombu/kriedombu-ui#v<판>`으로 설치한다 — 태그 커밋에 빌드된 dist가 들어 있어
 // 설치할 때 이 레포의 개발 도구(Next · Playwright …)를 받거나 빌드하지 않는다(비공개 git 레포를 패키지로 나누는 흔한 꼴 —
 // cloudfour 「How to Distribute a Pattern Library as an npm Package from a Private Git Repo」 · npm 문서 「scripts」의 git 의존성).
 // 묶음 package.json에는 scripts가 없다(scripts/lib/pkg-manifest.mjs) — 설치 때 도는 것이 없다.
 //
-// 순서: 판 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version`(판 번호만 — CHANGELOG는 쓰지 않음 · 결정 196) →
+// 순서: 버전 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version`(버전 번호만 — CHANGELOG는 쓰지 않음 · 결정 196) →
 //   CHANGELOG.md 맨 위에 「## [<판>](…/tree/v<판>) — 날짜」 절을 손으로(소비한 changeset 글을 Breaking · Features · Fixes · Migration 꼴로) →
 //   `pnpm contract:kui` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`(태그 뒤 GitHub 릴리스까지 — scripts/release-notes.mjs)
 // 지키는 것: 작업 트리 깨끗 · master 또는 유지 줄기 · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 묶음 파일 목록(바이트까지)
-// 유지 줄기: `v<major>.<minor>.x`(예 v0.1.x) — 앞 판 줄에 고침만 내는 흔한 꼴(semantic-release 「Workflow configuration」의
+// 유지 줄기: `v<major>.<minor>.x`(예 v0.1.x) — 이전 버전 줄에 고침만 내는 흔한 꼴(semantic-release 「Workflow configuration」의
 // maintenance branch `N.N.x` — 그 줄기는 범위 안 판만 낸다 · Node.js `v20.x` 줄). package.json 판의 major.minor가 줄기 이름과 같을 때만
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
@@ -30,14 +30,14 @@ const sh = (cmd, args, o = {}) =>
   ).trim()
 const git = (args, o) => sh("git", args, o)
 const die = (m) => {
-  console.error(`판 내기 실패 — ${m}`)
+  console.error(`릴리스 실패 — ${m}`)
   process.exit(1)
 }
 
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 const tag = `v${pkg.version}`
 // 계약(contract/openapi.yaml)의 판이 package.json 판을 따라왔는가 — `changeset version`은 계약을 다시 만들지 않는다
-// (v0.1.1 · v0.2.0 두 번 계약이 앞 판에 남은 채 태그가 나감). 태그 전에 막는다
+// (v0.1.1 · v0.2.0 두 번 계약이 이전 버전에 남은 채 태그가 나감). 태그 전에 막는다
 try {
   sh("node", ["scripts/contract-kui.mjs", "--check"])
 } catch (e) {
@@ -89,7 +89,7 @@ try {
     })
   const files = walk(pack).sort()
 
-  // ② release 줄기 — 있으면 그 끝에 잇고(원격 것을 먼저 받음), 없으면 뿌리 없는 줄기로 시작
+  // ② release 줄기 — 있으면 그 끝에 잇고(원격 것을 먼저 받음), 없으면 루트 없는 줄기로 시작
   let base = ""
   try {
     git(["fetch", "origin", "release:release"])

@@ -14,7 +14,7 @@ export type CountBadgeProps = DomProps & {
 }
 export type CountBadgeAnchorProps = DomProps &
   Pick<CountBadgeProps, "count" | "max"> & {
-    /** 아이콘 단추 · 링크 하나 */
+    /** 아이콘 버튼 · 링크 하나 */
     children: ReactElement<{ id?: string; "aria-labelledby"?: string }>
     /** 이름 뒤에 읽는 글 */
     label?: (count: number) => string
@@ -51,7 +51,7 @@ function Badge({
   )
 }
 
-/** 아이콘 단추 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글) */
+/** 아이콘 버튼 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글) */
 export function CountBadgeAnchor({
   count,
   max,

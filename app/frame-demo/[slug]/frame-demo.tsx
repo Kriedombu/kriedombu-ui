@@ -1,9 +1,9 @@
 "use client"
 
-// 셸 틀 셋의 견본 — SiteFrame(웹) · AdminFrame(어드민) · PlainFrame(셸 없음). 본문은 페이지 틀 하나(OverviewPage · FocusPage)
+// 셸 템플릿 셋의 데모 — SiteFrame(웹) · AdminFrame(어드민) · PlainFrame(셸 없음). 본문은 페이지 템플릿 하나(OverviewPage · FocusPage)
 // ?shell= — 웹 셸 자리(결정 161 G1 — 없으면 모두 · bare 꼭 받는 것만 · long 긴 본문) · 어드민 사용자 메뉴(G2 — 없으면 user.items · bare 사람만)
 // ?current= — 어드민 지금 위치를 앱이 정함(G2 current) · 접힘 기억은 쿠키(서버 page.tsx가 읽음 · onRailChange가 적음 — 앱 몫)
-// ?bottom= · ?body= — 아래 고정 막대 사례(결정 161 G14 · check:layout 10): 화면 높이 틀(FocusPage · 오류 쪽 · 목록 옆 상세 800+) 옆에
+// ?bottom= · ?body= — 아래 고정 막대 사례(결정 161 G14 · check:layout 10): 화면 높이 템플릿(FocusPage · 오류 쪽 · 목록 옆 상세 800+) 옆에
 //   StickyBar(bar) · 앱 막대 + 저장 막대(two — 쌓음). 짧은 쪽이 막대 높이만큼 헛 스크롤되거나 칸 아래 끝이 막대에 가리면 빨강
 import { useRef } from "react"
 import { BarChart3, Home, Package, ShoppingCart } from "lucide-react"
@@ -68,10 +68,10 @@ function Body({ title }: { title: string }) {
   return (
     <OverviewPage
       width="full"
-      header={{ title, description: "본문 자리 — 페이지 틀 하나를 둡니다" }}
+      header={{ title, description: "본문 자리 — 페이지 템플릿 하나를 둡니다" }}
     >
       <Panel title="첫 판" headingLevel={2} data-testid="body-panel">
-        <p>틀은 영역(머리 · 메뉴 · 본문 · 바닥)과 그 순서만 정합니다.</p>
+        <p>템플릿은 영역(머리 · 메뉴 · 본문 · 바닥)과 그 순서만 정합니다.</p>
       </Panel>
     </OverviewPage>
   )
@@ -131,7 +131,7 @@ const APPLICATIONS = Array.from({ length: 30 }, (_, i) => ({
   title: `신청서 ${i + 1}`,
 }))
 
-/** 목록 옆 상세(800부터 화면 높이 틀 · 칸마다 따로 스크롤) */
+/** 목록 옆 상세(800부터 화면 높이 템플릿 · 칸마다 따로 스크롤) */
 function ListDetail() {
   return (
     <ListDetailPage
@@ -164,7 +164,7 @@ function ListDetail() {
   )
 }
 
-/** 웹 셸 본문 사례(결정 161 G4) — hero: 첫 화면 띠(글 · 끝까지 닿는 그림) + 판 · band: 띠 머리 상세(상위 링크 · 상태 · 번호) + 옆칸 */
+/** 웹 셸 본문 사례(결정 161 G4) — hero: 첫 화면 밴드(글 · 끝까지 닿는 그림) + 판 · band: 밴드 머리 상세(상위 링크 · 상태 · 번호) + 사이드 영역 */
 function SiteBody({ q }: { q: FrameQuery }) {
   if (q.body === "hero")
     return (
@@ -215,10 +215,10 @@ function SiteBody({ q }: { q: FrameQuery }) {
         </Panel>
       </DetailPage>
     )
-  return <Body title="웹 셸 틀" />
+  return <Body title="웹 셸 템플릿" />
 }
 
-/** 웹 셸 자리(결정 161 G1) — 판정한 자리 모두. 로그아웃은 누름(onPress — 견본은 주소만 바꿈) */
+/** 웹 셸 자리(결정 161 G1) — 판정한 자리 모두. 로그아웃은 누름(onPress — 데모는 주소만 바꿈) */
 const SITE_ALL = {
   search: {
     action: HERE("site-frame"),
@@ -237,7 +237,7 @@ const SITE_ALL = {
 function siteAccount() {
   return {
     name: "김담당",
-    description: "견본 상점 구매 담당",
+    description: "데모 상점 구매 담당",
     items: [
       [
         { label: "내 계정", href: HERE("site-frame", "?at=me") },
@@ -253,9 +253,9 @@ function siteAccount() {
   }
 }
 
-/** 길게 — 내리면 위 띠가 사라지고 머리글이 붙는지(G1-6) · 어드민은 문서가 내려가는 쪽(결함 F7 — 붙은 옆 막대 · 상단바 안 초점) */
+/** 길게 — 내리면 위 밴드가 사라지고 헤더가 붙는지(G1-6) · 어드민은 문서가 내려가는 쪽(결함 F7 — 붙은 사이드바 · 상단 바 안 포커스) */
 function LongBody({
-  title = "웹 셸 틀",
+  title = "웹 셸 템플릿",
   count = 8,
 }: {
   title?: string
@@ -264,7 +264,7 @@ function LongBody({
   return (
     <OverviewPage
       width="full"
-      header={{ title, description: "본문을 길게 둔 견본입니다" }}
+      header={{ title, description: "본문을 길게 둔 데모입니다" }}
     >
       {Array.from({ length: count }, (_, i) => (
         <Panel
@@ -273,14 +273,14 @@ function LongBody({
           headingLevel={2}
           data-testid={i ? undefined : "body-panel"}
         >
-          <p>틀은 영역과 그 순서만 정합니다.</p>
+          <p>템플릿은 영역과 그 순서만 정합니다.</p>
         </Panel>
       ))}
     </OverviewPage>
   )
 }
 
-/** 어드민 사용자 메뉴(결정 161 G2) — 두 묶음(내 계정 / 로그아웃). 견본에는 세션이 없어 로그아웃은 주소만 바꾼다 */
+/** 어드민 사용자 메뉴(결정 161 G2) — 두 묶음(내 계정 / 로그아웃). 데모에는 세션이 없어 로그아웃은 주소만 바꾼다 */
 const ADMIN_USER = {
   name: "김담당",
   description: "관리자",
@@ -295,7 +295,7 @@ const ADMIN_USER = {
   ],
 }
 
-/** 접힘을 이 견본 주소의 쿠키에 적는다(앱 몫 — 한 해 · SameSite=Lax는 견본이 고른 값) */
+/** 접힘을 이 데모 주소의 쿠키에 적는다(앱 몫 — 한 해 · SameSite=Lax는 데모가 고른 값) */
 const rememberRail = (rail: boolean) => {
   document.cookie = `${FRAME_RAIL_COOKIE}=${rail ? "rail" : "open"}; path=${HERE("admin-frame")}; max-age=31536000; samesite=lax`
 }
@@ -316,13 +316,13 @@ export function FrameDemo({
       <NextNavLocation>
         <SiteFrame
           data-testid="frame"
-          brand={{ name: "견본 상점", href: HERE("site-frame") }}
+          brand={{ name: "데모 상점", href: HERE("site-frame") }}
           nav={[
             { href: HERE("site-frame"), label: "상품" },
             { href: HERE("site-frame", "?at=order"), label: "주문서" },
             { href: HERE("site-frame", "?at=help"), label: "도움말" },
           ]}
-          navTitle="견본 상점"
+          navTitle="데모 상점"
           tools={[
             {
               href: HERE("site-frame", "?at=cart"),
@@ -333,7 +333,7 @@ export function FrameDemo({
           ]}
           {...(all && { ...SITE_ALL, account: siteAccount() })}
           footer={{
-            lines: ["견본 상점", "사업자 정보 견본 줄"],
+            lines: ["데모 상점", "사업자 정보 데모 줄"],
             links: [
               { href: HERE("site-frame", "?at=terms"), label: "이용약관" },
             ],
@@ -372,7 +372,7 @@ export function FrameDemo({
         <Scope theme="admin" radius="base">
           <AdminFrame
             data-testid="frame"
-            brand={{ name: "견본 관리" }}
+            brand={{ name: "데모 관리" }}
             nav={ADMIN_NAV}
             user={
               q.shell === "bare"
@@ -392,9 +392,9 @@ export function FrameDemo({
             {q.body === "list-detail" ? (
               <ListDetail />
             ) : q.shell === "long" ? (
-              <LongBody title="어드민 셸 틀" count={16} />
+              <LongBody title="어드민 셸 템플릿" count={16} />
             ) : (
-              <Body title="어드민 셸 틀" />
+              <Body title="어드민 셸 템플릿" />
             )}
             <Bottom q={q} />
           </AdminFrame>
@@ -407,12 +407,14 @@ export function FrameDemo({
         <ErrorState
           variant="page"
           code={404}
-          actions={<TextLink href={HERE("plain-frame")}>틀 견본으로</TextLink>}
+          actions={
+            <TextLink href={HERE("plain-frame")}>템플릿 데모로</TextLink>
+          }
         />
       ) : (
-        <FocusPage header={{ title: "셸 없는 틀" }}>
-          <p>로그인 · 안내 한 장처럼 머리글 · 옆 막대 없이 한 가지 일만.</p>
-          <TextLink href={HERE("site-frame")}>웹 셸 틀 보기</TextLink>
+        <FocusPage header={{ title: "셸 없는 템플릿" }}>
+          <p>로그인 · 안내 한 장처럼 헤더 · 사이드바 없이 한 가지 일만.</p>
+          <TextLink href={HERE("site-frame")}>웹 셸 템플릿 보기</TextLink>
         </FocusPage>
       )}
       <Bottom q={q} />

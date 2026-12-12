@@ -1,9 +1,9 @@
 "use client"
 
-// 90 사진 넘김 — 큰 사진 한 장 + 좌우 단추 + 위치 + 작은 사진 줄. 대런 웹 product-gallery.tsx:33-243 · 되살림-A 90r
-// 넘김은 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 저절로 넘기지 않음 · 움직임 줄이기면 바로
-// 역할: APG Carousel(Grouped) — 뿌리 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
-//   작은 사진 단추는 이름 붙은 group(gallery.picker) 안, 지금 장의 단추는 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 결정 174 B4에서 바꿈)
+// 90 사진 넘김 — 큰 사진 한 장 + 좌우 버튼 + 위치 + 작은 사진 줄. 대런 웹 product-gallery.tsx:33-243 · 복원-A 90r
+// 넘김은 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 저절로 넘기지 않음 · 동작 줄이기면 바로
+// 역할: APG Carousel(Grouped) — 루트 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
+//   작은 사진 버튼은 이름 붙은 group(gallery.picker) 안, 지금 장의 버튼은 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 결정 174 B4에서 바꿈)
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 
@@ -150,7 +150,7 @@ export function Gallery({
   // 벗어난 index는 끝 장(05 40-20)
   const at = Math.max(0, Math.min(index ?? own, n - 1))
 
-  // 그리기 전에 두 장을 건다 — 하던 움직임은 끝 상태로 놓고 새로
+  // 그리기 전에 두 장을 건다 — 하던 모션은 끝 상태로 놓고 새로
   useLayoutEffect(() => {
     for (const a of moving.current) a.finish()
     moving.current = []

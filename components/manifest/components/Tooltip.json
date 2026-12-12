@@ -4,7 +4,7 @@
   "path": "dist/overlay/Tooltip.d.ts",
   "import": "import { Tooltip } from \"kriedombu-ui\"",
   "summary": "짧은 설명이나 잘린 글의 전체 — 아이콘 버튼 이름 · 접힌 메뉴",
-  "avoid": "꼭 읽어야 하는 글은 도움말 글로 · 눌리는 것이 든 풀이는 Popover",
+  "avoid": "꼭 읽어야 하는 글은 도움말 글로 · 눌리는 것이 든 설명은 Popover",
   "description": "",
   "jsDocTags": {},
   "layer": "원자",
@@ -99,7 +99,7 @@
   "stories": [
     {
       "id": "tooltip--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Button, Tooltip } from \"kriedombu-ui\"\n\n<Tooltip content=\"이번 달에 남은 주문 한도입니다.\">\n  <Button variant=\"outline\">주문 한도</Button>\n</Tooltip>"
     },
     {

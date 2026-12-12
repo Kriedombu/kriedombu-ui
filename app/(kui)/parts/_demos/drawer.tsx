@@ -18,7 +18,7 @@ import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
 const LINK = "flex items-center"
-/** 앱의 링크 부품을 거치지 않는 링크 — 문서를 새로 연다 */
+/** 앱의 링크 컴포넌트를 거치지 않는 링크 — 문서를 새로 연다 */
 const PLAIN = "/parts/drawer?to=2"
 const OTHER = "/parts/button"
 const line = { minHeight: 40 }
@@ -92,7 +92,7 @@ function MenuDrawer({
         title="메뉴"
         closeOnLink={closeOnLink}
       >
-        <nav aria-label="서랍 메뉴">
+        <nav aria-label="드로어 메뉴">
           <ul>
             <li>
               <AppLink
@@ -105,7 +105,7 @@ function MenuDrawer({
               </AppLink>
             </li>
             <li>
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 시험 대상: 링크 부품을 거치지 않고 문서를 새로 여는 링크(Next 16.5 린트는 상수 href도 봄) */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 테스트 대상: 링크 컴포넌트를 거치지 않고 문서를 새로 여는 링크(Next 16.5 린트는 상수 href도 봄) */}
               <a
                 href={PLAIN}
                 className={LINK}
@@ -141,54 +141,54 @@ function MenuDrawer({
   )
 }
 
-/** 폭마다 다른 서랍 — 감춘 쪽은 defaultOpen이어도 열리지 않는다 */
+/** 너비마다 다른 드로어 — 감춘 쪽은 defaultOpen이어도 열리지 않는다 */
 function Twin() {
   const first = useSearchParams().get("first") === "1"
   return (
     <>
       <style>{`.demo-narrow{display:none}@media (max-width:767px){.demo-narrow{display:block}.demo-wide{display:none}}`}</style>
-      <nav aria-label="넓은 폭 메뉴" className="demo-wide">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 시험 대상: 넓은 폭에서 문서를 새로 여는 링크(Next 16.5 린트는 상수 href도 봄) */}
+      <nav aria-label="넓은 너비 메뉴" className="demo-wide">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 테스트 대상: 넓은 너비에서 문서를 새로 여는 링크(Next 16.5 린트는 상수 href도 봄) */}
         <a
           href={OTHER}
           style={{ display: "inline-block", minHeight: 24 }}
           data-testid="wide-link"
         >
-          단추
+          버튼
         </a>
       </nav>
       <div className="demo-narrow">
         <Drawer
           trigger={
             <Button variant="outline" data-testid="narrow">
-              좁은 폭 서랍
+              좁은 너비 드로어
             </Button>
           }
-          title="좁은 폭 서랍"
+          title="좁은 너비 드로어"
           defaultOpen={first}
         >
-          좁은 폭
+          좁은 너비
         </Drawer>
       </div>
       <div className="demo-wide">
         <Drawer
           trigger={
             <Button variant="outline" data-testid="wide">
-              넓은 폭 서랍
+              넓은 너비 드로어
             </Button>
           }
-          title="넓은 폭 서랍"
+          title="넓은 너비 드로어"
           placement="right"
           defaultOpen={first}
         >
-          넓은 폭
+          넓은 너비
         </Drawer>
       </div>
     </>
   )
 }
 
-/** 머리글 검색 — 돋보기 단추 → 위에서 내려오는 서랍(D9 · 결정 115). 앱이 검색을 받으면(onSearch) 보낼 때 닫히고 연 단추로 */
+/** 헤더 검색 — 돋보기 버튼 → 위에서 내려오는 드로어(D9 · 결정 115). 앱이 검색을 받으면(onSearch) 보낼 때 닫히고 연 버튼으로 */
 function HeaderSearch() {
   const [q, setQ] = useState("")
   return (
@@ -261,7 +261,7 @@ function Controlled() {
       >
         바깥에서 열기
       </Button>
-      <Drawer isOpen={isOpen} onOpenChange={setOpen} title="바깥에서 연 서랍">
+      <Drawer isOpen={isOpen} onOpenChange={setOpen} title="바깥에서 연 드로어">
         본문
       </Drawer>
     </div>

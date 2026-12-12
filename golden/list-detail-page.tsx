@@ -1,6 +1,6 @@
-// 황금 페이지 · 목록 옆 상세 틀 ListDetailPage(D10 ⑤) — 목록에서 고른 줄의 상세를 옆 칸에서 보는 화면(신청서 검토). 셸은 AdminFrame(admin-frame.tsx)
+// 예제 페이지 · 목록 옆 상세 템플릿 ListDetailPage(D10 ⑤) — 목록에서 고른 줄의 상세를 옆 칸에서 보는 화면(신청서 검토). 셸은 AdminFrame(admin-frame.tsx)
 // 고른 줄은 주소(?id=)에 둔다 — 줄 이름은 링크(CellLink)라 자바스크립트 없이도 · 새 탭에서도 된다. 부모 800 아래는 한 번에 하나(showDetail)
-// 상세 칸은 틀이 그리는 영역이라 안에 표면(Panel)을 다시 두지 않는다 — 평평한 배치(Stack · DetailList)만
+// 상세 칸은 템플릿이 그리는 영역이라 안에 서피스(Panel)를 다시 두지 않는다 — 플랫 배치(Stack · DetailList)만
 import {
   ButtonLink,
   CellLink,

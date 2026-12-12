@@ -86,13 +86,13 @@ function Row() {
       <Menu
         trigger={
           <IconButton
-            label="『택배박스』 줄 메뉴"
+            label="『택배박스』 행 메뉴"
             icon={<Ellipsis />}
             tooltip={false}
             data-testid="row"
           />
         }
-        label="『택배박스』 줄 메뉴"
+        label="『택배박스』 행 메뉴"
         sections={[
           {
             id: "row",
@@ -237,7 +237,7 @@ export default function MenuDemo() {
           <Controlled />
         </div>
       </Section>
-      <Section id="row" title="줄 메뉴 — 위험 항목 · 비활성 · 확인 다이얼로그">
+      <Section id="row" title="행 메뉴 — 위험 항목 · 비활성 · 확인 다이얼로그">
         <Row />
       </Section>
       <Section id="account" title="계정 메뉴 — 로그인 · 승인 대기 · 손님">

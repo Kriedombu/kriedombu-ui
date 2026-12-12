@@ -1,4 +1,4 @@
-// 65 Alert · AlertActions · AlertList · AlertRejects — 명세 50의 시험 줄 · UC-65 · UC-라-02 · UC-마
+// 65 Alert · AlertActions · AlertList · AlertRejects — 명세 50의 테스트 줄 · UC-65 · UC-라-02 · UC-마
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -12,7 +12,7 @@ const names = (t, id) =>
   t.page
     .locator(`[data-testid="${id}"] [data-slot="alert-reject"]`)
     .evaluateAll((a) => a.map((x) => x.dataset.id))
-/** id 묶음의 i번째 줄 단추 */
+/** id 묶음의 i번째 줄 버튼 */
 const btn = (t, id, i) =>
   t.page
     .locator(`[data-testid="${id}"] [data-slot="alert-reject"] button`)
@@ -154,7 +154,7 @@ export default [
         for (const k of Object.keys(TONES))
           t.eq(await shape(k), [k, true, 0], k)
       },
-      "단추 줄 — 위 8 · 사이 8/12 · 새로고침 한 번": async (t) => {
+      "버튼 그룹 — 위 8 · 사이 8/12 · 새로고침 한 번": async (t) => {
         await t.open()
         t.eq(await t.css("@actions", "margin-top"), "8px", "위 8")
         t.eq(
@@ -185,7 +185,7 @@ export default [
           "100"
         )
       },
-      "줄 글 단추 — 24 × 24 이상 · 글꼴 · 밑줄 · 올리면 2px · 이름": async (
+      "줄 글 버튼 — 24 × 24 이상 · 글꼴 · 밑줄 · 올리면 2px · 이름": async (
         t
       ) => {
         await t.open()
@@ -213,7 +213,7 @@ export default [
           "앱의 이름"
         )
       },
-      "제거 뒤 초점 — 첫 → 다음, 마지막 → 앞, 다 지우면 묶음": async (t) => {
+      "제거 뒤 포커스 — 첫 → 다음, 마지막 → 앞, 다 지우면 묶음": async (t) => {
         await t.open()
         await btn(t, "rej", 0).focus()
         await t.page.keyboard.press("Enter")
@@ -244,7 +244,7 @@ export default [
         t.eq(await focusName(t), "담기 결과", "앱의 묶음")
         t.eq(await t.page.locator('[data-testid="vanish"]').count(), 0, "없음")
       },
-      "모두 제거 — 글의 n · 한 번 · 없으면 단추 없음": async (t) => {
+      "모두 제거 — 글의 n · 한 번 · 없으면 버튼 없음": async (t) => {
         await t.open()
         for (const [id, n] of [
           ["one", 1],
@@ -253,8 +253,8 @@ export default [
         ]) {
           const b = t.$(`[data-testid="${id}"] [data-slot="alert-remove-all"]`)
           t.eq(await b.innerText(), `담지 못한 품목 ${n}개 제거`, `${n}`)
-          // 마우스 두 번 — 둘째 누름은 사라진 자리의 아래 것을 누른다. 초점은 글쇠로 본다
-          // 시계무관: 첫 누름에 알림째 곧바로 사라져(타이머 없음) 둘째 누름은 그 아래에 닿거나 같은 단추면 0.5초 막음 — 수는 사이와 무관
+          // 마우스 두 번 — 둘째 누름은 사라진 자리의 아래 것을 누른다. 포커스는 키로 본다
+          // 시계무관: 첫 누름에 알림째 곧바로 사라져(타이머 없음) 둘째 누름은 그 아래에 닿거나 같은 버튼면 0.5초 막음 — 수는 사이와 무관
           if (n === 100) {
             await b.focus()
             await t.page.keyboard.press("Enter")
@@ -347,7 +347,7 @@ export default [
             t.eq(await axe(t.page), "", `${theme} ${mode}`)
           }
       },
-      "강제 색 — 테두리와 아이콘이 보임": Object.assign(
+      "강제 색상 — 테두리와 아이콘이 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()

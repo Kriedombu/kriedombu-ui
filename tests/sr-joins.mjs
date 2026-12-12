@@ -4,7 +4,7 @@
 //   사이에 공백 글자도 없으면 앞뒤 글이 붙는다 — price 「품절로그인 뒤…」 · product-card 「재고 있음신상품」 · status-badge 「글자제목」(2026-12-11 스팀덱 NVDA)
 // 보는 것: 접근성 트리에서 사이에 남은 요소 없이 이웃한 글(StaticText) 둘이 공백 없이 맞닿고, 문서에서는 상자 경계(블록 · flex · grid 칸)를
 //   사이에 두며, 그려진 자리도 떨어져 있다(한 줄에서 1px 안으로 붙은 「12」「건」은 눈에도 붙은 글이라 뺀다)
-//   이름을 내용에서 만드는 요소(링크 · 단추 · 제목 …) 안은 tests/sr-gaps.mjs ②가 본다
+//   이름을 내용에서 만드는 요소(링크 · 버튼 · 제목 …) 안은 tests/sr-gaps.mjs ②가 본다
 // 고침: 조각 사이 SrGap(components/core/sr-gap.tsx) · 문단은 트리에 남게(flex <p>에 role="paragraph")
 const NAMED = new Set(
   "button link heading tab menuitem menuitemradio menuitemcheckbox option checkbox radio switch treeitem LabelText DisclosureTriangle textbox searchbox combobox spinbutton img image".split(

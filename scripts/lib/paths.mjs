@@ -1,12 +1,12 @@
-// 게이트 · 캡처가 잴 경로 — 이 레포의 두 대장에서 만든다(보일러플레이트의 프리셋 대장 lib/presets/registry.json은 걷었다 · docs/보일러플레이트-짝.md)
-//   1. 견본 화면 대장 app/(sample)/_sample/registry.ts — 견본 화면 · 화면 틀(주소 · 제출 뒤 주소 steps · 무리)
-//   2. 부품 목차 app/(kui)/parts/registry.ts + _registry/<묶음>.ts — 부품 견본 쪽 /parts/<slug>(목차 첫 화면 /가 링크로 늘어놓는다)
-//   층(Atomic Design)은 두 대장 줄의 layer · 층의 이름 · 뜻 · 순서는 app/(kui)/parts/layers.ts(layers()) — 검사 check:layers · 부품 목차 시험 · 문서(D4)가 여기서 읽는다
-//   W2 부품 판정은 docs/W2-부품판정.json(judgements() — slug → { status, date, ref, words })
-//   상태(?state=)는 견본 화면의 상태 목록 app/(sample)/_sample/states.ts의 STATE_IDS(검토 모드에서만 읽는다)
-//   그 밖에 잴 경로가 있으면 scripts/paths/*.json에 { "layout": [...], "a11y": [...] }로 더한다(대장에 없는 주소만)
-// 대장 파일은 TS(경로 별칭 · 늦은 import)라 node로 바로 부르지 않고 글에서 읽는다 — 읽은 수가 0이면 던진다(대장 꼴이 바뀌면 검사가 헛돌지 않게)
-// 환경 변수: LAYOUT_PATHS · A11Y_PATHS(쉼표 — 그것만) · SCREENS=slug,…(견본 화면을 좁힘) · PARTS=slug,…(부품 쪽을 좁힘 · PARTS=none이면 부품 쪽 없음)
+// 게이트 · 캡처가 잴 경로 — 이 레포의 두 레지스트리에서 만든다(보일러플레이트의 프리셋 레지스트리 lib/presets/registry.json은 제거했다 · docs/보일러플레이트-짝.md)
+//   1. 샘플 화면 레지스트리 app/(sample)/_sample/registry.ts — 샘플 화면 · 화면 템플릿(주소 · 제출 뒤 주소 steps · 그룹)
+//   2. 컴포넌트 목록 app/(kui)/parts/registry.ts + _registry/<묶음>.ts — 컴포넌트 데모 쪽 /parts/<slug>(목차 첫 화면 /가 링크로 늘어놓는다)
+//   층(Atomic Design)은 두 레지스트리 줄의 layer · 층의 이름 · 뜻 · 순서는 app/(kui)/parts/layers.ts(layers()) — 검사 check:layers · 컴포넌트 목록 테스트 · 문서(D4)가 여기서 읽는다
+//   W2 컴포넌트 판정은 docs/W2-컴포넌트판정.json(judgements() — slug → { status, date, ref, words })
+//   상태(?state=)는 샘플 화면의 상태 목록 app/(sample)/_sample/states.ts의 STATE_IDS(검토 모드에서만 읽는다)
+//   그 밖에 잴 경로가 있으면 scripts/paths/*.json에 { "layout": [...], "a11y": [...] }로 더한다(레지스트리에 없는 주소만)
+// 레지스트리 파일은 TS(경로 별칭 · 늦은 import)라 node로 바로 부르지 않고 글에서 읽는다 — 읽은 수가 0이면 던진다(레지스트리 꼴이 바뀌면 검사가 헛돌지 않게)
+// 환경 변수: LAYOUT_PATHS · A11Y_PATHS(쉼표 — 그것만) · SCREENS=slug,…(샘플 화면을 좁힘) · PARTS=slug,…(컴포넌트 쪽을 좁힘 · PARTS=none이면 컴포넌트 쪽 없음)
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 
@@ -16,7 +16,7 @@ const STATES = "app/(sample)/_sample/states.ts"
 const PART_REGISTRY = "app/(kui)/parts/registry.ts"
 const PART_DIR = "app/(kui)/parts/_registry"
 const LAYERS = "app/(kui)/parts/layers.ts"
-const JUDGEMENTS = "docs/W2-부품판정.json"
+const JUDGEMENTS = "docs/W2-컴포넌트판정.json"
 
 const uniq = (a) => [...new Set(a)]
 const str = (body, key) =>
@@ -48,10 +48,10 @@ export function layers() {
   return all
 }
 
-/** W2 부품 판정 — slug → { status, date, ref, words } (줄이 없으면 판정 안 됨) */
+/** W2 컴포넌트 판정 — slug → { status, date, ref, words } (줄이 없으면 판정 안 됨) */
 export const judgements = () => JSON.parse(readFileSync(JUDGEMENTS, "utf8"))
 
-/** 견본 화면 대장의 줄 전부 — { no, slug, title, path, steps, group, layer } (SCREENS로 좁힌다) */
+/** 샘플 화면 레지스트리의 줄 전부 — { no, slug, title, path, steps, group, layer } (SCREENS로 좁힌다) */
 export function screens() {
   const src = readFileSync(SCREEN_REGISTRY, "utf8")
   const body = src.slice(src.indexOf("export const SCREENS"))
@@ -71,7 +71,7 @@ export function screens() {
     }))
   if (!all.length || all.some((s) => !s.slug || !s.path))
     throw new Error(
-      `${SCREEN_REGISTRY}에서 견본 화면 줄을 읽지 못했다 — 대장 꼴이 바뀌었는가`
+      `${SCREEN_REGISTRY}에서 샘플 화면 줄을 읽지 못했다 — 레지스트리 꼴이 바뀌었는가`
     )
   const want = only("SCREENS")
   if (want) {
@@ -83,7 +83,7 @@ export function screens() {
   return all
 }
 
-/** 부품 목차의 부품 전부(목차 순서) — { no, slug, name, title, group, layer, file } (PARTS로 좁힌다) */
+/** 컴포넌트 목록의 컴포넌트 전부(목차 순서) — { no, slug, name, title, group, layer, file } (PARTS로 좁힌다) */
 export function parts() {
   const order = [
     ...readFileSync(PART_REGISTRY, "utf8").matchAll(
@@ -112,7 +112,7 @@ export function parts() {
     })
   if (!all.length)
     throw new Error(
-      `${PART_DIR}에서 부품 줄을 읽지 못했다 — 목차 꼴이 바뀌었는가`
+      `${PART_DIR}에서 컴포넌트 줄을 읽지 못했다 — 목차 꼴이 바뀌었는가`
     )
   const want = only("PARTS")
   if (want?.includes("none")) return []
@@ -125,7 +125,7 @@ export function parts() {
   return all
 }
 
-/** 견본 화면의 상태 id — states.ts의 STATE_IDS */
+/** 샘플 화면의 상태 id — states.ts의 STATE_IDS */
 export function stateIds() {
   const src = readFileSync(STATES, "utf8")
   const list = src.match(/STATE_IDS[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? ""
@@ -138,14 +138,14 @@ export function stateIds() {
 export const withState = (p, s) =>
   `${p}${p.includes("?") ? "&" : "?"}state=${s}`
 
-/** 부품 견본 쪽 주소 */
+/** 컴포넌트 데모 쪽 주소 */
 export const partPaths = () => parts().map((p) => `/parts/${p.slug}`)
 
-/** 견본 화면의 상태 경로 — 화면마다 상태 전부 */
+/** 샘플 화면의 상태 경로 — 화면마다 상태 전부 */
 export const screenStatePaths = () =>
   screens().flatMap((s) => stateIds().map((st) => withState(s.path, st)))
 
-/** 레이아웃 · 머리글 · 캡처가 여는 주소 — 목차 첫 화면(/) + 견본 화면 · 틀 + 부품 쪽 + scripts/paths의 layout */
+/** 레이아웃 · 헤더 · 캡처가 여는 주소 — 목차 첫 화면(/) + 샘플 화면 · 템플릿 + 컴포넌트 쪽 + scripts/paths의 layout */
 export function layoutPaths() {
   if (process.env.LAYOUT_PATHS) return process.env.LAYOUT_PATHS.split(",")
   return uniq([
@@ -156,7 +156,7 @@ export function layoutPaths() {
   ])
 }
 
-/** 맨 아래까지 내린 화면(「<주소>#bottom」 — 얇아진 고정 머리글 · 맨 위로 단추가 보이는 상태) — 견본 화면 · 틀 + 맨 위로 단추 견본 쪽 */
+/** 맨 아래까지 내린 화면(「<주소>#bottom」 — 얇아진 고정 헤더 · 맨 위로 버튼이 보이는 상태) — 샘플 화면 · 템플릿 + 맨 위로 버튼 데모 쪽 */
 export const bottomPaths = () => [
   ...screens().map((s) => `${s.path}#bottom`),
   ...parts()
@@ -164,7 +164,7 @@ export const bottomPaths = () => [
     .map((p) => `/parts/${p.slug}#bottom`),
 ]
 
-/** 접근성이 여는 주소 — 레이아웃 주소 + 견본 화면의 상태 전부 + 맨 아래까지 내린 화면 + scripts/paths의 a11y */
+/** 접근성이 여는 주소 — 레이아웃 주소 + 샘플 화면의 상태 전부 + 맨 아래까지 내린 화면 + scripts/paths의 a11y */
 export function a11yPaths() {
   if (process.env.A11Y_PATHS) return process.env.A11Y_PATHS.split(",")
   return uniq([

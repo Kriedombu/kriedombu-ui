@@ -55,11 +55,11 @@ import {
 import { ThemePreview } from "./theme-preview"
 
 /**
- * 한 페이지 설명(액션플랜-디자인시스템 D4) — 디자인 시스템을 한 페이지로 본다. 꼴은 시안 13 B(Carbon 꼴 — 사용자 D4-1 「B를 메인으로」):
- * 왼쪽 목차(78 세로 · Split filter 왼쪽 칸에 붙음 · 760 아래는 위 링크 줄) + 옅은 강조 머리 + 절 카드. 「누가 무엇을 보면 되나」는 걷음(D4-1).
+ * 가이드(액션플랜-디자인시스템 D4) — 디자인 시스템을 한 페이지로 본다. 꼴은 시안 13 B(Carbon 꼴 — 사용자 D4-1 「B를 메인으로」):
+ * 왼쪽 목차(78 세로 · Split filter 왼쪽 패널에 붙음 · 760 아래는 위 링크 줄) + 옅은 강조 머리 + 절 카드. 「누가 무엇을 보면 되나」는 제거(D4-1).
  * 포인트 색 녹색 = 웹 테마의 강조 역할(--accent · --link · --nav-active · --accent-soft — 대런 웹 강조가 녹색)
- * 값은 적지 않는다: 크기 · 간격 · 모서리 · 움직임은 tokens.json(DTCG — kriedombu-ui/tokens.json), 색은 그려진 테마(theme-preview.tsx),
- * 부품 수 · 층은 두 대장(부품 목차 · 견본 화면 대장)에서 읽는다. 글 · 순서는 ./data.ts. 시험 tests/parts/guide.mjs · 정적 검사 check:usage
+ * 값은 적지 않는다: 크기 · 간격 · radius · 모션은 tokens.json(DTCG — kriedombu-ui/tokens.json), 색은 그려진 테마(theme-preview.tsx),
+ * 컴포넌트 수 · 층은 두 레지스트리(컴포넌트 목록 · 샘플 화면 레지스트리)에서 읽는다. 글 · 순서는 ./data.ts. 테스트 tests/parts/guide.mjs · 정적 검사 check:usage
  */
 export const metadata: Metadata = { title: "가이드" }
 
@@ -88,7 +88,7 @@ const TABLE =
 
 const titleOf = (id: string) => SECTIONS.find((s) => s.id === id)!.title
 
-/** 목차 — 절 제목으로 간다(78이 제목에 초점을 옮김) */
+/** 목차 — 절 제목으로 간다(78이 제목에 포커스를 옮김) */
 const TOC = SECTIONS.map((s) => ({ id: `${s.id}-h`, label: s.title }))
 const TOC_LABEL = "가이드 목차"
 
@@ -156,7 +156,7 @@ export default function GuidePage() {
         />
       </div>
       <div className="grid min-w-0 gap-5">
-        {/* 좁으면(Split filter 왼쪽 칸이 숨는 760 아래) 목차가 위의 링크 줄로 */}
+        {/* 좁으면(Split filter 왼쪽 패널이 숨는 760 아래) 목차가 위의 링크 줄로 */}
         <div data-testid="toc-narrow" className="@min-[760px]/kui:hidden">
           <AnchorNav label={TOC_LABEL} items={TOC} />
         </div>
@@ -262,7 +262,7 @@ export default function GuidePage() {
             </tbody>
           </table>
 
-          <h3 className={H3}>표시 단계</h3>
+          <h3 className={H3}>디스플레이 스케일</h3>
           <p className="m-0 text-sm">{DISPLAY_NOTE}</p>
           <ul
             className="m-0 grid list-none gap-1 p-0 text-sm"
@@ -537,11 +537,11 @@ export default function GuidePage() {
               {TEMPLATE_PICK.map((r) => (
                 <li key={r.name} className="grid gap-1" data-template={r.name}>
                   <p className="m-0 text-sm">
-                    <code>{r.name}</code> · {r.kind} 틀 — {r.when}
+                    <code>{r.name}</code> · {r.kind} 템플릿 — {r.when}
                   </p>
                   <p className="m-0 text-sm">쓰지 않을 때: {r.not}</p>
                   <p className="m-0 text-sm">
-                    황금 페이지: <TextLink href={r.golden}>{r.golden}</TextLink>{" "}
+                    예제 페이지: <TextLink href={r.golden}>{r.golden}</TextLink>{" "}
                     · 파일 <code>{`kriedombu-ui/${r.file}`}</code>
                   </p>
                   <p className="m-0 text-sm">
@@ -568,7 +568,7 @@ export default function GuidePage() {
               ", 앱 일(목록 쿼리 · 저장 폼 · 멱등성 키 · 뒤로 · 앞으로 때 새로고침)은 앱 공용 "
             }
             <code>kriedombu-ui/app</code> · <code>kriedombu-ui/app/next</code>
-            에서 import합니다. 컴포넌트마다의 사용법은 각 컴포넌트 페이지 머리에
+            에서 import합니다. 컴포넌트마다의 사용법은 각 컴포넌트 페이지 헤더에
             있습니다.
           </p>
           {INSTALL.map((c) => (
@@ -593,7 +593,7 @@ export default function GuidePage() {
               <tr>
                 <th scope="col">무엇</th>
                 <th scope="col">따른 곳</th>
-                <th scope="col">풀이</th>
+                <th scope="col">설명</th>
               </tr>
             </thead>
             <tbody>
@@ -672,8 +672,8 @@ export default function GuidePage() {
 
         <Section id="version">
           <p className="m-0 text-sm">
-            버전 번호는 주.부.수 세 자리입니다(Semantic Versioning). 어느 자리를
-            올리는지는 바꾼 것으로 정합니다.
+            버전 번호는 메이저.마이너.패치 세 자리입니다(Semantic Versioning).
+            어느 자리를 올리는지는 바꾼 것으로 정합니다.
           </p>
           <table className={TABLE} data-testid="version-rules">
             <thead>

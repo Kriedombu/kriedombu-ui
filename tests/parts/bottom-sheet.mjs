@@ -1,4 +1,4 @@
-// 59 BottomSheet — 명세 50의 시험 줄 · UC-59
+// 59 BottomSheet — 명세 50의 테스트 줄 · UC-59
 import { openAxe } from "../open-axe.mjs"
 import {
   count,
@@ -13,7 +13,7 @@ import {
 } from "../overlay-lib.mjs"
 
 const S = "bottom-sheet"
-/** 창(role=dialog) — 이 부품의 이름(data-slot)은 안쪽 판에 있다 */
+/** 창(role=dialog) — 이 컴포넌트의 이름(data-slot)은 안쪽 판에 있다 */
 const DLG = '[data-slot="drawer-dialog"]'
 const X = '[data-slot="dialog-close"]'
 const HANDLE = '[data-slot="drawer-handle"]'
@@ -26,16 +26,16 @@ const suites = [
   {
     slug: "bottom-sheet",
     tests: {
-      "필터 시트 — 아래에 붙음 · 폭 100% · 손잡이와 × 둘 다 · 단추 같은 폭(UC-59-01 · 04)":
+      "필터 시트 — 아래에 붙음 · 너비 100% · 손잡이와 × 둘 다 · 버튼 같은 너비(UC-59-01 · 04)":
         onPhone(async (t) => {
           await t.open({ theme: "web" })
           await open(t, "filter")
           const n = await named(t, DLG)
           t.eq([n.role, n.name], ["dialog", "필터"], "역할 · 이름")
-          t.eq(await focus(t), "drawer-dialog", "처음 초점 창")
+          t.eq(await focus(t), "drawer-dialog", "처음 포커스 창")
           const d = await t.rect(DLG)
           t.near(d.bottom, 800, 0.5, "아래")
-          t.near(d.w, 360, 0.5, "폭")
+          t.near(d.w, 360, 0.5, "너비")
           t.ok(d.h <= 680.5, "85dvh")
           t.eq(await t.page.locator(HANDLE).count(), 1, "손잡이")
           t.eq(
@@ -49,13 +49,13 @@ const suites = [
             await b.nth(0).boundingBox(),
             await b.nth(1).boundingBox(),
           ]
-          t.near(p.width, q.width, 0.6, "같은 폭")
+          t.near(p.width, q.width, 0.6, "같은 너비")
           t.near(q.x + q.width - p.x, 328, 1, "꽉")
           t.ok(p.x < q.x, "초기화 → 보기")
           t.eq(
             await t.css(DLG, "border-bottom-left-radius"),
             "0px",
-            "아래 모서리"
+            "아래 radius"
           )
         }),
       "손잡이로 끌기 · × · 바깥 · Esc — 닫히고 트리거로(UC-59-02)": onPhone(
@@ -98,7 +98,7 @@ const suites = [
         await gone(t, S)
         await focusIs(t, "filter")
       }),
-      "본문 · 단추 · 칸에서 시작한 끌기는 닫지 않고 본문은 스크롤됨(UC-59-03)":
+      "본문 · 버튼 · 칸에서 시작한 끌기는 닫지 않고 본문은 스크롤됨(UC-59-03)":
         onPhone(async (t) => {
           await t.open()
           await open(t, "long")
@@ -128,7 +128,7 @@ const suites = [
           await t.page.mouse.move(f.x + 20, f.y + 300, { steps: 6 })
           await t.page.mouse.up()
           await t.wait(300)
-          t.eq(await count(t, S), 1, "단추 끌기")
+          t.eq(await count(t, S), 1, "버튼 끌기")
         }),
       "Tab은 시트 안에서만(UC-59-05)": onPhone(async (t) => {
         await t.open()
@@ -152,7 +152,7 @@ const suites = [
         t.eq(await t.page.locator(HANDLE).count(), 0, "손잡이")
         t.eq(await t.page.locator(X).count(), 1, "×")
       }),
-      "긴 본문 — 360 · 320 넘침 0 · 85dvh까지 · 본문만 스크롤 · 아래 단추 보임(UC-59-07)":
+      "긴 본문 — 360 · 320 넘침 0 · 85dvh까지 · 본문만 스크롤 · 아래 버튼 보임(UC-59-07)":
         async (t) => {
           for (const [w, h] of [
             [360, 800],
@@ -174,7 +174,7 @@ const suites = [
               `${w} 본문 넘침`
             )
             const f = await t.rect(`${DLG} .kui-dialog-footer`)
-            t.ok(f.h > 0 && f.bottom <= h, `${w} 아래 단추`)
+            t.ok(f.h > 0 && f.bottom <= h, `${w} 아래 버튼`)
           }
         },
       "아래 여백에 안전 영역을 더함 — 규칙에 env(UC-59-07)": onPhone(
@@ -205,18 +205,18 @@ const suites = [
           t.eq(has, true, "env(safe-area-inset-bottom)")
         }
       ),
-      "글쇠판만큼 낮아진 화면 — 아래 단추가 보임(실제 휴대폰은 확인 못 함 · UC-59-08)":
+      "키판만큼 낮아진 화면 — 아래 버튼이 보임(실제 휴대폰은 확인 못 함 · UC-59-08)":
         onPhone(async (t) => {
           await t.open()
           await open(t, "filter")
           await t.$("@filter-q").focus()
-          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           await t.page.setViewportSize({ width: 360, height: 360 })
           await t.wait(300)
           const f = await t.rect(`${DLG} .kui-dialog-footer`)
           const d = await t.rect(DLG)
-          t.ok(f.bottom <= 360.5 && f.y > 0, `아래 단추 ${f.bottom}`)
+          t.ok(f.bottom <= 360.5 && f.y > 0, `아래 버튼 ${f.bottom}`)
           t.ok(d.y >= -0.5, "위로 안 넘침")
           t.eq(await count(t, S), 1, "닫히지 않음")
         }),
@@ -240,7 +240,7 @@ const suites = [
           }
         }
       ),
-      "밀도 · 모서리 · 다크 · 움직임 줄이기(UC-59-10)": onPhone(async (t) => {
+      "밀도 · radius · 다크 · 동작 줄이기(UC-59-10)": onPhone(async (t) => {
         await t.page.emulateMedia({ reducedMotion: "reduce" })
         await t.open({ density: "compact", radius: "base", theme: "web" })
         await t.$("@scoped").click()
@@ -253,14 +253,14 @@ const suites = [
               ].flatMap((e) => e.getAnimations()).length
           ),
           0,
-          "움직임"
+          "모션"
         )
         t.eq(
           await t.page.locator(".kui-backdrop").getAttribute("data-density"),
           "roomy",
-          "뿌리"
+          "루트"
         )
-        t.eq(await t.css(DLG, "border-top-left-radius"), "12px", "모서리")
+        t.eq(await t.css(DLG, "border-top-left-radius"), "12px", "radius")
         t.eq(
           await t.css(`[data-slot="${S}"]`, "padding-left"),
           "16px",
@@ -295,8 +295,8 @@ const suites = [
   },
 ]
 
-// 끌기 시험은 혼자 돈다(overlay-lib alone)
+// 끌기 테스트는 혼자 돈다(overlay-lib alone)
 for (const [k, f] of Object.entries(suites[0].tests))
-  if (["손잡이로 끌기", "본문 · 단추 · 칸에서"].some((x) => k.startsWith(x)))
+  if (["손잡이로 끌기", "본문 · 버튼 · 칸에서"].some((x) => k.startsWith(x)))
     suites[0].tests[k] = Object.assign((t, x) => alone(() => f(t, x)), f)
 export default suites

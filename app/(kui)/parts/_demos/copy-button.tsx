@@ -52,7 +52,7 @@ export default function CopyButtonDemo() {
           />
         </div>
       </Section>
-      <Section id="size" title="작은 높이(sm — 121 코드 블록 머리 줄)">
+      <Section id="size" title="작은 높이(sm — 121 코드 블록 헤더 행)">
         <div className="demo-row">
           <CopyButton value="sm" size="sm" data-testid="sm" />
         </div>

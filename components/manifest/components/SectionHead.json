@@ -64,7 +64,7 @@
   "stories": [
     {
       "id": "section-head--1",
-      "name": "황금 페이지 list-detail-page",
+      "name": "예제 페이지 list-detail-page",
       "snippet": "import { SectionHead } from \"kriedombu-ui\"\n\n<SectionHead title={current.no} description={current.kind} />"
     },
     {

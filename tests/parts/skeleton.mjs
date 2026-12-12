@@ -1,17 +1,17 @@
-// 71 Skeleton · SkeletonGroup — 명세 50의 시험 줄 · UC-71 · UC-라-07
+// 71 Skeleton · SkeletonGroup — 명세 50의 테스트 줄 · UC-71 · UC-라-07
 import { K } from "../lib.mjs"
 const top = (t, s) =>
   t.$(s).evaluate((el) => el.getBoundingClientRect().y + window.scrollY)
 
 /** 조회 실패의 다시 시도 */
 const RETRY = '[data-testid="fail"] [data-error-retry]'
-/** 한 번 누르고 처리(0.8초)가 끝날 때까지 시계를 옮긴다 — 끝난 뒤 돌던 화살표가 바퀴를 마칠 때(진짜 시간의 CSS 움직임)까지 기다린다(W2 D2 71) */
+/** 한 번 누르고 처리(0.8초)가 끝날 때까지 시계를 옮긴다 — 끝난 뒤 돌던 화살표가 바퀴를 마칠 때(진짜 시간의 CSS 모션)까지 기다린다(W2 D2 71) */
 const retryOnce = async (t) => {
   await t.$(RETRY).click()
   await t.tick(1000)
   await t.page.locator(`${RETRY}:not([data-pending="true"])`).waitFor()
 }
-/** 누른 동안의 단추 — 글 · 화살표 · 가운데 도는 표시 · 화살표의 각을 그림 틀마다 적는다(처리 중이 풀리면 멈춤) */
+/** 누른 동안의 버튼 — 글 · 화살표 · 가운데 스피너 · 화살표의 각을 그림 템플릿마다 적는다(처리 중이 풀리면 멈춤) */
 const spinLog = (t, sel) =>
   t.$(sel).evaluate(
     (b) =>
@@ -58,9 +58,9 @@ export default [
   {
     slug: "skeleton",
     tests: {
-      "조회 실패 — 다시 시도로 다시 조회 · 연달아 세 번째부터 쉼 2 · 4초 · 쉬는 동안 누름 0 · 폭 그대로(W2 D2 71)":
+      "조회 실패 — 다시 시도로 다시 조회 · 연달아 세 번째부터 쉼 2 · 4초 · 쉬는 동안 누름 0 · 너비 그대로(W2 D2 71)":
         async (t) => {
-          // 견본의 0.8초 조회 · 쉬는 시간을 시험이 옮긴다 — 심기만 한 시계는 실제 시간을 따라 흘러 「쉬는 동안」이 부하에서 끝난다(t.openHeld · check:test-waits ⑬)
+          // 데모의 0.8초 조회 · 쉬는 시간을 테스트가 옮긴다 — 심기만 한 시계는 실제 시간을 따라 흘러 「쉬는 동안」이 부하에서 끝난다(t.openHeld · check:test-waits ⑬)
           await t.openHeld()
           await t.$("@to-fail").click()
           await t.$(RETRY).waitFor()
@@ -88,7 +88,7 @@ export default [
             ),
             "읽는 이름"
           )
-          t.eq((await t.rect(RETRY)).w, w, "쉬는 동안 폭")
+          t.eq((await t.rect(RETRY)).w, w, "쉬는 동안 너비")
           await t.$(RETRY).click({ force: true })
           await t.tick(500)
           t.eq(await t.$("@tries").textContent(), "3", "쉬는 동안 누름 0")
@@ -107,7 +107,7 @@ export default [
             "다시 처음부터"
           )
         },
-      "조회 실패의 다시 시도 — 누른 동안 글 · 화살표 그대로 · 화살표만 돎 · 가운데 도는 표시 0 · 화살표 자리 start · end(W2 D2 71)":
+      "조회 실패의 다시 시도 — 누른 동안 글 · 화살표 그대로 · 화살표만 돎 · 가운데 스피너 0 · 화살표 자리 start · end(W2 D2 71)":
         async (t) => {
           await t.open()
           for (const [phase, side] of [
@@ -137,7 +137,7 @@ export default [
             )
           }
         },
-      "모양 — 줄 높이 --b-lh · 모서리 4 · 바탕 default · 네모 · 원": async (
+      "모양 — 줄 높이 --b-lh · radius 4 · 바탕 default · 네모 · 원": async (
         t
       ) => {
         for (const [density, lh] of [
@@ -147,14 +147,14 @@ export default [
         ]) {
           await t.open({ theme: "web", density })
           t.eq((await t.rect("@line")).h, lh, `${density} 줄 높이`)
-          t.eq(await t.css("@line", "border-radius"), "4px", "모서리")
+          t.eq(await t.css("@line", "border-radius"), "4px", "radius")
           t.eq(
             await t.css("@line", "background-color"),
             await t.token("@line", "default"),
             "바탕"
           )
           const line = await t.rect("@line")
-          t.eq(line.w, 360, "폭 100%")
+          t.eq(line.w, 360, "너비 100%")
           t.near((await t.rect("@half")).w, 144, 0.6, "40%")
           const box = await t.rect("@box")
           t.eq([box.w, box.h], [120, 80], "네모는 감싼 것이 정함")
@@ -180,10 +180,10 @@ export default [
             )
             t.eq(await t.css(`@l-${n}`, "row-gap"), k, `${density} 사이`)
           }
-          t.eq((await t.rect("@l-1")).w, 360, "한 줄은 온 폭")
+          t.eq((await t.rect("@l-1")).w, 360, "한 줄은 온 너비")
         }
       },
-      "움직임 — 흐림 1 ↔ 0.5 · 1초마다": async (t) => {
+      "모션 — 흐림 1 ↔ 0.5 · 1초마다": async (t) => {
         await t.open()
         t.eq(
           await t.$("@line").evaluate((el) => {
@@ -196,7 +196,7 @@ export default [
             ]
           }),
           ["1s", "alternate", "infinite", "ease-in-out"],
-          "움직임"
+          "모션"
         )
         const seen = await t.page.evaluate(async () => {
           const el = document.querySelector('[data-testid="line"]')
@@ -214,7 +214,7 @@ export default [
         t.near(seen[0], 0.5, 0.05, "가장 흐림")
         t.near(seen[1], 1, 0.05, "가장 짙음")
       },
-      "움직임 줄이기 — 멈춤": Object.assign(
+      "동작 줄이기 — 멈춤": Object.assign(
         async (t) => {
           await t.open()
           t.eq(await t.css("@line", "animation-name"), "none", "멈춤")
@@ -222,7 +222,7 @@ export default [
         },
         { context: { reducedMotion: "reduce" } }
       ),
-      "읽기 — 묶음에 글 하나 · 조각은 장식 · aria-busy · 초점 없음": async (
+      "읽기 — 묶음에 글 하나 · 조각은 장식 · aria-busy · 포커스 없음": async (
         t
       ) => {
         await t.open()
@@ -257,7 +257,7 @@ export default [
             .locator(".kui-skeleton, .kui-skeleton-group")
             .evaluateAll((a) => a.filter((x) => x.tabIndex >= 0).length),
           0,
-          "초점 없음"
+          "포커스 없음"
         )
       },
       "표의 뼈대 줄 — 표 이름과 머리가 남음": async (t) => {
@@ -273,13 +273,13 @@ export default [
           "머리"
         )
       },
-      "글이 오면 움직임 0(세 밀도) · 실패와 0건으로 바뀌면 aria-busy가 풀림":
+      "글이 오면 모션 0(세 밀도) · 실패와 0건으로 바뀌면 aria-busy가 풀림":
         async (t) => {
           for (const density of ["compact", "regular", "roomy"]) {
             await t.open({ density })
             const y = await top(t, "@after")
             await t.$("@to-done").click()
-            t.near(await top(t, "@after"), y, 0.5, `${density} 움직임`)
+            t.near(await top(t, "@after"), y, 0.5, `${density} 모션`)
           }
           await t.$("@to-fail").click()
           t.eq(
@@ -317,7 +317,7 @@ export default [
           t.eq(await t.overflow(), 0, `${w} 넘침`)
         }
       },
-      "강제 색 — 테두리로 보임 · 크기 그대로": Object.assign(
+      "강제 색상 — 테두리로 보임 · 크기 그대로": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()

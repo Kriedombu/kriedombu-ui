@@ -35,7 +35,7 @@
   "stories": [
     {
       "id": "copy-provider--1",
-      "name": "docs/theming.md 토막 3",
+      "name": "docs/theming.md 코드 예 3",
       "snippet": "import { CopyProvider, mergeCopy } from \"kriedombu-ui\"\n\nconst COPY = { copy: { label: \"복사하기\" } }\n\n<CopyProvider copy={COPY}>{children}</CopyProvider>\nconst full = mergeCopy(COPY)"
     },
     {

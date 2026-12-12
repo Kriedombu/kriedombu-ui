@@ -1,4 +1,4 @@
-// 60 StickyBar — 명세 50의 시험 줄 · UC-60
+// 60 StickyBar — 명세 50의 테스트 줄 · UC-60
 import { openAxe } from "../open-axe.mjs"
 import { focusIs, gone, num, openBy, shown } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -21,21 +21,21 @@ const bottomH = (t) =>
       document.documentElement.style.getPropertyValue("--kui-bottom-h") || "0"
     )
   )
-/** 초점이 막대 안의 어느 줄 · 조각인가 */
+/** 포커스가 막대 안의 어느 줄 · 조각인가 */
 const inBar = (t) =>
   t.page.evaluate(() => {
     const a = document.activeElement
     return `${a?.closest('[data-slot="sticky-bar-item"]')?.dataset.testid ?? ""}/${a?.dataset.slot ?? ""}`
   })
-/** 펼침 · 접음 · 폭 바꿈 뒤 막대가 멈출 때까지 — 접는 칸의 움직임이 끝나고 막대 상자가 그림 틀 둘 동안 같을 때(시각을 세지 않는다) */
+/** 펼침 · 접음 · 너비 바꿈 뒤 막대가 멈출 때까지 — 접는 칸의 모션이 끝나고 막대 상자가 그림 템플릿 둘 동안 같을 때(시각을 세지 않는다) */
 const steady = async (t) => {
   await t.still(FOLD)
   await t.still(BAR)
 }
-/** 수량 칸(16)의 입력 · 늘림 단추 */
+/** 수량 칸(16)의 입력 · 늘림 버튼 */
 const qty = (id) => `[data-testid="${id}"] input:not([type="hidden"])`
 const qtyMore = (id) => `[data-testid="${id}"] button[slot="increment"]`
-/** 초점이 그 수량 칸의 입력인가 */
+/** 포커스가 그 수량 칸의 입력인가 */
 const qtyFocused = async (t, id, what) => {
   let got = ""
   for (let i = 0; i < 50; i++) {
@@ -146,14 +146,14 @@ export default [
             t.near((await t.rect(BAR)).h, h0, 0.6, `${d} 같은 높이`)
           }
         },
-      "키보드 초점이 막대에 가리면 올림 · 막대 위에 온전히 보임(UC-60-03)":
+      "키보드 포커스가 막대에 가리면 올림 · 막대 위에 온전히 보임(UC-60-03)":
         async (t) => {
           await t.page.setViewportSize({ width: 1280, height: 700 })
           await t.open()
           await t.$(qty("q0")).focus()
           for (let i = 0; i < 24; i++) {
             await t.page.keyboard.press("Tab")
-            // 브라우저의 초점 스크롤 · 막대 위로 올림(page-vars — 초점 다음 그림 틀)이 끝난 뒤의 자리
+            // 브라우저의 포커스 스크롤 · 막대 위로 올림(page-vars — 포커스 다음 그림 템플릿)이 끝난 뒤의 자리
             await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const a = document.activeElement
@@ -187,15 +187,15 @@ export default [
           t.ok(r.bottom > bar.y && r.y < bar.y, "반쯤 가림")
           await t.page.touchscreen.tap(r.x + 10, r.y + 6)
           await t.wait(300)
-          await qtyFocused(t, "q5", "초점")
+          await qtyFocused(t, "q5", "포커스")
           t.eq(await t.page.evaluate(() => scrollY), y, "그대로")
         },
         { context: { hasTouch: true, viewport: { width: 400, height: 700 } } }
       ),
-      "줄 제거 — 다음(없으면 앞) 줄의 같은 단추 · 마지막이면 막대 밖 마지막 칸(UC-60-05)":
+      "줄 제거 — 다음(없으면 앞) 줄의 같은 버튼 · 마지막이면 막대 밖 마지막 칸(UC-60-05)":
         async (t) => {
           await t.open()
-          // 수량 칸 안의 단추(늘림)에서 나왔으면 그 칸의 입력으로 돌아온다
+          // 수량 칸 안의 버튼(늘림)에서 나왔으면 그 칸의 입력으로 돌아온다
           await t.$(qtyMore("q3")).focus()
           const rm = (id) =>
             t.page.locator(`${item(id)} [data-slot="sticky-bar-remove"]`)
@@ -263,16 +263,16 @@ export default [
           await shown(t, "confirm-dialog")
           await t.$('[data-slot="confirm-cancel"]').click()
           await gone(t, "confirm-dialog")
-          await focusIs(t, "sticky-bar-clear", "닫기면 연 단추")
+          await focusIs(t, "sticky-bar-clear", "닫기면 연 버튼")
           await t.$(C).click()
           await shown(t, "confirm-dialog")
           await t.$('[data-slot="confirm-action"]').click()
           await gone(t, "confirm-dialog")
           await qtyFocused(t, "q2", "비우면 막대 밖 칸")
         },
-      "처리 중 — 한 번 · 누른 것만 처리 중 · 다른 단추 비활성 · 폭 그대로(UC-60-07)":
+      "처리 중 — 한 번 · 누른 것만 처리 중 · 다른 버튼 비활성 · 너비 그대로(UC-60-07)":
         async (t) => {
-          // 견본의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.08초 앞 · 0.78초 뒤가 어긋난다)
+          // 데모의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.08초 앞 · 0.78초 뒤가 어긋난다)
           await t.openHeld()
           const a = await t.rect("@cart")
           const q = await t.rect("@quote")
@@ -285,11 +285,11 @@ export default [
             "처리 중"
           )
           t.eq(await t.css("@quote", "opacity"), "1", "흐리지 않음")
-          t.eq(await t.$("@cart").isDisabled(), true, "다른 단추")
+          t.eq(await t.$("@cart").isDisabled(), true, "다른 버튼")
           t.eq(
             [(await t.rect("@cart")).w, (await t.rect("@quote")).w],
             [a.w, q.w],
-            "폭"
+            "너비"
           )
           await t.tick(700)
           await t.page
@@ -317,7 +317,7 @@ export default [
           "두 번 읽지 않음"
         )
       },
-      "−/+ 이름 · 최소면 까닭이 이름에 · 눌러도 그대로 · 초점을 받음(UC-60-09)":
+      "−/+ 이름 · 최소면 이유가 이름에 · 눌러도 그대로 · 포커스를 받음(UC-60-09)":
         async (t) => {
           await t.open()
           const less = (id) => `${item(id)} [data-slot="sticky-bar-less"]`
@@ -336,7 +336,7 @@ export default [
           t.eq(
             await name(less("box")),
             "『택배박스 2호』 선택한 수량 줄이기 — 최소 주문 수량 2묶음이라 더 줄일 수 없습니다",
-            "까닭"
+            "이유"
           )
           t.eq(
             await t.$(less("box")).getAttribute("aria-disabled"),
@@ -345,7 +345,7 @@ export default [
           )
           t.eq(await t.css(less("box"), "opacity"), "0.5", "0.5")
           await t.$(less("box")).focus()
-          t.eq(await inBar(t), "item-box/sticky-bar-less", "초점")
+          t.eq(await inBar(t), "item-box/sticky-bar-less", "포커스")
           await t.page.keyboard.press("Enter")
           await t.$(less("box")).click({ force: true })
           t.ok(/2묶음/.test(await t.$(item("box")).innerText()), "그대로")
@@ -353,11 +353,15 @@ export default [
           t.ok(/3묶음/.test(await t.$(item("box")).innerText()), "늘림")
           await t.$(less("box")).click()
           t.ok(/2묶음/.test(await t.$(item("box")).innerText()), "줄임")
-          t.eq(await inBar(t), "item-box/sticky-bar-less", "막혀도 초점 그대로")
+          t.eq(
+            await inBar(t),
+            "item-box/sticky-bar-less",
+            "막혀도 포커스 그대로"
+          )
           const n = `${item("box")} [data-slot="sticky-bar-name"]`
           t.eq(await t.$(n).getAttribute("title"), null, "title 없음(05 30-1)")
         },
-      "긴 이름 · 열 자리 금액 · 1 · 99 · 100 — 360 · 320 넘침 0 · 목록 안 스크롤 · 잘리면 풍선(UC-60-10)":
+      "긴 이름 · 열 자리 금액 · 1 · 99 · 100 — 360 · 320 넘침 0 · 목록 안 스크롤 · 잘리면 툴팁(UC-60-10)":
         async (t) => {
           for (const [w, d] of [
             [360, "compact"],
@@ -380,7 +384,8 @@ export default [
                 t.near(l.h, Math.min(240, 700 * 0.35), 1, `${at} 목록 높이`)
               const q = await t.rect("@quote")
               const c = await t.rect("@cart")
-              if (d === "compact") t.near(q.w, c.w, 0.6, `${at} 두 칸 같은 폭`)
+              if (d === "compact")
+                t.near(q.w, c.w, 0.6, `${at} 두 칸 같은 너비`)
             }
           await t.page.setViewportSize({ width: 360, height: 700 })
           await t.open({ many: 2 })
@@ -390,7 +395,7 @@ export default [
             "한 줄 말줄임"
           )
           t.eq(await t.css(N, "text-overflow"), "ellipsis", "말줄임")
-          // 웹킷은 Tab이 링크를 건너뛴다 — 글쇠를 한 번 누른 뒤 초점을 준다(focus-visible)
+          // 웹킷은 Tab이 링크를 건너뛴다 — 키를 한 번 누른 뒤 포커스를 준다(focus-visible)
           await t.page.keyboard.press("Shift")
           await t.$(N).focus()
           await t.page.locator('[role="tooltip"]').waitFor()
@@ -398,7 +403,7 @@ export default [
             /온누리농산물/.test(
               await t.page.locator('[role="tooltip"]').innerText()
             ),
-            "풍선 전체 글"
+            "툴팁 전체 글"
           )
         },
       "−/+ 높이는 --c-h − 4 · 눌리는 자리 24(UC-60-10)": async (t) => {
@@ -427,7 +432,7 @@ export default [
           "두 칸"
         )
       },
-      "저장 막대 — 0이면 없음 · 1 · 100 · 나타날 때 한 번 읽음 · 테두리와 모서리(UC-60-11 · 05 50-8)":
+      "저장 막대 — 0이면 없음 · 1 · 100 · 나타날 때 한 번 읽음 · 테두리와 radius(UC-60-11 · 05 50-8)":
         async (t) => {
           await t.open({ bar: "save", radius: "base", density: "compact" })
           const B = '[data-testid="save"]'
@@ -447,11 +452,11 @@ export default [
             await t.token(B, "border"),
             "테두리"
           )
-          t.eq(await t.css(B, "border-top-left-radius"), "8px", "모서리")
+          t.eq(await t.css(B, "border-top-left-radius"), "8px", "radius")
           t.eq(
             await t.page.locator(`${B} button`).allInnerTexts(),
             ["취소", "저장"],
-            "단추 둘"
+            "버튼 둘"
           )
           t.ok(
             (await floatH(t)) >= (await t.rect(B)).h,
@@ -505,7 +510,9 @@ export default [
             "마지막 내용이 안 가림"
           )
         },
-      "틀 안 sticky — 틀에 높이 · 가린 단추를 올림(UC-60-12)": async (t) => {
+      "템플릿 안 sticky — 템플릿에 높이 · 가린 버튼을 올림(UC-60-12)": async (
+        t
+      ) => {
         await t.open({ bar: "none" })
         const F = '[data-testid="frame"]'
         const B = '[data-testid="framed"]'
@@ -517,15 +524,15 @@ export default [
             ),
           (await t.rect(B)).h,
           1.1,
-          "틀에 적음"
+          "템플릿에 적음"
         )
         t.eq(await floatH(t), 0, "문서에는 안 적음")
         await t.$(F).focus()
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         for (let i = 0; i < 11; i++) {
           await t.page.keyboard.press("Tab")
-          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           const bottom = await t.page.evaluate(
             () => document.activeElement.getBoundingClientRect().bottom
@@ -533,7 +540,7 @@ export default [
           t.ok(bottom <= (await t.rect(B)).y + 0.5, `${i}`)
         }
       },
-      "화면 글쇠판이 올라오면 그 위로 · 내려가면 돌아옴 · 핀치는 세지 않음":
+      "화면 키판이 올라오면 그 위로 · 내려가면 돌아옴 · 핀치는 세지 않음":
         async (t) => {
           await t.page.setViewportSize({ width: 360, height: 800 })
           await t.open()
@@ -555,7 +562,7 @@ export default [
             )
           await vv(500)
           await t.wait(100)
-          t.near((await t.rect(BAR)).bottom, 500, 1, "글쇠판 위")
+          t.near((await t.rect(BAR)).bottom, 500, 1, "키판 위")
           t.ok((await floatH(t)) >= 300, "올라간 만큼 더 비움")
           await vv(400, 2)
           await t.wait(100)
@@ -584,7 +591,7 @@ export default [
         })
         t.eq(has, true, "env(safe-area-inset-bottom)")
       },
-      "움직임 줄이기 — 바로 바뀜(UC-60-13)": async (t) => {
+      "동작 줄이기 — 바로 바뀜(UC-60-13)": async (t) => {
         await t.open()
         t.ok(/0\.2s/.test(await t.css(FOLD, "transition-duration")), "200ms")
         await t.page.emulateMedia({ reducedMotion: "reduce" })
@@ -592,7 +599,7 @@ export default [
         await t.wait(30)
         t.near((await t.rect(FOLD)).h, 0, 0.5, "바로")
       },
-      "조절됨 — 접힌 채 시작": async (t) => {
+      "제어됨 — 접힌 채 시작": async (t) => {
         await t.open({ bar: "none" })
         const T = '[data-testid="folded"] [data-slot="sticky-bar-toggle"]'
         t.eq(await t.$(T).getAttribute("aria-expanded"), "false", "접힘")
@@ -636,7 +643,7 @@ export default [
     },
   },
   {
-    // 화면 높이 틀 옆 아래 고정 막대(결정 161 G14) — 셸 틀 견본의 아래 막대 사례(?bottom=)
+    // 화면 높이 템플릿 옆 아래 고정 막대(결정 161 G14) — 셸 템플릿 데모의 아래 막대 사례(?bottom=)
     slug: "sticky-bar",
     path: "/frame-demo/plain-frame",
     tests: {
@@ -655,7 +662,7 @@ export default [
           t.ok(m.room <= 0.5, `헛 스크롤 ${m.room}px`)
           t.ok(
             m.grid <= (await t.rect(BAR)).y + 0.5,
-            "화면 높이 틀 아래 끝이 막대 위"
+            "화면 높이 템플릿 아래 끝이 막대 위"
           )
         },
       "앱 막대 + 저장 막대 — 쌓아 올림 · 몫은 합 · 헛 스크롤 없음(G14-2)":

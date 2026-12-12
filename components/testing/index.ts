@@ -1,35 +1,35 @@
-// kriedombu-ui/testing — 렌더 검사 도우미(액션플랜 D10 ②). 앱의 Playwright 시험 · `kriedombu-ui render`가 그린 쪽(DOM)에서 잰다.
-// 정적 린트가 못 보는 것(부품 경계를 넘는 겹침 · 쪽 전체의 수)을 본다 — 보고서 「에이전트 화면 조립 안정화」 「지키게 하는 장치」:
-//   ① 표면 안 표면 0 — 부품이 내는 data-slot으로(`[data-slot=panel] [data-slot=panel]` 꼴 · 공개 사례가 없어 직접 만듦 — 보고서 추론) + 계산 스타일로 본 손 카드
-//   ② 주 동작 수 상한 — NVIDIA Elements no-excessive-primary-actions(쪽마다 2) · 열린 대화 창은 따로 센다
-//   ③ 모서리 값 하나 — 표면(kui 표면 · 손 카드)의 계산된 모서리 값이 한 가지
+// kriedombu-ui/testing — 렌더 검사 도우미(액션플랜 D10 ②). 앱의 Playwright 테스트 · `kriedombu-ui render`가 그린 쪽(DOM)에서 잰다.
+// 정적 린트가 못 보는 것(컴포넌트 경계를 넘는 겹침 · 쪽 전체의 수)을 본다 — 보고서 「에이전트 화면 컴포지션 안정화」 「지키게 하는 장치」:
+//   ① 서피스 안 서피스 0 — 컴포넌트가 내는 data-slot으로(`[data-slot=panel] [data-slot=panel]` 꼴 · 공개 사례가 없어 직접 만듦 — 보고서 추론) + 계산 스타일로 본 직접 만든 카드
+//   ② 주요 액션 수 상한 — NVIDIA Elements no-excessive-primary-actions(쪽마다 2) · 열린 대화 창은 따로 센다
+//   ③ radius 값 하나 — 서피스(kui 서피스 · 직접 만든 카드)의 계산된 radius 값이 한 가지
 //   ④ 글꼴 — Pretendard가 실제로 불러와졌는가(document.fonts) · body 글꼴의 첫 이름이 그것인가(사용자 2026-12-03)
-//   ⑤ 자리 — 조립 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain(D10 ⑤): 틀이 놓일 셸 · 틀 안의 틀 0
+//   ⑤ 자리 — 컴포지션 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain(D10 ⑤): 템플릿이 놓일 셸 · 템플릿 안의 템플릿 0
 //   ⑥ 상위 이동 하나 — 보이는 현재 위치(breadcrumb)와 머리 상위 링크(page-parent)가 한 쪽에 함께 있으면 위반(규칙 4.7 · 결정 147 ·
-//      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 틀 앱 바의 뒤로(document-back)는 셈하지 않는다(작업 화면의 따로 된 이동)
-//   ⑦ 행동 줄 아이콘 — 머리 행동 자리(page-actions) 한 줄에서 글 앞 아이콘이 있는 단추와 없는 단추를 섞지 않음(결정 161 G3-2 ·
+//      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 템플릿 앱 바의 뒤로(document-back)는 셈하지 않는다(작업 화면의 따로 된 이동)
+//   ⑦ 액션 바 아이콘 — 머리 액션 자리(page-actions) 한 줄에서 글 앞 아이콘이 있는 버튼과 없는 버튼을 섞지 않음(결정 161 G3-2 ·
 //      Carbon Button 「showing an icon for each button in a button group or showing no icons」). 「더보기」(page-more — 글 + 꺾쇠)는 셈하지 않는다
-//   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 그림 틀 비율(data-ratio)이 한 가지(기초 5
-//      「사진 비율은 한 화면에서 하나」 · docs/기초-나머지.md 5 · 결정 161 ④). 형은 격자 하나 = 비율 하나(G10 CardGrid photoRatio)까지만 지킨다 —
-//      격자가 둘이거나 격자 밖 카드(ratio)가 섞이면 여기서 잰다. 가로 꼴(줄 썸네일)은 그림 틀을 비율로 고르지 않아 셈하지 않는다
-//   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 그림 틀(Photo 뿌리 data-slot="photo" · 사진 관리 칸 data-photo)의 폭 또는 높이가 1px 아래(빈틈 F9 ·
-//      웹 d-l1 상세: 세로 flex 판 안 `mx-auto max-w-36` 감쌈이 교차축 auto 여백이라 내용 폭 0으로 줄고, 제 폭이 없는 비율 틀이 0×0 → 빈 막대) ·
-//      크기 0인 칸 — 보이는 크기 봉쇄 칸(계산된 container-type이 inline-size · size — Panel 등 부품 뿌리)에 글이나 자식이 있는데 내용 상자 폭(size면
-//      높이도)이 1px 아래(빈틈 F15 · 웹 d-l3 신청 칸: 크기 봉쇄는 제 내용으로 폭을 정하지 않아 — CSS Containment 3 「size containment」 — 내용 폭
-//      감쌈(self-start · items-start · w-fit) 안에서 여백만 남고 글이 한 자씩 세로로 섬). 그림 틀 · 이미 걸린 칸 안쪽은 다시 세지 않는다
-//   ⑩ 잘린 글 — 글이 보이다 만다: 글 줄이 잘라 내는(overflow hidden · clip) 조상 상자에 걸쳐 일부만 보이면 위반(빈틈 F13 · 웹 /kit/placeholder 16:9
-//      표지 글이 그림 틀 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 잰다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
-//      문턱 1px. 스크롤 칸(overflow auto · scroll — 그 축은 내려 보면 보임) · position: fixed 바깥 · 화면 읽기 전용 숨김(clip · clip-path · 1px 상자)은
+//   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 그림 템플릿 비율(data-ratio)이 한 가지(기초 5
+//      「사진 비율은 한 화면에서 하나」 · docs/기초-나머지.md 5 · 결정 161 ④). 형은 그리드 하나 = 비율 하나(G10 CardGrid photoRatio)까지만 지킨다 —
+//      그리드가 둘이거나 그리드 밖 카드(ratio)가 섞이면 여기서 잰다. 가로 꼴(줄 썸네일)은 그림 템플릿을 비율로 고르지 않아 셈하지 않는다
+//   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 그림 템플릿(Photo 루트 data-slot="photo" · 사진 관리 칸 data-photo)의 너비 또는 높이가 1px 아래(누락 기능 F9 ·
+//      웹 d-l1 상세: 세로 flex 판 안 `mx-auto max-w-36` 래퍼가 교차축 auto 여백이라 내용 너비 0으로 줄고, 제 너비가 없는 비율 템플릿이 0×0 → 빈 막대) ·
+//      크기 0인 칸 — 보이는 크기 컨테인먼트 칸(계산된 container-type이 inline-size · size — Panel 등 컴포넌트 루트)에 글이나 자식이 있는데 내용 상자 너비(size면
+//      높이도)이 1px 아래(누락 기능 F15 · 웹 d-l3 신청 칸: 크기 컨테인먼트는 제 내용으로 너비를 정하지 않아 — CSS Containment 3 「size containment」 — 내용 너비
+//      래퍼(self-start · items-start · w-fit) 안에서 여백만 남고 글이 한 자씩 세로로 섬). 그림 템플릿 · 이미 걸린 칸 안쪽은 다시 세지 않는다
+//   ⑩ 잘린 글 — 글이 보이다 만다: 글 줄이 잘라 내는(overflow hidden · clip) 조상 상자에 걸쳐 일부만 보이면 위반(누락 기능 F13 · 웹 /kit/placeholder 16:9
+//      표지 글이 그림 템플릿 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 잰다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
+//      임계값 1px. 스크롤 칸(overflow auto · scroll — 그 축은 내려 보면 보임) · position: fixed 바깥 · 화면 읽기 전용 숨김(clip · clip-path · 1px 상자)은
 //      재지 않는다. 말줄임(text-overflow: ellipsis · -webkit-line-clamp)으로 접힌 요소는 그 상자 안의 접힘이라 그 요소의 내용 상자를 조상에 대고 잰다.
-//      줄이 모두 가려진 것(넘김 칸 밖 장 · 닫힌 접힘)은 보이지 않는 것으로 셈하지 않는다 — 주 동작 ②의 clippedOut과 같은 판단(Playwright 공개 자료에
+//      줄이 모두 가려진 것(넘김 칸 밖 장 · 닫힌 접힘)은 보이지 않는 것으로 셈하지 않는다 — 주요 액션 ②의 clippedOut과 같은 판단(Playwright 공개 자료에
 //      「잘린 글」 단언이 없어 직접 만듦 — Range.getClientRects로 줄 상자를 잼)
-// transform(빈틈 F14) — transform은 레이아웃을 바꾸지 않고 그림만 옮긴다(CSS Transforms 1 §3 「does not affect the flow」). getBoundingClientRect ·
+// transform(누락 기능 F14) — transform은 레이아웃을 바꾸지 않고 그림만 옮긴다(CSS Transforms 1 §3 「does not affect the flow」). getBoundingClientRect ·
 //   Range.getClientRects는 조상의 transform을 얹은 화면 좌표(기울면 축 맞춘 큰 상자)이고 offset* 계열은 transform을 뺀 레이아웃 값이다(CSSOM View).
 //   그래서 잴 동안 쪽의 transform(transform · translate · rotate · scale)을 모두 끄고(인라인 !important · transition none — 끝나면 그대로 되돌림)
-//   상자 좌표를 레이아웃 좌표로 잰다: 크기(①의 알약 · ⑨)는 그대로, 잘라 냄(② 잘린 단추 · ⑩)은 자르는 상자의 좌표계에서 — 글(단추)과 자르는 상자
+//   상자 좌표를 레이아웃 좌표로 잰다: 크기(①의 필 · ⑨)는 그대로, 잘라 냄(② 잘린 버튼 · ⑩)은 자르는 상자의 좌표계에서 — 글(버튼)과 자르는 상자
 //   사이(자르는 상자는 빼고)의 transform만 행렬로 다시 얹는다(CSS Transforms 2 §6 순서 — origin → translate → rotate → scale → transform → −origin).
 //   자르는 상자 자신이나 그 위의 transform은 글과 상자를 함께 옮기므로 잘림을 바꾸지 않는다 — 기운 표지 안 글은 통과, 기운 상자 안 진짜 넘친 글은 위반
-// 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
+// 서피스 · 자리 이름 · 자리 규칙은 린트 · 컴포지션 측정 스크립트 · 컴포넌트 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.ts"
 import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
 
@@ -40,9 +40,9 @@ export type EvaluatePage = {
 }
 
 export type RenderCheckOptions = {
-  /** 쪽(또는 열린 대화 창 하나)마다 주 동작 상한 — 기본 2(NVIDIA no-excessive-primary-actions) */
+  /** 쪽(또는 열린 대화 창 하나)마다 주요 액션 상한 — 기본 2(NVIDIA no-excessive-primary-actions) */
   maxPrimary?: number
-  /** 일부러 겹치는 표면 짝 「바깥 › 안쪽」(자리 이름 · 손 카드는 「손(div)」) */
+  /** 일부러 겹치는 서피스 짝 「바깥 › 안쪽」(자리 이름 · 직접 만든 카드는 「손(div)」) */
   allowNested?: readonly string[]
   /** 글꼴 이름 꼴(대소문자 무시) — 기본 "pretendard". false면 글꼴은 재지 않는다 */
   font?: string | false
@@ -51,25 +51,25 @@ export type RenderCheckOptions = {
 export type RenderReport = {
   /** 고칠 것(빈 배열이면 통과) */
   violations: string[]
-  /** 잰 표면 수(kui 표면 · 손 카드) */
+  /** 잰 서피스 수(kui 서피스 · 직접 만든 카드) */
   surfaces: number
-  /** 겹친 표면 「바깥 › 안쪽」 */
+  /** 겹친 서피스 「바깥 › 안쪽」 */
   nested: string[]
-  /** 주 동작 수 — 쪽 · 열린 대화 창마다 */
+  /** 주요 액션 수 — 쪽 · 열린 대화 창마다 */
   primary: { where: string; count: number }[]
-  /** 표면의 모서리 값(px) → 예 하나 */
+  /** 서피스의 radius 값(px) → 예 하나 */
   radii: Record<string, string>
   /** 불러온 글꼴 이름 · body 글꼴 첫 이름 */
   font: { loaded: string[]; body: string } | null
-  /** 자리 규칙을 어긴 곳 「부품 — 까닭」 */
+  /** 자리 규칙을 어긴 곳 「컴포넌트 — 이유」 */
   placement: string[]
   /** 보이는 상위 이동 — 현재 위치(breadcrumb) 수 · 머리 상위 링크(page-parent) 수 */
   upward: { breadcrumb: number; parent: number }
-  /** 보이는 세로 상품 카드의 그림 틀 비율 → 카드 수 */
+  /** 보이는 세로 상품 카드의 그림 템플릿 비율 → 카드 수 */
   photoRatios: Record<string, number>
-  /** 보이는데 크기가 0인 그림 틀 「자리 이름 폭×높이」 */
+  /** 보이는데 크기가 0인 그림 템플릿 「자리 이름 너비×높이」 */
   zeroPhotos: string[]
-  /** 보이는데 내용 폭(size 봉쇄면 높이도)이 0인 크기 봉쇄 칸 「자리 이름 — 내용 폭 n」(빈틈 F15) */
+  /** 보이는데 내용 너비(size 봉쇄면 높이도)가 0인 크기 컨테인먼트 칸 「자리 이름 — 내용 너비 n」(누락 기능 F15) */
   zeroBoxes: string[]
   /** 잘린 글 「“글 앞머리” 요소 — 잘린 쪽」 */
   clippedText: string[]
@@ -95,7 +95,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
   const slotSurface = new Set(Object.values(arg.surfaces))
   const px = (v: string) => parseFloat(v) || 0
 
-  // ── transform 끄기(빈틈 F14 — 머리 주석) ──
+  // ── transform 끄기(누락 기능 F14 — 머리 주석) ──
   type Tf = { m: DOMMatrix; ox: number; oy: number; style: string | null }
   const tfs = new Map<HTMLElement | SVGElement, Tf>()
   /** 괄호 밖 빈칸으로 나눔 — 계산 값 「calc(-50% + 4px) 0px」 */
@@ -182,8 +182,8 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       if (tfs.has(x as HTMLElement)) out.push(x)
     return out
   }
-  /** 레이아웃 상자를 자르는 상자 frame의 좌표계로 — 둘 사이(frame은 빼고)의 transform을 안쪽부터 얹은 네 모서리의 축 맞춘 상자.
-   *  네 모서리가 모두 frame 안이면 기운 상자도 안이다(볼록) — 넘침 판정은 그대로 맞다 */
+  /** 레이아웃 상자를 자르는 상자 frame의 좌표계로 — 둘 사이(frame은 빼고)의 transform을 안쪽부터 얹은 네 radius의 축 맞춘 상자.
+   *  네 radius가 모두 frame 안이면 기운 상자도 안이다(볼록) — 넘침 판정은 그대로 맞다 */
   const toFrame = <B extends { l: number; t: number; r: number; b: number }>(
     box: B,
     chain: Element[],
@@ -221,8 +221,8 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     const shown = (el: Element) =>
       el.getClientRects().length > 0 &&
       getComputedStyle(el).visibility !== "hidden"
-    /** 상자를 그리는가 — 보이는 테두리 · 그림자 · 배경 중 하나. 표면 이름의 부품이라도 상자를 그리지 않는 감싸개(filter-panel · list-panel ·
-     *  choice-card 묶음 · stat-tiles 격자)는 표면이 아니다 — 상자는 안쪽 칸이 그린다(샘플 화면 대조 2026-12-03) */
+    /** 상자를 그리는가 — 보이는 테두리 · 그림자 · 배경 중 하나. 서피스 이름의 컴포넌트이라도 상자를 그리지 않는 래퍼(filter-panel · list-panel ·
+     *  choice-card 묶음 · stat-tiles 그리드)는 서피스가 아니다 — 상자는 안쪽 칸이 그린다(샘플 화면 대조 2026-12-03) */
     const drawsBox = (cs: CSSStyleDeclaration) =>
       (["top", "right", "bottom", "left"] as const).some(
         (s) =>
@@ -246,8 +246,8 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     const CONTROL_ROLES =
       "[role=button],[role=switch],[role=checkbox],[role=radio],[role=tab],[role=option],[role=combobox],[role=slider],[role=textbox],[role=spinbutton]"
-    /** 손 카드 · 알약 — 자리 이름이 없는 요소가 둥근 모서리 + (테두리 또는 그림자) + 안쪽 여백. 표면이 아닌 kui 부품 안쪽은 부품의 것이라 뺀다 */
-    const handSurface = (el: Element): "카드" | "알약" | null => {
+    /** 직접 만든 카드 · 필 — 자리 이름이 없는 요소가 둥근 radius + (테두리 또는 그림자) + 안쪽 여백. 서피스가 아닌 kui 컴포넌트 안쪽은 컴포넌트의 것이라 뺀다 */
+    const handSurface = (el: Element): "카드" | "필" | null => {
       if (el.hasAttribute("data-slot")) return null
       if (arg.controls.includes(el.localName) || el.matches(CONTROL_ROLES))
         return null
@@ -269,7 +269,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       if (!pad || !border) return null
       const owner = el.parentElement?.closest("[data-slot]")
       if (owner && !kuiSurface(owner)) return null
-      return r >= el.getBoundingClientRect().height / 2 - 0.5 ? "알약" : "카드"
+      return r >= el.getBoundingClientRect().height / 2 - 0.5 ? "필" : "카드"
     }
     const label = (el: Element) =>
       kuiSurface(el) ? el.getAttribute("data-slot")! : `손(${el.localName})`
@@ -290,7 +290,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (nested.length)
       violations.push(
-        `표면 안 표면 ${nested.length} — ${[...new Set(nested)].join(" · ")}. 안쪽을 평평한 배치(Stack · Row · DetailList)로 바꾸거나 바깥 표면을 걷습니다`
+        `서피스 안 서피스 ${nested.length} — ${[...new Set(nested)].join(" · ")}. 안쪽을 플랫 배치(Stack · Row · DetailList)로 바꾸거나 바깥 서피스를 제거합니다`
       )
 
     const radii: Record<string, string> = {}
@@ -300,21 +300,21 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (Object.keys(radii).length > 1)
       violations.push(
-        `표면 모서리 값 ${Object.keys(radii).length}가지 — ${Object.entries(
+        `서피스 radius 값 ${Object.keys(radii).length}가지 — ${Object.entries(
           radii
         )
           .map(([r, w]) => `${r}(${w})`)
           .join(
             " · "
-          )}. 손 카드를 kui 표면 부품으로 바꾸면 모서리는 시스템(data-radius) 하나가 됩니다`
+          )}. 직접 만든 카드를 kui 서피스 컴포넌트로 바꾸면 radius는 시스템(data-radius) 하나가 됩니다`
       )
 
     // kui Button은 꼴과 상관없이 HeroUI 클래스 button--primary를 단다 — data-variant가 있으면 그것만 본다(샘플 화면 대조 2026-12-03).
-    // 클래스는 data-variant가 없는 단추(HeroUI를 바로 쓴 것)에만
-    // 잘려 안 보이는 단추는 세지 않는다 — overflow가 visible이 아닌 조상(스크롤 칸 · 잘라 냄)의 보이는 상자와 겹치는 곳이 1px 아래면 안 보임.
+    // 클래스는 data-variant가 없는 버튼(HeroUI를 바로 쓴 것)에만
+    // 잘려 안 보이는 버튼은 세지 않는다 — overflow가 visible이 아닌 조상(스크롤 칸 · 잘라 냄)의 보이는 상자와 겹치는 곳이 1px 아래면 안 보임.
     // 한 장씩 보이는 Rail itemSize="full" 배너는 칸을 모두 DOM에 둔다(D5) — 장마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨(D10 F5 · 웹 /presets/d-l1 · /kit/rail).
     // 문서 스크롤(html · body)은 자르지 않는다(아래로 내리면 보임) · position: fixed는 조상의 잘라 냄을 벗어나므로 거기서 멈춘다
-    // transform이 단추와 자르는 상자 사이에 있으면 그 상자의 좌표계에서 하나씩 댄다(빈틈 F14 — 머리 주석)
+    // transform이 버튼과 자르는 상자 사이에 있으면 그 상자의 좌표계에서 하나씩 댄다(누락 기능 F14 — 머리 주석)
     const clippedOut = (el: Element) => {
       const r = el.getBoundingClientRect()
       let [L, T, R, B] = [r.left, r.top, r.right, r.bottom]
@@ -378,7 +378,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     for (const p of primary)
       if (p.count > arg.maxPrimary)
         violations.push(
-          `주 동작 ${p.count}개(${p.where}) — 한 자리에 ${arg.maxPrimary}개까지. 나머지는 variant="secondary" · "outline" · "ghost"로 낮춥니다`
+          `주요 액션 ${p.count}개(${p.where}) — 한 자리에 ${arg.maxPrimary}개까지. 나머지는 variant="secondary" · "outline" · "ghost"로 낮춥니다`
         )
 
     let font: RenderReport["font"] = null
@@ -440,7 +440,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (placement.length)
       violations.push(
-        `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — docs/templates.md)`
+        `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 템플릿은 앱 레이아웃에 하나, 페이지 템플릿은 화면마다 하나(템플릿 선택 — docs/templates.md)`
       )
 
     // ⑥ 상위 이동 하나 — 현재 위치와 머리 상위 링크가 함께 보이면 둘
@@ -452,7 +452,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
         ...document.querySelectorAll('[data-slot="page-parent"]'),
       ].filter(shown).length,
     }
-    // ⑦ 행동 줄 아이콘 — 보이는 단추마다 첫 자식이 아이콘 칸(kui-button-icon)인지
+    // ⑦ 액션 바 아이콘 — 보이는 버튼마다 첫 자식이 아이콘 칸(kui-button-icon)인지
     const mixed: string[] = []
     for (const row of document.querySelectorAll('[data-slot="page-actions"]')) {
       if (!shown(row)) continue
@@ -472,10 +472,10 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (mixed.length)
       violations.push(
-        `행동 줄 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 줄의 행동은 모두 icon을 주거나 모두 뺍니다(결정 161 G3-2 · 인쇄 그림은 틀이 줄을 따름)`
+        `액션 바 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 줄의 액션은 모두 icon을 주거나 모두 뺍니다(결정 161 G3-2 · 인쇄 그림은 템플릿이 줄을 따름)`
       )
 
-    // ⑧ 상품 사진 비율 하나 — 보이는 세로 상품 카드의 그림 틀 비율(카드가 data-ratio로 냄 — 격자 photoRatio · 카드 ratio · 기본 1:1)
+    // ⑧ 상품 사진 비율 하나 — 보이는 세로 상품 카드의 그림 템플릿 비율(카드가 data-ratio로 냄 — 그리드 photoRatio · 카드 ratio · 기본 1:1)
     const photoRatios: Record<string, number> = {}
     for (const el of document.querySelectorAll(
       '[data-slot="product-card"][data-orientation="vertical"]'
@@ -492,20 +492,20 @@ async function inPage(arg: Arg): Promise<RenderReport> {
           .map(([r, n]) => `${r}(카드 ${n})`)
           .join(
             " · "
-          )}. 한 화면의 상품 사진 비율은 하나입니다(기초 5) — 격자마다 CardGrid photoRatio를 같게, 격자 밖 카드는 ProductCard ratio를 같게 줍니다`
+          )}. 한 화면의 상품 사진 비율은 하나입니다(기초 5) — 그리드마다 CardGrid photoRatio를 같게, 그리드 밖 카드는 ProductCard ratio를 같게 줍니다`
       )
 
     if (upward.breadcrumb && upward.parent)
       violations.push(
-        `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`
+        `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 쿼리는 SetCrumb parentHref · 규칙 4.7)`
       )
-    // ⑨ 크기 0인 그림 — 보이는 그림 틀(체크: display · content-visibility · visibility)의 폭 · 높이
+    // ⑨ 크기 0인 그림 — 보이는 그림 템플릿(체크: display · content-visibility · visibility)의 너비 · 높이
     const seen = (el: Element) =>
       typeof el.checkVisibility === "function"
         ? el.checkVisibility({ visibilityProperty: true })
         : shown(el)
     const zeroPhotos: string[] = []
-    /** 이미 걸린 그림 틀 · 칸 — 그 안쪽은 다시 세지 않는다 */
+    /** 이미 걸린 그림 템플릿 · 칸 — 그 안쪽은 다시 세지 않는다 */
     const zeroAt: Element[] = []
     for (const el of document.querySelectorAll(
       '[data-slot="photo"],[data-photo]'
@@ -522,9 +522,9 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (zeroPhotos.length)
       violations.push(
-        `크기 0인 그림 ${zeroPhotos.length} — ${[...new Set(zeroPhotos)].join(" · ")}. 그림 틀(Photo)은 폭을 감싸는 칸에서 받고 높이는 비율이 정합니다 — 세로 flex 안의 mx-auto 감쌈 · 폭 없는 감쌈은 내용 폭(0)으로 줄어듭니다: 감쌈에 폭을 주거나 Row · Split의 칸에 둡니다(빈틈 F9)`
+        `크기 0인 그림 ${zeroPhotos.length} — ${[...new Set(zeroPhotos)].join(" · ")}. 그림 템플릿(Photo)은 너비를 감싸는 칸에서 받고 높이는 비율이 정합니다 — 세로 flex 안의 mx-auto 래퍼 · 너비 없는 래퍼는 내용 너비(0)로 줄어듭니다: 래퍼에 너비를 주거나 Row · Split의 칸에 둡니다(누락 기능 F9)`
       )
-    // ⑨ 크기 0인 칸 — 크기 봉쇄 칸(container-type inline-size · size)의 내용 상자(테두리 · 안쪽 여백을 뺀 레이아웃 폭 · size면 높이도)
+    // ⑨ 크기 0인 칸 — 크기 컨테인먼트 칸(container-type inline-size · size)의 내용 상자(테두리 · 안쪽 여백을 뺀 레이아웃 너비 · size면 높이도)
     const zeroBoxes: string[] = []
     for (const el of document.body.querySelectorAll("*")) {
       const cs = getComputedStyle(el)
@@ -532,7 +532,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       const inline = /(?:^|\s)inline-size(?:\s|$)/.test(ct)
       const both = /(?:^|\s)size(?:\s|$)/.test(ct)
       if (!inline && !both) continue
-      // 인라인 상자에는 크기 봉쇄가 걸리지 않는다 · contents는 상자가 없다
+      // 인라인 상자에는 크기 컨테인먼트가 걸리지 않는다 · contents는 상자가 없다
       if (/^(?:inline|contents|none)$/.test(cs.display) || !seen(el)) continue
       if (!el.children.length && !el.textContent?.trim()) continue
       if (zeroAt.some((z) => z.contains(el))) continue
@@ -550,7 +550,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
         px(cs.paddingTop) -
         px(cs.paddingBottom)
       const lack = [
-        w < 1 && `내용 폭 ${Math.round(w * 10) / 10}`,
+        w < 1 && `내용 너비 ${Math.round(w * 10) / 10}`,
         both && h < 1 && `내용 높이 ${Math.round(h * 10) / 10}`,
       ].filter(Boolean)
       if (!lack.length) continue
@@ -562,7 +562,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (zeroBoxes.length)
       violations.push(
-        `크기 0인 칸 ${zeroBoxes.length} — ${[...new Set(zeroBoxes)].join(" · ")}. 크기 봉쇄 칸(뿌리가 컨테이너인 부품 — Panel 등)은 제 내용으로 폭을 정하지 않습니다 — 내용 폭에 맞추는 감쌈(self-start · items-start · w-fit · inline-block) 안에 두지 말고, 감쌈을 늘이거나(w-full · 늘임) Row · Split의 칸에 둡니다(빈틈 F15)`
+        `크기 0인 칸 ${zeroBoxes.length} — ${[...new Set(zeroBoxes)].join(" · ")}. 크기 컨테인먼트 칸(루트가 컨테이너인 컴포넌트 — Panel 등)은 제 내용으로 너비를 정하지 않습니다 — 내용 너비에 맞추는 래퍼(self-start · items-start · w-fit · inline-block) 안에 두지 말고, 래퍼를 늘이거나(w-full · 늘임) Row · Split의 칸에 둡니다(누락 기능 F15)`
       )
 
     // ⑩ 잘린 글 — 글 줄 상자(Range.getClientRects)를 잘라 내는 조상들의 보이는 상자와 대어 「일부만 보이는 줄」을 센다
@@ -767,7 +767,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     const clippedText = [...clipped.values()]
     if (clippedText.length)
       violations.push(
-        `잘린 글 ${clippedText.length} — ${clippedText.slice(0, 6).join(" / ")}${clippedText.length > 6 ? ` 외 ${clippedText.length - 6}` : ""}. 글 줄이 잘라 내는 상자(overflow hidden) 밖으로 나가 보이다 맙니다 — 줄 수를 칸에 맞추거나(줄 제한은 그 글 요소에 — 말줄임) 상자가 글을 담게 크기를 풉니다(빈틈 F13)`
+        `잘린 글 ${clippedText.length} — ${clippedText.slice(0, 6).join(" / ")}${clippedText.length > 6 ? ` 외 ${clippedText.length - 6}` : ""}. 글 줄이 잘라 내는 상자(overflow hidden) 밖으로 나가 보이다 맙니다 — 줄 수를 칸에 맞추거나(줄 제한은 그 글 요소에 — 말줄임) 상자가 글을 담게 크기를 풉니다(누락 기능 F13)`
       )
 
     return {

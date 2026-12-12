@@ -1,7 +1,7 @@
 "use client"
 
 // 표 칸의 글 — 39와 함께 내보낸다(명세 30의 39 「함께 내보냄」 · 0.1 · 05 30-1 · 30-6)
-// 원본: 대런 어드민 kit/data-table.tsx:290-344(CellLink · Truncate) · audit-list.tsx:97-117(칸 끝 링크) · 견본 되살림-D .rvd-end
+// 원본: 대런 어드민 kit/data-table.tsx:290-344(CellLink · Truncate) · audit-list.tsx:97-117(칸 끝 링크) · 데모 복원-D .rvd-end
 import type { ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -15,9 +15,9 @@ export type CellLinkProps = DomProps & {
   href: string
   /** 보이는 글 — 한 줄 말줄임(18rem) */
   children: string
-  /** 잘렸을 때 풍선 글(기본 children). title 속성은 쓰지 않는다(05 30-1) */
+  /** 잘렸을 때 툴팁 글(기본 children). title 속성은 쓰지 않는다(05 30-1) */
   title?: string
-  /** 줄마다 같은 글이면 항목 이름을 넣은 접근 이름 */
+  /** 줄마다 같은 글이면 항목 이름을 넣은 접근 가능한 이름 */
   label?: string
   /** 기록을 더하지 않고 바꾼다 — 같은 화면 안 조건(05 70-7 · 3A 줄 바꿈). 자리도 지킨다(scroll 없음 — 37 · 38 · 41과 같음). 기본은 기록을 더함(상세로 가는 이름 링크) */
   replace?: boolean
@@ -52,7 +52,7 @@ export function CellLink({
   )
 }
 
-/** 한 줄 말줄임(최대 16rem) — 잘렸을 때만 풍선, 초점을 받아 키보드로도 연다 */
+/** 한 줄 말줄임(최대 16rem) — 잘렸을 때만 툴팁, 포커스를 받아 키보드로도 연다 */
 export function CellText({
   children,
   maxWidth = "16rem",

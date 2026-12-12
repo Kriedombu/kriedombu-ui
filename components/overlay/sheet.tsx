@@ -1,6 +1,6 @@
 "use client"
 
-// 58 서랍(왼 · 오른 · 위) · 59 아래 시트의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
+// 58 드로어(왼 · 오른 · 위) · 59 bottom sheet의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
 import { Drawer as HeroDrawer } from "@heroui/react"
 import {
   cloneElement,
@@ -28,12 +28,12 @@ import { observeSize } from "../core/observe-size.ts"
 
 export type SheetProps = DomProps &
   Omit<OverlayProps, "trigger"> & {
-    /** 여는 단추 하나(Button · IconButton). 없으면 isOpen · onOpenChange */
+    /** 여는 버튼 하나(Button · IconButton). 없으면 isOpen · onOpenChange */
     trigger?: ReactElement
     /** 창의 이름 */
     title: string
     children: ReactNode
-    /** 아래 단추 — 초기화 → 보기. 닫는 단추는 slot="close" */
+    /** 아래 버튼 — 초기화 → 보기. 닫는 버튼은 slot="close" */
     footer?: ReactNode
     /** 안의 링크를 누르거나 폼을 보내면 닫힘 */
     closeOnLink?: boolean
@@ -49,7 +49,7 @@ type TriggerProps = {
   endIcon?: ReactNode
 }
 
-/** 여는 단추에 걸린 수 — 글 단추는 글 뒤에, 아이콘 단추는 겹쳐서 */
+/** 여는 버튼에 걸린 수 — 글 버튼은 글 뒤에, 아이콘 버튼은 겹쳐서 */
 function Counted({ trigger, count }: { trigger: ReactElement; count: number }) {
   const copy = useCopy()
   const el = trigger as ReactElement<TriggerProps>
@@ -70,7 +70,7 @@ function Counted({ trigger, count }: { trigger: ReactElement; count: number }) {
   })
 }
 
-/** 감춰진 트리거의 폭에서 쓰는 메뉴 — 첫 메뉴 링크(05 50-7) */
+/** 감춰진 트리거의 너비에서 쓰는 메뉴 — 첫 메뉴 링크(05 50-7) */
 const firstNavLink = () =>
   [...document.querySelectorAll<HTMLElement>("nav a[href]")].find(
     (a) => a.checkVisibility?.() !== false && !a.closest(".kui-backdrop")
@@ -103,7 +103,7 @@ export function Sheet({
   const overlay = useOverlay({
     trigger,
     isOpen,
-    // 처음 그림 뒤 트리거가 보일 때만 연다 — 폭마다 다른 서랍이 있을 때 감춘 쪽이 열리지 않게(backlog 49)
+    // 처음 그림 뒤 트리거가 보일 때만 연다 — 너비마다 다른 드로어가 있을 때 감춘 쪽이 열리지 않게(backlog 49)
     defaultOpen: trigger ? false : defaultOpen,
     onOpenChange,
     fallback: firstNavLink,
@@ -122,7 +122,7 @@ export function Sheet({
     openFirst()
   }, [])
 
-  // 연 채 폭이 넓어져 트리거가 사라지면 닫는다
+  // 연 채 너비가 넓어져 트리거가 사라지면 닫는다
   const onResize = useEffectEvent(() => {
     if (trigger && !isShown()) overlay.close()
   })
@@ -159,7 +159,7 @@ export function Sheet({
         className="kui-backdrop"
       >
         <HeroDrawer.Content placement={placement} className="kui-sheet-content">
-          {/* HeroUI의 끌어 닫기는 창의 data-slot="drawer-dialog"를 본다 — 이 부품의 이름은 안쪽 판에 둔다 */}
+          {/* HeroUI의 끌어 닫기는 창의 data-slot="drawer-dialog"를 본다 — 이 컴포넌트의 이름은 안쪽 판에 둔다 */}
           <HeroDrawer.Dialog
             {...domProps(rest)}
             data-size={size}

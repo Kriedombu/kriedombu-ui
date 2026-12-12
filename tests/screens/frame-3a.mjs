@@ -1,4 +1,4 @@
-// 3A 목록 옆 상세 패널 — 명세 70 3A(시험: 줄 60개 · 긴 제목 · 바뀐 값이 있는 채 줄 바꿈 · 강제 색 모드에서 지금 줄이 보임) · UC-3A-01-14 · 05 60·70-29
+// 3A 목록 옆 상세 패널 — 명세 70 3A(테스트: 줄 60개 · 긴 제목 · 바뀐 값이 있는 채 줄 바꿈 · 강제 색상 모드에서 지금 줄이 보임) · UC-3A-01-14 · 05 60·70-29
 import {
   addressCheck,
   atParent,
@@ -42,7 +42,7 @@ export default {
         t.ok(/inset/.test(s) && /2px 0px/.test(s), `왼쪽 2px ${s}`)
         t.eq(await t.page.evaluate(() => history.length), before, "replace")
       },
-    "지금 줄 aria-current가 서버 첫 그림부터(자바스크립트 끔) · 줄 이름은 39 CellLink":
+    "지금 줄 aria-current가 서버 첫 렌더부터(자바스크립트 끔) · 줄 이름은 39 CellLink":
       async (t, { ctx }) => {
         await begin(t)
         const off = await ctx.browser().newContext({
@@ -53,7 +53,7 @@ export default {
         await off.addCookies(await t.page.context().cookies())
         const page = await off.newPage()
         try {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await page.goto(`${t.base}/screens/admin/applications?id=ap-002`)
           t.eq(
             await page
@@ -74,12 +74,12 @@ export default {
           await off.close()
         }
       },
-    "UC-3A-02 줄을 바꿈 — 초점은 목록에 남고 패널 제목을 role=status로 한 번":
+    "UC-3A-02 줄을 바꿈 — 포커스는 목록에 남고 패널 제목을 role=status로 한 번":
       async (t) => {
         await begin(t)
         await t.open()
         await hydrated(t, ROW("ap-003"))
-        // 글쇠로 줄을 바꾼다(웹킷은 링크를 눌러도 초점을 주지 않는다)
+        // 키로 줄을 바꾼다(웹킷은 링크를 눌러도 포커스를 주지 않는다)
         await t.page.locator('tr[data-row-id="ap-001"]').focus()
         await t.page.keyboard.press("ArrowDown")
         await t.page.keyboard.press("ArrowDown")
@@ -94,7 +94,7 @@ export default {
           await t.page.evaluate(() =>
             Boolean(document.activeElement?.closest('[data-slot="data-table"]'))
           ),
-          "초점은 목록"
+          "포커스는 목록"
         )
       },
     "UC-3A-03 표와 패널을 따로 스크롤 — 패널 아래 [취소][저장]은 움직이지 않음(줄 60)":
@@ -106,10 +106,10 @@ export default {
         await t.page.locator(list).evaluate((e) => (e.scrollTop = 1000))
         t.ok((await t.settledScroll(t.page.locator(list))).top > 0, "표 스크롤")
         t.eq(await t.page.evaluate(() => scrollY), 0, "문서 그대로")
-        t.eq(await box(t, '[data-testid="app-save"]'), save, "단추 그대로")
+        t.eq(await box(t, '[data-testid="app-save"]'), save, "버튼 그대로")
         t.ok((await t.page.locator("tbody tr").count()) >= 60, "줄 60")
       },
-    "UC-3A-04 값을 바꾸고 다른 줄 — 떠날 때 안내 · 머무르면 값과 지금 줄 그대로":
+    "UC-3A-04 값을 바꾸고 다른 줄 — 이탈 확인 · 머무르면 값과 지금 줄 그대로":
       async (t) => {
         await begin(t)
         await t.open({ id: "ap-001" })
@@ -130,7 +130,7 @@ export default {
         )
         t.ok(t.page.url().includes("id=ap-001"), "지금 줄 그대로")
       },
-    "UC-3A-05 부모 799에서 줄을 누름 — 상세가 화면 전체(서랍 아님) · 뒤로 가면 그 줄에 초점":
+    "UC-3A-05 부모 799에서 줄을 누름 — 상세가 화면 전체(드로어 아님) · 뒤로 가면 그 줄에 포커스":
       async (t) => {
         await begin(t)
         await t.open()
@@ -138,7 +138,7 @@ export default {
         await hydrated(t, ROW("ap-005"))
         await t.$(ROW("ap-005")).click()
         await t.page.waitForURL(/id=ap-005/)
-        t.eq(await t.page.getByRole("dialog").count(), 0, "서랍 아님")
+        t.eq(await t.page.getByRole("dialog").count(), 0, "드로어 아님")
         t.ok(
           !(await t.page
             .locator('[role="region"][aria-label="신청서 목록"]')
@@ -213,7 +213,7 @@ export default {
         await begin(t)
         await t.open()
         await hydrated(t, ROW("ap-007"))
-        // 39 격자 — Tab은 줄에 서고 ↓로 옮긴 뒤 Enter가 그 줄의 링크(05 39)
+        // 39 그리드 — Tab은 줄에 서고 ↓로 옮긴 뒤 Enter가 그 줄의 링크(05 39)
         await t.page.locator('tr[data-row-id="ap-001"]').focus()
         for (let i = 0; i < 6; i++) await t.page.keyboard.press("ArrowDown")
         await t.page.keyboard.press("Enter")
@@ -234,11 +234,11 @@ export default {
         })
         t.ok(pos[0] < pos[1], `표 다음 ${pos}`)
       },
-    "UC-3A-14 강제 색 — 지금 줄이 보임(띠)": async (t, { ctx }) => {
+    "UC-3A-14 강제 색상 — 지금 줄이 보임(밴드)": async (t, { ctx }) => {
       const fc = await ctx.browser().newContext({ forcedColors: "active" })
       const page = await fc.newPage()
       try {
-        // 붙기 전 읽기: 서버가 그린 data-current의 CSS를 조건으로 기다린다(고를 때마다 다시 찾음)
+        // 하이드레이션 전 읽기: 서버가 그린 data-current의 CSS를 조건으로 기다린다(고를 때마다 다시 찾음)
         await page.goto(`${t.base}/screens/admin/applications?id=ap-002`)
         await page.waitForFunction(
           () =>

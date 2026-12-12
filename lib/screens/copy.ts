@@ -1,9 +1,9 @@
-// 견본 화면의 글 한 벌 — 합니다체 · 물결 없음 · 쓰는 말(필터 · 선택 · 페이지 · 삭제 · 실행 취소 · 변경 · 홈으로 · 검색)
-// 화면(app/(sample))과 목(lib/mock)이 함께 읽는다. 부품 안의 글은 패키지 문구(kriedombu-ui copy)가 맡는다(C-039)
+// 샘플 화면의 글 한 벌 — 합니다체 · 물결 없음 · 쓰는 말(필터 · 선택 · 페이지 · 삭제 · 실행 취소 · 변경 · 홈으로 · 검색)
+// 화면(app/(sample))과 목(lib/mock)이 함께 읽는다. 컴포넌트 안의 글은 패키지 문구(kriedombu-ui copy)가 맡는다(C-039)
 
-/** 길이 시험의 글 — 한글 60자 · 영문 한 낱말 60자 */
+/** 길이 테스트의 글 — 한글 60자 · 영문 한 낱말 60자 */
 export const KO60 =
-  "온누리농산물영농조합법인경기남부지점온라인구매담당자전용이중골택배박스대형묶음상품이름이아주길게이어지는경우를시험하는글자"
+  "온누리농산물영농조합법인경기남부지점온라인구매담당자전용이중골택배박스대형묶음상품이름이아주길게이어지는경우를테스트하는글자"
 export const EN60 =
   "Pneumonoultramicroscopicsilicovolcanoconiosisabcdefghijklmno"
 
@@ -15,7 +15,7 @@ export const copy = {
   site: {
     web: "크리돔부 자재몰",
     admin: "크리돔부 관리",
-    index: "견본 화면",
+    index: "샘플 화면",
   },
   states: {
     empty: "빈",
@@ -35,7 +35,7 @@ export const copy = {
     viewer: "이도윤(보기 전용)",
   },
   review: {
-    label: "견본 화면 검토",
+    label: "샘플 화면 검토",
   },
   problem: {
     network: {
@@ -101,7 +101,7 @@ export const copy = {
     logout: "로그아웃",
     myAccount: "내 계정",
     footerName: "크리돔부 자재몰",
-    footerInfo: "견본 사업자 정보입니다. 실제 회사가 아닙니다.",
+    footerInfo: "데모 사업자 정보입니다. 실제 회사가 아닙니다.",
     footerLinks: [
       { href: "/screens/notice?kind=terms", label: "이용약관" },
       {

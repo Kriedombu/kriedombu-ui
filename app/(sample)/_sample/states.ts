@@ -1,4 +1,4 @@
-// 견본 화면의 상태 강제(?state=) — 검토 모드에서만 읽는다(일반 빌드는 늘 null — app/_review/mode.ts)
+// 샘플 화면의 상태 강제(?state=) — 검토 모드에서만 읽는다(일반 빌드는 늘 null — app/_review/mode.ts)
 // 원문 W1 :92의 일곱(빈 · 로딩 · 오류 · 거절 · 성공 · 성공 + 경고 · 손님) + 검수 기준의 권한 없음 · 많음 · 긴 문자열(첫 일 :92 줄)
 import { reviewState, type ReviewStateDef } from "@/app/_review/mode"
 import { copy } from "@/lib/screens/copy"

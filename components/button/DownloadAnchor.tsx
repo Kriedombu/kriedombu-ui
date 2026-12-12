@@ -11,7 +11,7 @@ export function DownloadAnchor({
 }: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "download"> & {
   download?: true | string | (() => string)
   onStart?: () => void
-  /** 처리 중인 단추 줄 안 — 나가지 않는다 */
+  /** 처리 중인 버튼 그룹 안 — 나가지 않는다 */
   isLocked?: boolean
 }) {
   const last = useRef(0)

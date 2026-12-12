@@ -111,7 +111,7 @@
   "stories": [
     {
       "id": "bottom-sheet--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { BottomSheet, Button } from \"kriedombu-ui\"\n\n<BottomSheet trigger={<Button variant=\"outline\">정렬</Button>} title=\"정렬\">\n  {sorts}\n</BottomSheet>"
     },
     {

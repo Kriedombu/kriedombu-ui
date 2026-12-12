@@ -1,9 +1,9 @@
-// 조립 린트 규칙(액션플랜 D10 ② · 결정 121) — 앱이 kriedombu-ui/eslint로 켠다. 메시지에 대신 쓸 kui 이름을 넣는다(보고서 「검사 메시지에 대체 부품 이름」).
-// 판정 자료(표면 · 대체 부품 · 테마 역할)는 assembly.ts · kui-names.json — 조립 측정기(scripts/measure-assembly.mjs)와 같은 곳.
+// 컴포지션 린트 규칙(액션플랜 D10 ② · 결정 121) — 앱이 kriedombu-ui/eslint로 켠다. 메시지에 대신 쓸 kui 이름을 넣는다(보고서 「검사 메시지에 대체 컴포넌트 이름」).
+// 판정 자료(서피스 · 대체 컴포넌트 · 테마 역할)는 assembly.ts · kui-names.json — 컴포지션 측정기(scripts/measure-assembly.mjs)와 같은 곳.
 // 규칙 이름 · 꼴의 출처: 공개 린트 규칙 no-restyle · no-raw-colors · no-arbitrary-values(출처 이름은 docs/권고-기록.md D10 ② — 잔재 검사가 코드에 옛 UI 이름을 막음), eslint-plugin-react forbid-component-props,
-// React Doctor no-nested-card-surface(손 카드 = rounded + border + p), Atlassian no-html-* · ensure-design-token-usage,
+// React Doctor no-nested-card-surface(직접 만든 카드 = rounded + border + p), Atlassian no-html-* · ensure-design-token-usage,
 // Builder.io 「억제 주석 금지」, 결정 121 「런타임 ICU 날짜 · 시각 글」
-// 탈출: 주석 `kui-allow 규칙이름: 이유`(같은 줄 또는 바로 윗줄) — 이유가 없으면 넘기지 않고 no-suppression이 잡는다
+// 억제: 주석 `kui-allow 규칙이름: 이유`(같은 줄 또는 바로 윗줄) — 이유가 없으면 넘기지 않고 no-suppression이 잡는다
 import type { Rule } from "eslint"
 
 import {
@@ -100,7 +100,7 @@ function sourceOf(
   return { src: "app", name: root, imported: root }
 }
 
-/** 그 줄 또는 윗줄에 이유 있는 탈출이 있는가 */
+/** 그 줄 또는 윗줄에 이유 있는 억제가 있는가 */
 function escaped(context: Rule.RuleContext, line: number, rule: string) {
   const lines = context.sourceCode.lines
   for (const l of [lines[line - 1], lines[line - 2]]) {
@@ -199,7 +199,7 @@ const attrName = (a: N): string | null =>
     ? a.name.name
     : null
 
-/** 글 조각 하나하나를 토막으로 보는 규칙의 틀(파일의 모든 글 조각 — 변형 표 · 상수 포함 · import 경로 뺌) */
+/** 글 조각 하나하나를 코드 예로 보는 규칙의 템플릿(파일의 모든 글 조각 — 변형 표 · 상수 포함 · import 경로 뺌) */
 function tokenRule(
   name: string,
   description: string,
@@ -242,7 +242,7 @@ const noHerouiImport: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "@heroui/*를 바로 부르지 않는다 — kriedombu-ui가 감싼 부품을 쓴다(대신 쓸 이름을 알린다)",
+        "@heroui/*를 바로 부르지 않는다 — kriedombu-ui가 감싼 컴포넌트를 쓴다(대신 쓸 이름을 알린다)",
     },
     schema: [],
   },
@@ -301,7 +301,7 @@ const noRestyle: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "kriedombu-ui 부품에 className · style을 넘기지 않는다 — 모양은 부품이 정한다(forbid-component-props · no-restyle)",
+        "kriedombu-ui 컴포넌트에 className · style을 넘기지 않는다 — 모양은 컴포넌트가 정한다(forbid-component-props · no-restyle)",
     },
     schema: [],
   },
@@ -321,7 +321,7 @@ const noRestyle: Rule.RuleModule = {
               context,
               "no-restyle",
               a,
-              `kriedombu-ui 부품 ${s.imported}에 ${n}를 넘기지 않습니다 — 모양은 부품이 정합니다(속성 · variant로 고르고, 둘레 간격은 감싼 배치 부품 Stack · Row · Columns · CardGrid의 gap으로)`
+              `kriedombu-ui 컴포넌트 ${s.imported}에 ${n}를 넘기지 않습니다 — 모양은 컴포넌트가 정합니다(속성 · variant로 고르고, 둘레 간격은 감싼 배치 컴포넌트 Stack · Row · Columns · CardGrid의 gap으로)`
             )
         }
       },
@@ -381,13 +381,13 @@ const noRawColors = tokenRule(
 
 const noArbitraryWidth = tokenRule(
   "no-arbitrary-width",
-  "임의 폭 값(w-[…] · max-w-[…] · 격자 열 grid-cols-[…])을 쓰지 않는다 — 배치 부품의 열거형으로(no-arbitrary-values)",
+  "임의 너비 값(w-[…] · max-w-[…] · 그리드 열 grid-cols-[…])을 쓰지 않는다 — 배치 컴포넌트의 열거형으로(no-arbitrary-values)",
   (tok) =>
     arbitraryWidthOf(tok) !== "날 값"
       ? null
       : /^grid-cols-/.test(utilityOfToken(tok))
-        ? `임의 열 폭 ${tok} — ${GRID_REPLACES}, 본문 옆칸은 틀의 옆칸 폭 열거형(DetailPage · FormPage asideWidth)으로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
-        : `임의 폭 ${tok} — 폭은 ${WIDTH_REPLACES}로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
+        ? `임의 열 너비 ${tok} — ${GRID_REPLACES}, 본문 사이드 영역은 템플릿의 사이드 영역 너비 열거형(DetailPage · FormPage asideWidth)으로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
+        : `임의 너비 ${tok} — 너비는 ${WIDTH_REPLACES}로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
 )
 
 /** 변형 접두를 뗀 유틸리티(메시지 갈래용 — assembly.ts utilityOf와 같은 꼴: 괄호 밖 마지막 「:」 뒤) */
@@ -403,17 +403,17 @@ function utilityOfToken(token: string): string {
   return token.slice(cut).replace(/^!|!$/g, "")
 }
 
-/** class를 받는 속성 — className · classNames · 앱 부품이 안쪽 요소로 넘기는 *ClassName(itemClassName …) — 측정기 CLASS_ATTR과 같음 */
+/** class를 받는 속성 — className · classNames · 앱 컴포넌트가 안쪽 요소로 넘기는 *ClassName(itemClassName …) — 측정기 CLASS_ATTR과 같음 */
 const CLASS_ATTR = /^(?:className|classNames|[a-z][A-Za-z0-9]*ClassName)$/
-/** class 글이 날 요소에 닿는 받는 쪽 — 날 요소 · 바깥 패키지 · HeroUI · 앱 부품(className을 제 요소로 넘김 — 결함 F8: 웹 `<RowCards className={cards}>`).
- *  kui 부품은 no-restyle이 class 자체를 잡는다. className 글을 보는 손 꼴 규칙(격자 · 표면 · sticky · 막대 · 걸침)이 모두 이 판정 하나를 쓴다 */
+/** class 글이 날 요소에 닿는 받는 쪽 — 날 요소 · 바깥 패키지 · HeroUI · 앱 컴포넌트(className을 제 요소로 넘김 — 결함 F8: 웹 `<RowCards className={cards}>`).
+ *  kui 컴포넌트는 no-restyle이 class 자체를 잡는다. className 글을 보는 직접 만든 꼴 규칙(그리드 · 서피스 · sticky · 막대 · 걸침)이 모두 이 판정 하나를 쓴다 */
 const reachesElement = (s: { src: Source }) =>
   s.src !== "kui" && s.src !== "unknown"
-/** 손 표면 · 손 격자에서 빼는 날 컨트롤(단추 · 입력 — 측정기는 손 컨트롤로 따로 셈) */
+/** 직접 만든 서피스 · 직접 만든 그리드에서 빼는 날 컨트롤(버튼 · 입력 — 측정기는 손 컨트롤로 따로 셈) */
 const isControl = (s: { src: Source; name: string }) =>
   s.src === "html" && CONTROL_TAGS.includes(s.name)
 
-/** JSX 요소의 class 토막(CLASS_ATTR — 같은 파일 상수 · cn() 인자 · 템플릿 조각 · 조건 양쪽까지 — stringsIn · declsOf) */
+/** JSX 요소의 class 코드 예(CLASS_ATTR — 같은 파일 상수 · cn() 인자 · 템플릿 조각 · 조건 양쪽까지 — stringsIn · declsOf) */
 function classTokensOf(context: Rule.RuleContext, opening: N): string[] {
   const out: string[] = []
   for (const a of opening.attributes) {
@@ -443,7 +443,7 @@ function stylePropsOf(opening: N): { key: string; prop: N }[] {
   return out
 }
 
-/** style의 글 크기 · 줄 높이 · 자간 — 날 요소(kui 부품은 no-restyle이 style 자체를 잡는다) */
+/** style의 글 크기 · 줄 높이 · 자간 — 날 요소(kui 컴포넌트는 no-restyle이 style 자체를 잡는다) */
 const TYPE_STYLE_PROPS: Readonly<Record<string, string>> = {
   fontSize: "글 크기",
   lineHeight: "줄 높이",
@@ -464,7 +464,7 @@ const typeStyle: Rule.RuleModule["create"] = (context) => {
         if (!what) continue
         const v = prop.value
         const strs = stringsIn(context, v)
-        // 표시 단계 글은 글 조각 검사(Literal)가 따로 잡는다 — 두 번 세지 않음
+        // 디스플레이 스케일 글은 글 조각 검사(Literal)가 따로 잡는다 — 두 번 세지 않음
         if (strs.some((x) => displayStepOf(x))) continue
         const raw =
           (v.type === "Literal" && typeof v.value === "number") ||
@@ -487,20 +487,20 @@ const typeStyle: Rule.RuleModule["create"] = (context) => {
 
 const noRawFontSize = tokenRule(
   "no-raw-font-size",
-  "날 글자 크기(text-sm · text-[13px] · text-[clamp(…)] · style.fontSize …) · 줄 높이 · 자간(leading-* · tracking-*)과 표시 단계(--kui-display-*)를 앱이 쓰지 않는다 — 시스템의 글 크기로",
+  "날 글자 크기(text-sm · text-[13px] · text-[clamp(…)] · style.fontSize …) · 줄 높이 · 자간(leading-* · tracking-*)과 디스플레이 스케일(--kui-display-*)을 앱이 쓰지 않는다 — 시스템의 글 크기로",
   (tok) => {
     const u = rawFontSizeOf(tok)
     if (u)
       return `날 글자 크기 ${tok} — 글 크기는 시스템이 정합니다: ${FONT_SIZE_REPLACES}`
     if (displayStepOf(tok))
-      return `표시 단계 ${tok}를 앱이 부르지 않습니다(닫힌 꼴 — 결정 161) — ${DISPLAY_REPLACES}`
+      return `디스플레이 스케일 ${tok}를 앱이 부르지 않습니다(닫힌 꼴 — 결정 161) — ${DISPLAY_REPLACES}`
     const l = rawLineStepOf(tok)
     return l ? `날 ${l} ${tok} — ${LINE_STEP_REPLACES}` : null
   },
   typeStyle
 )
 
-/** 날 요소 class 토막을 보는 규칙의 틀(손 격자 · 손 sticky · 손 링크 꼴) — 요소마다 한 번 */
+/** 날 요소 class 코드 예를 보는 규칙의 템플릿(직접 만든 그리드 · 직접 만든 sticky · 직접 만든 링크 꼴) — 요소마다 한 번 */
 function handClassRule(
   name: string,
   description: string,
@@ -531,12 +531,12 @@ function handClassRule(
 
 const noHandGrid = handClassRule(
   "no-hand-grid",
-  "날 요소 · 앱 컴포넌트에 넘긴 열 수 class(grid-cols-N — 같은 파일 상수 포함)로 손 격자를 만들지 않는다 — 배치 부품 CardGrid · Columns로(Atlassian use-primitives 꼴 · 결함 F8)",
+  "날 요소 · 앱 컴포넌트에 넘긴 열 수 class(grid-cols-N — 같은 파일 상수 포함)로 직접 만든 그리드를 만들지 않는다 — 배치 컴포넌트 CardGrid · Columns로(Atlassian use-primitives 꼴 · 결함 F8)",
   (s, classes) => {
     if (!reachesElement(s) || isControl(s)) return null
     const cols = classes.filter(handGridOf)
     return cols.length
-      ? `손 격자 <${s.name}>(${s.src === "html" ? "" : "넘긴 class · "}${cols.join(" ")}) — ${GRID_REPLACES}`
+      ? `직접 만든 그리드 <${s.name}>(${s.src === "html" ? "" : "넘긴 class · "}${cols.join(" ")}) — ${GRID_REPLACES}`
       : null
   }
 )
@@ -546,7 +546,7 @@ const noHandSticky: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "날 요소를 손으로 sticky 고정하지 않는다(class sticky · style position: sticky) — 틀의 따라옴 · StickyBar로(Primer PageLayout.Pane sticky 꼴)",
+        "날 요소를 손으로 sticky 고정하지 않는다(class sticky · style position: sticky) — 템플릿의 따라옴 · StickyBar로(Primer PageLayout.Pane sticky 꼴)",
     },
     schema: [],
   },
@@ -570,7 +570,7 @@ const noHandSticky: Rule.RuleModule = {
           context,
           "no-hand-sticky",
           node,
-          `손 sticky <${s.name}>(${byClass.length ? byClass.join(" ") : "style.position"}) — ${STICKY_REPLACES}`
+          `직접 만든 sticky <${s.name}>(${byClass.length ? byClass.join(" ") : "style.position"}) — ${STICKY_REPLACES}`
         )
       },
     }
@@ -588,7 +588,7 @@ const noHandLink = handClassRule(
     if (!anchor) return null
     const look = classes.map(handLinkOf).filter((x): x is string => !!x)
     return look.length
-      ? `손 링크 꼴 <${s.src === "html" ? "a" : s.name}>(${[...new Set(look)].join(" ")}) — ${LINK_REPLACES}`
+      ? `직접 만든 링크 꼴 <${s.src === "html" ? "a" : s.name}>(${[...new Set(look)].join(" ")}) — ${LINK_REPLACES}`
       : null
   }
 )
@@ -598,7 +598,7 @@ const noHandSurface: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "날 요소 · 앱 컴포넌트에 넘긴 class(같은 파일 상수 포함)의 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을, 둥근 모서리 + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 손 판을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴 · 결함 F8)",
+        "날 요소 · 앱 컴포넌트에 넘긴 class(같은 파일 상수 포함)의 둥근 radius + 테두리(그림자) + 안쪽 여백으로 직접 만든 카드 · 칩을, 둥근 radius + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 직접 만든 판을 만들지 않는다 — kui 서피스 컴포넌트로(no-nested-card-surface 꼴 · 결함 F8)",
     },
     schema: [],
   },
@@ -618,7 +618,7 @@ const noHandSurface: Rule.RuleModule = {
           context,
           "no-hand-surface",
           node,
-          `손으로 만든 ${surf.kind === "알약" ? "칩(알약)" : surf.kind === "판" ? "판(둥근 모서리 + 판 바탕)" : "카드"} <${s.name}>(${classes
+          `손으로 만든 ${surf.kind === "필" ? "칩(필)" : surf.kind === "판" ? "판(둥근 radius + 판 바탕)" : "카드"} <${s.name}>(${classes
             .filter(
               (c) =>
                 /rounded|border|shadow|(^|:)p[xytrblse]?-/.test(c) ||
@@ -680,7 +680,7 @@ const tagName = (opening: N): string => {
   return n.type === "JSXIdentifier" ? n.name : ""
 }
 
-/** 채우는 폭이 값을 따르는가 — style.width · inlineSize가 식(템플릿 · 이름 · 셈)이거나 100%가 아닌 % 글 · transform의 scaleX · translateX 식 */
+/** 채우는 너비가 값을 따르는가 — style.width · inlineSize가 식(템플릿 · 이름 · 셈)이거나 100%가 아닌 % 글 · transform의 scaleX · translateX 식 */
 function fillsByValue(context: Rule.RuleContext, opening: N): string | null {
   for (const { key, prop } of stylePropsOf(opening)) {
     const v = prop.value
@@ -710,7 +710,7 @@ const noHandMeter: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "낮은 둥근 막대(overflow-hidden + rounded-full + h-px … h-3) 안 자식의 style 폭(%) · transform으로 진행 막대를 손으로 만들지 않는다 — Meter · ProgressBar로(빈틈 F13)",
+        "낮은 둥근 막대(overflow-hidden + rounded-full + h-px … h-3) 안 자식의 style 너비(%) · transform으로 진행 막대를 손으로 만들지 않는다 — Meter · ProgressBar로(누락 기능 F13)",
     },
     schema: [],
   },
@@ -745,7 +745,7 @@ const noHandOverlap: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "absolute + 음수 위치(-top-N · -left-N · -inset-N · -translate-y-N …)로 그림(Photo · 이름이 Photo로 끝나는 부품)을 판 밖에 걸치지 않는다 — 그림은 판 안 칸에(빈틈 F13)",
+        "absolute + 음수 위치(-top-N · -left-N · -inset-N · -translate-y-N …)로 그림(Photo · 이름이 Photo로 끝나는 컴포넌트)을 판 밖에 걸치지 않는다 — 그림은 판 안 칸에(누락 기능 F13)",
     },
     schema: [],
   },
@@ -757,7 +757,7 @@ const noHandOverlap: Rule.RuleModule = {
       },
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
-        // kui 부품에 준 class는 no-restyle이 잡는다
+        // kui 컴포넌트에 준 class는 no-restyle이 잡는다
         if (!reachesElement(s)) return
         const classes = classTokensOf(context, node)
         if (!classes.some((c) => utilityOfToken(c) === "absolute")) return
@@ -771,7 +771,7 @@ const noHandOverlap: Rule.RuleModule = {
           context,
           "no-hand-overlap",
           node,
-          `그림 <${photo}>을 음수 위치로 판 밖에 걸친 손 배치 <${s.name}>(absolute ${neg.join(" ")}) — ${OVERLAP_REPLACES}`
+          `그림 <${photo}>을 음수 위치로 판 밖에 걸친 직접 만든 배치 <${s.name}>(absolute ${neg.join(" ")}) — ${OVERLAP_REPLACES}`
         )
       },
     }
@@ -783,7 +783,7 @@ const noSuppression: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "억제 주석(eslint-disable · @ts-ignore · @ts-expect-error · @ts-nocheck · stylelint-disable)과 이유 없는 탈출을 쓰지 않는다",
+        "억제 주석(eslint-disable · @ts-ignore · @ts-expect-error · @ts-nocheck · stylelint-disable)과 이유 없는 억제를 쓰지 않는다",
     },
     schema: [],
   },
@@ -800,7 +800,7 @@ const noSuppression: Rule.RuleModule = {
           if (m && !m[2])
             context.report({
               loc: c.loc!,
-              message: `이유 없는 탈출 kui-allow ${m[1]} — 「kui-allow ${m[1]}: 이유」로 적습니다`,
+              message: `이유 없는 억제 kui-allow ${m[1]} — 「kui-allow ${m[1]}: 이유」로 적습니다`,
             })
         }
       },
@@ -813,7 +813,7 @@ const noSuppression: Rule.RuleModule = {
  *  Temporal의 toLocaleString — 모두 지역 글을 ICU · CLDR에서 가져옴) · @internationalized/date DateFormatter · react-aria useDateFormatter ·
  *  react-aria-components DateSegment(글을 주지 않으면 segment.text — 브라우저 Intl). 숫자 toLocaleString(Number.prototype)은 결정 121 밖이라
  *  toLocaleString은 날짜임이 보일 때만 — new Date(…) · new Date로 만든 · Date 형을 적은 이름 · Temporal에서 나온 값 · 날짜 · 시각 선택지(month · hour …).
- *  example은 시험(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 */
+ *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 */
 export const RUNTIME_DATE_PATHS = [
   {
     what: "Intl.DateTimeFormat",
@@ -914,7 +914,7 @@ const isNewDate = (n: N) =>
   n?.type === "NewExpression" &&
   n.callee.type === "Identifier" &&
   n.callee.name === "Date"
-/** 식의 뿌리 이름(Temporal.Now.plainDateISO() → Temporal — JSX 이름의 rootName과 다름) */
+/** 식의 루트 이름(Temporal.Now.plainDateISO() → Temporal — JSX 이름의 rootName과 다름) */
 function exprRoot(n: N): string | undefined {
   for (let i = 0; n && i < 20; i++) {
     if (n.type === "Identifier") return n.name
@@ -1054,7 +1054,7 @@ const noPageSkeleton: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "페이지 뼈대(main · 페이지 제목 h1 · Shell · StickyHeader · SideNavRoot · Container · PageHead)를 틀 밖에서 그리지 않는다 — 셸 틀 · 페이지 틀을 쓴다(D10 ④ · Primer PageLayout · Polaris s-page)",
+        "페이지 뼈대(main · 페이지 제목 h1 · Shell · StickyHeader · SideNavRoot · Container · PageHead)를 템플릿 밖에서 그리지 않는다 — 셸 템플릿 · 페이지 템플릿을 쓴다(D10 ④ · Primer PageLayout · Polaris s-page)",
     },
     schema: [],
   },
@@ -1067,13 +1067,13 @@ const noPageSkeleton: Rule.RuleModule = {
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
         if (s.src !== "html" && s.src !== "kui") return
-        // 페이지 제목(날 h1) — 틀이 h1 하나를 그린다(결정 161 ④ · Atlassian use-heading · Primer PageHeader.Title 꼴)
+        // 페이지 제목(날 h1) — 템플릿이 h1 하나를 그린다(결정 161 ④ · Atlassian use-heading · Primer PageHeader.Title 꼴)
         if (s.src === "html" && s.name === "h1") {
           report(
             context,
             "no-page-skeleton",
             node,
-            `페이지 뼈대 <h1>(페이지 제목)을 틀 밖에서 그리지 않습니다 — ${H1_REPLACES}. 틀 선택: ${TEMPLATE_GUIDE}`
+            `페이지 뼈대 <h1>(페이지 제목)을 템플릿 밖에서 그리지 않습니다 — ${H1_REPLACES}. 템플릿 선택: ${TEMPLATE_GUIDE}`
           )
           return
         }
@@ -1093,7 +1093,7 @@ const noPageSkeleton: Rule.RuleModule = {
             context,
             "no-page-skeleton",
             node,
-            `페이지 제목(h1)을 구역 머리(SectionHead level 1)로 그리지 않습니다 — ${H1_REPLACES}. 틀 선택: ${TEMPLATE_GUIDE}`
+            `페이지 제목(h1)을 구역 머리(SectionHead level 1)로 그리지 않습니다 — ${H1_REPLACES}. 템플릿 선택: ${TEMPLATE_GUIDE}`
           )
           return
         }
@@ -1114,15 +1114,15 @@ const noPageSkeleton: Rule.RuleModule = {
           context,
           "no-page-skeleton",
           node,
-          `페이지 뼈대 ${s.src === "html" ? "<main>" : name}를 틀 밖에서 그리지 않습니다 — ${use}를 씁니다. 틀 선택: ${TEMPLATE_GUIDE}`
+          `페이지 뼈대 ${s.src === "html" ? "<main>" : name}를 템플릿 밖에서 그리지 않습니다 — ${use}를 씁니다. 템플릿 선택: ${TEMPLATE_GUIDE}`
         )
       },
     }
   },
 }
 
-/** 손으로 셈한 날짜 · 시각 글의 길 — 닫은 목록(결정 161 ④ · 빈틈 G9 구멍). 정규식 짐작이 아니라 식의 꼴로 본다(헛 빨강을 줄임 — 시험이 정상 꼴 0을 함께 잼).
- *  example은 시험(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 · clean은 걸리지 않아야 하는 비슷한 꼴 */
+/** 손으로 셈한 날짜 · 시각 글의 길 — 닫은 목록(결정 161 ④ · 누락 기능 G9 구멍). 정규식 짐작이 아니라 식의 꼴로 본다(헛 빨강을 줄임 — 테스트가 정상 꼴 0을 함께 잼).
+ *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 · clean은 걸리지 않아야 하는 비슷한 꼴 */
 export const HAND_DATE_PATHS = [
   {
     what: "월 셈 getMonth() + 1",
@@ -1135,7 +1135,7 @@ export const HAND_DATE_PATHS = [
     head: `const d = new Date(0)\n`,
   },
   {
-    what: "한국어 날짜 글 틀(「${m}월 ${d}일」 · 「${y}년 ${m}월」 · 「${h}시 ${m}분」)",
+    what: "한국어 날짜 글 템플릿(「${m}월 ${d}일」 · 「${y}년 ${m}월」 · 「${h}시 ${m}분」)",
     example: "<p>{`${m}월 ${n}일`}</p>",
     head: `const m = 1\nconst n = 2\n`,
   },
@@ -1156,10 +1156,10 @@ export const HAND_DATE_PATHS = [
     head: `const iso = "2026-10-12"\n`,
   },
 ] as const
-/** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 시험) */
+/** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 테스트) */
 export const HAND_DATE_CLEAN = [
   {
-    what: "판 번호 이어 붙임",
+    what: "버전 번호 이어 붙임",
     example: "<p>{`${major}.${minor}.${patch}`}</p>",
     head: `const major = 1\nconst minor = 2\nconst patch = 3\n`,
   },
@@ -1225,7 +1225,7 @@ function dateGetterCalls(n: N, depth = 0): number {
   }
   return c
 }
-/** 한국어 날짜 글 틀 — 식 뒤 「년 · 월 · 시」 + 식 뒤 「월 · 일 · 분」 */
+/** 한국어 날짜 글 템플릿 — 식 뒤 「년 · 월 · 시」 + 식 뒤 「월 · 일 · 분」 */
 const KO_DATE_FRAME =
   /\u0001\s*년\s*\u0001\s*월|\u0001\s*월\s*\u0001\s*일|\u0001\s*시\s*\u0001\s*분/
 const isLit = (n: N, v: string) => n?.type === "Literal" && n.value === v
@@ -1291,7 +1291,7 @@ const noHandDate: Rule.RuleModule = {
               node.quasis[i].value.cooked ?? node.quasis[i].value.raw
             )
         )
-        if (KO_DATE_FRAME.test(frame)) what = "한국어 날짜 글 틀"
+        if (KO_DATE_FRAME.test(frame)) what = "한국어 날짜 글 템플릿"
         else if (pieces) what = "ISO 날짜 글 조각 이어 붙임"
         else if (
           node.expressions.reduce(
@@ -1427,9 +1427,9 @@ const noStatPanel: Rule.RuleModule = {
 }
 
 // 날 <form>의 기본 제출(결정 198 · 결함 F18) — method를 적지 않으면 GET이라 값이 주소 · 기록 · 리퍼러에 남고, action이 없으면 지금 주소로 간다.
-// 자바스크립트가 늦거나 끝내 실패해도(붙기 전) 브라우저가 이 기본 제출을 한다(GOV.UK 「The JavaScript layer is not fault-tolerant」 · OWASP 「Information exposure through query strings」)
+// 자바스크립트가 늦거나 끝내 실패해도(하이드레이션 전) 브라우저가 이 기본 제출을 한다(GOV.UK 「The JavaScript layer is not fault-tolerant」 · OWASP 「Information exposure through query strings」)
 const FORM_METHOD_FIX =
-  '값을 보내는 폼은 method="post" · 자바스크립트로만 처리하는 폼은 FormFrame(붙기 전 제출을 스스로 막음) 또는 method="dialog" · 주소에 남아도 되는 검색 폼만 method="get"'
+  '값을 보내는 폼은 method="post" · 자바스크립트로만 처리하는 폼은 FormFrame(하이드레이션 전 제출을 스스로 막음) 또는 method="dialog" · 주소에 남아도 되는 검색 폼만 method="get"'
 const literalOf = (v: N): string | null =>
   v?.type === "Literal"
     ? String(v.value)
@@ -1514,7 +1514,7 @@ const noImplicitGet: Rule.RuleModule = {
             context,
             "no-implicit-get",
             node,
-            `날 <form>에 method가 없습니다 — 기본은 GET이라 자바스크립트가 붙기 전 · 실패했을 때 값이 주소에 실립니다: ${FORM_METHOD_FIX}`
+            `날 <form>에 method가 없습니다 — 기본은 GET이라 자바스크립트가 하이드레이션 전 · 실패했을 때 값이 주소에 실립니다: ${FORM_METHOD_FIX}`
           )
           return
         }

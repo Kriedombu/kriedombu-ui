@@ -109,7 +109,7 @@ export function OTPField({
         onKeyDown={(e) => {
           if (isPending && e.key === "Backspace") e.preventDefault()
         }}
-        // 안쪽 입력의 이름(input-otp)을 뺀다 — 부품의 자리는 뿌리 하나
+        // 안쪽 입력의 이름(input-otp)을 뺀다 — 컴포넌트의 자리는 루트 하나
         data-slot={undefined}
         data-focus-target=""
         aria-label={ariaLabel}

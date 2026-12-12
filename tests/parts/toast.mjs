@@ -1,4 +1,4 @@
-// 64 Toast · 공통 다 · 라 — 명세 50의 시험 줄 · UC-64 · UC-다 · UC-라-01
+// 64 Toast · 공통 다 · 라 — 명세 50의 테스트 줄 · UC-64 · UC-다 · UC-라-01
 import { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
@@ -14,7 +14,7 @@ const LIVE = `${TOAST}:not([data-exiting])`
 const VISIBLE = `${LIVE}:not([data-hidden])`
 const TIMER = '[data-slot="toast-timer"]'
 
-/** 토스트마다 뜬 때와 닫히기 시작한 때를 쪽 안에서 적는다(움직임 줄이기는 바로 사라짐) — 막대 시계를 쥐었으면(t.holdToasts) 쥔 시각으로 */
+/** 토스트마다 뜬 때와 닫히기 시작한 때를 쪽 안에서 적는다(동작 줄이기는 바로 사라짐) — 막대 시계를 쥐었으면(t.holdToasts) 쥔 시각으로 */
 const watch = (t) =>
   t.page.evaluate(() => {
     window.__log = {}
@@ -65,7 +65,7 @@ const stays = (t) =>
       ).length,
     [LIVE, TIMER]
   )
-/** 닫히는 중이 아닌 토스트가 n이 될 때까지(닫힘은 onfinish 뒤 setTimeout 0 · 나가는 움직임) — 조건으로 */
+/** 닫히는 중이 아닌 토스트가 n이 될 때까지(닫힘은 onfinish 뒤 setTimeout 0 · 나가는 모션) — 조건으로 */
 const countIs = async (t, n, what) => {
   await t.page
     .waitForFunction(
@@ -81,7 +81,7 @@ const closed = (t, title) =>
   t.page.waitForFunction((k) => window.__log[k]?.out != null, title, {
     timeout: WAIT_MS,
   })
-/** sel 토스트의 막대 시계가 모두 want(paused · running)가 될 때까지 — 부품 스스로의 멈춤 · 이어 감(Toaster sync의 pause · play) */
+/** sel 토스트의 막대 시계가 모두 want(paused · running)가 될 때까지 — 컴포넌트 스스로의 멈춤 · 이어 감(Toaster sync의 pause · play) */
 const timersAre = async (t, want, sel, what) => {
   const read = ([s, b]) =>
     [...document.querySelectorAll(`${s} ${b}`)].map(
@@ -114,8 +114,8 @@ const press = async (t, s) => {
   await away(t)
 }
 /**
- * 토스트가 뜨고 들어오는 · 쌓이는 움직임이 끝날 때까지 — 닫히는 중이 아닌 토스트마다 상자가 그림 틀 둘 동안 같고 그것이나 감싼 것에 도는 움직임이 없을 때,
- * 그 한 바퀴 앞뒤로 토스트 수가 같을 때까지. 안쪽 남은 시간 막대(긴 움직임)는 토스트의 자리를 바꾸지 않아 세지 않는다.
+ * 토스트가 뜨고 들어오는 · 쌓이는 모션이 끝날 때까지 — 닫히는 중이 아닌 토스트마다 상자가 그림 템플릿 둘 동안 같고 그것이나 감싼 것에 도는 모션이 없을 때,
+ * 그 한 바퀴 앞뒤로 토스트 수가 같을 때까지. 안쪽 남은 시간 막대(긴 모션)는 토스트의 자리를 바꾸지 않아 세지 않는다.
  * 시각을 세지 않는다 — 고정 0.5초는 부하에서 들어오는 중에 쟀다
  */
 const settle = async (t) => {
@@ -162,12 +162,12 @@ export default [
         const r = await t.rect(TOAST)
         t.near(r.x + r.w / 2, 640, 1, "가로 가운데")
         t.near(r.bottom, 900 - 16, 1, "아래 16")
-        t.eq(r.w, 460, "폭 460")
+        t.eq(r.w, 460, "너비 460")
         t.eq(await t.css(TOAST, "padding-right"), "44px", "오른쪽 44")
         t.eq(await t.css(TOAST, "padding-left"), "16px", "왼쪽 16")
         t.eq(await t.css(TOAST, "padding-top"), "12px", "위 12")
-        t.eq(await t.css(TOAST, "border-radius"), "12px", "모서리 --card-r")
-        t.ok(/px/.test(await t.css(TOAST, "box-shadow")), "뜨는 판 그림자")
+        t.eq(await t.css(TOAST, "border-radius"), "12px", "radius --card-r")
+        t.ok(/px/.test(await t.css(TOAST, "box-shadow")), "오버레이 그림자")
         const icon = await t.rect(`${TOAST} [data-slot="status-icon"]`)
         t.eq([icon.w, icon.h], [16, 16], "아이콘 16")
         const ok = await t.token(TOAST, "success-soft-foreground")
@@ -204,7 +204,7 @@ export default [
         t.eq(
           await t.css(".kui-toast-close", "border-top-left-radius"),
           "6px",
-          "닫기 모서리 --c-r"
+          "닫기 radius --c-r"
         )
         t.eq(
           await t.css(".kui-toast-close", "background-color"),
@@ -268,7 +268,7 @@ export default [
       "정보 — 3초": closesIn("@info", "새 단가가 적용되었습니다"),
       "주의 — 3초": closesIn("@warning", "한도가 얼마 남지 않았습니다"),
       "링크가 있어도 3초": closesIn("@link", "장바구니에 담았습니다"),
-      "움직임 줄이기 — 막대는 멈춰 보이고 같은 때 닫힘": Object.assign(
+      "동작 줄이기 — 막대는 멈춰 보이고 같은 때 닫힘": Object.assign(
         async (t) => {
           await openHeld(t)
           await watch(t)
@@ -315,7 +315,7 @@ export default [
         await t.toastTick(1800)
         await countIs(t, 0, "남은 약 2초 뒤 닫힘")
       },
-      "초점이 안이면 멈추고 나가면 이어 감": async (t) => {
+      "포커스가 안이면 멈추고 나가면 이어 감": async (t) => {
         await openHeld(t)
         await watch(t)
         await t.$("@link").focus()
@@ -323,9 +323,9 @@ export default [
         await settle(t)
         await t.toastTick(500)
         await t.page.keyboard.press("F6")
-        await timersAre(t, "paused", LIVE, "초점이 들면 멈춤")
+        await timersAre(t, "paused", LIVE, "포커스가 들면 멈춤")
         await t.toastTick(4500)
-        t.eq(await stays(t), 1, "초점이 든 동안 남음")
+        t.eq(await stays(t), 1, "포커스가 든 동안 남음")
         await t.page.keyboard.press("Escape")
         await timersAre(t, "running", LIVE, "나가면 이어 감")
         await t.toastTick(3200)
@@ -357,7 +357,7 @@ export default [
         await t.toastTick(1900)
         await countIs(t, 0, "돌아온 뒤 남은 약 1초")
       },
-      "마우스로 누른 뒤 — 초점이 남지 않고 닫힘": async (t) => {
+      "마우스로 누른 뒤 — 포커스가 남지 않고 닫힘": async (t) => {
         await openHeld(t)
         await press(t, "@success")
         await settle(t)
@@ -370,13 +370,13 @@ export default [
             Boolean(document.activeElement.closest(".toast-region"))
           ),
           false,
-          "안에 초점 없음"
+          "안에 포커스 없음"
         )
         await timersAre(t, "running", LIVE, "다시 감")
         await t.toastTick(3300)
         await countIs(t, 0, "닫힘")
       },
-      "터치로 누른 뒤 — 초점이 남지 않고 닫힘": Object.assign(
+      "터치로 누른 뒤 — 포커스가 남지 않고 닫힘": Object.assign(
         async (t) => {
           await openHeld(t)
           await t.$("@success").tap()
@@ -389,7 +389,7 @@ export default [
               Boolean(document.activeElement.closest(".toast-region"))
             ),
             false,
-            "안에 초점 없음"
+            "안에 포커스 없음"
           )
           await timersAre(t, "running", LIVE, "다시 감")
           await t.toastTick(3300)
@@ -408,7 +408,7 @@ export default [
         await t.wait(500)
         t.eq(await count(t), 0, "닫힘")
       },
-      "움직임 줄이기에서도 링크로 앱 안 이동": Object.assign(
+      "동작 줄이기에서도 링크로 앱 안 이동": Object.assign(
         async (t) => {
           await t.open()
           await t.page.evaluate(() => (window.__same = 1))
@@ -462,7 +462,7 @@ export default [
             t.eq(
               await t.css('[data-slot="toast-close"]', "outline-width"),
               "2px",
-              "초점 고리"
+              "포커스 링"
             )
             await t.page.keyboard.press("Escape")
             await t.wait(80)
@@ -472,12 +472,12 @@ export default [
                 Boolean(document.activeElement.closest(".toast-region"))
               ),
               false,
-              "초점이 나감"
+              "포커스가 나감"
             )
             t.eq(await t.focused(), "full", "들어오기 전 요소로")
           }
         },
-      "키보드로 닫은 뒤 초점 — 다음 토스트 → 들어오기 전 요소": async (t) => {
+      "키보드로 닫은 뒤 포커스 — 다음 토스트 → 들어오기 전 요소": async (t) => {
         await t.open()
         for (const k of ["@full", "@danger"]) {
           await t.$(k).focus()
@@ -725,7 +725,7 @@ export default [
           "roomy",
           "구역 밀도"
         )
-        t.eq(await t.css(TOAST, "border-radius"), "16px", "넉넉 · up 모서리")
+        t.eq(await t.css(TOAST, "border-radius"), "16px", "넉넉 · up radius")
         await press(t, "@clear")
         await t.wait(600)
         await press(t, "@plain")
@@ -735,7 +735,7 @@ export default [
           "compact",
           "앱 기본 밀도"
         )
-        t.eq(await t.css(TOAST, "border-radius"), "12px", "촘촘 · up 모서리")
+        t.eq(await t.css(TOAST, "border-radius"), "12px", "촘촘 · up radius")
         await press(t, "@clear")
         await t.wait(600)
         await press(t, "@admin-dark")
@@ -752,7 +752,7 @@ export default [
           "다크 바탕"
         )
       },
-      "긴 글 · 좁은 폭 — 화면 − 32 · 넘침 0 · 닫기와 겹치지 않음": async (
+      "긴 글 · 좁은 너비 — 화면 − 32 · 넘침 0 · 닫기와 겹치지 않음": async (
         t
       ) => {
         for (const [w, box] of [
@@ -767,7 +767,7 @@ export default [
               await settle(t)
               const at = `${w} ${look} ${k}`
               const r = await t.rect('[data-slot="toast-region"]')
-              t.near(r.w, box, 0.6, `${at} 폭`)
+              t.near(r.w, box, 0.6, `${at} 너비`)
               t.eq(await t.overflow(), 0, `${at} 넘침`)
               const c = await t.rect(".kui-toast-close")
               for (const s of ["title", "description", "link"]) {
@@ -791,8 +791,8 @@ export default [
           t.near(p.x + p.w / 2, 640, 1, "가운데")
           t.near(p.y, 16, 1, "위 16")
           t.eq(p.h, 40, "높이 40")
-          t.eq((await t.rect('[data-slot="toast-region"]')).w, 360, "폭 360")
-          t.eq(await t.css(".kui-toast-pill", "border-radius"), "6px", "모서리")
+          t.eq((await t.rect('[data-slot="toast-region"]')).w, 360, "너비 360")
+          t.eq(await t.css(".kui-toast-pill", "border-radius"), "6px", "radius")
           t.eq(
             await t.css(".kui-toast-title", "color"),
             await t.token(TOAST, "foreground"),
@@ -818,7 +818,7 @@ export default [
           )
           t.eq(await count(t, ".kui-toast-description"), 0, "제목만")
           await press(t, "@burst-3")
-          // 셋째가 들어오고 넘친 것이 가려지는 움직임까지 끝난 뒤에 센다
+          // 셋째가 들어오고 넘친 것이 가려지는 모션까지 끝난 뒤에 센다
           await settle(t)
           t.eq(await count(t, `${LIVE}:not([data-hidden])`), 2, "둘까지")
           const ys = await t.page
@@ -880,7 +880,7 @@ export default [
         t.near(r.bottom, 900 - 16 - 56, 1, "16 + 56")
         t.near(parseFloat(await h()), r.h, 1, "토스트 높이")
         await press(t, "@full")
-        // 둘째가 들어와 앞의 것이 접히는 움직임까지 끝난 뒤
+        // 둘째가 들어와 앞의 것이 접히는 모션까지 끝난 뒤
         await settle(t)
         const front = await t.rect(`${TOAST}[data-frontmost]`)
         t.near(parseFloat(await h()), front.h + 12, 1, "접힌 둘")
@@ -888,7 +888,7 @@ export default [
         await t.wait(700)
         t.eq(await h(), "0px", "다 닫힘")
       },
-      "강제 색 — 테두리 · 막대 · 글이 보임": Object.assign(
+      "강제 색상 — 테두리 · 막대 · 글이 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await openHeld(t)

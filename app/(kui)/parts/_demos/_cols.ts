@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 
-/** 칸을 여럿 늘어놓는 견본 — 240부터 한 열 */
+/** 칸을 여럿 늘어놓는 데모 — 240부터 한 열 */
 export const COLS: CSSProperties = {
   display: "grid",
   gridTemplateColumns: "repeat(auto-fill, minmax(min(240px, 100%), 1fr))",
@@ -9,7 +9,7 @@ export const COLS: CSSProperties = {
   minWidth: 0,
 }
 
-/** 견본의 칸 격자(.st — 240부터 한 열 · 사이 16)와 같은 것 — 그림 비교 짝을 견본과 같은 폭으로 놓는 자리 */
+/** 데모의 칸 그리드(.st — 240부터 한 열 · 사이 16)와 같은 것 — 스크린샷 비교 짝을 데모와 같은 너비로 놓는 자리 */
 export const ST: CSSProperties = {
   display: "grid",
   gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 240px), 1fr))",
@@ -17,7 +17,7 @@ export const ST: CSSProperties = {
   alignItems: "start",
 }
 
-/** 견본의 판(.panel — 부품.css:34 안쪽 --card-p · 선 1 separator · 모서리 --card-r) — 견본 13+처럼 판 안에 둔 짝 */
+/** 데모의 판(.panel — 컴포넌트.css:34 안쪽 --card-p · 선 1 separator · radius --card-r) — 데모 13+처럼 판 안에 둔 짝 */
 export const PANEL: CSSProperties = {
   display: "flex",
   flexDirection: "column",

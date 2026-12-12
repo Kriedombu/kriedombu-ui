@@ -78,7 +78,7 @@
   "stories": [
     {
       "id": "donut-chart--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ChartFrame, DonutChart } from \"kriedombu-ui\"\n\n<ChartFrame title=\"결제 수단\" summary=\"카드가 62%입니다\">\n  <DonutChart data={methods} legendLabel=\"결제 수단 몫\" totalLabel=\"전체\" />\n</ChartFrame>"
     },
     {

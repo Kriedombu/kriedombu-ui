@@ -1,4 +1,4 @@
-// 42 List — 서버 컴포넌트 견본
+// 42 List — 서버 컴포넌트 데모
 import { List, ListRow, Panel, StatusBadge, Tag } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
@@ -124,7 +124,7 @@ export default function ListDemo() {
         <div className="demo-scroll" data-scroll-x="">
           {[561, 560, 559, 360].map((w) => (
             <div key={w} className="demo-box" style={{ width: w }}>
-              <List data-testid={`w-${w}`} label={`폭 ${w}`} variant="card">
+              <List data-testid={`w-${w}`} label={`너비 ${w}`} variant="card">
                 <ListRow
                   href={`${P}?w=${w}`}
                   title="OR-1124-03 · 이중골 택배 박스 A-12 외 3건"

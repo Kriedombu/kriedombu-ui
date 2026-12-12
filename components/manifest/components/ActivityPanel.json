@@ -4,7 +4,7 @@
   "path": "dist/card/SummaryPanel.d.ts",
   "import": "import { ActivityPanel } from \"kriedombu-ui\"",
   "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
-  "avoid": "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 틀의 asideSticky(DetailPage · FormPage)가 옆칸 자리째 따라오게 함",
+  "avoid": "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 템플릿의 asideSticky(DetailPage · FormPage)가 사이드 영역 자리째 따라오게 함",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -66,7 +66,7 @@
   "stories": [
     {
       "id": "activity-panel--1",
-      "name": "황금 페이지 detail-page",
+      "name": "예제 페이지 detail-page",
       "snippet": "import { ActivityPanel } from \"kriedombu-ui\"\n\n<ActivityPanel\n  title=\"활동\"\n  items={[\n    { who: \"김담당\", what: \"주문을 받았습니다\", when: \"11월 28일\" },\n    {\n      who: \"나란상사\",\n      what: \"배송지를 바꿨습니다\",\n      when: \"11월 29일\",\n    },\n  ]}\n/>"
     },
     {

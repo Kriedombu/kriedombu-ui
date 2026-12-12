@@ -1,4 +1,4 @@
-// 19 SearchField — 명세 19의 시험 줄과 유즈케이스 UC-19(종류 선택 UC-19-08 — 31 Select)
+// 19 SearchField — 명세 19의 테스트 줄과 유즈케이스 UC-19(종류 선택 UC-19-08 — 31 Select)
 import { DENSITIES, beforeHydration } from "../input-tools.mjs"
 import { CLOCK_T0, WAIT_MS } from "../lib.mjs"
 
@@ -13,7 +13,7 @@ const kind = (t, id) =>
 /** 종류를 누름으로 고른다 */
 const pick = async (t, id, label) => {
   await kind(t, id).click()
-  // 시계를 멈추면 닫힌 판이 사라지는 움직임이 끝나지 않는다 — 막 연 판(마지막)에서 고른다
+  // 시계를 멈추면 닫힌 판이 사라지는 모션이 끝나지 않는다 — 막 연 판(마지막)에서 고른다
   await t.page.getByRole("option", { name: label, exact: true }).last().click()
 }
 /** 조건이 맞을 때까지 본다(바쁜 기계에서 시각에 매이지 않게 — 쥔 시계에서는 알림 뒤 React가 그리기를 기다림) */
@@ -163,7 +163,7 @@ export default {
       )
       await t.wait(50)
       t.eq(await el.inputValue(), "박ㅅ", "남음")
-      // 조합 중임을 글쇠 사건에 적지 않는 엔진(웹킷의 차례)
+      // 조합 중임을 키 사건에 적지 않는 엔진(웹킷의 차례)
       await el.evaluate((x) =>
         x.dispatchEvent(
           new KeyboardEvent("keydown", {
@@ -187,7 +187,7 @@ export default {
       await t.wait(450)
       t.eq(await log(t, "leading"), "「감귤」", "한 번")
     },
-    "UC-19-04 삭제 — 24 × 24 · 바로 알림 · 자리 그대로 · 초점은 칸 · 글이 없으면 안 보임":
+    "UC-19-04 삭제 — 24 × 24 · 바로 알림 · 자리 그대로 · 포커스는 칸 · 글이 없으면 안 보임":
       async (t) => {
         for (const id of ["leading", "inside"]) {
           // 디바운스 300 — 쥔 시계로(알림이 온 뒤에 지우고, 지운 뒤에는 시계를 옮기지 않아 「바로」가 디바운스가 아님을 본다)
@@ -203,7 +203,7 @@ export default {
           await logged(t, id, "「감귤」", `${id} 알림`)
           const b = await clear(t, id).boundingBox()
           t.eq([b.width, b.height], [24, 24], `${id} 24`)
-          t.eq((await input(t, id).boundingBox()).width, w, `${id} 폭`)
+          t.eq((await input(t, id).boundingBox()).width, w, `${id} 너비`)
           t.eq(
             await clear(t, id).getAttribute("aria-label"),
             "검색어 삭제",
@@ -212,7 +212,7 @@ export default {
           await clear(t, id).click()
           await logged(t, id, "「감귤」「」", `${id} 바로`)
           t.eq(await input(t, id).inputValue(), "", `${id} 비움`)
-          t.ok(await active(input(t, id)), `${id} 초점`)
+          t.ok(await active(input(t, id)), `${id} 포커스`)
           t.eq((await input(t, id).boundingBox()).width, w, `${id} 자리`)
           await t.tick(400)
           t.eq(await log(t, id), "「감귤」「」", `${id} 더 부르지 않음`)
@@ -233,7 +233,7 @@ export default {
       await t.wait(40)
       t.eq(await t.$("@esc-count").textContent(), "1", "창의 Esc")
     },
-    "UC-19-06 앞뒤 빈칸을 뗌 · 빈칸만은 알리지 않음 · 긴 글이 단추를 덮지 않음":
+    "UC-19-06 앞뒤 빈칸을 뗌 · 빈칸만은 알리지 않음 · 긴 글이 버튼을 덮지 않음":
       async (t) => {
         // 디바운스 300 — 쥔 시계로
         await t.openHeld()
@@ -249,7 +249,7 @@ export default {
           t.ok(i.x + i.width <= c.x + 0.5, `${id} 덮지 않음`)
         }
       },
-    "UC-19-07 치는 중 밖 값이 바뀌어도 글이 남고, 초점이 없으면 바뀜": async (
+    "UC-19-07 치는 중 밖 값이 바뀌어도 글이 남고, 포커스가 없으면 바뀜": async (
       t
     ) => {
       await t.open()
@@ -262,7 +262,7 @@ export default {
       t.eq(await input(t, "outer").inputValue(), "박스", "처음")
       await t.$("@set-outer").click()
       await t.wait(60)
-      t.eq(await input(t, "outer").inputValue(), "봉투", "초점 없음")
+      t.eq(await input(t, "outer").inputValue(), "봉투", "포커스 없음")
     },
     "UC-19-08 종류 — 기본 「전체」 · 이름 · 고른 줄 체크 · 글이 비면 종류만":
       async (t) => {
@@ -275,7 +275,7 @@ export default {
         t.eq(
           await s.getByRole("button", { name: /검색 종류/ }).count(),
           1,
-          "종류 단추 이름"
+          "종류 버튼 이름"
         )
         await kind(t, "kind").click()
         const all = t.page.getByRole("option", { name: "전체", exact: true })
@@ -315,7 +315,7 @@ export default {
         await input(t, "kind").press("Enter")
         t.eq(await log(t, "kind"), "「감귤/code」", "같은 값은 한 번")
       },
-    "UC-19-08 칸이 비어도 걸린 검색어가 있으면 종류를 바꿀 때 알림 · 단추로만이면 종류만":
+    "UC-19-08 칸이 비어도 걸린 검색어가 있으면 종류를 바꿀 때 알림 · 버튼으로만이면 종류만":
       async (t) => {
         // 비운 글의 0.3초 알림이 먼저 가지 않게 시계를 멈춘다
         await t.page.clock.install({ time: new Date("2026-11-26T00:00:00Z") })
@@ -337,7 +337,7 @@ export default {
         await t.tick(1000)
         t.eq(await log(t, "kind-manual"), "", "알리지 않음")
         await go(t, "kind-manual").click()
-        t.eq(await log(t, "kind-manual"), "「감귤/name」", "단추는 새 종류로")
+        t.eq(await log(t, "kind-manual"), "「감귤/name」", "버튼은 새 종류로")
       },
     "UC-19-08 종류 — 최소 88 · 글 --x · 선 없음 · 오른쪽 separator · 높이 상자 안 · 비활성은 한 번 흐림":
       async (t) => {
@@ -377,7 +377,7 @@ export default {
           t.eq(i.x, k.x + k.width, `${d} 글은 종류 바로 뒤`)
         }
         await t.open()
-        t.eq(await t.css("@kind-disabled", "opacity"), "0.5", "뿌리 흐림")
+        t.eq(await t.css("@kind-disabled", "opacity"), "0.5", "루트 흐림")
         t.eq(
           await t.css('[data-testid="kind-disabled"] .kui-select', "opacity"),
           "1",
@@ -401,7 +401,7 @@ export default {
         await kind(t, "kind").focus()
         const ring = () =>
           t.css('[data-testid="kind"] .kui-box', "outline-style")
-        await until(t, ring, "none", "종류에 초점 — 상자 고리 없음")
+        await until(t, ring, "none", "종류에 포커스 — 상자 고리 없음")
         t.eq(
           [
             await t.css(
@@ -491,7 +491,9 @@ export default {
         await clear(t, "manual").click()
         t.eq(await log(t, "manual"), "「감귤」「박스」「」", "삭제")
       },
-    "UC-19-12 붙기 전에 친 글이 남고 0.3초 뒤 알림(05 20-22)": async (t) => {
+    "UC-19-12 하이드레이션 전에 친 글이 남고 0.3초 뒤 알림(05 20-22)": async (
+      t
+    ) => {
       // 붙은 직후 건 디바운스 300 — 쥔 시계로(쪽을 열기 전에 멈춘다 · 실제 0.7초 뒤 한 번 읽으면 부하에서 알림 앞을 읽는다)
       await t.page.clock.install({ time: new Date(CLOCK_T0) })
       await t.page.clock.pauseAt(new Date(Date.parse(CLOCK_T0) + 3_600_000))
@@ -536,7 +538,7 @@ export default {
       },
     "UC-19-12 자바스크립트가 꺼져도 GET으로 감": Object.assign(
       async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/search-field`, { waitUntil: "load" })
         await input(t, "get").fill("감귤")
         await input(t, "get").press("Enter")
@@ -604,7 +606,7 @@ export default {
         t.eq(await log(t, id), "", `${id} 알림`)
       }
     },
-    "강제 색에서 아이콘이 보임": Object.assign(
+    "강제 색상에서 아이콘이 보임": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()

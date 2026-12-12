@@ -1,4 +1,4 @@
-// 39 DataTable · 40 RowMenu — 서버 컴포넌트 견본(칸 내용은 여기서, 줄 · 칸 요소는 부품의 클라이언트 파일이 만든다 · 명세 0.6)
+// 39 DataTable · 40 RowMenu — 서버 컴포넌트 데모(칸 내용은 여기서, 줄 · 칸 요소는 컴포넌트의 클라이언트 파일이 만든다 · 명세 0.6)
 import { Suspense } from "react"
 import { CellLink, DataTable, StatusBadge, type Column } from "kriedombu-ui"
 

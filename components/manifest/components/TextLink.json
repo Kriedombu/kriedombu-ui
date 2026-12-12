@@ -108,17 +108,17 @@
   "stories": [
     {
       "id": "text-link--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<p>\n  자세한 내용은 <TextLink href=\"/terms\">이용 약관</TextLink>을 확인해 주세요.\n</p>"
     },
     {
       "id": "text-link--2",
-      "name": "황금 페이지 focus-page",
+      "name": "예제 페이지 focus-page",
       "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/golden/list-page\">처음 화면으로</TextLink>"
     },
     {
       "id": "text-link--3",
-      "name": "황금 페이지 overview-page",
+      "name": "예제 페이지 overview-page",
       "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/golden/list-detail-page\">신청서 검토</TextLink>"
     }
   ]

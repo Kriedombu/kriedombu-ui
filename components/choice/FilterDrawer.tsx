@@ -1,11 +1,11 @@
 "use client"
 
-// 36 필터 서랍(FilterDrawer) — 단추(걸린 수 70) + 서랍 58(오른쪽 기본 · 왼쪽) 또는 아래 시트 59. 안의 조건은 바꾸는 즉시 적용(앱)
-// 아래 단추 둘: 「초기화」(테두리) · 닫고 결과로(주 단추 — 「24개 보기」는 앱의 글)(05 10-22 · 26 · 29). onReset이 없으면 주 단추 하나
+// 36 필터 드로어(FilterDrawer) — 버튼(걸린 수 70) + 드로어 58(오른쪽 기본 · 왼쪽) 또는 bottom sheet 59. 안의 조건은 바꾸는 즉시 적용(앱)
+// 아래 버튼 둘: 「초기화」(테두리) · 닫고 결과로(primary 버튼 — 「24개 보기」는 앱의 글)(05 10-22 · 26 · 29). onReset이 없으면 primary 버튼 하나
 // 초기화하면 그 자리에 「실행 취소」가 다음 조건을 걸거나 화면을 떠날 때까지 남는다(05 10-28 — 초를 세지 않음)
-// 원본: 대런 웹 kit/filter-drawer.tsx:19-116 · 견본 견본.jsx:42 · 130(Dr) · 부품.css:392-396
-// placement="auto"(결정 162 G23-2 · 3): 시트는 화면을 덮는 겹침이라 칸이 아니라 화면 폭으로 놓임을 고른다(M3 아래 시트 ↔ 옆 시트 · 문턱 768 = Radix sm).
-//   서버 · 첫 그림은 아래 시트 · 열린 채 문턱을 넘으면 닫지 않고 놓임만 바꾼다(열림은 이 부품이 쥠 — 앱의 isOpen이 있으면 그것)
+// 원본: 대런 웹 kit/filter-drawer.tsx:19-116 · 데모 데모.jsx:42 · 130(Dr) · 컴포넌트.css:392-396
+// placement="auto"(결정 162 G23-2 · 3): 시트는 화면을 덮는 겹침이라 칸이 아니라 화면 너비로 놓임을 고른다(M3 bottom sheet ↔ 옆 시트 · 임계값 768 = Radix sm).
+//   서버 · 첫 렌더는 bottom sheet · 열린 채 임계값을 넘으면 닫지 않고 놓임만 바꾼다(열림은 이 컴포넌트가 쥠 — 앱의 isOpen이 있으면 그것)
 import { SlidersHorizontal } from "lucide-react"
 import { useState, useSyncExternalStore, type ReactNode } from "react"
 
@@ -22,21 +22,21 @@ import { CountBadge } from "../status/CountBadge.tsx"
 import { useRenderState } from "../core/render-state.ts"
 
 export type FilterDrawerProps = DomProps & {
-  /** 단추 글 · 서랍 이름 — 기본 「필터」 */
+  /** 버튼 글 · 드로어 이름 — 기본 「필터」 */
   label?: string
   /** 걸린 조건 수 — 0이면 숫자를 붙이지 않음(05 10-27) */
   count?: number
-  /** right(기본) · left는 서랍 58, bottom은 아래 시트 59(손잡이 + ×), auto는 화면 768 아래 아래 시트 · 위 오른쪽 서랍(한 벌 — 결정 162 G23-2 · 3) */
+  /** right(기본) · left는 드로어 58, bottom은 bottom sheet 59(손잡이 + ×), auto는 화면 768 아래 bottom sheet · 위 오른쪽 드로어(한 벌 — 결정 162 G23-2 · 3) */
   placement?: "right" | "left" | "bottom" | "auto"
-  /** 닫고 결과로 가는 단추 글 — 「24개 보기」는 앱이 만든다. 0건이면 앱이 준 글 그대로 */
+  /** 닫고 결과로 가는 버튼 글 — 「24개 보기」는 앱이 만든다. 0건이면 앱이 준 글 그대로 */
   resultLabel?: string
-  /** 결과 수를 불러오는 동안 — 주 단추가 앞 글을 지키고 처리 중(05 10-27) */
+  /** 결과 수를 불러오는 동안 — primary 버튼이 앞 글을 지키고 처리 중(05 10-27) */
   isLoading?: boolean
-  /** 서랍 안 조건을 모두 푼다 — 없고 resetHref도 없으면 단추 하나 */
+  /** 드로어 안 조건을 모두 푼다 — 없고 resetHref도 없으면 버튼 하나 */
   onReset?: () => void
   /** 링크 꼴 초기화 — 조건을 모두 뺀 주소 */
   resetHref?: string
-  /** 초기화한 조건을 되살린다 — 있으면 초기화 뒤 그 자리에 「실행 취소」 */
+  /** 초기화한 조건을 복원한다 — 있으면 초기화 뒤 그 자리에 「실행 취소」 */
   onUndo?: () => void
   /** 링크 꼴 — 초기화 앞의 주소. 없으면 누를 때의 주소를 기억한다 */
   undoHref?: string
@@ -46,14 +46,14 @@ export type FilterDrawerProps = DomProps & {
   defaultOpen?: boolean
   onOpenChange?: (isOpen: boolean) => void
   isDisabled?: boolean
-  /** 서랍 안의 조건(FilterPanel · 28 · 29 · 31 …) */
+  /** 드로어 안의 조건(FilterPanel · 28 · 29 · 31 …) */
   children: ReactNode
 }
 
-/** auto 놓임의 문턱 — 화면 768부터 오른쪽 서랍 */
+/** auto 놓임의 임계값 — 화면 768부터 오른쪽 드로어 */
 const WIDE = "(min-width: 768px)"
 
-/** 화면이 문턱 위인가 — 서버 · 첫 그림은 아래(false). on이 아니면 재지 않음 */
+/** 화면이 임계값 위인가 — 서버 · 첫 렌더는 아래(false). on이 아니면 재지 않음 */
 function useWideScreen(on: boolean) {
   return useSyncExternalStore(
     (cb) => {
@@ -87,7 +87,7 @@ export function FilterDrawer({
 }: FilterDrawerProps) {
   const copy = useCopy().filterDrawer
   const ready = useReady()
-  // auto — 화면 폭으로 놓임 · 열림은 여기서 쥐어 놓임이 바뀌어도 이어진다
+  // auto — 화면 너비로 놓임 · 열림은 여기서 쥐어 놓임이 바뀌어도 이어진다
   const auto = placement === "auto"
   const wide = useWideScreen(auto)
   const [ownOpen, setOwnOpen] = useState(defaultOpen ?? false)
@@ -96,7 +96,7 @@ export function FilterDrawer({
   const n = Math.max(0, Math.floor(count) || 0)
   const isLink = Boolean(resetHref)
 
-  // 초기화 — 다음 조건을 걸면(수가 다시 생기면) 「실행 취소」를 걷는다
+  // 초기화 — 다음 조건을 걸면(수가 다시 생기면) 「실행 취소」를 제거한다
   const [cleared, setCleared] = useRenderState<{ href?: string } | null>(null)
   const [had, setHad] = useState(n > 0)
   if (had !== n > 0) {
@@ -188,7 +188,7 @@ export function FilterDrawer({
     title: name,
     closeLabel: copy.close(name),
     footer,
-    // 안의 조건 링크는 서랍을 닫지 않는다 — 바꾸는 즉시 적용되고 결과 단추로 닫는다(대런 웹)
+    // 안의 조건 링크는 드로어를 닫지 않는다 — 바꾸는 즉시 적용되고 결과 버튼으로 닫는다(대런 웹)
     closeOnLink: false,
     ...(auto
       ? {

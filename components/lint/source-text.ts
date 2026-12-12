@@ -1,4 +1,4 @@
-// 글 읽기 도우미 — 덮기 검사(bin `kriedombu-ui check` · components/lint/overrides.ts)와 레포의 시스템 검사(scripts/lib/css-walk.mjs가 다시 내보냄)가
+// 글 읽기 도우미 — 오버라이드 검사(bin `kriedombu-ui check` · components/lint/overrides.ts)와 레포의 시스템 검사(scripts/lib/css-walk.mjs가 다시 내보냄)가
 // 함께 쓴다. 주석 · 문자열은 같은 길이의 빈칸으로 가려 줄 번호를 지킨다(D10 ② — 앱이 돌리는 검사와 레포 검사가 같은 몸을 쓰게 여기로 옮김)
 
 /** CSS 주석 · 문자열을 빈칸으로(줄바꿈은 남김) */

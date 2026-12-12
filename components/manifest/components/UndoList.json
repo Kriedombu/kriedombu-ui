@@ -3,8 +3,8 @@
   "name": "UndoList",
   "path": "dist/table/UndoList.d.ts",
   "import": "import { UndoList } from \"kriedombu-ui\"",
-  "summary": "되살릴 수 있는 삭제 — 묻지 않고 삭제한 뒤 바로 실행 취소",
-  "avoid": "되살릴 수 없는 삭제는 ConfirmDialog",
+  "summary": "복원할 수 있는 삭제 — 묻지 않고 삭제한 뒤 바로 실행 취소",
+  "avoid": "복원할 수 없는 삭제는 ConfirmDialog",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -79,7 +79,7 @@
   "stories": [
     {
       "id": "undo-list--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { UndoList } from \"kriedombu-ui\"\n\n<UndoList label=\"받는 분 목록\" items={items} onRemove={remove} onUndo={restore} />"
     },
     {

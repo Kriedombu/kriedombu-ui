@@ -113,7 +113,7 @@ function SaveForm() {
         }}
         actions={
           <>
-            {/* 붙기 전 제출은 FormFrame이 막는다(action 없음 → method="dialog" · 제출 단추는 모양 그대로 aria-disabled — 결정 198 ③) */}
+            {/* 하이드레이션 전 제출은 FormFrame이 막는다(action 없음 → method="dialog" · 제출 버튼은 모양 그대로 aria-disabled — 결정 198 ③) */}
             <Button type="submit" isPending={save.isPending} data-testid="save">
               저장
             </Button>
@@ -145,7 +145,7 @@ function SaveForm() {
       </FormFrame>
       <p>
         붙음 <TestOut data-testid="ready">{String(ready)}</TestOut> · 보낸 키{" "}
-        <TestOut data-testid="sent">{sent.join(" ")}</TestOut> · 새로 받기{" "}
+        <TestOut data-testid="sent">{sent.join(" ")}</TestOut> · 새로고침{" "}
         <TestOut data-testid="refreshes">{refreshes}</TestOut> · 옮김{" "}
         <TestOut data-testid="moved">{moved}</TestOut>
       </p>

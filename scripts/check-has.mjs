@@ -1,7 +1,7 @@
-// 시스템 검사 5 — `:has()` 없음(W1-첫일 3절 11 · 00-공통 8 「:has()와 짧은 클래스 이름을 쓰지 않는다」 · 부품-쓰는법 규칙 「:has() 금지」)
+// 시스템 검사 5 — `:has()` 없음(W1-첫일 3절 11 · 00-공통 8 「:has()와 짧은 클래스 이름을 쓰지 않는다」 · 컴포넌트-사용법 규칙 「:has() 금지」)
 // 보는 것: components/ · app/의 CSS와 TS · TSX · MJS. CSS는 주석을 뺀 글, 코드는 주석을 뺀 글(문자열 · 템플릿 · 정규식 글자 안은 본다 —
 //   querySelector(":has(…)")나 CSS 문자열도 같은 규칙). 허용 없음.
-// 환경: HAS_ROOTS(쉼표 — 위반 주입 시험용. 기본 components,app)
+// 환경: HAS_ROOTS(쉼표 — 위반 주입 테스트용. 기본 components,app)
 import { existsSync } from "node:fs"
 
 import { lineOf, mask, maskJsComments, read, walk } from "./lib/css-walk.mjs"

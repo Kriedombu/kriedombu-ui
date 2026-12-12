@@ -1,5 +1,5 @@
-// 초점 되돌리기(명세 102) — 원본 대런 웹 · 어드민 confirm.tsx. 창은 role이 아니라 data-slot으로 본다(토스트는 창이 아니다)
-/** 화면을 덮는 창 — 서랍 · 시트 · 입력 창도 */
+// 포커스 되돌리기(명세 102) — 원본 대런 웹 · 어드민 confirm.tsx. 창은 role이 아니라 data-slot으로 본다(토스트는 창이 아니다)
+/** 화면을 덮는 창 — 드로어 · 시트 · 입력 창도 */
 export const OVERLAY_SLOTS = [
   "confirm-dialog",
   "form-dialog",
@@ -21,11 +21,11 @@ export function afterMenusClose(fn: () => void): () => void {
 const main = () =>
   document.getElementById("main") ?? document.querySelector<HTMLElement>("main")
 
-/** 앱이 부른 되돌림(refocusAfterOverlay)이 기다리는 수 — 창이 스스로 돌려주는 초점이 앞지르지 않게 한다 */
+/** 앱이 부른 되돌림(refocusAfterOverlay)이 기다리는 수 — 창이 스스로 돌려주는 포커스가 앞지르지 않게 한다 */
 let moving = 0
 export const isMovingFocus = () => moving > 0
 
-/** 본문 — 초점이 갈 곳을 잃었을 때 */
+/** 본문 — 포커스가 갈 곳을 잃었을 때 */
 export const focusMain = () => main()?.focus()
 
 const usable = (el: HTMLElement | null | undefined): el is HTMLElement =>
@@ -35,7 +35,7 @@ const isLost = () => {
   return !a || a === document.body
 }
 
-/** 사람이 움직인 신호 — 되돌림을 기다리는 동안 생긴 누름 · 글쇠 · 입력 */
+/** 사람이 움직인 신호 — 되돌림을 기다리는 동안 생긴 누름 · 키 · 입력 */
 const USER_EVENTS = [
   "pointerdown",
   "mousedown",
@@ -44,7 +44,7 @@ const USER_EVENTS = [
   "beforeinput",
 ] as const
 
-/** 연 단추가 나중에 사라져도(목록이 다시 그려짐) 초점을 잃지 않게 보는 동안 — 약 3초(대런 어드민 payments-list) */
+/** 연 버튼이 나중에 사라져도(목록이 다시 그려짐) 포커스를 잃지 않게 보는 동안 — 약 3초(대런 어드민 payments-list) */
 const WATCH_FRAMES = 180
 
 export type GiveBack = {
@@ -52,18 +52,18 @@ export type GiveBack = {
   overlay?: Element | null
   /** 갈 자리 — 그때 고른다. 쓸 수 없으면 본문 */
   target: () => HTMLElement | null | undefined
-  /** react-aria가 창이 열릴 때 기억했다가 돌려주는 자리 — 초점이 거기 있으면(사람이 움직이지 않았으면) 되돌림의 몫으로 본다 */
+  /** react-aria가 창이 열릴 때 기억했다가 돌려주는 자리 — 포커스가 거기 있으면(사람이 움직이지 않았으면) 되돌림의 몫으로 본다 */
   restored?: HTMLElement | null
-  /** 연 자리 — 닫힌 뒤 3초 안에 사라지면 초점을 잃지 않게 본다 */
+  /** 연 자리 — 닫힌 뒤 3초 안에 사라지면 포커스를 잃지 않게 본다 */
   watch?: HTMLElement | null
-  /** 앱이 부름 — 창이 스스로 돌려주는 초점보다 앞선다 */
+  /** 앱이 부름 — 창이 스스로 돌려주는 포커스보다 앞선다 */
   isApp?: boolean
 }
 
 /**
- * 창이 닫힌 뒤 초점을 한 번 준다(56-59 · 앱 · 61 · 66이 함께 쓰는 하나의 길 — 05 「동작」 102).
- * 그사이 사람이나 앱이 초점을 옮겼으면 빼앗지 않는다(05 56). 다음 프레임에는 초점을 잃었을 때만 한 번 더 준다 —
- * react-aria가 돌려주는 동작은 창이 빠진 첫 프레임에 우리 뒤에 오고, 그때 초점이 body가 아니면 아무것도 하지 않는다
+ * 창이 닫힌 뒤 포커스를 한 번 준다(56-59 · 앱 · 61 · 66이 함께 쓰는 하나의 길 — 05 「동작」 102).
+ * 그사이 사람이나 앱이 포커스를 옮겼으면 빼앗지 않는다(05 56). 다음 프레임에는 포커스를 잃었을 때만 한 번 더 준다 —
+ * react-aria가 돌려주는 동작은 창이 빠진 첫 프레임에 우리 뒤에 오고, 그때 포커스가 body가 아니면 아무것도 하지 않는다
  */
 export function giveFocusBack({
   overlay,
@@ -73,7 +73,7 @@ export function giveFocusBack({
   isApp = false,
 }: GiveBack): void {
   if (isApp) moving++
-  // 앱이 부른 때 초점이 있던 자리 — 그대로면 앱이 맡은 자리다
+  // 앱이 부른 때 포커스가 있던 자리 — 그대로면 앱이 맡은 자리다
   const from = isApp ? document.activeElement : null
   let acted = false
   const onUser = () => {
@@ -88,7 +88,7 @@ export function giveFocusBack({
     overlay === undefined
       ? !document.querySelector(OVERLAYS)
       : !overlay?.isConnected
-  /** 초점이 되돌림의 몫인가 — 잃음 · 본문 · 닫힌 창 안 · 사람이 움직이지 않았는데 react-aria가 돌려준 자리 · 부른 때 그대로 · 남은 창 안 */
+  /** 포커스가 되돌림의 몫인가 — 잃음 · 본문 · 닫힌 창 안 · 사람이 움직이지 않았는데 react-aria가 돌려준 자리 · 부른 때 그대로 · 남은 창 안 */
   const isOurs = () => {
     const a = document.activeElement
     if (!a || a === document.body || a.id === "main") return true
@@ -128,8 +128,8 @@ export function giveFocusBack({
 }
 
 /**
- * 창이 닫힌 뒤 연 자리로 초점(앱이 부름). overlay를 주면 그 창이 사라지기만 기다린다(창 위의 창 — 05 60·70-18).
- * 연 자리가 사라졌으면 본문으로. 그사이 사람이 옮긴 초점은 빼앗지 않는다
+ * 창이 닫힌 뒤 연 자리로 포커스(앱이 부름). overlay를 주면 그 창이 사라지기만 기다린다(창 위의 창 — 05 60·70-18).
+ * 연 자리가 사라졌으면 본문으로. 그사이 사람이 옮긴 포커스는 빼앗지 않는다
  */
 export function refocusAfterOverlay(
   opener: HTMLElement | null | undefined,

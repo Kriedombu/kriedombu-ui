@@ -1,15 +1,15 @@
-// 브라우저 점검 목록의 부품 몫 셋(팩토리 수주-워크플로 「브라우저 점검 목록」 4 · 12 · 14 — docs/점검-표.md에서 이 검사를 가리키는 칸)
-//   부품 페이지(/parts/<slug>)과 견본 화면 · 틀(대장의 처음 주소)마다 — 결정 96 「브라우저 점검 17은 모두 표에」 · 레포 CLAUDE.md 「부품 품질 항목만」
-//   ④ 새 탭(⌘ · Ctrl 누름): 본문의 같은 사이트 링크(a[href] — 같은 페이지 안의 해시 링크 포함 · 「#」 하나 · 내려받기 · target · mailto · tel 아님) 앞의 셋을 플랫폼 글쇠로 누르면
+// 브라우저 점검 목록의 컴포넌트 몫 셋(팩토리 수주-워크플로 「브라우저 점검 목록」 4 · 12 · 14 — docs/점검-표.md에서 이 검사를 가리키는 칸)
+//   컴포넌트 페이지(/parts/<slug>)과 샘플 화면 · 템플릿(레지스트리의 처음 주소)마다 — 결정 96 「브라우저 점검 17은 모두 표에」 · 레포 CLAUDE.md 「컴포넌트 품질 항목만」
+//   ④ 새 탭(⌘ · Ctrl 누름): 본문의 같은 사이트 링크(a[href] — 같은 페이지 안의 해시 링크 포함 · 「#」 하나 · 내려받기 · target · mailto · tel 아님) 앞의 셋을 플랫폼 키로 누르면
 //      새 페이지가 열리고 지금 페이지의 주소는 그대로(원문 「링크가 아니라 안 열림 · 원래 탭이 옮겨 감」 · 「헤드리스는 플랫폼 키로」)
 //   ⑫ 확대 200%: 640 × 450 CSS px(1280 화면의 200%)에서 가로 넘침 0(넘김 칸 [data-scroll-x] 안은 뺌 — check:common ②와 같은 식)
-//   ⑫ 글자만 200%: 파이어폭스 최소 글자 크기 28px(촘촘 본문 14px의 200% — 글만 커지고 상자 · 폭은 그대로)로 1280에서 가로 넘침 0.
+//   ⑫ 글자만 200%: 파이어폭스 최소 글자 크기 28px(촘촘 본문 14px의 200% — 글만 커지고 상자 · 너비는 그대로)로 1280에서 가로 넘침 0.
 //      헤드리스 파이어폭스는 글자 배율(ui.textScaleFactor · font.size.systemFontScale)을 받지 않아(2026-11-28 실측 — 20px 글 높이 24 그대로)
-//      최소 글자 크기(font.minimum-size.*)로 갈음한다. 걸렸는지 먼저 잰다 — 10px 시험 글의 높이가 28 미만이면 잰 것이 없으므로 실패
-//   ⑭ 자바스크립트 끔: 서버가 그린 HTML만으로 — 응답 200대 · 부품 페이지는 견본 절([data-demo])마다 글이나 그림 · 칸이 있고, 견본 화면은 main에 글이 있다
-//      (원문 「내용 없음」 — 하이드레이션 전에 누르기 · 입력은 부품마다의 시험 「붙기 전」 줄이 잰다)
+//      최소 글자 크기(font.minimum-size.*)로 갈음한다. 걸렸는지 먼저 잰다 — 10px 테스트 글의 높이가 28 미만이면 잰 것이 없으므로 실패
+//   ⑭ 자바스크립트 끔: 서버가 그린 HTML만으로 — 응답 200대 · 컴포넌트 페이지는 데모 절([data-demo])마다 글이나 그림 · 칸이 있고, 샘플 화면은 main에 글이 있다
+//      (원문 「내용 없음」 — 하이드레이션 전에 누르기 · 입력은 컴포넌트마다의 테스트 「하이드레이션 전」 줄이 잰다)
 //   C-027 ① 칸 밖으로 넘친 내용(이월 C-027 「높이가 정해진 칸의 안쪽 요소가 넘거나 잘림」 — 모든 경로 × 360 · 768 · 1280, 여기서는 320도):
-//      누르는 칸(단추 · 탭 · 스위치 · 라디오 · 체크 · 칩)과 배지 · 꼬리표마다 안쪽 글 · 요소의 상자가 칸 밖으로 1px 넘게 나가면 실패.
+//      누르는 칸(버튼 · 탭 · 스위치 · 라디오 · 체크 · 칩)과 배지 · 태그마다 안쪽 글 · 요소의 상자가 칸 밖으로 1px 넘게 나가면 실패.
 //      말줄임(text-overflow: ellipsis · line-clamp)을 건 칸 · 절대 위치 요소 · 읽기 전용 숨은 글은 뺀다. ②(두 줄 꺾임) · ③(세로 가운데 1px)은 check:common ③
 // 사용: pnpm build:review 뒤 `pnpm check:browser-items` · 좁히기 PARTS · SCREENS(scripts/lib/paths.mjs) · ITEMS=4,12,14,27 · BROWSER_PART=k/n(페이지 목록을 n몫으로)
 //   동시 수는 하나(페이지를 차례로 연다 — 결정 93 · 94). 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
@@ -47,7 +47,7 @@ const PAGES = share(
 const unknown = ITEMS.filter((i) => !["4", "12", "14", "27"].includes(i))
 if (unknown.length || !PAGES.length) {
   console.error(
-    `점검 목록 부품 몫 실패 — 잴 것이 없다(ITEMS ${unknown.join(" · ") || "-"} · 페이지 ${PAGES.length})`
+    `점검 목록 컴포넌트 몫 실패 — 잴 것이 없다(ITEMS ${unknown.join(" · ") || "-"} · 페이지 ${PAGES.length})`
   )
   process.exit(1)
 }
@@ -163,7 +163,7 @@ try {
                 counts["4"]++
                 if (!other)
                   failures.push(
-                    `${p.slug} ④ 「${hrefs[i]}」 — 플랫폼 글쇠로 눌러도 새 페이지가 열리지 않음${why}`
+                    `${p.slug} ④ 「${hrefs[i]}」 — 플랫폼 키로 눌러도 새 페이지가 열리지 않음${why}`
                   )
                 if (page.url() !== here)
                   failures.push(
@@ -204,7 +204,7 @@ try {
               })
             )
             const page = await ctx.newPage()
-            // 붙기 전: 자바스크립트 끔(⑭ — 붙지 않는 쪽)
+            // 하이드레이션 전: 자바스크립트 끔(⑭ — 붙지 않는 쪽)
             const res = await page.goto(server.base + p.path, {
               waitUntil: "load",
             })
@@ -225,7 +225,7 @@ try {
                   return main && has(main) ? [] : ["main"]
                 }
                 const demos = [...document.querySelectorAll("[data-demo]")]
-                if (!demos.length) return ["견본 절 0"]
+                if (!demos.length) return ["데모 절 0"]
                 return demos.filter((d) => !has(d)).map((d) => d.dataset.demo)
               }, p.part)
               if (empty.length)
@@ -234,7 +234,7 @@ try {
                 )
             }
           })
-        // C-027 ① 칸 밖으로 넘친 내용 — 폭 넷 × 밀도 셋
+        // C-027 ① 칸 밖으로 넘친 내용 — 너비 넷 × 밀도 셋
         if (ITEMS.includes("27"))
           await unit(`${p.slug} C-027 ①`, async (own) => {
             const ctx = own(
@@ -331,7 +331,7 @@ try {
                       return out
                     })
                   let bad = await measure()
-                  // 폭 · 밀도를 바꾼 직후의 움직임(컨테이너 질의로 바뀌는 배치)을 재지 않게 — 넘침이 보이면 0.4초 뒤 한 번 더 재서 그때도 넘친 것만
+                  // 너비 · 밀도를 바꾼 직후의 모션(컨테이너 질의로 바뀌는 배치)을 재지 않게 — 넘침이 보이면 0.4초 뒤 한 번 더 재서 그때도 넘친 것만
                   if (bad.length) {
                     await page.waitForTimeout(400)
                     bad = await measure()
@@ -405,10 +405,10 @@ try {
 
 if (failures.length) {
   console.error(
-    `점검 목록 부품 몫 실패 ${failures.length}건(페이지 ${PAGES.length}${process.env.BROWSER_PART ? ` · 몫 ${process.env.BROWSER_PART}` : ""})\n- ${failures.join("\n- ")}`
+    `점검 목록 컴포넌트 몫 실패 ${failures.length}건(페이지 ${PAGES.length}${process.env.BROWSER_PART ? ` · 몫 ${process.env.BROWSER_PART}` : ""})\n- ${failures.join("\n- ")}`
   )
   process.exit(1)
 }
 console.log(
-  `점검 목록 부품 몫 통과 — 페이지 ${PAGES.length}${process.env.BROWSER_PART ? `(몫 ${process.env.BROWSER_PART})` : ""} · ④ 새 탭 링크 ${counts["4"]}(링크 없는 페이지 ${counts["4-none"]}) · ⑫ 확대 200% ${counts["12a"]} · 글자만 200% ${counts["12b"]} · ⑭ 자바스크립트 끔 ${counts["14"]} · C-027 ① 칸 밖 넘침 ${counts["27"]}(폭 × 밀도)`
+  `점검 목록 컴포넌트 몫 통과 — 페이지 ${PAGES.length}${process.env.BROWSER_PART ? `(몫 ${process.env.BROWSER_PART})` : ""} · ④ 새 탭 링크 ${counts["4"]}(링크 없는 페이지 ${counts["4-none"]}) · ⑫ 확대 200% ${counts["12a"]} · 글자만 200% ${counts["12b"]} · ⑭ 자바스크립트 끔 ${counts["14"]} · C-027 ① 칸 밖 넘침 ${counts["27"]}(너비 × 밀도)`
 )

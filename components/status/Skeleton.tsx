@@ -9,7 +9,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type SkeletonProps = DomProps & {
   shape?: "line" | "box" | "circle"
-  /** CSS 폭 */
+  /** CSS 너비 */
   width?: string
   /** 줄 여럿 — 마지막 줄은 짧다 */
   lines?: number

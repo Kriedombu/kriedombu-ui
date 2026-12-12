@@ -31,7 +31,7 @@ const CARD = {
 } as const
 const Card = ({ n }: { n: number }) => <div style={CARD}>카드 {n}</div>
 
-/** 넓은 칸을 담는 가로 넘김 자리 */
+/** 넓은 칸을 담는 가로 스크롤 자리 */
 function Wide({
   label,
   children,
@@ -61,7 +61,7 @@ export default function GridDemo() {
           id={`cards-${size}`}
           title={`CardGrid ${size} — 부모 너비마다`}
         >
-          <Wide label={`카드 격자 ${size}`}>
+          <Wide label={`카드 그리드 ${size}`}>
             {WIDTHS.map((w) => (
               <div key={w} style={{ width: w }}>
                 <CardGrid size={size} data-testid={`g-${size}-${w}`}>
@@ -101,9 +101,9 @@ export default function GridDemo() {
       </Section>
       <Section
         id="card-horizontal"
-        title="줄 카드 격자 orientation=horizontal — 최소 칸 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로와 같음 · 카드는 방향을 적지 않음(결정 162 G21)"
+        title="줄 카드 그리드 orientation=horizontal — 최소 칸 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로와 같음 · 카드는 방향을 적지 않음(결정 162 G21)"
       >
-        <Wide label="줄 카드 격자">
+        <Wide label="줄 카드 그리드">
           {[1168, 928, 500, 328].map((w) => (
             <div key={w} style={{ width: w }}>
               <CardGrid orientation="horizontal" data-testid={`h-${w}`}>
@@ -156,7 +156,7 @@ export default function GridDemo() {
         id="columns"
         title="Columns — panel 640 · field 560 · section 760"
       >
-        <Wide label="같은 폭 칸">
+        <Wide label="같은 너비 칸">
           {(
             [
               ["panel", 639],
@@ -187,7 +187,7 @@ export default function GridDemo() {
         id="columns-props"
         title="Columns collapseBelow · gap — 임계값 480 · 사이 section(479 한 열 · 480 두 열)"
       >
-        <Wide label="문턱과 사이를 고른 칸">
+        <Wide label="임계값과 사이를 고른 칸">
           {[479, 480].map((w) => (
             <div key={w} style={{ width: w }}>
               <Columns
@@ -204,7 +204,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="split"
-        title="Split — aside 800 · 256 · 왼쪽(시작) 옆칸 asideAt=start(800 · 쌓이면 제 폭 그대로 시작선 — 결정 162 G24) · half 760 · 1024 · 빈 사이드 열"
+        title="Split — aside 800 · 256 · 왼쪽(시작) 사이드 영역 asideAt=start(800 · 쌓이면 제 너비 그대로 시작선 — 결정 162 G24) · half 760 · 1024 · 빈 사이드 열"
       >
         <Wide label="두 칸">
           {[799, 800].map((w) => (
@@ -259,7 +259,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="split-filter"
-        title="Split filter — 왼쪽 필터 열 208 + 32 · 열 오른쪽 세로선 · 759는 왼쪽 열 숨김(W2 판정 3-3) · 드로어 버튼 자리 FilterToggle은 그 폭에서만(결정 162 G23-1)"
+        title="Split filter — 왼쪽 필터 열 208 + 32 · 열 오른쪽 세로선 · 759는 왼쪽 열 숨김(W2 판정 3-3) · 드로어 버튼 자리 FilterToggle은 그 너비에서만(결정 162 G23-1)"
       >
         <Wide label="왼쪽 필터 칸">
           {[759, 760].map((w) => (

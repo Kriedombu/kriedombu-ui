@@ -168,7 +168,10 @@ export default function StatTilesDemo() {
           ]}
         />
       </Section>
-      <Section id="text" title="글 값 — 등급 · 상태 · 긴 글 · 빈 글 · 좁은 폭">
+      <Section
+        id="text"
+        title="글 값 — 등급 · 상태 · 긴 글 · 빈 글 · 좁은 너비"
+      >
         <StatTiles data-testid="text-read" label="내 현황 요약" tiles={TIER} />
         <StatTiles
           data-testid="text-link"

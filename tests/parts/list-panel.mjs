@@ -1,4 +1,4 @@
-// 화면2r ListPanel — 명세 30의 화면2r 시험 줄 · 05 30-32 · 30-33 · 30-35 · 70-7 · UC-화면2r
+// 화면2r ListPanel — 명세 30의 화면2r 테스트 줄 · 05 30-32 · 30-33 · 30-35 · 70-7 · UC-화면2r
 import { focusIs, hydrated } from "../overlay-lib.mjs"
 
 const P = '[data-testid="panel"]'
@@ -16,7 +16,7 @@ export default [
   {
     slug: "list-panel",
     tests: {
-      "한 판 — 도구 줄(role=search 「주문 필터」) → 조건 줄 → flush 표 → 페이지 · 조건 없음은 「전체 23건」 · 초기화 없음(UC-화면2r-01 · 03)":
+      "한 판 — 툴바(role=search 「주문 필터」) → 조건 줄 → flush 표 → 페이지 · 조건 없음은 「전체 23건」 · 초기화 없음(UC-화면2r-01 · 03)":
         async (t) => {
           await t.open()
           t.eq(
@@ -24,7 +24,7 @@ export default [
               .locator(`${P} .kui-listing-tools`)
               .getAttribute("aria-label"),
             "주문 필터",
-            "도구 줄 이름"
+            "툴바 이름"
           )
           const order = await t.page
             .locator(P)
@@ -65,15 +65,15 @@ export default [
             "정렬 숨은 글"
           )
         },
-      "필터(36 FilterPick)를 고르면 replace · 1페이지 · 「결과 5건 / 전체 23건」 · 표의 y 같음 · 스크롤 자리 그대로 · 단추 안 값(UC-화면2r-02)":
+      "필터(36 FilterPick)를 고르면 replace · 1페이지 · 「결과 5건 / 전체 23건」 · 표의 y 같음 · 스크롤 자리 그대로 · 버튼 안 값(UC-화면2r-02)":
         async (t) => {
           await t.open({ page: "2" })
           const trig = `${P} [data-slot="filter-pick"]`
           await hydrated(t, trig)
           await t.page.evaluate(() => window.scrollTo(0, 60))
-          // 단추에 초점을 줄 때 브라우저가 머리글 밑의 단추를 보이게 당긴다 — 그 뒤부터 잰다
+          // 버튼에 포커스를 줄 때 브라우저가 헤더 밑의 버튼을 보이게 당긴다 — 그 뒤부터 잰다
           await t.page.locator(trig).focus()
-          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           await t.wait(100)
           const y = await tableY(t)
@@ -110,9 +110,9 @@ export default [
               .locator(`${trig} .kui-filter-pick-value`)
               .textContent(),
             "승인 대기",
-            "단추 안 값"
+            "버튼 안 값"
           )
-          await focusIs(t, "st", "고른 뒤 초점은 필터 단추")
+          await focusIs(t, "st", "고른 뒤 포커스는 필터 버튼")
         },
       "칩 해제 · 필터 초기화 → 실행 취소(37) · 표의 y 같음(UC-화면2r-05 · 06)":
         async (t) => {
@@ -143,9 +143,9 @@ export default [
           await hydrated(t, input)
           await t.page.evaluate(() => window.scrollTo(0, 60))
           const hist = await t.page.evaluate(() => history.length)
-          // 칸에 글을 넣을 때 시험 도구가 칸을 화면 안으로 옮긴다 — 자리는 넣은 뒤부터 잰다
+          // 칸에 글을 넣을 때 테스트 도구가 칸을 화면 안으로 옮긴다 — 자리는 넣은 뒤부터 잰다
           await t.page.locator(input).fill("OR-300")
-          // 칸에 초점이 가며 엔진이 하는 스크롤(scroll-padding)이 끝난 뒤 — 파이어폭스는 다음 그림 틀에서 옮겨, 표의 y를 옮기기 전에 재고 스크롤은 옮긴 뒤에 쟀다(잼 — y 134 → 149 · 스크롤 60 → 45)
+          // 칸에 포커스가 가며 엔진이 하는 스크롤(scroll-padding)이 끝난 뒤 — 파이어폭스는 다음 그림 템플릿에서 옮겨, 표의 y를 옮기기 전에 재고 스크롤은 옮긴 뒤에 쟀다(잼 — y 134 → 149 · 스크롤 60 → 45)
           await t.still('[data-testid="table"]', { frames: 3 })
           const y = await tableY(t)
           const sy = await t.page.evaluate(() => scrollY)
@@ -160,7 +160,7 @@ export default [
           t.eq(await t.page.evaluate(() => scrollY), sy, "스크롤 자리 그대로")
           t.eq(await tableY(t), y, "표의 y 같음")
         },
-      "정렬 — 같은 것은 아무 일 없음 · 다른 것은 1페이지 · 자리 그대로 · 표 머리 링크도 replace(UC-화면2r-08)":
+      "정렬 — 같은 것은 아무 일 없음 · 다른 것은 1페이지 · 자리 그대로 · 표 헤더 링크도 replace(UC-화면2r-08)":
         async (t) => {
           await t.open({ page: "2" })
           const b = '.kui-listing-sort [data-slot="sort-menu"]'
@@ -183,7 +183,7 @@ export default [
               .locator(`${'[data-testid="table"]'} .kui-table-th >> nth=1`)
               .getAttribute("aria-sort"),
             "descending",
-            "표 머리에도"
+            "표 헤더에도"
           )
         },
       "페이지는 push · 조건 · 페이지 · 뒤로 가기 복구 · 새로고침 그대로(UC-화면2r-09)":
@@ -265,7 +265,7 @@ export default [
             "요약"
           )
         },
-      "불러오는 중 — 도구 줄은 쓸 수 있고 표는 뼈대 · 결과 수는 앞 수(UC-화면2r-11 · 05 30-35)":
+      "불러오는 중 — 툴바는 쓸 수 있고 표는 뼈대 · 결과 수는 앞 수(UC-화면2r-11 · 05 30-35)":
         async (t) => {
           await t.open({ loading: "1" })
           t.eq(
@@ -289,7 +289,7 @@ export default [
             "검색 칸 씀"
           )
         },
-      "도구 줄 높이 --c-h · 검색 224-320(넓으면 320) · 정렬 오른쪽 끝 · 부모 400 아래 검색 꽉 · 400부터 담기면 한 줄 · 360 넘침 0(UC-화면2r-12 · W2 판정 2-6)":
+      "툴바 높이 --c-h · 검색 224-320(넓으면 320) · 정렬 오른쪽 끝 · 부모 400 아래 검색 꽉 · 400부터 담기면 한 줄 · 360 넘침 0(UC-화면2r-12 · W2 판정 2-6)":
         async (t) => {
           for (const [d, h] of [
             ["compact", 32],
@@ -326,7 +326,7 @@ export default [
             0.6,
             "정렬 오른쪽 끝"
           )
-          // 반 화면 폭 — 부모가 「검색 224 + 필터 + 정렬」을 담으면 한 줄, 검색은 224-320
+          // 반 화면 너비 — 부모가 「검색 224 + 필터 + 정렬」을 담으면 한 줄, 검색은 224-320
           for (const w of [520, 720]) {
             await t.page.setViewportSize({ width: w, height: 800 })
             await t.open()
@@ -384,23 +384,19 @@ export default [
             )
           }
         },
-      "인쇄 — 도구 줄 · 조건 줄 · 페이지 없음": async (t) => {
+      "인쇄 — 툴바 · 조건 줄 · 페이지 없음": async (t) => {
         await t.open({ st: "승인 대기" })
         await t.page.emulateMedia({ media: "print" })
-        t.eq(
-          await css(t, `${P} .kui-listing-tools`, "display"),
-          "none",
-          "도구 줄"
-        )
+        t.eq(await css(t, `${P} .kui-listing-tools`, "display"), "none", "툴바")
         t.eq(
           await css(t, `${P} [data-slot="filter-chips"]`, "display"),
           "none",
           "조건 줄"
         )
       },
-      "자바스크립트 끔 — 검색은 GET 폼 · 표 머리 정렬은 링크 · 필터 단추는 붙기 전 비활성(05 30-7 · 예외)":
+      "자바스크립트 끔 — 검색은 GET 폼 · 표 헤더 정렬은 링크 · 필터 버튼은 하이드레이션 전 비활성(05 30-7 · 예외)":
         noJs(async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/list-panel?st=${ST}`, {
             waitUntil: "load",
           })
@@ -413,13 +409,13 @@ export default [
             .first()
             .click()
           await t.page.waitForURL(/sort=amt/)
-          // 필터 고르기는 자바스크립트가 있어야 됨 — 붙기 전 비활성(05 30-7 예외)
+          // 필터 고르기는 자바스크립트가 있어야 됨 — 하이드레이션 전 비활성(05 30-7 예외)
           t.eq(
             await t.page
               .locator(`${P} [data-slot="filter-pick"]`)
               .getAttribute("disabled"),
             "",
-            "필터 단추 비활성"
+            "필터 버튼 비활성"
           )
         }),
     },

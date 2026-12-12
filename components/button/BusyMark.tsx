@@ -5,13 +5,13 @@ import { Spinner } from "@heroui/react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type BusyMarkProps = DomProps & {
-  /** 단추 밖에서 쓸 때 보이는 글 — 있으면 role="status" */
+  /** 버튼 밖에서 쓸 때 보이는 글 — 있으면 role="status" */
   label?: string
   /** 꺼도 되는 때 */
   isVisible?: boolean
 }
 
-/** 단추 안의 도는 표시 — 아무것도 읽지 않는다(단추가 읽는다) */
+/** 버튼 안의 스피너 — 아무것도 읽지 않는다(버튼이 읽는다) */
 export function BusyDot() {
   return (
     <span className="kui-busy-dot" data-busy-mark="" aria-hidden="true">

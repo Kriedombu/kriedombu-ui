@@ -1,4 +1,4 @@
-// S0 전수 점검 — 화면마다 글자 · 굵기 · 간격 · 모서리 · 누르는 것의 높이 · 상자 수를 실제로 그려진 값으로 잰다(읽기만)
+// S0 전수 점검 — 화면마다 글자 · 굵기 · 간격 · radius · 누르는 것의 높이 · 상자 수를 실제로 그려진 값으로 잰다(읽기만)
 // 사용: node measure.mjs <web|admin|sake> <출력 json> [기준 주소]
 import { createRequire } from "node:module"
 import fs from "node:fs"

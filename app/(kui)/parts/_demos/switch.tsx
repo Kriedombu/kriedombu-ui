@@ -9,7 +9,7 @@ import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
-/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 기다림) · 비활성 */
+/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 기다림) · 비활성 */
 const LOCKED: [string, string, Lock][] = [
   ["early-ro", "읽기 전용", { isReadOnly: true }],
   ["early-pend", "응답 기다림", { isPending: true }],
@@ -43,7 +43,7 @@ export default function SwitchDemo() {
   const [on, setOn] = useState(false)
   const [n, setN] = useState(0)
   const [note, setNote] = useState("")
-  // 시험이 실패하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.3초가 시험의 「바로 켜짐」보다 먼저 끝날 수 있음
+  // 테스트가 실패하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.3초가 테스트의 「바로 켜짐」보다 먼저 끝날 수 있음
   const [fail, changeFail] = useFailingSave(false, 300, () =>
     setNote("저장하지 못했습니다. 다시 시도해 주십시오.")
   )
@@ -61,7 +61,7 @@ export default function SwitchDemo() {
             isSelected={early.on}
             onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}
           >
-            알림 받기(조절됨)
+            알림 받기(제어됨)
           </Switch>
           <TestOut data-testid="early-out">{`${early.on}|${early.n}`}</TestOut>
           <Switch data-testid="early-u" name="early-u">
@@ -109,7 +109,7 @@ export default function SwitchDemo() {
               setLock(v)
               setCalls((c) => c + 1)
               setBusy(true)
-              // 시험이 응답하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.8초가 「응답 전 다시 누름」보다 먼저 끝났음(파이어폭스)
+              // 테스트가 응답하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.8초가 「응답 전 다시 누름」보다 먼저 끝났음(파이어폭스)
               const done = () => setBusy(false)
               if (held().__kuiHold) held().__kuiDone = done
               else setTimeout(done, 800)

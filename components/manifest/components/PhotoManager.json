@@ -128,7 +128,7 @@
   "stories": [
     {
       "id": "photo-manager--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { PhotoManager } from \"kriedombu-ui\"\n\n<PhotoManager label=\"상품 사진\" images={images} cover={cover} onUpload={upload} onArrange={arrange} onReload={reload} />"
     },
     {
@@ -138,7 +138,7 @@
     },
     {
       "id": "photo-manager--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { PhotoManager } from \"kriedombu-ui\"\n\n<PhotoManager\n  label=\"상품 사진\"\n  title=\"사진\"\n  headingLevel={2}\n  images={images}\n  cover={cover}\n  limit={10}\n  accept={[\"image/jpeg\", \"image/png\"]}\n  acceptLabel=\"JPG · PNG\"\n  onUpload={(file, { replace }) => upload(file, replace)}\n  onArrange={arrange}\n  onReload={reload}\n/>"
     }
   ]

@@ -1,6 +1,6 @@
 "use client"
 
-// 목록 조건을 주소 쿼리 하나로(명세 101 · 웹 list-filters.tsx · 어드민 list-nav.ts를 합침)
+// 목록 쿼리를 주소 쿼리 하나로(명세 101 · 웹 list-filters.tsx · 어드민 list-nav.ts를 합침)
 // 필터 · 정렬은 앱이 고른 기록(기본 replace), 페이지 이동만 push(05 70-7), 검색어는 늘 replace(05 60·70-17) — 자리는 그대로(scroll: false)
 // 늦게 온 앞 응답은 라우터가 버린다(transition 안의 이동 — 마지막 이동이 이긴다)
 import { createContext, useContext, useTransition, type ReactNode } from "react"
@@ -29,7 +29,7 @@ export function ListQueryProvider({ children }: { children: ReactNode }) {
   )
 }
 
-/** 안의 조건 바꾸기가 도는 동안만 도는 표시와 읽는 글(list.pending) — 자리는 늘 있다(role="status") */
+/** 안의 조건 바꾸기가 도는 동안만 스피너와 읽는 글(list.pending) — 자리는 늘 있다(role="status") */
 export function ListPending({ label, ...rest }: DomProps & { label?: string }) {
   const shared = useContext(PendingContext)
   const copy = useCopy()

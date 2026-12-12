@@ -1,6 +1,6 @@
 "use client"
 
-// 97 차트 틀 — 제목 + 글 요약 + 그림 + 범례. 그림은 요약을 설명으로 잇는다(aria-describedby). 대런 어드민 charts/frame.tsx:10-128 · 되살림-D:184-185
+// 97 차트 템플릿 — 제목 + 글 요약 + 그림 + 범례. 그림은 요약을 설명으로 잇는다(aria-describedby). 대런 어드민 charts/frame.tsx:10-128 · 복원-D:184-185
 // 색만으로 뜻을 전하지 않는다 — 범례는 글 + 값 + 몫, 색 점은 장식
 import {
   createContext,
@@ -26,7 +26,7 @@ export const TONE_FILL: Record<ChartTone, string> = {
 type FrameValue = { title: string; summaryId: string; empty?: ReactNode }
 const FrameContext = createContext<FrameValue | null>(null)
 
-/** 그림이 틀 안에 있는지 — 요약 없는 차트는 만들 수 없다(05 40-32) */
+/** 그림이 템플릿 안에 있는지 — 요약 없는 차트는 만들 수 없다(05 40-32) */
 export function useChartFrame(where: string): FrameValue {
   const v = useContext(FrameContext)
   if (!v) {
@@ -73,8 +73,8 @@ export function ChartFrame({
   )
 }
 
-/** 그림 속 값을 감춘 표로 — role=img 안(막대 · 점 · 축 글)은 낭독기가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
- *  보이는 그림은 그대로 · 낭독기는 표 탐색으로 값마다(결정 174 D6 · W3C WAI Complex Images 「자료 표」) */
+/** 그림 속 값을 감춘 표로 — role=img 안(막대 · 점 · 축 글)은 스크린 리더가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
+ *  보이는 그림은 그대로 · 스크린 리더는 표 탐색으로 값마다(결정 174 D6 · W3C WAI Complex Images 「자료 표」) */
 export function ChartData({
   rows,
 }: {
@@ -172,7 +172,7 @@ export function ChartTip({
   rows: TipRow[]
 }) {
   const box = useRef<HTMLDivElement>(null)
-  // 폭은 글에 맞춘다(줄을 꺾지 않음) — 그린 뒤 잰 폭으로 판 안에
+  // 너비는 글에 맞춘다(줄을 꺾지 않음) — 그린 뒤 잰 너비로 판 안에
   useLayoutEffect(() => {
     const el = box.current
     if (!el) return

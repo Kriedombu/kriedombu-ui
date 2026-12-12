@@ -1,4 +1,4 @@
-// 쓰는 법 — 알림과 상태(64-74 · 116) · 원문 docs/명세/50-창-알림-상태.md
+// 사용법 — 알림과 상태(64-74 · 116) · 원문 docs/명세/50-창-알림-상태.md
 import type { Usage } from "../usage.ts"
 
 export const STATUS: Record<string, Usage> = {
@@ -21,7 +21,7 @@ export const STATUS: Record<string, Usage> = {
 notify.success("장바구니에 담았습니다")`,
   },
   alert: {
-    when: "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+    when: "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 이유가 있는 거절",
     avoid:
       "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
     props: [
@@ -31,7 +31,7 @@ notify.success("장바구니에 담았습니다")`,
         note: "info · success · warning · danger — 아이콘 + 글",
       },
       { name: "title", of: "Alert", note: "한 줄 요지" },
-      { name: "description", of: "Alert", note: "풀이" },
+      { name: "description", of: "Alert", note: "설명" },
       {
         name: "live",
         of: "Alert",
@@ -79,7 +79,7 @@ notify.success("장바구니에 담았습니다")`,
       {
         name: "children",
         of: "CommandResultProvider",
-        note: "결과를 보일 목록 — 자리와 명령 버튼을 함께 감쌈",
+        note: "결과를 보일 목록 — 자리와 명령 버튼을 함께 래퍼",
       },
     ],
     code: `import { CommandResultProvider, CommandResultSlot, useCommandResult } from "kriedombu-ui"
@@ -90,7 +90,7 @@ notify.success("장바구니에 담았습니다")`,
 </CommandResultProvider>
 const show = useCommandResult()
 show({ kind: "success", title: "반품을 요청했습니다" })
-// 다시 해도 소용없는 실패 — 시스템이 「화면 새로고침」 단추를 그림 · retry와 함께 두지 않음
+// 다시 해도 소용없는 실패 — 시스템이 「화면 새로고침」 버튼을 그림 · retry와 함께 두지 않음
 show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
   },
   "empty-state": {
@@ -212,7 +212,7 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
       {
         name: "valueLabel",
         of: "Meter",
-        note: "보일 값 글(「70만 / 100만원」)",
+        note: "보일 값 텍스트(「70만 / 100만원」)",
       },
       {
         name: "tone",

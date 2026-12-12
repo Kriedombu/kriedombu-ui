@@ -1,4 +1,4 @@
-// 5A 이어지는 표 — 명세 70 5A(시험: 열 여섯 표가 375에서 문서를 밀지 않음 · 판마다 이름이 다름) · UC-5A-01-10
+// 5A 이어지는 표 — 명세 70 5A(테스트: 열 여섯 표가 375에서 문서를 밀지 않음 · 판마다 이름이 다름) · UC-5A-01-10
 import { pressWhilePending } from "../behavior-lib.mjs"
 import {
   addressCheck,
@@ -39,7 +39,7 @@ export default {
           .evaluate((e) => getComputedStyle(e).fontSize)
         t.eq(h, "16px", "제목 --s")
       },
-    "UC-5A-02 · 70 시험 표 이름 = 판 제목 · 넷이 서로 다름": async (t) => {
+    "UC-5A-02 · 70 테스트 표 이름 = 판 제목 · 넷이 서로 다름": async (t) => {
       await begin(t)
       await t.open()
       const names = await t.page
@@ -77,7 +77,7 @@ export default {
         "—"
       )
     },
-    "UC-5A-04 · 70 시험 열 여섯 375 · 320 — 문서를 밀지 않음": async (t) => {
+    "UC-5A-04 · 70 테스트 열 여섯 375 · 320 — 문서를 밀지 않음": async (t) => {
       await begin(t)
       for (const w of [375, 320]) {
         await t.page.setViewportSize({ width: w, height: 800 })
@@ -141,7 +141,7 @@ export default {
         "화면 스크롤"
       )
     },
-    "UC-5A-07 긴 문자열 — 표 칸만 잘림(풍선) · 판 제목은 줄바꿈": async (t) => {
+    "UC-5A-07 긴 문자열 — 표 칸만 잘림(툴팁) · 판 제목은 줄바꿈": async (t) => {
       await begin(t)
       await t.page.setViewportSize({ width: 768, height: 900 })
       await t.open({ state: "long" })
@@ -161,8 +161,8 @@ export default {
       await t.open()
       await t.page.emulateMedia({ media: "print" })
       t.eq(await t.page.locator(`${PANELS}:visible`).count(), 4, "판 넷")
-      t.eq(await t.css('[data-slot="side-nav"]', "display"), "none", "옆 막대")
-      t.eq(await t.css('[data-slot="top-bar"]', "display"), "none", "상단바")
+      t.eq(await t.css('[data-slot="side-nav"]', "display"), "none", "사이드바")
+      t.eq(await t.css('[data-slot="top-bar"]', "display"), "none", "상단 바")
     },
     "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),

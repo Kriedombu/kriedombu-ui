@@ -1,4 +1,4 @@
-// 화면3 상세(상품 · 웹) — 명세 70 화면3(시험: 머리글이 얇아질 때 붙은 사진 · 480 · 760 경계) · UC-화면3-01-13 · 05 60·70-25
+// 화면3 상세(상품 · 웹) — 명세 70 화면3(테스트: 헤더가 얇아질 때 붙은 사진 · 480 · 760 경계) · UC-화면3-01-13 · 05 60·70-25
 import {
   addressCheck,
   atParent,
@@ -31,7 +31,7 @@ export default {
           ["p0004", ["재고 적음"]],
           ["p0001", []],
         ]) {
-          // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+          // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
           await t.page.goto(`${t.base}/screens/products/${id}`, {
             waitUntil: "load",
           })
@@ -73,7 +73,7 @@ export default {
         t.ok(d.top >= c.bottom, "한 칸")
         t.near(d.top - c.bottom, 24, 1, "사이 24")
       },
-    "UC-화면3-02 아래로 내림 — 사진이 머리글 + --sec 아래에 붙어 따라오고 밑에 숨지 않음(틀 mainSticky — 결정 162 G17-2)":
+    "UC-화면3-02 아래로 내림 — 사진이 헤더 + --sec 아래에 붙어 따라오고 밑에 숨지 않음(템플릿 mainSticky — 결정 162 G17-2)":
       async (t) => {
         await begin(t)
         await t.open({ state: "long" })
@@ -82,7 +82,7 @@ export default {
         await hydrated(t, `${SPLIT} summary`)
         for (const i of [1, 2]) {
           await t.page.locator(`${SPLIT} summary`).nth(i).click()
-          // 펼침 움직임(150ms — W2 판정 2-2)이 끝나 오른쪽 열이 다 길어진 뒤
+          // 펼침 모션(150ms — W2 판정 2-2)이 끝나 오른쪽 열이 다 길어진 뒤
           await foldSettled(
             t.page,
             `${FOLD} .kui-faq-item:nth-child(${i + 1}) details`
@@ -107,9 +107,9 @@ export default {
             parseFloat(getComputedStyle(e).getPropertyValue("--kui-sec"))
           )
         const g = await box(t, '[data-testid="gallery-box"]')
-        t.near(g.y, head + sec, 1.5, `머리글 + --sec(${sec}) 아래`)
+        t.near(g.y, head + sec, 1.5, `헤더 + --sec(${sec}) 아래`)
       },
-    "UC-화면3-03 단추 둘 — 부모 481 글 길이로 나란히 사이 8, 479 같은 폭 두 칸으로 꽉":
+    "UC-화면3-03 버튼 둘 — 부모 481 글 길이로 나란히 사이 8, 479 같은 너비 두 칸으로 꽉":
       async (t) => {
         await begin(t)
         await t.open()
@@ -124,11 +124,11 @@ export default {
         const [c, d] = await t.page
           .locator(`${g} .kui-button`)
           .evaluateAll((e) => e.map((x) => x.getBoundingClientRect()))
-        t.near(c.width, d.width, 1, "같은 폭")
+        t.near(c.width, d.width, 1, "같은 너비")
         const gb = await box(t, g)
         t.near(d.right, gb.x + gb.width, 1, "꽉 참")
       },
-    "UC-화면3-04 아래 내용 — 단추 밑 펼치는 카드, 첫 칸만 열림 · 탭 없음":
+    "UC-화면3-04 아래 내용 — 버튼 밑 펼치는 카드, 첫 칸만 열림 · 탭 없음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -138,7 +138,7 @@ export default {
         t.eq(open, [true, false, false], "첫 칸만")
         t.eq(await t.page.locator('[role="tablist"]').count(), 0, "탭 없음")
         const btn = await box(t, '[data-testid="cart"]')
-        t.ok((await box(t, `${SPLIT} details`)).y > btn.y, "단추 밑")
+        t.ok((await box(t, `${SPLIT} details`)).y > btn.y, "버튼 밑")
       },
     "W2 판정 2-2 펼침 묶음 — 줄만(테두리 · 바탕 없음 · 묶음 사이 선 · 머리 600) · 상품 정보는 상세r 꼴(44 lined)":
       async (t) => {
@@ -201,7 +201,7 @@ export default {
           "lined — 테두리 · 이름 칸 바탕 없음 · 줄 사이 separator"
         )
       },
-    "W2 판정 2-2 펼침 움직임 — 높이 · 투명도 · 꺾쇠 150ms(75ms 지점이 처음과 끝 사이) · 접을 때도":
+    "W2 판정 2-2 펼침 모션 — 높이 · 투명도 · 꺾쇠 150ms(75ms 지점이 처음과 끝 사이) · 접을 때도":
       async (t) => {
         await begin(t)
         await t.open()
@@ -235,7 +235,7 @@ export default {
           "150ms"
         )
       },
-    "W2 판정 2-2 펼침 움직임 — 움직임 줄이기면 바로": Object.assign(
+    "W2 판정 2-2 펼침 모션 — 동작 줄이기면 바로": Object.assign(
       async (t) => {
         await begin(t)
         await t.open()
@@ -248,7 +248,7 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "W2 판정 2-2 문의 — 단추가 아니라 75 글 링크(밑줄 · --link · 혼자 선 24)":
+    "W2 판정 2-2 문의 — 버튼이 아니라 75 글 링크(밑줄 · --link · 혼자 선 24)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -258,7 +258,7 @@ export default {
           .click()
         await foldSettled(t.page, `${FOLD} .kui-faq-item:nth-child(3) details`)
         const ask = t.$(FOLD).locator(".kui-faq-item:nth-child(3)")
-        t.eq(await ask.getByRole("button").count(), 0, "단추 없음")
+        t.eq(await ask.getByRole("button").count(), 0, "버튼 없음")
         const a = ask.getByRole("link", { name: "문의하기" })
         t.eq(
           await a.evaluate((e) => [
@@ -277,7 +277,7 @@ export default {
         )
         t.ok((await a.boundingBox()).height >= 24, "혼자 선 24")
       },
-    "UC-화면3-07 · 11 담기 — 처리 중 폭 그대로 · 두 번 빠르게 눌러도 한 번 · 토스트 · 자리 변화 0":
+    "UC-화면3-07 · 11 담기 — 처리 중 너비 그대로 · 두 번 빠르게 눌러도 한 번 · 토스트 · 자리 변화 0":
       async (t) => {
         await begin(t)
         await t.open()
@@ -294,7 +294,7 @@ export default {
           (await box(t, '[data-testid="cart"]')).width,
           w0,
           0.5,
-          "폭 그대로"
+          "너비 그대로"
         )
         await t.page
           .locator('[data-slot="toast"]', { hasText: "장바구니에 담았습니다" })
@@ -312,7 +312,7 @@ export default {
         )
         t.near((await box(t, `${SPLIT} details`)).y, y0, 0.5, "자리 그대로")
       },
-    "UC-화면3-08 거절 · 손님 · 품절 — 단추 밑 알림 · 누르면 로그인 안내 · 84 자리 글과 단추 막힘":
+    "UC-화면3-08 거절 · 손님 · 품절 — 버튼 밑 알림 · 누르면 로그인 안내 · 84 자리 글과 버튼 막힘":
       async (t) => {
         await begin(t)
         await t.open({ state: "reject" })
@@ -344,7 +344,7 @@ export default {
           "로그인 링크"
         )
         await begin(t, { user: "member" })
-        // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+        // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
         await t.page.goto(`${t.base}/screens/products/p0005`)
         t.ok(
           (await t.$('[data-slot="price"]').textContent()).includes("품절"),
@@ -354,7 +354,7 @@ export default {
       },
     "UC-화면3-09 없는 상품 — 4A(셸 안)": async (t) => {
       await begin(t)
-      // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+      // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
       await t.page.goto(`${t.base}/screens/products/p9999`)
       t.eq(await t.page.locator("h1").textContent(), "없는 상품입니다", "4A")
       // 68 page inShell — 셸 안 최소 420(70 4A)
@@ -402,7 +402,7 @@ export default {
         .evaluateAll((d) => d.map((x) => x.open))
       t.eq(open, [true, false, false], "첫 칸만")
     },
-    "UC-화면3-13 Tab — 사진 넘김 → 수량 → 단추 둘 → 펼치는 카드": async (t) => {
+    "UC-화면3-13 Tab — 사진 넘김 → 수량 → 버튼 둘 → 펼치는 카드": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, '[data-testid="cart"]')

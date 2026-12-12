@@ -4,7 +4,7 @@
   "n": 24,
   "rows": [
    {
-    "kind": "단추 primary",
+    "kind": "버튼 primary",
     "fg": "#ffffff",
     "bg": "#5d811e",
     "ratio": 4.54,
@@ -68,7 +68,7 @@
     "v": "table"
    },
    {
-    "kind": "단추 secondary",
+    "kind": "버튼 secondary",
     "fg": "#55673d",
     "bg": "#f4f4f4",
     "ratio": 5.63,
@@ -76,7 +76,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 danger",
+    "kind": "버튼 danger",
     "fg": "#fcfcfc",
     "bg": "#c51e21",
     "ratio": 5.71,
@@ -84,7 +84,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 올림",
+    "kind": "버튼 올림",
     "fg": "#ffffff",
     "bg": "#506f19",
     "ratio": 5.79,
@@ -140,7 +140,7 @@
     "v": "dialog"
    },
    {
-    "kind": "초점 고리(쪽)",
+    "kind": "포커스 링(쪽)",
     "fg": "#5d811e",
     "bg": "#ffffff",
     "ratio": 4.54,
@@ -156,7 +156,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#1a1f1e",
     "bg": "#ffffff",
     "ratio": 16.68,
@@ -164,7 +164,7 @@
     "v": "token"
    },
    {
-    "kind": "단추 ghost",
+    "kind": "버튼 ghost",
     "fg": "#1a1f1e",
     "bg": "#ffffff",
     "ratio": 16.68,
@@ -218,7 +218,7 @@
     "v": "form"
    },
    {
-    "kind": "단추 올림",
+    "kind": "버튼 올림",
     "fg": "#d9e7cb",
     "bg": "#47582e",
     "ratio": 6.01,
@@ -274,7 +274,7 @@
     "v": "table"
    },
    {
-    "kind": "단추 primary",
+    "kind": "버튼 primary",
     "fg": "#d9e7cb",
     "bg": "#3b4d23",
     "ratio": 7.15,
@@ -314,7 +314,7 @@
     "v": "table"
    },
    {
-    "kind": "단추 danger",
+    "kind": "버튼 danger",
     "fg": "#060607",
     "bg": "#ff7b72",
     "ratio": 8.03,
@@ -338,7 +338,7 @@
     "v": "list"
    },
    {
-    "kind": "단추 secondary",
+    "kind": "버튼 secondary",
     "fg": "#bfdf97",
     "bg": "#32362f",
     "ratio": 8.34,
@@ -378,7 +378,7 @@
     "v": "dialog"
    },
    {
-    "kind": "초점 고리(쪽)",
+    "kind": "포커스 링(쪽)",
     "fg": "#86ac4f",
     "bg": "#12140f",
     "ratio": 7.09,
@@ -418,7 +418,7 @@
     "v": "form"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#dfe4db",
     "bg": "#1e211a",
     "ratio": 12.63,
@@ -434,7 +434,7 @@
     "v": "table"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#dfe4db",
     "bg": "#12140f",
     "ratio": 14.35,
@@ -442,7 +442,7 @@
     "v": "token"
    },
    {
-    "kind": "단추 ghost",
+    "kind": "버튼 ghost",
     "fg": "#dfe4db",
     "bg": "#12140f",
     "ratio": 14.35,
@@ -528,7 +528,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 danger",
+    "kind": "버튼 danger",
     "fg": "#fcfcfc",
     "bg": "#d22c1f",
     "ratio": 4.97,
@@ -568,7 +568,7 @@
     "v": "form"
    },
    {
-    "kind": "단추 primary",
+    "kind": "버튼 primary",
     "fg": "#ffffff",
     "bg": "#56771c",
     "ratio": 5.18,
@@ -608,7 +608,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 secondary",
+    "kind": "버튼 secondary",
     "fg": "#496517",
     "bg": "#f2f4f7",
     "ratio": 6.04,
@@ -616,7 +616,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 올림",
+    "kind": "버튼 올림",
     "fg": "#ffffff",
     "bg": "#496517",
     "ratio": 6.65,
@@ -624,7 +624,7 @@
     "v": "token"
    },
    {
-    "kind": "초점 고리(쪽)",
+    "kind": "포커스 링(쪽)",
     "fg": "#56771c",
     "bg": "#edf2f9",
     "ratio": 4.61,
@@ -632,7 +632,7 @@
     "v": "token"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#1d2939",
     "bg": "#edf2f9",
     "ratio": 13.07,
@@ -640,7 +640,7 @@
     "v": "token"
    },
    {
-    "kind": "단추 ghost",
+    "kind": "버튼 ghost",
     "fg": "#1d2939",
     "bg": "#edf2f9",
     "ratio": 13.07,
@@ -664,7 +664,7 @@
     "v": "form"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#1d2939",
     "bg": "#ffffff",
     "ratio": 14.7,
@@ -790,7 +790,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 danger",
+    "kind": "버튼 danger",
     "fg": "#1b0a09",
     "bg": "#ff7b72",
     "ratio": 7.61,
@@ -814,7 +814,7 @@
     "v": "list"
    },
    {
-    "kind": "단추 secondary",
+    "kind": "버튼 secondary",
     "fg": "#adcd7d",
     "bg": "#262e39",
     "ratio": 7.7,
@@ -822,7 +822,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 primary",
+    "kind": "버튼 primary",
     "fg": "#0d1405",
     "bg": "#9ac059",
     "ratio": 8.99,
@@ -846,7 +846,7 @@
     "v": "token"
    },
    {
-    "kind": "단추 올림",
+    "kind": "버튼 올림",
     "fg": "#0d1405",
     "bg": "#aaca72",
     "ratio": 10.18,
@@ -862,7 +862,7 @@
     "v": "dialog"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#e6ebf1",
     "bg": "#1e2530",
     "ratio": 12.86,
@@ -870,7 +870,7 @@
     "v": "dialog"
    },
    {
-    "kind": "초점 고리(쪽)",
+    "kind": "포커스 링(쪽)",
     "fg": "#9ac059",
     "bg": "#0e1218",
     "ratio": 8.99,
@@ -894,7 +894,7 @@
     "v": "form"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#e6ebf1",
     "bg": "#161b23",
     "ratio": 14.42,
@@ -910,7 +910,7 @@
     "v": "table"
    },
    {
-    "kind": "단추 outline",
+    "kind": "버튼 outline",
     "fg": "#e6ebf1",
     "bg": "#0e1218",
     "ratio": 15.66,
@@ -918,7 +918,7 @@
     "v": "token"
    },
    {
-    "kind": "단추 ghost",
+    "kind": "버튼 ghost",
     "fg": "#e6ebf1",
     "bg": "#0e1218",
     "ratio": 15.66,

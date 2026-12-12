@@ -1,4 +1,4 @@
-// 42-2 LineCard — 명세 30의 42-2 시험 줄 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · UC-42-2
+// 42-2 LineCard — 명세 30의 42-2 테스트 줄 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · UC-42-2
 import { hydrated } from "../overlay-lib.mjs"
 
 const line = (cart, id) => `[data-testid="${cart}"] [data-line="${id}"]`
@@ -54,7 +54,7 @@ export default [
             "테두리 border"
           )
         },
-      "삭제 → 목록 위 알림 줄 · 다음 줄의 삭제로 초점 · 실행 취소하면 같은 자리 · 살린 줄의 삭제로(UC-42-2-02 · 03 · 05 30-15)":
+      "삭제 → 목록 위 알림 줄 · 다음 줄의 삭제로 포커스 · 실행 취소하면 같은 자리 · 살린 줄의 삭제로(UC-42-2-02 · 03 · 05 30-15)":
         async (t) => {
           await t.open()
           await hydrated(t, del("cart", N.p2))
@@ -91,7 +91,7 @@ export default [
             "같은 자리"
           )
           t.eq(await t.$("@cart-calls").textContent(), "1/1", "onUndo 한 번")
-          t.eq(await said(t, "cart"), "되살렸습니다", "되살림을 읽음")
+          t.eq(await said(t, "cart"), "복원했습니다", "복원을 읽음")
           t.eq(
             await t.page
               .locator('[data-testid="cart"] [data-line-undo]')
@@ -144,12 +144,12 @@ export default [
               .locator('[data-testid="cart"] [role="status"] button')
               .count(),
             0,
-            "status 안에 단추 없음"
+            "status 안에 버튼 없음"
           )
         },
-      "저장 중 — 수량은 읽기 전용 · 삭제는 aria-disabled(흐리지 않음 · 초점 유지) · 보낸 값 = 보이는 값(UC-42-2-06 · 05 30-16)":
+      "저장 중 — 수량은 읽기 전용 · 삭제는 aria-disabled(흐리지 않음 · 포커스 유지) · 보낸 값 = 보이는 값(UC-42-2-06 · 05 30-16)":
         async (t) => {
-          // 견본의 저장 흉내 0.4초(setTimeout) — 쥔 시계로. 읽기 · 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 삭제가 나간다
+          // 데모의 저장 흉내 0.4초(setTimeout) — 쥔 시계로. 읽기 · 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 삭제가 나간다
           await t.openHeld()
           const plus = `${line("cart", "p1")} [aria-label="『${N.p1}』 수량 늘리기"]`
           await hydrated(t, plus)
@@ -170,10 +170,10 @@ export default [
           t.eq(
             await t.page.locator(d).getAttribute("disabled"),
             null,
-            "비활성이 아님(초점을 지킴)"
+            "비활성이 아님(포커스를 지킴)"
           )
           await t.page.locator(d).focus()
-          t.eq(await focusedLabel(t), `『${N.p3}』 삭제`, "초점이 머묾")
+          t.eq(await focusedLabel(t), `『${N.p3}』 삭제`, "포커스가 머묾")
           await t.page.locator(d).click({ force: true })
           t.eq(
             await t.$("@cart-calls").textContent(),
@@ -271,12 +271,12 @@ export default [
           const bad = await css(t, line("cart", "p4"), "borderTopColor")
           t.ok(good !== bad, `막힌 줄 테두리 ${bad}`)
         },
-      "640 · 639 — 오른쪽 묶음은 아래 한 줄 · 금액 오른쪽 끝 · 수량 칸 폭 그대로 · 375 · 360 넘침 0(UC-42-2-10)":
+      "640 · 639 — 오른쪽 묶음은 아래 한 줄 · 금액 오른쪽 끝 · 수량 칸 너비 그대로 · 375 · 360 넘침 0(UC-42-2-10)":
         async (t) => {
           await t.open()
           const q640 = (await t.rect(`${line("w-640", "b1")} .kui-qty`)).w
           const q639 = (await t.rect(`${line("w-639", "b1")} .kui-qty`)).w
-          t.eq(q639, q640, "수량 칸 폭")
+          t.eq(q639, q640, "수량 칸 너비")
           t.eq(
             await t.page
               .locator(`${line("w-639", "b1")} input`)

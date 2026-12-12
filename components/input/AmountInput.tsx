@@ -37,7 +37,7 @@ export type AmountProblem =
 /** 수의 정밀도가 지켜지는 자리(05 20-10) */
 const TOTAL_DIGITS = 15
 
-/** 금액 글 → 수. 쉼표 · 빈칸은 뺀다. 비면 null · 0 이상의 수가 아니면 NaN과 까닭 */
+/** 금액 글 → 수. 쉼표 · 빈칸은 뺀다. 비면 null · 0 이상의 수가 아니면 NaN과 이유 */
 export function parseAmount(
   text: string,
   { maxFractionDigits = 0, maxDigits = TOTAL_DIGITS } = {}

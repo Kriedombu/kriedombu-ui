@@ -1,4 +1,4 @@
-// 17 DateField — 명세 17의 시험 줄과 유즈케이스 UC-17 · 05 20-15 ~ 18
+// 17 DateField — 명세 17의 테스트 줄과 유즈케이스 UC-17 · 05 20-15 ~ 18
 
 import {
   DENSITIES,
@@ -38,13 +38,13 @@ const err = (t, id) =>
 const trigger = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-date-trigger`)
 const panel = (t) => t.page.locator(".kui-date-popover")
-/** 판이 닫히는 움직임까지 끝나 문서에서 빠질 때까지 — 닫은 뒤 고정 시간(0.3-0.4초)을 쉬면 부하 · 느린 움직임에서 닫히는 판이 남아 다음 판과 겹친다 */
+/** 판이 닫히는 모션까지 끝나 문서에서 빠질 때까지 — 닫은 뒤 고정 시간(0.3-0.4초)을 쉬면 부하 · 느린 모션에서 닫히는 판이 남아 다음 판과 겹친다 */
 const closed = (t) =>
   panel(t).first().waitFor({ state: "detached", timeout: WAIT_MS })
 const open = async (t, id) => {
   await trigger(t, id).click()
   await panel(t).waitFor()
-  // 들어오는 움직임이 끝나고 판이 제자리에 멈출 때까지(시각을 세지 않는다)
+  // 들어오는 모션이 끝나고 판이 제자리에 멈출 때까지(시각을 세지 않는다)
   await settle(t)
   await t.still(".kui-date-popover")
 }
@@ -68,7 +68,7 @@ const dupes = (t, root = "main") =>
     return [...n].filter(([, c]) => c > 1).map(([id]) => id)
   }, root)
 
-/** 견본 「날짜 글」 절이 낼 글(판정 G9-1 … G9-8 · G19-1 … 4 · 기준 날 2026-12-07) */
+/** 데모 「날짜 글」 절이 낼 글(판정 G9-1 … G9-8 · G19-1 … 4 · 기준 날 2026-12-07) */
 const G9_TEXTS = [
   "2026.10.12",
   "10월 12일",
@@ -132,7 +132,7 @@ export default {
         t.eq(await shown(t, "b"), "연도.월.일", "모두 지움")
         t.eq(await t.$("@b-out").textContent(), "", "빈 값")
       },
-    '05 20-17 구획 하나를 지우면 값은 "" · 글은 남음 · 낼 때 오류와 초점 · 채우면 풀림':
+    '05 20-17 구획 하나를 지우면 값은 "" · 글은 남음 · 낼 때 오류와 포커스 · 채우면 풀림':
       async (t) => {
         await t.open()
         await type(t, "a", "20261125")
@@ -157,7 +157,7 @@ export default {
           (await t.page.evaluate(() =>
             document.activeElement?.closest('[data-testid="a"]')
           )) !== null && (await focusInfo(t)).type === "year",
-          "첫 구획에 초점"
+          "첫 구획에 포커스"
         )
         await segs(t, "a").nth(2).focus()
         await t.type("25")
@@ -175,7 +175,7 @@ export default {
         await t.wait(60)
         t.eq(await t.$("@b-out").textContent(), "", "지운 값")
         await t.$("@reset").click()
-        t.eq(await shown(t, "b"), "2026.11.25", "밖에서 되살림")
+        t.eq(await shown(t, "b"), "2026.11.25", "밖에서 복원")
       },
     "05 20-16 없는 날짜는 떠날 때 그 달 끝 날로": async (t) => {
       await t.open()
@@ -198,7 +198,7 @@ export default {
         t.eq(
           (await g.getAttribute("aria-labelledby")).split(" ").length,
           1,
-          "이름표 하나"
+          "라벨 하나"
         )
         t.eq(
           await t.page.locator('[data-testid="cal"] [role="group"]').count(),
@@ -224,7 +224,7 @@ export default {
           "묶음 이름"
         )
         t.ok(
-          await t.page.getByRole("group", { name: "이름표 없는 날짜" }).count(),
+          await t.page.getByRole("group", { name: "라벨 없는 날짜" }).count(),
           "aria-label"
         )
         t.eq(
@@ -237,11 +237,11 @@ export default {
           "별표는 읽지 않음"
         )
       },
-    "UC-17-05 달력 — 단추 24 · 고르면 칸과 값 · 고른 날은 sel + 테두리 + 600":
+    "UC-17-05 달력 — 버튼 24 · 고르면 칸과 값 · 고른 날은 sel + 테두리 + 600":
       async (t) => {
         await t.open({ theme: "web" })
         const b = await trigger(t, "ranged").boundingBox()
-        t.eq([b.width, b.height], [24, 24], "단추 24")
+        t.eq([b.width, b.height], [24, 24], "버튼 24")
         t.ok(
           await t.page
             .locator('[data-testid="ranged"]')
@@ -282,7 +282,7 @@ export default {
           "안쪽 테두리"
         )
       },
-    "UC-17-06 글쇠 — Alt+아래 · 방향키 · PageUp/Down · Home/End · Enter · Esc 뒤 펼침 단추":
+    "UC-17-06 키 — Alt+아래 · 방향키 · PageUp/Down · Home/End · Enter · Esc 뒤 펼침 버튼":
       async (t) => {
         await t.open()
         await segs(t, "cal").first().focus()
@@ -294,7 +294,7 @@ export default {
             .match(/(\d+)월 (\d+)일/)
             ?.slice(1)
             .join("-")
-        t.eq(await at(), "11-11", "고른 날에 초점")
+        t.eq(await at(), "11-11", "고른 날에 포커스")
         for (const [k, want] of [
           ["ArrowRight", "11-12"],
           ["ArrowDown", "11-19"],
@@ -321,7 +321,7 @@ export default {
         t.eq(await shown(t, "cal"), "2026.11.14", "값 그대로")
         t.ok(
           (await focusInfo(t)).cls.includes("kui-date-trigger"),
-          `초점은 펼침 단추 — ${(await focusInfo(t)).cls}`
+          `포커스는 펼침 버튼 — ${(await focusInfo(t)).cls}`
         )
       },
     "UC-17-07 기간 — 밖은 못 누름 · 끝 날은 됨 · 도움말 · 친 밖 날짜는 떠날 때 오류":
@@ -399,7 +399,7 @@ export default {
         }
         await t.$('[data-testid="s-plain"] .kui-box').hover()
       },
-    "올림은 선만 muted(초점 없을 때)": async (t) => {
+    "올림은 선만 muted(포커스 없을 때)": async (t) => {
       await t.open({ theme: "web" })
       await t.$('[data-testid="s-plain"] .kui-box').hover()
       t.eq(
@@ -424,7 +424,7 @@ export default {
         "Tab 건너뜀"
       )
     },
-    "UC-17-09 필수를 비우고 냄 — 첫 구획 초점 · 설명 · live 아님": async (
+    "UC-17-09 필수를 비우고 냄 — 첫 구획 포커스 · 설명 · live 아님": async (
       t
     ) => {
       await t.open()
@@ -531,7 +531,7 @@ export default {
     "열린 달력 — axe 0(네 테마 × 세 밀도 · 고른 날 · 오늘 · 막힌 날)": async (
       t
     ) => {
-      if (t.engine !== "chromium") return // 색 대비는 공통 시험과 같은 크롬에서
+      if (t.engine !== "chromium") return // 색 대비는 공통 테스트와 같은 크롬에서
       for (const th of THEMES)
         for (const density of DENSITIES) {
           await t.open({ ...th, density })
@@ -546,7 +546,7 @@ export default {
           }
         }
     },
-    "UC-17-11 넉넉 구역 · 다크에서 연 달력이 그 밀도와 다크 · 판 모서리":
+    "UC-17-11 넉넉 구역 · 다크에서 연 달력이 그 밀도와 다크 · 판 radius":
       async (t) => {
         await t.open({ mode: "dark", theme: "web" })
         await open(t, "roomy")
@@ -576,7 +576,7 @@ export default {
             i.remove()
             return v
           }),
-          "모서리 · 바탕"
+          "radius · 바탕"
         )
         t.ok(
           (await panel(t).evaluate((x) => getComputedStyle(x).boxShadow)) !==
@@ -584,7 +584,7 @@ export default {
           "그림자"
         )
       },
-    "UC-17-12 펼침 단추를 빠르게 두 번 · 바깥 누름 — 판은 하나, 값 그대로":
+    "UC-17-12 펼침 버튼을 빠르게 두 번 · 바깥 누름 — 판은 하나, 값 그대로":
       async (t) => {
         await t.open()
         await open(t, "cal")
@@ -603,13 +603,13 @@ export default {
         t.eq(await panel(t).count(), 0, "바깥")
         t.eq(await shown(t, "cal"), "2026.11.11", "값")
       },
-    "UC-17-12 · 결정 188 펼침 단추 더블클릭 — 판은 열린 채 하나": async (t) => {
+    "UC-17-12 · 결정 188 펼침 버튼 더블클릭 — 판은 열린 채 하나": async (t) => {
       // 쥔 시계 — 두 누름 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 둘째 누름은 판 바깥 막에 떨어져 삼켜진다
       await t.openHeld()
       await hydratedPage(t.page)
       await t.dbl(trigger(t, "cal"))
       await panel(t).waitFor()
-      // 닫히는 판도 움직임이 끝날 때까지 문서에 있다 — 들고 나는 움직임이 다 끝난 뒤 센다
+      // 닫히는 판도 모션이 끝날 때까지 문서에 있다 — 들고 나는 모션이 다 끝난 뒤 센다
       await settle(t)
       t.eq(await panel(t).count(), 1, "열린 채 하나")
     },
@@ -673,7 +673,7 @@ export default {
         },
         { context: { timezoneId: "America/New_York" } }
       ),
-    "강제 색 — 고른 날은 테두리로 갈림 · 지금 구획이 보임": Object.assign(
+    "강제 색상 — 고른 날은 테두리로 갈림 · 지금 구획이 보임": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()
@@ -700,7 +700,7 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
-    "움직임 줄이기 — 달력을 여닫는 움직임 없음": Object.assign(
+    "동작 줄이기 — 달력을 여닫는 모션 없음": Object.assign(
       async (t) => {
         await t.open()
         await trigger(t, "cal").click()
@@ -709,12 +709,14 @@ export default {
           await panel(t).evaluate(
             (x) => parseFloat(getComputedStyle(x).animationDuration) < 0.02
           ),
-          "움직임"
+          "모션"
         )
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "05 20-5 붙기 전에는 구획이 편집되지 않음 · 모양은 그대로": async (t) => {
+    "05 20-5 하이드레이션 전에는 구획이 편집되지 않음 · 모양은 그대로": async (
+      t
+    ) => {
       await beforeHydration(t, "date-field", async () => {
         t.eq(
           await segs(t, "early").evaluateAll((x) =>
@@ -725,7 +727,7 @@ export default {
         )
         await segs(t, "early").first().focus()
         await t.type("1999")
-        t.eq(await shown(t, "early"), "연도.월.일", "글쇠가 안 듦")
+        t.eq(await shown(t, "early"), "연도.월.일", "키가 안 듦")
         t.eq(
           await t.css('[data-testid="early"] .kui-box', "background-color"),
           await t.css('[data-testid="s-plain"] .kui-box', "background-color"),
@@ -735,7 +737,7 @@ export default {
       await type(t, "early", "20261125")
       t.eq(await shown(t, "early"), "2026.11.25", "붙은 뒤에는 됨")
     },
-    "빈틈 G9 날짜 글 — 꼴 셋 · 요일 괄호 앞 붙임 · 다른 해만 연도 · 시각이 든 값(서울) · 12시간 · 서버 HTML = 붙은 뒤(브라우저에 CLDR 49 「/」를 심음)":
+    "누락 기능 G9 날짜 글 — 꼴 셋 · 요일 괄호 앞 붙임 · 다른 해만 연도 · 시각이 든 값(서울) · 12시간 · 서버 HTML = 붙은 뒤(브라우저에 CLDR 49 「/」를 심음)":
       async (t) => {
         const texts = () =>
           t.page
@@ -750,7 +752,7 @@ export default {
         t.eq(after, G9_TEXTS, "판정 꼴")
         t.eq(early, after, "서버 HTML과 붙은 뒤가 같음")
       },
-    "빈틈 G9 날짜 글 — 360에서 넘침 0": async (t) => {
+    "누락 기능 G9 날짜 글 — 360에서 넘침 0": async (t) => {
       await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()
       t.eq(await t.overflow(), 0, "넘침")
@@ -762,7 +764,7 @@ export default {
       await t.wait(40)
       t.eq(await shown(t, "b"), "2026.11.25", "그대로")
     },
-    "05 여쭘-2 런타임 ICU 구분자와 상관없이 2026.11.25(브라우저에 CLDR 49 「/」를 심음 — 서버 HTML과 첫 그림이 같음)":
+    "05 여쭘-2 런타임 ICU 구분자와 상관없이 2026.11.25(브라우저에 CLDR 49 「/」를 심음 — 서버 HTML과 첫 렌더가 같음)":
       async (t) => {
         await otherIcuLiterals(t)
         await t.open()

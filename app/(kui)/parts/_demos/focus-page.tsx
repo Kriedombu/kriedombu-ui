@@ -2,7 +2,7 @@ import { Alert, Button, Field, FocusPage } from "kriedombu-ui"
 
 import { Section } from "./_section"
 
-/** 판 안 내용(폼) — 판 · 제목은 틀이 그린다(결정 162 G15) */
+/** 판 안 내용(폼) — 판 · 제목은 템플릿이 그린다(결정 162 G15) */
 function Form() {
   return (
     <>
@@ -12,20 +12,20 @@ function Form() {
   )
 }
 
-const HEADER = { title: "로그인", description: "견본 관리에 로그인합니다." }
+const HEADER = { title: "로그인", description: "데모 관리에 로그인합니다." }
 
 export default function FocusPageDemo() {
   return (
     <>
       <Section
         id="center"
-        title="가운데(center · 기본) — 한 열 최대 400 · 화면 높이 틀"
-        note="셸 밖에서 한 가지 일(로그인 · 가입) — PlainFrame 안에 둔다. 판 · 제목(판 안 맨 위 h1 — --kui-t 700) · 설명은 틀이 그린다(header) · 로고 줄(top)과 판 사이 16"
+        title="가운데(center · 기본) — 한 열 최대 400 · 화면 높이 템플릿"
+        note="셸 밖에서 한 가지 일(로그인 · 가입) — PlainFrame 안에 둔다. 판 · 제목(판 안 맨 위 h1 — --kui-t 700) · 설명은 템플릿이 그린다(header) · 로고 줄(top)과 판 사이 16"
       >
         <FocusPage
           data-testid="fo-center"
           header={HEADER}
-          top={<p data-testid="fo-name">견본 관리</p>}
+          top={<p data-testid="fo-name">데모 관리</p>}
         >
           <Form />
         </FocusPage>
@@ -37,7 +37,7 @@ export default function FocusPageDemo() {
         <FocusPage
           data-testid="fo-notice"
           header={HEADER}
-          top={<p>견본 관리</p>}
+          top={<p>데모 관리</p>}
           notice={
             <Alert
               tone="danger"

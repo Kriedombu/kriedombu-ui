@@ -8,7 +8,7 @@ export type EmptyStateProps = DomProps & {
   description?: ReactNode
   /** 덧붙임 — 안내 줄 */
   children?: ReactNode
-  /** 단추 하나나 둘 — 앞이 주된 것 */
+  /** 버튼 하나나 둘 — 앞이 주된 것 */
   actions?: ReactNode
   /** line은 점선 없이 한 문장 */
   variant?: "box" | "line"

@@ -1,6 +1,6 @@
 import type { Part } from "../registry"
 
-const group = "단추"
+const group = "버튼"
 export const BUTTON: Part[] = [
   {
     no: "1",

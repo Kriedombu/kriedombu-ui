@@ -31,7 +31,7 @@
       "tsType": {
         "name": "boolean"
       },
-      "description": "켜짐(조절됨)"
+      "description": "켜짐(제어됨)"
     },
     "defaultSelected": {
       "required": false,
@@ -111,7 +111,7 @@
   "stories": [
     {
       "id": "switch--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch isSelected={on} onChange={save} isPending={saving}>\n  입고 알림 받기\n</Switch>"
     },
     {
@@ -122,7 +122,7 @@
     {
       "id": "switch--3",
       "name": "데모 앱 /parts/switch",
-      "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch\n  name=\"early\"\n  isSelected={early.on}\n  onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}\n>\n  알림 받기(조절됨)\n</Switch>"
+      "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch\n  name=\"early\"\n  isSelected={early.on}\n  onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}\n>\n  알림 받기(제어됨)\n</Switch>"
     }
   ]
 }

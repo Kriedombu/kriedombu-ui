@@ -20,7 +20,7 @@ import { TestOut } from "./_test-out"
 
 const COUNTS = [0, 1, 9, 99, 100, 1234]
 
-/** 머리글의 아이콘 단추 — 그림 20 */
+/** 헤더의 아이콘 버튼 — 그림 20 */
 const Cart = ({ n, id }: { n: number; id?: string }) => (
   <CountBadge.Anchor count={n} data-testid={id}>
     <IconButton

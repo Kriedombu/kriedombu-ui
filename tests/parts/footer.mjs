@@ -1,4 +1,4 @@
-// 82 Footer 뼈대 — 명세 60의 시험 줄 · UC-82
+// 82 Footer 뼈대 — 명세 60의 테스트 줄 · UC-82
 import { axe } from "../axe.mjs"
 
 const tab = (t, shift = "") =>
@@ -30,7 +30,7 @@ export default {
         )
       }
     },
-    "맨 아래까지 내렸을 때 맨 위로 단추가 마지막 링크를 가리지 않음": async (
+    "맨 아래까지 내렸을 때 맨 위로 버튼이 마지막 링크를 가리지 않음": async (
       t
     ) => {
       for (const w of [1280, 375]) {
@@ -86,13 +86,13 @@ export default {
           "contentinfo"
         )
       },
-    "키보드 — 링크마다 Tab · 고리 바깥 2px · 올리면 본문색 · 링크 --x 흐린 글 최소 24":
+    "키보드 — 링크마다 Tab · 고리 바깥 2px · 올리면 본문색 · 링크 --x 보조 텍스트 최소 24":
       async (t) => {
         await t.open()
         const links = t.page.locator('[data-testid="footer"] a')
         await links.nth(0).focus()
         await tab(t)
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         t.eq(
           await t.page.evaluate(() => document.activeElement?.textContent),

@@ -1,4 +1,4 @@
-// 109 InputGroup — 명세 109의 시험 줄과 유즈케이스 UC-109
+// 109 InputGroup — 명세 109의 테스트 줄과 유즈케이스 UC-109
 import {
   axName,
   beforeHydration,
@@ -27,7 +27,7 @@ export default {
           await t
             .$(inner)
             .evaluate((el) => el.classList.contains("kui-input-inner")),
-          "부품이 그린 입력"
+          "컴포넌트가 그린 입력"
         )
         t.eq(
           await t.css(inner, "padding-right"),
@@ -35,7 +35,7 @@ export default {
           "뒤 붙임 쪽 여백 0(data-before-affix)"
         )
       },
-    "UC-109-01 상자 하나 32 · 40 · 48 · 한 줄 · 붙임 흐린 글 · 붙은 쪽 입력 여백 0 · 글 붙임을 누르면 초점":
+    "UC-109-01 상자 하나 32 · 40 · 48 · 한 줄 · 붙임 보조 텍스트 · 붙은 쪽 입력 여백 0 · 글 붙임을 누르면 포커스":
       async (t) => {
         for (const [d, h, px] of [
           ["compact", 32, 8],
@@ -78,14 +78,14 @@ export default {
             ["0px", "0px", "0px", "rgba(0, 0, 0, 0)"],
             `${d} 안쪽 입력`
           )
-          // 견본 109 — 선 뒤로 글까지 --i-px
+          // 데모 109 — 선 뒤로 글까지 --i-px
           const p = await t.rect(
             '[data-testid="both"] .kui-affix[data-side="prefix"]'
           )
           t.eq((await t.rect(inner)).x - p.right, px, `${d} 선과 글 사이`)
         }
         await t.$('[data-testid="both"] .kui-affix[data-side="suffix"]').click()
-        t.ok(await active(control(t, "both")), "글 붙임을 누르면 초점")
+        t.ok(await active(control(t, "both")), "글 붙임을 누르면 포커스")
         const box = '[data-testid="both"] .kui-box'
         t.eq(await t.css(box, "outline-width"), "2px", "고리는 상자")
         t.eq(
@@ -116,16 +116,16 @@ export default {
       )
       t.eq(await described(control(t, "aria")), ".com", "뒤 붙임")
     },
-    "UC-109-03 · 04 Tab 순서 · 단추를 눌러도 초점이 튀지 않음 · 24 · 처리 중 다시 나가지 않음":
+    "UC-109-03 · 04 Tab 순서 · 버튼을 눌러도 포커스가 튀지 않음 · 24 · 처리 중 다시 나가지 않음":
       async (t) => {
-        // 견본의 처리 중 0.8초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+        // 데모의 처리 중 0.8초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
         await t.openHeld()
         await control(t, "btn").focus()
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
         const b = t.page.locator('[data-testid="apply"]')
-        t.ok(await active(b), "단추")
+        t.ok(await active(b), "버튼")
         t.eq(
           await b.evaluate((x) => getComputedStyle(x).outlineOffset),
           "-2px",
@@ -136,10 +136,10 @@ export default {
         const box = await t.rect('[data-testid="btn"] .kui-box')
         t.ok(
           r.y >= box.y && r.y + r.height <= box.bottom + 0.5,
-          "단추가 상자 안"
+          "버튼이 상자 안"
         )
         await t.page.keyboard.press("Enter")
-        t.ok(await active(b), "누른 뒤에도 단추")
+        t.ok(await active(b), "누른 뒤에도 버튼")
         await b.click({ force: true })
         await b.click({ force: true })
         t.eq(await t.$("@runs").textContent(), "1", "한 번만")
@@ -168,7 +168,7 @@ export default {
         "disabled-invalid",
       ])
     },
-    "UC-109-06 · 05 20-34 긴 값 · 긴 붙임 — 넘침 0 · 붙임은 40%까지 말줄임 + 풍선 · 한 줄":
+    "UC-109-06 · 05 20-34 긴 값 · 긴 붙임 — 넘침 0 · 붙임은 40%까지 말줄임 + 툴팁 · 한 줄":
       async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -197,7 +197,7 @@ export default {
           }
         }
         await t.page.setViewportSize({ width: 1280, height: 900 })
-        // 풍선 지연 200은 앱의 setTimeout — 쥔 시계로(실제 0.5초 뒤 한 번 보면 부하에서 지연 앞을 본다)
+        // 툴팁 지연 200은 앱의 setTimeout — 쥔 시계로(실제 0.5초 뒤 한 번 보면 부하에서 지연 앞을 본다)
         await t.openHeld()
         const cut = t.page
           .locator('[data-testid="long-affix"] .kui-truncate')
@@ -207,9 +207,9 @@ export default {
         await t.page
           .locator('[data-slot="tooltip"]')
           .waitFor({ timeout: WAIT_MS })
-        // 풍선이 들어오는 움직임이 끝날 때까지(뒤 자리 읽기가 그 사이 값을 재지 않게)
+        // 툴팁이 들어오는 모션이 끝날 때까지(뒤 자리 읽기가 그 사이 값을 재지 않게)
         await t.still('[data-slot="tooltip"]')
-        t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "풍선")
+        t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "툴팁")
         t.eq(
           (await t.rect('[data-testid="long"] .kui-affix[data-side="prefix"]'))
             .w,
@@ -235,19 +235,19 @@ export default {
           }
         }
       },
-    "UC-109-08 붙기 전에 친 글이 남고 onChange 한 번": async (t) => {
+    "UC-109-08 하이드레이션 전에 친 글이 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "input-group", async () => {
         await control(t, "early").click()
         await t.type("kriedombu")
       })
       t.eq(await t.$("@early-out").textContent(), "kriedombu|1", "알림")
     },
-    "UC-109-09 밀도 · 다크를 바꿔도 값과 초점 · 강제 색에서 테두리": async (
+    "UC-109-09 밀도 · 다크를 바꿔도 값과 포커스 · 강제 색상에서 테두리": async (
       t
     ) => {
       await t.open()
       await control(t, "both").focus()
-      // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+      // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
       await t.still(":focus", { frames: 3 })
       await setLook(
         t.page,
@@ -256,7 +256,7 @@ export default {
       )
       t.eq((await t.rect('[data-testid="both"] .kui-box')).h, 48, "넉넉")
       t.eq(await control(t, "both").inputValue(), "kriedombu", "값")
-      t.ok(await active(control(t, "both")), "초점")
+      t.ok(await active(control(t, "both")), "포커스")
       if (t.engine === "webkit") return
       await t.page.emulateMedia({ forcedColors: "active" })
       t.eq(

@@ -1,9 +1,9 @@
-// 틀 · 가운데 한 장(로그인 · 가입처럼 셸 밖에서 한 가지 일만) — 영역 aside → main(D10 ④)
-// center: 화면 높이 틀 가운데에 한 열(최대 400 --kui-focus-max · 위아래 --sec · 좌우 --gut) — 70 화면6 · 판정 8A
+// 템플릿 · 가운데 한 장(로그인 · 가입처럼 셸 밖에서 한 가지 일만) — 영역 aside → main(D10 ④)
+// center: 화면 높이 템플릿 가운데에 한 열(최대 400 --kui-focus-max · 위아래 --sec · 좌우 --gut) — 70 화면6 · 판정 8A
 // split: 부모 760부터 반반 — 한쪽은 소개(aside), 다른 쪽 가운데에 한 열. 아래는 위아래(05 여쭘-1)
-// 한 열(결정 162 G15): 틀이 판까지 그린다 — [top(로고 줄 — 앱 노드 · G15-4)] → [알림 — 판 밖 위 · 결정 148] → 판[제목 h1 · 설명 → children(폼)].
-//   제목은 판 안 맨 위(G15-3) · 크기 --kui-t 700(다른 페이지 틀 h1과 같음 · G15-2) · 설명 --kui-x 흐린 색 · 사이 --kui-k(70 화면6). 한 열 사이 16(W2 판정 4)
-// 근거: Polaris s-page inlineSize="small"(좁은 한 열 페이지) · Primer PageLayout(제목은 틀의 Header 영역) · 70 화면6 · 6r
+// 한 열(결정 162 G15): 템플릿이 판까지 그린다 — [top(로고 줄 — 앱 노드 · G15-4)] → [알림 — 판 밖 위 · 결정 148] → 판[제목 h1 · 설명 → children(폼)].
+//   제목은 판 안 맨 위(G15-3) · 크기 --kui-t 700(다른 페이지 템플릿 h1과 같음 · G15-2) · 설명 --kui-x 보조 텍스트 색 · 사이 --kui-k(70 화면6). 한 열 사이 16(W2 판정 4)
+// 근거: Polaris s-page inlineSize="small"(좁은 한 열 페이지) · Primer PageLayout(제목은 템플릿의 Header 영역) · 70 화면6 · 6r
 import type { ReactNode } from "react"
 
 import { Panel } from "../card/Panel.tsx"
@@ -11,15 +11,15 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { NoticeSlot } from "./page-head.tsx"
 import type { PageHeader } from "./types.ts"
 
-/** 가운데 한 장 머리 — 제목 · 설명 글만(판 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 띠 · 크기는 받지 않는다(결정 162 G15) */
+/** 가운데 한 장 머리 — 제목 · 설명 글만(판 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다(결정 162 G15) */
 export type FocusPageHeader = Pick<
   PageHeader,
   "title" | "description" | "isHidden"
 >
 
 export type FocusPageProps = DomProps & {
-  /** 페이지 제목 — 주면 틀이 판(48 Panel)을 그리고 판 안 맨 위에 h1(--kui-t 700) · 설명(--kui-x 흐린 색)을 둔다(결정 162 G15). 보이지 않는 제목은 isHidden.
-   *  없으면 children이 한 열 그대로(옛 꼴 — 판을 앱이 그림). 판 안 날 h1 · SectionHead level 1은 조립 린트 빨강 */
+  /** 페이지 제목 — 주면 템플릿이 판(48 Panel)을 그리고 판 안 맨 위에 h1(--kui-t 700) · 설명(--kui-x 보조 텍스트 색)을 둔다(결정 162 G15). 보이지 않는 제목은 isHidden.
+   *  없으면 children이 한 열 그대로(옛 꼴 — 판을 앱이 그림). 판 안 날 h1 · SectionHead level 1은 컴포지션 린트 빨강 */
   header?: FocusPageHeader
   /** 판 위 앱 노드(로고 줄 — 고리 + 이름) — 한 열 사이 16 */
   top?: ReactNode
@@ -60,7 +60,7 @@ function FocusHead({ header }: { header: FocusPageHeader }) {
   )
 }
 
-/** 가운데 한 장 틀 — 셸 없는 틀(PlainFrame) 안에 둔다 */
+/** 가운데 한 장 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다 */
 export function FocusPage({
   layout = "center",
   aside,

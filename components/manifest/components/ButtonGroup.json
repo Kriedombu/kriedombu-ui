@@ -72,7 +72,7 @@
   "stories": [
     {
       "id": "button-group--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Button, ButtonGroup } from \"kriedombu-ui\"\n\n<ButtonGroup>\n  <Button variant=\"outline\" onPress={cancel}>취소</Button>\n  <Button type=\"submit\">저장</Button>\n</ButtonGroup>"
     },
     {

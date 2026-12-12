@@ -1,6 +1,6 @@
-// 가짜 결과 ② kui만 쓴 것(조립 비교 실험 재는 장치의 시험 — scripts/assembly-trial/measure.test.mjs)
-// 개요 틀 · 통계 칸 · 알림 · 판 · 표 · 상태 배지 · 빈 화면 — 손 표면 · 날 색 · 날 HeroUI 없음(황금 페이지 overview-page 꼴)
-// 셸 틀은 ../layout.tsx(AdminFrame — 황금 페이지 admin-frame 꼴) · 빈 화면은 판 밖(렌더 검사 「표면 안 표면」 0)
+// 가짜 결과 ② kui만 쓴 것(컴포지션 비교 실험 재는 장치의 테스트 — scripts/assembly-trial/measure.test.mjs)
+// 개요 템플릿 · 통계 칸 · 알림 · 판 · 표 · 상태 배지 · 빈 화면 — 직접 만든 서피스 · 날 색 · 날 HeroUI 없음(예제 페이지 overview-page 꼴)
+// 셸 템플릿은 ../layout.tsx(AdminFrame — 예제 페이지 admin-frame 꼴) · 빈 화면은 판 밖(렌더 검사 「서피스 안 서피스」 0)
 import {
   Alert,
   DataTable,

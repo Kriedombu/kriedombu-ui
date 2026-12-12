@@ -1,4 +1,4 @@
-// 90 Gallery — 명세 40의 시험 줄 · 유즈케이스 UC-90 · 05 40-20
+// 90 Gallery — 명세 40의 테스트 줄 · 유즈케이스 UC-90 · 05 40-20
 import { easeNums, easeOf } from "../lib.mjs"
 
 const EASE_OUT = easeNums("out-css")
@@ -8,7 +8,7 @@ const pos = (t, id) =>
 const next = (t, id) => t.$(q(id, '[data-slot="gallery-next"]')).click()
 const prev = (t, id) => t.$(q(id, '[data-slot="gallery-prev"]')).click()
 const thumb = (t, id, i) => t.page.locator(q(id, ".kui-gallery-thumb")).nth(i)
-/** 보이는 장 수 — 움직임이 끝난 뒤 */
+/** 보이는 장 수 — 모션이 끝난 뒤 */
 const visible = (t, id) =>
   t.page
     .locator(q(id, '[data-slot="gallery-slide"]'))
@@ -58,7 +58,7 @@ const touch = (t, id, dx, dy, type = "touch") =>
 export default {
   slug: "gallery",
   tests: {
-    "UC-90-01 다음 — 오른쪽에서 300ms ease-out(토큰 --kui-motion-slow-01 · --kui-ease-out-css) · 「2 / 5」 · 작은 사진 sel 두 겹 · 폭 그대로":
+    "UC-90-01 다음 — 오른쪽에서 300ms ease-out(토큰 --kui-motion-slow-01 · --kui-ease-out-css) · 「2 / 5」 · 작은 사진 sel 두 겹 · 너비 그대로":
       async (t) => {
         await record(t)
         await t.open()
@@ -66,7 +66,7 @@ export default {
         await next(t, "g5")
         t.eq(await pos(t, "g5"), "이미지 2 / 5", "위치")
         const r = await anims(t)
-        t.eq(r.length, 2, "두 장만 움직임")
+        t.eq(r.length, 2, "두 장만 모션")
         t.eq(
           r.map((x) => [x.slide, x.from, x.duration, easeOf(x.easing)]),
           [
@@ -77,7 +77,7 @@ export default {
         )
         const th = thumb(t, "g5", 1)
         t.eq(await th.getAttribute("data-selected"), "true", "선택")
-        // APG Carousel(Grouped) — 지금 장의 고르기 단추는 Tab에 남음 · 눌림 상태는 쓰지 않음.
+        // APG Carousel(Grouped) — 지금 장의 고르기 버튼은 Tab에 남음 · 눌림 상태는 쓰지 않음.
         // 지금 장은 aria-current(결정 174 B4 — aria-disabled는 NVDA가 「사용불가」로 읽음)
         t.eq(
           await th.getAttribute("aria-current"),
@@ -115,9 +115,9 @@ export default {
           ),
           "안쪽 한 겹"
         )
-        t.eq(await th.boundingBox(), a, "폭 그대로")
+        t.eq(await th.boundingBox(), a, "너비 그대로")
       },
-    "UC-90-02 끝 ↔ 처음 — 한 칸 움직임이 빠지지 않음": async (t) => {
+    "UC-90-02 끝 ↔ 처음 — 한 칸 모션이 빠지지 않음": async (t) => {
       await record(t)
       await t.open()
       await prev(t, "g5")
@@ -173,7 +173,7 @@ export default {
         ],
         "거리와 상관없이 한 칸"
       )
-      // 지금 장의 단추는 눌러도 아무 일이 없다(옛 aria-disabled 때 Playwright가 기다려 force — 결정 174 B4 뒤에도 그대로 둠)(사람은 누를 수 있고 아무 일도 없다)
+      // 지금 장의 버튼은 눌러도 아무 일이 없다(옛 aria-disabled 때 Playwright가 기다려 force — 결정 174 B4 뒤에도 그대로 둠)(사람은 누를 수 있고 아무 일도 없다)
       await thumb(t, "g5", 3).click({ force: true })
       t.eq(
         await thumb(t, "g5", 3).getAttribute("data-selected"),
@@ -188,7 +188,7 @@ export default {
         "앞 사진은 왼쪽에서"
       )
     },
-    "UC-90-05 ← → · 함께 누른 글쇠면 넘기지 않음": async (t) => {
+    "UC-90-05 ← → · 함께 누른 키면 넘기지 않음": async (t) => {
       await t.open()
       await t.$(q("g5", '[data-slot="gallery-next"]')).focus()
       await t.page.keyboard.press("ArrowRight")
@@ -229,10 +229,10 @@ export default {
       t.eq(
         await t.css(q("g5", ".kui-gallery-thumb:focus"), "outline-style"),
         "solid",
-        "초점 고리"
+        "포커스 링"
       )
     },
-    "UC-90-07 읽히는 것 — 위치만 polite · 지금 장 group 「i / n」 · 사진 글 · 단추 aria-controls":
+    "UC-90-07 읽히는 것 — 위치만 polite · 지금 장 group 「i / n」 · 사진 글 · 버튼 aria-controls":
       async (t) => {
         await t.open()
         await next(t, "g5")
@@ -269,7 +269,7 @@ export default {
               els.map((el) => el.getAttribute("aria-current"))
             ),
           [null, "true", null, null, null],
-          "지금 장 단추만 aria-current"
+          "지금 장 버튼만 aria-current"
         )
         t.eq(
           await t.$("@g5").getAttribute("aria-label"),
@@ -309,7 +309,7 @@ export default {
             .$(q("g5", '[data-slot="gallery-next"]'))
             .getAttribute("aria-label"),
           "다음 이미지",
-          "단추 이름"
+          "버튼 이름"
         )
         t.eq(
           await t.$(q("g5", "[data-current] img")).getAttribute("loading"),
@@ -342,7 +342,7 @@ export default {
         t.eq(
           await t.page.locator(q(id, "button")).count(),
           0,
-          `${id} 단추 · 작은 사진 없음`
+          `${id} 버튼 · 작은 사진 없음`
         )
       }
       t.eq(
@@ -424,18 +424,18 @@ export default {
       await t.tick(60000)
       t.eq(await pos(t, "g5"), "이미지 1 / 5", "그대로")
     },
-    "UC-90-13 움직임 줄이기 — 바로 바뀜": Object.assign(
+    "UC-90-13 동작 줄이기 — 바로 바뀜": Object.assign(
       async (t) => {
         await record(t)
         await t.open()
         await next(t, "g5")
-        t.eq(await anims(t), [], "움직임 없음")
+        t.eq(await anims(t), [], "모션 없음")
         t.eq(await visible(t, "g5"), 1, "보이는 장")
         t.eq(await pos(t, "g5"), "이미지 2 / 5", "위치")
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "UC-90-13 강제 색 — 선택한 작은 사진의 테두리가 2px": Object.assign(
+    "UC-90-13 강제 색상 — 선택한 작은 사진의 테두리가 2px": Object.assign(
       async (t) => {
         await t.open()
         t.eq(
@@ -455,7 +455,7 @@ export default {
         t.eq(
           (await thumb(t, "g5", 0).boundingBox()).width,
           (await thumb(t, "g5", 1).boundingBox()).width,
-          "폭 그대로"
+          "너비 그대로"
         )
       },
       { context: { forcedColors: "active" } }
@@ -473,7 +473,7 @@ export default {
       t.eq(await pos(t, "gctl"), "이미지 1 / 5", "밖에서 바꿈")
       t.eq(await pos(t, "gout"), "이미지 5 / 5", "벗어난 index")
     },
-    "크기 — 작은 사진 c-h × 2 · 단추 c-h 네모 · 좌우 8 · 위치 글 오른쪽 아래 8 · 틀 모서리 card-r":
+    "크기 — 작은 사진 c-h × 2 · 버튼 c-h 네모 · 좌우 8 · 위치 글 오른쪽 아래 8 · 템플릿 radius card-r":
       async (t) => {
         for (const [d, h] of [
           ["compact", 32],
@@ -486,7 +486,7 @@ export default {
           const f = await t.rect(q("g5", '[data-slot="gallery-frame"]'))
           const p = await t.rect(q("g5", '[data-slot="gallery-prev"]'))
           const n = await t.rect(q("g5", '[data-slot="gallery-next"]'))
-          t.eq([p.w, p.h], [h, h], `${d} 단추`)
+          t.eq([p.w, p.h], [h, h], `${d} 버튼`)
           t.eq(p.x - f.x, 8, `${d} 왼쪽 8`)
           t.eq(f.right - n.right, 8, `${d} 오른쪽 8`)
           t.near(p.y + p.h / 2, f.y + f.h / 2, 0.5, `${d} 세로 가운데`)
@@ -499,7 +499,7 @@ export default {
               getComputedStyle(el).borderTopLeftRadius,
               getComputedStyle(el).getPropertyValue("--kui-card-r").trim(),
             ])
-          t.eq(r[0], r[1], `${d} 모서리`)
+          t.eq(r[0], r[1], `${d} radius`)
         }
       },
   },

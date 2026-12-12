@@ -1,4 +1,4 @@
-// 쓰는 법 — 글과 값(83-88 · 112 · 118 · 119 · 121) · 원문 docs/명세/60-이동-글.md
+// 사용법 — 글과 값(83-88 · 112 · 118 · 119 · 121) · 원문 docs/명세/60-이동-글.md
 import type { Usage } from "../usage.ts"
 
 export const TEXT: Record<string, Usage> = {
@@ -15,7 +15,7 @@ export const TEXT: Record<string, Usage> = {
       {
         name: "size",
         of: "PageHead",
-        note: "page(기본 · 밀도의 제목 크기) · display(표시 단계 큰 제목 — 칸 1024 아래 28 · 위 35 · 밀도와 상관없음)",
+        note: "page(기본 · 밀도의 제목 크기) · display(디스플레이 스케일 큰 제목 — 칸 1024 아래 28 · 위 35 · 밀도와 상관없음)",
       },
       {
         name: "actions",

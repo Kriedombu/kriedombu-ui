@@ -63,12 +63,12 @@
     },
     {
       "id": "cell-stack--2",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { CellStack, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"goods\", label: \"품목\", cell: (o) => <CellStack sub={o.ordered}>{o.goods}</CellStack> },\n]"
     },
     {
       "id": "cell-stack--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { CellStack } from \"kriedombu-ui\"\n\n<CellStack sub=\"경기도 성남시 분당구 판교역로 166\" isSubTruncated>\n  김하나\n</CellStack>"
     }
   ]

@@ -1,4 +1,4 @@
-// 91 Rail — 명세 40의 시험 줄 · 유즈케이스 UC-91 · 05 40-8 · 40-21
+// 91 Rail — 명세 40의 테스트 줄 · 유즈케이스 UC-91 · 05 40-8 · 40-21
 import { ease, motionMs } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
@@ -8,7 +8,7 @@ const current = (t, id) =>
   dots(t, id).evaluateAll((els) =>
     els.findIndex((el) => el.getAttribute("aria-current") === "true")
   )
-/** 스크롤이 멈출 때까지 지켜본다 — 공용 t.settledScroll(그림 틀 여섯 동안 같을 때 · 부드러운 굴림 · 붙임까지 · 5초 넘으면 빨강) */
+/** 스크롤이 멈출 때까지 지켜본다 — 공용 t.settledScroll(그림 템플릿 여섯 동안 같을 때 · 부드러운 굴림 · 붙임까지 · 5초 넘으면 빨강) */
 const settle = (t, id) => t.settledScroll(list(id), { frames: 6 })
 const scroll = (t, id) => t.$(list(id)).evaluate((el) => el.scrollLeft)
 
@@ -20,7 +20,7 @@ export default [
         async (t) => {
           await t.open()
           const items = t.page.locator(q("r12", ".kui-rail-item"))
-          t.eq((await items.nth(0).boundingBox()).width, 160, "칸 폭")
+          t.eq((await items.nth(0).boundingBox()).width, 160, "칸 너비")
           const [a, b] = [
             await items.nth(0).boundingBox(),
             await items.nth(1).boundingBox(),
@@ -69,7 +69,7 @@ export default [
           t.eq(on, [16, await t.token("@r12", "foreground")], "지금 점")
           t.eq(off, [6, await t.token("@r12", "muted")], "나머지 점")
         },
-      "UC-91-03 끝에 닿으면 다음이 aria-disabled · 초점은 그 단추에": async (
+      "UC-91-03 끝에 닿으면 다음이 aria-disabled · 포커스는 그 버튼에": async (
         t
       ) => {
         await t.open()
@@ -84,7 +84,7 @@ export default [
         t.eq(
           await t.page.evaluate(() => document.activeElement.dataset.slot),
           "rail-next",
-          "초점 남음"
+          "포커스 남음"
         )
         await t.page.keyboard.press("Enter")
         t.eq(
@@ -93,7 +93,7 @@ export default [
           "끝에서 눌러도 남음"
         )
       },
-      "UC-91-04 Tab 단추 → 줄 → 카드 · 줄에서 → 스크롤 · 줄에 고리": async (
+      "UC-91-04 Tab 버튼 → 줄 → 카드 · 줄에서 → 스크롤 · 줄에 고리": async (
         t
       ) => {
         await t.open()
@@ -176,7 +176,7 @@ export default [
               .getByRole("region", { name: "추천 상품", exact: true })
               .evaluate((el) => el.dataset.testid),
             "r12",
-            "뿌리 region 「추천 상품」"
+            "루트 region 「추천 상품」"
           )
           const listRole = t.page.getByRole("list", {
             name: "추천 상품 목록",
@@ -190,7 +190,7 @@ export default [
           t.eq(
             await listRole.evaluate((el) => el.tabIndex),
             0,
-            "이름 붙은 줄이 초점을 받음"
+            "이름 붙은 줄이 포커스를 받음"
           )
           t.eq(
             await listRole.getByRole("listitem").count(),
@@ -204,7 +204,7 @@ export default [
                 document.getElementById(el.getAttribute("aria-labelledby"))
                   .textContent
             )
-          t.eq(name, "추천 상품", "뿌리 이름")
+          t.eq(name, "추천 상품", "루트 이름")
           t.eq(
             await label(list("rnode")),
             "슬라이드 목록",
@@ -216,12 +216,12 @@ export default [
             "단계 2"
           )
         },
-      "UC-91-07 한 장 — 단추 · 점 없음 · 칸 160": async (t) => {
+      "UC-91-07 한 장 — 버튼 · 점 없음 · 칸 160": async (t) => {
         await t.open()
-        t.eq(await t.page.locator(q("r1", "button")).count(), 0, "단추 · 점")
+        t.eq(await t.page.locator(q("r1", "button")).count(), 0, "버튼 · 점")
         t.eq((await t.rect(q("r1", ".kui-rail-item"))).w, 160, "칸")
       },
-      "UC-91-08 · 05 40-21 0장은 그리지 않음 · 접힌 안(폭 0)에서 펼치면 점이 맞음":
+      "UC-91-08 · 05 40-21 0장은 그리지 않음 · 접힌 안(너비 0)에서 펼치면 점이 맞음":
         async (t) => {
           await t.open()
           t.eq(await t.page.locator(q("r0-box", "*")).count(), 0, "0장")
@@ -234,7 +234,7 @@ export default [
           )
           t.eq(await current(t, "rfold"), 0, "지금 점")
         },
-      "W2 D2 91 견본 접고 펼치기 — 높이 · 투명도 150ms(51 펼침과 같은 토큰 · 75ms 지점이 처음과 끝 사이) · 접는 동안 보이고 끝나면 폭 0":
+      "W2 D2 91 데모 접고 펼치기 — 높이 · 투명도 150ms(51 펼침과 같은 토큰 · 75ms 지점이 처음과 끝 사이) · 접는 동안 보이고 끝나면 너비 0":
         async (t) => {
           await t.open()
           const run = () =>
@@ -243,7 +243,7 @@ export default [
               document.querySelector('[data-testid="fold-open"]').click()
               return new Promise((done) => {
                 let frames = 0
-                // 누른 뒤 움직임이 걸릴 때까지 그림 틀을 센다(60틀 넘게 없으면 움직임 없음으로 끝)
+                // 누른 뒤 모션이 걸릴 때까지 그림 템플릿을 센다(60템플릿 넘게 없으면 모션 없음으로 끝)
                 const look = () => {
                   const anims = el.getAnimations()
                   if (!anims.length && frames++ < 60)
@@ -298,9 +298,9 @@ export default [
               getComputedStyle(document.querySelector('[data-testid="fold"]'))
                 .display === "none"
           )
-          t.eq((await t.rect("@fold")).w, 0, "끝 — 폭 0")
+          t.eq((await t.rect("@fold")).w, 0, "끝 — 너비 0")
         },
-      "W2 D2 91 견본 접고 펼치기 — 움직임 줄이기면 바로": Object.assign(
+      "W2 D2 91 데모 접고 펼치기 — 동작 줄이기면 바로": Object.assign(
         async (t) => {
           await t.open()
           await t.$("@fold-open").click()
@@ -312,7 +312,7 @@ export default [
                 e.getAnimations().length,
               ]),
             ["block", 0],
-            "펼침 — 움직임 없음"
+            "펼침 — 모션 없음"
           )
           await t.$("@fold-open").click()
           await t.page.waitForFunction(
@@ -378,16 +378,16 @@ export default [
         t.eq(
           await t.page.locator(q("rnodots", '[data-slot="rail-next"]')).count(),
           1,
-          "단추는 있음"
+          "버튼은 있음"
         )
         const l = await t.rect(list("rfoot"))
         const n = await t.rect(q("rfoot", '[data-slot="rail-next"]'))
-        t.ok(n.y >= l.bottom, "단추가 줄 아래")
+        t.ok(n.y >= l.bottom, "버튼이 줄 아래")
         t.ok((await dots(t, "rfoot").count()) > 1, "footer 점")
         t.eq(
           await t.page.locator(q("rnoctl", '[data-slot="rail-next"]')).count(),
           0,
-          "단추 없음"
+          "버튼 없음"
         )
         t.ok((await dots(t, "rnoctl").count()) > 1, "점은 있음")
       },
@@ -405,7 +405,7 @@ export default [
         await t.tick(60000)
         t.eq(await scroll(t, "r12"), 0, "그대로")
       },
-      "UC-91-13 움직임 줄이기 — 누르면 바로": Object.assign(
+      "UC-91-13 동작 줄이기 — 누르면 바로": Object.assign(
         async (t) => {
           await t.open()
           const w = await t
@@ -413,7 +413,7 @@ export default [
             .evaluate((el) =>
               Math.min(el.clientWidth, el.scrollWidth - el.clientWidth)
             )
-          // 「바로」 — 누른 그 evaluate 안에서(그림 틀이 지나기 전) 잰다. 붙임(scroll-snap)이 다음 틀에 옮기면 그 뒤에 재는 값이 흐려진다
+          // 「바로」 — 누른 그 evaluate 안에서(그림 템플릿이 지나기 전) 잰다. 붙임(scroll-snap)이 다음 템플릿에 옮기면 그 뒤에 재는 값이 흐려진다
           const now = await t
             .$(q("r12", '[data-slot="rail-next"]'))
             .evaluate((el) => {
@@ -430,7 +430,7 @@ export default [
       ),
       "UC-91-14 자바스크립트 꺼짐 — 가로 스크롤로 모든 카드": Object.assign(
         async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/rail`, { waitUntil: "load" })
           t.eq(
             await t.page.locator(q("r12", ".kui-rail-item")).count(),
@@ -554,7 +554,7 @@ export default [
               .locator(q(id, ".kui-rail-head .kui-rail-arrow"))
               .count(),
             0,
-            "머리에 단추 없음"
+            "머리에 버튼 없음"
           )
           const look = (s) =>
             t.$(s).evaluate((el) => {
@@ -585,7 +585,7 @@ export default [
           t.eq(
             await t.css(prev, "pointer-events"),
             "none",
-            "감춘 단추는 누름이 칸으로"
+            "감춘 버튼은 누름이 칸으로"
           )
           t.eq(await t.css(next, "opacity"), "1", "다음 보임")
           const d = await t.rect(q(id, '[data-slot="rail-dots"]'))
@@ -605,7 +605,7 @@ export default [
           )
           t.eq(await t.css(prev, "opacity"), "1", "넘긴 뒤 이전 보임")
         },
-      "D9-91-04 앞뒤 화살표 — Tab 이전 → 다음 → 줄 · 막힌 단추도 키보드 초점이면 보임 · 끝에서 초점 남음":
+      "D9-91-04 앞뒤 화살표 — Tab 이전 → 다음 → 줄 · 막힌 버튼도 키보드 포커스이면 보임 · 끝에서 포커스 남음":
         async (t) => {
           await t.open()
           const id = "rsides"
@@ -618,7 +618,11 @@ export default [
           t.eq(await at(), "rail-next", "줄 앞은 다음")
           await t.page.keyboard.press("Shift+Tab")
           t.eq(await at(), "rail-prev", "그 앞은 이전")
-          t.eq(await t.css(prev, "opacity"), "0.5", "막힌 이전도 초점이면 보임")
+          t.eq(
+            await t.css(prev, "opacity"),
+            "0.5",
+            "막힌 이전도 포커스이면 보임"
+          )
           await t.page.keyboard.press("Tab")
           t.eq(await at(), "rail-next", "이전 → 다음")
           for (let i = 0; i < 12; i++) {
@@ -628,15 +632,15 @@ export default [
             await settle(t, id)
           }
           t.eq(await t.$(next).getAttribute("aria-disabled"), "true", "끝")
-          t.eq(await at(), "rail-next", "초점 남음")
+          t.eq(await at(), "rail-next", "포커스 남음")
           t.eq(
             await t.css(next, "opacity"),
             "0.5",
-            "끝의 다음 — 초점이 있어 보임"
+            "끝의 다음 — 포커스가 있어 보임"
           )
           await t.page.keyboard.press("Tab")
           t.eq(await at(), "rail-list", "다음 → 줄")
-          t.eq(await t.css(next, "opacity"), "0", "초점이 떠나면 감춤")
+          t.eq(await t.css(next, "opacity"), "0", "포커스가 떠나면 감춤")
         },
     },
   },
@@ -650,7 +654,7 @@ export default [
       viewport: { width: 390, height: 844 },
     },
     tests: {
-      "UC-91-06 · 05 40-21 터치 — 단추 없이 점만 · 점이 없으면 단추 · 칸에 맞춰 섬":
+      "UC-91-06 · 05 40-21 터치 — 버튼 없이 점만 · 점이 없으면 버튼 · 칸에 맞춰 섬":
         async (t) => {
           await t.open()
           t.ok(
@@ -662,7 +666,7 @@ export default [
               .locator(q("r12", '[data-slot="rail-next"]'))
               .isVisible(),
             false,
-            "단추 감춤"
+            "버튼 감춤"
           )
           t.ok((await dots(t, "r12").count()) > 1, "점")
           t.eq(
@@ -670,7 +674,7 @@ export default [
               .locator(q("rnodots", '[data-slot="rail-next"]'))
               .isVisible(),
             true,
-            "점 없으면 단추"
+            "점 없으면 버튼"
           )
           t.eq(
             await t.css(list("r12"), "scroll-snap-type"),
@@ -691,7 +695,7 @@ export default [
           t.eq(
             await t.page.locator(q(id, '[data-slot="rail-next"]')).isVisible(),
             false,
-            `${id} 단추 감춤`
+            `${id} 버튼 감춤`
           )
           t.ok((await dots(t, id).count()) > 1, `${id} 점`)
         }

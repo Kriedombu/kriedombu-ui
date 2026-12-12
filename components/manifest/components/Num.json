@@ -52,7 +52,7 @@
   "stories": [
     {
       "id": "num--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { EmptyValue, Num } from \"kriedombu-ui\"\n\n<Num>1,240</Num>\n<EmptyValue />"
     },
     {

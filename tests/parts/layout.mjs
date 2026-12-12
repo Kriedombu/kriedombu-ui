@@ -1,4 +1,4 @@
-// 93 Container · Stack · Row · 95 Divider · 114 쪽 변수 — 명세 40의 시험 줄과 유즈케이스
+// 93 Container · Stack · Row · 95 Divider · 114 쪽 변수 — 명세 40의 테스트 줄과 유즈케이스
 import { K, SZ } from "../lib.mjs"
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
@@ -18,7 +18,7 @@ const container = {
       const W = { page: 1200, wide: 880, text: 688, form: 448, full: 1920 }
       for (const [s, w] of Object.entries(W)) {
         const r = await t.rect(`@c-${s}`)
-        t.eq(r.w, w, `${s} 폭`)
+        t.eq(r.w, w, `${s} 너비`)
         t.eq(await t.css(`@c-${s}`, "padding-left"), "16px", `${s} 왼쪽 여백`)
         t.eq(await t.css(`@c-${s}`, "padding-right"), "16px", `${s} 오른쪽`)
       }
@@ -66,7 +66,7 @@ const container = {
         }
       }
     },
-    "UC-93-07 Row — 부모 320에 단추 여섯이 줄바꿈 · 가운데 · 사이 8 / item --k":
+    "UC-93-07 Row — 부모 320에 버튼 여섯이 줄바꿈 · 가운데 · 사이 8 / item --k":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -137,7 +137,7 @@ const container = {
           t.near(b.kids[0].top, b.kids[1].top, 0.5, `${w} 720 한 줄`)
         }
       },
-    "UC-93-08 · 09 역할 없음 · 초점 없음": async (t) => {
+    "UC-93-08 · 09 역할 없음 · 포커스 없음": async (t) => {
       await t.open()
       for (const s of ["@here", "@s-item", "@r-tight"]) {
         t.eq(await t.$(s).getAttribute("role"), null, `${s} 역할`)
@@ -149,7 +149,7 @@ const container = {
         await t.page.evaluate(
           () => !document.activeElement?.matches('[data-slot="row"]')
         ),
-        "Row에 초점 안 섬"
+        "Row에 포커스 안 섬"
       )
     },
   },
@@ -158,7 +158,7 @@ const container = {
 const divider = {
   slug: "divider",
   tests: {
-    "UC-95-01 가로 — 1px separator · 폭 100% · 바깥 여백 0": async (t) => {
+    "UC-95-01 가로 — 1px separator · 너비 100% · 바깥 여백 0": async (t) => {
       for (const mode of ["light", "dark"]) {
         await t.open({ mode })
         const r = await t.rect("@h")
@@ -171,7 +171,7 @@ const divider = {
               parseFloat(getComputedStyle(el).paddingLeft) -
               parseFloat(getComputedStyle(el).paddingRight)
           )
-        t.near(r.w, inner, 0.5, `${mode} 폭`)
+        t.near(r.w, inner, 0.5, `${mode} 너비`)
         for (const p of ["margin-top", "margin-bottom", "margin-left"])
           t.eq(await t.css("@h", p), "0px", `${mode} ${p}`)
         t.eq(
@@ -198,7 +198,7 @@ const divider = {
         )
       }
     },
-    "UC-95-03 · 04 장식은 읽지 않음 · 뜻 있는 선은 separator + 방향 · 초점 없음":
+    "UC-95-03 · 04 장식은 읽지 않음 · 뜻 있는 선은 separator + 방향 · 포커스 없음":
       async (t) => {
         await t.open()
         t.eq(await t.$("@h").getAttribute("role"), "none", "가로 장식")
@@ -217,9 +217,9 @@ const divider = {
         const snap = await t.page.locator("main").ariaSnapshot()
         t.eq((snap.match(/separator/g) ?? []).length, 2, "읽히는 선 둘")
         for (const s of ["@h", "@v", "@sep-h", "@sep-v"])
-          t.eq(await t.$(s).getAttribute("tabindex"), null, `${s} 초점`)
+          t.eq(await t.$(s).getAttribute("tabindex"), null, `${s} 포커스`)
       },
-    "UC-95-05 강제 색 — 선이 남음": forced(async (t) => {
+    "UC-95-05 강제 색상 — 선이 남음": forced(async (t) => {
       await t.open()
       t.eq(await t.css("@h", "border-top-style"), "solid", "가로 선")
       t.eq(await t.css("@h", "border-top-width"), "1px", "가로 두께")
@@ -257,11 +257,11 @@ const pageVars = {
   tests: {
     "UC-114-01 · 09 자바스크립트 없이 — 기본값 4rem · 0px · 위 여백 76": noJs(
       async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/page-vars`)
-        t.eq(await htmlVar(t, "--kui-header-h"), "4rem", "머리글")
+        t.eq(await htmlVar(t, "--kui-header-h"), "4rem", "헤더")
         t.eq(await htmlVar(t, "--kui-float-h"), "0px", "아래 막대")
-        t.eq(await htmlVar(t, "--kui-top-h"), "0px", "위 띠")
+        t.eq(await htmlVar(t, "--kui-top-h"), "0px", "위 밴드")
         t.eq(await htmlVar(t, "--kui-bottom-h"), "0px", "아래 고정 막대")
         t.ok(
           /^calc\(\s*100d?vh\s*-\s*0px\s*\)$/.test(
@@ -284,10 +284,10 @@ const pageVars = {
         "screen-h"
       )
     },
-    "머리글이 잰 높이를 적음 · 얇아지면 따라감": async (t) => {
+    "헤더가 잰 높이를 적음 · 얇아지면 따라감": async (t) => {
       await t.open()
       const h = (await t.rect("@header")).h
-      t.eq(await htmlVar(t, "--kui-header-h"), `${h}px`, "두꺼운 머리글")
+      t.eq(await htmlVar(t, "--kui-header-h"), `${h}px`, "두꺼운 헤더")
       t.eq(await pad(t, "top"), `${h + 12}px`, "위 여백")
       await t.$("@toggle-thin").click()
       await t.page.waitForFunction(
@@ -299,9 +299,9 @@ const pageVars = {
       )
       const h2 = (await t.rect("@header")).h
       t.ok(h2 < h, "얇아짐")
-      t.eq(await htmlVar(t, "--kui-header-h"), `${h2}px`, "얇은 머리글")
+      t.eq(await htmlVar(t, "--kui-header-h"), `${h2}px`, "얇은 헤더")
     },
-    "UC-114-02 Tab · Shift+Tab — 머리글 · 아래 막대 밑에 숨은 초점 0": async (
+    "UC-114-02 Tab · Shift+Tab — 헤더 · 아래 막대 밑에 숨은 포커스 0": async (
       t
     ) => {
       await t.page.setViewportSize({ width: 1280, height: 600 })
@@ -337,9 +337,9 @@ const pageVars = {
       await t.$("@item-0").focus()
       for (let i = 0; i < 39; i++) await check("Tab")
       for (let i = 0; i < 39; i++) await check("Shift+Tab")
-      t.eq(hidden, [], "가린 초점")
+      t.eq(hidden, [], "가린 포커스")
     },
-    "UC-114-03 머리글 안 검색 칸 — 위 여백 0 · 글자마다 밀리지 않음": async (
+    "UC-114-03 헤더 안 검색 칸 — 위 여백 0 · 글자마다 밀리지 않음": async (
       t
     ) => {
       await t.open()
@@ -363,10 +363,10 @@ const pageVars = {
           document.documentElement.hasAttribute("data-focus-in-header")
         ),
         false,
-        "나가면 걷음"
+        "나가면 제거"
       )
     },
-    "UC-114-04 앵커 — 제목이 머리글 아래에 보임(얇아진 뒤에도)": async (t) => {
+    "UC-114-04 앵커 — 제목이 헤더 아래에 보임(얇아진 뒤에도)": async (t) => {
       await t.open()
       for (const thin of [false, true]) {
         if (thin) {
@@ -379,7 +379,7 @@ const pageVars = {
         await t.wait(150)
         const head = (await t.rect("@header")).bottom
         const title = await t.rect("@far-title")
-        t.ok(title.y >= head - 0.5, `${thin ? "얇은" : "두꺼운"} 머리글 아래`)
+        t.ok(title.y >= head - 0.5, `${thin ? "얇은" : "두꺼운"} 헤더 아래`)
         t.near(title.y - head, 12, 2, "사이 12")
       }
     },
@@ -400,7 +400,7 @@ const pageVars = {
       t.eq(await htmlVar(t, "--kui-float-h"), "0px", "기본으로")
       t.eq(await pad(t, "bottom"), "12px", "아래 여백")
     },
-    "위 띠는 합 — 하나 28 · 둘 56 · 없으면 0px": async (t) => {
+    "위 밴드는 합 — 하나 28 · 둘 56 · 없으면 0px": async (t) => {
       await t.open()
       for (const want of ["28px", "56px", "0px"]) {
         await t.$("@add-strip").click()
@@ -437,7 +437,7 @@ const grid = {
               t.eq(await cols(t, `g-${s}-${w}`), v[i], `${d} ${s} ${w}`)
         }
       },
-    "결정 162 G21 줄 카드 격자 — 최소 칸 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로 카드와 같음 · 안 카드는 격자 방향(ProductCard · LinkCard)":
+    "결정 162 G21 줄 카드 그리드 — 최소 칸 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로 카드와 같음 · 안 카드는 그리드 방향(ProductCard · LinkCard)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -468,7 +468,7 @@ const grid = {
             t.eq(m.min, "256px", `${d} ${w} 최소 칸`)
             t.eq(m.gap, ["16px", `${Math.max(p, 16)}px`], `${d} ${w} 틈`)
             t.eq(new Set(m.o), new Set(["horizontal"]), `${d} ${w} 카드 방향`)
-            t.ok(m.w >= Math.min(256, w) - 0.5, `${d} ${w} 칸 폭 ${m.w}`)
+            t.ok(m.w >= Math.min(256, w) - 0.5, `${d} ${w} 칸 너비 ${m.w}`)
           }
           const links = await t.page.evaluate(() =>
             [
@@ -484,7 +484,7 @@ const grid = {
           )
         }
       },
-    "UC-94-01 카드는 열 폭을 끝까지 채움 · 열 사이 16 · 줄 사이 --card-p이되 16 아래로 안 내려감(W2 판정 4-2)":
+    "UC-94-01 카드는 열 너비를 끝까지 채움 · 열 사이 16 · 줄 사이 --card-p이되 16 아래로 안 내려감(W2 판정 4-2)":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -507,7 +507,7 @@ const grid = {
           t.ok(m.right < 0.5, `${d} 줄 끝까지`)
         }
       },
-    "W2 판정 4-3 카드 꼴과 격자 틈 — flush 열 16 · 줄 max(--card-p, 16) · inset 가로 · 세로 그 0.75 · 세 밀도 · 실제 사이 · 카드 꼴 = 격자 꼴":
+    "W2 판정 4-3 카드 꼴과 그리드 틈 — flush 열 16 · 줄 max(--card-p, 16) · inset 가로 · 세로 그 0.75 · 세 밀도 · 실제 사이 · 카드 꼴 = 그리드 꼴":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -535,11 +535,15 @@ const grid = {
             t.near(m.cols, col, 0.5, `${d} ${v} 실제 열 사이`)
             t.ok(m.rows !== null, `${d} ${v} 두 줄 이상`)
             t.near(m.rows, row, 0.5, `${d} ${v} 실제 줄 사이`)
-            t.eq(new Set(m.cards), new Set([v]), `${d} ${v} 카드 꼴 = 격자 꼴`)
+            t.eq(
+              new Set(m.cards),
+              new Set([v]),
+              `${d} ${v} 카드 꼴 = 그리드 꼴`
+            )
           }
         }
       },
-    "UC-94-03 · 05 40-1 · 40-26 lg 최소 폭 — 480 136 · 481 212 · 640 240 · 1024 240":
+    "UC-94-03 · 05 40-1 · 40-26 lg 최소 너비 — 480 136 · 481 212 · 640 240 · 1024 240":
       async (t) => {
         await t.open()
         for (const [w, min] of [
@@ -616,7 +620,7 @@ const grid = {
           t.eq(await cols(t, "col-3"), 3, `${d} 세 칸`)
         }
       },
-    "D10 ③ Columns collapseBelow · gap — 문턱 480(479 한 열 · 480 두 열) · 사이 section(--sec)이 kind 값보다 앞섬":
+    "D10 ③ Columns collapseBelow · gap — 임계값 480(479 한 열 · 480 두 열) · 사이 section(--sec)이 kind 값보다 앞섬":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -635,7 +639,7 @@ const grid = {
           )
         }
       },
-    "UC-94-06 · 05 40-27 Split — aside 799 → 800(320 · 256) · half 759 → 760 · 1024 사이 40 · 빈 옆칸 한 열":
+    "UC-94-06 · 05 40-27 Split — aside 799 → 800(320 · 256) · half 759 → 760 · 1024 사이 40 · 빈 사이드 영역 한 열":
       async (t) => {
         await t.open()
         const tpl = (id) =>
@@ -669,7 +673,7 @@ const grid = {
         t.eq(await cols(t, "half-760"), 2, "half 760")
         t.eq(await css("half-760", "columnGap"), "24px", "half 사이 24")
         t.eq(await css("half-1024", "columnGap"), "40px", "1024부터 40")
-        t.eq(await cols(t, "aside-empty"), 1, "빈 옆칸 한 열")
+        t.eq(await cols(t, "aside-empty"), 1, "빈 사이드 영역 한 열")
         const top = await t.page.evaluate(() =>
           [
             ...document.querySelectorAll(
@@ -679,7 +683,7 @@ const grid = {
         )
         t.near(top[0], top[1], 0.5, "위 맞춤")
       },
-    "W2 판정 3-3 Split filter — 759 왼쪽 칸 숨김 · 760 208 + 사이 32 · 칸마다 위아래 --sec · 사이 가운데 1px separator 세로선(칸 위 끝 → 아래 끝)":
+    "W2 판정 3-3 Split filter — 759 왼쪽 패널 숨김 · 760 208 + 사이 32 · 칸마다 위아래 --sec · 사이 가운데 1px separator 세로선(칸 위 끝 → 아래 끝)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -720,7 +724,7 @@ const grid = {
             }
             return { narrow: get("filter-759"), wide: get("filter-760") }
           })
-          t.eq(m.narrow.cells[0].display, "none", `${d} 759 왼쪽 칸 숨김`)
+          t.eq(m.narrow.cells[0].display, "none", `${d} 759 왼쪽 패널 숨김`)
           t.eq(
             m.narrow.cells[1].pad,
             [m.narrow.sec, m.narrow.sec],
@@ -729,12 +733,12 @@ const grid = {
           const [a, b] = m.wide.cells
           t.ok(/^208px\s/.test(m.wide.tpl), `${d} 760 왼쪽 208 — ${m.wide.tpl}`)
           t.eq(b.box.left - a.box.right, 32, `${d} 사이 32`)
-          t.eq(a.pad, [m.wide.sec, m.wide.sec], `${d} 왼쪽 칸 위아래 --sec`)
+          t.eq(a.pad, [m.wide.sec, m.wide.sec], `${d} 왼쪽 패널 위아래 --sec`)
           t.eq(b.pad, [m.wide.sec, m.wide.sec], `${d} 본문 칸 위아래 --sec`)
           t.eq(
             [a.box.top, a.box.bottom],
             [m.wide.grid.top, m.wide.grid.bottom],
-            `${d} 왼쪽 칸이 줄 높이까지`
+            `${d} 왼쪽 패널이 줄 높이까지`
           )
           t.eq(
             [
@@ -755,7 +759,7 @@ const grid = {
           t.eq(m.wide.line.right, "-16px", `${d} 사이 가운데`)
         }
       },
-    "결정 162 G23-1 FilterToggle — 필터 칸 상자 759(칸 숨음)에서만 보이고 760(칸 보임)에서 숨음 · 화면 폭과 상관없음":
+    "결정 162 G23-1 FilterToggle — 필터 칸 상자 759(칸 숨음)에서만 보이고 760(칸 보임)에서 숨음 · 화면 너비와 상관없음":
       async (t) => {
         for (const vw of [1280, 900]) {
           await t.page.setViewportSize({ width: vw, height: 800 })
@@ -772,11 +776,11 @@ const grid = {
               ]
             })
           )
-          t.eq(m[0], [true, false], `${vw} 759 단추 보임 · 칸 숨음`)
-          t.eq(m[1], [false, true], `${vw} 760 단추 숨음 · 칸 보임`)
+          t.eq(m[0], [true, false], `${vw} 759 버튼 보임 · 칸 숨음`)
+          t.eq(m[1], [false, true], `${vw} 760 버튼 숨음 · 칸 보임`)
         }
       },
-    "결정 162 G24 Split asideAt=start — 부모 800부터 시작 칸 320(256) + 본문 · 첫째 자식이 시작 칸 · 799는 쌓여 시작 칸이 위 · 제 폭 그대로 · 시작선 맞춤":
+    "결정 162 G24 Split asideAt=start — 부모 800부터 시작 칸 320(256) + 본문 · 첫째 자식이 시작 칸 · 799는 쌓여 시작 칸이 위 · 제 너비 그대로 · 시작선 맞춤":
       async (t) => {
         await t.open()
         const at = (id) =>
@@ -812,12 +816,12 @@ const grid = {
         ]) {
           const m = await at(id)
           t.eq(m.cols, 1, `${id} 한 열`)
-          t.eq([m.a.x, m.a.w], [0, w], `${id} 시작 칸 제 폭 · 시작선`)
+          t.eq([m.a.x, m.a.w], [0, w], `${id} 시작 칸 제 너비 · 시작선`)
           t.ok(m.b.top > m.a.top, `${id} 시작 칸이 위`)
-          t.eq(m.b.w, 799, `${id} 본문은 칸 폭`)
+          t.eq(m.b.w, 799, `${id} 본문은 칸 너비`)
         }
       },
-    "UC-93-05 Container 안의 Split은 화면이 아니라 칸(700) 폭으로 한 열":
+    "UC-93-05 Container 안의 Split은 화면이 아니라 칸(700) 너비로 한 열":
       async (t) => {
         await t.open()
         t.eq(await cols(t, "in-700"), 1, "한 열")

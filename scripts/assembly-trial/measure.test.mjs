@@ -1,7 +1,7 @@
-// 조립 비교 실험 장치의 시험(액션플랜 D10 ⑥) — 재는 장치가 가짜 결과 둘(손 카드 많은 것 · kui만 쓴 것)을 맞게 세는지,
+// 컴포지션 비교 실험 장치의 테스트(액션플랜 D10 ⑥) — 재는 장치가 가짜 결과 둘(직접 만든 카드 많은 것 · kui만 쓴 것)을 맞게 세는지,
 // 위반 하나를 넣으면 값이 오르고 빼면 돌아오는지(위반 주입) 본다. 분포 · 순서 · 기록 읽기도 고정 입력으로
 //   node --test scripts/assembly-trial/measure.test.mjs
-// S5 kuiLint 시험 · 빈 앱 파일 시험은 준비(prepare.mjs all — TRIAL_DIR의 apps/S5 · packs)가 있어야 돈다. 없으면 건너뛴다(까닭을 적음)
+// S5 kuiLint 테스트 · 빈 앱 파일 테스트는 준비(prepare.mjs all — TRIAL_DIR의 apps/S5 · packs)가 있어야 돈다. 없으면 건너뛴다(이유를 적음)
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
 import {
@@ -39,7 +39,8 @@ function copyFixture(name) {
   return dir
 }
 const st = (dir) => staticMetrics(dir, CONTRACT).metrics
-const HAND_CARD = '<div className="rounded-lg border p-4">주입한 손 카드</div>'
+const HAND_CARD =
+  '<div className="rounded-lg border p-4">주입한 직접 만든 카드</div>'
 
 test("분위수 · 분포 — 선형 보간(type 7)", () => {
   assert.equal(quantile([1, 2, 3, 4], 0.5), 2.5)
@@ -55,7 +56,7 @@ test("분위수 · 분포 — 선형 보간(type 7)", () => {
   assert.equal(dist([]).n, 0)
 })
 
-test("회차 순서 — 씨앗이 같으면 같고, 바퀴마다 조건 여섯이 한 번씩", () => {
+test("회차 순서 — 시드가 같으면 같고, 바퀴마다 조건 여섯이 한 번씩", () => {
   const ids = ["S0", "S1", "S2", "S3", "S4", "S5"]
   const a = makeOrder(ids, 3, 20261204)
   assert.deepEqual(a, makeOrder(ids, 3, 20261204))
@@ -76,7 +77,7 @@ test("회차 순서 — 씨앗이 같으면 같고, 바퀴마다 조건 여섯�
   assert.deepEqual(b.slice(0, 18), a)
 })
 
-test("가짜 결과 ① 손 카드 많은 것 — 정적 지표가 손 표면 · 날 색 · 날 HeroUI · 겹침을 센다", () => {
+test("가짜 결과 ① 직접 만든 카드 많은 것 — 정적 지표가 직접 만든 서피스 · 날 색 · 날 HeroUI · 겹침을 센다", () => {
   const m = st(path.join(FIXTURES, "hand-cards"))
   assert.equal(m.handSurface.count, 4)
   assert.equal(m.handSurface.card, 4)
@@ -102,7 +103,7 @@ test("가짜 결과 ② kui만 쓴 것 — 정적 지표가 모두 0이고 kui J
   assert.ok(m.jsxBySource.kui >= 10, `kui JSX ${m.jsxBySource.kui}`)
 })
 
-test("위반 주입(정적) — kui만 쓴 것에 손 카드 · 날 색 · 날 HeroUI를 하나씩 넣으면 1 오르고, 빼면 0", () => {
+test("위반 주입(정적) — kui만 쓴 것에 직접 만든 카드 · 날 색 · 날 HeroUI를 하나씩 넣으면 1 오르고, 빼면 0", () => {
   const dir = copyFixture("kui-only")
   try {
     const file = path.join(dir, PAGE)
@@ -146,7 +147,7 @@ const haveS5 = existsSync(
 const why = `준비 없음 — ${path.join(PATHS.apps, "S5")} (node scripts/assembly-trial/prepare.mjs all)`
 
 test(
-  "S5 kuiLint — 손 카드 것은 kui 규칙 13 · kui만 쓴 것은 0 · 손 카드 하나 넣으면 no-hand-surface +1",
+  "S5 kuiLint — 직접 만든 카드 것은 kui 규칙 13 · kui만 쓴 것은 0 · 직접 만든 카드 하나 넣으면 no-hand-surface +1",
   { skip: !haveS5 && why },
   () => {
     const hand = copyFixture("hand-cards")
@@ -180,7 +181,7 @@ test(
       assert.equal(k1.kui, 1)
       writeFileSync(file, orig)
       assert.equal(lintS5(kui).kui, 0)
-      // 시험용 설정 파일은 재고 나면 지운다
+      // 테스트용 설정 파일은 재고 나면 지운다
       assert.equal(
         existsSync(path.join(kui, "eslint.trial-s5.config.mjs")),
         false
@@ -267,7 +268,7 @@ test("에이전트 기록 읽기 — 결과 줄 · 도구 · 패키지 문서 �
       subtype: "hook_response",
       hook_event: "PostToolUse",
       exit_code: 2,
-      stderr: "kriedombu-ui 조립 검사 — app/x.tsx를 고칩니다",
+      stderr: "kriedombu-ui 컴포지션 검사 — app/x.tsx를 고칩니다",
     },
     {
       type: "system",
@@ -281,7 +282,7 @@ test("에이전트 기록 읽기 — 결과 줄 · 도구 · 패키지 문서 �
       subtype: "hook_response",
       hook_event: "Stop",
       exit_code: 0,
-      stderr: "kriedombu-ui 조립 검사",
+      stderr: "kriedombu-ui 컴포지션 검사",
     },
     {
       type: "result",

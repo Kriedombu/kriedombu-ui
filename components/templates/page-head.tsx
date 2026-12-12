@@ -1,9 +1,9 @@
-// 틀의 머리 · 행동 · 알림 자리(안쪽 도우미 — 내보내지 않음). 머리는 83 PageHead, 행동은 kui 단추만 그린다
-// 행동이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주 행동 하나면 단추 하나
-// 넘침(결정 161 G3-5 — Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 폭은 보조 둘까지 단추 · 나머지는
+// 템플릿의 머리 · 액션 · 알림 자리(안쪽 도우미 — 내보내지 않음). 머리는 83 PageHead, 액션은 kui 버튼만 그린다
+// 액션이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주요 액션 하나면 버튼 하나
+// 넘침(결정 161 G3-5 — Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 너비는 보조 둘까지 버튼 · 나머지는
 //   「더보기」(G3-6) 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 줄을 다 그리고 CSS(@container kui)가 하나만 보인다 —
-//   서버 그림 · 붙기 전과 같은 꼴(폭을 재지 않음). 폼 틀(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
-// 아이콘(G3-1 · 2): 글 앞 · 어느 행동이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
+//   서버 그림 · 하이드레이션 전과 같은 꼴(너비를 재지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
+// 아이콘(G3-1 · 2): 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react"
 import { Children, Fragment, isValidElement, type ReactNode } from "react"
 
@@ -28,7 +28,7 @@ import type {
 } from "./types.ts"
 
 const isDev = process.env.NODE_ENV !== "production"
-/** 넓은 폭에서 단추로 보이는 보조 수 — 주 1 + 보조 2(Carbon 「셋 넘으면 메뉴」 · 결정 161 G3-5 나) */
+/** 넓은 너비에서 버튼으로 보이는 보조 수 — 주 1 + 보조 2(Carbon 「셋 넘으면 메뉴」 · 결정 161 G3-5 나) */
 const SHOWN = 2
 
 type AnyAction = PageAction | SecondaryAction
@@ -36,7 +36,7 @@ const isPrint = (a: AnyAction): a is PrintAction =>
   "print" in a && a.print === true
 const isMenu = (a: AnyAction): a is MenuAction =>
   "menu" in a && a.menu !== undefined
-/** 행동 아이콘 — 16 · 읽지 않음(단추가 감싸 aria-hidden) */
+/** 액션 아이콘 — 16 · 읽지 않음(버튼이 감싸 aria-hidden) */
 const iconOf = (Icon?: IconType) => (Icon ? <Icon size={16} /> : undefined)
 const toneOf = (a: AnyAction) =>
   "tone" in a && a.tone === "danger" ? ("danger" as const) : undefined
@@ -157,7 +157,7 @@ function moreOf(a: SecondaryAction, rowIcons: boolean) {
   } satisfies MoreItem
 }
 
-/** 행동 줄 — 보조가 있으면 ButtonGroup(주 단추가 처리 중이면 보조 잠김), 주 하나면 단추 하나. fold면 넘친 보조를 「더보기」로 접는다 */
+/** 액션 바 — 보조가 있으면 ButtonGroup(primary 버튼이 처리 중이면 보조 잠김), 주 하나면 버튼 하나. fold면 넘친 보조를 「더보기」로 접는다 */
 export function actionsOf({
   primaryAction,
   secondaryActions,
@@ -167,12 +167,12 @@ export function actionsOf({
 }): ReactNode {
   const secs = secondaryActions ?? []
   const all: AnyAction[] = primaryAction ? [...secs, primaryAction] : [...secs]
-  // 한 줄에서 아이콘을 섞지 않음(G3-2) — 인쇄는 줄을 따르므로 셈하지 않는다. 다른 행동이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
+  // 한 줄에서 아이콘을 섞지 않음(G3-2) — 인쇄는 줄을 따르므로 셈하지 않는다. 다른 액션이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
   const others = all.filter((a) => !isPrint(a))
   const iconed = others.filter((a) => !isPrint(a) && a.icon)
   if (isDev && iconed.length > 0 && iconed.length < others.length)
     console.warn(
-      `kriedombu-ui 페이지 틀: 행동 줄에 아이콘이 있는 행동(${iconed.map((a) => a.label).join(" · ")})과 없는 행동이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button · 결정 161 G3-2).`
+      `kriedombu-ui 페이지 템플릿: 액션 바에 아이콘이 있는 액션(${iconed.map((a) => a.label).join(" · ")})과 없는 액션이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button · 결정 161 G3-2).`
     )
   const rowIcons = iconed.length > 0
   const printIcon = others.length === 0 || rowIcons
@@ -193,7 +193,7 @@ export function actionsOf({
       </ButtonGroup>
     )
   const items = secs.map((a) => moreOf(a, rowIcons))
-  // 감싸개(.kui-page-fold — 상자 없음)의 data-fold: wide는 부모 480 아래에서 숨고 narrow는 그 위에서 숨는다(templates.css). 9 ButtonGroup은 wide를 좁은 칸 수에 넣지 않는다
+  // 래퍼(.kui-page-fold — 상자 없음)의 data-fold: wide는 부모 480 아래에서 숨고 narrow는 그 위에서 숨는다(templates.css). 9 ButtonGroup은 wide를 좁은 칸 수에 넣지 않는다
   return (
     <ButtonGroup isPending={pending}>
       {buttons.slice(0, SHOWN).map((b, i) => (
@@ -214,7 +214,7 @@ export function actionsOf({
   )
 }
 
-/** 머리 줄 — 숨은 제목이면 h1 하나, 아니면 83 PageHead(상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동) */
+/** 헤더 행 — 숨은 제목이면 h1 하나, 아니면 83 PageHead(상위 링크 · 제목 · 상태 · 설명 · 번호 · 액션) */
 export function HeadSlot({
   header,
   actions,
@@ -249,8 +249,8 @@ export function HeadSlot({
   )
 }
 
-/** 띠 머리(header.band — 결정 161 G4-1 · 5 · 7) — 틀 맨 위 화면 폭 띠(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 쪽 폭(Container)의 머리 줄.
- *  column은 폼 한 열(560)의 자리 — 띠 안 머리도 본문 열과 같은 왼쪽 선. 숨은 제목이면 띠는 남기고(상태가 바뀌어도 띠 자리 그대로) 상위 링크만 보인다 */
+/** 밴드 머리(header.band — 결정 161 G4-1 · 5 · 7) — 템플릿 맨 위 화면 너비 밴드(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 쪽 너비(Container)의 헤더 행.
+ *  column은 폼 한 열(560)의 자리 — 밴드 안 머리도 본문 열과 같은 왼쪽 선. 숨은 제목이면 밴드는 남기고(상태가 바뀌어도 밴드 자리 그대로) 상위 링크만 보인다 */
 export function BandHead({
   header,
   actions,
@@ -296,7 +296,7 @@ export function BandHead({
   )
 }
 
-/** 띠 머리가 있으면 [띠 + 쪽] 두 형제(띠는 Container 밖 — 화면 폭), 없으면 쪽만 */
+/** 밴드 머리가 있으면 [밴드 + 쪽] 두 형제(밴드는 Container 밖 — 화면 너비), 없으면 쪽만 */
 export function Banded({
   band,
   children,
@@ -332,7 +332,7 @@ export function NoticeSlot({ notice }: { notice?: ReactNode }) {
   )
 }
 
-/** 불러오는 중이면 본문을 뼈대 묶음으로 — Polaris SkeletonPage 꼴(틀이 불러오는 중 꼴을 정함). 머리(header)가 없으면 제목 자리 뼈대(40%)를 본문 위에 */
+/** 불러오는 중이면 본문을 뼈대 묶음으로 — Polaris SkeletonPage 꼴(템플릿이 불러오는 중 꼴을 정함). 머리(header)가 없으면 제목 자리 뼈대(40%)를 본문 위에 */
 export function BodySlot({
   header,
   titled = false,
@@ -340,7 +340,7 @@ export function BodySlot({
   children,
 }: {
   header?: PageHeader
-  /** 제목이 머리 밖(첫 화면 띠 hero)에 이미 있음 — 제목 자리 뼈대를 그리지 않는다 */
+  /** 제목이 머리 밖(첫 화면 밴드 hero)에 이미 있음 — 제목 자리 뼈대를 그리지 않는다 */
   titled?: boolean
   loading?: PageHeadSlots["loading"]
   children: ReactNode

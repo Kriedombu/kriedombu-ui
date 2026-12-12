@@ -1,4 +1,4 @@
-// 66 CommandResult(Provider · Slot · StatusLine) — 명세 50의 시험 줄 · UC-66 · UC-라-04 · 08
+// 66 CommandResult(Provider · Slot · StatusLine) — 명세 50의 테스트 줄 · UC-66 · UC-라-04 · 08
 import { axe } from "../axe.mjs"
 import { SZ, WAIT_MS } from "../lib.mjs"
 
@@ -17,7 +17,7 @@ export default [
   {
     slug: "command-result",
     tests: {
-      "W2 D2 66 실패의 다시 시도는 얇은 단추(sm) — 높이 --kui-c-h-sm(촘촘 28) · 옆 여백 --kui-c-px-sm · 1 Button의 sm과 같음 · 세 밀도 · 자리 이름은 넘긴 command-retry(D8 후속)":
+      "W2 D2 66 실패의 다시 시도는 얇은 버튼(sm) — 높이 --kui-c-h-sm(촘촘 28) · 옆 여백 --kui-c-px-sm · 1 Button의 sm과 같음 · 세 밀도 · 자리 이름은 넘긴 command-retry(D8 후속)":
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
             await t.open({ density: d })
@@ -88,15 +88,15 @@ export default [
           await t.$("@ok").click()
           await t.wait(100)
           t.eq(await t.page.evaluate(() => window.__n), 1, "한 번 다시 그림")
-          t.eq(await active(t), "ok", "초점은 단추에 그대로")
+          t.eq(await active(t), "ok", "포커스는 버튼에 그대로")
         },
-      "focus — 자리로 초점 · 그때는 live를 꺼 초점으로만 읽힘": async (t) => {
+      "focus — 자리로 포커스 · 그때는 live를 꺼 포커스로만 읽힘": async (t) => {
         await t.open()
         await t.$("@cancel-OR-1").focus()
         await t.page.keyboard.press("Enter")
         await t.wait(300)
         t.eq(await active(t), "slot", "자리")
-        t.eq(await t.$("@slot").getAttribute("aria-live"), "off", "초점으로만")
+        t.eq(await t.$("@slot").getAttribute("aria-live"), "off", "포커스로만")
         t.eq(
           await t.$("@slot").evaluate((el) => {
             // 이름 = 제목 — 맨 앞 감춘 종류 말 + 보이는 제목(결정 182 N3)
@@ -121,14 +121,14 @@ export default [
           "다음 결과는 다시 polite"
         )
       },
-      "tabindex — 초점을 옮길 때만 달고 떠나면 뗌 · 초점이 있는 동안 비워도 초점을 잃지 않음(UC-66-12 · 결정 189)":
+      "tabindex — 포커스를 옮길 때만 달고 떠나면 뗌 · 포커스가 있는 동안 비워도 포커스를 잃지 않음(UC-66-12 · 결정 189)":
         async (t) => {
           await t.open()
           const tab = (id) => t.$(`@${id}`).getAttribute("tabindex")
           t.eq(await tab("slot"), null, "빈 자리")
           t.eq(await tab("initial"), null, "미리 채운 자리")
           await t.$("@ok").click()
-          t.eq(await tab("slot"), null, "초점을 옮기지 않는 결과")
+          t.eq(await tab("slot"), null, "포커스를 옮기지 않는 결과")
           await t.$("@cancel-OR-1").focus()
           await t.page.keyboard.press("Enter")
           await t.page.waitForFunction(
@@ -136,14 +136,14 @@ export default [
             null,
             { timeout: WAIT_MS }
           )
-          t.eq(await tab("slot"), "-1", "초점을 옮긴 자리")
-          // 초점이 있는 채로 비움(사람의 누름은 초점을 옮기므로 스크립트로)
+          t.eq(await tab("slot"), "-1", "포커스를 옮긴 자리")
+          // 포커스가 있는 채로 비움(사람의 누름은 포커스를 옮기므로 스크립트로)
           await t.$("@empty").evaluate((el) => el.click())
           await t.$('[data-testid="slot"][data-empty]').waitFor({
             state: "attached",
           })
-          t.eq(await active(t), "slot", "비워도 초점 그대로")
-          t.eq(await tab("slot"), "-1", "초점이 있는 동안은 그대로")
+          t.eq(await active(t), "slot", "비워도 포커스 그대로")
+          t.eq(await tab("slot"), "-1", "포커스가 있는 동안은 그대로")
           await t.page.keyboard.press("Tab")
           await t.page.waitForFunction(
             () =>
@@ -156,7 +156,7 @@ export default [
         },
       "focus — 확인 창이 닫힌 뒤에 옮김": async (t) => {
         await t.open()
-        // 창 부품(56)이 닫히기 전이라 같은 data-slot의 조각을 띄웠다 지운다
+        // 창 컴포넌트(56)가 닫히기 전이라 같은 data-slot의 조각을 띄웠다 지운다
         await t.page.evaluate(() => {
           const d = document.createElement("div")
           d.dataset.slot = "confirm-dialog"
@@ -193,10 +193,10 @@ export default [
           "아이콘"
         )
       },
-      "실패 + 다시 시도 — 기본 글 · 두 번 눌러도 한 번 · 폭 그대로": async (
+      "실패 + 다시 시도 — 기본 글 · 두 번 눌러도 한 번 · 너비 그대로": async (
         t
       ) => {
-        // 견본의 다시 처리 흉내 0.9초(setTimeout) — 쥔 시계로(실제 1.3초로 기다리면 부하에서 타이머가 늦어 새 결과가 아직 없었다)
+        // 데모의 다시 처리 흉내 0.9초(setTimeout) — 쥔 시계로(실제 1.3초로 기다리면 부하에서 타이머가 늦어 새 결과가 아직 없었다)
         await t.openHeld()
         await t.$("@fail").click()
         t.eq(await text(t), "처리하지 못했습니다", "제목")
@@ -215,11 +215,11 @@ export default [
           "위험"
         )
         const b = '[data-testid="slot"] button'
-        t.eq((await t.$(b).innerText()).trim(), "다시 시도", "단추 글")
+        t.eq((await t.$(b).innerText()).trim(), "다시 시도", "버튼 글")
         const r = await t.rect(b)
         await t.dbl(t.$(b))
         await t.tick(100)
-        t.eq((await t.rect(b)).w, r.w, "폭")
+        t.eq((await t.rect(b)).w, r.w, "너비")
         await t.$(b).click({ force: true })
         t.eq(await t.$("@tries").textContent(), "1", "한 번")
         await t.tick(1300)
@@ -254,7 +254,7 @@ export default [
           t.eq(
             all.map((s) => s.trim()),
             ["화면 새로고침"],
-            "단추"
+            "버튼"
           )
           const b = t.$('[data-testid="slot"] [data-slot="command-reload"]')
           t.eq(await b.getAttribute("data-size"), "sm", "sm")
@@ -319,7 +319,7 @@ export default [
         await t.$("@empty").click()
         t.eq(await top(t, "@after-slot"), y, "처음 자리")
       },
-      "자리 둘 — 제 자리에만 · id · 초점": async (t) => {
+      "자리 둘 — 제 자리에만 · id · 포커스": async (t) => {
         await t.open()
         await t.$("@to-a").click()
         t.eq(await text(t, "slot-a"), "위 자리의 결과", "위")
@@ -334,26 +334,25 @@ export default [
         await t.$("@to-b").click()
         await t.wait(250)
         t.eq(await text(t, "slot-b"), "아래 자리의 결과", "아래")
-        t.eq(await active(t), "slot-b", "그 자리로 초점")
+        t.eq(await active(t), "slot-b", "그 자리로 포커스")
         t.eq(await text(t, "slot-a"), "위 자리의 결과", "위는 그대로")
       },
-      "initial — 처음부터 보이고 초점을 빼앗지 않음 · 새로고침하면 빔": async (
-        t
-      ) => {
-        await t.open()
-        t.eq(await text(t, "initial"), "미리 채운 결과", "보임")
-        t.eq(await active(t), "BODY", "초점")
-        await t.$("@ok").click()
-        await t.open()
-        t.eq(
-          await t.page
-            .locator('[data-testid="slot"] [data-slot="alert"]')
-            .count(),
-          0,
-          "빔"
-        )
-      },
-      "한 줄 상태 — 떠도 아래 움직임 0(세 밀도 · 배지 꼴도) · status": async (
+      "initial — 처음부터 보이고 포커스를 빼앗지 않음 · 새로고침하면 빔":
+        async (t) => {
+          await t.open()
+          t.eq(await text(t, "initial"), "미리 채운 결과", "보임")
+          t.eq(await active(t), "BODY", "포커스")
+          await t.$("@ok").click()
+          await t.open()
+          t.eq(
+            await t.page
+              .locator('[data-testid="slot"] [data-slot="alert"]')
+              .count(),
+            0,
+            "빔"
+          )
+        },
+      "한 줄 상태 — 떠도 아래 모션 0(세 밀도 · 배지 꼴도) · status": async (
         t
       ) => {
         for (const [density, lh] of [

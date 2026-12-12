@@ -1,4 +1,4 @@
-// 쓰는 법 — 선택(28-38) · 원문 docs/명세/10-단추-선택.md
+// 사용법 — 선택(28-38) · 원문 docs/명세/10-버튼-선택.md
 import type { Usage } from "../usage.ts"
 
 export const CHOICE: Record<string, Usage> = {
@@ -10,9 +10,9 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "options",
         of: "CheckboxGroup",
-        note: "보기 목록 — { value, label, help? }",
+        note: "옵션 목록 — { value, label, help? }",
       },
-      { name: "value", of: "CheckboxGroup", note: "선택한 값 목록(조절됨)" },
+      { name: "value", of: "CheckboxGroup", note: "선택한 값 목록(제어됨)" },
       {
         name: "isIndeterminate",
         of: "Checkbox",
@@ -42,9 +42,9 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "options",
         of: "RadioGroup",
-        note: "보기 목록 — { value, label }",
+        note: "옵션 목록 — { value, label }",
       },
-      { name: "value", of: "RadioGroup", note: "선택한 값(조절됨)" },
+      { name: "value", of: "RadioGroup", note: "선택한 값(제어됨)" },
       {
         name: "orientation",
         of: "RadioGroup",
@@ -73,7 +73,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "options",
         of: "ChoiceCard",
-        note: "보기 목록 — 제목 · 설명 · 아이콘",
+        note: "옵션 목록 — 제목 · 설명 · 아이콘",
       },
       {
         name: "columns",
@@ -81,7 +81,7 @@ export const CHOICE: Record<string, Usage> = {
         note: "한 줄 칸 — auto(기본 · 들어가는 만큼) · 1 · 2(640부터 둘)",
       },
       { name: "onChange", of: "ChoiceCard", note: "선택이 바뀔 때" },
-      { name: "value", of: "ChoiceCard", note: "선택한 값(조절됨)" },
+      { name: "value", of: "ChoiceCard", note: "선택한 값(제어됨)" },
     ],
     code: `import { ChoiceCard } from "kriedombu-ui"
 
@@ -92,8 +92,8 @@ export const CHOICE: Record<string, Usage> = {
     avoid:
       "찾아야 하면 ComboBox · 여럿이면 MultiSelect · 2-4개는 RadioGroup · SegmentedControl",
     props: [
-      { name: "options", of: "Select", note: "보기 목록 — { value, label }" },
-      { name: "value", of: "Select", note: "선택한 값(조절됨)" },
+      { name: "options", of: "Select", note: "옵션 목록 — { value, label }" },
+      { name: "value", of: "Select", note: "선택한 값(제어됨)" },
       {
         name: "width",
         of: "Select",
@@ -109,13 +109,13 @@ export const CHOICE: Record<string, Usage> = {
     when: "보기가 많아 이름이나 보조 글(사업자번호)로 걸러 하나를 선택할 때",
     avoid: "눈으로 찾을 만큼이면 Select · 여럿이면 MultiSelect",
     props: [
-      { name: "options", of: "ComboBox", note: "보기 목록" },
-      { name: "value", of: "ComboBox", note: "선택한 값(조절됨)" },
+      { name: "options", of: "ComboBox", note: "옵션 목록" },
+      { name: "value", of: "ComboBox", note: "선택한 값(제어됨)" },
       { name: "onChange", of: "ComboBox", note: "선택이 바뀔 때" },
       {
         name: "emptyText",
         of: "ComboBox",
-        note: "맞는 보기가 없을 때의 글",
+        note: "맞는 옵션이 없을 때의 글",
       },
     ],
     code: `import { ComboBox } from "kriedombu-ui"
@@ -126,8 +126,8 @@ export const CHOICE: Record<string, Usage> = {
     when: "보기 5개 이상이고 자리가 좁을 때 펼친 목록에서 여럿을 선택",
     avoid: "보기가 적으면 CheckboxGroup · 목록 필터는 FilterPick · FilterChips",
     props: [
-      { name: "options", of: "MultiSelect", note: "보기 목록" },
-      { name: "value", of: "MultiSelect", note: "선택한 값 목록(조절됨)" },
+      { name: "options", of: "MultiSelect", note: "옵션 목록" },
+      { name: "value", of: "MultiSelect", note: "선택한 값 목록(제어됨)" },
       {
         name: "formatValue",
         of: "MultiSelect",
@@ -142,7 +142,7 @@ export const CHOICE: Record<string, Usage> = {
     when: "누르는 즉시 적용되는 설정을 켜고 끌 때",
     avoid: "폼을 저장해야 적용되면 Checkbox · 여럿 중 하나는 SegmentedControl",
     props: [
-      { name: "isSelected", of: "Switch", note: "켜짐(조절됨)" },
+      { name: "isSelected", of: "Switch", note: "켜짐(제어됨)" },
       { name: "onChange", of: "Switch", note: "켜고 끌 때 — 앱이 바로 저장" },
       { name: "isPending", of: "Switch", note: "저장 중 — 다시 눌러도 그대로" },
       { name: "description", of: "Switch", note: "아래 도움말" },
@@ -157,8 +157,8 @@ export const CHOICE: Record<string, Usage> = {
     when: "두셋에서 다섯 가지 짧은 값을 한 줄에서 선택 — 기간 · 언어 · 점수",
     avoid: "글이 길거나 5개 초과면 Select · 화면을 나누면 Tabs",
     props: [
-      { name: "options", of: "SegmentedControl", note: "보기 목록" },
-      { name: "value", of: "SegmentedControl", note: "선택한 값(조절됨)" },
+      { name: "options", of: "SegmentedControl", note: "옵션 목록" },
+      { name: "value", of: "SegmentedControl", note: "선택한 값(제어됨)" },
       { name: "fullWidth", of: "SegmentedControl", note: "같은 너비로 채움" },
       {
         name: "scale",
@@ -176,11 +176,11 @@ export const CHOICE: Record<string, Usage> = {
 />`,
   },
   filter: {
-    when: "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+    when: "목록을 조건으로 좁힐 때 — 목록 위 툴바(어드민) · 왼쪽 패널 또는 드로어(웹)",
     avoid:
       "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
     props: [
-      { name: "sort", of: "FilterBar", note: "도구 줄 오른쪽 정렬 자리" },
+      { name: "sort", of: "FilterBar", note: "툴바 오른쪽 정렬 자리" },
       {
         name: "options",
         of: "FilterPick",
@@ -247,7 +247,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "wrap",
         of: "StatusTabs",
-        note: "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 막대 · 좁은 머리 줄)",
+        note: "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 막대 · 좁은 헤더 행)",
       },
     ],
     code: `import { StatusTabs } from "kriedombu-ui"

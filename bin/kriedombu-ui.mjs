@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// npx kriedombu-ui theme --seed "#2d76c5" [--info "#…"] [--ink "#…"] [--override 역할=값 | 역할.light=값] [--allow 역할=이유] [--name 이름 | --root 뿌리 선택자] [--extra 이름=값 | 이름.dark=값] > theme.css
-// npx kriedombu-ui copies [앱 폴더] — 한 벌 검사(명세 00-공통 7 · UC-다-03 · D6): 저장소 · 문맥을 나눠 가지면 깨지는 패키지가 앱의 node_modules에 하나씩인가.
+// npx kriedombu-ui theme --seed "#2d76c5" [--info "#…"] [--ink "#…"] [--override 역할=값 | 역할.light=값] [--allow 역할=이유] [--name 이름 | --root 루트 선택자] [--extra 이름=값 | 이름.dark=값] > theme.css
+// npx kriedombu-ui copies [앱 폴더] — 중복 설치 검사(명세 00-공통 7 · UC-다-03 · D6): 저장소 · 컨텍스트를 나눠 가지면 깨지는 패키지가 앱의 node_modules에 하나씩인가.
 //   두 벌이면 1(이름 · 판 · 자리). 레포의 scripts/check-copies.mjs도 이 길로 돈다(본체는 여기 하나)
-// npx kriedombu-ui check [폴더 · 파일…] [--max-allow n] — 덮기 검사 · 탈출 장부 · Pretendard 판(D10 ②). 레포의 scripts/check-overrides.mjs도 이 길(app/)
+// npx kriedombu-ui check [폴더 · 파일…] [--max-allow n] — 오버라이드 검사 · 억제 목록 · Pretendard 판(D10 ②). 레포의 scripts/check-overrides.mjs도 이 길(app/)
 // npx kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈] — 그린 쪽 검사(kriedombu-ui/testing)
 // kriedombu-ui hook lint · hook stop — Claude Code 훅(PostToolUse · Stop) 몸. 몸은 bin/check.mjs
 import { existsSync, readdirSync, readFileSync } from "node:fs"
@@ -12,7 +12,7 @@ import { diskPath } from "./disk-path.mjs"
 
 const [cmd, ...rest] = process.argv.slice(2)
 const USAGE =
-  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름 | --root 뿌리 선택자] [--extra 이름=값]\n       kriedombu-ui copies [앱 폴더]\n       kriedombu-ui check [폴더 · 파일…] [--max-allow n]\n       kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]\n       kriedombu-ui hook lint | hook stop'
+  '사용법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름 | --root 루트 선택자] [--extra 이름=값]\n       kriedombu-ui copies [앱 폴더]\n       kriedombu-ui check [폴더 · 파일…] [--max-allow n]\n       kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]\n       kriedombu-ui hook lint | hook stop'
 const die = (m) => {
   console.error(m)
   process.exit(1)
@@ -72,7 +72,7 @@ async function theme(args) {
 }
 
 // kriedombu-ui는 모듈 자리의 저장소를 품는다 — 두 벌이면 갈린다: 64 토스트 큐(전역 열쇠로 버티지만 개발 오류) ·
-// 76 SetCrumb의 마지막 칸 글(상단바와 화면이 다른 사본을 보면 글이 안 바뀜). HeroUI · react-aria-components · React는 문맥을 나눠 가진다.
+// 76 SetCrumb의 마지막 칸 글(상단 바와 화면이 다른 사본을 보면 글이 안 바뀜). HeroUI · react-aria-components · React는 컨텍스트를 나눠 가진다.
 // 사본은 실제 경로(심링크를 푼 자리)로 센다. 세는 것은 앱에서 닿는 것만 — 앱 node_modules에서 시작해 패키지마다 제 node_modules(npm 중첩)와
 // 제가 놓인 node_modules(pnpm은 의존성을 같은 폴더의 형제 심링크로 둔다 — pnpm 문서 「symlinked node_modules structure」)를 따라간다.
 // .pnpm 가상 저장소를 통째로 훑지 않는다 — 판을 바꾼 뒤 옛 판이 한동안 남아(modules-cache-max-age 기본 7일) 닿지 않는 사본을 두 벌로 셌다(D6 빈 앱)
@@ -81,14 +81,16 @@ function copies(dir) {
     "kriedombu-ui",
     "@heroui/react",
     "react-aria-components",
-    // RouterProvider · useRouter · 알림 영역의 문맥이 여기 있다(D5 찾은 것 26)
+    // RouterProvider · useRouter · 알림 영역의 컨텍스트가 여기 있다(D5 찾은 것 26)
     "react-aria",
     "react",
     "react-dom",
   ]
   const root = diskPath(path.resolve(dir ?? "."))
   if (!existsSync(path.join(root, "node_modules")))
-    die(`한 벌 검사 — ${root}에 node_modules가 없습니다(설치한 뒤 돌립니다)`)
+    die(
+      `중복 설치 검사 — ${root}에 node_modules가 없습니다(설치한 뒤 돌립니다)`
+    )
   /** 이름 → 실제 경로들 */
   const found = new Map(NAMES.map((n) => [n, new Set()]))
   const seen = new Set()

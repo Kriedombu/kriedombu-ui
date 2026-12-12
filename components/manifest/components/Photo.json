@@ -3,7 +3,7 @@
   "name": "Photo",
   "path": "dist/photo/Photo.d.ts",
   "import": "import { Photo } from \"kriedombu-ui\"",
-  "summary": "카드 · 줄 · 상세의 모든 사진 — 비율 틀 안에, 없거나 받지 못하면 자리표시(상자 그림 · 시드 색 표지 · 줄무늬)",
+  "summary": "카드 · 줄 · 상세의 모든 사진 — 비율 템플릿 안에, 없거나 받지 못하면 자리표시(상자 그림 · 시드 색 표지 · 줄무늬)",
   "avoid": "사람은 Avatar · 여러 장은 Gallery",
   "description": "",
   "jsDocTags": {},
@@ -134,7 +134,7 @@
   "stories": [
     {
       "id": "photo--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Photo } from \"kriedombu-ui\"\n\n<Photo src={item.image} alt={item.name} ratio=\"4:5\" />\n\n<Photo src={book.cover} alt=\"\" ratio=\"2:3\" placeholder=\"tone\" seed={book.id} cover={{ title: book.title, sub: book.author }} />\n\n<Photo src={hero.image} alt=\"\" ratio=\"fill\" radius=\"none\" placeholder=\"stripes\" />"
     },
     {

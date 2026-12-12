@@ -93,7 +93,7 @@
   "stories": [
     {
       "id": "nav-drawer--1",
-      "name": "docs/composition.md 토막 2",
+      "name": "docs/composition.md 코드 예 2",
       "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\">\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "id": "nav-drawer--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\" wideFrom={1024}>\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
     }
   ]

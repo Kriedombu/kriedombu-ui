@@ -1,6 +1,6 @@
 "use client"
 
-// 글 칸의 값(명세 20의 0-7 · 0-8 · 23) — 조절됨 · 조절 안 됨, 하이드레이션 전에 친 글 받기, 글자 한도
+// 글 칸의 값(명세 20의 0-7 · 0-8 · 23) — 제어됨 · 조절 안 됨, 하이드레이션 전에 친 글 받기, 글자 한도
 import { useLayoutEffect, useRef, useState, type RefObject } from "react"
 
 import {

@@ -2,9 +2,9 @@
   /* 글과 값(명세 60의 83-88 · 112 · 118 · 119) */
 
   /* 85 Truncate · Wrap — 이 파일은 맨 뒤에 읽힌다. 여러 줄 꼴은 :where로 단독 선택자 무게(0,1,0)에 두어
-     문맥 규칙(.kui-product-name .kui-truncate 등 — 앞 파일들)이 overlay-base.css에 있던 때처럼 이긴다 */
-  /* 최대 폭은 Truncate maxWidth → --kui-truncate-max(고정 값 — 내용으로 폭이 정해지는 표 칸 · 격자 열이 그 값에서 멈춤).
-     폭이 정해진 칸 안에서 칸에 묶는 것은 문맥 규칙이 한다(줄 목록 — table.css · 결함 F17) */
+     컨텍스트 규칙(.kui-product-name .kui-truncate 등 — 앞 파일들)이 overlay-base.css에 있던 때처럼 이긴다 */
+  /* 최대 너비는 Truncate maxWidth → --kui-truncate-max(고정 값 — 내용으로 너비가 정해지는 표 칸 · 그리드 열이 그 값에서 멈춤).
+     너비가 정해진 칸 안에서 칸에 묶는 것은 컨텍스트 규칙이 한다(리스트 — table.css · 결함 F17) */
   .kui-truncate {
     display: inline-block;
     max-width: var(--kui-truncate-max, 100%);
@@ -24,7 +24,7 @@
     word-break: keep-all;
   }
 
-  /* 83 제목 · 구역 머리 — 사이 8 × 16, 줄바꿈되면 세로 8. 부모 480 이하에서 행동 자리는 한 줄 같은 폭 칸 */
+  /* 83 제목 · 구역 머리 — 사이 8 × 16, 줄바꿈되면 세로 8. 부모 480 이하에서 액션 자리는 한 줄 같은 너비 칸 */
   .kui-page-head {
     display: flex;
     flex-wrap: wrap;
@@ -34,7 +34,7 @@
   }
   /* 상위 링크 — 제목 위 자기 줄(줄 전체 · flex-basis 100%). 제목은 상위 링크가 있든 없든 내용 시작선에서 시작(결정 147).
      글 링크 꼴이라 화살표 잉크가 시작선에 닿는다(BackButton variant="link" — 안쪽 여백 0 · 누르는 상자 최소 24).
-     링크 잉크 끝 → 제목 잉크 시작이 22–24(Primer ParentLink 24 · Polaris s-page 22 — 잉크로 잰 값)가 되게 아래 여백을 더한다(머리 줄 사이 8에 더해).
+     링크 잉크 끝 → 제목 잉크 시작이 22–24(Primer ParentLink 24 · Polaris s-page 22 — 잉크로 잰 값)가 되게 아래 여백을 더한다(헤더 행 사이 8에 더해).
      제목 줄 높이의 반 여백(밀도마다 3–4)을 빼 밀도가 바뀌어도 잉크 사이가 같다 — 잰 값은 결정 147 */
   .kui-page-parent {
     display: flex;
@@ -144,9 +144,9 @@
     max-width: 100%;
   }
 
-  /* 표시 단계(결정 161 · 빈틈 G5) — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
-     kui 칸 1024 아래에서 한 단계 내린다(Radix Heading 반응형 size — 문턱마다 단계 · Primer 「Switch to title.large on narrow viewports」 — 유동 vw 없음 · WCAG F94).
-     첫 화면 띠(OverviewPage hero — 결정 161 G4-9) 안의 .kui-display-hero는 띠 폭(칸 질의 kui-hero)으로 잰다 — 글 칸(kui)은 띠의 60%라 1024에 닿지 않는다.
+  /* 디스플레이 스케일(결정 161 · 누락 기능 G5) — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
+     kui 칸 1024 아래에서 한 단계 내린다(Radix Heading 반응형 size — 임계값마다 단계 · Primer 「Switch to title.large on narrow viewports」 — 유동 vw 없음 · WCAG F94).
+     첫 화면 밴드(OverviewPage hero — 결정 161 G4-9) 안의 .kui-display-hero는 밴드 너비(칸 질의 kui-hero)로 잰다 — 글 칸(kui)은 밴드의 60%라 1024에 닿지 않는다.
      닫힌 꼴: 히어로 제목 · 배너 표지 글 = .kui-display-hero(8 → 9) · PageHead size="display" = .kui-display-head(7 → 8)만 쓴다.
      앱은 이 클래스 · --kui-display-*를 부르지 않는다(린트 no-raw-font-size · kriedombu-ui check 「다」 · 「사」). kui 칸 밖이면 내린 단계 그대로 */
   .kui-display-hero,
@@ -165,7 +165,7 @@
     line-height: var(--kui-display-7-lh);
     letter-spacing: var(--kui-display-7-ls);
   }
-  /* 표시 머리의 상위 링크 아래 — 위 .kui-page-parent와 같은 셈(링크 잉크 → 제목 잉크)을 표시 단계 줄의 반 여백으로 */
+  /* 표시 머리의 상위 링크 아래 — 위 .kui-page-parent와 같은 셈(링크 잉크 → 제목 잉크)을 디스플레이 스케일 줄의 반 여백으로 */
   .kui-page-head[data-size="display"] > .kui-page-parent {
     padding-block-end: calc(
       var(--kui-space-3) - (var(--kui-display-7-lh) - var(--kui-display-7)) / 2
@@ -197,7 +197,7 @@
     }
   }
 
-  /* 84 금액 — 금액 md --b · lg --t 700, 이름표와 보조는 --x 흐린 글, 사이 8 */
+  /* 84 금액 — 금액 md --b · lg --t 700, 라벨과 보조는 --x 보조 텍스트, 사이 8 */
   .kui-price {
     display: flex;
     flex-wrap: wrap;
@@ -265,7 +265,7 @@
   .kui-bullet-list[data-mark="none"] > li {
     padding-inline-start: 0;
   }
-  /* 첫 줄 가운데 — 줄 높이(1lh)에서 체크 상자(11)의 반을 뺀다(견본 부품.css:140) */
+  /* 첫 줄 가운데 — 줄 높이(1lh)에서 체크 상자(11)의 반을 뺀다(데모 컴포넌트.css:140) */
   .kui-bullet-list[data-mark="check"] > li::before {
     content: "";
     position: absolute;
@@ -295,7 +295,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* 88 얼굴 사진 — 모서리 8(9B), 바탕 강조색 옅은 칸, 글자 --x 500 */
+  /* 88 아바타 — radius 8(9B), 바탕 강조색 옅은 칸, 글자 --x 500 */
   .kui-avatar {
     box-sizing: border-box;
     flex: none;
@@ -370,7 +370,7 @@
     }
   }
 
-  /* 112 코드 글(바탕 없음 · 둘레 글 크기) · 글쇠(높이 24 · 좌우 8 · 1px 투명 테두리) */
+  /* 112 코드 글(바탕 없음 · 둘레 글 크기) · 키(높이 24 · 좌우 8 · 1px 투명 테두리) */
   .kui-code {
     font-family: var(
       --kui-font-mono,
@@ -399,7 +399,7 @@
     font-weight: var(--kui-weight-control);
   }
 
-  /* 121 코드 블록 — 판(옅은 칸 · 판 테두리 · 카드 모서리) · 머리 줄(왼쪽 언어 --kui-x 흐린 글 · 오른쪽 복사 sm) · 본문 고정폭 --kui-b 줄바꿈 그대로 */
+  /* 121 코드 블록 — 판(옅은 칸 · 판 테두리 · 카드 radius) · 헤더 행(왼쪽 언어 --kui-x 보조 텍스트 · 오른쪽 복사 sm) · 본문 고정폭 --kui-b 줄바꿈 그대로 */
   .kui-code-block {
     display: grid;
     min-width: 0;
@@ -448,7 +448,7 @@
     font: inherit;
   }
 
-  /* 118 긴 글 — 최대 폭 640, 밀도의 본문 크기, 링크는 굵지 않음(밑줄 띄움 2) */
+  /* 118 긴 글 — 최대 너비 640, 밀도의 본문 크기, 링크는 굵지 않음(밑줄 띄움 2) */
   .kui-prose {
     max-width: var(--kui-prose-max);
     min-width: 0;
@@ -528,7 +528,7 @@
     }
   }
 
-  /* 119 인용 — 왼쪽 줄 3 --lite, 안 여백 12, 아래 줄 --x 흐린 글 위 4 · 사이 8 */
+  /* 119 인용 — 왼쪽 줄 3 --lite, 안 여백 12, 아래 줄 --x 보조 텍스트 위 4 · 사이 8 */
   .kui-quote {
     margin: 0;
     min-width: 0;

@@ -1,5 +1,5 @@
-// 112 코드 글 · 글쇠(명세 60의 112 · 05 60-13) — Code는 바탕 없이 고정폭, Kbd는 HeroUI Kbd에 1px 투명 테두리(강제 색에서 보임)
-// 원본: 웹 app/globals.css:271-273 · 견본 견본.jsx:190
+// 112 코드 글 · 키(명세 60의 112 · 05 60-13) — Code는 바탕 없이 고정폭, Kbd는 HeroUI Kbd에 1px 투명 테두리(강제 색상에서 보임)
+// 원본: 웹 app/globals.css:271-273 · 데모 데모.jsx:190
 import { Kbd as HeroKbd } from "@heroui/react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"

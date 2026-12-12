@@ -1,4 +1,4 @@
-// 쓰는 법 — 표와 목록(39-46 · 115 · 117 · 화면2r · 매출r · 통계r) · 원문 docs/명세/30-표와-목록.md
+// 사용법 — 표와 목록(39-46 · 115 · 117 · 화면2r · 매출r · 통계r) · 원문 docs/명세/30-표와-목록.md
 import type { Usage } from "../usage.ts"
 
 export const TABLE: Record<string, Usage> = {
@@ -100,8 +100,8 @@ const columns: Column<Order>[] = [
 />`,
   },
   "undo-list": {
-    when: "되살릴 수 있는 삭제 — 묻지 않고 삭제한 뒤 바로 실행 취소",
-    avoid: "되살릴 수 없는 삭제는 ConfirmDialog",
+    when: "복원할 수 있는 삭제 — 묻지 않고 삭제한 뒤 바로 실행 취소",
+    avoid: "복원할 수 없는 삭제는 ConfirmDialog",
     props: [
       {
         name: "items",
@@ -193,10 +193,10 @@ const columns: Column<Order>[] = [
 <EditableTable label="품목 표" columns={columns} rows={rows} onChange={setRows} onCommit={save} />`,
   },
   "list-panel": {
-    when: "어드민 목록 한 화면의 틀 — 도구 줄 → 적용된 필터와 결과 수 → 표 → 페이지",
+    when: "어드민 목록 한 화면의 템플릿 — 툴바 → 적용된 필터와 결과 수 → 표 → 페이지",
     avoid: "웹 카드 목록(왼쪽 · 위쪽 필터)은 FilterPanel · CardGrid",
     props: [
-      { name: "toolbar", of: "ListPanel", note: "도구 줄(검색 · 필터)" },
+      { name: "toolbar", of: "ListPanel", note: "툴바(검색 · 필터)" },
       { name: "conditions", of: "ListPanel", note: "적용된 필터 줄" },
       { name: "total", of: "ListPanel", note: "결과 수" },
       { name: "pagination", of: "ListPanel", note: "아래 페이지 자리" },
@@ -213,7 +213,7 @@ const columns: Column<Order>[] = [
 </ListPanel>`,
   },
   sales: {
-    when: "큰 값 하나 아래 이름 - 값 두 줄 — 대시보드 오늘 · 이번 달 매출(새 컴포넌트가 아니라 조립)",
+    when: "큰 값 하나 아래 이름 - 값 두 줄 — 대시보드 오늘 · 이번 달 매출(새 컴포넌트가 아니라 컴포지션)",
     avoid: "여러 상태 건수는 StatTiles · 금액 합계는 TotalsList",
     props: [
       { name: "title", of: "Panel", note: "패널 제목(「매출」)" },
@@ -228,7 +228,7 @@ const columns: Column<Order>[] = [
 </Panel>`,
   },
   "stats-toolbar": {
-    when: "통계 화면의 도구 줄 — 단위 링크 · 기간 선택 · 범위 글 · CSV(새 컴포넌트가 아니라 조립)",
+    when: "통계 화면의 툴바 — 단위 링크 · 기간 선택 · 범위 글 · CSV(새 컴포넌트가 아니라 컴포지션)",
     avoid: "목록의 필터 줄은 FilterBar",
     props: [
       { name: "items", of: "StatusTabs", note: "집계 단위 링크(일 · 주 · 월)" },

@@ -33,7 +33,7 @@ export type FilterChipsProps = DomProps & {
   replace?: boolean
   onRemove?: (keys: string[]) => void
   onClear?: () => void
-  /** 초기화한 조건을 되살린다 — 있으면 「실행 취소」가 다음 조건을 걸 때까지 남는다 */
+  /** 초기화한 조건을 복원한다 — 있으면 「실행 취소」가 다음 조건을 걸 때까지 남는다 */
   onUndo?: () => void
   total?: number
   allTotal?: number
@@ -41,11 +41,11 @@ export type FilterChipsProps = DomProps & {
   unit?: string
   isLoading?: boolean
   clearLabel?: string
-  /** 칩을 다 풀었을 때 초점이 갈 검색 칸 — 없으면 가까운 검색 구역의 입력 */
+  /** 칩을 다 풀었을 때 포커스가 갈 검색 칸 — 없으면 가까운 검색 구역의 입력 */
   searchRef?: RefObject<HTMLElement | null>
 }
 
-/** 줄에서 위로 올라가며 검색 구역의 입력을 본다 — 그 구역(section) 안에서만. 다른 목록 · 머리글의 검색으로 가지 않는다 */
+/** 줄에서 위로 올라가며 검색 구역의 입력을 본다 — 그 구역(section) 안에서만. 다른 목록 · 헤더의 검색으로 가지 않는다 */
 function nearSearch(box: HTMLElement): HTMLElement | null {
   for (
     let el = box.parentElement;
@@ -103,7 +103,7 @@ export function FilterChips({
   const count = isLoading ? kept.total : total
   const all = isLoading ? kept.allTotal : allTotal
 
-  // 푼 뒤의 초점 — 상태 꼴은 그 자리의 칩, 링크 꼴은 첫 링크, 다 풀었으면 검색 칸 → 결과 수
+  // 푼 뒤의 포커스 — 상태 꼴은 그 자리의 칩, 링크 꼴은 첫 링크, 다 풀었으면 검색 칸 → 결과 수
   const pending = useRef<number | null>(null)
   const asked = useRef(new Set<string>())
   useEffect(() => {
@@ -270,7 +270,7 @@ function StateChip({ item }: { item: FilterChip }) {
       textValue={item.label}
       className="kui-chip"
       data-on=""
-      // 칩(줄)이 초점을 받으므로 풍선은 칩을 감싼다
+      // 칩(줄)이 포커스를 받으므로 툴팁은 칩을 감싼다
       render={(p) => (
         <Tooltip content={item.label} describes={false} isDisabled={!isCut}>
           <div {...p} />

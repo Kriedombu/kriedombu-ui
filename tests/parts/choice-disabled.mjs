@@ -1,4 +1,4 @@
-// 선택 묶음의 비활성(명세 20의 0-3 「뿌리 0.5 흐림」) — 이름표 · 칸 · 아래 글이 모두 한 번만 흐리고, 아래 글은 쓸 수 없는 부품의 글임을 알린다
+// 선택 묶음의 비활성(명세 20의 0-3 「루트 0.5 흐림」) — 라벨 · 칸 · 아래 글이 모두 한 번만 흐리고, 아래 글은 쓸 수 없는 컴포넌트의 글임을 알린다
 const ids = {
   checkbox: ["dis", "g-dis"],
   "radio-group": ["dis"],
@@ -13,7 +13,7 @@ const ids = {
 export default Object.entries(ids).map(([slug, all]) => ({
   slug,
   tests: {
-    "20:45 비활성은 뿌리 0.5 — 보이는 글마다 한 번만 흐림 · 아래 글은 aria-disabled":
+    "20:45 비활성은 루트 0.5 — 보이는 글마다 한 번만 흐림 · 아래 글은 aria-disabled":
       async (t) => {
         await t.open()
         for (const id of all) {

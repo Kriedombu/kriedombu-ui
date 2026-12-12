@@ -10,7 +10,7 @@ import { observeSize } from "../core/observe-size.ts"
 
 const RM = "(prefers-reduced-motion: reduce)"
 
-/** 움직임 줄이기 — 서버와 붙기 전은 true(첫 그림이 튀지 않게 · 명세 107) */
+/** 동작 줄이기 — 서버와 하이드레이션 전은 true(첫 렌더가 튀지 않게 · 명세 107) */
 export function useReducedMotion() {
   return useSyncExternalStore(
     (cb) => {
@@ -23,7 +23,7 @@ export function useReducedMotion() {
   )
 }
 
-/** 요소 폭(px) — 첫 그림에서는 0 */
+/** 요소 너비(px) — 첫 렌더에서는 0 */
 export function useWidth(ref: RefObject<HTMLElement | null>) {
   const [w, setW] = useState(0)
   useEffect(() => {

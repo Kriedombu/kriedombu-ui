@@ -30,7 +30,7 @@ export default function ToggleButtonDemo() {
           <TestOut data-testid="log">{log.join(",")}</TestOut>
         </div>
       </Section>
-      <Section id="control" title="조절됨">
+      <Section id="control" title="제어됨">
         <div className="demo-row">
           <ToggleButton
             isSelected={on}

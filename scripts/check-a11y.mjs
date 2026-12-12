@@ -1,11 +1,11 @@
 // 접근성 게이트 — axe-core로 WCAG 2.2 AA 규칙 위반을 센다 (backlog 8 · B1 · 검수 기준: 자동 검사 위반 0)
-// 폭 360 · 1280 두 번 잰다(좁은 폭에서만 보이는 메뉴 단추 등). 상태 경로(?state=…)도 경로 목록에 넣는다
+// 너비 360 · 1280 두 번 잰다(좁은 너비에서만 보이는 메뉴 버튼 등). 상태 경로(?state=…)도 경로 목록에 넣는다
 // 모드마다 잰다(backlog 38 · D55-③): 브라우저의 기기 설정(colorScheme)을 라이트 · 다크로 — 머리 스크립트가 저장값이 없으면 그것을 따른다
 //   MODES=dark 처럼 좁힐 수 있다
-// 「<경로>#bottom」은 맨 아래까지 내린 뒤 잰다(맨 위로 단추 · 얇아진 머리글 — scripts/lib/paths.mjs가 견본 화면 · 틀마다와 맨 위로 단추 견본 쪽에 붙인다)
-// 경로 × 폭 × 모드를 A11Y_CONCURRENCY(기본 4)개씩 함께 연다 — 화면을 바꾸지 않고 보기만 하므로 서로 걸리지 않는다. 결과는 경로 순서로 적는다
-// 경로(scripts/lib/paths.mjs): 목차 첫 화면(/) + 견본 화면 대장의 화면 · 틀(상태 전부 · 맨 아래) + 부품 목차의 부품 쪽 · A11Y_PATHS · 인수로 주면 그것만
-//   SCREENS · PARTS로 대장을 좁히고, A11Y_PART=k/n이면 경로를 n몫으로 나눈 k번째만 잰다(한 번에 길 때 — 모든 몫이 0이어야 통과)
+// 「<경로>#bottom」은 맨 아래까지 내린 뒤 잰다(맨 위로 버튼 · 얇아진 헤더 — scripts/lib/paths.mjs가 샘플 화면 · 템플릿마다와 맨 위로 버튼 데모 쪽에 붙인다)
+// 경로 × 너비 × 모드를 A11Y_CONCURRENCY(기본 4)개씩 함께 연다 — 화면을 바꾸지 않고 보기만 하므로 서로 걸리지 않는다. 결과는 경로 순서로 적는다
+// 경로(scripts/lib/paths.mjs): 목차 첫 화면(/) + 샘플 화면 레지스트리의 화면 · 템플릿(상태 전부 · 맨 아래) + 컴포넌트 목록의 컴포넌트 쪽 · A11Y_PATHS · 인수로 주면 그것만
+//   SCREENS · PARTS로 레지스트리를 좁히고, A11Y_PART=k/n이면 경로를 n몫으로 나눈 k번째만 잰다(한 번에 길 때 — 모든 몫이 0이어야 통과)
 // 낭독 경계(결정 174 A): 장마다 tests/sr-gaps.mjs — NVDA가 붙여 읽는 글 조각(주석 사이 공백 · 이름 안 상자 경계)도 위반으로 센다
 // 이어 읽힘(결정 194): 장마다 tests/sr-joins.mjs — 크롬이 트리에서 뺀 flex · grid 칸의 글이 공백 없이 이웃함(NVDA 「재고 있음신상품」)
 // 빈줄(결정 183 N2): 장마다 tests/sr-blanks.mjs — 감춘 블록 싸개 · 블록 사이 빈 감춘 요소(NVDA 「빈줄」)
@@ -37,17 +37,17 @@ if (!PATHS.length) {
 const WIDTHS = [360, 1280]
 const MODES = (process.env.MODES ?? "light,dark").split(",").filter(Boolean)
 const CONCURRENCY = Number(process.env.A11Y_CONCURRENCY ?? 4)
-// 시간 제한 단위 = 한 장(경로 · 폭 · 모드). 상한 = 60초 — 2026-12-01 잰 가장 긴 장 1.7초(/screens/products @ 360px · 동시 4)의 약 35배. 상태 경로의 기다림(0.9초 + 다시 옮김 최대 5초)을 넣어도 열 배 넘게 남음 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 한 장(경로 · 너비 · 모드). 상한 = 60초 — 2026-12-01 잰 가장 긴 장 1.7초(/screens/products @ 360px · 동시 4)의 약 35배. 상태 경로의 기다림(0.9초 + 다시 옮김 최대 5초)을 넣어도 열 배 넘게 남음 · LINE_TIMEOUT_MS로 덮음
 const LIMIT = unitLimit(60_000)
 const atOf = ([path, width, mode]) =>
   `${path} @ ${width}px · ${mode === "dark" ? "다크" : "라이트"}`
 
-/** 한 장 — [경로, 폭, 모드]를 재서 { count, lines }(위반 수 · 적을 줄) */
+/** 한 장 — [경로, 너비, 모드]를 재서 { count, lines }(위반 수 · 적을 줄) */
 async function measure(own, browser, base, [path, width, mode]) {
   const at = atOf([path, width, mode])
   const lines = []
   let count = 0
-  // 로그인하지 않고 잰다(시험 로그인은 결정 97로 뺐다) — 손님 · 권한 없음은 ?state=guest · forbidden 장이 맡는다
+  // 로그인하지 않고 잰다(테스트 로그인은 결정 97로 뺐다) — 손님 · 권한 없음은 ?state=guest · forbidden 장이 맡는다
   const ctx = own(
     await browser.newContext({
       viewport: { width, height: 900 },
@@ -60,11 +60,11 @@ async function measure(own, browser, base, [path, width, mode]) {
     // 화면이 죽어도(Next 오류 화면) axe는 통과할 수 있다 — 불러오며 생긴 브라우저 오류도 위반으로 센다
     const errors = []
     page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
-    // 앱 요청 · 옮김 기록(자동 제출 · 새로 받기 router.refresh의 RSC) — 재기 전 조용함(appQuiet)이 읽는다.
-    // 부하에서 새로 받기가 늦게 시작해, 머리를 다시 그리는 동안 <title>이 빈 문서를 쟀다(2026-12-03 /screens/admin/review/1?state=warn 360 다크)
+    // 앱 요청 · 옮김 기록(자동 제출 · 새로고침 router.refresh의 RSC) — 재기 전 조용함(appQuiet)이 읽는다.
+    // 부하에서 새로고침이 늦게 시작해, 머리를 다시 그리는 동안 <title>이 빈 문서를 쟀다(2026-12-03 /screens/admin/review/1?state=warn 360 다크)
     trackApp(page)
     const res = await openReady(page, `${base}${path}`)
-    // 없는 경로(404)는 셸만 그려져 axe를 통과한다 — 대장 · 경로 파일의 틀린 경로를 위반으로 센다(경로마다 한 번)
+    // 없는 경로(404)는 셸만 그려져 axe를 통과한다 — 레지스트리 · 경로 파일의 틀린 경로를 위반으로 센다(경로마다 한 번)
     if (
       width === WIDTHS[0] &&
       mode === MODES[0] &&
@@ -77,12 +77,12 @@ async function measure(own, browser, base, [path, width, mode]) {
     }
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(path.includes("state=") ? 900 : 400)
-    // 화면이 저절로 다시 옮겨 가는 동안(강제 결과의 자동 제출 뒤 같은 주소로 다시 읽기 — 견본 화면 1B 등)은 재지 않는다 —
+    // 화면이 저절로 다시 옮겨 가는 동안(강제 결과의 자동 제출 뒤 같은 주소로 다시 읽기 — 샘플 화면 1B 등)은 재지 않는다 —
     // 옮겨 가는 도중의 문서(머리 <title>이 잠깐 빈 때)를 재면 axe document-title이 흔들린다(tests/lib.mjs appQuiet)
     await appQuiet(page)
-    // 「#bottom」 경로 — 맨 아래까지 내린 화면(맨 위로 떠 있는 단추 · 얇아진 고정 머리글이 보이는 상태 · backlog 36 · 37)
-    //   맨 위로 단추가 나올 만큼 긴 화면만(한 화면의 1.25배 넘게 더 내릴 곳) — 짧은 화면은 조금만 내려가 고정 머리글이 위 칸을 반쯤 덮은
-    //   자리에서 재게 된다(axe target-size가 「가려진 단추」로 센다 — 스크롤 한 자리의 우연)
+    // 「#bottom」 경로 — 맨 아래까지 내린 화면(맨 위로 떠 있는 버튼 · 얇아진 고정 헤더가 보이는 상태 · backlog 36 · 37)
+    //   맨 위로 버튼이 나올 만큼 긴 화면만(한 화면의 1.25배 넘게 더 내릴 곳) — 짧은 화면은 조금만 내려가 고정 헤더가 위 칸을 반쯤 덮은
+    //   자리에서 재게 된다(axe target-size가 「가려진 버튼」로 센다 — 스크롤 한 자리의 우연)
     if (path.endsWith("#bottom")) {
       const scrolled = await page.evaluate(() => {
         const room = document.documentElement.scrollHeight - window.innerHeight
@@ -107,7 +107,7 @@ async function measure(own, browser, base, [path, width, mode]) {
       count++
       lines.push(`✗ ${at} — 브라우저 오류: ${e}`)
     }
-    // 낭독 경계(결정 174 A — tests/sr-gaps.mjs): NVDA가 붙여 읽는 글 조각. 폭마다 첫 모드에서만(모드는 상자를 바꾸지 않는다)
+    // 낭독 경계(결정 174 A — tests/sr-gaps.mjs): NVDA가 붙여 읽는 글 조각. 너비마다 첫 모드에서만(모드는 상자를 바꾸지 않는다)
     if (mode === MODES[0])
       for (const g of await srGaps(page)) {
         count++
@@ -115,7 +115,7 @@ async function measure(own, browser, base, [path, width, mode]) {
           `✗ ${at} — 낭독 경계(${g.kind === "comment" ? "주석 사이 공백" : "상자 경계"}) ${g.where} 「${g.text}」 — SrGap(components/core/sr-gap.tsx) · 글 마디 하나로`
         )
       }
-    // 이어 읽힘(결정 194 — tests/sr-joins.mjs): 한 줄로 붙여 읽는 이웃 글. 폭마다 첫 모드에서만
+    // 이어 읽힘(결정 194 — tests/sr-joins.mjs): 한 줄로 붙여 읽는 이웃 글. 너비마다 첫 모드에서만
     if (mode === MODES[0])
       for (const j of await srJoins(page)) {
         count++
@@ -123,7 +123,7 @@ async function measure(own, browser, base, [path, width, mode]) {
           `✗ ${at} — 이어 읽힘 ${j.where} 「${j.text}」 — 조각 사이 SrGap(components/core/sr-gap.tsx) · flex <p>는 role="paragraph"`
         )
       }
-    // 읽기 전용 이름(결정 184 — tests/sr-readonly.mjs): NVDA가 말하지 않는 역할의 읽기 전용. 폭마다 첫 모드에서만
+    // 읽기 전용 이름(결정 184 — tests/sr-readonly.mjs): NVDA가 말하지 않는 역할의 읽기 전용. 너비마다 첫 모드에서만
     if (mode === MODES[0])
       for (const r of await srReadOnly(page)) {
         count++
@@ -131,7 +131,7 @@ async function measure(own, browser, base, [path, width, mode]) {
           `✗ ${at} — 읽기 전용을 말하지 않음 ${r.where} ${r.role} 「${r.name}」 — 이름에 「읽기 전용」(SaidLabel · copy select.readOnly)`
         )
       }
-    // 빈줄(결정 183 N2 — tests/sr-blanks.mjs): NVDA 열람 모드가 「빈줄」로 읽는 감춘 글 자리. 폭마다 첫 모드에서만
+    // 빈줄(결정 183 N2 — tests/sr-blanks.mjs): NVDA 브라우즈 모드가 「빈줄」로 읽는 시각적으로 숨긴 텍스트 자리. 너비마다 첫 모드에서만
     if (mode === MODES[0])
       for (const b of await srBlanks(page)) {
         count++
@@ -139,7 +139,7 @@ async function measure(own, browser, base, [path, width, mode]) {
           b.kind === "wrap"
             ? `✗ ${at} — 빈줄(감춘 블록 싸개 · 안에 ${b.inner}) ${b.where} — .kui-sr-only 대신 .kui-sr-block`
             : b.kind === "focus"
-              ? `✗ ${at} — 빈줄(빈 초점 자리) ${b.where} — 비었을 때는 tabindex를 떼고 초점을 옮길 때만 붙임`
+              ? `✗ ${at} — 빈줄(빈 포커스 자리) ${b.where} — 비었을 때는 tabindex를 떼고 포커스를 옮길 때만 붙임`
               : `✗ ${at} — 빈줄(블록 사이 빈 감춘 요소) ${b.where} — 지우거나 뒤 블록의 글 첫머리로`
         )
       }

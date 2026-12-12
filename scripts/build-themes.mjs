@@ -1,4 +1,4 @@
-// 견본 앱 · 패키지의 테마 CSS를 만든다 — 굳힌 테마 둘(components/themes) + 견본용 15종(app/_themes). --check면 같은지만 본다
+// 데모 앱 · 패키지의 테마 CSS를 만든다 — 프리셋 테마 둘(components/themes) + 데모용 15종(app/_themes). --check면 같은지만 본다
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 
 import { createTheme, themeToCss } from "../components/theme/create-theme.ts"

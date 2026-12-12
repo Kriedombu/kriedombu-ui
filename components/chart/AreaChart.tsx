@@ -1,6 +1,6 @@
 "use client"
 
-// 98 영역 차트 — 97과 같은 틀 · 폭 재기 · 글쇠 · 툴팁. 대런 어드민 charts/svg.tsx:379-528
+// 98 영역 차트 — 97과 같은 템플릿 · 너비 재기 · 키 · 툴팁. 대런 어드민 charts/svg.tsx:379-528
 // 선 2 accent + 위에서 아래로 옅어지는 칠(0.28 → 0) · 점은 고른 칸에만(점이 하나면 점만 — 05 40-34)
 import { useId, useRef, type PointerEvent } from "react"
 
@@ -56,7 +56,7 @@ export function AreaChart({
   const B = fs * 2
   const L = Math.max(
     28,
-    // 엔진마다 SVG 글이 잰 폭보다 조금 넓다(파이어폭스 ~1px) — 5% 더
+    // 엔진마다 SVG 글이 잰 너비보다 조금 넓다(파이어폭스 ~1px) — 5% 더
     Math.ceil(Math.max(...ticks.map((v) => tw(axis(v)))) * 1.05) + 10
   )
   const R = 8

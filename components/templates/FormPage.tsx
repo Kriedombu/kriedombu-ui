@@ -1,8 +1,8 @@
-// 틀 · 폼(주문서 · 등록 · 고침) — 영역 header → actions → notice → main → aside(D10 ④). 폼 요소(<form>)는 앱이 틀 밖에서 감싼다(제출 · 검사는 앱)
-// layout two: 머리 오른쪽에 [보조][주] · 본문 + 옆칸 320(부모 800부터) — 70 등록r · 화면4
-// layout one: 한 열(최대 560 --kui-column-max) — 머리 · 알림 · 본문 · 옆칸(요약) 다음 맨 아래에 [보조][주](보조 왼쪽 · 주 오른쪽 — 05 70-5 · 규칙 12)
+// 템플릿 · 폼(주문서 · 등록 · 고침) — 영역 header → actions → notice → main → aside(D10 ④). 폼 요소(<form>)는 앱이 템플릿 밖에서 감싼다(제출 · 검사는 앱)
+// layout two: 머리 오른쪽에 [보조][주] · 본문 + 사이드 영역 320(부모 800부터) — 70 등록r · 화면4
+// layout one: 한 열(최대 560 --kui-column-max) — 머리 · 알림 · 본문 · 사이드 영역(요약) 다음 맨 아래에 [보조][주](보조 왼쪽 · 주 오른쪽 — 05 70-5 · 규칙 12)
 //   align start(어드민 — 왼쪽 맞춤) · center(웹 주문서 — 가운데)
-// 따라옴: two의 옆칸은 asideSticky면 자리째 따라옴(DetailPage와 같은 길 — 결정 161 G7). one은 옆칸이 본문 다음이라 받지 않음
+// 따라옴: two의 사이드 영역은 asideSticky면 자리째 따라옴(DetailPage와 같은 길 — 결정 161 G7). one은 사이드 영역이 본문 다음이라 받지 않음
 // 근거: Polaris s-page(primary-action · secondary-actions) · Primer PageLayout · 70 화면4 · 등록r · 4.9 「폼(어드민 등록) 두 열 · 머리 오른쪽 [취소][저장] / 한 열」
 import type { ReactNode } from "react"
 
@@ -22,18 +22,18 @@ import type { PageHeadSlots, PageWidth } from "./types.ts"
 
 export type FormPageProps = DomProps &
   PageHeadSlots & {
-    /** 페이지 폭 — page 1200(기본) · wide 880 · full */
+    /** 페이지 너비 — page 1200(기본) · wide 880 · full */
     width?: PageWidth
-    /** 옆칸(요약 판 · 판매 정보) — two는 오른쪽 320, one은 본문 다음 */
+    /** 사이드 영역(요약 판 · 판매 정보) — two는 오른쪽 320, one은 본문 다음 */
     aside?: ReactNode
     /** 본문(입력 판들) */
     children: ReactNode
   } & (
     | {
-        /** two 본문 + 옆칸(기본) · one 한 열 560 */
+        /** two 본문 + 사이드 영역(기본) · one 한 열 560 */
         layout?: "two"
         align?: never
-        /** 내릴 때 옆칸(요약 판)이 자리째 따라옴 — 부모 800부터 머리글 아래 --sec에 붙고, 옆칸이 (화면 − 머리글 − 틈)보다 길면 따라오지 않음(결정 161 G7) */
+        /** 내릴 때 사이드 영역(요약 판)이 자리째 따라옴 — 부모 800부터 헤더 아래 --sec에 붙고, 사이드 영역이 (화면 − 헤더 − 틈)보다 길면 따라오지 않음(결정 161 G7) */
         asideSticky?: boolean
       }
     | {
@@ -44,7 +44,7 @@ export type FormPageProps = DomProps &
       }
   )
 
-/** 폼 틀 — 행동 자리는 두 열이면 머리 오른쪽, 한 열이면 맨 아래 */
+/** 폼 템플릿 — 액션 자리는 두 열이면 머리 오른쪽, 한 열이면 맨 아래 */
 export function FormPage({
   width = "page",
   layout = "two",
@@ -70,7 +70,7 @@ export function FormPage({
     aside == null ? null : (
       <PageAside sticky={layout === "two" && asideSticky}>{aside}</PageAside>
     )
-  // 띠 머리(header.band — 결정 161 G4)면 머리 줄은 틀 맨 위 화면 폭 띠 안으로. 한 열이면 띠 안 머리도 같은 열(560 · start | center), 행동은 그대로 맨 아래
+  // 밴드 머리(header.band — 결정 161 G4)면 헤더 행은 템플릿 맨 위 화면 너비 밴드 안으로. 한 열이면 밴드 안 머리도 같은 열(560 · start | center), 액션은 그대로 맨 아래
   const band = !header?.band ? null : layout === "one" ? (
     <BandHead header={header} width={width} column={align} />
   ) : (

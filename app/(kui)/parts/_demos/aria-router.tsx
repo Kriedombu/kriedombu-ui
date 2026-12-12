@@ -30,7 +30,7 @@ function MoveMenu({ id }: { id: string }) {
         {
           id: "go",
           items: [
-            { id: "mark", label: "표시 견본으로", href: "/parts/mark" },
+            { id: "mark", label: "표시 데모로", href: "/parts/mark" },
             {
               id: "same",
               label: "조건 붙여 머묾",
@@ -43,7 +43,7 @@ function MoveMenu({ id }: { id: string }) {
   )
 }
 
-/** 적던 글이 있는 폼 — 떠날 때 안내(61)가 링크 · 메뉴 이동을 막는다 */
+/** 적던 글이 있는 폼 — 이탈 확인(61)이 링크 · 메뉴 이동을 막는다 */
 function DirtyForm() {
   const form = useRef<HTMLFormElement>(null)
   useLeaveGuard({ formRef: form, fields: ["router-memo"] })
@@ -58,7 +58,7 @@ function DirtyForm() {
       <div className="demo-row">
         <MoveMenu id="dirty-menu" />
         <AppLink href="/parts/mark" style={LINK} data-testid="dirty-link">
-          표시 견본
+          표시 데모
         </AppLink>
       </div>
     </form>
@@ -79,7 +79,7 @@ export default function AriaRouterDemo() {
             variant="outline"
             data-testid="button-link"
           >
-            링크 단추
+            링크 버튼
           </ButtonLink>
           <AppLink
             href="/parts/mark"

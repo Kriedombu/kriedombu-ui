@@ -1,6 +1,6 @@
-// 그림 비교 승인 — check:visual 회차(VISUAL_TMP 폴더)가 찍은 그림을 새 기준으로 쓴다(액션플랜-디자인시스템 D3 · 05 「D3 그림 비교 기준 바꿈」)
+// 스크린샷 비교 승인 — check:visual 회차(VISUAL_TMP 폴더)가 찍은 그림을 새 기준으로 쓴다(액션플랜-디자인시스템 D3 · 05 「D3 스크린샷 비교 기준 바꿈」)
 // 🔴 사람이 차이 그림(<폴더>/그림/**/*.diff.png)과 지금 그림을 본 뒤에만 부른다 — 이 명령은 「본 모양이 맞다」는 사람의 승인이다
-//    (Storybook · Chromatic의 accept와 같은 자리). 빨강을 끄려고 부르지 않는다. 승인한 회차 · 까닭은 docs/게이트-기록.md에 한 줄
+//    (Storybook · Chromatic의 accept와 같은 자리). 빨강을 끄려고 부르지 않는다. 승인한 회차 · 이유는 docs/게이트-기록.md에 한 줄
 // 사용: `pnpm visual:approve <VISUAL_TMP 폴더…>`(없으면 기본 VISUAL_TMP 하나) — 몫으로 나눠 돌린 회차는 폴더를 모두 준다
 // - 폴더마다 결과.json의 범위(조합 × 쪽) 안 줄을 모두 지우고 그 회차가 찍은 줄로 바꾼다(없어진 조각은 빠지고 새 조각은 들어감) · 범위 밖 줄은 그대로
 // - 바뀐 · 새 그림은 기준 캐시(레포 밖 BASE_CACHE/<sha256>.png)에 넣는다 — PNG는 커밋하지 않는다(05:26)
@@ -59,7 +59,7 @@ for (const r of runs) {
     if (inScope(rel, scope)) delete merged[rel]
   for (const [rel, line] of Object.entries(r.그림)) {
     if (rel in taken && taken[rel] !== line)
-      stop(`${rel}: 두 회차가 다르게 찍었다 — 흔들림. 원인을 먼저 본다`)
+      stop(`${rel}: 두 회차가 다르게 찍었다 — 불안정. 원인을 먼저 본다`)
     taken[rel] = line
     merged[rel] = line
     if (prev?.그림?.[rel] !== line) changed++
@@ -85,7 +85,7 @@ const removed = Object.keys(prev?.그림 ?? {}).filter(
 ).length
 const sorted = Object.entries(merged).sort(([a], [b]) => a.localeCompare(b))
 const head = {
-  설명: "그림 비교의 기준 — 부품 쪽(/parts/<slug> 견본 판) 조각 그림마다 「바이트 수 폭x높이 sha256」(그 조합에서 감춘 조각은 「안 보임」). PNG는 커밋하지 않고 레포 밖 캐시(<sha256>.png)에 둔다 — 캐시가 비면 pnpm visual:restore가 「판」을 풀어 다시 찍는다. 손으로 고치지 않는다 — 사람이 차이를 본 뒤 pnpm visual:approve <회차 폴더…>(scripts/visual-approve.mjs)",
+  설명: "스크린샷 비교의 기준 — 컴포넌트 쪽(/parts/<slug> 캔버스 보기) 요소 스크린샷마다 「바이트 수 너비x높이 sha256」(그 조합에서 감춘 조각은 「안 보임」). PNG는 커밋하지 않고 레포 밖 캐시(<sha256>.png)에 둔다 — 캐시가 비면 pnpm visual:restore가 「판」을 풀어 다시 찍는다. 손으로 고치지 않는다 — 사람이 차이를 본 뒤 pnpm visual:approve <회차 폴더…>(scripts/visual-approve.mjs)",
   판,
   찍는곳: {
     크로미엄: runs[0].찍는곳?.크로미엄,

@@ -71,12 +71,12 @@
   "stories": [
     {
       "id": "stat-tiles--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { StatTiles } from \"kriedombu-ui\"\n\n<StatTiles label=\"오늘 할 일\" tiles={[{ id: \"wait\", label: \"승인 대기\", value: 5, href: \"/orders?st=wait\" }]} />\n\n<StatTiles label=\"내 현황\" tiles={[{ id: \"on\", label: \"진행 중\", value: 2, unit: \"개\" }, { id: \"tier\", label: \"등급\", value: \"플러스\", hint: \"기한 없음\" }]} />"
     },
     {
       "id": "stat-tiles--2",
-      "name": "황금 페이지 overview-page",
+      "name": "예제 페이지 overview-page",
       "snippet": "import { StatTiles } from \"kriedombu-ui\"\n\n<StatTiles\n  label=\"오늘 할 일\"\n  tiles={[\n    {\n      id: \"wait\",\n      label: \"승인 대기\",\n      value: 5,\n      tone: \"warning\",\n      href: \"/golden/detail-page\",\n    },\n    { id: \"ship\", label: \"출고 준비\", value: 12, tone: \"info\" },\n    { id: \"done\", label: \"출고 완료\", value: 31, tone: \"success\" },\n  ]}\n/>"
     },
     {

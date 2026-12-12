@@ -1,4 +1,4 @@
-// 106 useTheme · ThemeScript · ThemeSync — 명세 70의 시험 줄 · UC-106
+// 106 useTheme · ThemeScript · ThemeSync — 명세 70의 테스트 줄 · UC-106
 import { createHash } from "node:crypto"
 
 import { holdScripts } from "../behavior-lib.mjs"
@@ -52,7 +52,7 @@ const isDarkBg = async (t) => {
 export default {
   slug: "theme-mode",
   tests: {
-    "UC-106-01 첫 방문 · 기기 다크 · 느린 망 — 붙기 전부터 다크 · 흰 깜빡임 0 · 주소창 색":
+    "UC-106-01 첫 방문 · 기기 다크 · 느린 망 — 하이드레이션 전부터 다크 · 흰 깜빡임 0 · 주소창 색":
       Object.assign(
         async (t) => {
           const release = await holdScripts(
@@ -63,9 +63,9 @@ export default {
           t.eq(
             await html(t),
             { theme: "dark", mode: "system", cls: "dark", scheme: "dark" },
-            "붙기 전"
+            "하이드레이션 전"
           )
-          t.ok(await isDarkBg(t), "붙기 전 바탕이 어두움")
+          t.ok(await isDarkBg(t), "하이드레이션 전 바탕이 어두움")
           t.eq(
             await metas(t),
             [
@@ -85,7 +85,7 @@ export default {
         },
         { context: { colorScheme: "dark" } }
       ),
-    "UC-106-02 다크로 저장 → 새로고침 첫 그림부터 다크 · 시스템이면 저장 값을 지움":
+    "UC-106-02 다크로 저장 → 새로고침 첫 렌더부터 다크 · 시스템이면 저장 값을 지움":
       async (t) => {
         await start(t)
         await t.$("@a-dark").click()
@@ -100,7 +100,7 @@ export default {
         t.eq(
           await html(t),
           { theme: "dark", mode: "dark", cls: "dark", scheme: "dark" },
-          "새로고침 붙기 전"
+          "새로고침 하이드레이션 전"
         )
         await release()
         await hydrated(t, '[data-testid="a-system"]')
@@ -113,7 +113,7 @@ export default {
           scheme: "light",
         })
       },
-    "UC-106-03 같은 탭의 다른 단추 · 다른 탭이 따라옴": async (t, { ctx }) => {
+    "UC-106-03 같은 탭의 다른 버튼 · 다른 탭이 따라옴": async (t, { ctx }) => {
       await start(t)
       const other = await ctx.newPage()
       await other.goto(`${t.base}/parts/theme-mode`, { waitUntil: "load" })
@@ -158,7 +158,7 @@ export default {
         })
       })
       await start(t)
-      t.eq((await html(t)).mode, "system", "첫 그림은 시스템")
+      t.eq((await html(t)).mode, "system", "첫 렌더는 시스템")
       await t.$("@a-dark").click()
       t.eq((await html(t)).theme, "dark", "다크")
       t.eq(await t.$("@b-mode").textContent(), "dark", "같은 탭은 따라옴")

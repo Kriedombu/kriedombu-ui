@@ -224,7 +224,7 @@
       }
     }
   },
-  "모서리": {
+  "radius": {
     "1": {
       "$type": "dimension",
       "$value": {
@@ -270,11 +270,11 @@
   },
   "밀도": {
     "촘촘": {
-      "단추높이": {
+      "버튼높이": {
         "$type": "dimension",
         "$value": "{높이.2}"
       },
-      "단추글자": {
+      "버튼글자": {
         "크기": {
           "$type": "dimension",
           "$value": "{글자크기.2}"
@@ -284,17 +284,17 @@
           "$value": "{줄높이.2}"
         }
       },
-      "단추좌우": {
+      "버튼좌우": {
         "$type": "dimension",
         "$value": "{간격.3}"
       },
-      "단추사이": {
+      "버튼사이": {
         "$type": "dimension",
         "$value": "{간격.2}"
       },
-      "단추모서리": {
+      "버튼radius": {
         "$type": "dimension",
-        "$value": "{모서리.2}"
+        "$value": "{radius.2}"
       },
       "입력높이": {
         "$type": "dimension",
@@ -314,9 +314,9 @@
         "$type": "dimension",
         "$value": "{간격.2}"
       },
-      "입력모서리": {
+      "입력radius": {
         "$type": "dimension",
-        "$value": "{모서리.2}"
+        "$value": "{radius.2}"
       },
       "제목": {
         "크기": {
@@ -366,9 +366,9 @@
         "$type": "dimension",
         "$value": "{간격.3}"
       },
-      "카드모서리": {
+      "카드radius": {
         "$type": "dimension",
-        "$value": "{모서리.4}"
+        "$value": "{radius.4}"
       },
       "표줄": {
         "$type": "dimension",
@@ -419,11 +419,11 @@
           "unit": "px"
         }
       },
-      "칩모서리": {
+      "칩radius": {
         "$type": "dimension",
-        "$value": "{모서리.1}"
+        "$value": "{radius.1}"
       },
-      "부품사이": {
+      "컴포넌트사이": {
         "$type": "dimension",
         "$value": "{간격.2}",
         "$description": "추정 — Radix에 역할 토큰이 없음"
@@ -442,17 +442,17 @@
         "$type": "dimension",
         "$value": "{간격.4}"
       },
-      "창모서리": {
+      "창radius": {
         "$type": "dimension",
-        "$value": "{모서리.4}"
+        "$value": "{radius.4}"
       }
     },
     "보통": {
-      "단추높이": {
+      "버튼높이": {
         "$type": "dimension",
         "$value": "{높이.3}"
       },
-      "단추글자": {
+      "버튼글자": {
         "크기": {
           "$type": "dimension",
           "$value": "{글자크기.3}"
@@ -462,17 +462,17 @@
           "$value": "{줄높이.3}"
         }
       },
-      "단추좌우": {
+      "버튼좌우": {
         "$type": "dimension",
         "$value": "{간격.4}"
       },
-      "단추사이": {
+      "버튼사이": {
         "$type": "dimension",
         "$value": "{간격.3}"
       },
-      "단추모서리": {
+      "버튼radius": {
         "$type": "dimension",
-        "$value": "{모서리.3}"
+        "$value": "{radius.3}"
       },
       "입력높이": {
         "$type": "dimension",
@@ -492,9 +492,9 @@
         "$type": "dimension",
         "$value": "{간격.3}"
       },
-      "입력모서리": {
+      "입력radius": {
         "$type": "dimension",
-        "$value": "{모서리.3}"
+        "$value": "{radius.3}"
       },
       "제목": {
         "크기": {
@@ -544,9 +544,9 @@
         "$type": "dimension",
         "$value": "{간격.4}"
       },
-      "카드모서리": {
+      "카드radius": {
         "$type": "dimension",
-        "$value": "{모서리.4}"
+        "$value": "{radius.4}"
       },
       "표줄": {
         "$type": "dimension",
@@ -591,11 +591,11 @@
         "$type": "dimension",
         "$value": "{간격.2}"
       },
-      "칩모서리": {
+      "칩radius": {
         "$type": "dimension",
-        "$value": "{모서리.2}"
+        "$value": "{radius.2}"
       },
-      "부품사이": {
+      "컴포넌트사이": {
         "$type": "dimension",
         "$value": "{간격.3}",
         "$description": "추정 — Radix에 역할 토큰이 없음"
@@ -614,17 +614,17 @@
         "$type": "dimension",
         "$value": "{간격.5}"
       },
-      "창모서리": {
+      "창radius": {
         "$type": "dimension",
-        "$value": "{모서리.5}"
+        "$value": "{radius.5}"
       }
     },
     "넉넉": {
-      "단추높이": {
+      "버튼높이": {
         "$type": "dimension",
         "$value": "{높이.4}"
       },
-      "단추글자": {
+      "버튼글자": {
         "크기": {
           "$type": "dimension",
           "$value": "{글자크기.4}"
@@ -634,17 +634,17 @@
           "$value": "{줄높이.4}"
         }
       },
-      "단추좌우": {
+      "버튼좌우": {
         "$type": "dimension",
         "$value": "{간격.5}"
       },
-      "단추사이": {
+      "버튼사이": {
         "$type": "dimension",
         "$value": "{간격.3}"
       },
-      "단추모서리": {
+      "버튼radius": {
         "$type": "dimension",
-        "$value": "{모서리.4}"
+        "$value": "{radius.4}"
       },
       "입력높이": {
         "$type": "dimension",
@@ -665,9 +665,9 @@
         "$type": "dimension",
         "$value": "{간격.3}"
       },
-      "입력모서리": {
+      "입력radius": {
         "$type": "dimension",
-        "$value": "{모서리.3}"
+        "$value": "{radius.3}"
       },
       "제목": {
         "크기": {
@@ -717,9 +717,9 @@
         "$type": "dimension",
         "$value": "{간격.5}"
       },
-      "카드모서리": {
+      "카드radius": {
         "$type": "dimension",
-        "$value": "{모서리.5}"
+        "$value": "{radius.5}"
       },
       "표줄": {
         "$type": "dimension",
@@ -767,11 +767,11 @@
           "unit": "px"
         }
       },
-      "칩모서리": {
+      "칩radius": {
         "$type": "dimension",
-        "$value": "{모서리.2}"
+        "$value": "{radius.2}"
       },
-      "부품사이": {
+      "컴포넌트사이": {
         "$type": "dimension",
         "$value": "{간격.4}",
         "$description": "추정 — Radix에 역할 토큰이 없음"
@@ -790,9 +790,9 @@
         "$type": "dimension",
         "$value": "{간격.6}"
       },
-      "창모서리": {
+      "창radius": {
         "$type": "dimension",
-        "$value": "{모서리.5}"
+        "$value": "{radius.5}"
       }
     }
   }

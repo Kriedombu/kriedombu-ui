@@ -1,13 +1,13 @@
-// 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 시험 줄 · UC-80 · 05 60·70-2 · 3 · 10
+// 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 테스트 줄 · UC-80 · 05 60·70-2 · 3 · 10
 import { axe } from "../axe.mjs"
 import { WAIT_MS, headerH, headerThinH, openReady } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const inner = (t) => t.rect('[data-testid="header"] .kui-site-header-in')
-/** 머리글이 얇아지는 동안(0.2초) 아래 내용이 16 올라간다 — 내리기는 t.scrolledTo(얇아짐 표시 · 머리글 움직임 끝 · 스크롤 멈춤)로.
+/** 헤더가 얇아지는 동안(0.2초) 아래 내용이 16 올라간다 — 내리기는 t.scrolledTo(얇아짐 표시 · 헤더 모션 끝 · 스크롤 멈춤)로.
  *  흐름 안 높이는 아래 바깥 여백으로 그대로라 브라우저의 스크롤 고정(overflow-anchor)이 자리를 당기지 않는다(D8 후속 — 전에는 16만큼 당겼다) */
-/** 문턱 시험 — 스크롤 고정을 끄고 정확한 자리에서 잰다 */
+/** 임계값 테스트 — 스크롤 고정을 끄고 정확한 자리에서 잰다 */
 const exact = async (t, y) => {
   await t.page.evaluate((v) => {
     document.documentElement.style.overflowAnchor = "none"
@@ -25,7 +25,7 @@ const visible = (t, sel) => t.page.locator(sel).first().isVisible()
 export default {
   slug: "top-nav",
   tests: {
-    "문턱 64 · 65 · 9 · 8 — 65에 얇아지고 8에 되돌아옴 · 아래 선은 내리기 전에도 --separator(W2 판정 3-3)":
+    "임계값 64 · 65 · 9 · 8 — 65에 얇아지고 8에 되돌아옴 · 아래 선은 내리기 전에도 --separator(W2 판정 3-3)":
       async (t) => {
         await t.open()
         t.eq((await inner(t)).h, headerH(), "처음 c-h + gut + k")
@@ -40,7 +40,7 @@ export default {
         await exact(t, 64)
         t.eq(await scrolled(t), null, "64 그대로")
         await exact(t, 65)
-        // 얇아지는 움직임(0.2초)이 끝난 뒤에 되돌림 문턱을 잰다
+        // 얇아지는 모션(0.2초)이 끝난 뒤에 되돌림 임계값을 잰다
         await t.scrolledTo(null, { scrolled: true })
         await exact(t, 9)
         t.eq(await scrolled(t), "", "9 얇은 채")
@@ -68,10 +68,10 @@ export default {
           "200ms"
         )
       },
-    "D8 후속 얇아지고 되돌아와도 scrollY 그대로 — 흐름 안 높이(머리글 + 아래 바깥 여백)가 늘 같아 스크롤 고정(CSS Scroll Anchoring)이 자리를 당기지 않음":
+    "D8 후속 얇아지고 되돌아와도 scrollY 그대로 — 흐름 안 높이(헤더 + 아래 바깥 여백)가 늘 같아 스크롤 고정(CSS Scroll Anchoring)이 자리를 당기지 않음":
       async (t) => {
         await t.open()
-        /** 문서 흐름 안에서 머리글이 차지하는 높이 */
+        /** 문서 흐름 안에서 헤더가 차지하는 높이 */
         const flow = () =>
           t
             .$("@header")
@@ -128,7 +128,7 @@ export default {
       await t.wait(1200)
       t.ok((await t.page.evaluate(() => window.__flips)) <= 1, "떨림 없음")
     },
-    "지금 위치 — 600 + 아래 2px 본문색 · 바탕 없음 · 모서리 0 · aria-current 하나 · 굵어져도 폭 그대로":
+    "지금 위치 — 600 + 아래 2px 본문색 · 바탕 없음 · radius 0 · aria-current 하나 · 굵어져도 너비 그대로":
       async (t) => {
         await t.open()
         const cur = '[data-testid="links"] [aria-current="page"]'
@@ -146,7 +146,7 @@ export default {
           "아래 줄"
         )
         t.eq(await t.css(cur, "background-color"), "rgba(0, 0, 0, 0)", "바탕")
-        t.eq(await t.css(cur, "border-top-left-radius"), "0px", "모서리")
+        t.eq(await t.css(cur, "border-top-left-radius"), "0px", "radius")
         const a = await t.page
           .locator('[data-testid="links"] a')
           .nth(0)
@@ -155,7 +155,7 @@ export default {
           .locator('[data-testid="fixed"] a')
           .nth(0)
           .boundingBox()
-        t.near(a.width, b.width, 0.1, "굵어져도 폭")
+        t.near(a.width, b.width, 0.1, "굵어져도 너비")
         // 굵은 글은 두 번 읽지 않는다
         t.ok(
           (await t.page.locator(cur).ariaSnapshot()).match(/상품/g).length ===
@@ -189,16 +189,16 @@ export default {
           ?.textContent.startsWith("견적")
       )
     },
-    "wideFrom 1024 — 셸 1023은 메뉴 단추만, 1024는 가로 메뉴만 · 찜은 1024 아래에서 접힘":
+    "wideFrom 1024 — 셸 1023은 메뉴 버튼만, 1024는 가로 메뉴만 · 찜은 1024 아래에서 접힘":
       async (t) => {
         for (const [w, wide] of [
           [1023, false],
           [1024, true],
         ]) {
-          // 견본 쪽의 좌우 여백 16 × 2
+          // 데모 쪽의 좌우 여백 16 × 2
           await t.page.setViewportSize({ width: w + 32, height: 800 })
           await t.open()
-          t.eq((await t.rect("@shell")).w, w, "셸 폭")
+          t.eq((await t.rect("@shell")).w, w, "셸 너비")
           t.eq(
             await visible(t, '[data-testid="links"] a'),
             wide,
@@ -207,7 +207,7 @@ export default {
           t.eq(
             await visible(t, '[data-testid="drawer"] button'),
             !wide,
-            `${w} 메뉴 단추`
+            `${w} 메뉴 버튼`
           )
           t.eq(await visible(t, '[data-testid="wish"] a'), wide, `${w} 찜`)
           t.eq(
@@ -263,7 +263,7 @@ export default {
           "99+"
         )
       },
-    "서랍 — 375에서 메뉴 단추 · 왼쪽 288(85%) · 줄 --row-h + 4 · 사이 0 · 지금 줄은 81과 같은 꼴(D10 ①) · 링크를 누르면 이동하고 닫힘":
+    "드로어 — 375에서 메뉴 버튼 · 왼쪽 288(85%) · 줄 --row-h + 4 · 사이 0 · 지금 줄은 81과 같은 꼴(D10 ①) · 링크를 누르면 이동하고 닫힘":
       async (t) => {
         await t.page.setViewportSize({ width: 375, height: 800 })
         await t.open()
@@ -274,7 +274,7 @@ export default {
         // 왼쪽에서 들어오는 동안에도 「x ≤ 1」은 맞다 — 다 들어온 뒤의 자리(x = 0 ±1)를 잰다
         const box = await t.box(dlg)
         t.near(box.x, 0, 1, "왼쪽")
-        t.near(box.width, Math.min(288, 375 * 0.85), 1, "폭")
+        t.near(box.width, Math.min(288, 375 * 0.85), 1, "너비")
         const rows = dlg.locator("nav a")
         const r0 = await rows.nth(0).boundingBox()
         const r1 = await rows.nth(1).boundingBox()
@@ -288,7 +288,7 @@ export default {
           "지금 줄은 구분선 감춤"
         )
         t.eq(await rows.nth(0).getAttribute("aria-current"), "page", "지금 줄")
-        // 지금 줄 = 81 옆 막대의 지금 위치와 같은 꼴(D10 ①): 바탕 nav-active · 글 accent-soft-foreground · 시작 쪽 2px accent 띠(위아래 8 안쪽) · 굵은 글
+        // 지금 줄 = 81 사이드바의 지금 위치와 같은 꼴(D10 ①): 바탕 nav-active · 글 accent-soft-foreground · 시작 쪽 2px accent 밴드(위아래 8 안쪽) · 굵은 글
         const cur = await rows.nth(0).evaluate((e) => {
           const cs = getComputedStyle(e)
           const bar = getComputedStyle(e, "::before")
@@ -320,23 +320,23 @@ export default {
         t.eq(
           cur.bar.slice(0, 3),
           ['""', "2px", await t.token("@header", "accent")],
-          "시작 쪽 띠"
+          "시작 쪽 밴드"
         )
-        t.eq(cur.bar.slice(3), [8, 8, 0], "띠 위아래 8 · 시작 끝")
+        t.eq(cur.bar.slice(3), [8, 8, 0], "밴드 위아래 8 · 시작 끝")
         if (cur.iconFg) t.eq(cur.iconFg, cur.fg, "아이콘도 같은 글색")
-        // 다른 줄은 바탕 · 띠 없음
+        // 다른 줄은 바탕 · 밴드 없음
         const other = await rows
           .nth(1)
           .evaluate((e) => [
             getComputedStyle(e).backgroundColor,
             getComputedStyle(e, "::before").content,
           ])
-        t.eq(other, ["rgba(0, 0, 0, 0)", "none"], "다른 줄은 바탕 · 띠 없음")
+        t.eq(other, ["rgba(0, 0, 0, 0)", "none"], "다른 줄은 바탕 · 밴드 없음")
         await rows.nth(1).click()
         await t.page.waitForURL("**/parts/top-nav?tab=quote")
         await dlg.waitFor({ state: "detached" })
       },
-    "서랍 — Esc · 바깥 · ×에 닫히고 초점은 메뉴 단추 · 이름 열기 · 닫기 · 서랍 머리":
+    "드로어 — Esc · 바깥 · ×에 닫히고 포커스는 메뉴 버튼 · 이름 열기 · 닫기 · 드로어 머리":
       async (t) => {
         await t.page.setViewportSize({ width: 375, height: 800 })
         await t.open()
@@ -357,7 +357,7 @@ export default {
           )
         }
       },
-    "서랍 — 모드 줄은 열린 채 바뀜 · 폼을 보내면 닫힘": async (t) => {
+    "드로어 — 모드 줄은 열린 채 바뀜 · 폼을 보내면 닫힘": async (t) => {
       await t.page.setViewportSize({ width: 375, height: 800 })
       await t.open()
       await t.page.getByRole("button", { name: "메뉴 열기" }).click()
@@ -407,7 +407,7 @@ export default {
         )
       )
       t.eq(h, (await t.rect("@header")).h, "변수")
-      // 변수는 붙은 뒤 효과가 적는다 — 붙기 전에 읽으면 CSS 기본값(4rem)이다(check:test-waits ⑰)
+      // 변수는 붙은 뒤 효과가 적는다 — 하이드레이션 전에 읽으면 CSS 기본값(4rem)이다(check:test-waits ⑰)
       await openReady(t.page, `${t.base}/parts/top-nav#end`)
       await t.scrolledTo(null, { scrolled: true })
       await varSettled()
@@ -420,7 +420,7 @@ export default {
       )
       t.eq(h2, (await t.rect("@header")).h, "얇은 변수")
     },
-    "Shift+Tab — 머리글 밑에 가린 초점 0(두 높이) · 머리글 안 초점은 화면을 끌지 않음":
+    "Shift+Tab — 헤더 밑에 가린 포커스 0(두 높이) · 헤더 안 포커스는 화면을 끌지 않음":
       async (t) => {
         await t.open()
         await t.page.evaluate(() =>
@@ -429,7 +429,7 @@ export default {
         await t.$("@b-13").focus()
         for (let i = 0; i < 14; i++) {
           await tab(t, "Shift+")
-          // 브라우저의 초점 스크롤 · 웹킷 보정의 밀기(page-vars — 초점 다음 그림 틀)가 끝난 뒤의 자리
+          // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 자리
           await t.still(":focus", { frames: 3 })
           const r = await t.page.evaluate(() => {
             const el = document.activeElement
@@ -443,7 +443,7 @@ export default {
           })
           if (r !== null) t.ok(r >= -0.5, `가림 ${r}`)
         }
-        // 머리글이 얇아지는 200ms 동안 스크롤 고정이 자리를 당긴다 — 끝난 뒤의 자리에서
+        // 헤더가 얇아지는 200ms 동안 스크롤 고정이 자리를 당긴다 — 끝난 뒤의 자리에서
         const { y: y0 } = await t.scrolledTo(500, { scrolled: true })
         await t.$('[data-testid="cart"] a').focus()
         t.eq(
@@ -453,10 +453,10 @@ export default {
           true,
           "표시"
         )
-        // 끌었다면 초점 다음 그림 틀(page-vars)에 — 그 틀이 지나고 스크롤이 멈춘 자리
+        // 끌었다면 포커스 다음 그림 템플릿(page-vars)에 — 그 템플릿이 지나고 스크롤이 멈춘 자리
         await t.frames(2)
         t.near((await t.settledScroll()).top, y0, 1, "끌지 않음")
-        // Tab으로 머리글에 들어와도 같다
+        // Tab으로 헤더에 들어와도 같다
         await t.$("@b-0").focus()
         const { y: y1 } = await t.scrolledTo(600, { scrolled: true })
         await t.$('[data-testid="quote"] a').focus()
@@ -468,12 +468,12 @@ export default {
               document.activeElement?.textContent
           ),
           "장바구니",
-          "머리글 안 다음 칸"
+          "헤더 안 다음 칸"
         )
         await t.frames(2)
         t.near((await t.settledScroll()).top, y1, 1, "Tab도 끌지 않음")
       },
-    "움직임 줄이기 — 전환 없음": Object.assign(
+    "동작 줄이기 — 전환 없음": Object.assign(
       async (t) => {
         await t.open()
         const d = await t.css(
@@ -492,7 +492,7 @@ export default {
       await t.page.emulateMedia({ media: "print" })
       t.eq(await t.css("@header", "display"), "none", "인쇄")
     },
-    "axe — 네 테마 · 연 서랍": async (t) => {
+    "axe — 네 테마 · 연 드로어": async (t) => {
       if (t.engine !== "chromium") return
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
@@ -505,9 +505,9 @@ export default {
       await t.page.getByRole("button", { name: "메뉴 열기" }).click()
       await t.page.getByRole("dialog").waitFor()
       await t.wait(400)
-      t.eq(await axe(t.page, '[role="dialog"]'), "", "서랍")
+      t.eq(await axe(t.page, '[role="dialog"]'), "", "드로어")
     },
-    "D6 서버 컴포넌트가 이름(NavDrawerRow)으로 만든 서랍 줄 — 서버 응답 200 · 점 붙은 NavDrawer.Row 줄과 같은 꼴 · 누르면 이동":
+    "D6 서버 컴포넌트가 이름(NavDrawerRow)으로 만든 드로어 줄 — 서버 응답 200 · 점 붙은 NavDrawer.Row 줄과 같은 꼴 · 누르면 이동":
       async (t) => {
         const res = await t.page.request.get(`${t.base}/parts/top-nav`)
         t.eq(res.status(), 200, "서버 응답")

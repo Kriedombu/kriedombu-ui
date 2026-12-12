@@ -7,7 +7,7 @@ import { Button, DueText, Mark } from "kriedombu-ui"
 import { EN60, KO60, Section } from "./_section"
 import { Spaced } from "./_sr-gap"
 
-/** 앱이 서버 시각으로 만든 글 — 부품은 시계를 보지 않는다 */
+/** 앱이 서버 시각으로 만든 글 — 컴포넌트는 시계를 보지 않는다 */
 const due = (left: number) =>
   left > 0
     ? ({ tone: "later", text: `${left}일 남음` } as const)

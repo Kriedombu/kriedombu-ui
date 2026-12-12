@@ -55,7 +55,7 @@ function statusOf(state: State, isTime: boolean): string | null {
 /**
  * 구획 사이 글 — 런타임 ICU가 준 구분자를 그리지 않고 시스템이 정한다(05 여쭘-2 「2026.11.25」 · 15 「오전 9:05」).
  * ICU · CLDR 판마다 구분자가 다르다(CLDR 48까지 한국어 날짜 「2026. 11. 25.」 · CLDR 49부터 「2026/11/25」) —
- * 서버(Node의 ICU)와 브라우저(제 ICU)의 판이 다르면 서버 HTML과 첫 그림의 글이 갈려 붙이기가 깨진다(React #418).
+ * 서버(Node의 ICU)와 브라우저(제 ICU)의 판이 다르면 서버 HTML과 첫 렌더의 글이 갈려 붙이기가 깨진다(React #418).
  * 날짜: 구획 사이 점 하나. 시각: 시 · 분 · 초 사이 「:」, 그 밖의 사이(오전/오후 ↔ 시) 빈칸. 첫 구획 앞 · 끝 구획 뒤는 그리지 않음(null)
  */
 function literalText(
@@ -63,7 +63,7 @@ function literalText(
   segment: Segment
 ): string | null {
   const i = segments.indexOf(segment)
-  // 한 틈에 literal이 여럿일 수 있다(react-aria가 시각 구획을 방향 글자 U+2066 · U+2069 literal로 따로 감쌈) — 틈마다 첫 literal만 그린다
+  // 한 틈에 literal이 여럿일 수 있다(react-aria가 시각 구획을 방향 글자 U+2066 · U+2069 literal로 따로 래퍼) — 틈마다 첫 literal만 그린다
   if (i < 0 || segments[i - 1]?.type === "literal") return null
   const prev = segments.slice(0, i).findLast((s) => s.type !== "literal")
   const next = segments.slice(i + 1).find((s) => s.type !== "literal")
@@ -292,7 +292,7 @@ export function useSegmentValue<T>({
     onChange?.(next)
   }
 
-  // 붙기 전에 초점을 둔 구획 — 웹킷은 초점이 있는 채 편집할 수 있게 바뀐 요소에 글을 넣지 못한다. 다시 초점을 준다
+  // 하이드레이션 전에 포커스를 둔 구획 — 웹킷은 포커스가 있는 채 편집할 수 있게 바뀐 요소에 글을 넣지 못한다. 다시 포커스를 준다
   useEffect(() => {
     const el = document.activeElement
     if (!ready || !(el instanceof HTMLElement)) return

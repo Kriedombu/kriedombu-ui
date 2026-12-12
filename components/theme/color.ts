@@ -1,4 +1,4 @@
-// 색 셈 — OKLab · HCT · 대비. 값과 식은 승인된 팔레트 코드(research/견본/생성.mjs)를 그대로 옮겼다
+// 색 셈 — OKLab · HCT · 대비. 값과 식은 승인된 팔레트 코드(research/데모/생성.mjs)를 그대로 옮겼다
 import {
   Hct,
   argbFromHex,

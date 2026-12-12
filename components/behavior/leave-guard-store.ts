@@ -1,7 +1,7 @@
 "use client"
 
-// 떠날 때 안내의 저장소와 훅(명세 61 · 대런 웹 kit/leave-guard.tsx). 창은 overlay/LeaveGuard가 그린다
-// 처음 바뀌면 같은 주소로 기록 한 칸(__leaveGuard)을 더해 두고, 안내가 꺼지면 걷는다 — 그 popstate는 라우터에 넘기지 않는다
+// 이탈 확인의 저장소와 훅(명세 61 · 대런 웹 kit/leave-guard.tsx). 창은 overlay/LeaveGuard가 그린다
+// 처음 바뀌면 같은 주소로 기록 한 칸(__leaveGuard)을 더해 두고, 안내가 꺼지면 제거한다 — 그 popstate는 라우터에 넘기지 않는다
 import { useEffect, useRef, type RefObject } from "react"
 
 import { afterMenusClose } from "./refocus.ts"
@@ -17,17 +17,17 @@ let mark: { at: string; hash: string } | null = null
 let navigate: Navigate = (href, mode) =>
   mode === "replace" ? location.replace(href) : location.assign(href)
 let asking: { go: () => void } | null = null
-/** 「계속 입력」 뒤 초점이 갈 자리 — 누른 링크 · 마지막 칸 */
+/** 「계속 입력」 뒤 포커스가 갈 자리 — 누른 링크 · 마지막 칸 */
 let askedFrom: HTMLElement | null = null
 /** 처리 중인 창이 있으면 뒤로 가기를 막는다(05 50-6) */
 let locks = 0
 /** 다른 안내(입력 창의 「이 창을 닫으시겠습니까?」)가 떠 있다 — 안내는 하나만 */
 let holds = 0
-/** 마지막으로 초점이 있던 칸 */
+/** 마지막으로 포커스가 있던 칸 */
 let lastField: HTMLElement | null = null
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
-/** 묻기 · 고름을 듣는 쪽(72 이동 막대) — 안내 창의 있고 없음(listeners — requestLeave가 셈)에는 들지 않는다 */
+/** 묻기 · 고름을 듣는 쪽(72 내비게이션 진행 바) — 안내 창의 있고 없음(listeners — requestLeave가 셈)에는 들지 않는다 */
 export type LeaveStep = "ask" | "stay" | "go"
 const steps = new Set<(step: LeaveStep) => void>()
 const tell = (step: LeaveStep) => steps.forEach((l) => l(step))
@@ -63,7 +63,7 @@ const isArmed = () => {
 const onMark = () =>
   Boolean((history.state as Record<string, unknown> | null)?.[MARK])
 
-/** 걷는 중 — 그동안 온 일은 걷은 뒤에 */
+/** 제거하는 중 — 그동안 온 일은 제거한 뒤에 */
 let walking: (() => void)[] | null = null
 
 function walkBack(then?: () => void) {
@@ -73,7 +73,7 @@ function walkBack(then?: () => void) {
   }
   const m = isArmed() ? mark : null
   mark = null
-  // 같은 화면의 해시로 옮겨 가 있으면 걷지 않는다 — 뒤로 가면 그 해시가 풀린다
+  // 같은 화면의 해시로 옮겨 가 있으면 제거하지 않는다 — 뒤로 가면 그 해시가 풀린다
   if (!m || location.hash !== m.hash) return then?.()
   walking = then ? [then] : []
   let done = false
@@ -88,7 +88,7 @@ function walkBack(then?: () => void) {
   let restoring = false
   const swallow = (e: PopStateEvent) => {
     e.stopImmediatePropagation()
-    // 걷는 사이 앱이 먼저 옮겼다(더한 칸에 닿음) — 앞으로 되돌린다
+    // 제거하는 사이 앱이 먼저 옮겼다(더한 칸에 닿음) — 앞으로 되돌린다
     if (!restoring && onMark()) {
       restoring = true
       history.forward()
@@ -138,19 +138,19 @@ const active = () => {
 let warnedNoGuard = false
 
 export function requestLeave(go: () => void) {
-  // 안내 창이 없는 앱에서 이동이 막히지 않게 — 개발 때는 뿌리에 창이 없다고 알린다(D8 후속 · admin-web 보고)
+  // 안내 창이 없는 앱에서 이동이 막히지 않게 — 개발 때는 루트에 창이 없다고 알린다(D8 후속 · admin-web 보고)
   if (anyDirty() && !listeners.size && !warnedNoGuard) {
     warnedNoGuard = true
     if (process.env.NODE_ENV !== "production")
       console.error(
-        "kriedombu-ui: useLeaveGuard가 바뀐 것을 알렸지만 <LeaveGuard />가 없습니다. 앱 뿌리에 한 번 두십시오(docs/getting-started.md 5절)."
+        "kriedombu-ui: useLeaveGuard가 바뀐 것을 알렸지만 <LeaveGuard />가 없습니다. 앱 루트에 한 번 두십시오(docs/getting-started.md 5절)."
       )
   }
   if (!anyDirty() || !listeners.size) return go()
-  // 물을 것이 정해진 때 바로 알린다 — 메뉴가 닫히기를 기다리는 동안(부하에서 150ms 넘게) 이동 막대가 먼저 뜨지 않게(W2 D2 100)
+  // 물을 것이 정해진 때 바로 알린다 — 메뉴가 닫히기를 기다리는 동안(부하에서 150ms 넘게) 내비게이션 진행 바가 먼저 뜨지 않게(W2 D2 100)
   tell("ask")
   afterMenusClose(() =>
-    // 메뉴가 닫히며 초점을 연 단추로 돌려준 다음
+    // 메뉴가 닫히며 포커스를 연 버튼으로 돌려준 다음
     requestAnimationFrame(() => ask(go, active() ?? lastField))
   )
 }
@@ -317,7 +317,7 @@ function valueOf(el: Item, initial: boolean): string {
 
 export type UseLeaveGuardOptions =
   | {
-      /** 칸 값이 처음 값과 다르면 바뀜 — 처음 값은 붙을 때 기억한다(안에서 조절되는 칸도 · 붙기 전 편집도 바뀜) */
+      /** 칸 값이 처음 값과 다르면 바뀜 — 처음 값은 붙을 때 기억한다(안에서 조절되는 칸도 · 하이드레이션 전 편집도 바뀜) */
       formRef: RefObject<HTMLFormElement | null>
       fields: readonly string[]
       isDirty?: undefined
@@ -344,7 +344,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
     const names = (key ?? "").split("\n")
     const item = (n: string) => (form ? form.elements.namedItem(n) : null)
     // 처음 값 — 붙을 때의 default*. 13 Field처럼 안에서 조절되는 칸은 React가 default*를 값과 함께 바꾸므로
-    // 그 뒤의 default*와 견주면 늘 같다(그래서 기억한다). 붙기 전 편집은 서버가 그린 default*와 달라 바뀜으로 본다(05 20-5).
+    // 그 뒤의 default*와 견주면 늘 같다(그래서 기억한다). 하이드레이션 전 편집은 서버가 그린 default*와 달라 바뀜으로 본다(05 20-5).
     // null = 저장 · 안내 끄기 직후 — 앱이 그 뒤 그린 값을 다음 프레임에 새 처음 값으로 삼는다(그동안은 바뀜 없음)
     let base: Map<string, string> | null = new Map()
     const baseOf = (b: Map<string, string>, n: string) => {
@@ -405,7 +405,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
       else if (!anyDirty() && !locks) walkBack()
     }
     recheck.current = form ? check : null
-    // 입력 사건이 없는 값(포털 판에서 고른 선택 칸 · 주소 찾기) — 초점이 폼으로 돌아오거나 change가 나면 다음 프레임에 다시 본다
+    // 입력 사건이 없는 값(포털 판에서 고른 선택 칸 · 주소 찾기) — 포커스가 폼으로 돌아오거나 change가 나면 다음 프레임에 다시 본다
     let later = 0
     const soon = () => {
       cancelAnimationFrame(later)
@@ -433,7 +433,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
     }
   }, [formRef, key])
 
-  // formRef 꼴 — 그린 뒤마다(붙기 전 편집을 이어받은 칸 · 입력 사건이 없는 값)
+  // formRef 꼴 — 그린 뒤마다(하이드레이션 전 편집을 이어받은 칸 · 입력 사건이 없는 값)
   useEffect(() => {
     recheck.current?.()
   })
@@ -450,7 +450,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
   }, [isDirty])
 
   return {
-    /** 저장 뒤 그 화면에 머묾 — 안내를 끄고 더해 둔 칸을 걷는다 */
+    /** 저장 뒤 그 화면에 머묾 — 안내를 끄고 더해 둔 칸을 제거한다 */
     clear: () => {
       guard.current?.reset()
       if (!anyDirty()) walkBack()

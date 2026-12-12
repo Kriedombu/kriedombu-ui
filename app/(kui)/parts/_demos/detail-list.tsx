@@ -1,4 +1,4 @@
-// 44 DetailList — 서버 컴포넌트 견본(auto는 CSS로 정함)
+// 44 DetailList — 서버 컴포넌트 데모(auto는 CSS로 정함)
 import { Button, DetailList, DetailRow, Panel, TextLink } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
@@ -49,7 +49,7 @@ export default function DetailListDemo() {
       </Section>
       <Section
         id="values"
-        title="빈 값 · 0 · 「없음」 · 풀이 · 줄 끝 동작 · 버튼이 있는 값 · 자식으로"
+        title="빈 값 · 0 · 「없음」 · 설명 · 줄 끝 동작 · 버튼이 있는 값 · 자식으로"
       >
         <DetailList data-testid="values" variant="boxed">
           <DetailRow data-testid="v-null" label="담당자" value={null} />
@@ -63,7 +63,7 @@ export default function DetailListDemo() {
             value="국민 123-45-6789"
             note="예금주 (주)크리돔부"
           />
-          {/* 줄 끝 동작은 값 오른쪽 끝의 글 링크(75 sub)나 작은 단추(명세 30의 44 상태) */}
+          {/* 줄 끝 동작은 값 오른쪽 끝의 글 링크(75 sub)나 작은 버튼(명세 30의 44 상태) */}
           <DetailRow
             data-testid="v-action"
             label="배송지"
@@ -103,7 +103,7 @@ export default function DetailListDemo() {
           />
         </DetailList>
       </Section>
-      {/* 그림 비교 짝(견본 44+의 두 줄 — 줄 끝 동작 · 값 아래 풀이)과 같은 글 · 같은 줄 수 */}
+      {/* 스크린샷 비교 짝(데모 44+의 두 줄 — 줄 끝 동작 · 값 아래 설명)과 같은 글 · 같은 줄 수 */}
       <Section id="sample" title="시안 44+와 같은 두 줄">
         <DetailList data-testid="kv" variant="boxed">
           <DetailRow

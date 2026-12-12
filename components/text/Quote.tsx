@@ -1,8 +1,8 @@
 "use client"
 
 // 119 인용 글(명세 60의 119 · 05 60-15) — 원문에서 옮긴 글과 그 자리로 가는 링크. 왼쪽 줄 하나(6A)
-// 원문이 사라지면 글이 흐리고 링크가 없으며 까닭 글(기본 quote.gone, 앱이 goneText로)을 보인다
-// 원본: 대런에 없음 · 견본 견본.jsx:56 · 189 · 부품.css:148
+// 원문이 사라지면 글이 흐리고 링크가 없으며 이유 글(기본 quote.gone, 앱이 goneText로)을 보인다
+// 원본: 대런에 없음 · 데모 데모.jsx:56 · 189 · 컴포넌트.css:148
 import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
@@ -23,7 +23,7 @@ export type QuoteProps = DomProps & {
   source?: QuoteSource
   /** 원문이 사라진 때 */
   isGone?: boolean
-  /** 원문이 사라진 까닭 */
+  /** 원문이 사라진 이유 */
   goneText?: ReactNode
 }
 

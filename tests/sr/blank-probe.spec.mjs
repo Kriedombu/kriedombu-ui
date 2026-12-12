@@ -1,11 +1,11 @@
-// 빈줄 탐침(결정 183 · 낭독기 N2) — 결정 177의 감춘 글 앞뒤 공백 의사 요소(.kui-sr-only ::before · ::after "\00a0")가 블록 자리에서
-// NVDA 「빈줄」을 만든 꼴(22 → 91)과 고침 후보를 한 페이지에 모아 낭독기가 읽은 말을 남긴다.
+// 빈줄 탐침(결정 183 · 스크린 리더 N2) — 결정 177의 시각적으로 숨긴 텍스트 앞뒤 공백 의사 요소(.kui-sr-only ::before · ::after "\00a0")가 블록 자리에서
+// NVDA 「빈줄」을 만든 꼴(22 → 91)과 고침 후보를 한 페이지에 모아 스크린 리더가 읽은 말을 남긴다.
 // 근거: NVDA speech.py BLANK_CHUNK_CHARS(nbsp 포함 — 그 글자만 든 줄은 「빈줄」) · gecko_ia2.cpp(display가 inline류가 아니면 블록 —
 // 절대 위치 span은 CSS blockification으로 block) · Drupal #3591112 댓글 31(content: "\00a0" / "" — 대체 글을 비우면 Chromium이
 // 접근성 트리에서 의사 요소를 뺌 · Blink web_tests accessibility/css-alt-text.html) · GOV.UK PR #3836
 // 가르는 것: ① 블록 자리(1–9) — 지금 꼴은 빈줄, 의사 요소 없음 · 대체 글 비움은 빈줄이 없어야 고침 후보
 //            ② 띄어쓰기 자리(10–15) — 대체 글 비움에서도 띄어 읽혀야 클래스 하나로 끝남(아니면 인라인용 · 블록용 둘로 나눔)
-// 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record blank-probe` → .sr-out/<낭독기>-probe/blank-probe.json
+// 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record blank-probe` → .sr-out/<스크린 리더>-probe/blank-probe.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -92,7 +92,7 @@ export const CASES = [
   ],
   [
     "10",
-    "단추 안 감춘 글 — 대체 글 비움(gap-probe 2번의 대체 글 비움)",
+    "버튼 안 시각적으로 숨긴 텍스트 — 대체 글 비움(gap-probe 2번의 대체 글 비움)",
     "띄움",
     "수정 처리 중",
     `<button>수정<span class="sr sr-alt">처리 중</span></button>`,
@@ -120,7 +120,7 @@ export const CASES = [
   ],
   [
     "14",
-    "단추 안 감춘 글만 — 대체 글 비움(gap-probe 27번)",
+    "버튼 안 시각적으로 숨긴 텍스트만 — 대체 글 비움(gap-probe 27번)",
     "띄움",
     "닫기",
     `<button><span class="sr sr-alt">닫기</span></button>`,

@@ -116,7 +116,7 @@
   "stories": [
     {
       "id": "rail--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Rail } from \"kriedombu-ui\"\n\n<Rail title=\"함께 보면 좋은 상품\" itemSize=\"md\" controls=\"sides\">\n  {cards}\n</Rail>\n\n<Rail title=\"안내\" itemSize=\"full\" controls=\"footer\">\n  {banners}\n</Rail>"
     },
     {
@@ -127,7 +127,7 @@
     {
       "id": "rail--3",
       "name": "데모 앱 /parts/rail",
-      "snippet": "import { Rail } from \"kriedombu-ui\"\n\n<Rail title=\"추천 상품(견본과 같은 칸)\">\n  <>{/* … */}</>\n</Rail>"
+      "snippet": "import { Rail } from \"kriedombu-ui\"\n\n<Rail title=\"추천 상품(데모와 같은 칸)\">\n  <>{/* … */}</>\n</Rail>"
     }
   ]
 }

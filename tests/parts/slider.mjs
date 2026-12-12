@@ -1,4 +1,4 @@
-// 27 Slider — 명세 27의 시험 줄과 유즈케이스 UC-27
+// 27 Slider — 명세 27의 테스트 줄과 유즈케이스 UC-27
 import { THEMES } from "../input-tools.mjs"
 
 const input = (t, id) =>
@@ -30,7 +30,7 @@ const lum = (c) => {
 export default {
   slug: "slider",
   tests: {
-    "UC-27-01 끌어서 70 · 막대를 눌러 30 · 값 글과 채움이 함께 · 손잡이 크기 그대로 · 놓을 때 한 번":
+    "UC-27-01 끌어서 70 · 막대를 눌러 30 · 값 텍스트와 채움이 함께 · 손잡이 크기 그대로 · 놓을 때 한 번":
       async (t) => {
         await t.open()
         const tr = await track(t, "a").boundingBox()
@@ -65,45 +65,46 @@ export default {
         const o = await t.rect('[data-testid="a"] .kui-slider-value')
         t.ok(
           l.x < o.x && Math.abs(o.right - (tr.x + tr.width)) < 1,
-          "이름표 왼쪽 · 값 오른쪽"
+          "라벨 왼쪽 · 값 오른쪽"
         )
       },
-    "UC-27-02 글쇠 — 화살표 한 단위 · PageUp/Down 10배 · Home/End · 고리":
-      async (t) => {
-        await t.open()
-        await input(t, "a").focus()
-        const go = async (k, want) => {
-          await t.page.keyboard.press(k)
-          await t.wait(40)
-          t.eq(await t.$("@v").textContent(), want, k)
-        }
-        await go("ArrowRight", "41")
-        await go("ArrowUp", "42")
-        await go("ArrowLeft", "41")
-        await go("ArrowDown", "40")
-        await go("PageUp", "50")
-        await go("PageDown", "40")
-        await go("Home", "0")
-        await go("End", "100")
-        t.eq(
-          await t.$("@ends").textContent(),
-          "41|42|41|40|50|40|0|100",
-          "글쇠마다 끝"
-        )
-        await input(t, "five").focus()
-        await t.page.keyboard.press("ArrowRight")
-        t.eq((await read(t, "five"))[0], "45", "단위 5")
-        await t.page.keyboard.press("PageUp")
-        t.eq((await read(t, "five"))[0], "95", "단위의 10배")
-        t.eq(
-          await thumb(t, "five").evaluate((x) => [
-            getComputedStyle(x).outlineWidth,
-            getComputedStyle(x).outlineStyle,
-          ]),
-          ["2px", "solid"],
-          "고리"
-        )
-      },
+    "UC-27-02 키 — 화살표 한 단위 · PageUp/Down 10배 · Home/End · 고리": async (
+      t
+    ) => {
+      await t.open()
+      await input(t, "a").focus()
+      const go = async (k, want) => {
+        await t.page.keyboard.press(k)
+        await t.wait(40)
+        t.eq(await t.$("@v").textContent(), want, k)
+      }
+      await go("ArrowRight", "41")
+      await go("ArrowUp", "42")
+      await go("ArrowLeft", "41")
+      await go("ArrowDown", "40")
+      await go("PageUp", "50")
+      await go("PageDown", "40")
+      await go("Home", "0")
+      await go("End", "100")
+      t.eq(
+        await t.$("@ends").textContent(),
+        "41|42|41|40|50|40|0|100",
+        "키마다 끝"
+      )
+      await input(t, "five").focus()
+      await t.page.keyboard.press("ArrowRight")
+      t.eq((await read(t, "five"))[0], "45", "단위 5")
+      await t.page.keyboard.press("PageUp")
+      t.eq((await read(t, "five"))[0], "95", "단위의 10배")
+      t.eq(
+        await thumb(t, "five").evaluate((x) => [
+          getComputedStyle(x).outlineWidth,
+          getComputedStyle(x).outlineStyle,
+        ]),
+        ["2px", "solid"],
+        "고리"
+      )
+    },
     "UC-27-03 역할 · 이름 · 읽는 값 = 보이는 값 · 설명 · 폼 값": async (t) => {
       await t.open()
       t.ok(
@@ -130,7 +131,7 @@ export default {
         "폼"
       )
       t.ok(
-        await t.page.getByRole("slider", { name: "이름표 없는 막대" }).count(),
+        await t.page.getByRole("slider", { name: "라벨 없는 막대" }).count(),
         "aria-label"
       )
     },
@@ -147,7 +148,7 @@ export default {
           await t.page.keyboard.press(k)
           t.eq((await read(t, id))[0], want, `${id} ${k}`)
         }
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         t.eq(
           (await t.rect('[data-testid="zero"] .kui-slider-fill')).w,
@@ -216,7 +217,7 @@ export default {
           "읽기 전용으로 알림"
         )
       },
-    "UC-27-07 긴 이름표 · 긴 값 글 — 360 · 320 넘침 0 · 겹치지 않음": async (
+    "UC-27-07 긴 라벨 · 긴 값 텍스트 — 360 · 320 넘침 0 · 겹치지 않음": async (
       t
     ) => {
       for (const w of [1280, 360, 320]) {
@@ -246,7 +247,7 @@ export default {
           "막대에서"
         )
       },
-    "UC-27-09 채움과 바탕 3:1(네 테마) · 강제 색에서 채움이 보임 · 움직임 없음":
+    "UC-27-09 채움과 바탕 3:1(네 테마) · 강제 색상에서 채움이 보임 · 모션 없음":
       async (t) => {
         for (const th of THEMES) {
           await t.open(th)
@@ -282,14 +283,14 @@ export default {
             (x) => getComputedStyle(x).transitionDuration
           ),
           "0s",
-          "움직임"
+          "모션"
         )
         if (t.engine === "webkit") return
         await t.page.emulateMedia({ forcedColors: "active" })
         t.eq(
           await t.css('[data-testid="a"] .kui-slider-fill', "border-top-width"),
           "4px", // 05 「토큰 밖 값 고치기」 가까운 단계로 맞춤(2 → 4)
-          "강제 색"
+          "강제 색상"
         )
       },
   },

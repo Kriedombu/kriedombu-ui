@@ -1,6 +1,6 @@
-// 시스템 검사 1(check:token-values)의 자리마다 허용 — 간격 단계(--kui-space-1..9) 밖의 값을 견본에서 가져온 자리
-//   05 「사람이 정한 것」 간격 토큰(2026-11-27): 「단계 밖 값(2 · 3 · 6 · 10 · 14 · 20 등)은 견본 근거와 함께 check:token-values 허용 목록 — 모양 그대로」
-//   [CSS 파일, 선택자, 속성, 값, 근거(견본 파일:줄), 근거 조각] — 검사가 근거 줄에 조각이 그대로 있는지 · 조각에 값의 수가 있는지 본다
+// 시스템 검사 1(check:token-values)의 자리마다 허용 — 간격 단계(--kui-space-1..9) 밖의 값을 데모에서 가져온 자리
+//   05 「사람이 정한 것」 간격 토큰(2026-11-27): 「단계 밖 값(2 · 3 · 6 · 10 · 14 · 20 등)은 데모 근거와 함께 check:token-values 허용 목록 — 모양 그대로」
+//   [CSS 파일, 선택자, 속성, 값, 근거(데모 파일:줄), 근거 조각] — 검사가 근거 줄에 조각이 그대로 있는지 · 조각에 값의 수가 있는지 본다
 //   근거를 못 찾은 자리는 여기 넣지 않는다(검사에 위반으로 남는다)
 export const SITES = [
   [
@@ -8,7 +8,7 @@ export const SITES = [
     '.kui-button[data-size="xs"]',
     "padding-inline",
     "10px",
-    "research/견본/부품.css:452",
+    "research/데모/컴포넌트.css:452",
     "padding-inline:10px",
   ],
   [
@@ -16,7 +16,7 @@ export const SITES = [
     '.kui-panel [data-slot="detail-list"]',
     "grid-template-columns",
     "40%",
-    "research/견본/부품.css:466",
+    "research/데모/컴포넌트.css:466",
     "fit-content(40%)",
   ],
   [
@@ -24,7 +24,7 @@ export const SITES = [
     ".kui-strip-link",
     "padding-inline",
     "6px",
-    "research/견본/부품.css:305",
+    "research/데모/컴포넌트.css:305",
     "padding-inline:6px",
   ],
   [
@@ -32,7 +32,7 @@ export const SITES = [
     ".kui-stat-read",
     "grid-template-columns",
     "240px",
-    "research/견본/부품.css:63",
+    "research/데모/컴포넌트.css:63",
     "minmax(min(100%,240px),1fr)",
   ],
   [
@@ -40,7 +40,7 @@ export const SITES = [
     ".kui-chart-tip",
     "min-width",
     "128px",
-    "research/견본/부품.css:416",
+    "research/데모/컴포넌트.css:416",
     "min-width:128px",
   ],
   [
@@ -48,7 +48,7 @@ export const SITES = [
     ".kui-chart-legend",
     "grid-template-columns",
     "180px",
-    "research/견본/부품.css:417",
+    "research/데모/컴포넌트.css:417",
     "minmax(min(100%,180px),1fr)",
   ],
   [
@@ -56,7 +56,7 @@ export const SITES = [
     ".kui-chart-legend .kui-chart-swatch",
     "width",
     "10px",
-    "research/견본/부품.css:417",
+    "research/데모/컴포넌트.css:417",
     "width:10px;height:10px",
   ],
   [
@@ -64,7 +64,7 @@ export const SITES = [
     ".kui-chart-legend .kui-chart-swatch",
     "height",
     "10px",
-    "research/견본/부품.css:417",
+    "research/데모/컴포넌트.css:417",
     "width:10px;height:10px",
   ],
   [
@@ -72,7 +72,7 @@ export const SITES = [
     ".kui-chart-legend-share",
     "min-width",
     "36px",
-    "research/견본/부품.css:417",
+    "research/데모/컴포넌트.css:417",
     "min-width:36px",
   ],
   [
@@ -80,7 +80,7 @@ export const SITES = [
     ".kui-choice-options",
     "max-width",
     "640px",
-    "research/견본/부품.css:363",
+    "research/데모/컴포넌트.css:363",
     "gap:var(--k) 16px;max-width:640px",
   ],
   [
@@ -88,7 +88,7 @@ export const SITES = [
     ".kui-choice .kui-field-notes",
     "padding-inline-start",
     "28px",
-    "research/견본/부품.css:178",
+    "research/데모/컴포넌트.css:178",
     "padding-inline-start:28px",
   ],
   [
@@ -96,7 +96,7 @@ export const SITES = [
     ".kui-choice-cards",
     "grid-template-columns",
     "240px",
-    "research/견본/부품.css:63",
+    "research/데모/컴포넌트.css:63",
     "minmax(min(100%,240px),1fr)",
   ],
   [
@@ -104,7 +104,7 @@ export const SITES = [
     ".kui-choice-card-icon",
     "margin-top",
     "20px",
-    "research/견본/견본.jsx:58",
+    "research/데모/데모.jsx:58",
     "size={20}",
   ],
   [
@@ -112,7 +112,7 @@ export const SITES = [
     ".kui-choice-card-icon svg",
     "width",
     "20px",
-    "research/견본/견본.jsx:58",
+    "research/데모/데모.jsx:58",
     "size={20}",
   ],
   [
@@ -120,7 +120,7 @@ export const SITES = [
     ".kui-choice-card-icon svg",
     "height",
     "20px",
-    "research/견본/견본.jsx:58",
+    "research/데모/데모.jsx:58",
     "size={20}",
   ],
   [
@@ -128,7 +128,7 @@ export const SITES = [
     ".kui-choice-card-mark",
     "width",
     "20px",
-    "research/견본/부품.css:84",
+    "research/데모/컴포넌트.css:84",
     "width:20px;height:20px",
   ],
   [
@@ -136,7 +136,7 @@ export const SITES = [
     ".kui-choice-card-mark",
     "height",
     "20px",
-    "research/견본/부품.css:84",
+    "research/데모/컴포넌트.css:84",
     "width:20px;height:20px",
   ],
   [
@@ -144,7 +144,7 @@ export const SITES = [
     ".kui-choice-card-mark",
     "margin-top",
     "20px",
-    "research/견본/부품.css:84",
+    "research/데모/컴포넌트.css:84",
     "width:20px;height:20px",
   ],
   [
@@ -152,7 +152,7 @@ export const SITES = [
     ".kui-seg-frame",
     "gap",
     "2px",
-    "research/견본/부품.css:25",
+    "research/데모/컴포넌트.css:25",
     "gap:2px;padding:2px",
   ],
   [
@@ -160,16 +160,16 @@ export const SITES = [
     ".kui-seg-frame",
     "padding",
     "2px",
-    "research/견본/부품.css:25",
+    "research/데모/컴포넌트.css:25",
     "gap:2px;padding:2px",
   ],
-  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 도구 줄 검색 칸 224-320(견본 260을 바꿈 · 칸 폭 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
+  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 툴바 검색 칸 224-320(데모 260을 바꿈 · 칸 너비 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
   [
     "choice.css",
     '.kui-filter-bar > [data-slot="search-field"]',
     "flex",
     "224px",
-    "docs/명세/10-단추-선택.md:694",
+    "docs/명세/10-버튼-선택.md:694",
     "224에서",
   ],
   [
@@ -177,7 +177,7 @@ export const SITES = [
     '.kui-filter-bar > [data-slot="search-field"]',
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:694",
+    "docs/명세/10-버튼-선택.md:694",
     "320까지",
   ],
   [
@@ -185,16 +185,16 @@ export const SITES = [
     ".kui-filter-pick-panel",
     "min-width",
     "192px",
-    "research/견본/부품.css:395",
+    "research/데모/컴포넌트.css:395",
     "min-width:192px",
   ],
-  // W2 판정 1(docs/W2-판정.md:11 「× 칸을 × 그림 크기(7)로 줄이고 … 보이는 거리 왼쪽과 같게(9)」 · 2026-11-30) — 견본 14를 바꿈
+  // W2 판정 1(docs/W2-판정.md:11 「× 칸을 × 그림 크기(7)로 줄이고 … 보이는 거리 왼쪽과 같게(9)」 · 2026-11-30) — 데모 14를 바꿈
   [
     "choice.css",
     ".kui-chip .kui-chip-x",
     "width",
     "7px",
-    "docs/명세/10-단추-선택.md:727",
+    "docs/명세/10-버튼-선택.md:727",
     "× 칸 = × 그림 7(",
   ],
   [
@@ -202,7 +202,7 @@ export const SITES = [
     ".kui-chip .kui-chip-x",
     "height",
     "7px",
-    "docs/명세/10-단추-선택.md:727",
+    "docs/명세/10-버튼-선택.md:727",
     "× 칸 = × 그림 7(",
   ],
   [
@@ -210,7 +210,7 @@ export const SITES = [
     ".kui-chip[data-on]",
     "column-gap",
     "2.5px",
-    "docs/명세/10-단추-선택.md:727",
+    "docs/명세/10-버튼-선택.md:727",
     "글 ↔ × 6.5(4 + 2.5)",
   ],
   // W2 판정 4-1(docs/W2-판정.md:62 「x자에 맞게 원형으로 줄이거나」 · 2026-11-30) — 상태 칩 × 올림 원
@@ -219,8 +219,8 @@ export const SITES = [
     ".kui-chip button.kui-chip-x::before",
     "border-radius",
     "50%",
-    "docs/명세/10-단추-선택.md:728",
-    "원(모서리 50%) 지름 15",
+    "docs/명세/10-버튼-선택.md:728",
+    "원(radius 50%) 지름 15",
   ],
   [
     "input.css",
@@ -235,7 +235,7 @@ export const SITES = [
     ".kui-field-label[data-star]::after",
     "margin-inline-start",
     "2px",
-    "research/견본/부품.css:335",
+    "research/데모/컴포넌트.css:335",
     "margin-inline-start:2px",
   ],
   [
@@ -243,7 +243,7 @@ export const SITES = [
     ".kui-field-note .kui-status-icon",
     "margin-top",
     "14px",
-    "research/견본/부품.css:338",
+    "research/데모/컴포넌트.css:338",
     "margin-top:calc((var(--x-lh) - 14px)/2)",
   ],
   [
@@ -251,7 +251,7 @@ export const SITES = [
     ".kui-qty-input",
     "padding",
     "2px",
-    "research/견본/부품.css:224",
+    "research/데모/컴포넌트.css:224",
     "number-field__input{padding:0 2px",
   ],
   [
@@ -259,7 +259,7 @@ export const SITES = [
     ".kui-search-box .kui-select .kui-select-trigger",
     "min-width",
     "88px",
-    "research/견본/부품.css:109",
+    "research/데모/컴포넌트.css:109",
     "min-width:88px",
   ],
   [
@@ -267,7 +267,7 @@ export const SITES = [
     ".kui-file-star",
     "margin-inline-start",
     "2px",
-    "research/견본/부품.css:335",
+    "research/데모/컴포넌트.css:335",
     ".rvc-star{color:var(--danger);margin-inline-start:2px}",
   ],
   [
@@ -275,7 +275,7 @@ export const SITES = [
     ".kui-file-remove",
     "top",
     "50%",
-    "research/견본/부품.css:360",
+    "research/데모/컴포넌트.css:360",
     "top:calc(50% - 12px)",
   ],
   [
@@ -283,7 +283,7 @@ export const SITES = [
     ".kui-file-meta .kui-status-icon",
     "margin-top",
     "14px",
-    "research/견본/부품.css:338",
+    "research/데모/컴포넌트.css:338",
     ".rvc-u svg{flex:none;margin-top:calc((var(--x-lh) - 14px)/2)}",
   ],
   [
@@ -291,7 +291,7 @@ export const SITES = [
     ".kui-address-zip",
     "grid-template-columns",
     "72px",
-    "research/견본/부품.css:350",
+    "research/데모/컴포넌트.css:350",
     "grid-template-columns:minmax(72px,160px) max-content",
   ],
   [
@@ -299,7 +299,7 @@ export const SITES = [
     ".kui-address-zip",
     "grid-template-columns",
     "160px",
-    "research/견본/부품.css:350",
+    "research/데모/컴포넌트.css:350",
     "grid-template-columns:minmax(72px,160px) max-content",
   ],
   [
@@ -307,7 +307,7 @@ export const SITES = [
     '.kui-address-zip[data-failed="true"]',
     "grid-template-columns",
     "72px",
-    "research/견본/부품.css:375",
+    "research/데모/컴포넌트.css:375",
     "grid-template-columns:minmax(72px,160px) minmax(0,1fr)",
   ],
   [
@@ -315,7 +315,7 @@ export const SITES = [
     '.kui-address-zip[data-failed="true"]',
     "grid-template-columns",
     "160px",
-    "research/견본/부품.css:375",
+    "research/데모/컴포넌트.css:375",
     "grid-template-columns:minmax(72px,160px) minmax(0,1fr)",
   ],
   [
@@ -323,7 +323,7 @@ export const SITES = [
     ".kui-address-zip .kui-field-notes",
     "max-width",
     "100cqw",
-    "research/견본/부품.css:371",
+    "research/데모/컴포넌트.css:371",
     "max-width:100cqw",
   ],
   [
@@ -331,7 +331,7 @@ export const SITES = [
     '.kui-text-link[data-variant="cell"]',
     "max-width",
     "18rem",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "max-width:18rem",
   ],
   [
@@ -339,7 +339,7 @@ export const SITES = [
     '.kui-breadcrumb[data-placement="bar"] .kui-crumbs',
     "gap",
     "6px",
-    "research/견본/부품.css:309",
+    "research/데모/컴포넌트.css:309",
     ".rvb-cr .breadcrumbs{display:flex;min-width:0;flex-wrap:nowrap;gap:6px",
   ],
   [
@@ -347,7 +347,7 @@ export const SITES = [
     ".kui-tab-list",
     "padding",
     "2px",
-    "research/견본/부품.css:89",
+    "research/데모/컴포넌트.css:89",
     ".tabs__list{padding:2px}",
   ],
   [
@@ -355,7 +355,7 @@ export const SITES = [
     ".kui-site-header[data-scrolled] .kui-site-header-in",
     "padding-inline",
     "100cqw",
-    "research/견본/부품.css:277",
+    "research/데모/컴포넌트.css:277",
     "(100cqw - 1200px)/2",
   ],
   [
@@ -363,7 +363,7 @@ export const SITES = [
     ".kui-site-header[data-scrolled] .kui-site-header-in",
     "padding-inline",
     "1200px",
-    "research/견본/부품.css:277",
+    "research/데모/컴포넌트.css:277",
     "(100cqw - 1200px)/2",
   ],
   [
@@ -371,7 +371,7 @@ export const SITES = [
     ".kui-header-icon .kui-nav-icon svg",
     "width",
     "20px",
-    "research/견본/부품.css:288",
+    "research/데모/컴포넌트.css:288",
     ".rvb-ic svg{width:20px;height:20px}",
   ],
   [
@@ -379,7 +379,7 @@ export const SITES = [
     ".kui-header-icon .kui-nav-icon svg",
     "height",
     "20px",
-    "research/견본/부품.css:288",
+    "research/데모/컴포넌트.css:288",
     ".rvb-ic svg{width:20px;height:20px}",
   ],
   [
@@ -387,7 +387,7 @@ export const SITES = [
     '.kui-toast-region[data-look="pill"]',
     "width",
     "360px",
-    "research/견본/견본.jsx:212",
+    "research/데모/데모.jsx:212",
     "width: 360",
   ],
   [
@@ -395,7 +395,7 @@ export const SITES = [
     ".kui-toast",
     "padding",
     "44px",
-    "research/견본/부품.css:190",
+    "research/데모/컴포넌트.css:190",
     "padding-inline-end:44px",
   ],
   [
@@ -403,7 +403,7 @@ export const SITES = [
     ".kui-toast-pill",
     "padding-inline",
     "6px",
-    "research/견본/부품.css:194",
+    "research/데모/컴포넌트.css:194",
     "padding-inline:12px 6px",
   ],
   [
@@ -411,7 +411,7 @@ export const SITES = [
     ".kui-toast-timer",
     "height",
     "3px",
-    "research/견본/부품.css:187",
+    "research/데모/컴포넌트.css:187",
     "height:3px",
   ],
   [
@@ -419,7 +419,7 @@ export const SITES = [
     '.kui-toast[data-look="pill"] .kui-toast-content',
     "padding-block",
     "10px",
-    "research/견본/부품.css:194",
+    "research/데모/컴포넌트.css:194",
     "padding-block:10px",
   ],
   [
@@ -427,7 +427,7 @@ export const SITES = [
     ".kui-toast-link",
     "min-height",
     "44px",
-    "research/견본/부품.css:192",
+    "research/데모/컴포넌트.css:192",
     "min-height:44px",
   ],
   [
@@ -435,7 +435,7 @@ export const SITES = [
     ".kui-toast .kui-toast-close",
     "width",
     "28px",
-    "research/견본/부품.css:191",
+    "research/데모/컴포넌트.css:191",
     "width:28px;height:28px",
   ],
   [
@@ -443,7 +443,7 @@ export const SITES = [
     ".kui-toast .kui-toast-close",
     "height",
     "28px",
-    "research/견본/부품.css:191",
+    "research/데모/컴포넌트.css:191",
     "width:28px;height:28px",
   ],
   [
@@ -451,7 +451,7 @@ export const SITES = [
     ".kui-popover",
     "max-width",
     "320px",
-    "research/견본/부품.css:297",
+    "research/데모/컴포넌트.css:297",
     "max-width:min(320px,90vw)",
   ],
   [
@@ -459,7 +459,7 @@ export const SITES = [
     ".kui-popover",
     "max-width",
     "90vw",
-    "research/견본/부품.css:297",
+    "research/데모/컴포넌트.css:297",
     "max-width:min(320px,90vw)",
   ],
   [
@@ -467,7 +467,7 @@ export const SITES = [
     ".kui-menu-popover",
     "min-width",
     "208px",
-    "research/견본/부품.css:297",
+    "research/데모/컴포넌트.css:297",
     "min-width:208px",
   ],
   [
@@ -475,7 +475,7 @@ export const SITES = [
     '.kui-sheet[data-size="menu"]',
     "width",
     "288px",
-    "research/견본/부품.css:292",
+    "research/데모/컴포넌트.css:292",
     "width:288px",
   ],
   [
@@ -483,7 +483,7 @@ export const SITES = [
     ".kui-photo-icon",
     "width",
     "33%",
-    "research/견본/부품.css:211",
+    "research/데모/컴포넌트.css:211",
     "width:33%",
   ],
   [
@@ -491,7 +491,7 @@ export const SITES = [
     ".kui-button.kui-gallery-arrow",
     "--_bg",
     "90%",
-    "research/견본/부품.css:217",
+    "research/데모/컴포넌트.css:217",
     "color-mix(in srgb,var(--surface) 90%,transparent)",
   ],
   [
@@ -499,7 +499,7 @@ export const SITES = [
     ".kui-button.kui-gallery-arrow",
     "top",
     "50%",
-    "research/견본/부품.css:217",
+    "research/데모/컴포넌트.css:217",
     "top:calc(50% - var(--c-h)/2)",
   ],
   [
@@ -507,7 +507,7 @@ export const SITES = [
     ".kui-button.kui-rail-arrow[data-side]",
     "--_bg",
     "90%",
-    "research/견본/부품.css:217",
+    "research/데모/컴포넌트.css:217",
     "color-mix(in srgb,var(--surface) 90%,transparent)",
   ],
   [
@@ -515,7 +515,7 @@ export const SITES = [
     ".kui-button.kui-rail-arrow[data-side]",
     "top",
     "50%",
-    "research/견본/부품.css:217",
+    "research/데모/컴포넌트.css:217",
     "top:calc(50% - var(--c-h)/2)",
   ],
   [
@@ -523,7 +523,7 @@ export const SITES = [
     ".kui-gallery-position",
     "padding",
     "2px",
-    "research/견본/부품.css:219",
+    "research/데모/컴포넌트.css:219",
     "padding:2px var(--ch-px)",
   ],
   [
@@ -531,7 +531,7 @@ export const SITES = [
     ".kui-gallery-thumb",
     "padding",
     "2px",
-    "research/견본/부품.css:221",
+    "research/데모/컴포넌트.css:221",
     "padding:2px",
   ],
   [
@@ -539,7 +539,7 @@ export const SITES = [
     ".kui-photo-name",
     "min-width",
     "96px",
-    "research/견본/부품.css:255",
+    "research/데모/컴포넌트.css:255",
     "min-width:96px",
   ],
   [
@@ -547,7 +547,7 @@ export const SITES = [
     ".kui-photo-pending",
     "flex",
     "192px",
-    "research/견본/부품.css:255",
+    "research/데모/컴포넌트.css:255",
     "flex:1 1 192px",
   ],
   [
@@ -555,7 +555,7 @@ export const SITES = [
     ".kui-tag",
     "min-height",
     "20px",
-    "research/견본/부품.css:165",
+    "research/데모/컴포넌트.css:165",
     "min-height:20px",
   ],
   [
@@ -563,7 +563,7 @@ export const SITES = [
     ".kui-count",
     "min-width",
     "20px",
-    "research/견본/부품.css:47",
+    "research/데모/컴포넌트.css:47",
     "min-width:20px;height:20px",
   ],
   [
@@ -571,7 +571,7 @@ export const SITES = [
     ".kui-count",
     "height",
     "20px",
-    "research/견본/부품.css:47",
+    "research/데모/컴포넌트.css:47",
     "min-width:20px;height:20px",
   ],
   [
@@ -579,7 +579,7 @@ export const SITES = [
     ".kui-nav-progress-bar",
     "width",
     "33.34%",
-    "research/견본/부품.css:302",
+    "research/데모/컴포넌트.css:302",
     "width:33.34%",
   ],
   [
@@ -587,16 +587,16 @@ export const SITES = [
     ".kui-cell-link",
     "max-width",
     "18rem",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "max-width:18rem",
   ],
-  // 결함 F17: 줄 목록(폭이 정해진 칸)에서만 같은 18rem을 칸(100%)에 묶음
+  // 결함 F17: 리스트(너비가 정해진 칸)에서만 같은 18rem을 칸(100%)에 묶음
   [
     "table.css",
     ".kui-table-list .kui-cell-link",
     "max-width",
     "18rem",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "max-width:18rem",
   ],
   [
@@ -604,7 +604,7 @@ export const SITES = [
     ".kui-detail",
     "grid-template-columns",
     "40%",
-    "research/견본/부품.css:390",
+    "research/데모/컴포넌트.css:390",
     "fit-content(min(10rem,40%))",
   ],
   [
@@ -612,7 +612,7 @@ export const SITES = [
     '.kui-detail.kui-detail[data-variant="lined"], :is( [data-slot="panel"], [data-slot="disclosure"], [data-slot="disclosure-group"], [data-slot="editable-section"], [data-slot="summary-panel"], [data-slot="aside-panel"], [data-slot="activity-panel"] ) .kui-detail[data-variant="auto"]',
     "grid-template-columns",
     "40%",
-    "research/견본/부품.css:466",
+    "research/데모/컴포넌트.css:466",
     "fit-content(40%)",
   ],
   [
@@ -620,7 +620,7 @@ export const SITES = [
     '.kui-detail.kui-detail[data-variant="bare"]',
     "row-gap",
     "6px",
-    "research/견본/부품.css:453",
+    "research/데모/컴포넌트.css:453",
     ".rvd-ptl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px",
   ],
   [
@@ -628,7 +628,7 @@ export const SITES = [
     ".kui-pager-link > svg",
     "margin-inline",
     "-6px",
-    "research/견본/부품.css:324",
+    "research/데모/컴포넌트.css:324",
     ".rvb-pl svg{width:16px;height:16px;margin-inline:-6px}",
   ],
   [
@@ -636,7 +636,7 @@ export const SITES = [
     ".kui-rows-title[data-unread]::before",
     "width",
     "6px",
-    "research/견본/부품.css:170",
+    "research/데모/컴포넌트.css:170",
     "width:6px;height:6px",
   ],
   [
@@ -644,7 +644,7 @@ export const SITES = [
     ".kui-rows-title[data-unread]::before",
     "height",
     "6px",
-    "research/견본/부품.css:170",
+    "research/데모/컴포넌트.css:170",
     "width:6px;height:6px",
   ],
   [
@@ -652,7 +652,7 @@ export const SITES = [
     '.kui-timeline[data-variant="dots"] .kui-timeline-item:not(:last-child)::after',
     "inset-inline-start",
     "7px",
-    "research/견본/부품.css:31",
+    "research/데모/컴포넌트.css:31",
     "left:7px",
   ],
   [
@@ -660,7 +660,7 @@ export const SITES = [
     ".kui-line-notice > svg",
     "margin-top",
     "14px",
-    "research/견본/부품.css:247",
+    "research/데모/컴포넌트.css:247",
     ".rva-ln-m svg{flex:none;margin-top:calc((var(--x-lh) - 14px)/2)}",
   ],
   [
@@ -668,16 +668,16 @@ export const SITES = [
     ".kui-etable-input",
     "min-width",
     "72px",
-    "research/견본/부품.css:144",
+    "research/데모/컴포넌트.css:144",
     "min-width:72px",
   ],
-  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 도구 줄 검색 칸 224-320(견본 260을 바꿈 · 칸 폭 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
+  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 툴바 검색 칸 224-320(데모 260을 바꿈 · 칸 너비 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
   [
     "table.css",
     '.kui-listing-tools > [data-slot="search-field"]',
     "flex",
     "224px",
-    "docs/명세/10-단추-선택.md:694",
+    "docs/명세/10-버튼-선택.md:694",
     "224에서",
   ],
   [
@@ -685,7 +685,7 @@ export const SITES = [
     '.kui-listing-tools > [data-slot="search-field"]',
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:694",
+    "docs/명세/10-버튼-선택.md:694",
     "320까지",
   ],
   [
@@ -693,7 +693,7 @@ export const SITES = [
     ".kui-page-text",
     "flex",
     "240px",
-    "research/견본/부품.css:424",
+    "research/데모/컴포넌트.css:424",
     "flex:1 1 240px",
   ],
   [
@@ -701,7 +701,7 @@ export const SITES = [
     '.kui-bullet-list[data-mark="check"] > li::before',
     "inset-inline-start",
     "5px",
-    "research/견본/부품.css:140",
+    "research/데모/컴포넌트.css:140",
     "left:5px",
   ],
   [
@@ -709,7 +709,7 @@ export const SITES = [
     '.kui-bullet-list[data-mark="check"] > li::before',
     "top",
     "11px",
-    "research/견본/부품.css:140",
+    "research/데모/컴포넌트.css:140",
     "- 11px)/2 - 1px)",
   ],
   [
@@ -717,7 +717,7 @@ export const SITES = [
     '.kui-bullet-list[data-mark="check"] > li::before',
     "width",
     "5px",
-    "research/견본/부품.css:140",
+    "research/데모/컴포넌트.css:140",
     "width:5px;height:9px",
   ],
   [
@@ -725,7 +725,7 @@ export const SITES = [
     '.kui-bullet-list[data-mark="check"] > li::before',
     "height",
     "9px",
-    "research/견본/부품.css:140",
+    "research/데모/컴포넌트.css:140",
     "width:5px;height:9px",
   ],
   [
@@ -733,7 +733,7 @@ export const SITES = [
     ".kui-number-list",
     "padding-inline-start",
     "20px",
-    "research/견본/부품.css:169",
+    "research/데모/컴포넌트.css:169",
     ".ol9{list-style:decimal;margin:0;padding-inline-start:20px",
   ],
   [
@@ -741,7 +741,7 @@ export const SITES = [
     '.kui-number-list[data-digits="2"]',
     "padding-inline-start",
     "20px",
-    "research/견본/부품.css:169",
+    "research/데모/컴포넌트.css:169",
     ".ol9{list-style:decimal;margin:0;padding-inline-start:20px",
   ],
   [
@@ -749,7 +749,7 @@ export const SITES = [
     '.kui-number-list[data-digits="3"]',
     "padding-inline-start",
     "20px",
-    "research/견본/부품.css:169",
+    "research/데모/컴포넌트.css:169",
     ".ol9{list-style:decimal;margin:0;padding-inline-start:20px",
   ],
   [
@@ -757,7 +757,7 @@ export const SITES = [
     ".kui-prose ol, .kui-prose ul",
     "padding-inline-start",
     "20px",
-    "research/견본/부품.css:147",
+    "research/데모/컴포넌트.css:147",
     "padding-inline-start:20px",
   ],
   [
@@ -765,7 +765,7 @@ export const SITES = [
     ".kui-sr-only, .kui-sr-block, .kui-skip-link:not(:focus)",
     "clip-path",
     "50%",
-    "research/견본/부품.css:134",
+    "research/데모/컴포넌트.css:134",
     "clip-path:inset(50%)",
   ],
   [
@@ -773,7 +773,7 @@ export const SITES = [
     '.kui-button[data-variant="text"]:hover',
     "text-decoration-thickness",
     "2px",
-    "research/견본/부품.css:233",
+    "research/데모/컴포넌트.css:233",
     ".rva-tb.button[data-pressed=true]{background:transparent;text-decoration-thickness:2px}",
   ],
   [
@@ -797,7 +797,7 @@ export const SITES = [
     ".kui-back-to-top .kui-button",
     "box-shadow",
     "2px",
-    "research/견본/부품.css:329",
+    "research/데모/컴포넌트.css:329",
     ".rvb-up .button{background:var(--surface);box-shadow:0 2px 8px rgb(0 0 0/.12)}",
   ],
   [
@@ -805,7 +805,7 @@ export const SITES = [
     ".kui-back-to-top .kui-button",
     "box-shadow",
     "rgb(…)",
-    "research/견본/부품.css:329",
+    "research/데모/컴포넌트.css:329",
     "box-shadow:0 2px 8px rgb(0 0 0/.12)",
   ],
   [
@@ -813,7 +813,7 @@ export const SITES = [
     ".kui-strip-link:hover",
     "text-underline-offset",
     "2px",
-    "research/견본/부품.css:305",
+    "research/데모/컴포넌트.css:305",
     ".rvb-bd a:hover{text-decoration:underline;text-underline-offset:2px}",
   ],
   [
@@ -821,7 +821,7 @@ export const SITES = [
     ".kui-chart-grow",
     "transform-origin",
     "50%",
-    "research/견본/되살림-D.jsx:195",
+    "research/데모/복원-D.jsx:195",
     'transformOrigin: "50% 100%"',
   ],
   [
@@ -829,7 +829,7 @@ export const SITES = [
     ".kui-chart-swatch",
     "border-radius",
     "2px",
-    "research/견본/부품.css:416",
+    "research/데모/컴포넌트.css:416",
     "height:8px;border-radius:2px",
   ],
   [
@@ -837,7 +837,7 @@ export const SITES = [
     ".kui-chart-legend .kui-chart-swatch",
     "border-radius",
     "3px",
-    "research/견본/부품.css:417",
+    "research/데모/컴포넌트.css:417",
     "height:10px;border-radius:3px",
   ],
   [
@@ -853,7 +853,7 @@ export const SITES = [
     ".kui-radar-value",
     "fill",
     "20%",
-    "research/견본/견본.jsx:75",
+    "research/데모/데모.jsx:75",
     'fillOpacity=".2"',
   ],
   [
@@ -862,14 +862,14 @@ export const SITES = [
     "border-radius",
     "4.5px",
     "docs/명세/05-정한-것.md:396",
-    "네모 모서리 4.5",
+    "네모 radius 4.5",
   ],
   [
     "choice.css",
     '.kui-choice-box[data-kind="radio"]',
     "border-radius",
     "50%",
-    "research/견본/부품.css:110",
+    "research/데모/컴포넌트.css:110",
     "border-radius:50%!important",
   ],
   [
@@ -877,7 +877,7 @@ export const SITES = [
     ".kui-choice-dot:empty::before",
     "border-radius",
     "50%",
-    "research/견본/부품.css:110",
+    "research/데모/컴포넌트.css:110",
     ".radio__indicator::before{border-radius:50%",
   ],
   [
@@ -885,7 +885,7 @@ export const SITES = [
     ".kui-choice-card-mark",
     "border-radius",
     "50%",
-    "research/견본/부품.css:84",
+    "research/데모/컴포넌트.css:84",
     "height:20px;border-radius:50%",
   ],
   [
@@ -925,7 +925,7 @@ export const SITES = [
     ".kui-seg-item",
     "border-radius",
     "2px",
-    "research/견본/부품.css:25",
+    "research/데모/컴포넌트.css:25",
     "border-radius:calc(var(--c-r) - 2px)",
   ],
   [
@@ -933,7 +933,7 @@ export const SITES = [
     '.kui-seg[data-scale="score"] .kui-seg-frame',
     "max-width",
     "480px",
-    "research/견본/부품.css:168",
+    "research/데모/컴포넌트.css:168",
     "gap:4px;max-width:480px",
   ],
   [
@@ -942,7 +942,7 @@ export const SITES = [
     "border-radius",
     "4.5px",
     "docs/명세/05-정한-것.md:396",
-    "네모 모서리 4.5",
+    "네모 radius 4.5",
   ],
   [
     "choice.css",
@@ -981,7 +981,7 @@ export const SITES = [
     ".kui-field-note-text a",
     "border-radius",
     "2px",
-    "research/견본/부품.css:340",
+    "research/데모/컴포넌트.css:340",
     ".rvc-links a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px",
   ],
   [
@@ -1013,7 +1013,7 @@ export const SITES = [
     ".kui-date-range-row",
     "grid-template-columns",
     "140px",
-    "research/견본/견본.jsx:110",
+    "research/데모/데모.jsx:110",
     "minWidth: 140",
   ],
   [
@@ -1021,7 +1021,7 @@ export const SITES = [
     ".kui-file-zone.kui-file-zone[data-over]",
     "border",
     "2px",
-    "research/견본/부품.css:166",
+    "research/데모/컴포넌트.css:166",
     ".drop9[data-over]{border:2px solid var(--foreground)",
   ],
   [
@@ -1029,7 +1029,7 @@ export const SITES = [
     ".kui-file-bar",
     "border-radius",
     "2px",
-    "research/견본/부품.css:166",
+    "research/데모/컴포넌트.css:166",
     ".fitem .pb{grid-column:1/-1;height:4px;border-radius:2px",
   ],
   [
@@ -1037,7 +1037,7 @@ export const SITES = [
     '.kui-address-zip[data-failed="true"] .kui-status-icon',
     "margin-top",
     "14px",
-    "research/견본/되살림-C.jsx:36",
+    "research/데모/복원-C.jsx:36",
     'rvc-pfail"><K.Bang size={14} />',
   ],
   [
@@ -1093,7 +1093,7 @@ export const SITES = [
     ".kui-split-pane-grip",
     "width",
     "2px",
-    "research/견본/비교9.css:6",
+    "research/데모/비교9.css:6",
     '.gr::after{content:"";width:2px',
   ],
   [
@@ -1101,7 +1101,7 @@ export const SITES = [
     ".kui-text-link",
     "border-radius",
     "2px",
-    "research/견본/부품.css:383",
+    "research/데모/컴포넌트.css:383",
     "text-underline-offset:4px;border-radius:2px",
   ],
   [
@@ -1109,7 +1109,7 @@ export const SITES = [
     '.kui-text-link[data-variant="cell"]',
     "text-underline-offset",
     "3px",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "text-underline-offset:3px",
   ],
   [
@@ -1117,7 +1117,7 @@ export const SITES = [
     '.kui-text-link[data-variant="cell"]',
     "text-decoration-color",
     "35%",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "color-mix(in oklab,var(--link) 35%,transparent)",
   ],
   [
@@ -1125,7 +1125,7 @@ export const SITES = [
     '.kui-text-link[data-variant="sub"]',
     "text-underline-offset",
     "2px",
-    "research/견본/부품.css:387",
+    "research/데모/컴포넌트.css:387",
     "color:var(--link);text-decoration:underline;text-underline-offset:2px",
   ],
   [
@@ -1133,7 +1133,7 @@ export const SITES = [
     ".kui-breadcrumb .breadcrumbs__separator",
     "width",
     "14px",
-    "research/견본/견본.jsx:175",
+    "research/데모/데모.jsx:175",
     "ChevronRight size={14}",
   ],
   [
@@ -1141,7 +1141,7 @@ export const SITES = [
     ".kui-breadcrumb .breadcrumbs__separator",
     "height",
     "14px",
-    "research/견본/견본.jsx:175",
+    "research/데모/데모.jsx:175",
     "ChevronRight size={14}",
   ],
   [
@@ -1149,7 +1149,7 @@ export const SITES = [
     ".kui-tab",
     "border-radius",
     "2px",
-    "research/견본/부품.css:89",
+    "research/데모/컴포넌트.css:89",
     ".tabs__tab{border-radius:calc(var(--c-r) - 2px)}",
   ],
   [
@@ -1157,7 +1157,7 @@ export const SITES = [
     ".kui-tab-indicator",
     "border-radius",
     "2px",
-    "research/견본/부품.css:89",
+    "research/데모/컴포넌트.css:89",
     ".tabs__indicator{border-radius:calc(var(--c-r) - 2px)}",
   ],
   [
@@ -1165,7 +1165,7 @@ export const SITES = [
     '.kui-tabs[data-variant="underline"] .kui-tab-indicator',
     "box-shadow",
     "-2px",
-    "research/견본/부품.css:106",
+    "research/데모/컴포넌트.css:106",
     ".tu .tabs__indicator{box-shadow:inset 0 -2px var(--foreground)}",
   ],
   [
@@ -1173,7 +1173,7 @@ export const SITES = [
     '.kui-tabs[data-variant="underline"]:not([data-ready]) .kui-tab[data-selected="true"]',
     "box-shadow",
     "-2px",
-    "research/견본/부품.css:106",
+    "research/데모/컴포넌트.css:106",
     ".tu .tabs__indicator{box-shadow:inset 0 -2px var(--foreground)}",
   ],
   [
@@ -1189,7 +1189,7 @@ export const SITES = [
     ".kui-step-bar",
     "border-radius",
     "2px",
-    "research/견본/부품.css:143",
+    "research/데모/컴포넌트.css:143",
     ".stA i{display:block;height:4px;border-radius:2px",
   ],
   [
@@ -1197,7 +1197,7 @@ export const SITES = [
     '.kui-nav-link[aria-current="page"]',
     "box-shadow",
     "-2px",
-    "research/견본/부품.css:280",
+    "research/데모/컴포넌트.css:280",
     ".rvb-nav a[aria-current]{box-shadow:inset 0 -2px var(--foreground)",
   ],
   [
@@ -1222,7 +1222,7 @@ export const SITES = [
     "width",
     "460px",
     "docs/명세/50-창-알림-상태.md:355",
-    "card 폭 460까지",
+    "card 너비 460까지",
   ],
   [
     "notice.css",
@@ -1269,7 +1269,7 @@ export const SITES = [
     ".kui-toast .kui-toast-close:hover",
     "background",
     "12%",
-    "research/견본/부품.css:191",
+    "research/데모/컴포넌트.css:191",
     "background:color-mix(in oklab,currentColor 12%,transparent)",
   ],
   [
@@ -1277,7 +1277,7 @@ export const SITES = [
     '.kui-toast .kui-toast-close:focus-visible, .kui-toast .kui-toast-close[data-focus-visible="true"]',
     "background",
     "12%",
-    "research/견본/부품.css:191",
+    "research/데모/컴포넌트.css:191",
     "background:color-mix(in oklab,currentColor 12%,transparent)",
   ],
   [
@@ -1285,7 +1285,7 @@ export const SITES = [
     ".kui-error-summary .kui-alert-list .kui-text-link",
     "padding-block",
     "2px",
-    "research/견본/부품.css:145",
+    "research/데모/컴포넌트.css:145",
     "text-underline-offset:2px;display:inline-block;padding:2px 0",
   ],
   [
@@ -1293,7 +1293,7 @@ export const SITES = [
     ".kui-error-summary .kui-alert-list .kui-text-link",
     "text-underline-offset",
     "2px",
-    "research/견본/부품.css:145",
+    "research/데모/컴포넌트.css:145",
     "text-underline-offset:2px;display:inline-block",
   ],
   [
@@ -1317,7 +1317,7 @@ export const SITES = [
     '.kui-error[data-variant="page"] .kui-error-code',
     "letter-spacing",
     "-0.02em",
-    "research/견본/부품.css:441",
+    "research/데모/컴포넌트.css:441",
     "letter-spacing:-.02em",
   ],
   [
@@ -1333,7 +1333,7 @@ export const SITES = [
     ".kui-dialog-icon",
     "width",
     "20px",
-    "research/견본/부품.css:431",
+    "research/데모/컴포넌트.css:431",
     "width:20px;height:var(--s-lh)",
   ],
   [
@@ -1389,7 +1389,7 @@ export const SITES = [
     ".kui-sticky",
     "background",
     "95%",
-    "research/견본/부품.css:237",
+    "research/데모/컴포넌트.css:237",
     "border-top:1px solid var(--separator);background:color-mix(in srgb,var(--surface) 95%,transparent)",
   ],
   [
@@ -1397,7 +1397,7 @@ export const SITES = [
     ".kui-sticky",
     "box-shadow",
     "rgb(…)",
-    "research/견본/부품.css:237",
+    "research/데모/컴포넌트.css:237",
     "box-shadow:0 -4px 12px rgb(0 0 0/.06)",
   ],
   [
@@ -1405,7 +1405,7 @@ export const SITES = [
     ".kui-gallery-position",
     "background",
     "90%",
-    "research/견본/부품.css:219",
+    "research/데모/컴포넌트.css:219",
     "border-radius:var(--ch-r);background:color-mix(in srgb,var(--surface) 90%,transparent)",
   ],
   [
@@ -1413,7 +1413,7 @@ export const SITES = [
     ".kui-gallery-thumb-photo",
     "border-radius",
     "2px",
-    "research/견본/부품.css:222",
+    "research/데모/컴포넌트.css:222",
     "overflow:hidden;border-radius:calc(var(--c-r) - 2px)",
   ],
   [
@@ -1445,7 +1445,7 @@ export const SITES = [
     ".kui-count",
     "border-radius",
     "10px",
-    "research/견본/부품.css:47",
+    "research/데모/컴포넌트.css:47",
     "padding:0 4px;border-radius:10px",
   ],
   [
@@ -1453,7 +1453,7 @@ export const SITES = [
     '.kui-count[data-placement="overlap"]',
     "font-size",
     "11px",
-    "research/견본/부품.css:451",
+    "research/데모/컴포넌트.css:451",
     "border-radius:99px;font-size:11px",
   ],
   [
@@ -1461,7 +1461,7 @@ export const SITES = [
     "from",
     "transform",
     "-100%",
-    "research/견본/부품.css:302",
+    "research/데모/컴포넌트.css:302",
     "from{transform:translateX(-100%)",
   ],
   [
@@ -1469,7 +1469,7 @@ export const SITES = [
     "to",
     "transform",
     "300%",
-    "research/견본/부품.css:302",
+    "research/데모/컴포넌트.css:302",
     "to{transform:translateX(300%)",
   ],
   [
@@ -1509,7 +1509,7 @@ export const SITES = [
     ".kui-table-sort-icon",
     "width",
     "14px",
-    "research/견본/되살림-D.jsx:102",
+    "research/데모/복원-D.jsx:102",
     "<ChevronsUpDown aria-hidden size={14} />",
   ],
   [
@@ -1517,7 +1517,7 @@ export const SITES = [
     ".kui-table-sort-icon",
     "height",
     "14px",
-    "research/견본/되살림-D.jsx:102",
+    "research/데모/복원-D.jsx:102",
     "<ChevronsUpDown aria-hidden size={14} />",
   ],
   [
@@ -1525,7 +1525,7 @@ export const SITES = [
     ".kui-table-tr[data-current] > .kui-table-td.kui-table-td:first-child",
     "box-shadow",
     "2px",
-    "research/견본/부품.css:172",
+    "research/데모/컴포넌트.css:172",
     "td:first-child{box-shadow:inset 2px 0 var(--foreground)}",
   ],
   [
@@ -1533,7 +1533,7 @@ export const SITES = [
     '.kui-table-tr[data-current]:is(:focus-visible, [data-focus-visible="true"]) > .kui-table-td:first-child',
     "box-shadow",
     "2px",
-    "research/견본/부품.css:172",
+    "research/데모/컴포넌트.css:172",
     "td:first-child{box-shadow:inset 2px 0 var(--foreground)}",
   ],
   [
@@ -1549,7 +1549,7 @@ export const SITES = [
     ".kui-cell-link",
     "text-decoration-color",
     "35%",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "color-mix(in oklab,var(--link) 35%,transparent)",
   ],
   [
@@ -1557,7 +1557,7 @@ export const SITES = [
     ".kui-cell-link",
     "text-underline-offset",
     "3px",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "text-underline-offset:3px",
   ],
   [
@@ -1565,7 +1565,7 @@ export const SITES = [
     ".kui-cell-link:focus-visible",
     "border-radius",
     "2px",
-    "research/견본/부품.css:384",
+    "research/데모/컴포넌트.css:384",
     "border-radius:2px}",
   ],
   [
@@ -1589,7 +1589,7 @@ export const SITES = [
     ".kui-rows-title[data-unread]::before",
     "border-radius",
     "50%",
-    "research/견본/부품.css:170",
+    "research/데모/컴포넌트.css:170",
     "border-radius:50%",
   ],
   [
@@ -1597,7 +1597,7 @@ export const SITES = [
     '.kui-timeline[data-variant="dots"] .kui-timeline-item:not(:last-child)::after',
     "border-inline-start",
     "2px",
-    "research/견본/부품.css:31",
+    "research/데모/컴포넌트.css:31",
     "border-left:2px solid var(--border)",
   ],
   [
@@ -1605,7 +1605,7 @@ export const SITES = [
     ".kui-line[data-bad]",
     "border-color",
     "40%",
-    "research/견본/부품.css:246",
+    "research/데모/컴포넌트.css:246",
     "color-mix(in srgb,var(--danger-soft-foreground) 40%,var(--border))",
   ],
   [
@@ -1613,7 +1613,7 @@ export const SITES = [
     ".kui-etable-msg > svg",
     "margin-top",
     "14px",
-    "research/견본/견본.jsx:51",
+    "research/데모/데모.jsx:51",
     "<Ok size={14} />",
   ],
   [
@@ -1637,7 +1637,7 @@ export const SITES = [
     '.kui-bullet-list[data-mark="check"] > li::before',
     "border-width",
     "2px",
-    "research/견본/부품.css:140",
+    "research/데모/컴포넌트.css:140",
     "border-width:0 2px 2px 0",
   ],
   [
@@ -1685,7 +1685,7 @@ export const SITES = [
     ".kui-prose a, .kui-prose .kui-text-link",
     "text-underline-offset",
     "2px",
-    "research/견본/부품.css:147",
+    "research/데모/컴포넌트.css:147",
     ".prose a{color:var(--link);text-decoration:underline;text-underline-offset:2px}",
   ],
   [
@@ -1694,14 +1694,14 @@ export const SITES = [
     "border-radius",
     "2px",
     "docs/명세/60-이동-글.md:44",
-    "모서리 2",
+    "radius 2",
   ],
   [
     "text.css",
     ".kui-quote",
     "border-inline-start",
     "3px",
-    "research/견본/부품.css:148",
+    "research/데모/컴포넌트.css:148",
     "border-inline-start:3px solid var(--lite)",
   ],
   [
@@ -1709,7 +1709,7 @@ export const SITES = [
     ".kui-quote-source .kui-text-link",
     "text-underline-offset",
     "2px",
-    "research/견본/부품.css:148",
+    "research/데모/컴포넌트.css:148",
     ".qA a,.qB a{color:inherit;text-decoration:underline;text-underline-offset:2px}",
   ],
   [
@@ -1718,14 +1718,14 @@ export const SITES = [
     "border-radius",
     "2px",
     "docs/명세/60-이동-글.md:44",
-    "모서리 2",
+    "radius 2",
   ],
   [
     "text.css",
     ".kui-quote-button",
     "text-underline-offset",
     "2px",
-    "research/견본/부품.css:148",
+    "research/데모/컴포넌트.css:148",
     ".qA a,.qB a{color:inherit;text-decoration:underline;text-underline-offset:2px}",
   ],
   [
@@ -1734,7 +1734,7 @@ export const SITES = [
     "max-width",
     "100vw",
     "관계 값",
-    "화면 폭 − 24 — 펼친 판이 화면 밖으로 나가지 않게(화면 폭과의 관계)",
+    "화면 너비 − 24 — 펼친 판이 화면 밖으로 나가지 않게(화면 너비과의 관계)",
   ],
   [
     "input.css",
@@ -1742,7 +1742,7 @@ export const SITES = [
     "max-width",
     "50%",
     "관계 값",
-    "검색 칸 폭의 반 — 안쪽 종류 고르기가 입력 자리를 넘지 않게",
+    "검색 칸 너비의 반 — 안쪽 종류 고르기가 입력 자리를 넘지 않게",
   ],
   [
     "input.css",
@@ -1750,7 +1750,7 @@ export const SITES = [
     "width",
     "40%",
     "관계 값",
-    "막대 폭의 40% — 정해지지 않은 진행의 흐르는 조각",
+    "막대 너비의 40% — 정해지지 않은 진행의 흐르는 조각",
   ],
   [
     "input.css",
@@ -1758,7 +1758,7 @@ export const SITES = [
     "transform",
     "-100%",
     "관계 값",
-    "제 폭의 −100% — 흐르는 조각이 막대 왼쪽 밖에서 시작",
+    "제 너비의 −100% — 흐르는 조각이 막대 왼쪽 밖에서 시작",
   ],
   [
     "input.css",
@@ -1766,7 +1766,7 @@ export const SITES = [
     "transform",
     "250%",
     "관계 값",
-    "제 폭의 250% — 조각(막대의 40%)이 막대 오른쪽 밖까지",
+    "제 너비의 250% — 조각(막대의 40%)이 막대 오른쪽 밖까지",
   ],
   [
     "input.css",
@@ -1774,7 +1774,7 @@ export const SITES = [
     "grid-template-columns",
     "50%",
     "관계 값",
-    "부품 폭의 반까지 — 값 글 열이 이름표를 밀어내지 않게",
+    "컴포넌트 너비의 반까지 — 값 텍스트 열이 라벨을 밀어내지 않게",
   ],
   [
     "layout.css",
@@ -1782,7 +1782,7 @@ export const SITES = [
     "transform",
     "-50%",
     "관계 값",
-    "제 폭의 반 — 단추 묶음 가운데를 끄는 막대 위에",
+    "제 너비의 반 — 버튼 그룹 가운데를 끄는 막대 위에",
   ],
   [
     "nav.css",
@@ -1814,7 +1814,7 @@ export const SITES = [
     "max-width",
     "100cqw",
     "관계 값",
-    "단계 줄 칸 폭 − 24 — 지금 단계 글이 그 폭에서 줄을 바꿈",
+    "단계 줄 칸 너비 − 24 — 지금 단계 글이 그 너비에서 줄을 바꿈",
   ],
   [
     "status.css",
@@ -1830,7 +1830,7 @@ export const SITES = [
     "inset-inline-end",
     "50%",
     "관계 값",
-    "감싼 것 폭의 반 − 16 — 아이콘 오른쪽 위로 겹침",
+    "감싼 것 너비의 반 − 16 — 아이콘 오른쪽 위로 겹침",
   ],
   [
     "status.css",
@@ -1846,7 +1846,7 @@ export const SITES = [
     "grid-template-columns",
     "60%",
     "관계 값",
-    "부품 폭의 60%까지 — 값 글 열이 이름표를 밀어내지 않게",
+    "컴포넌트 너비의 60%까지 — 값 텍스트 열이 라벨을 밀어내지 않게",
   ],
   [
     "status.css",
@@ -1854,7 +1854,7 @@ export const SITES = [
     "width",
     "33.34%",
     "관계 값",
-    "막대 폭의 1/3 — 정해지지 않은 진행의 흐르는 조각",
+    "막대 너비의 1/3 — 정해지지 않은 진행의 흐르는 조각",
   ],
   [
     "table.css",
@@ -1862,7 +1862,7 @@ export const SITES = [
     "grid-template-columns",
     "40%",
     "관계 값",
-    "목록 폭의 40%까지 — 이름 열이 값 열을 밀어내지 않게(lined와 같은 비율)",
+    "목록 너비의 40%까지 — 이름 열이 값 열을 밀어내지 않게(lined와 같은 비율)",
   ],
   [
     "table.css",
@@ -1870,7 +1870,7 @@ export const SITES = [
     "max-width",
     "50%",
     "관계 값",
-    "줄 폭의 반 — 뒤 값이 제목을 밀어내지 않게",
+    "줄 너비의 반 — 뒤 값이 제목을 밀어내지 않게",
   ],
   [
     "table.css",
@@ -1878,7 +1878,7 @@ export const SITES = [
     "width",
     "1%",
     "관계 값",
-    "표 폭의 1% — 비교 열을 배지 폭으로 줄이는 표 열 폭 셈",
+    "표 너비의 1% — 비교 열을 배지 너비로 줄이는 표 열 너비 셈",
   ],
   [
     "text.css",
@@ -1894,7 +1894,7 @@ export const SITES = [
     "width",
     "66%",
     "관계 값",
-    "얼굴 칸 폭의 2/3까지 — 작은 칸에서 사람 그림이 넘치지 않게",
+    "얼굴 칸 너비의 2/3까지 — 작은 칸에서 사람 그림이 넘치지 않게",
   ],
   [
     "text.css",
@@ -1902,14 +1902,14 @@ export const SITES = [
     "height",
     "66%",
     "관계 값",
-    "얼굴 칸 높이의 2/3까지 — 폭과 같음",
+    "얼굴 칸 높이의 2/3까지 — 너비와 같음",
   ],
   [
     "choice.css",
     ".kui-list-panel",
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:375",
+    "docs/명세/10-버튼-선택.md:375",
     "최대 `min(320, 90vw)`",
   ],
   [
@@ -1917,7 +1917,7 @@ export const SITES = [
     '.kui-undo[data-layout="grid"] > .kui-undo-items',
     "grid-template-columns",
     "240px",
-    "research/견본/부품.css:63",
+    "research/데모/컴포넌트.css:63",
     "minmax(min(100%,240px),1fr)",
   ],
   [

@@ -25,7 +25,7 @@ export default async function PartPage({ params, searchParams }: Props) {
   const part = PARTS.find((p) => p.slug === slug)
   if (!part) notFound()
   const { default: Demo } = await part.load()
-  // 견본 판(canvas) — 부품 시험이 요청 머리 x-kui-view: canvas로 부르면 쓰는 법 블록 없이 견본만(Storybook이 시험을 docs가 아닌
+  // 캔버스 보기(canvas) — 컴포넌트 테스트가 요청 머리 x-kui-view: canvas로 부르면 사용법 블록 없이 데모만(Storybook이 테스트를 docs가 아닌
   // story canvas — iframe.html?viewMode=story — 에서 도는 것과 같은 나눔). 주소는 그대로. 블록은 tests/parts/usage.mjs가 docs 판에서 잰다
   const canvas = (await headers()).get("x-kui-view") === "canvas"
   return (

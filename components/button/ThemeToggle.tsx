@@ -11,11 +11,11 @@ import { useMode, type ModeProps } from "./use-mode.ts"
 
 export type ThemeToggleProps = DomProps &
   ModeProps & {
-    /** text 글 단추 · icon 그림만 · row 서랍과 메뉴의 한 줄 */
+    /** text 글 버튼 · icon 그림만 · row 드로어와 메뉴의 한 줄 */
     variant?: "text" | "icon" | "row"
   }
 
-/** 해 · 달을 둘 다 그리고 <html data-theme>로 하나만 보인다 — 붙기 전 첫 그림부터 맞다. 조절되면 그 값의 것 하나 */
+/** 해 · 달을 둘 다 그리고 <html data-theme>로 하나만 보인다 — 하이드레이션 전 첫 렌더부터 맞다. 조절되면 그 값의 것 하나 */
 function ToggleIcon({ only }: { only?: "light" | "dark" }) {
   return (
     <span className="kui-mode-icon" data-fixed={only ? "" : undefined}>

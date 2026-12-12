@@ -1,4 +1,4 @@
-// 101 목록 조건 · 104 재전송 키 · 105 저장 폼 흐름은 앱 공용 진입점(components/app — kriedombu-ui/app)으로 갈랐다(결정 104 ②)
+// 101 목록 쿼리 · 104 멱등성 키 · 105 저장 폼 흐름은 앱 공용 진입점(components/app — kriedombu-ui/app)으로 갈랐다(결정 104 ②)
 export {
   AppLink,
   AriaRouter,

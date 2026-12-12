@@ -160,7 +160,7 @@ export default function AlertDemo() {
           />
         </Alert>
       </Section>
-      <Section id="rejects" title="줄마다 까닭이 있는 거절">
+      <Section id="rejects" title="줄마다 이유가 있는 거절">
         <Rejects id="rej" />
         <Rejects id="vanish" vanish />
         <Rejects id="one" count={1} />

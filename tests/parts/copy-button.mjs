@@ -1,4 +1,4 @@
-// 7 CopyButton — 명세 10의 시험 줄 · UC-7
+// 7 CopyButton — 명세 10의 테스트 줄 · UC-7
 import { SZ, WAIT_MS } from "../lib.mjs"
 
 /** 클립보드를 바꿔 끼운다 — ok: 됨 · area: API 막힘(execCommand만) · none: 둘 다 막힘 */
@@ -50,7 +50,7 @@ const until = async (t, id, want) => {
 export default {
   slug: "copy-button",
   tests: {
-    "복사 — 값 · 글과 체크 · 색 그대로 · onCopied 한 번 · 폭 그대로 · 한 번 읽음":
+    "복사 — 값 · 글과 체크 · 색 그대로 · onCopied 한 번 · 너비 그대로 · 한 번 읽음":
       async (t) => {
         await clip(t, "ok")
         await t.open()
@@ -89,8 +89,8 @@ export default {
         t.eq(await t.$("@done").textContent(), "1", "onCopied")
         t.eq(await said(t), ["복사했습니다"], "읽기")
       },
-    // 되돌림 타이머(resetMs)는 쥔 시계로 — 부품은 같은 처리기에서 「복사했습니다」와 타이머를 함께 걸어 타이머가 첫 그림보다 먼저 돈다.
-    // 그림 본 때끼리의 사이를 실제 시간으로 재면 부하로 첫 그림이 늦을 때 1500보다 짧게 잡혔다(스팀덱 firefox 「사이 1479」 2026-12-06 · check:test-waits ㉕)
+    // 되돌림 타이머(resetMs)는 쥔 시계로 — 컴포넌트는 같은 처리기에서 「복사했습니다」와 타이머를 함께 걸어 타이머가 첫 렌더보다 먼저 돈다.
+    // 그림 본 때끼리의 사이를 실제 시간으로 재면 부하로 첫 렌더가 늦을 때 1500보다 짧게 잡혔다(스팀덱 firefox 「사이 1479」 2026-12-06 · check:test-waits ㉕)
     "1500 뒤 평소로 · 그때는 읽지 않음": async (t) => {
       await clip(t, "ok")
       await t.openHeld()
@@ -122,7 +122,7 @@ export default {
         "앱의 글"
       )
     },
-    "클립보드 API가 막히면 글 칸으로 · 결과 같음 · 초점 그대로 · 칸이 안 남음":
+    "클립보드 API가 막히면 글 칸으로 · 결과 같음 · 포커스 그대로 · 칸이 안 남음":
       async (t) => {
         await clip(t, "area")
         await t.open()
@@ -130,7 +130,7 @@ export default {
         await t.page.keyboard.press("Enter")
         await t.page.waitForFunction(() => window.__got.length)
         t.eq(await got(t), ["012-345-678901"], "값")
-        t.eq(await t.focused(), "copy", "초점")
+        t.eq(await t.focused(), "copy", "포커스")
         t.eq(await t.page.locator("textarea").count(), 0, "글 칸")
         t.eq(await t.$("@done").textContent(), "1", "onCopied")
       },
@@ -155,7 +155,7 @@ export default {
         "클립보드"
       )
     },
-    "둘 다 막힘 — 실패 글과 × · onFailed 한 번 · 다시 누를 때까지 남음 · 폭 그대로":
+    "둘 다 막힘 — 실패 글과 × · onFailed 한 번 · 다시 누를 때까지 남음 · 너비 그대로":
       async (t) => {
         await clip(t, "none")
         await t.open()
@@ -237,19 +237,19 @@ export default {
       t.eq(await name("named"), "송장 번호 복사 — 복사하지 못했습니다", "실패")
       t.ok(
         /^- button "계좌 번호 복사"/.test(await t.aria("@copy")),
-        "이름표만 — 숨은 글은 읽히지 않음"
+        "라벨만 — 숨은 글은 읽히지 않음"
       )
     },
-    "키보드 — Enter · Space · 초점이 남음": async (t) => {
+    "키보드 — Enter · Space · 포커스가 남음": async (t) => {
       await clip(t, "ok")
       await t.open()
       await t.$("@copy").focus()
       await t.page.keyboard.press("Enter")
       await t.page.keyboard.press("Space")
       await t.page.waitForFunction(() => window.__got.length === 2)
-      t.eq(await t.focused(), "copy", "초점")
+      t.eq(await t.focused(), "copy", "포커스")
     },
-    "밀도마다 높이 · 테두리 단추와 같은 선": async (t) => {
+    "밀도마다 높이 · outline 버튼과 같은 선": async (t) => {
       for (const [d, h] of [
         ["compact", 32],
         ["regular", 40],

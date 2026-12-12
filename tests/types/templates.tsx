@@ -1,14 +1,14 @@
-// 틀(D10 ④)의 슬롯 형 — 막혀야 하는 쓰임이 막히지 않으면 @ts-expect-error가 남아 tsc가 실패한다(돌리지 않는 파일)
-// 영역 이름은 닫혀 있고(없는 영역은 받지 않음) · 폭은 열거형만 · 행동 자리는 단추 자료 하나(요소 · 두 갈래 섞기 안 됨)
-// 결정 161 G3: 아이콘은 컴포넌트 · 메뉴 단추 · 위험 · 꺼짐은 보조 자리만 · 제출은 주 자리만(「더보기」로 접히지 않게) · 인쇄 그림은 틀이 정함
-// 결정 161 G4: 첫 화면 띠(OverviewPage hero)는 머리와 둘 중 하나(h1 하나) · 행동은 링크 · 누름 둘까지 · 색 · 비율 · 여백은 받지 않음 · 띠 머리(header.band)는 켜고 끄기만
-// 결정 161 G7: 옆칸 따라옴은 틀의 켜고 끄기 하나(asideSticky — 상세 · 두 열 폼) · 한 열 폼은 받지 않음 · 판의 따라옴(SummaryPanel isSticky)은 걷음
-// 결정 161 G1: 셸 머리글 · 바닥글 자리는 닫힌 꼴 — 검색 · 주요 행동 · 계정 · 위 띠 · 바닥글 열은 자료만(요소 · 폭 · 꼴 · 문턱 숫자는 받지 않음) · 계정 항목은 링크와 누름 둘 중 하나
-// 결정 162 G15: 가운데 한 장(FocusPage)은 틀이 판 · 제목을 그림 — header(제목 · 설명 · 숨김만)를 주면 판까지 · 로고 줄 top · 알림 notice · 상태 · 띠 · 상위 링크 · 머리 행동은 받지 않음
-// 결정 162 G16: 상세 머리 자리는 열거형 headerAt(top · aside) — aside면 같은 header 자료를 옆칸 맨 위에 · 옆칸 필수 · 머리 행동 · 띠 · 상위 링크는 받지 않음
+// 템플릿(D10 ④)의 슬롯 형 — 막혀야 하는 쓰임이 막히지 않으면 @ts-expect-error가 남아 tsc가 실패한다(돌리지 않는 파일)
+// 영역 이름은 닫혀 있고(없는 영역은 받지 않음) · 너비는 열거형만 · 액션 자리는 버튼 자료 하나(요소 · 두 갈래 섞기 안 됨)
+// 결정 161 G3: 아이콘은 컴포넌트 · 메뉴 버튼 · 위험 · 꺼짐은 보조 자리만 · 제출은 주 자리만(「더보기」로 접히지 않게) · 인쇄 그림은 템플릿이 정함
+// 결정 161 G4: 첫 화면 밴드(OverviewPage hero)는 머리와 둘 중 하나(h1 하나) · 액션은 링크 · 누름 둘까지 · 색 · 비율 · 여백은 받지 않음 · 밴드 머리(header.band)는 켜고 끄기만
+// 결정 161 G7: 사이드 영역 따라옴은 템플릿의 켜고 끄기 하나(asideSticky — 상세 · 두 열 폼) · 한 열 폼은 받지 않음 · 판의 따라옴(SummaryPanel isSticky)은 제거
+// 결정 161 G1: 셸 헤더 · 푸터 자리는 닫힌 꼴 — 검색 · 주요 액션 · 계정 · 위 밴드 · 푸터 열은 자료만(요소 · 너비 · 꼴 · 임계값 숫자는 받지 않음) · 계정 항목은 링크와 누름 둘 중 하나
+// 결정 162 G15: 가운데 한 장(FocusPage)은 템플릿이 판 · 제목을 그림 — header(제목 · 설명 · 숨김만)를 주면 판까지 · 로고 줄 top · 알림 notice · 상태 · 밴드 · 상위 링크 · 머리 액션은 받지 않음
+// 결정 162 G16: 상세 머리 자리는 열거형 headerAt(top · aside) — aside면 같은 header 자료를 사이드 영역 맨 위에 · 사이드 영역 필수 · 머리 액션 · 밴드 · 상위 링크는 받지 않음
 // 결정 162 G17: 상세 본문 칸 따라옴은 켜고 끄기 하나(mainSticky — asideSticky와 따로 · 둘 다 켤 수 있음)
-// 결정 162 G22: 첫 화면 띠 표지 글은 닫힌 글 자료(hero.eyebrow — 요소는 받지 않음)
-// 결정 161 G2: 어드민 사용자 메뉴도 자료(user.items — 웹 계정과 같은 형 · 요소 · 위험 글은 받지 않음) · 접힘은 평평한 셋(객체 · 쿠키 이름은 받지 않음) · current 통과 · 아래 자리 노드(footer)는 없음
+// 결정 162 G22: 첫 화면 밴드 표지 글은 닫힌 글 자료(hero.eyebrow — 요소는 받지 않음)
+// 결정 161 G2: 어드민 사용자 메뉴도 자료(user.items — 웹 계정과 같은 형 · 요소 · 위험 글은 받지 않음) · 접힘은 플랫 셋(객체 · 쿠키 이름은 받지 않음) · current 통과 · 아래 자리 노드(footer)는 없음
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
   AdminFrame,
@@ -49,7 +49,7 @@ const secs: SecondaryAction[] = [
 ]
 
 export const cases = [
-  // 통과해야 하는 쓰임 — 열거형 폭 · 자료 행동 · 판별 유니언의 맞는 갈래
+  // 통과해야 하는 쓰임 — 열거형 너비 · 자료 액션 · 판별 유니언의 맞는 갈래
   <OverviewPage
     key="ok1"
     width="full"
@@ -70,12 +70,12 @@ export const cases = [
   >
     x
   </FocusPage>,
-  // 큰 제목(표시 단계 — 결정 161 G5)은 머리 자료의 size 열거형으로
+  // 큰 제목(디스플레이 스케일 — 결정 161 G5)은 머리 자료의 size 열거형으로
   <ListPage key="ok4" header={{ title: "항목 목록", size: "display" }}>
     x
   </ListPage>,
 
-  // 보조 자리의 메뉴 단추 · 위험 · 꺼짐 · 연 단추 받기 · 배지 아이콘(결정 161 G3)
+  // 보조 자리의 메뉴 버튼 · 위험 · 꺼짐 · 연 버튼 받기 · 배지 아이콘(결정 161 G3)
   <DetailPage
     key="ok5"
     header={{
@@ -88,7 +88,7 @@ export const cases = [
     x
   </DetailPage>,
 
-  // 첫 화면 띠 · 띠 머리(결정 161 G4)
+  // 첫 화면 밴드 · 밴드 머리(결정 161 G4)
   <OverviewPage
     key="ok6"
     hero={{
@@ -118,7 +118,7 @@ export const cases = [
     x
   </FormPage>,
 
-  // 옆칸 따라옴(결정 161 G7) — 상세(320 · 256 · half 모두) · 두 열 폼
+  // 사이드 영역 따라옴(결정 161 G7) — 상세(320 · 256 · half 모두) · 두 열 폼
   <DetailPage key="ok9" aside={<i />} asideWidth="half" asideSticky>
     x
   </DetailPage>,
@@ -126,34 +126,34 @@ export const cases = [
     x
   </FormPage>,
 
-  // @ts-expect-error 주 행동은 단추 자료 — kui Button 요소도 받지 않음(틀이 그린다)
+  // @ts-expect-error 주요 액션은 버튼 자료 — kui Button 요소도 받지 않음(템플릿이 그린다)
   <ListPage key="1" primaryAction={<button />}>
     x
   </ListPage>,
   <ListPage
     key="2"
-    // @ts-expect-error 주 행동 하나에 링크 · 누름 둘을 섞지 않음
+    // @ts-expect-error 주요 액션 하나에 링크 · 누름 둘을 섞지 않음
     primaryAction={{ label: "a", href: "/a", onPress: () => {} }}
   >
     x
   </ListPage>,
-  // @ts-expect-error 인쇄는 보조 자리만(주 행동이 아님)
+  // @ts-expect-error 인쇄는 보조 자리만(주요 액션이 아님)
   <DetailPage key="3" primaryAction={{ print: true, label: "인쇄" }}>
     x
   </DetailPage>,
-  // @ts-expect-error 주 행동은 하나 — 배열은 받지 않음
+  // @ts-expect-error 주요 액션은 하나 — 배열은 받지 않음
   <DetailPage key="4" primaryAction={ok}>
     x
   </DetailPage>,
-  // @ts-expect-error 페이지 폭은 열거형만(page · wide · full) — 임의 값 없음
+  // @ts-expect-error 페이지 너비는 열거형만(page · wide · full) — 임의 값 없음
   <OverviewPage key="5" width="720px">
     x
   </OverviewPage>,
-  // @ts-expect-error 목록 틀 폭은 page · full(wide 없음 — 필터 칸 + 목록)
+  // @ts-expect-error 목록 템플릿 너비는 page · full(wide 없음 — 필터 칸 + 목록)
   <ListPage key="6" width="wide">
     x
   </ListPage>,
-  // @ts-expect-error 옆칸 폭은 256 · 320 · half만
+  // @ts-expect-error 사이드 영역 너비는 256 · 320 · half만
   <DetailPage key="7" aside={<i />} asideWidth={300}>
     x
   </DetailPage>,
@@ -187,7 +187,7 @@ export const cases = [
   </ListPage>,
   <DocumentPage
     key="14"
-    // @ts-expect-error 문서 틀 폭은 full · phone만
+    // @ts-expect-error 문서 템플릿 너비는 full · phone만
     width="wide"
     bar={{ back: { href: "/", label: "뒤로" }, title: "t" }}
   >
@@ -201,22 +201,22 @@ export const cases = [
     nav={[]}
     navTitle="메뉴"
     footer={{ lines: [] }}
-    // @ts-expect-error 셸 틀의 도구 자리는 자료(href · label · icon) — 요소 배열은 받지 않음
+    // @ts-expect-error 셸 템플릿의 도구 자리는 자료(href · label · icon) — 요소 배열은 받지 않음
     tools={[<i key="t" />]}
   >
     x
   </SiteFrame>,
-  // @ts-expect-error 제목 크기는 page · display 열거형만 — 표시 단계 이름(hero · 9)이나 숫자는 받지 않음(닫힌 꼴 — 결정 161 G5)
+  // @ts-expect-error 제목 크기는 page · display 열거형만 — 디스플레이 스케일 이름(hero · 9)이나 숫자는 받지 않음(닫힌 꼴 — 결정 161 G5)
   <ListPage key="18" header={{ title: "t", size: "hero" }}>
     x
   </ListPage>,
-  // @ts-expect-error 메뉴 단추는 보조 자리만 — 주 자리는 단추 하나(결정 161 G3-3)
+  // @ts-expect-error 메뉴 버튼은 보조 자리만 — 주 자리는 버튼 하나(결정 161 G3-3)
   <DetailPage key="19" primaryAction={role}>
     x
   </DetailPage>,
   <DetailPage
     key="20"
-    // @ts-expect-error 인쇄 그림은 틀이 줄을 따라 정함 — icon을 받지 않음(G3-2)
+    // @ts-expect-error 인쇄 그림은 템플릿이 줄을 따라 정함 — icon을 받지 않음(G3-2)
     secondaryActions={[{ print: true, icon: Plus }]}
   >
     x
@@ -230,21 +230,21 @@ export const cases = [
   </DetailPage>,
   <DetailPage
     key="22"
-    // @ts-expect-error 위험 글은 보조 자리만(G3-4) — 주 자리는 채운 주 단추
+    // @ts-expect-error 위험 글은 보조 자리만(G3-4) — 주 자리는 채운 primary 버튼
     primaryAction={{ label: "삭제", tone: "danger", onPress: () => {} }}
   >
     x
   </DetailPage>,
   <DetailPage
     key="23"
-    // @ts-expect-error 링크는 꺼지지 않음 — isDisabled는 누름 · 메뉴 단추만
+    // @ts-expect-error 링크는 꺼지지 않음 — isDisabled는 누름 · 메뉴 버튼만
     secondaryActions={[{ label: "a", href: "/a", isDisabled: true }]}
   >
     x
   </DetailPage>,
   <ListPage
     key="24"
-    // @ts-expect-error 아이콘은 컴포넌트(IconType) — 그린 요소는 받지 않음(크기 · 읽힘은 틀이 정함)
+    // @ts-expect-error 아이콘은 컴포넌트(IconType) — 그린 요소는 받지 않음(크기 · 읽힘은 템플릿이 정함)
     primaryAction={{ label: "등록", href: "/new", icon: <Plus /> }}
   >
     x
@@ -258,27 +258,27 @@ export const cases = [
   </DetailPage>,
   <DetailPage
     key="26"
-    // @ts-expect-error 메뉴 단추는 위험 글을 받지 않음 — 위험 행동은 메뉴 안 항목(tone danger)으로
+    // @ts-expect-error 메뉴 버튼은 위험 글을 받지 않음 — 위험 액션은 메뉴 안 항목(tone danger)으로
     secondaryActions={[{ ...role, tone: "danger" }]}
   >
     x
   </DetailPage>,
-  // @ts-expect-error meta는 글 — 요소로 끊지 않고 틀이 끊는다(G3-7)
+  // @ts-expect-error meta는 글 — 요소로 끊지 않고 템플릿이 끊는다(G3-7)
   <DetailPage key="27" header={{ title: "t", meta: <b>m</b> }}>
     x
   </DetailPage>,
   <FormPage
     key="28"
-    // @ts-expect-error 주 행동은 꺼지지 않음 — 늘 누를 수 있게 두고 오류로 알림(규칙 10)
+    // @ts-expect-error 주요 액션은 꺼지지 않음 — 늘 누를 수 있게 두고 오류로 알림(규칙 10)
     primaryAction={{ label: "저장", type: "submit", isDisabled: true }}
   >
     x
   </FormPage>,
-  // @ts-expect-error 첫 화면 띠와 머리는 둘 중 하나 — h1은 쪽에 하나(결정 161 G4-1)
+  // @ts-expect-error 첫 화면 밴드와 머리는 둘 중 하나 — h1은 쪽에 하나(결정 161 G4-1)
   <OverviewPage key="29" hero={{ title: "t" }} header={{ title: "h" }}>
     x
   </OverviewPage>,
-  // @ts-expect-error 첫 화면 띠의 행동은 띠 안(hero.primaryAction) — 머리 행동 자리는 받지 않음
+  // @ts-expect-error 첫 화면 밴드의 액션은 밴드 안(hero.primaryAction) — 머리 액션 자리는 받지 않음
   <OverviewPage
     key="30"
     hero={{ title: "t" }}
@@ -288,21 +288,21 @@ export const cases = [
   </OverviewPage>,
   <OverviewPage
     key="31"
-    // @ts-expect-error 첫 화면 띠 행동은 링크 · 누름만 — 제출(폼 없음) · 인쇄 · 메뉴는 받지 않음
+    // @ts-expect-error 첫 화면 밴드 액션은 링크 · 누름만 — 제출(폼 없음) · 인쇄 · 메뉴는 받지 않음
     hero={{ title: "t", primaryAction: { label: "저장", type: "submit" } }}
   >
     x
   </OverviewPage>,
   <OverviewPage
     key="32"
-    // @ts-expect-error 첫 화면 띠 행동은 둘까지(주 하나 · 보조 하나) — 행동 배열은 받지 않음
+    // @ts-expect-error 첫 화면 밴드 액션은 둘까지(주 하나 · 보조 하나) — 액션 배열은 받지 않음
     hero={{ title: "t", actions: [{ label: "a", href: "/a" }] }}
   >
     x
   </OverviewPage>,
   <OverviewPage
     key="33"
-    // @ts-expect-error 띠 바탕 · 글 : 그림 비율 · 여백은 틀이 정함(G4-2 · 5 · 6) — 고르지 않음
+    // @ts-expect-error 밴드 바탕 · 글 : 그림 비율 · 여백은 템플릿이 정함(G4-2 · 5 · 6) — 고르지 않음
     hero={{ title: "t", tone: "subtle", ratio: 50 }}
   >
     x
@@ -316,29 +316,29 @@ export const cases = [
   </OverviewPage>,
   <DetailPage
     key="35"
-    // @ts-expect-error 띠 머리는 켜고 끄기만 — 바탕 역할 이름(G4-5 accent-soft 하나)은 받지 않음
+    // @ts-expect-error 밴드 머리는 켜고 끄기만 — 바탕 역할 이름(G4-5 accent-soft 하나)은 받지 않음
     header={{ title: "t", band: "subtle" }}
   >
     x
   </DetailPage>,
   <ListDetailPage
     key="36"
-    // @ts-expect-error 목록 옆 상세(화면 높이 틀)는 띠 머리를 받지 않음
+    // @ts-expect-error 목록 옆 상세(화면 높이 템플릿)는 밴드 머리를 받지 않음
     header={{ title: "t", band: true }}
     list={{ label: "l", children: "x" }}
   />,
-  // @ts-expect-error 한 열 폼(one)은 옆칸이 본문 다음 — 따라옴을 받지 않음(결정 161 G7-6)
+  // @ts-expect-error 한 열 폼(one)은 사이드 영역이 본문 다음 — 따라옴을 받지 않음(결정 161 G7-6)
   <FormPage key="37" layout="one" aside={<i />} asideSticky>
     x
   </FormPage>,
-  // @ts-expect-error 따라옴은 켜고 끄기만 — 위 틈 · 긴 옆칸 처리는 틀이 정함(G7-3 · 4)
+  // @ts-expect-error 따라옴은 켜고 끄기만 — 위 틈 · 긴 사이드 영역 처리는 템플릿이 정함(G7-3 · 4)
   <DetailPage key="38" aside={<i />} asideSticky="top">
     x
   </DetailPage>,
-  // @ts-expect-error 판의 따라옴(isSticky)은 걷음 — 따라오는 길은 틀 asideSticky 하나(G7-8)
+  // @ts-expect-error 판의 따라옴(isSticky)은 제거 — 따라오는 길은 템플릿 asideSticky 하나(G7-8)
   <SummaryPanel key="39" title="결제 금액" isSticky />,
 
-  // 옆칸 머리(결정 162 G16) — 같은 header 자료 · 상태 · 번호 · 따라옴과 함께
+  // 사이드 영역 머리(결정 162 G16) — 같은 header 자료 · 상태 · 번호 · 따라옴과 함께
   <DetailPage
     key="ok-g16"
     headerAt="aside"
@@ -357,7 +357,7 @@ export const cases = [
   <DetailPage key="ok-g16-top" headerAt="top" header={{ title: "t" }}>
     x
   </DetailPage>,
-  // @ts-expect-error 옆칸 머리면 머리 행동을 받지 않음 — 구매 단추는 옆칸 내용(G16-3)
+  // @ts-expect-error 사이드 영역 머리면 머리 액션을 받지 않음 — 구매 버튼은 사이드 영역 내용(G16-3)
   <DetailPage
     key="g16-1"
     headerAt="aside"
@@ -367,7 +367,7 @@ export const cases = [
   >
     x
   </DetailPage>,
-  // @ts-expect-error 띠 머리 · 상위 링크는 머리가 위일 때만
+  // @ts-expect-error 밴드 머리 · 상위 링크는 머리가 위일 때만
   <DetailPage
     key="g16-2"
     headerAt="aside"
@@ -376,7 +376,7 @@ export const cases = [
   >
     x
   </DetailPage>,
-  // @ts-expect-error 옆칸 머리는 옆칸이 있어야 함
+  // @ts-expect-error 사이드 영역 머리는 사이드 영역이 있어야 함
   <DetailPage key="g16-3" headerAt="aside" header={{ title: "t" }}>
     x
   </DetailPage>,
@@ -385,7 +385,7 @@ export const cases = [
     x
   </DetailPage>,
 
-  // 본문 칸 따라옴(결정 162 G17) — 옆칸 따라옴과 함께 · 옆칸 머리와 함께
+  // 본문 칸 따라옴(결정 162 G17) — 사이드 영역 따라옴과 함께 · 사이드 영역 머리와 함께
   <DetailPage
     key="ok-g17"
     headerAt="aside"
@@ -397,18 +397,18 @@ export const cases = [
   >
     x
   </DetailPage>,
-  // @ts-expect-error 본문 칸 따라옴도 켜고 끄기만 — 위 틈 · 긴 칸 처리는 틀이 정함(G17-2 · 3)
+  // @ts-expect-error 본문 칸 따라옴도 켜고 끄기만 — 위 틈 · 긴 칸 처리는 템플릿이 정함(G17-2 · 3)
   <DetailPage key="g17-1" aside={<i />} mainSticky="top">
     x
   </DetailPage>,
 
-  // 첫 화면 띠 표지 글(결정 162 G22)
+  // 첫 화면 밴드 표지 글(결정 162 G22)
   <OverviewPage key="ok-g22" hero={{ eyebrow: "거래처 전용", title: "t" }}>
     x
   </OverviewPage>,
   <OverviewPage
     key="g22-1"
-    // @ts-expect-error 표지 글은 글만 — 요소(알약 · 아이콘)는 받지 않음(G22-1 가)
+    // @ts-expect-error 표지 글은 글만 — 요소(필 · 아이콘)는 받지 않음(G22-1 가)
     hero={{ eyebrow: <b>새 소식</b>, title: "t" }}
   >
     x
@@ -438,16 +438,16 @@ export const cases = [
   </FocusPage>,
   <FocusPage
     key="g15-3"
-    // @ts-expect-error 제목 크기는 틀이 정함(--kui-t — G15-2) · 띠 · 상위 링크 없음
+    // @ts-expect-error 제목 크기는 템플릿이 정함(--kui-t — G15-2) · 밴드 · 상위 링크 없음
     header={{ title: "t", size: "display", band: true }}
   >
     x
   </FocusPage>,
-  // @ts-expect-error 가운데 한 장에는 머리 행동 자리가 없음 — 제출 단추는 판 안 폼
+  // @ts-expect-error 가운데 한 장에는 머리 액션 자리가 없음 — 제출 버튼은 판 안 폼
   <FocusPage key="g15-4" header={{ title: "t" }} primaryAction={ok[0]}>
     x
   </FocusPage>,
-  // 셸 자리 자료(결정 161 G1) — 검색 · 주요 행동 · 계정(링크 · 누름 묶음) · 위 띠 · 바닥글 여러 열 · 로고 줄 · 메뉴 문턱 768
+  // 셸 자리 자료(결정 161 G1) — 검색 · 주요 액션 · 계정(링크 · 누름 묶음) · 위 밴드 · 푸터 여러 열 · 로고 줄 · 메뉴 임계값 768
   <SiteFrame
     key="ok-g1"
     brand={{ name: "b", href: "/" }}
@@ -485,7 +485,7 @@ export const cases = [
     nav={[]}
     navTitle="메뉴"
     footer={{ lines: [] }}
-    // @ts-expect-error 머리글 검색은 자료(action · label) — 검색 칸 요소는 받지 않음(결정 161 G1-1 닫힌 꼴)
+    // @ts-expect-error 헤더 검색은 자료(action · label) — 검색 칸 요소는 받지 않음(결정 161 G1-1 닫힌 꼴)
     search={<input />}
   >
     x
@@ -496,7 +496,7 @@ export const cases = [
     nav={[]}
     navTitle="메뉴"
     footer={{ lines: [] }}
-    // @ts-expect-error 주요 행동은 다른 화면으로 가는 링크 하나 — 누름 · 꼴(variant)은 받지 않음(G1-3)
+    // @ts-expect-error 주요 액션은 다른 화면으로 가는 링크 하나 — 누름 · 꼴(variant)은 받지 않음(G1-3)
     action={{ label: "견적 요청", onPress: () => {} }}
   >
     x
@@ -521,7 +521,7 @@ export const cases = [
     nav={[]}
     navTitle="메뉴"
     footer={{ lines: [] }}
-    // @ts-expect-error 계정 메뉴 항목은 자료 — 요소(메뉴 · 단추)를 받지 않음(G1-4 꼴은 틀이 그림)
+    // @ts-expect-error 계정 메뉴 항목은 자료 — 요소(메뉴 · 버튼)를 받지 않음(G1-4 꼴은 템플릿이 그림)
     account={{ name: "김하나", items: [[<i key="m" />]] }}
   >
     x
@@ -531,7 +531,7 @@ export const cases = [
     brand={{ name: "b", href: "/" }}
     nav={[]}
     navTitle="메뉴"
-    // @ts-expect-error 바닥글 열은 제목 + 링크 자료 — 노드 자리(body)는 없음(G1-5)
+    // @ts-expect-error 푸터 열은 제목 + 링크 자료 — 노드 자리(body)는 없음(G1-5)
     footer={{ lines: [], body: <i /> }}
   >
     x
@@ -542,7 +542,7 @@ export const cases = [
     nav={[]}
     navTitle="메뉴"
     footer={{ lines: [] }}
-    // @ts-expect-error 위 띠는 Banner strip 자료(label · text) — 요소는 받지 않음(G1-6)
+    // @ts-expect-error 위 밴드는 Banner strip 자료(label · text) — 요소는 받지 않음(G1-6)
     top={<div />}
   >
     x
@@ -553,7 +553,7 @@ export const cases = [
     nav={[]}
     navTitle="메뉴"
     footer={{ lines: [] }}
-    // @ts-expect-error 메뉴 문턱은 768 · 1024 열거형만 — 다른 숫자는 받지 않음
+    // @ts-expect-error 메뉴 임계값은 768 · 1024 열거형만 — 다른 숫자는 받지 않음
     navWideFrom={900}
   >
     x
@@ -595,7 +595,7 @@ export const cases = [
     brand={{ name: "관리" }}
     nav={[]}
     crumbs={[]}
-    // @ts-expect-error 사용자 메뉴는 자료 — 요소(메뉴 · 단추)를 user에 넣지 않음(G2-1 B · 노드 슬롯 후보 A가 아님)
+    // @ts-expect-error 사용자 메뉴는 자료 — 요소(메뉴 · 버튼)를 user에 넣지 않음(G2-1 B · 노드 슬롯 후보 A가 아님)
     user={<i />}
   >
     x
@@ -607,7 +607,7 @@ export const cases = [
     crumbs={[]}
     user={{
       name: "김담당",
-      // @ts-expect-error 사용자 메뉴 항목은 묶음 배열(묶음 사이 구분선 — G2-4) — 평평한 항목 배열은 받지 않음
+      // @ts-expect-error 사용자 메뉴 항목은 묶음 배열(묶음 사이 구분선 — G2-4) — 플랫 항목 배열은 받지 않음
       items: [{ label: "내 계정", href: "/me" }],
     }}
   >
@@ -631,7 +631,7 @@ export const cases = [
     brand={{ name: "관리" }}
     nav={[]}
     crumbs={[]}
-    // @ts-expect-error 접힘은 평평한 셋(defaultIsRail · isRail · onRailChange) — 객체 · 쿠키 이름(저장은 앱 몫 — 후보 C가 아님)은 받지 않음
+    // @ts-expect-error 접힘은 플랫 셋(defaultIsRail · isRail · onRailChange) — 객체 · 쿠키 이름(저장은 앱 몫 — 후보 C가 아님)은 받지 않음
     rail={{ cookie: "adminnav" }}
   >
     x
@@ -646,7 +646,7 @@ export const cases = [
   >
     x
   </AdminFrame>,
-  // @ts-expect-error 셸 없는 틀도 style을 받지 않음
+  // @ts-expect-error 셸 없는 템플릿도 style을 받지 않음
   <PlainFrame key="17" style={{ padding: 0 }}>
     x
   </PlainFrame>,

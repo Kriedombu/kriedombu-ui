@@ -1,6 +1,6 @@
 "use client"
 
-// 링크 단추의 뿌리 — 처리 중인 단추 줄 안에서는 초점만 되고 나가지 않는다
+// 링크 버튼의 루트 — 처리 중인 버튼 그룹 안에서는 포커스만 되고 나가지 않는다
 import type { MouseEvent } from "react"
 
 import { AppLink, type LinkProps } from "../behavior/aria-router.tsx"

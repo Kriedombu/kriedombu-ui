@@ -1,6 +1,6 @@
 "use client"
 
-// 36 Filter — 필터 줄(FilterBar) · 필터 단추(FilterPick) · 왼쪽 필터 칸(FilterPanel) · 필터 서랍(FilterDrawer)
+// 36 Filter — 필터 줄(FilterBar) · 필터 버튼(FilterPick) · 왼쪽 필터 칸(FilterPanel) · 필터 드로어(FilterDrawer)
 // 주소에 묶은 것은 101 useListQuery(필터 · 정렬 replace · scroll: false — 05 70-7)
 import { useRef, useState } from "react"
 import {
@@ -34,7 +34,7 @@ const ALL = Array.from({ length: 24 }, (_, i) => ({
   pm: PM[i % 3],
 }))
 
-/** 주소에 묶은 목록 — 검색 · 필터 단추 둘 · 정렬 · 조건 줄 · 목록 */
+/** 주소에 묶은 목록 — 검색 · 필터 버튼 둘 · 정렬 · 조건 줄 · 목록 */
 function Listing() {
   const nav = useListQuery({ sortDefault: "-day" })
   const sp = nav.params
@@ -108,7 +108,7 @@ function Listing() {
   )
 }
 
-/** 값을 바꾼 기록 — 시험이 onChange 횟수와 값을 본다 */
+/** 값을 바꾼 기록 — 테스트가 onChange 횟수와 값을 본다 */
 function Logged({
   id,
   defaultValue = null,
@@ -130,7 +130,7 @@ function Logged({
   )
 }
 
-/** 서랍 — 안의 조건은 즉시 적용, 결과 수는 늦게 옴(불러오는 동안 앞 글) */
+/** 드로어 — 안의 조건은 즉시 적용, 결과 수는 늦게 옴(불러오는 동안 앞 글) */
 const CONDS = [
   { key: "stock", label: "재고 있음만", cut: 4 },
   { key: "bundle", label: "묶음 할인", cut: 8 },
@@ -207,7 +207,7 @@ const TAGS = [
   { key: "fast", label: "당일 출고" },
 ]
 
-/** 주소에 묶은 왼쪽 칸 — 분류(하나) · 표시(여럿, 켜고 끄는 링크) · 재고(켜고 끄기) · 상태(체크박스) */
+/** 주소에 묶은 왼쪽 패널 — 분류(하나) · 표시(여럿, 켜고 끄는 링크) · 재고(켜고 끄기) · 상태(체크박스) */
 function Panel({ testId }: { testId: string }) {
   const nav = useListQuery()
   const sp = nav.params
@@ -275,7 +275,7 @@ function Panel({ testId }: { testId: string }) {
   )
 }
 
-/** 링크 꼴 서랍 — 왼쪽 칸을 서랍 안에(좁은 폭의 웹) · 초기화는 주소 */
+/** 링크 꼴 드로어 — 왼쪽 패널을 드로어 안에(좁은 너비의 웹) · 초기화는 주소 */
 function LinkDrawer() {
   const nav = useListQuery()
   const sp = nav.params
@@ -395,7 +395,7 @@ export default function FilterDemo() {
       </Section>
       <Section
         id="drawer"
-        title="필터 드로어 — 오른쪽 · 왼쪽 · 아래 · 화면 폭(auto — 768 아래 bottom sheet · 위 오른쪽) · 링크 방식"
+        title="필터 드로어 — 오른쪽 · 왼쪽 · 아래 · 화면 너비(auto — 768 아래 bottom sheet · 위 오른쪽) · 링크 방식"
       >
         <div className="demo-col">
           <StateDrawer id="dr" />

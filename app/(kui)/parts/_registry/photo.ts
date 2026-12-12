@@ -15,7 +15,7 @@ export const PHOTO: Part[] = [
     no: "110",
     slug: "aspect-ratio",
     name: "AspectRatio",
-    title: "비율 틀",
+    title: "비율 템플릿",
     group,
     layer: "원자",
     load: () => import("../_demos/aspect-ratio"),

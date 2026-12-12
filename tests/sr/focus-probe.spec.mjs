@@ -1,6 +1,6 @@
-// 초점 모드 탐침(결정 174 F2) — 날짜 · 시간 칸에서 Tab으로 구획을 옮길 때 낭독기가 「연도 · 월 · 일 · 시 · 분」 구획 이름을
-// 말하는지 남긴다. 둘러보기(↓)에서는 이름표가 있는 칸이 값만 읽혔다(date-field 「11」 · 「11」 — NVDA 2차 기록).
-// 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record focus-probe` → .sr-out/<낭독기>-probe/focus-<slug>.json
+// 포커스 모드 탐침(결정 174 F2) — 날짜 · 시간 칸에서 Tab으로 구획을 옮길 때 스크린 리더가 「연도 · 월 · 일 · 시 · 분」 구획 이름을
+// 말하는지 남긴다. 둘러보기(↓)에서는 라벨이 있는 칸이 값만 읽혔다(date-field 「11」 · 「11」 — NVDA 2차 기록).
+// 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record focus-probe` → .sr-out/<스크린 리더>-probe/focus-<slug>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -14,15 +14,15 @@ const SLUGS = (process.env.FOCUS_PARTS ?? "date-field,time-field,date-range")
   .split(",")
   .filter(Boolean)
 // 설정은 전체 기록(record.spec.mjs)과 같게
-// 견본 판 — 쓰는 법 블록 없이 견본만(app/(kui)/parts/[slug]/page.tsx)
+// 캔버스 보기 — 사용법 블록 없이 데모만(app/(kui)/parts/[slug]/page.tsx)
 test.use({ extraHTTPHeaders: { "x-kui-view": "canvas" } })
-// NVDA 강조 표시는 끈다 — 화면을 덮어 다른 시험 그림에 남지 않게(스팀덱 탐침과 같은 설정)
+// NVDA 강조 표시는 끈다 — 화면을 덮어 다른 테스트 그림에 남지 않게(스팀덱 탐침과 같은 설정)
 if (WIN)
   test.use({
     nvdaStartOptions: {
       capture: "initial",
       settings: {
-        // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 단추 · 링크가 한 줄로 읽힘 · 스팀덱 A 측정 2026-12-09).
+        // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 버튼 · 링크가 한 줄로 읽힘 · 스팀덱 A 측정 2026-12-09).
         // 실제 NVDA 사용자의 기본값은 켬 — 대본의 NVDA 줄은 「화면 배치 끔」 기준
         virtualBuffers: { useScreenLayout: false },
         vision: {
@@ -41,7 +41,7 @@ if (WIN)
 const TABS = Number(process.env.FOCUS_TABS ?? 30)
 
 for (const slug of SLUGS)
-  test(`초점 모드 탐침 — ${slug}`, async ({ page, sr, browserName }) => {
+  test(`포커스 모드 탐침 — ${slug}`, async ({ page, sr, browserName }) => {
     await openReady(page, `/parts/${slug}`)
     await enterWebContent(page, sr, browserName)
     const steps = []

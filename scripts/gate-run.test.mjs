@@ -1,4 +1,4 @@
-// 게이트 실행기 계획 시험(결정 136 · 133) — 단계는 package.json gate에서 · 몫을 합치면 게이트 그대로
+// 게이트 실행기 계획 테스트(결정 136 · 133) — 단계는 package.json gate에서 · 몫을 합치면 게이트 그대로
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
@@ -57,7 +57,7 @@ test("mac ∪ deck = all — 단계마다 엔진을 합치면 세 엔진 · 겹�
   }
 })
 
-test("deck — 그림 비교 없음 · 사슬(build:review · pkg:app)이 잴 단계보다 앞", () => {
+test("deck — 스크린샷 비교 없음 · 사슬(build:review · pkg:app)이 잴 단계보다 앞", () => {
   const deck = plan("deck").map((r) => r.stage)
   assert.ok(!deck.includes("check:visual"))
   assert.ok(deck.indexOf("build:review") < deck.indexOf("check:parts"))

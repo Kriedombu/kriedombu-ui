@@ -117,7 +117,7 @@ export default function DateRangeDemo() {
             <div key={w} style={{ width: w }}>
               <DateRange
                 data-testid={`w-${w}`}
-                label={`폭 ${w}`}
+                label={`너비 ${w}`}
                 defaultValue={DAY}
               />
             </div>

@@ -5,7 +5,7 @@ import { useMemo, type ReactNode } from "react"
 import { useScope } from "../core/scope.tsx"
 import { notify, type ToastOptions } from "./toast-store.ts"
 
-/** 부품 안에서 — 연 구역의 밀도 · 모서리 · 테마를 물려받는 notify(05 50-11 · 50-1) */
+/** 컴포넌트 안에서 — 연 구역의 밀도 · radius · 테마를 물려받는 notify(05 50-11 · 50-1) */
 export function useNotify(): typeof notify {
   const scope = useScope()
   return useMemo(() => {

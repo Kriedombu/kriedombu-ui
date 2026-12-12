@@ -1,7 +1,7 @@
 "use client"
 
-// 황금 페이지 · 뿌리 오류 화면 app/global-error.tsx(결정 198 ④ E2 · E9) — 뿌리 레이아웃까지 던지면 이 파일이 뿌리 레이아웃을 바꿔 그린다.
-// 그래서 뿌리 레이아웃(docs/getting-started.md 5절)의 <html> 속성 · 글꼴 · 전역 CSS · 테마(ThemeScript · ThemeConfigProvider)를 여기 다시 둔다 —
+// 예제 페이지 · 루트 오류 화면 app/global-error.tsx(결정 198 ④ E2 · E9) — 루트 레이아웃까지 던지면 이 파일이 루트 레이아웃을 바꿔 그린다.
+// 그래서 루트 레이아웃(docs/getting-started.md 5절)의 <html> 속성 · 글꼴 · 전역 CSS · 테마(ThemeScript · ThemeConfigProvider)를 여기 다시 둔다 —
 // Next 「global-error … do not include your global styles」. metadata를 낼 수 없어 <title>을 그린다.
 // 링크 라우터(NextRouter)가 없어 「홈으로」는 날 링크로 쪽을 새로 불러온다
 import localFont from "next/font/local"
@@ -16,7 +16,7 @@ import {
   useCopy,
 } from "kriedombu-ui"
 
-// 뿌리 레이아웃과 같은 값
+// 루트 레이아웃과 같은 값
 const pretendard = localFont({
   src: "../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
   weight: "45 920",

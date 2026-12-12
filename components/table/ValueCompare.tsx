@@ -1,7 +1,7 @@
 "use client"
 
 // 117 ValueCompare — 같은 항목의 두 값을 표로 나란히(명세 30의 117 · 05 30-14 · 30-30 · 30-31). 글을 견주지 않는다 — 다름은 앱이 state로
-// 원본: 대런에 없음. 견본 견본.jsx:53-54 · 138 · 비교7.jsx:22 · 31 · 부품.css:146
+// 원본: 대런에 없음. 데모 데모.jsx:53-54 · 138 · 비교7.jsx:22 · 31 · 컴포넌트.css:146
 import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
@@ -82,7 +82,7 @@ export function ValueCompare({
               <th scope="col">{rightLabel}</th>
               <th scope="col" className="kui-compare-result">
                 {c.result}
-                {/* 비교 열 폭 고정 — 나올 수 있는 배지를 겹쳐 둔다(명세 0.1) */}
+                {/* 비교 열 너비 고정 — 나올 수 있는 배지를 겹쳐 둔다(명세 0.1) */}
                 <span className="kui-table-fit" aria-hidden="true">
                   <span>{badge("different")}</span>
                   <span>{badge("same")}</span>

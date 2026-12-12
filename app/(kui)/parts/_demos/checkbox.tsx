@@ -26,7 +26,7 @@ const EVENTS = [
 const AGREES = ["이용 약관", "개인정보 처리방침", "광고 메일"]
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
-/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 */
+/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 */
 const LOCKED_ONE: [string, string, Lock][] = [
   ["early-ro", "읽기 전용", { isReadOnly: true }],
   ["early-pend", "저장 중", { isPending: true }],
@@ -130,7 +130,7 @@ export default function CheckboxDemo() {
             isSelected={early.on}
             onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}
           >
-            로그인 유지(조절됨)
+            로그인 유지(제어됨)
           </Checkbox>
           <TestOut data-testid="early-out">{`${early.on}|${early.n}`}</TestOut>
           <Checkbox data-testid="early-u" name="early-u">
@@ -138,7 +138,7 @@ export default function CheckboxDemo() {
           </Checkbox>
           <CheckboxGroup
             data-testid="early-g"
-            label="받을 알림(조절됨)"
+            label="받을 알림(제어됨)"
             name="early-g"
             options={EVENTS.slice(0, 3)}
             value={earlyG.v}
@@ -277,7 +277,7 @@ export default function CheckboxDemo() {
             <Button type="submit">저장</Button>
           </div>
         </form>
-        {/* 컨테이너가 아닌 부모 — 부품이 제 폭을 스스로 잰다 */}
+        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 잰다 */}
         <div style={{ maxWidth: 500 }}>
           <CheckboxGroup
             data-testid="plain"
@@ -349,7 +349,7 @@ export default function CheckboxDemo() {
             options={EVENTS.slice(0, 2)}
           />
           <CheckboxGroup
-            aria-label="이름표 없는 묶음"
+            aria-label="라벨 없는 묶음"
             options={EVENTS.slice(0, 1)}
           />
           <CheckboxGroup data-testid="g-none" label="보기 없음" options={[]} />

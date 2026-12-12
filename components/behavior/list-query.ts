@@ -1,4 +1,4 @@
-// 목록 조건 ↔ 주소 — 아무것도 부르지 않는 순수 함수(명세 101 · 웹 list-query.ts · 어드민 list-nav.ts)
+// 목록 쿼리 ↔ 주소 — 아무것도 부르지 않는 순수 함수(명세 101 · 웹 list-query.ts · 어드민 list-nav.ts)
 export type QueryRecord = Record<string, string | string[] | undefined>
 export type QueryChanges = Record<string, string | null | undefined>
 export type HrefOptions = {

@@ -1,4 +1,4 @@
-// 112 Code · Kbd — 명세 60의 시험 줄 · UC-112 · 05 60-13
+// 112 Code · Kbd — 명세 60의 테스트 줄 · UC-112 · 05 60-13
 import { axe } from "../axe.mjs"
 
 export default {
@@ -39,7 +39,7 @@ export default {
           b.remove()
           return r
         })
-        t.near(w[0], w[1], 0.5, "고정폭 글자 폭")
+        t.near(w[0], w[1], 0.5, "고정폭 글자 너비")
       }
     },
     "isKorean — 빈칸이 고정폭 빈칸보다 좁음 · 글자끼리 겹치지 않음": async (
@@ -71,7 +71,7 @@ export default {
       })
       t.ok(gaps.length === 2 && gaps.every((g) => g > 0), `겹침 ${gaps}`)
     },
-    "Kbd — kbd 요소 · 높이 24 · 좌우 8 · 14/500 --muted · 바탕 --default · 모서리 --ch-r · 1px 투명 테두리":
+    "Kbd — kbd 요소 · 높이 24 · 좌우 8 · 14/500 --muted · 바탕 --default · radius --ch-r · 1px 투명 테두리":
       async (t) => {
         for (const [d, r] of [
           ["compact", "3px"],
@@ -81,7 +81,7 @@ export default {
           t.eq(await t.$("@esc").evaluate((e) => e.tagName), "KBD", "요소")
           t.eq((await t.rect("@esc")).h, 24, "높이")
           t.eq(await t.css("@esc", "padding-left"), "8px", "좌우")
-          // HeroUI 기본 빈칸(word-spacing -0.25rem) — 견본 「⌘ K」 폭 38(그림 비교 2026-11-28 · 덮으면 폭 +4)
+          // HeroUI 기본 빈칸(word-spacing -0.25rem) — 데모 「⌘ K」 너비 38(스크린샷 비교 2026-11-28 · 덮으면 너비 +4)
           t.eq(await t.css("@cmd", "word-spacing"), "-4px", "빈칸")
           t.eq(
             [
@@ -101,7 +101,7 @@ export default {
             await t.token("@esc", "default"),
             "바탕"
           )
-          t.eq(await t.css("@esc", "border-top-left-radius"), r, `${d} 모서리`)
+          t.eq(await t.css("@esc", "border-top-left-radius"), r, `${d} radius`)
           t.eq(
             [
               await t.css("@esc", "border-top-width"),
@@ -112,7 +112,7 @@ export default {
           )
         }
       },
-    "읽기 — 글쇠 이름이 글로": async (t) => {
+    "읽기 — 키 이름이 글로": async (t) => {
       await t.open()
       t.ok((await t.$("@esc").ariaSnapshot()).includes("Esc"), "Esc")
     },
@@ -122,7 +122,7 @@ export default {
       t.eq(await t.overflow(), 0, "넘침")
       t.ok((await t.rect("@long-en")).right <= 360, "영문")
     },
-    "강제 색 — Kbd 테두리가 보여 둘레 글과 갈림": Object.assign(
+    "강제 색상 — Kbd 테두리가 보여 둘레 글과 갈림": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

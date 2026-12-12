@@ -1,4 +1,4 @@
-// 파일r FileValue — 명세 70의 시험 줄 · UC-파일r · 05 60·70-16 · 35
+// 파일r FileValue — 명세 70의 테스트 줄 · UC-파일r · 05 60·70-16 · 35
 import { hydrated } from "../overlay-lib.mjs"
 
 const start = async (t) => {
@@ -10,7 +10,7 @@ const inFile = (id, sel) => `[data-testid="${id}"] ${sel}`
 export default {
   slug: "file-value",
   tests: {
-    "UC-파일r-01 첫 줄 아이콘 16 + 이름 + 크기(--x · muted · tabular-nums) · 아래 8 · 다음 줄 단추":
+    "UC-파일r-01 첫 줄 아이콘 16 + 이름 + 크기(--x · muted · tabular-nums) · 아래 8 · 다음 줄 버튼":
       async (t) => {
         for (const density of ["compact", "regular", "roomy"]) {
           await t.open({ density })
@@ -56,11 +56,11 @@ export default {
               .locator(inFile("file", ".kui-file-value-actions > *"))
               .count(),
             3,
-            "단추 셋"
+            "버튼 셋"
           )
         }
       },
-    "UC-파일r-02 · 07 새 탭 숨은 글 · 여러 파일이면 단추마다 파일 이름이 앞에":
+    "UC-파일r-02 · 07 새 탭 숨은 글 · 여러 파일이면 버튼마다 파일 이름이 앞에":
       async (t) => {
         await start(t)
         t.ok(
@@ -80,7 +80,7 @@ export default {
           "이름이 앞"
         )
       },
-    "UC-파일r-03 Tab은 단추에만 · 다운로드 Enter — 받아지고 초점이 남음 · 시작 알림은 앱":
+    "UC-파일r-03 Tab은 버튼에만 · 다운로드 Enter — 받아지고 포커스가 남음 · 시작 알림은 앱":
       async (t) => {
         await start(t)
         await t.page.locator('[data-demo="base"] h2').click()
@@ -101,7 +101,7 @@ export default {
         await t.page.keyboard.press("Enter")
         const file = (await dl).suggestedFilename().normalize("NFC")
         t.ok(/^사업자등록증/.test(file), `받은 파일 ${file}`)
-        t.eq(await t.focused(), "download", "초점이 남음")
+        t.eq(await t.focused(), "download", "포커스가 남음")
         t.eq(await t.$("@starts").textContent(), "1", "앱의 시작 알림")
       },
     "UC-파일r-04 · 05 · 05-16 없음 · 권한 없음 · 둘 다": async (t) => {
@@ -119,7 +119,7 @@ export default {
       t.eq(
         await t.page.locator(inFile("none", "button")).allInnerTexts(),
         ["등록증 등록"],
-        "등록 단추"
+        "등록 버튼"
       )
       t.eq(
         await t.$(inFile("locked", ".kui-file-value-locked")).textContent(),
@@ -129,7 +129,7 @@ export default {
       t.eq(
         await t.page.locator(inFile("locked", ":is(button, a)")).count(),
         0,
-        "권한 없음 — 단추 · 링크 0"
+        "권한 없음 — 버튼 · 링크 0"
       )
       t.ok(
         /사업자등록증\.pdf/.test(await t.$("@locked").innerText()),
@@ -143,7 +143,7 @@ export default {
       t.eq(
         await t.page.locator(inFile("none-locked", ":is(button, a)")).count(),
         0,
-        "둘이면 단추 0"
+        "둘이면 버튼 0"
       )
     },
     "UC-파일r-06 이름 60자 · 320 — 줄바꿈 · 크기는 이름 옆 · 넘침 0": async (
@@ -175,7 +175,7 @@ export default {
         }
       }
     },
-    "UC-파일r-09 · 05-35 인쇄 — 이름과 크기는 남고 단추 줄은 감춤": async (
+    "UC-파일r-09 · 05-35 인쇄 — 이름과 크기는 남고 버튼 그룹은 감춤": async (
       t
     ) => {
       await start(t)
@@ -183,7 +183,7 @@ export default {
       t.eq(
         await t.css(inFile("file", ".kui-file-value-actions"), "display"),
         "none",
-        "단추 줄"
+        "버튼 그룹"
       )
       t.ok(
         /사업자등록증\.pdf\s*240KB/.test(await t.$("@file").innerText()),

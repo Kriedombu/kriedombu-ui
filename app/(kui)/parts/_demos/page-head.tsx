@@ -50,7 +50,7 @@ export default function PageHeadDemo() {
       <Section id="level" title="제목 단계만 바꿈(크기 그대로)">
         <PageHead data-testid="lvl2" level={2} title="거래처 관리" />
         <PageHead data-testid="min" level={2} title="빈 칸 없는 머리" />
-        {/* 옛 이름 back(v0.5에서 걷음)도 같은 자리 — 상위 링크 줄 */}
+        {/* 옛 이름 back(v0.5에서 제거)도 같은 자리 — 상위 링크 줄 */}
         <PageHead
           data-testid="old-back"
           level={2}
@@ -60,7 +60,7 @@ export default function PageHeadDemo() {
       </Section>
       <Section
         id="display"
-        title="큰 제목(size display) — 표시 단계 · kui 칸 1024 위 35/40 · 아래 28/36"
+        title="큰 제목(size display) — 디스플레이 스케일 · kui 칸 1024 위 35/40 · 아래 28/36"
         note="밀도와 상관없이 같은 크기 · 굵기 700 · Radix 자간(결정 161 G5). 이 페이지 본문이 kui 컨테이너라 넓은 화면은 35, 아래 상자(칸 600)는 한 단계 내린 28"
       >
         <PageHead

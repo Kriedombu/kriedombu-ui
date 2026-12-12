@@ -48,8 +48,8 @@ export default function SaveToggleDemo() {
       </Section>
       <Section
         id="states"
-        title="조절됨 · 잠금 · 비활성"
-        note="조절됨: 저장 실패를 흉내 냄 — 켜졌다가 0.4초 뒤 되돌아감(앱이 제어(controlled)하고, 실패하면 앱이 되살림). 잠금: 응답을 기다리는 동안 눌러도 나가지 않음. 비활성: 누를 수 없음"
+        title="제어됨 · 잠금 · 비활성"
+        note="제어됨: 저장 실패를 흉내 냄 — 켜졌다가 0.4초 뒤 되돌아감(앱이 제어(controlled)하고, 실패하면 앱이 복원). 잠금: 응답을 기다리는 동안 눌러도 나가지 않음. 비활성: 누를 수 없음"
       >
         <div className="demo-row">
           <SaveToggle isSelected={on} onChange={change} data-testid="fails" />

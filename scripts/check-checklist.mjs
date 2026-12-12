@@ -1,14 +1,14 @@
 // 브라우저 점검 표 · 시계 표 검사(W1-첫일 :81 · :30) — docs/점검-표.json이 실물과 맞는지 보고 docs/점검-표.md · docs/시계-표.md를 만든다
 //   원문: 팩토리 guides/수주-워크플로.md 「브라우저 점검 목록」(:215-245) · :98 「새 화면 · 기능마다 … 해당 항목을 골라 표시하고 흐름을 붙인다」
-//   결정 96 「브라우저 점검 17은 모두 표에 올리고 해당 없음은 까닭」 · 결정 97 ④ 「앱 쪽 항목은 뺀다」(표에는 「결정 97로 뺌」으로 남김)
+//   결정 96 「브라우저 점검 17은 모두 표에 올리고 해당 없음은 이유」 · 결정 97 ④ 「앱 쪽 항목은 뺀다」(표에는 「결정 97로 뺌」으로 남김)
 // 보는 것
-//   ① 줄 = 부품 목차(app/(kui)/parts/_registry)의 페이지 전부 + 견본 화면 대장(registry.ts)의 화면 · 틀 전부 — 빠진 것 · 남는 것 · 두 번
+//   ① 줄 = 컴포넌트 목차(app/(kui)/parts/_registry)의 페이지 전부 + 샘플 화면 레지스트리(registry.ts)의 화면 · 템플릿 전부 — 빠진 것 · 남는 것 · 두 번
 //   ② 칸 = 줄마다 항목 1-17이 하나씩(줄에 없으면 항목의 기본 칸) — 갈래는 검사 · 해당 없음 · 결정 97 · W2 넷 가운데 하나.
-//      해당 없음 · 결정 97 · W2는 까닭이 있고, 결정 97은 앱 쪽 · 섞임 항목에만, 검사는 잰 것(시험 · 판정 줄 · 게이트 단계)이 하나 이상
-//   ③ 잰 것이 실물에 있다 — 시험(tests/parts · tests/screens의 쪽 · 이름 — 모듈을 불러 확인하고 파일:줄을 찾는다) ·
+//      해당 없음 · 결정 97 · W2는 이유가 있고, 결정 97은 앱 쪽 · 섞임 항목에만, 검사는 잰 것(테스트 · 판정 줄 · 게이트 단계)이 하나 이상
+//   ③ 잰 것이 실물에 있다 — 테스트(tests/parts · tests/screens의 쪽 · 이름 — 모듈을 불러 확인하고 파일:줄을 찾는다) ·
 //      판정 줄(docs/판정-표.json의 id — 「해당 없음」 · 「결정 97로 뺌」 줄은 검사로 세지 않는다) · 게이트 단계(파일에 그 글이 있는 줄)
-//   ④ 시험이 있는데 표가 모른다 — 시험 이름에 항목의 낱말(REVERSE)이 든 시험은 그 쪽 그 항목 칸에 있어야 한다(「빼는 시험」에 까닭을 적은 것은 뺌)
-//   ⑤ 시계 표 — 줄마다 코드의 값(파일에 그 글)과 잰 시험 · 판정 줄이 있다
+//   ④ 테스트가 있는데 표가 모른다 — 테스트 이름에 항목의 낱말(REVERSE)이 든 테스트는 그 쪽 그 항목 칸에 있어야 한다(「빼는 테스트」에 이유를 적은 것은 뺌)
+//   ⑤ 시계 표 — 줄마다 코드의 값(파일에 그 글)과 잰 테스트 · 판정 줄이 있다
 //   ⑥ docs/점검-표.md · docs/시계-표.md가 지금 만든 것과 같다(파일:줄이 밀리면 다시 만든다)
 // 사용: `pnpm check:checklist`(서버 없이 돈다) · 고친 뒤 `node scripts/check-checklist.mjs --write`로 두 문서를 다시 쓴다
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
@@ -26,18 +26,18 @@ const data = JSON.parse(readFileSync(path.resolve(root, DATA), "utf8"))
 const failures = []
 const fail = (m) => failures.push(m)
 
-/** 시험 이름에 이 낱말이 들면 그 쪽의 그 항목 칸에 그 시험이 있어야 한다 */
+/** 테스트 이름에 이 낱말이 들면 그 쪽의 그 항목 칸에 그 테스트가 있어야 한다 */
 const REVERSE = {
   2: /새로고침|새로 고침/,
-  4: /새 탭|⌘|Ctrl|플랫폼 글쇠|보조 키/,
+  4: /새 탭|⌘|Ctrl|플랫폼 키|보조 키/,
   5: /조합|한글 자판/,
   8: /다른 탭/,
   10: /시간대|서머타임/,
-  14: /붙기 전|자바스크립트/,
+  14: /하이드레이션 전|자바스크립트/,
 }
 const KINDS = ["검사", "해당 없음", "결정 97", "W2"]
 
-// ── 시험 모듈(쪽 · 이름 → 파일:줄) ──
+// ── 테스트 모듈(쪽 · 이름 → 파일:줄) ──
 const tests = new Map()
 for (const dir of ["tests/parts", "tests/screens"]) {
   for (const f of readdirSync(path.join(root, dir))
@@ -78,14 +78,14 @@ const linesOf = (f) => {
 
 /** 잰 것 하나 → { 글, 자리 } (없으면 실패를 적고 null) */
 function resolve(ref, where) {
-  if (ref.시험) {
-    const t = tests.get(`${ref.시험}\n${ref.이름}`)
+  if (ref.테스트) {
+    const t = tests.get(`${ref.테스트}\n${ref.이름}`)
     if (!t) {
-      fail(`${where} — 시험 「${ref.시험} · ${ref.이름}」이 tests/에 없음`)
+      fail(`${where} — 테스트 「${ref.테스트} · ${ref.이름}」이 tests/에 없음`)
       return null
     }
     if (!t.line) {
-      fail(`${where} — 시험 「${ref.이름}」의 줄을 ${t.file}에서 찾지 못함`)
+      fail(`${where} — 테스트 「${ref.이름}」의 줄을 ${t.file}에서 찾지 못함`)
       return null
     }
     return {
@@ -127,7 +127,7 @@ const rows = [
   ...parts().map((p) => ({
     slug: p.slug,
     label: `${p.no} ${p.name}`,
-    kind: "부품",
+    kind: "컴포넌트",
   })),
   ...screens().map((s) => ({
     slug: s.slug,
@@ -137,7 +137,8 @@ const rows = [
 ]
 const known = new Set(rows.map((r) => r.slug))
 for (const s of Object.keys(data.줄))
-  if (!known.has(s)) fail(`줄 ${s} — 부품 목차 · 견본 화면 대장에 없음`)
+  if (!known.has(s))
+    fail(`줄 ${s} — 컴포넌트 목록 · 샘플 화면 레지스트리에 없음`)
 for (const r of rows)
   if (!data.줄[r.slug]) fail(`줄 ${r.slug}(${r.label}) — 표에 없음`)
 
@@ -161,10 +162,12 @@ for (const r of rows) {
     }
     const cell = { ...base }
     if (!KINDS.includes(cell.칸)) fail(`${where} — 갈래 「${cell.칸}」`)
-    if (cell.칸 !== "검사" && !cell.까닭)
-      fail(`${where} — ${cell.칸}의 까닭이 없음`)
-    if (cell.칸 === "결정 97" && it.갈래 === "부품 품질")
-      fail(`${where} — 부품 품질 항목은 결정 97로 빼지 않음(레포 CLAUDE.md)`)
+    if (cell.칸 !== "검사" && !cell.이유)
+      fail(`${where} — ${cell.칸}의 이유가 없음`)
+    if (cell.칸 === "결정 97" && it.갈래 === "컴포넌트 품질")
+      fail(
+        `${where} — 컴포넌트 품질 항목은 결정 97로 빼지 않음(레포 CLAUDE.md)`
+      )
     const refs = [
       ...(cell.칸 === "검사" ? (it.공통?.[r.kind] ?? []) : []),
       ...(cell.재는 ?? []),
@@ -174,20 +177,20 @@ for (const r of rows) {
       fail(`${where} — 검사인데 잰 것이 없음`)
     if (it.사람 && cell.칸 === "검사" && cell.사람 === undefined)
       cell.사람 = it.사람
-    if (cell.칸 === "W2" && !cell.사람) cell.사람 = cell.까닭
+    if (cell.칸 === "W2" && !cell.사람) cell.사람 = cell.이유
     return cell
   })
   cells.set(r.slug, out)
 }
 
-// ── ④ 시험이 있는데 표가 모른다 ──
+// ── ④ 테스트가 있는데 표가 모른다 ──
 const skipped = new Set(
-  (data.빼는시험 ?? []).map((x) => `${x.항목}\n${x.쪽}\n${x.이름}`)
+  (data.빼는테스트 ?? []).map((x) => `${x.항목}\n${x.쪽}\n${x.이름}`)
 )
-for (const x of data.빼는시험 ?? []) {
+for (const x of data.빼는테스트 ?? []) {
   if (!tests.has(`${x.쪽}\n${x.이름}`))
-    fail(`빼는 시험 「${x.쪽} · ${x.이름}」이 없음`)
-  if (!x.까닭) fail(`빼는 시험 「${x.이름}」에 까닭이 없음`)
+    fail(`빼는 테스트 「${x.쪽} · ${x.이름}」이 없음`)
+  if (!x.이유) fail(`빼는 테스트 「${x.이름}」에 이유가 없음`)
 }
 for (const t of tests.values()) {
   if (!known.has(t.slug)) continue
@@ -195,27 +198,27 @@ for (const t of tests.values()) {
     if (!re.test(t.name) || skipped.has(`${n}\n${t.slug}\n${t.name}`)) continue
     const c = cells.get(t.slug)?.[Number(n) - 1]
     const cited = (c?.재는 ?? []).some(
-      (x) => x.시험 === t.slug && x.이름 === t.name
+      (x) => x.테스트 === t.slug && x.이름 === t.name
     )
     if (!cited)
       fail(
-        `${t.slug} 항목 ${n} — 시험 「${t.name}」(${t.file}:${t.line})이 표에 없음(칸은 ${c?.칸 ?? "없음"}) — 칸에 더하거나 「빼는시험」에 까닭`
+        `${t.slug} 항목 ${n} — 테스트 「${t.name}」(${t.file}:${t.line})이 표에 없음(칸은 ${c?.칸 ?? "없음"}) — 칸에 더하거나 「빼는테스트」에 이유`
       )
   }
 }
 
 // ── ⑤ 시계 표 ──
 const clock = (data.시계 ?? []).map((c, i) => {
-  const where = `시계 ${i + 1} ${c.부품}`
-  for (const k of ["부품", "값", "재는 쪽", "근거"])
+  const where = `시계 ${i + 1} ${c.컴포넌트}`
+  for (const k of ["컴포넌트", "값", "재는 쪽", "근거"])
     if (!c[k]) fail(`${where} — ${k}가 없음`)
   const code = (c.코드 ?? []).map((x) =>
     resolve({ 단계: "코드", 파일: x.파일, 글: x.글 }, where)
   )
   const tested = (c.재는 ?? []).map((x) => resolve(x, where)).filter(Boolean)
-  if (c["재는 쪽"] === "부품" && !code.filter(Boolean).length)
-    fail(`${where} — 부품이 재는 값인데 코드 자리가 없음`)
-  if (!tested.length) fail(`${where} — 그 값을 재는 시험이 없음`)
+  if (c["재는 쪽"] === "컴포넌트" && !code.filter(Boolean).length)
+    fail(`${where} — 컴포넌트가 재는 값인데 코드 자리가 없음`)
+  if (!tested.length) fail(`${where} — 그 값을 재는 테스트가 없음`)
   return { ...c, 코드자리: code.filter(Boolean), 잰: tested }
 })
 
@@ -235,12 +238,12 @@ const count = (n) => {
 }
 const md = []
 md.push(
-  "# 브라우저 점검 표 — 부품 · 견본 화면마다 17항목",
+  "# 브라우저 점검 표 — 컴포넌트 · 샘플 화면마다 17항목",
   "",
   "- 프로젝트: `kriedombu-ui` · `/Users/clarko/Documents/외주/kriedombu-ui`",
-  `- 원본: \`${DATA}\` — 이 문서는 \`node scripts/check-checklist.mjs --write\`가 만든다(손으로 고치지 않는다). \`pnpm check:checklist\`가 표와 실물(시험 · 판정 줄 · 게이트 단계 · 부품 목차 · 견본 화면 대장)을 대조한다`,
+  `- 원본: \`${DATA}\` — 이 문서는 \`node scripts/check-checklist.mjs --write\`가 만든다(손으로 고치지 않는다). \`pnpm check:checklist\`가 표와 실물(테스트 · 판정 줄 · 게이트 단계 · 컴포넌트 목록 · 샘플 화면 레지스트리)을 대조한다`,
   ...data.원문.map((l) => `- 원문: ${l}`),
-  "- 칸: **검** = 재는 검사가 있다(파일:줄) · **없음** = 해당 없음(까닭) · **97** = 결정 97로 뺌(앱 쪽 · 까닭) · **W2** = 사람 몫 — W2 손 시험(검 · W2는 자동 몫과 사람 몫이 함께)",
+  "- 칸: **검** = 재는 검사가 있다(파일:줄) · **없음** = 해당 없음(이유) · **97** = 결정 97로 뺌(앱 쪽 · 이유) · **W2** = 사람 몫 — W2 손 테스트(검 · W2는 자동 몫과 사람 몫이 함께)",
   "- W7: 이 표의 칸에는 없다 — 「배포 뒤」 다섯 줄과 「W7 배포 전 엔진 셋으로 한 번」은 맨 아래 「더하는 것」",
   ""
 )
@@ -256,13 +259,13 @@ for (const it of items)
   )
 md.push(
   "",
-  "갈래 — 부품 품질: 모든 줄에서 재거나 까닭으로 해당 없음 · 앱 쪽: 서버 · 로그인 · 앱 흐름이라 결정 97로 뺌 · 섞임: 부품이 맡는 몫은 재고 앱 흐름 몫은 결정 97 · 사람: W2 손 시험",
+  "갈래 — 컴포넌트 품질: 모든 줄에서 재거나 이유로 해당 없음 · 앱 쪽: 서버 · 로그인 · 앱 흐름이라 결정 97로 뺌 · 섞임: 컴포넌트가 맡는 몫은 재고 앱 흐름 몫은 결정 97 · 사람: W2 손 테스트",
   "",
   "## 2. 셈",
   "",
-  `줄 ${rows.length}(부품 페이지 ${rows.filter((r) => r.kind === "부품").length} · 견본 화면 · 틀 ${rows.filter((r) => r.kind === "화면").length}) × 항목 17 = 칸 ${rows.length * 17}`,
+  `줄 ${rows.length}(컴포넌트 페이지 ${rows.filter((r) => r.kind === "컴포넌트").length} · 샘플 화면 · 템플릿 ${rows.filter((r) => r.kind === "화면").length}) × 항목 17 = 칸 ${rows.length * 17}`,
   "",
-  "| # | 검사 | 해당 없음 | 결정 97로 뺌 | W2(갈래) | 사람 몫이 있는 칸(W2 손 시험) |",
+  "| # | 검사 | 해당 없음 | 결정 97로 뺌 | W2(갈래) | 사람 몫이 있는 칸(W2 손 테스트) |",
   "| --- | --- | --- | --- | --- | --- |"
 )
 const tot = { 검사: 0, "해당 없음": 0, "결정 97": 0, W2: 0, 사람: 0 }
@@ -305,23 +308,23 @@ for (const it of items) {
     if (c.칸 === "검사" || c.칸 === "W2") by[c.칸].push([r, c])
     else {
       const m = by[c.칸]
-      m.set(c.까닭, [...(m.get(c.까닭) ?? []), r])
+      m.set(c.이유, [...(m.get(c.이유) ?? []), r])
     }
   }
   if (by.검사.length) {
     md.push("검사", "")
     for (const [r, c] of by.검사)
       md.push(
-        `- ${r.label} \`${r.slug}\`${c.까닭 ? ` — ${c.까닭}` : ""}${c.사람 && c.사람 !== it.사람 ? ` · 사람 몫: ${c.사람}` : ""}`,
+        `- ${r.label} \`${r.slug}\`${c.이유 ? ` — ${c.이유}` : ""}${c.사람 && c.사람 !== it.사람 ? ` · 사람 몫: ${c.사람}` : ""}`,
         ...c.잰.map((z) => `  - ${refText(z)}`)
       )
     md.push("")
   }
   if (by.W2.length) {
-    md.push("W2 손 시험", "")
+    md.push("W2 손 테스트", "")
     for (const [r, c] of by.W2)
       md.push(
-        `- ${r.label} \`${r.slug}\` — ${c.까닭}`,
+        `- ${r.label} \`${r.slug}\` — ${c.이유}`,
         ...c.잰.map((z) => `  - 자동 몫: ${refText(z)}`)
       )
     md.push("")
@@ -336,34 +339,34 @@ for (const it of items) {
 md.push(
   "## 5. 더하는 것 — 「로그인을 붙이면」 · 「배포 뒤」 · W7 배포 전",
   "",
-  "| 원문 | 무엇 | 칸 | 까닭 · 언제 |",
+  "| 원문 | 무엇 | 칸 | 이유 · 언제 |",
   "| --- | --- | --- | --- |"
 )
 for (const x of data.더하는것)
-  md.push(`| ${x["원문 줄"]} | ${x.무엇} | ${x.칸} | ${x.까닭} |`)
+  md.push(`| ${x["원문 줄"]} | ${x.무엇} | ${x.칸} | ${x.이유} |`)
 md.push(
   "",
-  "## 6. 빼는 시험 — 항목 낱말이 들었지만 그 항목을 재는 시험이 아닌 것",
+  "## 6. 빼는 테스트 — 항목 낱말이 들었지만 그 항목을 재는 테스트가 아닌 것",
   "",
-  "| 항목 | 쪽 | 시험 | 까닭 |",
+  "| 항목 | 쪽 | 테스트 | 이유 |",
   "| --- | --- | --- | --- |"
 )
-for (const x of data.빼는시험 ?? []) {
+for (const x of data.빼는테스트 ?? []) {
   const t = tests.get(`${x.쪽}\n${x.이름}`)
   md.push(
-    `| ${x.항목} | \`${x.쪽}\` | 「${x.이름}」 \`${t ? `${t.file}:${t.line}` : "?"}\` | ${x.까닭} |`
+    `| ${x.항목} | \`${x.쪽}\` | 「${x.이름}」 \`${t ? `${t.file}:${t.line}` : "?"}\` | ${x.이유} |`
   )
 }
 md.push("")
 
 const cmd = []
 cmd.push(
-  "# 시계 표 — 시계를 쓰는 부품(W1-첫일 :30 여쭐 것 8)",
+  "# 시계 표 — 시계를 쓰는 컴포넌트(W1-첫일 :30 여쭐 것 8)",
   "",
   "- 프로젝트: `kriedombu-ui` · `/Users/clarko/Documents/외주/kriedombu-ui`",
-  `- 원본: \`${DATA}\`의 「시계」 — \`node scripts/check-checklist.mjs --write\`가 만든다. \`pnpm check:checklist\`가 코드의 값 · 잰 시험이 있는지 본다`,
-  "- 원문: 수주-워크플로 :95 「시간 규칙의 계산 시점(조회 때 · 하루 시작 작업)을 정한다」 · W1-첫일 :30 「시계를 쓰는 부품 표로 정한다 … 남은 날 · 안내 띠의 시각은 앱이 준다. 하루 시작 작업은 둘 것이 없다고 적는다」",
-  "- 맞춘 곳: `docs/판정-표.json` 갈래 「시간」(127줄) · `docs/명세/05-정한-것.md` 「부품 동작 판정 표」의 「시간 줄을 재는 시계」 줄",
+  `- 원본: \`${DATA}\`의 「시계」 — \`node scripts/check-checklist.mjs --write\`가 만든다. \`pnpm check:checklist\`가 코드의 값 · 잰 테스트가 있는지 본다`,
+  "- 원문: 수주-워크플로 :95 「시간 규칙의 계산 시점(조회 때 · 하루 시작 작업)을 정한다」 · W1-첫일 :30 「시계를 쓰는 컴포넌트 표로 정한다 … 남은 날 · 안내 밴드의 시각은 앱이 준다. 하루 시작 작업은 둘 것이 없다고 적는다」",
+  "- 맞춘 곳: `docs/판정-표.json` 갈래 「시간」(127줄) · `docs/명세/05-정한-것.md` 「컴포넌트 동작 판정 표」의 「시간 줄을 재는 시계」 줄",
   "",
   "## 계산 시점",
   "",
@@ -371,12 +374,12 @@ cmd.push(
   "",
   "## 표",
   "",
-  "| # | 부품 | 값 | 재는 쪽 | 시계 | 근거 명세 | 코드 | 재는 시험 |",
+  "| # | 컴포넌트 | 값 | 재는 쪽 | 시계 | 근거 명세 | 코드 | 재는 테스트 |",
   "| --- | --- | --- | --- | --- | --- | --- | --- |"
 )
 clock.forEach((c, i) =>
   cmd.push(
-    `| ${i + 1} | ${c.부품} | ${c.값} | ${c["재는 쪽"]} | ${c.시계 ?? ""} | ${c.근거} | ${c.코드자리.map((z) => `\`${z.자리}\``).join(" · ") || "—"} | ${c.잰.map(refText).join("<br>")} |`
+    `| ${i + 1} | ${c.컴포넌트} | ${c.값} | ${c["재는 쪽"]} | ${c.시계 ?? ""} | ${c.근거} | ${c.코드자리.map((z) => `\`${z.자리}\``).join(" · ") || "—"} | ${c.잰.map(refText).join("<br>")} |`
   )
 )
 cmd.push("")

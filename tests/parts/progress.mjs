@@ -1,4 +1,4 @@
-// 72 NavProgress · ProgressBar · BusyNote — 명세 50의 시험 줄 · UC-72
+// 72 NavProgress · ProgressBar · BusyNote — 명세 50의 테스트 줄 · UC-72
 import { axe } from "../axe.mjs"
 import { WAIT_MS, busyBeside } from "../lib.mjs"
 import { focusIsHeld } from "../overlay-lib.mjs"
@@ -43,7 +43,7 @@ const log = (t) => t.page.evaluate(() => window.__log)
 const barIs = (t, state) =>
   t.page.locator(BAR).waitFor({ state, timeout: WAIT_MS })
 const said = (t) => t.page.evaluate(() => window.__said)
-// 역할 · 값은 막대(Track)에 — 이름표가 역할 밖 글로 읽히게(결정 174 C7). 뿌리에는 역할이 없다
+// 역할 · 값은 막대(Track)에 — 라벨이 역할 밖 글로 읽히게(결정 174 C7). 루트에는 역할이 없다
 const bar = (t, id) =>
   t.$(`@${id}`).evaluate((root) => {
     const el = root.querySelector('[role="progressbar"]')
@@ -60,7 +60,7 @@ export default [
     slug: "progress",
     tests: {
       "0.1초 이동 — 막대 0번 · 읽기 0번": async (t) => {
-        // 견본의 0.06초 이동 · 막대의 150ms 지연(setTimeout) — 쥔 시계로. 실제 시간이면 주 스레드가 0.15초 넘게 막힐 때 두 타이머가 한꺼번에 돌아 막대가 잠깐 뜬다
+        // 데모의 0.06초 이동 · 막대의 150ms 지연(setTimeout) — 쥔 시계로. 실제 시간이면 주 스레드가 0.15초 넘게 막힐 때 두 타이머가 한꺼번에 돌아 막대가 잠깐 뜬다
         await t.openHeld()
         await watch(t)
         await t.$("@fast").click()
@@ -74,7 +74,7 @@ export default [
       },
       "3초 이동 — 150ms 뒤 보이고 주소가 바뀌면 바로 사라짐 · 한 번 읽힘":
         async (t) => {
-          // 막대의 150ms 지연 · 견본의 3초 이동(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 읽기가 3초를 넘겨 막대가 먼저 사라진다
+          // 막대의 150ms 지연 · 데모의 3초 이동(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 읽기가 3초를 넘겨 막대가 먼저 사라진다
           await t.openHeld({ theme: "web" })
           await watch(t)
           await t.$("@slow").click()
@@ -298,8 +298,8 @@ export default [
       "뒤로 가기 — 막대를 그린 전환 그리기가 끊긴 뒤(주입) · 막대가 남지 않음":
         async (t) => {
           // 결정 154: 주소가 바뀐 전환 그리기가 「옮겨졌다」(그리는 중 setState)로 go를 지운 뒤 커밋 전에 뒤로 가기에 끊기면, useState는 그 버려진 값
-          // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(뿌리 예약 0 · 15초 거둠까지 막대 — 스팀덱 리눅스 firefox 30벌 중 2-6). 그 순서를 주입한다:
-          // 견본 화면이 go=slow를 읽을 때(URLSearchParams.toString — 화면은 막대보다 먼저 그림) 뒤로 가기를 부르고 popstate가 줄에 서도록 50ms 붙잡은 뒤
+          // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(루트 예약 0 · 15초 거둠까지 막대 — 스팀덱 리눅스 firefox 30벌 중 2-6). 그 순서를 주입한다:
+          // 샘플 화면이 go=slow를 읽을 때(URLSearchParams.toString — 화면은 막대보다 먼저 그림) 뒤로 가기를 부르고 popstate가 줄에 서도록 50ms 붙잡은 뒤
           // 시계(performance.now — React 스케줄러가 양보를 잼)를 멈춰 막대(NavProgress)까지 양보 없이 그리고, 그 뒤 토스트 자리(Region의 placement.startsWith)에서
           // 시계를 풀어 양보 → 줄에 선 popstate가 그 그리기를 끊는다. 옛 꼴(useState) chromium 4/4 빨강 · 새 꼴(useRenderState) 5/5 초록(2026-12-06)
           await t.page.addInitScript(() => {
@@ -342,7 +342,7 @@ export default [
           await t.open()
           await watch(t)
           await t.$("@slow").click()
-          // 주입이 두 자리를 다 지났다 — 견본 화면 · 토스트 자리가 바뀌어 주입이 조용히 빠지면 빨강
+          // 주입이 두 자리를 다 지났다 — 샘플 화면 · 토스트 자리가 바뀌어 주입이 조용히 빠지면 빨강
           await t.page.waitForFunction(() => window.__inj.length === 2, null, {
             timeout: WAIT_MS,
           })
@@ -375,7 +375,7 @@ export default [
         t.eq([await log(t), await said(t)], [[], []], "0번")
       },
       "useNavBusy — 같은 막대가 보였다 사라짐": async (t) => {
-        // 막대의 150ms 지연 · 견본의 0.9초 바쁨(setTimeout) — 쥔 시계로
+        // 막대의 150ms 지연 · 데모의 0.9초 바쁨(setTimeout) — 쥔 시계로
         await t.openHeld()
         await watch(t)
         await t.$("@list").click()
@@ -410,8 +410,8 @@ export default [
         )
         t.near(l[1][1], 15000, 300, "15초")
       },
-      "막대가 도는 동안 창을 열고 닫음 — 초점을 빼앗지 않음": async (t) => {
-        // 막대의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.4초 쉼은 늦은 타이머에 막대가 아직 없었다). 창의 초점 옮김(rAF)도 쥔 시계 안
+      "막대가 도는 동안 창을 열고 닫음 — 포커스를 빼앗지 않음": async (t) => {
+        // 막대의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.4초 쉼은 늦은 타이머에 막대가 아직 없었다). 창의 포커스 옮김(rAF)도 쥔 시계 안
         await t.openHeld()
         await t.$("@never").click()
         await t.tick(400)
@@ -424,13 +424,13 @@ export default [
           await t.page.evaluate(() =>
             Boolean(document.activeElement.closest('[data-slot="popover"]'))
           ),
-          "초점은 창"
+          "포커스는 창"
         )
         await t.page.keyboard.press("Escape")
         await t.tick(300)
-        await focusIsHeld(t, "pop", "연 단추로")
+        await focusIsHeld(t, "pop", "연 버튼으로")
       },
-      "움직임 줄이기 — 온 폭 · 흐림 0.6 · 멈춤": Object.assign(
+      "동작 줄이기 — 온 너비 · 흐림 0.6 · 멈춤": Object.assign(
         async (t) => {
           await t.open()
           await t.$("@never").click()
@@ -446,7 +446,7 @@ export default [
               ]
             }),
             ["none", "0.6", true],
-            "이동 막대"
+            "내비게이션 진행 바"
           )
           t.eq(
             await t.css(
@@ -459,61 +459,60 @@ export default [
         },
         { context: { reducedMotion: "reduce" } }
       ),
-      "진행 막대 — 역할 · 이름 · 값 · 퍼센트 · 앱의 값 글 · 자른 값": async (
-        t
-      ) => {
-        await t.open({ theme: "web" })
-        for (const v of [0, 1, 60, 99, 100])
+      "진행 막대 — 역할 · 이름 · 값 · 퍼센트 · 앱의 값 텍스트 · 자른 값":
+        async (t) => {
+          await t.open({ theme: "web" })
+          for (const v of [0, 1, 60, 99, 100])
+            t.eq(
+              await bar(t, `v-${v}`),
+              {
+                role: "progressbar",
+                now: String(v),
+                text: `${v}%`,
+                name: "송장.pdf 업로드 중",
+              },
+              `${v}`
+            )
           t.eq(
-            await bar(t, `v-${v}`),
+            await bar(t, "text"),
             {
               role: "progressbar",
-              now: String(v),
-              text: `${v}%`,
-              name: "송장.pdf 올리는 중",
+              now: "3",
+              text: "3 / 8개",
+              name: "명세서.xlsx 업로드 중",
             },
-            `${v}`
+            "앱의 글"
           )
-        t.eq(
-          await bar(t, "text"),
-          {
-            role: "progressbar",
-            now: "3",
-            text: "3 / 8개",
-            name: "명세서.xlsx 올리는 중",
-          },
-          "앱의 글"
-        )
-        for (const [id, now, text] of [
-          ["over", "100", "100%"],
-          ["minus", "0", "0%"],
-        ]) {
-          const b = await bar(t, id)
-          t.eq([b.now, b.text], [now, text], id)
-        }
-        const f = '[data-testid="v-60"] .kui-progress-fill'
-        t.eq(
-          await t.css(f, "background-color"),
-          await t.token("@v-60", "action"),
-          "채움"
-        )
-        t.eq(
-          (await t.rect('[data-testid="v-60"] .kui-progress-track')).h,
-          8,
-          "높이 8"
-        )
-        t.eq(
-          (await t.rect('[data-testid="row"] .kui-progress-track')).h,
-          4,
-          "줄 안 4"
-        )
-        t.near(
-          (await t.rect(f)).w,
-          (await t.rect('[data-testid="v-60"] .kui-progress-track')).w * 0.6,
-          1,
-          "60%"
-        )
-      },
+          for (const [id, now, text] of [
+            ["over", "100", "100%"],
+            ["minus", "0", "0%"],
+          ]) {
+            const b = await bar(t, id)
+            t.eq([b.now, b.text], [now, text], id)
+          }
+          const f = '[data-testid="v-60"] .kui-progress-fill'
+          t.eq(
+            await t.css(f, "background-color"),
+            await t.token("@v-60", "action"),
+            "채움"
+          )
+          t.eq(
+            (await t.rect('[data-testid="v-60"] .kui-progress-track')).h,
+            8,
+            "높이 8"
+          )
+          t.eq(
+            (await t.rect('[data-testid="row"] .kui-progress-track')).h,
+            4,
+            "줄 안 4"
+          )
+          t.near(
+            (await t.rect(f)).w,
+            (await t.rect('[data-testid="v-60"] .kui-progress-track')).w * 0.6,
+            1,
+            "60%"
+          )
+        },
       "정해지지 않음 — 흐르고 값 속성이 없음": async (t) => {
         await t.open()
         const b = await bar(t, "unknown")
@@ -531,10 +530,10 @@ export default [
             .locator('[data-testid="unknown"] .kui-progress-value')
             .count(),
           0,
-          "값 글 없음"
+          "값 텍스트 없음"
         )
       },
-      "이름 감춤 — 안 보이되 읽힘 · 초점 없음": async (t) => {
+      "이름 감춤 — 안 보이되 읽힘 · 포커스 없음": async (t) => {
         await t.open()
         t.eq((await bar(t, "hidden")).name, "숨은 이름", "이름")
         t.ok(
@@ -549,75 +548,70 @@ export default [
           "Tab"
         )
       },
-      "BusyNote — 글 · 도는 표시 16 · 단계가 바뀔 때만 읽힘 · 시간은 장식":
-        async (t) => {
-          await t.open({ theme: "web" })
-          const s = '[data-testid="busy"]'
-          t.ok(
-            /2단계 가운데 1단계 · \d+초 지남/.test(await t.$(s).innerText()),
-            "글"
+      "BusyNote — 글 · 스피너 16 · 단계가 바뀔 때만 읽힘 · 시간은 장식": async (
+        t
+      ) => {
+        await t.open({ theme: "web" })
+        const s = '[data-testid="busy"]'
+        t.ok(/2단계 중 1단계 · \d+초 지남/.test(await t.$(s).innerText()), "글")
+        t.eq(
+          await t.page.locator(`${s} [role="status"]`).count(),
+          1,
+          "status 하나"
+        )
+        t.eq(
+          await t.$(`${s} .kui-busy-note-time`).getAttribute("aria-hidden"),
+          "true",
+          "시간은 장식"
+        )
+        const dot = await t.rect(`${s} .kui-busy-dot`)
+        t.eq([dot.w, dot.h], [16, 16], "스피너")
+        t.eq(
+          await t.css(`${s} .kui-busy-note-title`, "font-size"),
+          "14px",
+          "--b"
+        )
+        t.eq(
+          await t.css(`${s} .kui-busy-note-note`, "font-size"),
+          "12px",
+          "--x"
+        )
+        t.eq(
+          await t.css(`${s} .kui-busy-note-note`, "color"),
+          await t.token(s, "muted"),
+          "보조 글"
+        )
+        // 읽히는 글(장식 밖)의 바뀜만 센다
+        await t.page.evaluate(() => {
+          window.__read = 0
+          new MutationObserver((m) => {
+            for (const x of m)
+              if (!x.target.parentElement?.closest('[aria-hidden="true"]'))
+                window.__read++
+          }).observe(
+            document.querySelector('[data-testid="busy"] [role="status"]'),
+            { subtree: true, childList: true, characterData: true }
           )
-          t.eq(
-            await t.page.locator(`${s} [role="status"]`).count(),
-            1,
-            "status 하나"
-          )
-          t.eq(
-            await t.$(`${s} .kui-busy-note-time`).getAttribute("aria-hidden"),
-            "true",
-            "시간은 장식"
-          )
-          const dot = await t.rect(`${s} .kui-busy-dot`)
-          t.eq([dot.w, dot.h], [16, 16], "도는 표시")
-          t.eq(
-            await t.css(`${s} .kui-busy-note-title`, "font-size"),
-            "14px",
-            "--b"
-          )
-          t.eq(
-            await t.css(`${s} .kui-busy-note-note`, "font-size"),
-            "12px",
-            "--x"
-          )
-          t.eq(
-            await t.css(`${s} .kui-busy-note-note`, "color"),
-            await t.token(s, "muted"),
-            "보조 글"
-          )
-          // 읽히는 글(장식 밖)의 바뀜만 센다
-          await t.page.evaluate(() => {
-            window.__read = 0
-            new MutationObserver((m) => {
-              for (const x of m)
-                if (!x.target.parentElement?.closest('[aria-hidden="true"]'))
-                  window.__read++
-            }).observe(
-              document.querySelector('[data-testid="busy"] [role="status"]'),
-              { subtree: true, childList: true, characterData: true }
-            )
-          })
-          await t.wait(3300)
-          t.eq(await t.page.evaluate(() => window.__read), 0, "초마다 안 읽힘")
-          await t.$("@next-step").click()
-          await t.wait(100)
-          t.eq(
-            await t.page.evaluate(() => window.__read),
-            1,
-            "단계가 바뀌면 한 번"
-          )
-          t.ok(
-            !/Loading/.test(await t.$(s).ariaSnapshot()),
-            "영어 Loading 없음"
-          )
-        },
-      "중단 단추 — spinnerPlacement end면 「중단하는 중」 뒤에 도는 표시(W2 D2 1)":
+        })
+        await t.wait(3300)
+        t.eq(await t.page.evaluate(() => window.__read), 0, "초마다 안 읽힘")
+        await t.$("@next-step").click()
+        await t.wait(100)
+        t.eq(
+          await t.page.evaluate(() => window.__read),
+          1,
+          "단계가 바뀌면 한 번"
+        )
+        t.ok(!/Loading/.test(await t.$(s).ariaSnapshot()), "영어 Loading 없음")
+      },
+      "중단 버튼 — spinnerPlacement end면 「중단하는 중」 뒤에 스피너(W2 D2 1)":
         async (t) => {
           await t.open()
           const b = '[data-testid="busy-end"] button'
           await t.$(b).click()
           await busyBeside(t, b, "중단하는 중 end", "end")
         },
-      "BusyNote 중단 — 두 번 눌러도 한 번 · 중단하는 중 · 없으면 단추 없음":
+      "BusyNote 중단 — 두 번 눌러도 한 번 · 중단하는 중 · 없으면 버튼 없음":
         async (t) => {
           await t.open()
           const b = t.$('[data-testid="busy"] button')
@@ -628,7 +622,7 @@ export default [
           await b.click({ force: true })
           t.eq(await t.$("@aborts").textContent(), "1", "한 번")
           t.ok(/중단하는 중/.test(await b.ariaSnapshot()), "중단하는 중")
-          t.eq((await t.rect('[data-testid="busy"] button')).w, w, "폭")
+          t.eq((await t.rect('[data-testid="busy"] button')).w, w, "너비")
           await busyBeside(t, '[data-testid="busy"] button', "중단하는 중")
           t.eq(
             await t.page.locator('[data-testid="busy-only"] button').count(),
@@ -659,7 +653,7 @@ export default [
             t.eq(await axe(t.page), "", `${theme} ${mode}`)
           }
       },
-      "강제 색 — 채움이 보임": Object.assign(
+      "강제 색상 — 채움이 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()
@@ -668,7 +662,7 @@ export default [
           t.ok(
             (await t.css(".kui-nav-progress-bar", "background-color")) !==
               (await t.css(BAR, "background-color")),
-            "이동 막대"
+            "내비게이션 진행 바"
           )
           t.ok(
             (await t.css(

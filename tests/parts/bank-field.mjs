@@ -1,4 +1,4 @@
-// 22 BankField — 명세 22의 시험 줄과 유즈케이스 UC-22
+// 22 BankField — 명세 22의 테스트 줄과 유즈케이스 UC-22
 import { K } from "../lib.mjs"
 import { DENSITIES } from "../input-tools.mjs"
 
@@ -27,12 +27,12 @@ const text = (t, id) => t.$(`@${id}`).textContent()
 export default {
   slug: "bank-field",
   tests: {
-    "UC-22-01 고르지 않고 내면 초점이 펼침 단추 · 오류 글은 은행 쪽": async (
+    "UC-22-01 고르지 않고 내면 포커스가 펼침 버튼 · 오류 글은 은행 쪽": async (
       t
     ) => {
       await t.open()
       await t.$("@submit").click()
-      await until(t, () => active(trig(t, "bank")), true, "초점 — 펼침 단추")
+      await until(t, () => active(trig(t, "bank")), true, "포커스 — 펼침 버튼")
       t.eq(
         await t
           .$('[data-testid="bank"] .kui-select')
@@ -48,17 +48,22 @@ export default {
       )
       t.eq(await text(t, "sent"), "", "보내지 않음")
     },
-    "UC-22-02 기타 → 이름 칸이 아래로(초점은 그대로 · 사이 --k) · 빈 이름이면 이름 칸에 초점 · 보내면 두 칸":
+    "UC-22-02 기타 → 이름 칸이 아래로(포커스는 그대로 · 사이 --k) · 빈 이름이면 이름 칸에 포커스 · 보내면 두 칸":
       async (t) => {
         await t.open()
         t.eq(await nameBox(t, "bank").count(), 0, "처음엔 없음")
         await pick(t, "bank", "기타(직접 입력)")
         await until(t, () => nameBox(t, "bank").count(), 1, "열림")
-        await until(t, () => active(trig(t, "bank")), true, "초점은 펼침 단추")
+        await until(
+          t,
+          () => active(trig(t, "bank")),
+          true,
+          "포커스는 펼침 버튼"
+        )
         const s = await t.rect('[data-testid="bank"] .kui-select')
         const f = await t.rect('[data-testid="bank"] [data-slot="field"]')
         t.eq(f.y - s.bottom, K.compact, "사이 --k(촘촘)")
-        t.eq(s.w, f.w, "같은 폭")
+        t.eq(s.w, f.w, "같은 너비")
         const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
         await t.page.keyboard.press(tab)
         t.ok(await active(nameBox(t, "bank")), "Tab 은행 → 이름 칸")
@@ -71,7 +76,7 @@ export default {
           "이름"
         )
         await t.$("@submit").click()
-        await until(t, () => active(nameBox(t, "bank")), true, "이름 칸 초점")
+        await until(t, () => active(nameBox(t, "bank")), true, "이름 칸 포커스")
         t.eq(
           await t
             .$('[data-testid="bank"] .kui-select')
@@ -115,7 +120,7 @@ export default {
           "감춘 칸은 실리지 않음"
         )
         await pick(t, "bank", "기타(직접 입력)")
-        await until(t, () => nameBox(t, "bank").inputValue(), "신협", "되살림")
+        await until(t, () => nameBox(t, "bank").inputValue(), "신협", "복원")
       },
     "UC-22-04 목록에 없는 옛 값이 앱을 거쳐 기타로 되살아남": async (t) => {
       await t.open()
@@ -157,7 +162,7 @@ export default {
         "목록 + 기타"
       )
       t.eq(
-        // 판이 열리는 움직임(크기)과 상관없이 — 줄의 레이아웃 높이
+        // 판이 열리는 모션(크기)과 상관없이 — 줄의 레이아웃 높이
         await t.page
           .getByRole("option")
           .first()
@@ -180,7 +185,7 @@ export default {
       )
       t.eq((await trig(t, "empty").textContent()).trim(), "은행 선택", "자리글")
       t.eq((await trig(t, "picked").textContent()).trim(), "신한은행", "고름")
-      t.ok(await trig(t, "disabled").isDisabled(), "비활성 단추")
+      t.ok(await trig(t, "disabled").isDisabled(), "비활성 버튼")
       t.ok(await nameBox(t, "disabled").isDisabled(), "비활성 이름")
       t.ok(
         (await nameBox(t, "readonly").getAttribute("readonly")) !== null,

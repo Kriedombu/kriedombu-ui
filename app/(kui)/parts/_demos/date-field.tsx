@@ -32,10 +32,10 @@ const STATES = [
   ["disabled-invalid", { errorMessage: "오류 글입니다.", isDisabled: true }],
 ] as const
 
-/** 기준 날 — 그림이 날마다 바뀌지 않게 고정(부품은 시계를 보지 않는다 · 앱이 서버 시각 하나로 준다) */
+/** 기준 날 — 그림이 날마다 바뀌지 않게 고정(컴포넌트는 시계를 보지 않는다 · 앱이 서버 시각 하나로 준다) */
 const TODAY = "2026-12-07"
 
-/** 판정 G9-1 … G9-8(docs/빈틈-G-판정.md) · G19-1 … 4(docs/빈틈-G15-G27-판정.md) 꼴 사례 — 서버와 브라우저가 같은 글(런타임 ICU 없음 · 결정 121) */
+/** 판정 G9-1 … G9-8(docs/누락-기능-G-판정.md) · G19-1 … 4(docs/누락-기능-G15-G27-판정.md) 꼴 사례 — 서버와 브라우저가 같은 글(런타임 ICU 없음 · 결정 121) */
 const DATE_TEXTS = [
   { label: "숫자 꼴(기본)", value: dateText("2026-10-12") },
   {
@@ -132,7 +132,7 @@ export default function DateFieldDemo() {
             label="못 읽는 글"
             defaultValue="2026-13-99"
           />
-          <DateField data-testid="aria" aria-label="이름표 없는 날짜" />
+          <DateField data-testid="aria" aria-label="라벨 없는 날짜" />
           <div className="demo-row">
             <Button type="submit" data-testid="submit">
               제출
@@ -254,7 +254,7 @@ export default function DateFieldDemo() {
       </Section>
       <Section
         id="date-text"
-        title="날짜 글 — 꼴 넷 · 요일 · 연도 · 시각(빈틈 G9 · G19)"
+        title="날짜 글 — 꼴 넷 · 요일 · 연도 · 시각(누락 기능 G9 · G19)"
       >
         <DetailList data-testid="date-text" items={DATE_TEXTS} />
       </Section>

@@ -5,7 +5,7 @@
   "import": "import { Shell } from \"kriedombu-ui\"",
   "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
   "avoid": "어드민 왼쪽 막대는 SideNav · 드로어 안 줄은 점 표기(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
-  "description": "셸을 감싸는 칸 — 셸 막대(80 · 81)가 이 폭으로 가로 메뉴 · 서랍을 고른다(05 60·70-2 · 3)",
+  "description": "셸을 감싸는 칸 — 셸 바(80 · 81)가 이 너비로 가로 메뉴 · 드로어를 고른다(05 60·70-2 · 3)",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",
@@ -45,18 +45,18 @@
   "stories": [
     {
       "id": "shell--1",
-      "name": "대신 쓰는 틀 SiteFrame — 쓰는 법",
+      "name": "대신 쓰는 템플릿 SiteFrame — 사용법",
       "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/\" }}\n  nav={[{ href: \"/products\", label: \"상품\" }]}\n  navTitle=\"자재몰\"\n  search={{ action: \"/products\", label: \"상품 검색\" }}\n  action={{ label: \"견적 요청\", href: \"/quote\" }}\n  account={{\n    name: \"김하나\",\n    items: [\n      [{ label: \"주문 내역\", href: \"/me/orders\" }],\n      [{ label: \"로그아웃\", onPress: signOut }],\n    ],\n  }}\n  footer={{\n    groups: [{ title: \"고객 지원\", links: [{ href: \"/help\", label: \"도움말\" }] }],\n    logo: true,\n    lines: [\"상호 · 사업자 정보\"],\n  }}\n>\n  {children}\n</SiteFrame>"
     },
     {
       "id": "shell--2",
-      "name": "대신 쓰는 틀 SiteFrame — 황금 페이지 site-frame",
+      "name": "대신 쓰는 템플릿 SiteFrame — 예제 페이지 site-frame",
       "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/golden/list-page\" }}\n  nav={NAV}\n  navTitle=\"자재몰\"\n  search={{ action: \"/golden/list-page\", label: \"상품 검색\" }}\n  tools={TOOLS}\n  action={{ label: \"견적 요청\", href: \"/golden/form-page\" }}\n  account={{\n    ...ACCOUNT,\n    items: [ACCOUNT_LINKS, [{ label: \"로그아웃\", onPress: logout }]],\n  }}\n  top={{\n    label: \"사이트 안내\",\n    text: \"설 연휴(2월 16일 – 18일)에는 배송이 멈춥니다\",\n    shortText: \"설 연휴 배송 멈춤\",\n  }}\n  footer={FOOTER}\n>\n  {children}\n</SiteFrame>"
     },
     {
       "id": "shell--3",
-      "name": "대신 쓰는 틀 SiteFrame — 쓰는 법 덧토막 1",
-      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n// 머리글 자리는 데이터로만(결정 161 G1) — 위 띠 · 검색 · 주요 행동 · 계정 메뉴(링크 · 누름 묶음)\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/\" }}\n  nav={menu}\n  navTitle=\"자재몰\"\n  navWideFrom={768}\n  top={{ label: \"사이트 안내\", text: \"설 연휴에는 배송이 멈춥니다\" }}\n  search={{ action: \"/products\", label: \"상품 검색\", placeholder: \"상품 이름 · 코드\" }}\n  action={{ label: \"견적 요청\", href: \"/quote\" }}\n  account={{\n    name: user.name,\n    description: user.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: () => signOut() }],\n    ],\n  }}\n  footer={{ logo: true, lines: [\"자재몰 · 대표 김하나\"] }}\n>\n  {children}\n</SiteFrame>"
+      "name": "대신 쓰는 템플릿 SiteFrame — 사용법 추가 코드 예 1",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n// 헤더 자리는 데이터로만(결정 161 G1) — 위 밴드 · 검색 · 주요 액션 · 계정 메뉴(링크 · 누름 묶음)\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/\" }}\n  nav={menu}\n  navTitle=\"자재몰\"\n  navWideFrom={768}\n  top={{ label: \"사이트 안내\", text: \"설 연휴에는 배송이 멈춥니다\" }}\n  search={{ action: \"/products\", label: \"상품 검색\", placeholder: \"상품 이름 · 코드\" }}\n  action={{ label: \"견적 요청\", href: \"/quote\" }}\n  account={{\n    name: user.name,\n    description: user.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: () => signOut() }],\n    ],\n  }}\n  footer={{ logo: true, lines: [\"자재몰 · 대표 김하나\"] }}\n>\n  {children}\n</SiteFrame>"
     }
   ]
 }

@@ -38,7 +38,7 @@ function Panel({ id }: { id: string }) {
 }
 
 export default function SplitPaneDemo() {
-  // 앱이 기억한 폭 — 견본은 주소의 ratio로 흉내 낸다
+  // 앱이 기억한 너비 — 데모는 주소의 ratio로 흉내 낸다
   const remembered = Number(useSearchParams().get("ratio")) || undefined
   const [saved, setSaved] = useState<number | null>(null)
   const [narrow, setNarrow] = useState(false)
@@ -65,7 +65,7 @@ export default function SplitPaneDemo() {
           {saved === null ? "없음" : saved.toFixed(4)}
         </TestOut>
       </Section>
-      <Section id="controlled" title="조절됨(ratio)">
+      <Section id="controlled" title="제어됨(ratio)">
         <div style={{ height: 240, width: "min(1000px, 100%)" }}>
           <SplitPane
             data-testid="controlled"

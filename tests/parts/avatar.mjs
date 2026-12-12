@@ -1,4 +1,4 @@
-// 88 Avatar · Person — 명세 60의 시험 줄 · UC-88 · 05 60-12
+// 88 Avatar · Person — 명세 60의 테스트 줄 · UC-88 · 05 60-12
 import { axe } from "../axe.mjs"
 
 const face = (t, id) =>
@@ -21,7 +21,7 @@ const face = (t, id) =>
 export default {
   slug: "avatar",
   tests: {
-    "첫 글자 · 40 × 40 · 모서리 8(동그라미 아님) · --accent-soft 바탕 · 글 --x 500":
+    "첫 글자 · 40 × 40 · radius 8(동그라미 아님) · --accent-soft 바탕 · 글 --x 500":
       async (t) => {
         for (const [d, x] of [
           ["compact", "12px"],
@@ -90,7 +90,7 @@ export default {
       t.eq(
         await t.page.locator('[data-slot="avatar"][tabindex]').count(),
         0,
-        "초점 없음"
+        "포커스 없음"
       )
       await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()
@@ -105,12 +105,12 @@ export default {
         "줄바꿈"
       )
     },
-    "서버 첫 그림은 첫 글자(하이드레이션 경고 0)": async (t) => {
+    "서버 첫 렌더는 첫 글자(하이드레이션 경고 0)": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/avatar`)
       t.ok((await res.text()).includes(">김<"), "서버 첫 글자")
       await t.open()
     },
-    "강제 색 — 테두리로 칸이 보임": Object.assign(
+    "강제 색상 — 테두리로 칸이 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

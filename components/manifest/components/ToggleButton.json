@@ -5,7 +5,7 @@
   "import": "import { ToggleButton } from \"kriedombu-ui\"",
   "summary": "굵게 · 기울임처럼 그 자리에서 켜고 끄는 도구",
   "avoid": "설정 켜고 끄기는 Switch · 하나 선택은 SegmentedControl · 찜은 SaveToggle",
-  "description": "켜짐과 꺼짐을 가진 단추 — 이름은 켜져도 그대로, 상태는 aria-pressed(APG)",
+  "description": "켜짐과 꺼짐을 가진 버튼 — 이름은 켜져도 그대로, 상태는 aria-pressed(APG)",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -25,7 +25,7 @@
       "tsType": {
         "name": "boolean"
       },
-      "description": "켜짐(조절됨)"
+      "description": "켜짐(제어됨)"
     },
     "defaultSelected": {
       "required": false,
@@ -101,7 +101,7 @@
   "stories": [
     {
       "id": "toggle-button--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Bold } from \"lucide-react\"\nimport { ToggleButton } from \"kriedombu-ui\"\n\n<ToggleButton isIconOnly label=\"굵게\" isSelected={bold} onChange={setBold}>\n  <Bold />\n</ToggleButton>"
     },
     {

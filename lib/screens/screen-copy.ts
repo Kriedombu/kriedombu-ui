@@ -1,4 +1,4 @@
-// 견본 화면마다의 글 — 화면(app/(sample))과 목(lib/mock)이 함께 읽는다. 합니다체 · 물결 없음
+// 샘플 화면마다의 글 — 화면(app/(sample))과 목(lib/mock)이 함께 읽는다. 합니다체 · 물결 없음
 export const screenCopy = {
   products: {
     title: "포장 자재",
@@ -571,15 +571,15 @@ export const screenCopy = {
     login: "로그인",
     terms: "이용약관",
     privacy: "개인정보처리방침",
-    policyText: "견본 화면의 안내 글입니다. 실제 약관이 아닙니다.",
+    policyText: "샘플 화면의 안내 글입니다. 실제 약관이 아닙니다.",
   },
   fail: {
-    title: "오류 화면 시험",
+    title: "오류 화면 테스트",
     description:
-      "단추를 누르면 이 화면이 그리다 실패합니다. 앱의 오류 화면(error.tsx)이 대신 그려집니다.",
+      "버튼을 누르면 이 화면이 그리다 실패합니다. 앱의 오류 화면(error.tsx)이 대신 그려집니다.",
     boom: "그리다 실패하기",
-    globalBoom: "뿌리까지 실패하기",
+    globalBoom: "루트까지 실패하기",
     globalNote:
-      "뿌리 레이아웃까지 실패하면 global-error.tsx가 문서 전체를 그립니다.",
+      "루트 레이아웃까지 실패하면 global-error.tsx가 문서 전체를 그립니다.",
   },
 } as const

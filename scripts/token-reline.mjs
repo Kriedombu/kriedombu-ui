@@ -1,6 +1,6 @@
 // 자리 허용의 명세 근거 줄 번호를 조각으로 다시 맞춘다 — 05 맨 위 「사람이 정한 것」에 줄이 늘면 아래 근거 줄이 밀린다.
 // 조각이 그 줄에 그대로 있으면 두고, 없으면 같은 파일에서 조각이 있는 가장 가까운 줄로 옮긴다(조각이 어디에도 없으면 그대로 — 검사가 빨강으로 잡는다).
-// 쓰는 법: pnpm token:reline → pnpm check:token-values
+// 사용법: pnpm token:reline → pnpm check:token-values
 import { readFileSync, writeFileSync } from "node:fs"
 
 const p = "scripts/lib/token-value-sites.mjs"

@@ -144,7 +144,7 @@ export default function PanelDemo() {
       </Section>
       <Section
         id="nested"
-        title="판 안의 판 · 알림 — 스스로 평평(테두리 · 그림자 뗌 · 바탕과 여백은 그대로). 겹친 조립은 렌더 검사가 경고"
+        title="판 안의 판 · 알림 — 스스로 평평(테두리 · 그림자 뗌 · 바탕과 여백은 그대로). 겹친 컴포지션은 렌더 검사가 경고"
       >
         <Panel title="바깥 판" data-testid="outer">
           <Panel title="안쪽 판" headingLevel={4} data-testid="inner">

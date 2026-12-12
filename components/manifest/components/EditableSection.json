@@ -117,7 +117,7 @@
   "stories": [
     {
       "id": "editable-section--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { DetailList, EditableSection, Field } from \"kriedombu-ui\"\n\n<EditableSection\n  id=\"address\"\n  title=\"배송지\"\n  view={<DetailList items={address} />}\n  form={<Field label=\"주소\" name=\"address\" />}\n  onSubmit={save}\n  doneMessage=\"배송지를 저장했습니다\"\n/>"
     },
     {

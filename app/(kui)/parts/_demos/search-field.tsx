@@ -108,7 +108,7 @@ export default function SearchFieldDemo() {
         <div style={COLS}>
           <Log id="leading" label="주문 검색" />
           <Log id="inside" label="거래처 검색" layout="inside" />
-          <Log id="manual" label="단추로만 검색" isInstant={false} />
+          <Log id="manual" label="버튼으로만 검색" isInstant={false} />
         </div>
       </Section>
       <Section id="sample" title="시안 짝(스크린샷 비교 — 시안 19와 같은 너비)">
@@ -121,7 +121,7 @@ export default function SearchFieldDemo() {
           <Kinds id="kind" label="상품 검색 종류" />
           <Kinds
             id="kind-manual"
-            label="단추로만 종류 검색"
+            label="버튼으로만 종류 검색"
             isInstant={false}
           />
           <Kinds id="kind-set" label="걸린 검색어 종류" value="감귤" />
@@ -210,7 +210,7 @@ export default function SearchFieldDemo() {
         </div>
       </Section>
       <Section id="early" title="하이드레이션 전에 친 글">
-        <Log id="early" label="붙기 전 검색" />
+        <Log id="early" label="하이드레이션 전 검색" />
       </Section>
     </>
   )

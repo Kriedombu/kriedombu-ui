@@ -1,4 +1,4 @@
-// 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 시험 줄 · UC-100 · 05 60·70-34
+// 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 테스트 줄 · UC-100 · 05 60·70-34
 import { holdScripts } from "../behavior-lib.mjs"
 import { ABSENT_MS, NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
 import { gone, hydrated, settle } from "../overlay-lib.mjs"
@@ -21,10 +21,10 @@ const menuItem = async (t, trigger, label) => {
 export default {
   slug: "aria-router",
   tests: {
-    "UC-100-01 주소 있는 메뉴 항목 · 안쪽 글 링크 · 링크 단추 — 앱 이동, 문서 새로 부름 0":
+    "UC-100-01 주소 있는 메뉴 항목 · 안쪽 글 링크 · 링크 버튼 — 앱 이동, 문서 새로 부름 0":
       async (t) => {
         for (const go of [
-          (x) => menuItem(x, "menu", "표시 견본으로"),
+          (x) => menuItem(x, "menu", "표시 데모로"),
           (x) => x.$("@inner").click(),
           (x) => x.$("@button-link").click(),
         ]) {
@@ -35,10 +35,10 @@ export default {
           t.ok(await same(t), "같은 문서")
         }
       },
-    "UC-100-02 적던 글이 있으면 메뉴 항목(누름이 클릭보다 먼저) · 링크에도 떠날 때 안내 · 화면 그대로":
+    "UC-100-02 적던 글이 있으면 메뉴 항목(누름이 클릭보다 먼저) · 링크에도 이탈 확인 · 화면 그대로":
       async (t) => {
         for (const go of [
-          (x) => menuItem(x, "dirty-menu", "표시 견본으로"),
+          (x) => menuItem(x, "dirty-menu", "표시 데모로"),
           (x) => x.$("@dirty-link").click(),
         ]) {
           await start(t)
@@ -60,9 +60,9 @@ export default {
           t.ok(await same(t), "떠나기는 앱 이동")
         }
       },
-    "UC-100-10 고스트 클릭 — 누르면 사라지는 단추의 둘째 누름은 아래 단추에 닿지 않음 · 500ms 뒤 누름은 지나감 · 운영 체제가 따로 본 누름(클릭 수 1)은 사이가 0이어도 지나감 · 같은 단추 두 번은 둘 다(결정 186)":
+    "UC-100-10 고스트 클릭 — 누르면 사라지는 버튼의 둘째 누름은 아래 버튼에 닿지 않음 · 500ms 뒤 누름은 지나감 · 운영 체제가 따로 본 누름(클릭 수 1)은 사이가 0이어도 지나감 · 같은 버튼 두 번은 둘 다(결정 186)":
       async (t) => {
-        // 지킴이(components/behavior/ghost-click.ts)는 DOM 사건 단계에서 듣는다 — 견본을 바꾸지 않고 날 단추 둘을 겹쳐 놓고 잰다.
+        // 지킴이(components/behavior/ghost-click.ts)는 DOM 사건 단계에서 듣는다 — 데모를 바꾸지 않고 날 버튼 둘을 겹쳐 놓고 잰다.
         // 쥔 시계라 두 누름 사이 performance.now가 0 — 부하로 두 누름 사이가 늘어도 같은 연속 클릭으로 갈린다(옛 꼴 아래 1번)
         await t.openHeld()
         await hydrated(t, '[data-testid="menu"]')
@@ -96,12 +96,12 @@ export default {
         await press(60, 1)
         t.eq(await t.page.locator("#ghost-top").count(), 0, "첫 누름이 지움")
         await press(60, 2)
-        t.eq((await got()).under, 0, "둘째 누름은 아래 단추에 닿지 않음")
+        t.eq((await got()).under, 0, "둘째 누름은 아래 버튼에 닿지 않음")
         t.ok(
           await t.page.evaluate(
             () => document.activeElement?.id !== "ghost-under"
           ),
-          "아래 단추에 초점 없음"
+          "아래 버튼에 포커스 없음"
         )
         await t.tick(600)
         await press(60, 1)
@@ -123,11 +123,11 @@ export default {
         t.eq((await got()).under, 2, "클릭 수 1은 지나감")
         await t.tick(600)
         await t.dbl(t.page.locator("#ghost-same"))
-        t.eq((await got()).same, 2, "같은 단추 두 번은 둘 다")
+        t.eq((await got()).same, 2, "같은 버튼 두 번은 둘 다")
       },
-    "UC-100-09 떠날 때 안내 — 묻는 동안 · 「계속 입력」 뒤 이동 막대(72)가 돌지 않음 · 떠나기는 그대로 앱 이동(W2 D2 100)":
+    "UC-100-09 이탈 확인 — 묻는 동안 · 「계속 입력」 뒤 내비게이션 진행 바(72)가 돌지 않음 · 떠나기는 그대로 앱 이동(W2 D2 100)":
       async (t) => {
-        // 늦음 주입 — 메뉴 판이 닫히는 움직임을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21틀 뒤에 묻는다). 부하의 파이어폭스에서
+        // 지연 주입 — 메뉴 판이 닫히는 모션을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21템플릿 뒤에 묻는다). 부하의 파이어폭스에서
         // 메뉴가 늦게 닫혀 누른 뒤 150ms가 지나 막대가 먼저 떴다(21ms 깜박임 — 잼). 이 주입으로 그 늦음을 늘 만든다
         await t.page.addInitScript(() =>
           document.addEventListener("DOMContentLoaded", () => {
@@ -138,7 +138,7 @@ export default {
           })
         )
         for (const [how, go] of [
-          ["메뉴", (x) => menuItem(x, "dirty-menu", "표시 견본으로")],
+          ["메뉴", (x) => menuItem(x, "dirty-menu", "표시 데모로")],
           ["링크", (x) => x.$("@dirty-link").click()],
         ]) {
           await start(t)
@@ -194,7 +194,7 @@ export default {
           t.ok(await same(t), `${how} 떠나기는 앱 이동`)
         }
       },
-    "UC-100-03 링크 부품을 주지 않은 앱 — 안쪽 링크가 <a>로 문서를 새로 부름":
+    "UC-100-03 링크 컴포넌트를 주지 않은 앱 — 안쪽 링크가 <a>로 문서를 새로 부름":
       async (t) => {
         await start(t)
         await t.$("@plain").click()
@@ -249,7 +249,7 @@ export default {
     "UC-100-06 Enter는 앱 이동 · 가운데 누름 · ⌘/Ctrl 누름은 새 탭(지금 화면 그대로)":
       async (t, { ctx }) => {
         await start(t)
-        // 웹킷(Playwright)의 가운데 누름은 지금 탭을 옮겨 버린다(브라우저 흉내 — 부품 밖) — 보조 키 누름만 잰다
+        // 웹킷(Playwright)의 가운데 누름은 지금 탭을 옮겨 버린다(브라우저 흉내 — 컴포넌트 밖) — 보조 키 누름만 잰다
         const hows =
           t.engine === "webkit" ? ["modifier"] : ["middle", "modifier"]
         for (const how of hows) {
@@ -301,12 +301,12 @@ export default {
         "바깥"
       )
     },
-    "UC-100-07 · 05 60·70-34 이동 뒤 제목을 한 번 읽음 · 초점을 옮기지 않음":
+    "UC-100-07 · 05 60·70-34 이동 뒤 제목을 한 번 읽음 · 포커스를 옮기지 않음":
       async (t) => {
         await start(t)
         const live = t.page.locator('[data-slot="route-announcer"]')
         t.eq(await live.getAttribute("role"), "status", "읽는 자리")
-        t.eq((await live.textContent()).trim(), "", "첫 그림에는 읽지 않음")
+        t.eq((await live.textContent()).trim(), "", "첫 렌더에는 읽지 않음")
         await t.$("@inner").click()
         await atMark(t)
         await t.page.waitForFunction(() =>
@@ -321,22 +321,21 @@ export default {
         )
         t.ok(
           await t.page.evaluate(() => document.activeElement?.tagName !== "H1"),
-          "초점은 제목으로 옮기지 않음"
+          "포커스는 제목으로 옮기지 않음"
         )
       },
-    "UC-100-08 붙기 전에 안쪽 링크를 누름 — 브라우저가 그 주소로 감": async (
-      t
-    ) => {
-      const release = await holdScripts(
-        t,
-        "/parts/aria-router",
-        '[data-testid="inner"]'
-      )
-      await t.page.unrouteAll({ behavior: "ignoreErrors" })
-      await t.$("@inner").click({ noWaitAfter: true })
-      await atMark(t)
-      await t.page.locator("h1").filter({ hasText: "Mark" }).waitFor()
-      void release
-    },
+    "UC-100-08 하이드레이션 전에 안쪽 링크를 누름 — 브라우저가 그 주소로 감":
+      async (t) => {
+        const release = await holdScripts(
+          t,
+          "/parts/aria-router",
+          '[data-testid="inner"]'
+        )
+        await t.page.unrouteAll({ behavior: "ignoreErrors" })
+        await t.$("@inner").click({ noWaitAfter: true })
+        await atMark(t)
+        await t.page.locator("h1").filter({ hasText: "Mark" }).waitFor()
+        void release
+      },
   },
 }

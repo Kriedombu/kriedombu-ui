@@ -1,4 +1,4 @@
-// 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 시험 줄 · UC-0 · UC-39 · UC-40
+// 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 테스트 줄 · UC-0 · UC-39 · UC-40
 import { focusIsHeld, hydrated, settle } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -53,7 +53,7 @@ export default [
   {
     slug: "data-table",
     tests: {
-      "밀도마다 줄 높이 · 머리 · 칸 · 줄 메뉴 단추(UC-0-14)": async (t) => {
+      "밀도마다 줄 높이 · 머리 · 칸 · 행 메뉴 버튼(UC-0-14)": async (t) => {
         for (const [d, h, sm, fs] of [
           ["compact", 36, 28, "12px"],
           ["regular", 44, 32, "14px"],
@@ -182,19 +182,19 @@ export default [
             "OR-1123-09",
             "앱이 다시 정렬"
           )
-          t.near((await t.rect(idh)).w, wBefore, 0.5, "정렬 뒤 열 폭")
+          t.near((await t.rect(idh)).w, wBefore, 0.5, "정렬 뒤 열 너비")
         },
-      "글쇠 — 머리 칸에서 Enter로 정렬 · 줄에서 Enter는 첫 링크(UC-39-03)":
+      "키 — 머리 칸에서 Enter로 정렬 · 줄에서 Enter는 첫 링크(UC-39-03)":
         async (t) => {
           await t.open()
           await hydrated(t, '[data-testid="live"] .kui-table-grid')
-          // 머리 칸(주문번호)에 초점을 두고 → 로 금액
+          // 머리 칸(주문번호)에 포커스를 두고 → 로 금액
           await t.page.locator(`${W("live")} .kui-table-th >> nth=0`).focus()
           await t.page.keyboard.press("ArrowRight")
           const label = await t.page.evaluate(() =>
             document.activeElement?.textContent?.trim()
           )
-          t.ok(/^금액/.test(label), `머리 칸 초점 ${label}`)
+          t.ok(/^금액/.test(label), `머리 칸 포커스 ${label}`)
           t.eq(
             await t.page.evaluate(
               () => getComputedStyle(document.activeElement).outlineWidth
@@ -213,7 +213,7 @@ export default [
               ?.closest("[data-row-id]")
               ?.getAttribute("data-row-id")
           )
-          t.ok(rid, "줄에 초점")
+          t.ok(rid, "줄에 포커스")
           await t.page.keyboard.press("Enter")
           await t.page.waitForURL(new RegExp(`current=${rid}`))
           await t.page.waitForFunction(
@@ -238,7 +238,7 @@ export default [
             "첫 칸 왼쪽 2px"
           )
         },
-      "지금 줄 aria-current — 서버 첫 그림부터(자바스크립트 끔) · 줄이 처음 그려질 때부터(효과를 기다리지 않음)":
+      "지금 줄 aria-current — 서버 첫 렌더부터(자바스크립트 끔) · 줄이 처음 그려질 때부터(효과를 기다리지 않음)":
         async (t, { ctx }) => {
           const off = await ctx.browser().newContext({
             javaScriptEnabled: false,
@@ -246,7 +246,7 @@ export default [
           })
           const page = await off.newPage()
           try {
-            // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+            // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
             await page.goto(`${t.base}/parts/data-table?current=OR-1124-03`)
             const cur = (sel) =>
               page
@@ -264,7 +264,7 @@ export default [
                 '[data-testid="live"] .kui-table-item[data-row-id="OR-1124-03"]'
               ),
               ["true"],
-              "줄 목록의 지금 줄(서버)"
+              "리스트의 지금 줄(서버)"
             )
             t.eq(
               await page.locator('[data-testid="live"] [aria-current]').count(),
@@ -344,31 +344,30 @@ export default [
             t.ok(c >= 4.5, `${theme} ${mode} ${c.toFixed(2)}`)
           }
       },
-      "배지 열 폭 — 한 줄 표와 여러 줄 표의 배지 자리가 같음(UC-0-03)": async (
-        t
-      ) => {
-        await t.open()
-        const fitOne = (await t.rect(`${W("one")} .kui-table-fit`)).w
-        const fitLive = (await t.rect(`${W("live")} .kui-table-fit`)).w
-        t.eq(fitOne, fitLive, "겹쳐 둔 배지 폭")
-        t.eq((await t.rect(`${W("one")} .kui-table-fit`)).h, 0, "높이 0")
-        t.ok(
-          (await t.rect(`${W("one")} .kui-table-th >> nth=4`)).w >= fitOne,
-          "열이 배지를 품음"
-        )
-        t.eq(
-          await t.page
-            .locator(`${W("one")} .kui-table-fit`)
-            .getAttribute("aria-hidden"),
-          "true",
-          "읽히지 않음"
-        )
-      },
-      "입금 확인 연달아 — 초점이 다음 줄의 같은 단추로 · 거절은 창 안 이유 · 닫으면 단추가 사라짐(UC-39-08 · 09 · 10)":
+      "배지 열 너비 — 한 줄 표와 여러 줄 표의 배지 자리가 같음(UC-0-03)":
         async (t) => {
-          // 견본의 입금 확인 0.3초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 창이 닫힌 뒤 아래 쪽에 닿아
-          // 초점 돌려주기가 「사람이 초점을 옮김」으로 보고 비켰다(refocus.ts — 맞는 동작 · DOUBLE_GAP=600 옛 꼴 30초 멈춤).
-          // 창이 사라진 뒤에 시계를 한 틀씩 옮긴다 — 먼저 많이 옮기면 초점 돌려주기의 틀 상한(60)이 창이 있는 동안 다 지난다
+          await t.open()
+          const fitOne = (await t.rect(`${W("one")} .kui-table-fit`)).w
+          const fitLive = (await t.rect(`${W("live")} .kui-table-fit`)).w
+          t.eq(fitOne, fitLive, "겹쳐 둔 배지 너비")
+          t.eq((await t.rect(`${W("one")} .kui-table-fit`)).h, 0, "높이 0")
+          t.ok(
+            (await t.rect(`${W("one")} .kui-table-th >> nth=4`)).w >= fitOne,
+            "열이 배지를 품음"
+          )
+          t.eq(
+            await t.page
+              .locator(`${W("one")} .kui-table-fit`)
+              .getAttribute("aria-hidden"),
+            "true",
+            "읽히지 않음"
+          )
+        },
+      "입금 확인 연달아 — 포커스가 다음 줄의 같은 버튼으로 · 거절은 창 안 이유 · 닫으면 버튼이 사라짐(UC-39-08 · 09 · 10)":
+        async (t) => {
+          // 데모의 입금 확인 0.3초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 창이 닫힌 뒤 아래 쪽에 닿아
+          // 포커스 돌려주기가 「사람이 포커스를 옮김」으로 보고 비켰다(refocus.ts — 맞는 동작 · DOUBLE_GAP=600 옛 꼴 30초 멈춤).
+          // 창이 사라진 뒤에 시계를 한 템플릿씩 옮긴다 — 먼저 많이 옮기면 포커스 돌려주기의 템플릿 상한(60)이 창이 있는 동안 다 지난다
           await t.openHeld()
           await hydrated(t, '[data-pay="OR-1123-11"]')
           const label = (x) =>
@@ -385,11 +384,11 @@ export default [
             await t.dbl(dlg.getByRole("button", { name: "입금 확인" }))
             await t.tick(300)
             await dlg.waitFor({ state: "detached" })
-            await focusIsHeld(t, next, `${id} 다음 줄의 같은 단추`, label)
+            await focusIsHeld(t, next, `${id} 다음 줄의 같은 버튼`, label)
             t.eq(
               await t.page.locator(`${W("live")} [data-pay="${id}"]`).count(),
               0,
-              `${id} 단추 사라짐`
+              `${id} 버튼 사라짐`
             )
           }
           await t.page.locator(`${W("live")} [data-pay="OR-1120-02"]`).click()
@@ -412,11 +411,11 @@ export default [
               )
           )
         },
-      "서버가 더블클릭보다 빨리 답함 — 창의 확인을 두 번 눌러도 둘째 누름은 창 아래에 닿지 않음 · 초점은 다음 줄의 같은 단추로(UC-39-15 · 결정 186)":
+      "서버가 더블클릭보다 빨리 답함 — 창의 확인을 두 번 눌러도 둘째 누름은 창 아래에 닿지 않음 · 포커스는 다음 줄의 같은 버튼으로(UC-39-15 · 결정 186)":
         async (t) => {
           // 고스트 클릭: 첫 누름 → 0.3초 처리(쥔 시계) → 창이 닫힘 → 같은 자리 둘째 누름. 쥔 시계라 두 누름 사이 performance.now는 300 —
-          // 사람의 더블클릭 간격(500) 안이다. 옛 꼴: 둘째 누름이 창 아래 쪽에 닿아 초점 돌려주기가 「사람이 옮김」으로 보고 비켰다
-          // (UC-39-08 시험이 2026-12-10 부하에서 잡은 30초 멈춤과 같은 꼴 — 지킴이 components/behavior/ghost-click.ts)
+          // 사람의 더블클릭 간격(500) 안이다. 옛 꼴: 둘째 누름이 창 아래 쪽에 닿아 포커스 돌려주기가 「사람이 옮김」으로 보고 비켰다
+          // (UC-39-08 테스트가 2026-12-10 부하에서 잡은 30초 멈춤과 같은 꼴 — 지킴이 components/behavior/ghost-click.ts)
           await t.openHeld()
           await hydrated(t, '[data-pay="OR-1123-11"]')
           const label = (x) =>
@@ -427,7 +426,7 @@ export default [
           const dlg = t.page.locator('[data-slot="confirm-dialog"]')
           await dlg.waitFor()
           const ok = dlg.getByRole("button", { name: "입금 확인" })
-          // 여는 움직임이 다 끝난 자리
+          // 여는 모션이 다 끝난 자리
           await settle(t)
           const b = await ok.boundingBox()
           const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]
@@ -450,23 +449,23 @@ export default [
           await focusIsHeld(
             t,
             "OR-1124-03 입금 확인",
-            "다음 줄의 같은 단추",
+            "다음 줄의 같은 버튼",
             label
           )
           t.eq(await dlg.count(), 0, "창이 다시 열리지 않음")
         },
-      "줄 메뉴 — 이름 · 열고 첫 항목 · Esc는 ⋯로 · 꺼진 항목 · 삭제 창 뒤 본문으로(UC-40)":
+      "행 메뉴 — 이름 · 열고 첫 항목 · Esc는 ⋯로 · 꺼진 항목 · 삭제 창 뒤 본문으로(UC-40)":
         async (t) => {
           await t.open({ density: "roomy" })
           const trig = `${W("live")} [data-testid="menu-OR-1124-02"] button`
           await hydrated(t, trig)
           t.ok(
-            /button "『OR-1124-02』 줄 메뉴"/.test(
+            /button "『OR-1124-02』 행 메뉴"/.test(
               await t.page.locator(trig).ariaSnapshot()
             ),
             "이름"
           )
-          // 격자 밖에서 단추에 바로 초점을 주면 react-aria가 줄로 옮긴다 — 한 번 열고 닫아 단추에 초점을 둔다
+          // 그리드 밖에서 버튼에 바로 포커스를 주면 react-aria가 줄로 옮긴다 — 한 번 열고 닫아 버튼에 포커스를 둔다
           const menu = t.page.locator('[role="menu"]')
           await t.page.locator(trig).click()
           await at("메뉴 1", menu.waitFor())
@@ -482,10 +481,10 @@ export default [
             await menu
               .getAttribute("aria-labelledby")
               .then((id) => t.page.locator(`[id="${id}"]`).textContent()),
-            "『OR-1124-02』 줄 메뉴",
+            "『OR-1124-02』 행 메뉴",
             "메뉴 이름"
           )
-          // 들어오는 움직임(scale)이 끝난 뒤의 줄 높이 — 늦음 주입(움직임 4배 느리게)에서 46으로 잼
+          // 들어오는 모션(scale)이 끝난 뒤의 줄 높이 — 지연 주입(모션 4배 느리게)에서 46으로 잼
           await t.still('[role="menu"]')
           t.eq(await focusedText(t), "상세 보기", "첫 항목")
           t.eq(
@@ -529,7 +528,7 @@ export default [
           // 항목을 빠르게 두 번 — 첫 누름에 닫혀 한 번만(UC-40-05)
           await t.page.locator(trig).click()
           await at("메뉴 6", menu.waitFor())
-          // 시계무관: 첫 누름에 메뉴가 닫혀 둘째 누름은 닫히는 메뉴(움직임 — 쥔 시계 밖)나 그 아래에 닿는다 — onAction 수는 사이와 무관(DOUBLE_GAP=1500에서도 초록)
+          // 시계무관: 첫 누름에 메뉴가 닫혀 둘째 누름은 닫히는 메뉴(모션 — 쥔 시계 밖)나 그 아래에 닿는다 — onAction 수는 사이와 무관(DOUBLE_GAP=1500에서도 초록)
           await t.dbl(t.page.getByRole("menuitem", { name: "복제" }))
           await t.wait(400)
           t.eq(await t.$("@acts").textContent(), "2", "onAction 수")
@@ -714,7 +713,7 @@ export default [
                 .textContent.includes("OR-1124-02")
           )
           t.ok(await boxes.count(), "체크 있음")
-          // 줄 목록은 부모 400 아래(폰)만 — 600은 표 그대로(W2 판정 3-5)
+          // 리스트는 부모 400 아래(폰)만 — 600은 표 그대로(W2 판정 3-5)
           await t.$("@select-box").evaluate((e) => (e.style.width = "399px"))
           await t.wait(300)
           t.ok(
@@ -724,7 +723,7 @@ export default [
           const items = t.page.locator(
             '[data-testid="select"] .kui-table-item[data-row-id]'
           )
-          t.eq(await items.count(), 4, "줄 목록")
+          t.eq(await items.count(), 4, "리스트")
           const first = await items
             .first()
             .evaluate((li) => li.firstElementChild?.matches(".kui-choice"))
@@ -754,7 +753,7 @@ export default [
             "위에 전체 선택 줄"
           )
         },
-      "좁은 폭 — 399는 줄 목록(이름 label) · 400 · 639 · 640은 표(639는 열이 넘쳐 가로 넘김 — W2 판정 3-5) · 숨은 벌은 화면 읽기에도 없음 · 같은 id 0(UC-0-06 · UC-39-11)":
+      "좁은 너비 — 399는 리스트(이름 label) · 400 · 639 · 640은 표(639는 열이 넘쳐 가로 스크롤 — W2 판정 3-5) · 숨은 벌은 화면 읽기에도 없음 · 같은 id 0(UC-0-06 · UC-39-11)":
         async (t) => {
           await t.open()
           t.ok(
@@ -763,7 +762,9 @@ export default [
           )
           t.ok(
             await t.page
-              .locator('[data-testid="list-399"] ul[aria-label="좁은 폭 399"]')
+              .locator(
+                '[data-testid="list-399"] ul[aria-label="좁은 너비 399"]'
+              )
               .isVisible(),
             "399 목록"
           )
@@ -782,7 +783,7 @@ export default [
               e.scrollWidth > e.clientWidth + 1,
               ["auto", "scroll"].includes(getComputedStyle(e).overflowX),
             ])
-          t.eq(sc, [true, true], "639 열이 넘쳐 가로 넘김")
+          t.eq(sc, [true, true], "639 열이 넘쳐 가로 스크롤")
           const snap = await t.page
             .locator('[data-testid="list-399"]')
             .ariaSnapshot()
@@ -792,7 +793,7 @@ export default [
             '[data-testid="list-399"] .kui-table-item[data-row-id="OR-1124-03"]'
           t.ok(
             await t.page.locator(`${li} [data-slot="row-menu"]`).isVisible(),
-            "줄 메뉴 그대로"
+            "행 메뉴 그대로"
           )
           t.ok(
             await t.page.locator(`${li} .kui-table-item-bare`).isVisible(),
@@ -809,7 +810,7 @@ export default [
               )
               .getAttribute("aria-current"),
             "true",
-            "줄 목록의 지금 줄(05 30-41)"
+            "리스트의 지금 줄(05 30-41)"
           )
           t.ok(
             await t.page
@@ -832,13 +833,13 @@ export default [
             "title 속성 없음(05 30-1 — react-aria 체크의 빈 title만)"
           )
         },
-      "줄 목록 360 — 긴 이름 링크(CellLink) · 긴 글(CellText)도 제 칸 안에서 말줄임(최대 폭은 칸 폭을 넘지 않음 · 결함 F17 — 어드민 D13 /admins?state=long)":
+      "리스트 360 — 긴 이름 링크(CellLink) · 긴 글(CellText)도 제 칸 안에서 말줄임(최대 너비는 칸 너비를 넘지 않음 · 결함 F17 — 어드민 D13 /admins?state=long)":
         async (t) => {
           await t.open()
           await t.page.setViewportSize({ width: 360, height: 800 })
           const item =
             '[data-testid="list-360"] .kui-table-list .kui-table-item'
-          // 견본 거래처 · 주문번호는 짧고 값 칸(약 287)이 CellText 최대 16rem(256)보다 넓다 — 시험이 브라우저 안에서
+          // 데모 거래처 · 주문번호는 짧고 값 칸(약 287)이 CellText 최대 16rem(256)보다 넓다 — 테스트가 브라우저 안에서
           // 목록의 바깥 상자를 300으로 좁히고(값 칸 256 아래 · 어드민 223과 같은 조건) 첫 줄의 글을 60자로 바꿔 잰다(앱 코드는 그대로)
           await t.page.evaluate((sel) => {
             const li = document.querySelector(sel)
@@ -857,7 +858,7 @@ export default [
             for (const el of li.querySelectorAll(
               ".kui-truncate, .kui-cell-link"
             )) {
-              // 풍선 고리(display: contents)는 상자가 없다 — 값 칸(dd) · 제목 칸이 잣대
+              // 툴팁 고리(display: contents)는 상자가 없다 — 값 칸(dd) · 제목 칸이 잣대
               const box = el
                 .closest("dd, .kui-table-item-title")
                 .getBoundingClientRect()
@@ -881,7 +882,7 @@ export default [
           t.ok(over.dd < 256, `값 칸 ${over.dd.toFixed(1)} < 16rem — 넘칠 조건`)
           t.eq(over.bad, [], "칸을 넘는 글")
         },
-      "표 칸 — 긴 글(CellText 16rem) · 긴 이름 링크(CellLink 18rem)가 열을 늘리지 않음(F17 고침의 반대쪽 — 표 칸의 퍼센트 최대 폭은 열 폭 계산에서 빠짐)":
+      "표 칸 — 긴 글(CellText 16rem) · 긴 이름 링크(CellLink 18rem)가 열을 늘리지 않음(F17 고침의 반대쪽 — 표 칸의 퍼센트 최대 너비는 열 너비 계산에서 빠짐)":
         async (t) => {
           await t.open()
           await t.page.setViewportSize({ width: 1280, height: 800 })
@@ -894,7 +895,7 @@ export default [
             ))
               el.textContent = long
           }, table)
-          // 가로 넘김 그림자(ScrollShadow — animation-timeline: scroll())가 늘 running이라 t.still이 끝나지 않는다 — 글을 바꾼 뒤 그림 틀 수로
+          // 가로 스크롤 그림자(ScrollShadow — animation-timeline: scroll())가 늘 running이라 t.still이 끝나지 않는다 — 글을 바꾼 뒤 그림 템플릿 수로
           await t.frames(3)
           const cells = await t.page.evaluate((sel) => {
             const row = document.querySelector(`${sel} tbody tr`)
@@ -908,15 +909,15 @@ export default [
           }, table)
           t.ok(cells.length >= 2, `잰 칸 ${cells.length}`)
           for (const c of cells) {
-            t.ok(c.el <= 288.5, `${c.name} 폭 ${c.el.toFixed(1)} ≤ 최대`)
-            // 칸 = 글 + 칸 안쪽 여백(양쪽 합 32 이하) — 넘으면 열이 글 전체 폭으로 늘어난 것
+            t.ok(c.el <= 288.5, `${c.name} 너비 ${c.el.toFixed(1)} ≤ 최대`)
+            // 칸 = 글 + 칸 안쪽 여백(양쪽 합 32 이하) — 넘으면 열이 글 전체 너비로 늘어난 것
             t.ok(
               c.cell - c.el <= 32.5,
               `${c.name} 칸 ${c.cell.toFixed(1)} − 글 ${c.el.toFixed(1)} ≤ 32`
             )
           }
         },
-      "줄 메뉴 — 360에서 60자 항목도 화면 안 · 줄 목록 안 크기 같음(UC-40-07)":
+      "행 메뉴 — 360에서 60자 항목도 화면 안 · 리스트 안 크기 같음(UC-40-07)":
         Object.assign(
           async (t) => {
             // 웹킷은 react-aria 판 자리 잡기의 ResizeObserver 경고를 오류로 낸다 — 그것만 거르고 나머지 오류는 여기서 잰다
@@ -940,7 +941,7 @@ export default [
               '[data-testid="list-360"] .kui-table-item[data-row-id="OR-1124-03"] [data-slot="row-menu"] button'
             await hydrated(t, trig)
             const r = await t.rect(trig)
-            t.eq([Math.round(r.w), Math.round(r.h)], [28, 28], "줄 목록 안 28")
+            t.eq([Math.round(r.w), Math.round(r.h)], [28, 28], "리스트 안 28")
             await t.page.locator(trig).scrollIntoViewIfNeeded()
             await t.page.locator(trig).click()
             await t.page.locator('[role="menu"]').waitFor()
@@ -952,7 +953,7 @@ export default [
           },
           { allowErrors: true }
         ),
-      "줄 목록 정렬 메뉴 — 고르면 링크로 replace(05 30-40)": async (t) => {
+      "리스트 정렬 메뉴 — 고르면 링크로 replace(05 30-40)": async (t) => {
         await t.open()
         const b = '[data-testid="list-399"] [data-slot="sort-menu"]'
         await hydrated(t, b)
@@ -962,7 +963,7 @@ export default [
           .click()
         await t.page.waitForURL(/sort=id&dir=ascending/)
       },
-      "가로 넘김 — 넘치면 바램 24 · 안 넘치면 없음 · 고정 열은 639에서만 붙고 밑 칸이 비치지 않음(UC-0-07 · 08 · UC-39-12)":
+      "가로 스크롤 — 넘치면 바램 24 · 안 넘치면 없음 · 고정 열은 639에서만 붙고 밑 칸이 비치지 않음(UC-0-07 · 08 · UC-39-12)":
         async (t) => {
           await t.open()
           const mask = (id) =>
@@ -974,7 +975,7 @@ export default [
                   getComputedStyle(e).webkitMaskImage
               )
           await t.wait(300)
-          // 넘치지 않으면 바램 폭이 0(스크롤 타임라인이 쉬어 칠이 다 불투명) — 마스크 글에 24px가 있는지로 잰다
+          // 넘치지 않으면 바램 너비가 0(스크롤 타임라인이 쉬어 칠이 다 불투명) — 마스크 글에 24px가 있는지로 잰다
           t.ok(
             /24px/.test(await mask("scroll-700")),
             `700 바램 ${await mask("scroll-700")}`
@@ -982,7 +983,7 @@ export default [
           t.ok(!/24px/.test(await mask("scroll-900")), "900 바램 없음")
           t.ok(
             (await t.rect(`${W("scroll-700")} [role="grid"]`)).w >= 760,
-            "최소 폭 760"
+            "최소 너비 760"
           )
           const pin = `${W("pin-639")} .kui-table-td[data-pinned] >> nth=0`
           t.eq(
@@ -1010,11 +1011,11 @@ export default [
               .locator(menu)
               .evaluate((e) => getComputedStyle(e).position),
             "sticky",
-            "줄 메뉴 열도 붙음"
+            "행 메뉴 열도 붙음"
           )
           const pr = await t.rect(pin)
           const mr = await t.rect(menu)
-          t.near(pr.right, mr.x, 1, "고정 열이 줄 메뉴 바로 왼쪽")
+          t.near(pr.right, mr.x, 1, "고정 열이 행 메뉴 바로 왼쪽")
           t.eq(
             await t.page
               .locator(`${W("pin-700")} .kui-table-td[data-pinned] >> nth=0`)
@@ -1054,7 +1055,7 @@ export default [
       },
       "자바스크립트 끔 — 줄 · 링크 · 정렬 링크가 있고 정렬이 링크로 됨(05 30-7)":
         noJs(async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/data-table`, { waitUntil: "load" })
           t.eq(
             await t.page.locator(`${W("server")} [data-row-id]`).count(),
@@ -1092,7 +1093,7 @@ export default [
               .textContent === "id:ascending"
         )
       },
-      "잘린 이름은 풍선(title 아님) — 잘리지 않으면 없음(UC-0-02)": async (
+      "잘린 이름은 툴팁(title 아님) — 잘리지 않으면 없음(UC-0-02)": async (
         t
       ) => {
         await t.open()
@@ -1103,7 +1104,7 @@ export default [
           (await t.page.locator('[role="tooltip"]').textContent()).startsWith(
             "온누리"
           ),
-          "풍선 글"
+          "툴팁 글"
         )
         await t.page.mouse.move(0, 0)
         await t.wait(300)
@@ -1114,7 +1115,7 @@ export default [
         t.eq(
           await t.page.locator('[role="tooltip"]').count(),
           0,
-          "잘리지 않으면 풍선 없음"
+          "잘리지 않으면 툴팁 없음"
         )
       },
       "판 안 flush — 바깥 테두리 없음 · 위아래 선만": async (t) => {
@@ -1123,7 +1124,7 @@ export default [
         t.eq(await cellCss(t, box, "borderLeftWidth"), "0px", "좌")
         t.eq(await cellCss(t, box, "borderTopWidth"), "1px", "위")
       },
-      "인쇄 — 줄 메뉴 열 · 고정 열 · 칸 끝 링크 감춤, 이름 링크는 글, 넘침 풀림(UC-0-12)":
+      "인쇄 — 행 메뉴 열 · 고정 열 · 칸 끝 링크 감춤, 이름 링크는 글, 넘침 풀림(UC-0-12)":
         async (t) => {
           await t.open()
           await t.page.emulateMedia({ media: "print" })
@@ -1132,7 +1133,7 @@ export default [
               .locator(`${W("live")} .kui-table-th.kui-table-menu`)
               .evaluate((e) => getComputedStyle(e).display),
             "none",
-            "줄 메뉴 열"
+            "행 메뉴 열"
           )
           t.eq(
             await t.page
@@ -1167,9 +1168,9 @@ export default [
           )
           t.ok(await t.page.locator(W("list-399")).isVisible(), "인쇄는 표로")
         },
-      "강제 색 — 지금 줄은 왼쪽 2px 테두리(05 20-6)": Object.assign(
+      "강제 색상 — 지금 줄은 왼쪽 2px 테두리(05 20-6)": Object.assign(
         async (t) => {
-          // 강제 색 흉내는 크롬만(다른 엔진은 흉내가 없음)
+          // 강제 색상 흉내는 크롬만(다른 엔진은 흉내가 없음)
           if (t.engine !== "chromium") return
           await t.open({ current: "OR-1124-03" })
           const first = `${row("live", "OR-1124-03")} .kui-table-td >> nth=0`

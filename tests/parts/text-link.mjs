@@ -1,4 +1,4 @@
-// 75 TextLink — 명세 60의 시험 줄 · UC-75
+// 75 TextLink — 명세 60의 테스트 줄 · UC-75
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -44,7 +44,7 @@ export default {
           t.eq(await look(t, `@${id}`), a, `${mode} ${id}`)
       }
     },
-    "cell — 500 · 띄움 3 · 18rem 한 줄 말줄임 · 올리면 밑줄 색 35% → 100% · 잘렸을 때만 풍선":
+    "cell — 500 · 띄움 3 · 18rem 한 줄 말줄임 · 올리면 밑줄 색 35% → 100% · 잘렸을 때만 툴팁":
       async (t) => {
         await t.open()
         const c = await t.$("@cell-1").evaluate((el) => {
@@ -60,7 +60,7 @@ export default {
             deco: s.textDecorationColor,
           }
         })
-        t.ok(c.w <= 288.5, `폭 ${c.w}`)
+        t.ok(c.w <= 288.5, `너비 ${c.w}`)
         t.ok(c.cut, "잘림")
         t.eq(
           [c.ws, c.to, c.weight, c.off],
@@ -74,7 +74,7 @@ export default {
           (await t.page.locator('[role="tooltip"]').textContent()).includes(
             "경기남부지점"
           ),
-          "풍선에 전체 글"
+          "툴팁에 전체 글"
         )
         const deco = await t.css("@cell-1", "text-decoration-color")
         t.ok(deco !== c.deco, `밑줄 색이 짙어짐 ${c.deco} → ${deco}`)
@@ -89,7 +89,7 @@ export default {
         t.eq(
           await t.page.locator('[role="tooltip"]').count(),
           0,
-          "안 잘린 칸은 풍선 없음"
+          "안 잘린 칸은 툴팁 없음"
         )
         // 표 줄 높이를 늘리지 않고 눌리는 자리는 24
         t.ok((await t.rect("@cell-0")).h >= 23.5, "cell 24")
@@ -152,7 +152,7 @@ export default {
         await t.page.waitForURL("**/parts/button")
         t.eq(await t.page.evaluate(() => window.__same), 1, "같은 문서")
       },
-    "붙기 전에도 <a href>(자바스크립트 없이 이동)": async (t) => {
+    "하이드레이션 전에도 <a href>(자바스크립트 없이 이동)": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/text-link`)
       const html = await res.text()
       t.ok(
@@ -169,10 +169,10 @@ export default {
       t.eq(await t.focused(), "cell-0", "표 칸 다음")
       t.eq(await t.css("@cell-0", "outline-width"), "2px", "cell 고리")
       t.eq(await t.css("@cell-0", "outline-offset"), "-1px", "cell 띄움")
-      // 견본의 main(tabIndex -1)에서 시작 — 첫 Tab이 첫 링크
+      // 데모의 main(tabIndex -1)에서 시작 — 첫 Tab이 첫 링크
       await t.page.locator("main").focus()
       await tab(t)
-      t.eq(await t.focused(), "inner", "초점")
+      t.eq(await t.focused(), "inner", "포커스")
       t.eq(await t.css("@inner", "outline-width"), "2px", "고리")
       t.eq(await t.css("@inner", "outline-offset"), "2px", "띄움")
       t.eq(
@@ -243,7 +243,7 @@ export default {
           t.eq(await axe(t.page), "", `${theme} ${mode}`)
         }
     },
-    "강제 색 — 고리가 남음": Object.assign(
+    "강제 색상 — 고리가 남음": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

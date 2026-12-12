@@ -1,6 +1,6 @@
 "use client"
 
-// 56 확인 창 — 단추로만 닫힌다(× 없음 · Esc와 바깥도 막음 — 판정 1B 2B 3B). 대런 웹 · 어드민 components/kit/confirm.tsx · 되살림-D 56r
+// 56 확인 창 — 버튼으로만 닫힌다(× 없음 · Esc와 바깥도 막음 — 판정 1B 2B 3B). 대런 웹 · 어드민 components/kit/confirm.tsx · 복원-D 56r
 import { AlertDialog } from "@heroui/react"
 import {
   useEffect,
@@ -42,12 +42,12 @@ export type ConfirmDialogProps = DomProps &
     notes?: readonly ReactNode[]
     /** 머리 그림 — null이면 없음 */
     icon?: StatusKind | null
-    /** 주 단추 색 */
+    /** primary 버튼 색 */
     tone?: "danger" | "primary"
-    /** 주 단추 동사 */
+    /** primary 버튼 동사 */
     action: string
     pendingLabel?: string
-    /** 처리 중 글 옆 도는 표시의 자리(주 단추 · 중단 단추 — 1 Button spinnerPlacement · W2 D2 1) */
+    /** 처리 중 글 옆 스피너의 자리(primary 버튼 · 중단 버튼 — 1 Button spinnerPlacement · W2 D2 1) */
     spinnerPlacement?: SpinnerPlacement
     /** 닫는 글 */
     cancel?: string
@@ -57,7 +57,7 @@ export type ConfirmDialogProps = DomProps &
     isPending?: boolean
     /** 처리 중의 진행 글. 나중에 생기는 글이면 null로 자리를 비워 둔다 */
     busyNote?: ReactNode
-    /** 있으면 처리 중에 닫는 단추가 「중단」 */
+    /** 있으면 처리 중에 닫는 버튼이 「중단」 */
     onAbort?: () => void
     abortLabel?: string
     /** 거절 이유 */
@@ -65,11 +65,11 @@ export type ConfirmDialogProps = DomProps &
     isConfirmDisabled?: boolean
     /** 이름을 쳐야 하는 삭제 — 다르면 누를 때 오류로 알린다 */
     confirmText?: string
-    /** 연 단추가 사라졌을 때 초점이 갈 자리(없으면 본문) */
+    /** 연 버튼이 사라졌을 때 포커스가 갈 자리(없으면 본문) */
     returnFocus?: RefObject<HTMLElement | null>
   }
 
-/** 안쪽 — 입력 창의 떠날 때 안내 · 61이 초점 자리를 정한다 */
+/** 안쪽 — 입력 창의 이탈 확인 · 61이 포커스 자리를 정한다 */
 export type ConfirmInnerProps = ConfirmDialogProps &
   Pick<UseOverlayOptions, "opener" | "isRefocusOff">
 
@@ -235,7 +235,7 @@ function Content({
       <AlertDialog.Header className="kui-dialog-header">
         {icon && (
           <span className="kui-dialog-icon" data-kind={icon}>
-            {/* 위험도 느낌표 — ×는 닫기와 겹친다(되살림-D) */}
+            {/* 위험도 느낌표 — ×는 닫기와 겹친다(복원-D) */}
             <StatusIcon kind={icon === "danger" ? "warning" : icon} size={20} />
           </span>
         )}

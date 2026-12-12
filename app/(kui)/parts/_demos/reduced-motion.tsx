@@ -14,7 +14,7 @@ function Motion() {
   return (
     <div className="demo-col">
       <p>
-        움직임 줄이기 <TestOut data-testid="rm">{String(reduced)}</TestOut>
+        동작 줄이기 <TestOut data-testid="rm">{String(reduced)}</TestOut>
       </p>
       <div style={{ width: 240, height: 24, position: "relative" }}>
         <span

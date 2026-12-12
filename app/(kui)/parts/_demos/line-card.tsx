@@ -22,7 +22,7 @@ type Item = LineCardLine & {
   spec: string
   notice?: { tone: "warning" | "danger"; text: string }
   returnable?: boolean
-  /** 보조 줄을 통째로(그림 비교 짝 — 견본 글 꼴) */
+  /** 보조 줄을 통째로(스크린샷 비교 짝 — 데모 글 꼴) */
   desc?: string
   /** 분류 그림(사진이 없을 때) */
   icon?: ReactNode
@@ -42,7 +42,7 @@ const START: Item[] = [
     code: "PK-H50",
     qty: 1,
     price: 23900,
-    spec: "폭 500mm · 100m",
+    spec: "너비 500mm · 100m",
     notice: { tone: "warning", text: "주문 단위 2묶음에 맞춰 주십시오" },
   },
   {
@@ -222,8 +222,8 @@ export default function LineCardDemo() {
               code: "FL-0500",
               qty: 3,
               price: 23900,
-              spec: "폭 500mm · 1묶음 1롤",
-              desc: "폭 500mm · 1묶음 1롤 · 23,900원 / 묶음",
+              spec: "너비 500mm · 1묶음 1롤",
+              desc: "너비 500mm · 1묶음 1롤 · 23,900원 / 묶음",
               icon: <PackageOpen />,
             },
           ]}

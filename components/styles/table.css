@@ -1,6 +1,6 @@
 @layer kriedombu.components {
-  /* ── 39 DataTable — 뿌리가 이름 kui의 컨테이너(부모 폭 640으로 표 ↔ 줄 목록 · 고정 열) */
-  /* 뿌리는 테두리가 없는 컨테이너 — 「부모 폭 640」을 테두리 없이 잰다. 모양은 안쪽 상자 */
+  /* ── 39 DataTable — 루트가 이름 kui의 컨테이너(부모 너비 640으로 표 ↔ 리스트 · 고정 열) */
+  /* 루트는 테두리가 없는 컨테이너 — 「부모 너비 640」을 테두리 없이 잰다. 모양은 안쪽 상자 */
   .kui-table {
     container: kui / inline-size;
     width: 100%;
@@ -14,7 +14,7 @@
     background: var(--surface);
     overflow: clip;
   }
-  /* 판 안 — 바깥 테두리 · 모서리 없음, 위아래 선만(견본 부품.css:409) */
+  /* 판 안 — 바깥 테두리 · radius 없음, 위아래 선만(데모 컴포넌트.css:409) */
   .kui-table[data-variant="flush"] > .kui-table-box {
     border-width: 1px 0;
     border-color: var(--separator);
@@ -80,7 +80,7 @@
   .kui-table-th[data-numeric] .kui-table-sort {
     flex-direction: row;
   }
-  /* 정렬 아이콘 14 — 자리를 늘 비워 두어 폭이 안 바뀐다 */
+  /* 정렬 아이콘 14 — 자리를 늘 비워 두어 너비가 안 바뀐다 */
   .kui-table-sort-icon {
     display: inline-grid;
     place-items: center;
@@ -140,7 +140,7 @@
       background: var(--row-hover);
     }
   }
-  /* 지금 줄 · 선택한 줄 — sel. 지금 줄은 첫 칸 안쪽 왼쪽 2px foreground(견본 부품.css:172) */
+  /* 지금 줄 · 선택한 줄 — sel. 지금 줄은 첫 칸 안쪽 왼쪽 2px foreground(데모 컴포넌트.css:172) */
   .kui-table-tr[data-selected="true"] > .kui-table-td.kui-table-td,
   .kui-table-tr[data-current] > .kui-table-td.kui-table-td {
     background: var(--sel);
@@ -148,7 +148,7 @@
   .kui-table-tr[data-current] > .kui-table-td.kui-table-td:first-child {
     box-shadow: inset 2px 0 var(--foreground);
   }
-  /* 초점 — 줄은 둘레 안쪽 2, 칸과 머리는 안쪽 2, 모서리 0 */
+  /* 포커스 — 줄은 둘레 안쪽 2, 칸과 머리는 안쪽 2, radius 0 */
   .kui-table-tr.kui-table-tr:is(:focus-visible, [data-focus-visible="true"]) {
     outline: 2px solid var(--focus);
     outline-offset: -2px;
@@ -168,7 +168,7 @@
     outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
-  /* 체크 열 · 줄 메뉴 열(--c-h-sm + --row-px — 명세 40) */
+  /* 체크 열 · 행 메뉴 열(--c-h-sm + --row-px — 명세 40) */
   .kui-table-check.kui-table-check {
     width: calc(var(--kui-space-4) + var(--kui-row-px) * 2);
     padding-inline: var(--kui-row-px);
@@ -204,7 +204,7 @@
     white-space: normal;
   }
 
-  /* 고정 열 — 부모 640 아래에서만 오른쪽 끝에 붙고 왼쪽에 그림자(05 단추 3-11의 테마 줄 — foreground 20%) */
+  /* 고정 열 — 부모 640 아래에서만 오른쪽 끝에 붙고 왼쪽에 그림자(05 버튼 3-11의 테마 줄 — foreground 20%) */
   @container kui (max-width: 639.98px) {
     .kui-table [data-pinned] {
       position: sticky;
@@ -222,8 +222,8 @@
     }
   }
 
-  /* 좁은 폭 줄 목록 — 두 벌을 그리고 하나만(display:none은 화면 읽기에도 없다).
-     줄 목록은 부모 400 아래(폰 — 도구 줄 · 41의 폰 기준과 같음)만. 400-639(반 화면 폭)는 표 그대로, 넘치는 열은 가로 넘김(W2 판정 3-5) */
+  /* 좁은 너비 리스트 — 두 벌을 그리고 하나만(display:none은 화면 읽기에도 없다).
+     리스트는 부모 400 아래(폰 — 툴바 · 41의 폰 기준과 같음)만. 400-639(반 화면 너비)는 표 그대로, 넘치는 열은 가로 스크롤(W2 판정 3-5) */
   .kui-table-list {
     display: none;
   }
@@ -286,7 +286,7 @@
     gap: var(--kui-k);
     min-width: 0;
   }
-  /* 줄 목록 한 칸의 제목 = 머리 열의 칸 — 굵기는 표 칸과 같음(글 400 · 이름 링크 500 — 견본 39r 줄 목록의 CellLink. 00-공통 3의 자리 아님) */
+  /* 리스트 한 칸의 제목 = 머리 열의 칸 — 굵기는 표 칸과 같음(글 400 · 이름 링크 500 — 데모 39r 리스트의 CellLink. 00-공통 3의 자리 아님) */
   .kui-table-item-title {
     min-width: 0;
   }
@@ -301,7 +301,7 @@
     padding-inline: 0;
   }
 
-  /* 칸의 글 — 이름 칸 링크: 500 · link · 밑줄 띄움 3 · 밑줄 link 35%(올리면 100%) · 초점 2(바깥 -1) */
+  /* 칸의 글 — 이름 칸 링크: 500 · link · 밑줄 띄움 3 · 밑줄 link 35%(올리면 100%) · 포커스 2(바깥 -1) */
   /* 눌리는 자리 24(WCAG 2.5.8) — 줄 높이는 그대로 */
   .kui-cell-link {
     display: inline-flex;
@@ -315,9 +315,9 @@
     text-decoration-color: color-mix(in oklab, var(--link) 35%, transparent);
     text-underline-offset: 3px;
   }
-  /* 줄 목록(좁은 폭)의 값 칸 · 제목 칸은 폭이 정해져 있다 — 칸 글 · 이름 링크의 고정 최대 폭(16rem · 18rem)이 칸보다 넓으면
-     칸 밖으로 나가던 것(결함 F17 · 어드민 D13 관리자 목록 긴 글 상태 · 값 칸 223px). 여기서만 칸에 묶는다 — 표 칸 · 격자 열처럼
-     내용으로 폭이 정해지는 곳은 퍼센트가 순환해 열 폭 계산에서 최대 폭이 빠지므로(CSS Sizing 3 §5.2.1c) 고정 값 그대로 */
+  /* 리스트(좁은 너비)의 값 칸 · 제목 칸은 너비가 정해져 있다 — 칸 글 · 이름 링크의 고정 최대 너비(16rem · 18rem)가 칸보다 넓으면
+     칸 밖으로 나가던 것(결함 F17 · 어드민 D13 관리자 목록 긴 글 상태 · 값 칸 223px). 여기서만 칸에 묶는다 — 표 칸 · 그리드 열처럼
+     내용으로 너비가 정해지는 곳은 퍼센트가 순환해 열 너비 계산에서 최대 너비가 빠지므로(CSS Sizing 3 §5.2.1c) 고정 값 그대로 */
   .kui-table-list .kui-truncate {
     max-width: min(var(--kui-truncate-max, 100%), 100%);
   }
@@ -384,7 +384,7 @@
     white-space: nowrap;
   }
 
-  /* 인쇄 — 줄 메뉴 열 · 고정 열 · 칸 끝 작은 링크는 숨김, 이름 링크는 글로(명세 0.5) */
+  /* 인쇄 — 행 메뉴 열 · 고정 열 · 칸 끝 작은 링크는 숨김, 이름 링크는 글로(명세 0.5) */
   @media print {
     .kui-table .kui-table-menu,
     .kui-table [data-pinned],
@@ -420,7 +420,7 @@
     }
   }
 
-  /* ── 40 RowMenu — 단추 --c-h-sm 정사각 · 아이콘 16 · 평소 바탕 없음 · 열림은 hover 유지 */
+  /* ── 40 RowMenu — 버튼 --c-h-sm 정사각 · 아이콘 16 · 평소 바탕 없음 · 열림은 hover 유지 */
   .kui-row-menu {
     display: inline-flex;
     vertical-align: middle;
@@ -429,7 +429,7 @@
     background: var(--hover);
   }
 
-  /* ── 44 DetailList — 이름 칸은 글에 맞춤. 줄은 부모 격자를 나눠 쓴다(subgrid) — 이름 칸 폭이 줄마다 같다 */
+  /* ── 44 DetailList — 이름 칸은 글에 맞춤. 줄은 부모 그리드를 나눠 쓴다(subgrid) — 이름 칸 너비가 줄마다 같다 */
   .kui-detail-box {
     container: kui / inline-size;
     min-width: 0;
@@ -472,7 +472,7 @@
     flex: 1;
     min-width: 0;
   }
-  /* 값이 단추를 가지면 첫 줄은 글만, 단추는 다음 줄(사이 8) */
+  /* 값이 버튼을 가지면 첫 줄은 글만, 버튼은 다음 줄(사이 8) */
   .kui-detail-text > .kui-button {
     display: flex;
     width: fit-content;
@@ -482,14 +482,14 @@
     flex: none;
     margin-inline-start: auto;
   }
-  /* 줄 끝 글 링크(75 sub) — 「수정」 두 글자는 12px에서 폭 21이라 눌리는 자리 24를 폭에도(높이는 75 isStandalone) */
+  /* 줄 끝 글 링크(75 sub) — 「수정」 두 글자는 12px에서 너비 21이라 눌리는 자리 24를 너비에도(높이는 75 isStandalone) */
   .kui-detail-note {
     display: block;
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
     color: var(--muted);
   }
-  /* boxed(판 밖 · 4B) — 테두리 border · 모서리 --c-r · 이름 칸 surface-secondary · 칸 여백 8 / 12 */
+  /* boxed(판 밖 · 4B) — 테두리 border · radius --c-r · 이름 칸 surface-secondary · 칸 여백 8 / 12 */
   .kui-detail:is([data-variant="boxed"], [data-variant="auto"]) {
     border: 1px solid var(--border);
     border-radius: var(--kui-c-r);
@@ -624,7 +624,7 @@
     }
   }
 
-  /* ── 41 Pagination — 뿌리가 kui 컨테이너. 칸 최소 폭 · 높이 --c-h · 글 --c-fs 500 · 둥근 칸(알약) · 사이 4 — 어드민 그대로(W2 판정 10) */
+  /* ── 41 Pagination — 루트가 kui 컨테이너. 칸 최소 너비 · 높이 --c-h · 글 --c-fs 500 · 둥근 칸(필) · 사이 4 — 어드민 그대로(W2 판정 10) */
   .kui-pager-box {
     container: kui / inline-size;
     width: 100%;
@@ -667,7 +667,7 @@
   .kui-pager-item.kui-pager-item {
     display: inline-flex;
   }
-  /* 숨은 글(kui-sr-only)의 자리 — 넘김 틀 밖으로 문서를 넓히지 않게 */
+  /* 숨은 글(kui-sr-only)의 자리 — 넘김 템플릿 밖으로 문서를 넓히지 않게 */
   .kui-pager-link {
     position: relative;
     display: inline-flex;
@@ -712,7 +712,7 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
-  /* 지금 페이지 — 강조색 채움 accent + 글 accent-foreground + 600(폭 그대로 — 굵은 글 자리를 미리 잡음). 11A 「강조색 채움 금지」의 예외(W2 판정 10) */
+  /* 지금 페이지 — 강조색 채움 accent + 글 accent-foreground + 600(너비 그대로 — 굵은 글 자리를 미리 잡음). 11A 「강조색 채움 금지」의 예외(W2 판정 10) */
   a.kui-pager-link[aria-current="page"],
   a.kui-pager-link[aria-current="page"]:hover {
     background: var(--accent);
@@ -754,7 +754,7 @@
   .kui-pager-size {
     display: inline-flex;
   }
-  /* 부모 640 아래 — 번호 대신 「이전 · 3 / 10 · 다음」, 요약과 한 줄(반 화면 폭 · W2 판정 2-6) */
+  /* 부모 640 아래 — 번호 대신 「이전 · 3 / 10 · 다음」, 요약과 한 줄(반 화면 너비 · W2 판정 2-6) */
   @container kui (max-width: 639.98px) {
     .kui-pager-list[data-wide] {
       display: none;
@@ -763,7 +763,7 @@
       display: flex;
     }
   }
-  /* 부모 400 아래(폰) — 요약이 윗줄(도구 줄의 검색 꽉과 같은 기준) */
+  /* 부모 400 아래(폰) — 요약이 윗줄(툴바의 검색 꽉과 같은 기준) */
   @container kui (max-width: 399.98px) {
     .kui-pager.kui-pager {
       flex-direction: column;
@@ -782,7 +782,7 @@
     }
   }
 
-  /* ── 42 List — 뿌리는 kui 컨테이너(테두리 없음), 모양은 안쪽 ul */
+  /* ── 42 List — 루트는 kui 컨테이너(테두리 없음), 모양은 안쪽 ul */
   .kui-rows-box {
     container: kui / inline-size;
     width: 100%;
@@ -975,7 +975,7 @@
   }
   /* 값이 길어 이름과 겹치면 다음 줄 오른쪽 끝 */
   .kui-totals-value {
-    /* 도는 표시(12)를 넣어도 줄 높이가 같게 — 한 줄 상자 */
+    /* 스피너(12)를 넣어도 줄 높이가 같게 — 한 줄 상자 */
     display: inline-flex;
     align-items: center;
     justify-content: flex-end;
@@ -1073,7 +1073,7 @@
     line-height: var(--kui-x-lh);
     font-variant-numeric: tabular-nums;
   }
-  /* activity — 얼굴은 88 Avatar text(--b-lh + --x-lh 정사각 · 모서리 8(9B) · 바탕 accent-soft — 05 잇기 둘째 54) · 사이 --k · 사람 이름 500 */
+  /* activity — 얼굴은 88 Avatar text(--b-lh + --x-lh 정사각 · radius 8(9B) · 바탕 accent-soft — 05 잇기 둘째 54) · 사이 --k · 사람 이름 500 */
   .kui-timeline[data-variant="activity"] .kui-timeline-item {
     grid-template-columns: calc(var(--kui-b-lh) + var(--kui-x-lh)) minmax(
         0,
@@ -1090,7 +1090,7 @@
     }
   }
 
-  /* ── 43 UndoList — 지운 줄 그 자리에 글 + 실행 취소(05 30-19). 알림 바탕 surface-secondary · 여백 8 / --card-p · 모서리 --card-r */
+  /* ── 43 UndoList — 지운 줄 그 자리에 글 + 실행 취소(05 30-19). 알림 바탕 surface-secondary · 여백 8 / --card-p · radius --card-r */
   .kui-undo {
     min-width: 0;
   }
@@ -1157,7 +1157,7 @@
     width: 100%;
   }
 
-  /* ── 42-2 LineCard — 사진 | 내용 | 오른쪽. 사진 칸 --c-h × 2 + 8 · 여백 --card-p · 사이 --k · 열 사이 16 · 모서리 --card-r */
+  /* ── 42-2 LineCard — 사진 | 내용 | 오른쪽. 사진 칸 --c-h × 2 + 8 · 여백 --card-p · 사이 --k · 열 사이 16 · radius --card-r */
   .kui-lines-box {
     container: kui / inline-size;
     display: flex;
@@ -1315,7 +1315,7 @@
   .kui-line-adjusted:empty {
     display: none;
   }
-  /* 숨은 글(kui-sr-only)의 자리를 이 안에 — 넘김 틀 밖으로 문서를 넓히지 않게 */
+  /* 숨은 글(kui-sr-only)의 자리를 이 안에 — 넘김 템플릿 밖으로 문서를 넓히지 않게 */
   .kui-line-amount {
     position: relative;
     margin: 0;
@@ -1368,7 +1368,7 @@
       margin-inline-start: auto;
     }
   }
-  /* 인쇄 — 수량 칸은 글로, 삭제 단추는 감춤(05 30-18) */
+  /* 인쇄 — 수량 칸은 글로, 삭제 버튼은 감춤(05 30-18) */
   @media print {
     .kui-line button {
       display: none !important;
@@ -1504,7 +1504,7 @@
     font-variant-numeric: tabular-nums;
   }
   /* 아래 메시지 — 좌우 --i-px + 1(테두리) — 칸 안 글과 시작을 맞춤(판정 115). 수 칸도 왼쪽(05 30-27) */
-  /* 열 폭에 들지 않는다 — 메시지가 생겨도 열 폭 변화 0(제 글 폭을 셈하지 않음) */
+  /* 열 너비에 들지 않는다 — 메시지가 생겨도 열 너비 변화 0(제 글 너비를 셈하지 않음) */
   .kui-etable-msg {
     box-sizing: border-box;
     contain: inline-size;
@@ -1550,7 +1550,7 @@
     }
   }
 
-  /* ── 화면2r ListPanel — 도구 줄 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 224-320(36 FilterBar와 같은 규칙 — 부모 400 아래 꽉 · W2 판정 2-6) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
+  /* ── 화면2r ListPanel — 툴바 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 224-320(36 FilterBar와 같은 규칙 — 부모 400 아래 꽉 · W2 판정 2-6) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
   .kui-listing {
     container: kui / inline-size;
     display: flex;
@@ -1581,7 +1581,7 @@
   .kui-listing-body {
     min-width: 0;
   }
-  /* 판 안의 표 · 줄 목록은 좌우 끝까지(견본 부품.css:409) */
+  /* 판 안의 표 · 리스트는 좌우 끝까지(데모 컴포넌트.css:409) */
   @container kui (max-width: 399.98px) {
     .kui-listing-tools > [data-slot="search-field"] {
       flex-basis: 100%;
@@ -1589,7 +1589,7 @@
     }
   }
 
-  /* ── 통계r — 도구 줄의 내려받기 링크 단추도 칩 높이 32 · 글 --x · 좌우 8(05 30-39 · 판정 4A) */
+  /* ── 통계r — 툴바의 내려받기 링크 버튼도 칩 높이 32 · 글 --x · 좌우 8(05 30-39 · 판정 4A) */
   [data-height="chip"] .kui-button[data-slot="button-link"] {
     height: var(--kui-space-6);
     min-height: var(--kui-space-6);

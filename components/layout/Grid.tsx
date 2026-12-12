@@ -1,6 +1,6 @@
-// 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3 · 4-3)
-// 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 폭은 화면이 아니라 뿌리(부모) 폭
-// 격자가 안 카드의 꼴(cardVariant) · 세로 그림 틀 비율(photoRatio — 결정 161 G10)을 정하고 카드는 따른다(ul의 data-card · data-photo-ratio)
+// 94 CardGrid · Columns · Split — 카드 그리드 · 같은 너비 두세 칸 · 본문과 사이드 영역 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3 · 4-3)
+// 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 너비는 화면이 아니라 루트(부모) 너비
+// 그리드가 안 카드의 꼴(cardVariant) · 세로 그림 템플릿 비율(photoRatio — 결정 161 G10)을 정하고 카드는 따른다(ul의 data-card · data-photo-ratio)
 // 서버 컴포넌트에서도 그린다
 import { Children, type ReactNode } from "react"
 
@@ -13,25 +13,25 @@ import type { PhotoRatio } from "../photo/AspectRatio.tsx"
 import type { CollapseBelow, LayoutGap } from "./Container.tsx"
 
 export type CardGridProps = DomProps & {
-  /** 안의 50 ProductCard 꼴 — 격자 틈이 함께 정해진다(flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75 — W2 판정 4-3). 카드에는 꼴을 적지 않는다 */
+  /** 안의 50 ProductCard 꼴 — 그리드 틈이 함께 정해진다(flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75 — W2 판정 4-3). 카드에는 꼴을 적지 않는다 */
   cardVariant?: ProductCardVariant
   /** 카드마다 항목 하나(li로 감싼다) */
   children: ReactNode
 } & (
     | {
-        /** vertical 그림 위 · 글 아래 카드(기본) · horizontal 줄 카드(그림 96 왼쪽 · 글 오른쪽 — 50 ProductCard · 49 LinkCard). 격자 하나에 방향 하나 — 카드에는 적지 않는다(결정 162 G21) */
+        /** vertical 그림 위 · 글 아래 카드(기본) · horizontal 줄 카드(그림 96 왼쪽 · 글 오른쪽 — 50 ProductCard · 49 LinkCard). 그리드 하나에 방향 하나 — 카드에는 적지 않는다(결정 162 G21) */
         orientation?: "vertical"
         /** sm 작게 · md 보통 · lg 크게 */
         size?: "sm" | "md" | "lg"
-        /** 안의 50 ProductCard 세로 그림 틀 비율(사진 · media 모두) — 격자 하나에 비율 하나(결정 161 G10 · Shopify Dawn 구역 image_ratio). 카드에는 비율을 적지 않는다(적으면 격자가 이김 · 개발 경고) */
+        /** 안의 50 ProductCard 세로 그림 템플릿 비율(사진 · media 모두) — 그리드 하나에 비율 하나(결정 161 G10 · Shopify Dawn 구역 image_ratio). 카드에는 비율을 적지 않는다(적으면 그리드가 이김 · 개발 경고) */
         photoRatio?: PhotoRatio
       }
     | {
-        /** 줄 카드 격자 — 최소 칸 256으로 끝까지 채운다(결정 162 G21-2 · 1280 쪽 열에서 네 열 · 좁으면 한 열). 틈은 세로 카드와 같은 격자 값 */
+        /** 줄 카드 그리드 — 최소 칸 256으로 끝까지 채운다(결정 162 G21-2 · 1280 쪽 열에서 네 열 · 좁으면 한 열). 틈은 세로 카드와 같은 그리드 값 */
         orientation: "horizontal"
         /** 줄 카드 최소 칸은 하나(256) — 크기를 고르지 않는다 */
         size?: never
-        /** 가로 꼴은 격자 비율을 따르지 않는다(결정 161 G10-6 — 안 그림 비율 그대로) */
+        /** 가로 꼴은 그리드 비율을 따르지 않는다(결정 161 G10-6 — 안 그림 비율 그대로) */
         photoRatio?: never
       }
   )
@@ -76,11 +76,11 @@ export function CardGrid({
 
 export type ColumnsProps = DomProps & {
   count?: 2 | 3
-  /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) — 접힘 문턱과 사이의 기본 */
+  /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) — 접힘 임계값과 사이의 기본 */
   kind?: "panel" | "field" | "section"
   /** 사이 — 없으면 kind의 값 */
   gap?: LayoutGap
-  /** 부모 폭이 이보다 좁으면 한 열 — 없으면 kind의 값(640 · 560 · 760) */
+  /** 부모 너비가 이보다 좁으면 한 열 — 없으면 kind의 값(640 · 560 · 760) */
   collapseBelow?: CollapseBelow
   children: ReactNode
 }
@@ -94,7 +94,7 @@ const KIND_COLLAPSE: Record<
   section: 760,
 }
 
-/** 같은 폭 두세 칸 — 부모 폭이 문턱보다 좁으면 한 열 */
+/** 같은 너비 두세 칸 — 부모 너비가 임계값보다 좁으면 한 열 */
 export function Columns({
   count = 2,
   kind = "panel",
@@ -124,25 +124,25 @@ export function Columns({
 }
 
 export type SplitProps = DomProps & {
-  /** 옆칸 폭 */
+  /** 사이드 영역 너비 */
   asideWidth?: 256 | 320
-  /** 두 칸 — 둘째가 비면 한 열(filter는 첫째가 왼쪽 칸 · aside asideAt="start"는 첫째가 시작 쪽 옆칸) */
+  /** 두 칸 — 둘째가 비면 한 열(filter는 첫째가 왼쪽 패널 · aside asideAt="start"는 첫째가 시작 쪽 사이드 영역) */
   children: ReactNode
 } & (
     | {
-        /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 칸을 숨김 — 필터는 FilterToggle 안 서랍) */
+        /** aside 본문 + 사이드 영역(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 패널을 숨김 — 필터는 FilterToggle 안 드로어) */
         layout?: "aside"
-        /** 옆칸 쪽 — end 끝(기본 · 둘째 자식) · start 시작(첫째 자식 — 좁은 그림 + 글. DOM 순서 = 보이는 순서 · 폭 · 문턱은 그대로 · 쌓이면 시작 칸이 위에서 제 폭 그대로 시작선 맞춤 — 결정 162 G24 · Primer PageLayout.Pane position) */
+        /** 사이드 영역 쪽 — end 끝(기본 · 둘째 자식) · start 시작(첫째 자식 — 좁은 그림 + 글. DOM 순서 = 보이는 순서 · 너비 · 임계값은 그대로 · 쌓이면 시작 칸이 위에서 제 너비 그대로 시작선 맞춤 — 결정 162 G24 · Primer PageLayout.Pane position) */
         asideAt?: "start" | "end"
       }
     | {
         layout: "half" | "filter"
-        /** 옆칸 쪽은 aside만 */
+        /** 사이드 영역 쪽은 aside만 */
         asideAt?: never
       }
   )
 
-/** 본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
+/** 본문과 사이드 영역 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 사이드 영역 안의 요약 판이 따라올 자리를 가진다 */
 export function Split({
   layout = "aside",
   asideWidth = 320,
@@ -175,12 +175,12 @@ export function Split({
 }
 
 export type FilterToggleProps = DomProps & {
-  /** 필터 서랍 단추(36 FilterDrawer — 놓임은 placement="auto"로 화면 폭에 맞춤) */
+  /** 필터 드로어 버튼(36 FilterDrawer — 놓임은 placement="auto"로 화면 너비에 맞춤) */
   children: ReactNode
 }
 
-/** 왼쪽 필터 칸(Split filter · ListPage filter)이 숨는 폭(그 칸 상자 760 아래)에서만 보이는 자리 — 필터 서랍 단추를 담는다.
- *  칸과 단추가 같은 잣대(Split filter 상자의 칸 질의 kui-filter) 하나로 바뀌어 둘이 함께 보이거나 함께 사라지지 않는다(결정 162 G23-1 · Primer PageLayout.Pane hidden) */
+/** 왼쪽 필터 칸(Split filter · ListPage filter)이 숨는 너비(그 칸 상자 760 아래)에서만 보이는 자리 — 필터 드로어 버튼을 담는다.
+ *  칸과 버튼이 같은 잣대(Split filter 상자의 칸 질의 kui-filter) 하나로 바뀌어 둘이 함께 보이거나 함께 사라지지 않는다(결정 162 G23-1 · Primer PageLayout.Pane hidden) */
 export function FilterToggle({ children, ...rest }: FilterToggleProps) {
   return (
     <div {...domProps(rest, "filter-toggle")} className="kui-filter-toggle">

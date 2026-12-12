@@ -1,6 +1,6 @@
-// 레포 안 부품 린트 kui-local/render-state(결정 154) — 그리는 중에도 부르는 useState 갱신 함수를 그리기 밖(사건 · 효과 · 넘김)에서도 쓰면 빨강.
+// 레포 안 컴포넌트 린트 kui-local/render-state(결정 154) — 그리는 중에도 부르는 useState 갱신 함수를 그리기 밖(사건 · 효과 · 넘김)에서도 쓰면 빨강.
 // 그런 상태는 useRenderState(components/core/render-state.ts — useReducer 위)로. useState의 미리 셈(eager state)이 버려진 그리기가 남긴
-// lastRenderedState와 비교해 바깥 갱신을 삼킨다(NavProgress 뒤로 가기 — 스팀덱 firefox · React #14852 · #22445). 앱 조립 린트(kriedombu-ui/eslint)에는 넣지 않는다
+// lastRenderedState와 비교해 바깥 갱신을 삼킨다(NavProgress 뒤로 가기 — 스팀덱 firefox · React #14852 · #22445). 앱 컴포지션 린트(kriedombu-ui/eslint)에는 넣지 않는다
 const FN = new Set([
   "FunctionDeclaration",
   "FunctionExpression",
@@ -114,11 +114,11 @@ const srGap = {
   },
 }
 
-// kui-local/sr-blank(결정 183 N2) — NVDA 열람 모드가 「빈줄」로 읽는 감춘 글 꼴을 JSX에서 먼저 막는다(브라우저 그물은 check:a11y 빈줄 — tests/sr-blanks.mjs).
+// kui-local/sr-blank(결정 183 N2) — NVDA 브라우즈 모드가 「빈줄」로 읽는 시각적으로 숨긴 텍스트 꼴을 JSX에서 먼저 막는다(브라우저 그물은 check:a11y 빈줄 — tests/sr-blanks.mjs).
 // .kui-sr-only의 앞뒤 공백 의사 요소가 블록 앞뒤나 블록 사이에서 공백만 든 줄이 된다(스팀덱 NVDA 2026.3.2 원인 가르기 — banner 12 · chart-bars 16 · chart-area-donut 6).
 //   ① className "kui-sr-only" 요소가 블록 태그(div · table · ul …)를 바로 품는다 → className "kui-sr-block"(의사 요소 없음)
 //   ② <SrGap />의 양옆(주석 · 줄바꿈 마디를 건넌 가장 가까운 마디)이 블록 태그이거나 없고, 적어도 한쪽이 블록 태그 → 지운다 · 뒤 블록의 글 첫머리로
-// 부품(대문자 이름)은 무엇을 그릴지 몰라 세지 않는다 — 브라우저 그물이 잰다
+// 컴포넌트(대문자 이름)는 무엇을 그릴지 몰라 세지 않는다 — 브라우저 그물이 잰다
 const BLOCK_TAGS = new Set([
   "address",
   "article",
@@ -177,12 +177,12 @@ const srBlank = {
     type: "problem",
     docs: {
       description:
-        "감춘 글(.kui-sr-only)을 블록 앞뒤 · 블록 사이에 두지 않는다 — NVDA가 공백만 든 줄을 「빈줄」로 읽는다",
+        "시각적으로 숨긴 텍스트(.kui-sr-only)를 블록 앞뒤 · 블록 사이에 두지 않는다 — NVDA가 공백만 든 줄을 「빈줄」로 읽는다",
     },
     schema: [],
   },
   create(context) {
-    // ②는 패키지 SrGap(components/core/sr-gap.tsx — 공백 의사 요소)만 — 견본 전용 _sr-gap(Tailwind sr-only · 공백 글)은 의사 요소가 없다
+    // ②는 패키지 SrGap(components/core/sr-gap.tsx — 공백 의사 요소)만 — 데모 전용 _sr-gap(Tailwind sr-only · 공백 글)은 의사 요소가 없다
     let pkgGap = false
     const check = (node) => {
       const kids = node.children
@@ -194,7 +194,7 @@ const srBlank = {
         if (inner)
           context.report({
             node: inner,
-            message: `감춘 글(.kui-sr-only)이 블록 <${tagOf(inner)}>을 품는다 — 앞뒤 공백 의사 요소가 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. className "kui-sr-block"(의사 요소 없는 감춤)으로(결정 183 N2)`,
+            message: `시각적으로 숨긴 텍스트(.kui-sr-only)가 블록 <${tagOf(inner)}>을 품는다 — 앞뒤 공백 의사 요소가 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. className "kui-sr-block"(의사 요소 없는 감춤)으로(결정 183 N2)`,
           })
       }
       for (let i = 0; i < kids.length; i++) {
@@ -209,7 +209,7 @@ const srBlank = {
           context.report({
             node: kids[i],
             message:
-              "SrGap이 블록 사이(또는 블록 옆 홀로)에 있다 — 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. 블록 사이는 줄이 나뉘어 띄울 일이 없으니 지우고, 링크 · 단추 이름 안이면 뒤 블록의 글 첫머리로(결정 183 N2)",
+              "SrGap이 블록 사이(또는 블록 옆 홀로)에 있다 — 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. 블록 사이는 줄이 나뉘어 띄울 일이 없으니 지우고, 링크 · 버튼 이름 안이면 뒤 블록의 글 첫머리로(결정 183 N2)",
           })
       }
     }
@@ -229,8 +229,8 @@ const srBlank = {
   },
 }
 
-// 부품은 운영에서 그리다 던지지 않는다(결정 198 ④ · D18 E8) — 속성을 잘못 쓴 것은 개발 때만 던져 알리고 운영에서는 조용히 넘긴다.
-// 운영에서 던지면 화면 전체가 가장 가까운 오류 경계(error.tsx — 없으면 루트)로 바뀐다(DataTable rowName · SideNav.Root 밖 하위 부품이 그랬음).
+// 컴포넌트는 운영에서 그리다 던지지 않는다(결정 198 ④ · D18 E8) — 속성을 잘못 쓴 것은 개발 때만 던져 알리고 운영에서는 조용히 넘긴다.
+// 운영에서 던지면 화면 전체가 가장 가까운 오류 경계(error.tsx — 없으면 루트)로 바뀐다(DataTable rowName · SideNav.Root 밖 하위 컴포넌트가 그랬음).
 // 허용: throw가 `process.env.NODE_ENV !== "production"`을 묻는 if 안 · 같은 함수 앞에 `if (process.env.NODE_ENV === "production") return` ·
 // 같은 줄이나 윗줄 「kui-allow dev-throw: 이유」 · 파일 머리 「kui-allow-file dev-throw: 이유」(그리는 중이 아닌 설정 함수 — create-theme)
 const DEV_TEST = /process\.env\.NODE_ENV\s*!==?\s*["']production["']/
@@ -240,7 +240,7 @@ const devThrow = {
     type: "problem",
     docs: {
       description:
-        "부품은 운영에서 그리다 던지지 않는다 — 개발 때만 던지고 운영에서는 넘긴다(결정 198 ④)",
+        "컴포넌트는 운영에서 그리다 던지지 않는다 — 개발 때만 던지고 운영에서는 넘긴다(결정 198 ④)",
     },
     schema: [],
   },
@@ -289,7 +289,7 @@ const devThrow = {
         context.report({
           node,
           message:
-            '부품이 운영에서도 던진다 — 화면 전체가 오류 경계로 바뀐다. 개발 때만 던지고(if (process.env.NODE_ENV !== "production") throw …) 운영에서는 조용히 넘긴다(결정 198 ④). 그리는 중이 아닌 설정 함수면 「kui-allow dev-throw: 이유」',
+            '컴포넌트가 운영에서도 던진다 — 화면 전체가 오류 경계로 바뀐다. 개발 때만 던지고(if (process.env.NODE_ENV !== "production") throw …) 운영에서는 조용히 넘긴다(결정 198 ④). 그리는 중이 아닌 설정 함수면 「kui-allow dev-throw: 이유」',
         })
       },
     }

@@ -1,4 +1,4 @@
-// 86 Num · EmptyValue — 명세 60의 시험 줄 · UC-86
+// 86 Num · EmptyValue — 명세 60의 테스트 줄 · UC-86
 import { axe } from "../axe.mjs"
 
 export default {
@@ -18,11 +18,11 @@ export default {
         )
       t.ok(
         r.every((x) => x[1] === "tabular-nums"),
-        "숫자 폭"
+        "숫자 너비"
       )
       const rs = r.map((x) => x[0])
       t.ok(Math.max(...rs) - Math.min(...rs) < 0.5, `오른쪽 끝 ${rs}`)
-      // 같은 자릿수는 폭도 같다
+      // 같은 자릿수는 너비도 같다
       t.near(
         (await t.rect("@n-0")).w,
         (await t.rect("@n-1")).w,

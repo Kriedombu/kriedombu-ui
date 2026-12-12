@@ -134,7 +134,7 @@
   "stories": [
     {
       "id": "filter-chips--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { FilterChips } from \"kriedombu-ui\"\n\n<FilterChips items={chips} total={24} onRemove={removeKeys} onClear={clearAll} />"
     },
     {

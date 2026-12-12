@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 
-/** 견본 손잡이 — 시험이 앱의 응답 때를 정한다(window.__kuiHold이면 실패 · 응답을 window.__kuiFail · __kuiDone에 맡김) */
+/** 데모 손잡이 — 테스트가 앱의 응답 때를 정한다(window.__kuiHold이면 실패 · 응답을 window.__kuiFail · __kuiDone에 맡김) */
 export const held = () =>
   window as Window & {
     __kuiHold?: boolean

@@ -1,5 +1,5 @@
 // 3A 목록 옆 상세 패널(명세 70 3A · 판정 1B 2A 3A 4A 5A · 05 60·70-29) — 위 줄(제목 · 건수) → 왼쪽 39 표(지금 줄 하나) + 오른쪽 패널 400
-// 고른 줄은 주소 ?id=. 첫 모습은 패널에 67 line, 빈 목록이면 패널 없음. 부모 800 아래는 상세가 화면 전체(서랍 아님)
+// 고른 줄은 주소 ?id=. 첫 모습은 패널에 67 line, 빈 목록이면 패널 없음. 부모 800 아래는 상세가 화면 전체(드로어 아님)
 import type { Metadata } from "next"
 import { ListPage, Skeleton } from "kriedombu-ui"
 
@@ -23,7 +23,7 @@ export default async function ApplicationsPage({
   const state = readState(sp)
   if (state === "loading")
     return (
-      // 불러오는 중 · 오류 — 목록 틀(D10 ④). 다 받으면 목록 옆 상세 틀
+      // 불러오는 중 · 오류 — 목록 템플릿(D10 ④). 다 받으면 목록 옆 상세 템플릿
       <ListPage
         width="full"
         header={{ title: c.title }}

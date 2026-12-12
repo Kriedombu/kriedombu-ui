@@ -1,8 +1,8 @@
 "use client"
 
 // 64 Toast — 대런 웹 toaster.tsx(card) · 어드민 toaster.tsx(pill)
-// 시계는 남은 시간 막대 하나(Web Animations — CSS의 움직임 줄이기 규칙에 걸리지 않는다). 멈춤은 sync 한 자리에서 본다:
-// 마우스가 위(hover 되는 기기) · 초점이 안이면 보이는 것 모두, 창이 숨으면 전부. 넘쳐서 숨은 것은 시간이 간다
+// 시계는 남은 시간 막대 하나(Web Animations — CSS의 동작 줄이기 규칙에 걸리지 않는다). 멈춤은 sync 한 자리에서 본다:
+// 마우스가 위(hover 되는 기기) · 포커스가 안이면 보이는 것 모두, 창이 숨으면 전부. 넘쳐서 숨은 것은 시간이 간다
 import { Toast } from "@heroui/react"
 import {
   useCallback,
@@ -97,7 +97,7 @@ const NO_TOASTS: Toasts = []
 const appDefaults = () =>
   typeof document === "undefined" ? undefined : document.documentElement.dataset
 
-/** @root 앱 뿌리에 하나 — 없으면 notify의 알림이 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
+/** @root 앱 루트에 하나 — 없으면 notify의 알림이 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
 export function Toaster(props: ToasterProps) {
   const id = useId()
   const first = useSyncExternalStore(
@@ -182,7 +182,7 @@ function Region({
     html.style.setProperty("--kui-toast-h", `${h}px`)
   }, [atBottom, timers])
 
-  /** 초점이 든 토스트가 사라졌다 — 다음 토스트는 HeroUI가, 없으면 들어오기 전 요소 → 본문(05 50-12) */
+  /** 포커스가 든 토스트가 사라졌다 — 다음 토스트는 HeroUI가, 없으면 들어오기 전 요소 → 본문(05 50-12) */
   const giveBack = useCallback(() => {
     inside.current = false
     if (input.current !== "key") return
@@ -198,7 +198,7 @@ function Region({
     const html = document.documentElement
     const inRegion = (t: EventTarget | null) =>
       t instanceof Node && Boolean(region.current?.contains(t))
-    // 마우스 · 터치로 누른 뒤 안에 남은 초점을 푼다 — 크롬 터치는 click 뒤에 초점이 들어온다(대런 웹 toaster.tsx:60)
+    // 마우스 · 터치로 누른 뒤 안에 남은 포커스를 푼다 — 크롬 터치는 click 뒤에 포커스가 들어온다(대런 웹 toaster.tsx:60)
     const release = () =>
       setTimeout(() => {
         const a = document.activeElement
@@ -241,7 +241,7 @@ function Region({
       e.stopImmediatePropagation()
       el.focus()
     }
-    // 안의 링크를 누르면 닫는다 — 움직임 줄이기에서는 바로 사라지므로 이동이 끝난 다음 차례에
+    // 안의 링크를 누르면 닫는다 — 동작 줄이기에서는 바로 사라지므로 이동이 끝난 다음 차례에
     const onClick = (e: MouseEvent) => {
       const key = (e.target as Element | null)
         ?.closest?.("a")
@@ -249,7 +249,7 @@ function Region({
         ?.getAttribute("data-toast-key")
       if (key) setTimeout(() => toastQueue().close(key), 0)
     }
-    // 키보드(Enter · Space)로 생긴 click은 detail 0 — 그 초점은 그대로
+    // 키보드(Enter · Space)로 생긴 click은 detail 0 — 그 포커스는 그대로
     const onClickAfter = (e: MouseEvent) => {
       if (e.detail > 0) release()
     }
@@ -382,7 +382,7 @@ function Region({
           <Toast<ToastContent>
             toast={t}
             placement={placement}
-            // 포털이라 문맥이 끊긴다 — 연 구역(useNotify) → Toaster의 구역 → 앱 기본(05 50-11)
+            // 포털이라 컨텍스트가 끊긴다 — 연 구역(useNotify) → Toaster의 구역 → 앱 기본(05 50-11)
             {...scopeAttrs({
               ...scope,
               density: scope.density ?? (app?.density as Density | undefined),

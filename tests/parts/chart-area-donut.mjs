@@ -1,9 +1,9 @@
-// 98 AreaChart · DonutChart — 명세 40의 시험 줄 · 유즈케이스 UC-98 · 05 40-33 · 34
+// 98 AreaChart · DonutChart — 명세 40의 테스트 줄 · 유즈케이스 UC-98 · 05 40-33 · 34
 import { axe } from "../axe.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const svg = (id) => q(id, 'svg[role="img"]')
-// 들어오는 움직임(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝난 뒤 잰다. 스크롤 직후 「도는 움직임 없음」만 보면
+// 들어오는 모션(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝난 뒤 잰다. 스크롤 직후 「도는 모션 없음」만 보면
 // 알림 전이라 그다음 자리 읽기가 들어오는 중의 조각을 읽었다(firefox 부하 · LATE_IO 60에서 UC-98-05 빨강 2026-12-02 — t.entered)
 const ready = async (t, id) => {
   await t.$(svg(id)).waitFor()
@@ -14,7 +14,7 @@ const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()
 const slices = (t, id) =>
   t.page.locator(q(id, ".kui-chart-slice")).evaluateAll((els) =>
     els.map((el) => {
-      // 그림 좌표 — 들어오는 움직임(부모 g의 회전 · 크기)과 상관없이
+      // 그림 좌표 — 들어오는 모션(부모 g의 회전 · 크기)과 상관없이
       const b = el.getBBox()
       return {
         i: Number(el.dataset.index),
@@ -81,10 +81,10 @@ export default {
             .locator(q("area", "[data-tick] line[stroke-dasharray]"))
             .count()) > 0,
           true,
-          "97의 격자"
+          "97의 그리드"
         )
       },
-    "UC-98-02 영역 칸에 포인터 · 글쇠 — 세로선 border + 점 4.5 + 툴팁 · 끝에서 멈춤 · Esc":
+    "UC-98-02 영역 칸에 포인터 · 키 — 세로선 border + 점 4.5 + 툴팁 · 끝에서 멈춤 · Esc":
       async (t) => {
         await t.open()
         await ready(t, "area")
@@ -110,7 +110,7 @@ export default {
         )
         await t.page.mouse.move(0, 0)
         await t.$(svg("area")).focus()
-        t.eq(await out(t, "area"), "29", "초점이 오면 마지막")
+        t.eq(await out(t, "area"), "29", "포커스가 오면 마지막")
         await t.page.keyboard.press("ArrowRight")
         t.eq(await out(t, "area"), "29", "끝에서 멈춤")
         await t.page.keyboard.press("Home")
@@ -136,7 +136,7 @@ export default {
         "점"
       )
       await ready(t, "area0")
-      // 그림 좌표(getBBox)로 잰다 — 들어오는 움직임(부모 g의 transform)과 상관없이
+      // 그림 좌표(getBBox)로 잰다 — 들어오는 모션(부모 g의 transform)과 상관없이
       const [line, zero] = await t.page.evaluate(() => {
         const l = document
           .querySelector('[data-testid="area0"] .kui-chart-line')
@@ -309,7 +309,7 @@ export default {
             await t.token("@donut-tone", "success-soft-foreground"),
             await t.token("@donut-tone", "danger"),
           ],
-          "뜻 색"
+          "시맨틱 색"
         )
       },
     "UC-98-10 360 · 320 · 범례 한글 60자 · 12자리 값 — 넘침 0": async (t) => {
@@ -341,17 +341,13 @@ export default {
         "도넛"
       )
     },
-    "UC-98-11 움직임 줄이기 — 들어오는 움직임 0": Object.assign(
+    "UC-98-11 동작 줄이기 — 들어오는 모션 0": Object.assign(
       async (t) => {
         await countAnimate(t)
         await t.open()
         await ready(t, "donut")
         await t.page.waitForTimeout(500)
-        t.eq(
-          await t.page.evaluate(() => window.__enter.length),
-          0,
-          "움직임 없음"
-        )
+        t.eq(await t.page.evaluate(() => window.__enter.length), 0, "모션 없음")
       },
       { context: { reducedMotion: "reduce" } }
     ),
@@ -375,7 +371,7 @@ export default {
         t.eq(await axe(t.page, '[data-testid="donut"]'), "", `${mode} 도넛 axe`)
       }
     },
-    "UC-98-11 강제 색 — 조각 경계가 보임": Object.assign(
+    "UC-98-11 강제 색상 — 조각 경계가 보임": Object.assign(
       async (t) => {
         await t.open()
         await ready(t, "donut")

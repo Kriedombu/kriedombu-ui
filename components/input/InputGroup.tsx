@@ -1,6 +1,6 @@
 "use client"
 
-// 입력 앞뒤 붙임(명세 109) — 13 · 15 · 24의 상자. 글이면 흐린 글(길면 부모의 40%까지 · 말줄임 · 풍선), 단추면 초점이 입력으로 튀지 않게 막는다
+// 입력 앞뒤 붙임(명세 109) — 13 · 15 · 24의 상자. 글이면 보조 텍스트(길면 부모의 40%까지 · 말줄임 · 툴팁), 버튼면 포커스가 입력으로 튀지 않게 막는다
 import { InputGroup as HeroInputGroup } from "@heroui/react"
 import type { ReactNode, Ref } from "react"
 
@@ -15,9 +15,9 @@ export type InputGroupProps = DomProps & {
   suffixId?: string
   placeholder?: string
   inputRef?: Ref<HTMLInputElement>
-  /** 이름표 칸(13) 없이 혼자 쓸 때 안쪽 입력의 읽는 이름 — 칸 안에서는 칸의 이름표가 잇는다(05-사람 14) */
+  /** 라벨 칸(13) 없이 혼자 쓸 때 안쪽 입력의 읽는 이름 — 칸 안에서는 칸의 라벨이 잇는다(05-사람 14) */
   inputLabel?: string
-  /** 수 — 오른쪽 맞춤 · 같은 폭 숫자 */
+  /** 수 — 오른쪽 맞춤 · 같은 너비 숫자 */
   isNumeric?: boolean
   /** 글 붙임과 입력 사이의 선 — 금액의 단위(15)는 없다 */
   hasLine?: boolean
@@ -49,7 +49,7 @@ function Affix({
       data-kind={isText ? "text" : "node"}
       data-line={hasLine ? undefined : "none"}
       aria-disabled={isDisabled || undefined}
-      // HeroUI InputGroup은 안쪽 누름을 모두 입력 초점으로 돌린다 — 단추는 자기 초점을 지킨다
+      // HeroUI InputGroup은 안쪽 누름을 모두 입력 포커스로 돌린다 — 버튼은 자기 포커스를 지킨다
       onClick={isText ? undefined : (e) => e.stopPropagation()}
     >
       {isText ? (

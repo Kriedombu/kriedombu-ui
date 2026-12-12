@@ -172,17 +172,17 @@
   "stories": [
     {
       "id": "data-table--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { CellLink, DataTable, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"no\", label: \"주문 번호\", cell: (o) => <CellLink href={`/orders/${o.id}`}>{o.no}</CellLink> },\n  { id: \"amount\", label: \"금액\", cell: (o) => o.amount },\n]\n<DataTable label=\"주문 목록\" columns={columns} rows={orders} />"
     },
     {
       "id": "data-table--2",
-      "name": "docs/getting-started.md 토막 2",
+      "name": "docs/getting-started.md 코드 예 2",
       "snippet": "import { DataTable, Panel } from \"kriedombu-ui\"\n\nimport PanelBoundary from \"./panel-boundary\"\n\nasync function RecentOrders() {\n  const orders = await getRecentOrders()\n  return <DataTable label=\"최근 주문\" columns={COLUMNS} rows={orders} />\n}\n\n<Panel title=\"최근 주문\" headingLevel={2}>\n  <PanelBoundary>\n    <RecentOrders />\n  </PanelBoundary>\n</Panel>"
     },
     {
       "id": "data-table--3",
-      "name": "황금 페이지 detail-page",
+      "name": "예제 페이지 detail-page",
       "snippet": "import { DataTable } from \"kriedombu-ui\"\n\n<DataTable label=\"주문 품목\" columns={COLUMNS} rows={LINES} />"
     }
   ]

@@ -1,4 +1,4 @@
-// 68 ErrorState — 명세 50의 시험 줄 · UC-68 (다시 시도의 한 바퀴는 9 RetryButton과 함께)
+// 68 ErrorState — 명세 50의 테스트 줄 · UC-68 (다시 시도의 한 바퀴는 9 RetryButton과 함께)
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -70,13 +70,13 @@ export default [
             )
             const box = await t.rect("@p404")
             const text = await t.rect('[data-testid="p404"] .kui-error-in')
-            t.ok(text.w <= 400, `글 폭 ${text.w}`)
+            t.ok(text.w <= 400, `글 너비 ${text.w}`)
             t.near(text.x + text.w / 2, box.x + box.w / 2, 1, "가운데")
             t.ok(box.h >= 900, `최소 높이 ${box.h}`)
             t.eq(
               await t.css('[data-testid="p404"] .kui-error-actions', "gap"),
               "8px",
-              "단추 사이"
+              "버튼 사이"
             )
             t.eq(
               await t.css(
@@ -84,11 +84,11 @@ export default [
                 "margin-top"
               ),
               "16px",
-              "단추 위"
+              "버튼 위"
             )
           }
         },
-      "셸 안(inShell) — 최소 420 · 위 작은 글(--x · muted · tabular-nums) · 덧붙임은 설명과 단추 사이 · 사이 8 · 단추 위 16":
+      "셸 안(inShell) — 최소 420 · 위 작은 글(--x · muted · tabular-nums) · 덧붙임은 설명과 버튼 사이 · 사이 8 · 버튼 위 16":
         async (t) => {
           for (const density of ["compact", "regular", "roomy"]) {
             await t.open({ theme: "web", density })
@@ -143,7 +143,7 @@ export default [
               act.y - (warn.y + warn.h),
               24,
               0.6,
-              "덧붙임 → 단추 24(사이 8 + 위 16)"
+              "덧붙임 → 버튼 24(사이 8 + 위 16)"
             )
             t.eq(
               await t.css('[data-testid="done"] .kui-error-text', "font-size"),
@@ -237,9 +237,9 @@ export default [
           "숫자 줄 없음"
         )
       },
-      "다시 시도 — 처리 중 내내 0.6초 바퀴를 되풀이 · 글 · 화살표 그대로 · 가운데 도는 표시 0 · 크기 변화 0 · 아이콘 16 · 여러 번 눌러도 한 번(W2 D2 71)":
+      "다시 시도 — 처리 중 내내 0.6초 바퀴를 되풀이 · 글 · 화살표 그대로 · 가운데 스피너 0 · 크기 변화 0 · 아이콘 16 · 여러 번 눌러도 한 번(W2 D2 71)":
         async (t) => {
-          // 견본의 다시 불러오기 흉내 1.5초(setTimeout) — 쥔 시계로. 「첫 바퀴 뒤에도 처리 중」을 실제 0.9초 뒤에 읽으면 부하에서 처리가 먼저 끝난다
+          // 데모의 다시 불러오기 흉내 1.5초(setTimeout) — 쥔 시계로. 「첫 바퀴 뒤에도 처리 중」을 실제 0.9초 뒤에 읽으면 부하에서 처리가 먼저 끝난다
           await t.openHeld()
           const box = await t.rect("@retry")
           const i = await t.rect(ICON)
@@ -262,7 +262,7 @@ export default [
           let r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "도는 동안 크기")
           await t.tick(800)
-          // 첫 바퀴 뒤(0.9초)에도 가운데 도는 표시로 바꾸지 않는다 — 글과 화살표가 그대로이고 화살표가 돈다
+          // 첫 바퀴 뒤(0.9초)에도 가운데 스피너로 바꾸지 않는다 — 글과 화살표가 그대로이고 화살표가 돈다
           t.eq(
             await t.$("@retry").evaluate((b) => {
               const dot = b.querySelector(".kui-busy-dot")
@@ -277,13 +277,13 @@ export default [
               ]
             }),
             ["true", false, "1", "1", "kui-turn"],
-            "첫 바퀴 뒤 — 글 · 화살표 그대로 · 도는 중 · 가운데 도는 표시 0"
+            "첫 바퀴 뒤 — 글 · 화살표 그대로 · 도는 중 · 가운데 스피너 0"
           )
           r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "처리 중 크기")
           t.eq(await t.$("@tries").textContent(), "1", "요청 한 번")
           await t.tick(1000)
-          // 처리가 끝나고 돌던 바퀴를 마칠 때까지(바퀴 끝은 CSS 움직임 — 실제 시간)
+          // 처리가 끝나고 돌던 바퀴를 마칠 때까지(바퀴 끝은 CSS 모션 — 실제 시간)
           await t.page
             .waitForFunction(
               () =>
@@ -297,7 +297,7 @@ export default [
           r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "끝난 뒤 크기")
         },
-      "onRetry — 단추 줄 끝에 다시 시도 · page는 주 단추 · block은 테두리(W2 D2 71)":
+      "onRetry — 버튼 그룹 끝에 다시 시도 · page는 primary 버튼 · block은 테두리(W2 D2 71)":
         async (t) => {
           await t.open({ theme: "web" })
           for (const [id, v] of [
@@ -326,7 +326,7 @@ export default [
             "onRetry 없으면 없음"
           )
         },
-      "움직임 줄이기 — 아이콘이 돌지 않고 요청은 나감": Object.assign(
+      "동작 줄이기 — 아이콘이 돌지 않고 요청은 나감": Object.assign(
         async (t) => {
           await t.open()
           await t.$("@retry").click()
@@ -354,7 +354,7 @@ export default [
         )
       },
       "뒤로 — 기록이 있으면 앞 화면": async (t) => {
-        // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+        // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
         await t.page.goto(`${t.base}/parts/busy-mark`)
         await t.open()
         await t.$("@back").click()
@@ -369,7 +369,7 @@ export default [
         await t.$("@back").click()
         await t.page.waitForURL((u) => u.pathname === "/")
       },
-      "360 · 320 — 480 이하에서 단추 같은 폭 · 넘침 0": async (t) => {
+      "360 · 320 — 480 이하에서 버튼 같은 너비 · 넘침 0": async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
           await t.open()
@@ -377,7 +377,7 @@ export default [
           const ws = await t.page
             .locator('[data-testid="p500"] .kui-error-actions > *')
             .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().width))
-          t.near(ws[0], ws[1], 0.6, `${w} 같은 폭`)
+          t.near(ws[0], ws[1], 0.6, `${w} 같은 너비`)
           const long = await t.$('[data-testid="long-page"]').evaluate((x) => {
             const b = x.getBoundingClientRect()
             return [...x.querySelectorAll("*")].filter(
@@ -395,7 +395,7 @@ export default [
           .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().width))
         t.ok(Math.abs(ws[0] - ws[1]) > 1, "넓으면 글 길이")
       },
-      "다크 · 강제 색 — 바탕 · 점선 · 단추": async (t) => {
+      "다크 · 강제 색상 — 바탕 · 점선 · 버튼": async (t) => {
         await t.open({ theme: "web" })
         const light = await t.css("@p404", "background-color")
         await t.open({ theme: "web", mode: "dark" })
@@ -411,7 +411,7 @@ export default [
           "dashed",
           "점선"
         )
-        t.eq(await t.css("@retry", "border-top-width"), "1px", "단추 선")
+        t.eq(await t.css("@retry", "border-top-width"), "1px", "버튼 선")
       },
       "axe — 나중에 생긴 것까지 네 테마": async (t) => {
         if (t.engine !== "chromium") return

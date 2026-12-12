@@ -1,7 +1,7 @@
 "use client"
 
-// 검토 막대(브라우저 쪽) — 사용자는 쿠키(userCookie — 견본 사용자 id · 손님은 guest)를 적고 새로 받는다, 상태는 주소의 ?state=를 바꾼다.
-// 처음 상태로는 문서를 다시 읽는다 — 견본 데이터는 정적 값이고 고친 값은 이 탭의 사본에만 있다(HTTP 시험 로그인 · 목 리셋은 뺐다 — 결정 97).
+// 검토 막대(브라우저 쪽) — 사용자는 쿠키(userCookie — 데모 사용자 id · 손님은 guest)를 적고 새로 받는다, 상태는 주소의 ?state=를 바꾼다.
+// 처음 상태로는 문서를 다시 읽는다 — 데모 데이터는 정적 값이고 고친 값은 이 탭의 사본에만 있다(HTTP 테스트 로그인 · 목 리셋은 뺐다 — 결정 97).
 // 사용자 쿠키는 검토 모드에서만 읽는다 — 일반 빌드는 막대도 없고 쿠키가 있어도 손님이다(backlog 55)
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"

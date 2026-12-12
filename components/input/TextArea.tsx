@@ -45,7 +45,7 @@ export function TextArea({
     maxLength: common.maxLength,
     countBy: common.countBy,
   })
-  // 자람: 같은 격자 칸에 값을 그린 감춘 글과 겹친다 — 자바스크립트로 높이를 재지 않는다. 끝 빈칸은 마지막 줄바꿈도 자라게
+  // 자람: 같은 그리드 칸에 값을 그린 시각적으로 숨긴 텍스트와 겹친다 — 자바스크립트로 높이를 재지 않는다. 끝 빈칸은 마지막 줄바꿈도 자라게
   return (
     <FieldShell {...common} slot="text-area" field={field} controlRef={el}>
       <div

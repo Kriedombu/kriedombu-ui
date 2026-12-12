@@ -1,7 +1,7 @@
 openapi: 3.1.0
 paths: {}
 x-kui:
-  description: "시험용 작은 계약 — contract-kui가 쓰는 꼴과 같은 들여쓰기"
+  description: "테스트용 작은 계약 — contract-kui가 쓰는 꼴과 같은 들여쓰기"
   package: "kriedombu-ui"
   entries:
     ".":
@@ -24,9 +24,9 @@ x-kui:
     Alert:
       entry: "."
 x-kui-tokens:
-  description: "시험용"
+  description: "테스트용"
   roles:
-    source: "시험"
+    source: "테스트"
     names:
       - "accent"
       - "border"

@@ -1,4 +1,4 @@
-// 28 Checkbox · CheckboxGroup · 29 RadioGroup · 30 ChoiceCard · 34 Switch — 명세 10의 시험 줄과 유즈케이스
+// 28 Checkbox · CheckboxGroup · 29 RadioGroup · 30 ChoiceCard · 34 Switch — 명세 10의 테스트 줄과 유즈케이스
 import { K } from "../lib.mjs"
 import { beforeHydration } from "../input-tools.mjs"
 
@@ -25,11 +25,11 @@ const fade = (t, sel) =>
       o *= Number(getComputedStyle(x).opacity)
     return o
   })
-/** 지금 초점의 값(입력) */
+/** 지금 포커스의 값(입력) */
 const here = (t) => t.page.evaluate(() => document.activeElement?.value ?? "")
 /**
  * 줄 끝을 누른다 — 누르는 자리(label · .kui-choice-row)가 줄 전체인지(D8 후속 · user-web backlog 47 · WAI-ARIA APG · WCAG 2.2 2.5.8).
- * 누르는 줄의 폭 = 뿌리(.kui-choice · .kui-switch) 폭이고, 글 밖에 40 넘는 자리가 있어야 시험이 뜻을 가진다. 누르는 자리는 뿌리 오른쪽 끝 4 안
+ * 누르는 줄의 너비 = 루트(.kui-choice · .kui-switch) 너비이고, 글 밖에 40 넘는 자리가 있어야 테스트가 뜻을 가진다. 누르는 자리는 루트 오른쪽 끝 4 안
  */
 const rowEnd = async (t, sel) => {
   await t.$(sel).scrollIntoViewIfNeeded()
@@ -46,7 +46,7 @@ const rowEnd = async (t, sel) => {
       y: r.y + r.height / 2,
     }
   })
-  t.near(m.row, m.root, 0.5, `누르는 줄 ${m.row} = 뿌리 폭 ${m.root}`)
+  t.near(m.row, m.root, 0.5, `누르는 줄 ${m.row} = 루트 너비 ${m.root}`)
   t.ok(m.gap > 40, `글 밖 자리 ${m.gap}`)
   await t.page.mouse.click(m.x, m.y)
   await t.page.mouse.move(0, 0)
@@ -68,7 +68,7 @@ const noOverflow = async (t) => {
       t.eq(await t.overflow(), 0, `${d} ${w} 넘침`)
     }
 }
-/** 자바스크립트를 끄고 — 붙기 전의 폼 값 */
+/** 자바스크립트를 끄고 — 하이드레이션 전의 폼 값 */
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const reduced = (f) =>
@@ -88,7 +88,7 @@ const snap = (t, id) =>
     ]
   }, `${id}-out`)
 /**
- * 05 20-5 붙기 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 · 막힌 보기는 붙은 뒤에도 처음 그대로(알림 0 · DOM · 그림).
+ * 05 20-5 하이드레이션 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 · 막힌 보기는 붙은 뒤에도 처음 그대로(알림 0 · DOM · 그림).
  * cells = [칸, 누를 보기 값(없으면 첫 입력)]
  */
 const earlyLocked = async (t, slug, cells) => {
@@ -106,7 +106,7 @@ const earlyLocked = async (t, slug, cells) => {
     pressed = await all()
   })
   const after = await all()
-  // 바뀐 칸만 짧게 — 칸마다 붙은 뒤의 「알림 · 켜진 입력 · 그린 수」, 그리고 붙기 전에 브라우저가 입력을 바꾼 칸
+  // 바뀐 칸만 짧게 — 칸마다 붙은 뒤의 「알림 · 켜진 입력 · 그린 수」, 그리고 하이드레이션 전에 브라우저가 입력을 바꾼 칸
   const short = (id) => id.replace(/^early-/, "")
   const differs = (a, b) => JSON.stringify(a) !== JSON.stringify(b)
   const changed = cells
@@ -117,7 +117,7 @@ const earlyLocked = async (t, slug, cells) => {
     .filter((id) => differs(pressed[id][1], before[id][1]))
   t.ok(
     !changed.length,
-    `붙기 전 누름이 바꿈 ${changed.map((id) => `${short(id)}=${JSON.stringify(after[id])}`).join(" ")} · 브라우저가 누름을 받은 칸 [${took.map(short).join(",")}]`
+    `하이드레이션 전 누름이 바꿈 ${changed.map((id) => `${short(id)}=${JSON.stringify(after[id])}`).join(" ")} · 브라우저가 누름을 받은 칸 [${took.map(short).join(",")}]`
   )
 }
 
@@ -138,7 +138,7 @@ const checkbox = {
         await t.open({ theme: "web", mode })
         const a = await t.rect(box("one"))
         t.eq([a.w, a.h], [16, 16], "네모")
-        t.eq(await t.css(box("one"), "border-radius"), "4.5px", "모서리")
+        t.eq(await t.css(box("one"), "border-radius"), "4.5px", "radius")
         await t.$(box("one")).click()
         t.ok(await on(t, input("one")), "네모 누름")
         t.eq(await t.rect(box("one")), a, "켠 네모")
@@ -156,7 +156,7 @@ const checkbox = {
         t.eq(await t.$("@one-count").textContent(), "2", "onChange")
       }
     },
-    "05 20-5 붙기 전에 누른 체크 · 묶음 보기 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+    "05 20-5 하이드레이션 전에 누른 체크 · 묶음 보기 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
         await beforeHydration(t, "checkbox", async () => {
@@ -168,9 +168,9 @@ const checkbox = {
         t.eq(
           await t.$("@early-out").textContent(),
           "true|1",
-          "조절됨 — 알림 한 번"
+          "제어됨 — 알림 한 번"
         )
-        t.ok(await on(t, input("early")), "조절됨 — 켜짐")
+        t.ok(await on(t, input("early")), "제어됨 — 켜짐")
         t.ok(await on(t, input("early-u")), "조절 안 됨 — 켜짐")
         t.eq(
           await t.$("@early-g-value").textContent(),
@@ -196,7 +196,7 @@ const checkbox = {
           "DOM 값"
         )
       },
-    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 · 비활성 묶음 · 막힌 보기는 받지 않음":
+    "05 20-5 하이드레이션 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 · 비활성 묶음 · 막힌 보기는 받지 않음":
       (t) =>
         earlyLocked(t, "checkbox", [
           ["early-ro"],
@@ -247,14 +247,14 @@ const checkbox = {
         "별표가 보이고 대체 글이 빔"
       )
     },
-    "UC-28-04 · 05 필수 거절 — 오류가 도움말 자리 · 이어짐 · 첫 보기에 초점 · 켜면 도움말":
+    "UC-28-04 · 05 필수 거절 — 오류가 도움말 자리 · 이어짐 · 첫 보기에 포커스 · 켜면 도움말":
       async (t) => {
         await t.open()
         await t.page
           .locator('[data-testid="group-form"] button[type="submit"]')
           .click()
         await t.wait(150)
-        t.ok(await at(t, input("group")), "첫 보기에 초점")
+        t.ok(await at(t, input("group")), "첫 보기에 포커스")
         const g = t.$("@group")
         t.ok(
           /받을 알림을 하나 이상 선택해 주십시오/.test(await g.innerText()),
@@ -296,7 +296,7 @@ const checkbox = {
         )
         t.eq(await t.$("@group-value").textContent(), "order", "값")
       },
-    "필수 동의 — 거절이면 초점 · 글에 맞춘 오류 · 첫 줄 가운데 네모": async (
+    "필수 동의 — 거절이면 포커스 · 글에 맞춘 오류 · 첫 줄 가운데 네모": async (
       t
     ) => {
       await t.page.setViewportSize({ width: 360, height: 800 })
@@ -305,7 +305,7 @@ const checkbox = {
         .locator('[data-testid="consent-form"] button[type="submit"]')
         .click()
       await t.wait(150)
-      t.ok(await at(t, input("consent")), "초점")
+      t.ok(await at(t, input("consent")), "포커스")
       t.ok(/동의해 주십시오/.test(await desc(t, input("consent"))), "이어짐")
       const text = await t.rect('[data-testid="consent"] .kui-choice-text')
       const note = await t.rect('[data-testid="consent"] .kui-field-note')
@@ -439,7 +439,7 @@ const checkbox = {
       )
     },
     "UC-28-11 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/checkbox`)
       await t.page
         .locator('[data-testid="f-group"] label', { hasText: "단가 변경" })
@@ -484,13 +484,13 @@ const checkbox = {
       t.eq(await t.rect(box("group")), a, "누름")
       await t.page.mouse.up()
     },
-    "UC-28-14 강제 색 — 켜짐은 2px 테두리": forced(async (t) => {
+    "UC-28-14 강제 색상 — 켜짐은 2px 테두리": forced(async (t) => {
       await t.open()
       t.eq(await t.css(box("uncontrolled"), "border-top-width"), "2px", "켜짐")
       t.eq(await t.css(box("one"), "border-top-width"), "1px", "꺼짐")
       t.eq(await t.css(box("all"), "border-top-width"), "2px", "일부")
     }),
-    "UC-28-14 움직임 0": reduced(async (t) => {
+    "UC-28-14 모션 0": reduced(async (t) => {
       await t.open()
       t.ok(
         parseFloat(await t.css(box("one"), "transition-duration")) < 0.001,
@@ -512,7 +512,7 @@ const radio = {
       t.ok(await on(t, input("base", 2)), "셋째 보기 고름(둘째는 막힘)")
       t.eq(await t.$("@base-count").textContent(), "1", "onChange")
     },
-    "05 20-5 붙기 전에 누른 보기 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+    "05 20-5 하이드레이션 전에 누른 보기 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
         await beforeHydration(t, "radio-group", async () => {
@@ -522,11 +522,11 @@ const radio = {
         t.eq(
           await t.$("@early-out").textContent(),
           "pickup|1",
-          "조절됨 — 알림 한 번"
+          "제어됨 — 알림 한 번"
         )
         t.ok(
           await on(t, '[data-testid="early"] input[value="pickup"]'),
-          "조절됨 — 켜짐"
+          "제어됨 — 켜짐"
         )
         t.ok(
           await on(t, '[data-testid="early-u"] input[value="pickup"]'),
@@ -545,7 +545,7 @@ const radio = {
           "조절 안 됨 — 이어짐(새 보기 켜짐)"
         )
       },
-    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기는 받지 않음":
+    "05 20-5 하이드레이션 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기는 받지 않음":
       (t) =>
         earlyLocked(t, "radio-group", [
           ["early-ro", "pickup"],
@@ -608,7 +608,7 @@ const radio = {
         ["ArrowRight", "pickup"],
       ]) {
         await t.page.keyboard.press(k)
-        t.eq(await here(t), v, `${k} 초점`)
+        t.eq(await here(t), v, `${k} 포커스`)
         t.eq(await t.$("@base-value").textContent(), v, `${k} 값`)
       }
       await t.page.keyboard.press("Tab")
@@ -629,7 +629,7 @@ const radio = {
       await t.page.keyboard.press("End")
       await t.page.keyboard.press("Home")
       t.eq(await t.$("@base-value").textContent(), "없음", "Home · End")
-      t.eq(await here(t), "parcel", "초점")
+      t.eq(await here(t), "parcel", "포커스")
       await t.page.keyboard.press("Space")
       t.eq(await t.$("@base-value").textContent(), "parcel", "Space")
     },
@@ -645,7 +645,7 @@ const radio = {
         "aria-required"
       )
     },
-    "UC-29-06 거절 — 첫 보기에 초점 · 오류가 도움말 자리 · 이어짐": async (
+    "UC-29-06 거절 — 첫 보기에 포커스 · 오류가 도움말 자리 · 이어짐": async (
       t
     ) => {
       await t.open()
@@ -653,7 +653,7 @@ const radio = {
         .locator('[data-testid="req-form"] button[type="submit"]')
         .click()
       await t.wait(150)
-      t.eq(await here(t), "tax", "초점")
+      t.eq(await here(t), "tax", "포커스")
       t.ok(/증빙을 선택해 주십시오/.test(await desc(t, input("req"))), "이어짐")
       t.ok(!/나중에 바꿀 수/.test(await t.$("@req").innerText()), "도움말 감춤")
       t.eq(
@@ -740,7 +740,7 @@ const radio = {
       t.eq(await t.$("@echo-action-out").textContent(), "proof=tax", "폼 동작")
     },
     "UC-29-10 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/radio-group`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "세금계산서" })
@@ -767,12 +767,12 @@ const radio = {
         t.eq(await t.css(row("base"), "font-weight"), "400", `${d} 굵기`)
       }
     },
-    "UC-29-13 강제 색 — 켜짐 2px": forced(async (t) => {
+    "UC-29-13 강제 색상 — 켜짐 2px": forced(async (t) => {
       await t.open()
       t.eq(await t.css(box("flow"), "border-top-width"), "2px", "켜짐")
       t.eq(await t.css(box("flow", 1), "border-top-width"), "1px", "꺼짐")
     }),
-    "UC-29-13 움직임 0": reduced(async (t) => {
+    "UC-29-13 모션 0": reduced(async (t) => {
       await t.open()
       t.ok(
         parseFloat(
@@ -796,7 +796,7 @@ const radio = {
 const choiceCard = {
   slug: "choice-card",
   tests: {
-    "05 20-5 붙기 전에 누른 카드 — 하나 · 여럿 모두 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+    "05 20-5 하이드레이션 전에 누른 카드 — 하나 · 여럿 모두 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
         await beforeHydration(t, "choice-card", async () => {
@@ -808,12 +808,12 @@ const choiceCard = {
         t.eq(
           await t.$("@early-out").textContent(),
           "card|1",
-          "하나 조절됨 — 알림 한 번"
+          "하나 제어됨 — 알림 한 번"
         )
         t.eq(
           await t.$("@early-m-out").textContent(),
           "card|1",
-          "여럿 조절됨 — 알림 한 번"
+          "여럿 제어됨 — 알림 한 번"
         )
         for (const id of ["early", "early-u", "early-m", "early-mu"])
           t.ok(
@@ -835,7 +835,7 @@ const choiceCard = {
           "여럿 조절 안 됨 — 이어짐(다시 누르면 꺼짐)"
         )
       },
-    "05 20-5 붙기 전 누름 — 하나 · 여럿의 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개 · 막힌 보기는 받지 않음":
+    "05 20-5 하이드레이션 전 누름 — 하나 · 여럿의 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개 · 막힌 보기는 받지 않음":
       (t) =>
         earlyLocked(
           t,
@@ -913,7 +913,7 @@ const choiceCard = {
       await t.page.keyboard.press("Space")
       t.eq(await t.$("@many-value").textContent(), "order", "켬 끔")
     },
-    "UC-30-05 이름은 제목 + 설명 · 아이콘 안 읽힘 · 안에 링크 · 단추 없음":
+    "UC-30-05 이름은 제목 + 설명 · 아이콘 안 읽힘 · 안에 링크 · 버튼 없음":
       async (t) => {
         await t.open()
         const a = await t.aria("@one")
@@ -927,10 +927,10 @@ const choiceCard = {
             .locator('[data-testid="one"] .kui-choice-card :is(a, button)')
             .count(),
           0,
-          "링크 · 단추"
+          "링크 · 버튼"
         )
       },
-    "UC-30-06 막힌 카드 — 흐리지 않음 · 까닭이 보이고 읽힘 · 초점은 닿고 값은 그대로":
+    "UC-30-06 막힌 카드 — 흐리지 않음 · 이유가 보이고 읽힘 · 포커스는 닿고 값은 그대로":
       async (t) => {
         await t.open()
         t.eq(await t.css(card("one", 2), "opacity"), "1", "흐리지 않음")
@@ -938,11 +938,11 @@ const choiceCard = {
         t.eq(
           await t.css('[data-testid="one"] .kui-choice-card-reason', "color"),
           await t.token("@one", "danger-soft-foreground"),
-          "까닭 색"
+          "이유 색"
         )
         await t.$(input("one", 1)).focus()
         await t.page.keyboard.press("ArrowDown")
-        t.eq(await here(t), "credit", "초점이 닿음")
+        t.eq(await here(t), "credit", "포커스가 닿음")
         t.eq(
           await t.$(input("one", 2)).getAttribute("aria-disabled"),
           "true",
@@ -950,14 +950,14 @@ const choiceCard = {
         )
         t.ok(
           /10만 원부터/.test(await desc(t, input("one", 2))),
-          "까닭이 설명으로"
+          "이유가 설명으로"
         )
         await t.page.keyboard.press("Space")
         await t.$(card("one", 2)).click({ force: true })
         t.eq(await t.$("@one-value").textContent(), "month", "값 그대로")
         t.ok(await on(t, input("one", 0)), "켜진 것 그대로")
-        // 까닭이 없으면 0.5 + 초점 안 닿음
-        t.eq(await t.css(card("one", 3), "opacity"), "0.5", "까닭 없음")
+        // 이유가 없으면 0.5 + 포커스 안 닿음
+        t.eq(await t.css(card("one", 3), "opacity"), "0.5", "이유 없음")
         t.ok(await t.$(input("one", 3)).isDisabled(), "비활성")
         // 여러 개
         await t.$(input("many", 2)).focus()
@@ -966,7 +966,7 @@ const choiceCard = {
         t.eq(await t.$("@many-value").textContent(), "", "여러 개도 그대로")
         t.ok(!(await on(t, input("many", 2))), "꺼진 채")
       },
-    "UC-30-07 거절 — 선 danger · 이어짐 · 막히지 않은 첫 카드에 초점": async (
+    "UC-30-07 거절 — 선 danger · 이어짐 · 막히지 않은 첫 카드에 포커스": async (
       t
     ) => {
       await t.open()
@@ -974,7 +974,7 @@ const choiceCard = {
         .locator('[data-testid="req-form"] button[type="submit"]')
         .click()
       await t.wait(150)
-      t.eq(await here(t), "tax", "초점")
+      t.eq(await here(t), "tax", "포커스")
       t.eq(
         await t.css(card("req", 1), "border-top-color"),
         await t.token("@req", "danger"),
@@ -983,7 +983,7 @@ const choiceCard = {
       t.ok(/증빙을 선택/.test(await desc(t, input("req", 1))), "이어짐")
       t.ok(!/나중에 바꿀/.test(await t.$("@req").innerText()), "도움말 감춤")
     },
-    "UC-30-08 올림 press · 누름 크기 0 · 초점 카드 바깥 2": async (t) => {
+    "UC-30-08 올림 press · 누름 크기 0 · 포커스 카드 바깥 2": async (t) => {
       await t.open({ theme: "web" })
       const a = await t.rect(card("one", 1))
       await t.$(card("one", 1)).hover()
@@ -1063,7 +1063,7 @@ const choiceCard = {
       )
     },
     "UC-30-12 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/choice-card`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "월말 청구" })
@@ -1072,14 +1072,14 @@ const choiceCard = {
       await t.page.waitForURL(/pay=/)
       t.eq(new URL(t.page.url()).searchParams.get("pay"), "month", "값")
     }),
-    "UC-30-13 밀도 — 여백 · 모서리 · 아이콘 20": async (t) => {
+    "UC-30-13 밀도 — 여백 · radius · 아이콘 20": async (t) => {
       for (const d of DENS) {
         await t.open({ density: d, radius: "base" })
         t.eq(await t.css(card("one"), "padding-top"), P[d], `${d} 여백`)
         t.eq(
           await t.css(card("one"), "border-top-left-radius"),
           { compact: "8px", regular: "8px", roomy: "12px" }[d],
-          `${d} 모서리`
+          `${d} radius`
         )
         const i = await t.rect('[data-testid="one"] .kui-choice-card-icon svg')
         t.eq([i.w, i.h], [20, 20], `${d} 아이콘`)
@@ -1100,7 +1100,7 @@ const choiceCard = {
       t.eq(await fade(t, mark("dis")), 0.5, "비활성")
       t.ok(/항목이 없습니다/.test(await t.$("@none").innerText()), "보기 0개")
     },
-    "UC-30-14 강제 색 — 켜짐 2px · 표시가 보임": forced(async (t) => {
+    "UC-30-14 강제 색상 — 켜짐 2px · 표시가 보임": forced(async (t) => {
       await t.open()
       t.eq(await t.css(card("one", 0), "border-top-width"), "2px", "카드")
       t.eq(await t.css(mark("one", 0), "border-top-width"), "2px", "표시")
@@ -1126,7 +1126,7 @@ const sw = {
       t.ok(await on(t, input("base")), "켬")
       t.eq(await t.$("@base-count").textContent(), "1", "onChange")
     },
-    "05 20-5 붙기 전에 누른 스위치 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+    "05 20-5 하이드레이션 전에 누른 스위치 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
         await beforeHydration(t, "switch", async () => {
@@ -1136,9 +1136,9 @@ const sw = {
         t.eq(
           await t.$("@early-out").textContent(),
           "true|1",
-          "조절됨 — 알림 한 번"
+          "제어됨 — 알림 한 번"
         )
-        t.ok(await on(t, input("early")), "조절됨 — 켜짐")
+        t.ok(await on(t, input("early")), "제어됨 — 켜짐")
         t.ok(await on(t, input("early-u")), "조절 안 됨 — 켜짐")
         // 붙은 뒤 누름은 이어받은 값에서 시작 — 한 번 누르면 꺼짐
         await t.$('[data-testid="early"] .kui-switch-row').click()
@@ -1146,7 +1146,7 @@ const sw = {
         await t.$('[data-testid="early-u"] .kui-switch-row').click()
         t.ok(!(await on(t, input("early-u"))), "조절 안 됨 — 이어짐")
       },
-    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 응답 기다림) · 비활성은 받지 않음":
+    "05 20-5 하이드레이션 전 누름 — 마감(읽기 전용 · 응답 기다림) · 비활성은 받지 않음":
       (t) =>
         earlyLocked(t, "switch", [["early-ro"], ["early-pend"], ["early-dis"]]),
     "UC-34-01 글과 손잡이가 바로 뒤집음 · 색 · 40×20 · 크기 변화 0": async (
@@ -1214,7 +1214,7 @@ const sw = {
     },
     "UC-34-04 실패하면 값이 되돌아가고 읽힘": async (t) => {
       await t.open()
-      // 실패하는 때를 시험이 정한다(견본의 0.3초 대신) — 「바로 켜짐」을 재기 전에 끝나지 않게
+      // 실패하는 때를 테스트가 정한다(데모의 0.3초 대신) — 「바로 켜짐」을 재기 전에 끝나지 않게
       await t.page.evaluate(() => (window.__kuiHold = true))
       await t.$(row("fail")).click()
       t.ok(await on(t, input("fail")), "바로 켜짐")
@@ -1231,7 +1231,7 @@ const sw = {
     },
     "UC-34-04 실패 — 빠르게 두 번 눌러도 앞 되돌림이 지워져 저장된 값(꺼짐)으로 끝남(W2 D2 6)":
       async (t) => {
-        // 견본의 0.3초를 시험이 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이).
+        // 데모의 0.3초를 테스트가 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이).
         // 심기만 한 시계(page.clock.install)는 실제 시간을 따라 흘러 누름 사이에 0.3초가 지나면 되돌림이 돈다 — 열고 멈추는 t.openHeld로(check:test-waits ⑬)
         await t.openHeld()
         await t.$(row("fail")).click()
@@ -1244,17 +1244,17 @@ const sw = {
         await t.tick(1000)
         t.ok(!(await on(t, input("fail"))), "한 번 되돌아감")
       },
-    "UC-34-05 응답 전 다시 눌러도 나가지 않음 · 흐리지 않음 · 초점 그대로":
+    "UC-34-05 응답 전 다시 눌러도 나가지 않음 · 흐리지 않음 · 포커스 그대로":
       async (t) => {
         await t.open()
-        // 응답하는 때를 시험이 정한다(견본의 0.8초 대신) — 다시 누르는 동안 끝나지 않게
+        // 응답하는 때를 테스트가 정한다(데모의 0.8초 대신) — 다시 누르는 동안 끝나지 않게
         await t.page.evaluate(() => (window.__kuiHold = true))
         await t.$(row("lock")).click()
         await t.$(row("lock")).click({ force: true })
         await t.page.keyboard.press("Space")
         t.eq(await t.$("@lock-count").textContent(), "1", "한 번")
         t.ok(await on(t, input("lock")), "켜짐")
-        t.ok(await at(t, input("lock")), "초점")
+        t.ok(await at(t, input("lock")), "포커스")
         await t.page.mouse.move(0, 0)
         await t.wait(50)
         t.eq(await t.css("@lock", "opacity"), "1", "흐림 없음")
@@ -1269,7 +1269,7 @@ const sw = {
           ),
           "모양 그대로"
         )
-        t.ok(await at(t, input("lock")), "초점")
+        t.ok(await at(t, input("lock")), "포커스")
         t.eq(await t.$("@lock-count").textContent(), "1", "응답 전 한 번")
         await t.page.evaluate(() => window.__kuiDone())
         await t.page.waitForFunction(
@@ -1326,7 +1326,7 @@ const sw = {
     },
     "UC-34-08 새로고침 뒤 앱 값대로 · 자바스크립트 없이 폼 값": noJs(
       async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/switch`)
         t.ok(
           await t.page
@@ -1372,7 +1372,7 @@ const sw = {
         t.eq(await t.css(row("base"), "font-weight"), "400", `${d} 굵기`)
       }
     },
-    "UC-34-11 강제 색 — 켜짐 2px · 손잡이 자리": forced(async (t) => {
+    "UC-34-11 강제 색상 — 켜짐 2px · 손잡이 자리": forced(async (t) => {
       await t.open()
       t.eq(
         await t.css(
@@ -1395,7 +1395,7 @@ const sw = {
       t.ok(th.x - tr.x > 10 && th.right <= tr.right, "켜진 쪽에")
       t.eq([tr.w, tr.h], [40, 20], "크기 그대로")
     }),
-    "UC-34-11 움직임 줄이기 — 손잡이가 미끄러지지 않음": reduced(async (t) => {
+    "UC-34-11 동작 줄이기 — 손잡이가 미끄러지지 않음": reduced(async (t) => {
       await t.open()
       const d = await t.css(
         '[data-testid="base"] .kui-switch-thumb',

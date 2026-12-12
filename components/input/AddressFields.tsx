@@ -26,7 +26,7 @@ import { useRenderState } from "../core/render-state.ts"
 
 export type AddressValue = { zip: string; address: string; detail: string }
 export type Postcode = {
-  /** 잠긴 칸에 초점이 오면 — 창을 미리 불러 둔다 */
+  /** 잠긴 칸에 포커스가 오면 — 창을 미리 불러 둔다 */
   preload?: () => void
   /** 창이 뜨면 이행, 불러오지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
   open: (
@@ -46,7 +46,7 @@ export type AddressFieldsProps = DomProps & {
   /** 폼 이름 */
   names?: { zip: string; address: string; detail: string }
   form?: string
-  /** 주소 칸의 이름표(회사 꼴은 앱의 글) */
+  /** 주소 칸의 라벨(회사 꼴은 앱의 글) */
   addressLabel?: string
   /** 길이 상한 — 앱 */
   maxLengths?: { address?: number; detail?: number }
@@ -61,7 +61,7 @@ const EMPTY: AddressValue = { zip: "", address: "", detail: "" }
 const NAMES = { zip: "zip", address: "address", detail: "detail" }
 
 /**
- * 앱의 창이 사라진 다음 초점을 한 번 준다 — 창 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
+ * 앱의 창이 사라진 다음 포커스를 한 번 준다 — 창 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
  * 기다리는 창은 이 칸을 담지 않은 맨 위 창(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
  */
 function afterDialogs(
@@ -100,7 +100,7 @@ function AddressInput({
     | "aria-haspopup"
   >
   inputRef?: Ref<HTMLInputElement>
-  /** 잠긴 칸 — search 누르면 창, hold 초점을 받지 않음 */
+  /** 잠긴 칸 — search 누르면 창, hold 포커스를 받지 않음 */
   opens?: "search" | "hold"
   maxLength?: number
   inputMode?: "numeric"

@@ -1,4 +1,4 @@
-/** 창 견본의 칸 — 창은 어떤 칸이든 받는다는 것을 HTML 칸(같은 표지 data-slot · data-invalid)으로 본다. 13 Field와 함께인 것은 56의 이름 칸 */
+/** 창 데모의 칸 — 창은 어떤 칸이든 받는다는 것을 HTML 칸(같은 표지 data-slot · data-invalid)으로 본다. 13 Field와 함께인 것은 56의 이름 칸 */
 export function DemoField({
   label,
   error,

@@ -1,4 +1,4 @@
-# 디자인 시스템 패키지의 크기 예산 — 레퍼런스 조사
+# 디자인 시스템 패키지의 번들 크기 예산 — 레퍼런스 조사
 
 조사일 2026-12-12. 1차 문서 · 레포 설정 파일을 직접 받아 읽은 것을 앞에 두었습니다. 레포 설정은 그날 기본 갈래(main · master · canary)의 raw 파일입니다. 「확인 못 함」은 찾지 못했거나 읽지 못한 것이고, 「추정」은 제 판단입니다.
 
@@ -21,7 +21,7 @@
 - 인용: "A performance budget is where you set a limit for a specific feature of your page. This could be a specific load time, the number of requests a webpage makes, the size of the page, or a combination of these things."
 - 인용: "Every time you modify a page or add to it, check to see if you're still within your budget." 넘으면 "optimising a feature on your page / removing a feature from your page / not adding the new feature to your page".
 - 인용: "It's important to set your performance budget as early as possible in the service design process. Applying a budget halfway through building a service will limit its effectiveness".
-- **숫자 · 기기 · 망 기준 · 여유 %는 이 쪽에 없습니다.** CI 도구 이름도 없습니다(Lighthouse · WebPageTest · PageSpeed Insights · sitespeed.io를 시험 도구로만 듭니다).
+- **숫자 · 기기 · 망 기준 · 여유 %는 이 쪽에 없습니다.** CI 도구 이름도 없습니다(Lighthouse · WebPageTest · PageSpeed Insights · sitespeed.io를 테스트 도구로만 듭니다).
 
 ### 1.3 web.dev
 
@@ -32,7 +32,7 @@
 - 경고 · 오류 두 단계나 여유 %는 이 쪽에 없습니다.
 
 **「Your first performance budget」** — https://web.dev/articles/your-first-performance-budget
-- 사용자가 차이를 느끼는 문턱이 20%라서, 이미 있는 사이트는 「지금보다 20% 빠르게」로 첫 예산을 두라고 합니다. 경쟁 사이트 "10 or so"와 견주라고도 합니다.
+- 사용자가 차이를 느끼는 임계값이 20%라서, 이미 있는 사이트는 「지금보다 20% 빠르게」로 첫 예산을 두라고 합니다. 경쟁 사이트 "10 or so"와 견주라고도 합니다.
 - 조건별 예시 표(단위가 적혀 있지 않으나 합계로 보아 KB — 압축 뒤):
 
 | 조건 | 합계 | JS | 이미지 | CSS | HTML | 글꼴 | TTI |
@@ -129,7 +129,7 @@ TanStack Query의 꼴 — **「전체」 하나 + 「흔히 쓰는 import 묶음
 | --- | --- | --- | --- | --- | --- | --- |
 | **size-limit** | 14.3.0 · 2026-10-22 | 빈 프로젝트에 라이브러리를 넣어 묶은 결과(번들러 플러그인) 또는 파일 그대로(`file`) | **예** — `import: "{ Button }"`로 「이 import 하나가 앱에 더하는 크기」. `*`는 전체 내보냄 | **brotli**. `"gzip": true`면 gzip, `"brotli": false`면 압축 없음 | GitHub Action(`andresz1/size-limit-action`)이 PR에 댓글 · 거절 | 프리셋: `preset-small-lib` = rolldown + file · `preset-big-lib` = webpack + file + time · `preset-app` = file + time(번들러 없음). `@size-limit/esbuild`는 따로 설치. `ignore`로 peer 제외. `--why`로 무엇이 큰지 |
 | **bundlewatch** | 1.2.0 · 2026-11-05 | 빌드가 끝난 **파일**(glob) 하나하나 | **아니오** — 묶지 않음. 이미 만들어진 파일을 잼 | **gzip**(brotli · none 지원) | 예 — 대상 갈래와 견줘 GitHub 상태로 | `maxSize` 넘으면 종료 코드 1 |
-| **bundlesize** | 0.18.2 · 2024-03-15 | 빌드 파일(glob) | 아니오 | **gzip**(brotli · none) | 예(GitHub 상태) | 2024년 뒤 새 판 없음 — 새로 고르지 않는 편(추정) |
+| **bundlesize** | 0.18.2 · 2024-03-15 | 빌드 파일(glob) | 아니오 | **gzip**(brotli · none) | 예(GitHub 상태) | 2024년 뒤 새 버전 없음 — 새로 고르지 않는 편(추정) |
 | **단순 gzip 합**(자체 스크립트) | — | dist 파일 크기 합 | 아니오 | 고르기 나름 | 직접 만들어야 | 가장 단순. 하지만 쓰는 쪽이 일부만 import할 때의 크기를 못 봄 |
 | **MUI bundle-size-checker · Primer 스크립트** | — | 진입점 · 내보낸 이름마다 묶어 잼 | **예** | gzip(min) | 스냅숏 비교 보고 | 레포 전용. 생각은 size-limit `import`와 같음 |
 | **webpack `performance`** | — | 진입점 · 자산 크기 | 앱 빌드 결과라 반영됨 | 문서에 압축 여부 언급 없음 | 아니오 | 기본 `maxAssetSize` · `maxEntrypointSize` 250000바이트 · production에서 `hints: 'warning'` |
@@ -137,7 +137,7 @@ TanStack Query의 꼴 — **「전체」 하나 + 「흔히 쓰는 import 묶음
 
 장단점 정리:
 - **트리 셰이킹을 반영하려면 「묶어서 잼」 쪽**(size-limit의 rolldown · esbuild · webpack 플러그인, MUI · Primer 스크립트)이어야 합니다. bundlewatch · bundlesize · gzip 합은 dist 파일을 통째로 재므로, 쓰는 쪽이 `Button` 하나만 불러도 전체 크기가 나옵니다.
-- 이름 하나씩 재면 **어느 부품이 무엇을 끌고 오는지**(예: 한 부품이 큰 의존성을 import)를 짚을 수 있습니다. 대신 이름 수만큼 묶어서 시간이 걸립니다(Primer는 이름마다 rolldown 한 번).
+- 이름 하나씩 재면 **어느 컴포넌트가 무엇을 끌고 오는지**(예: 한 컴포넌트가 큰 의존성을 import)를 짚을 수 있습니다. 대신 이름 수만큼 묶어서 시간이 걸립니다(Primer는 이름마다 rolldown 한 번).
 - **CSS**: size-limit은 CSS 파일을 잴 수 있으나 README가 이렇게 경고합니다 — "If you use Size Limit to track the size of CSS files, make sure to set `webpack: false`. Otherwise, you will get wrong numbers, because webpack inserts `style-loader` runtime (≈2 kB) into the bundle. With `@size-limit/rolldown` set `rolldown: false`: Rolldown does not bundle CSS and will fail on a CSS entry point." 즉 CSS는 `file` 플러그인만으로 파일 크기를 재는 꼴입니다. Primer 스크립트는 CSS를 빈 모듈로 바꿔 JS만 잽니다.
 - **peer 의존성**: TanStack(`ignore: ["react","react-dom"]`) · Primer(dependencies · peer 모두 external) · MUI(peer 자동 제외)처럼 **peer는 빼고 재는 것이 일반**입니다. react-aria · HeroUI가 이 패키지의 peer인지 dependencies인지에 따라 「이 패키지가 더하는 크기」의 뜻이 달라집니다 — 둘 다 재 두는 것이 판단에 도움이 됩니다(추정).
 - **압축**: size-limit은 brotli, bundlewatch · bundlesize · Primer · MUI는 gzip입니다. 배포 서버가 무엇으로 보내는지(Vercel 등은 brotli를 주로 씀 — 추정)에 맞추되, 다른 라이브러리와 견주려면 gzip이 흔합니다.
@@ -150,7 +150,7 @@ TanStack Query의 꼴 — **「전체」 하나 + 「흔히 쓰는 import 묶음
 
 - **`First Load JS`는 Next 16에서 없어졌습니다.** `app/guides/upgrading/version-16.md` 인용: "**Next.js 16** removes the `size` and `First Load JS` metrics from the `next build` output. We found these to be inaccurate in server-driven architectures using React Server Components. Both our Turbopack and Webpack implementations had issues, and disagreed on how to account for Client Components payload."
 - 같은 곳의 대안 인용: "The most effective way to measure actual route performance is through tools such as Chrome Lighthouse or Vercel Analytics, which focus on Core Web Vitals and downloaded resource sizes."
-- 없앤 커밋: vercel/next.js #83815 「Remove JS size reporting from next build」 — CSS 청크를 JS로 셌고, 경로마다 「공통 청크」 계산이 믿을 수 없었다는 까닭(https://app.semanticdiff.com/gh/vercel/next.js/commit/18e7c84af25c69c7807026a9044819ace1780abb 의 커밋 설명 요약).
+- 없앤 커밋: vercel/next.js #83815 「Remove JS size reporting from next build」 — CSS 청크를 JS로 셌고, 경로마다 「공통 청크」 계산이 믿을 수 없었다는 이유(https://app.semanticdiff.com/gh/vercel/next.js/commit/18e7c84af25c69c7807026a9044819ace1780abb 의 커밋 설명 요약).
 - **Turbopack 묶음 분석기 `next analyze`**(`app/guides/package-bundling.md` · `app/api-reference/cli/next.md`):
   - v16.1부터: `pnpm next analyze` — 경로별로 클라이언트 · 서버 보기를 바꾸고, 모듈이 들어온 import 사슬을 봅니다. 앱 빌드 결과물은 만들지 않습니다.
   - `--output`: 서버를 띄우지 않고 `.next/diagnostics/analyze`에 씁니다. `--snapshot <이름>`으로 이름 붙인 스냅숏.
@@ -159,20 +159,20 @@ TanStack Query의 꼴 — **「전체」 하나 + 「흔히 쓰는 import 묶음
   - Webpack 쪽은 `@next/bundle-analyzer` 플러그인. `production-checklist.md`는 이것과 Bundle Phobia · bundlejs를 듭니다.
 - 공식 문서가 「첫 로드 JS 한도를 CI에서 실패시키는 법」을 주지는 않습니다(확인한 범위에서 없음). 쓸 수 있는 길(추정 — 공식 권장은 Lighthouse뿐):
   1. Lighthouse(또는 LHCI)의 `resource-summary:script:size` — 실제로 받은 스크립트 전송 바이트. Next 문서가 이름을 대는 도구라 가장 공식에 가깝습니다.
-  2. 브라우저 시험(Playwright)에서 첫 화면을 연 뒤 `performance.getEntriesByType('resource')` 중 스크립트의 `transferSize`(압축된 전송 크기) · `encodedBodySize`를 합해 한도와 견줌 — 레포에 이미 브라우저 시험이 있으면 덧붙이기 쉬움(추정 · 공식 문서 근거 아님).
+  2. 브라우저 테스트(Playwright)에서 첫 화면을 연 뒤 `performance.getEntriesByType('resource')` 중 스크립트의 `transferSize`(압축된 전송 크기) · `encodedBodySize`를 합해 한도와 견줌 — 레포에 이미 브라우저 테스트가 있으면 덧붙이기 쉬움(추정 · 공식 문서 근거 아님).
   3. `next analyze --output --snapshot` + `export --route`로 경로별 모듈 그래프를 받아 합산 — 필드를 확인한 뒤에만(확인 못 함).
 
 ---
 
 ## 5. 우리 패키지에 옮길 때 고를 것(조사에서 나온 선택지 — 결정 아님)
 
-1. 예산 근거: ① 지금 잰 값 + 여유(size-limit README 25% · 작은 라이브러리는 1 kB) ② Alex Russell 2026 표에서 앱 몫을 거꾸로 나눔 — 둘을 함께 쓰면 ②가 상한, ①이 회귀 문턱이 됩니다(추정).
+1. 예산 근거: ① 지금 잰 값 + 여유(size-limit README 25% · 작은 라이브러리는 1 kB) ② Alex Russell 2026 표에서 앱 몫을 거꾸로 나눔 — 둘을 함께 쓰면 ②가 상한, ①이 회귀 임계값이 됩니다(추정).
 2. 재는 단위: dist 전체(gzip 합 · bundlewatch) / 진입점 전체 + 흔한 import 묶음(TanStack 꼴) / 내보낸 이름마다(Primer · MUI 꼴).
 3. 압축: gzip(견주기 쉬움 — Primer · MUI · bundlewatch) / brotli(size-limit 기본 · 실제 전송에 가까움).
 4. peer(React · react-aria · HeroUI) 포함 여부.
 5. CSS: `file`만으로 파일 크기(size-limit `webpack: false` · `rolldown: false`) 또는 bundlewatch로 CSS 파일 glob.
 6. 실패시킬지 보고만 할지: MDN의 경고 · 오류 두 단계 / 큰 디자인 시스템(Primer · MUI · GOV.UK)처럼 기준 갈래와의 차이 보고.
-7. 견본 앱 첫 로드 JS: Next 16에는 `First Load JS`가 없음 → Lighthouse `resource-summary` 또는 브라우저 시험의 전송 바이트 합.
+7. 데모 앱 첫 로드 JS: Next 16에는 `First Load JS`가 없음 → Lighthouse `resource-summary` 또는 브라우저 테스트의 전송 바이트 합.
 
 ---
 

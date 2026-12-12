@@ -14,7 +14,7 @@ import { setLook } from "../lib.mjs"
 const PANEL = '[data-slot="list-panel"]'
 const TOOLS = `${PANEL} [role="search"]`
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
-/** 도구 줄 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 폭(W2 판정 2-6) */
+/** 툴바 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 너비(W2 판정 2-6) */
 const lineOf = (t, tools, pager) =>
   t.page.evaluate(
     ([ts, ps]) => {
@@ -46,7 +46,7 @@ export default {
   path: "/screens/admin/orders",
   tests: {
     ...stateTests(),
-    "UC-화면2-01 한 판 — 도구 줄(검색 320 · 필터 단추 왼쪽, 정렬 오른쪽 끝) · 칩 · 표 · 페이지, 바깥 검색 단추 없음":
+    "UC-화면2-01 한 판 — 툴바(검색 320 · 필터 버튼 왼쪽, 정렬 오른쪽 끝) · 칩 · 표 · 페이지, 바깥 검색 버튼 없음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -54,7 +54,7 @@ export default {
         const search = await box(t, `${TOOLS} [data-slot="search-field"]`)
         t.near(search.width, 320, 1, "검색 최대 320(W2 판정 2-6)")
         const pick = await box(t, `${TOOLS} [data-slot="filter-pick"]`)
-        t.ok(pick.x > search.x, "필터 단추는 검색 오른쪽")
+        t.ok(pick.x > search.x, "필터 버튼은 검색 오른쪽")
         const tools = await box(t, TOOLS)
         const sort = await box(t, `${TOOLS} [data-slot="sort-menu"]`)
         t.near(sort.x + sort.width, tools.x + tools.width, 1, "정렬 오른쪽 끝")
@@ -63,7 +63,7 @@ export default {
             .locator(`${TOOLS} button`, { hasText: /^검색$/ })
             .count(),
           0,
-          "바깥 검색 단추 없음"
+          "바깥 검색 버튼 없음"
         )
         for (const s of ["filter-chips", "data-table", "pagination"])
           t.eq(
@@ -87,7 +87,7 @@ export default {
             TOOLS,
             `${PANEL} [data-slot="pagination-nav"]`
           )
-          t.ok(spread(m.tools) < 1, `${w} 도구 줄 한 줄 ${m.tools}`)
+          t.ok(spread(m.tools) < 1, `${w} 툴바 한 줄 ${m.tools}`)
           t.ok(spread(m.hs) < 1, `${w} 조각 높이 같음 ${m.hs}`)
           t.ok(
             m.search >= 224 - 0.5 && m.search <= 320.5,
@@ -95,7 +95,7 @@ export default {
           )
         }
       },
-    "W2 판정 2-6 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 도구 줄(검색 · 필터 · 정렬) 한 줄 · 검색 224-320 · 41 한 줄":
+    "W2 판정 2-6 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 툴바(검색 · 필터 · 정렬) 한 줄 · 검색 224-320 · 41 한 줄":
       async (t) => {
         await begin(t)
         for (const vw of [720, 800, 864, 960, 1280]) {
@@ -107,7 +107,7 @@ export default {
             `${PANEL} [data-slot="pagination-nav"]`
           )
           t.eq(m.tools.length, 3, `${vw} 조각 셋`)
-          t.ok(spread(m.tools) < 1, `${vw} 도구 줄 한 줄 ${m.tools}`)
+          t.ok(spread(m.tools) < 1, `${vw} 툴바 한 줄 ${m.tools}`)
           t.ok(spread(m.hs) < 1, `${vw} 조각 높이 같음 ${m.hs}`)
           t.ok(
             m.search >= 224 - 0.5 && m.search <= 320.5,
@@ -118,7 +118,7 @@ export default {
           t.eq(await t.overflow(), 0, `${vw} 넘침`)
         }
       },
-    "W2 판정 3-2 — 81 로고 줄 = 상단바 높이 · 아래 선 한 줄(세 밀도 · 촘촘 60) · 접으면 56 · 판 안 좌우 8 · 고리 · 얼굴 가운데":
+    "W2 판정 3-2 — 81 로고 줄 = 상단 바 높이 · 아래 선 한 줄(세 밀도 · 촘촘 60) · 접으면 56 · 판 안 좌우 8 · 고리 · 얼굴 가운데":
       async (t) => {
         await begin(t)
         await t.open()
@@ -147,8 +147,8 @@ export default {
         ]) {
           await setLook(t.page, { density: d })
           const m = await read()
-          t.eq(m.bar.height, h, `${d} 상단바`)
-          t.eq(m.brand.height, m.bar.height, `${d} 로고 줄 = 상단바`)
+          t.eq(m.bar.height, h, `${d} 상단 바`)
+          t.eq(m.brand.height, m.bar.height, `${d} 로고 줄 = 상단 바`)
           t.near(m.brand.bottom, m.bar.bottom, 0.5, `${d} 아래 선 한 줄`)
         }
         await setLook(t.page, { density: "compact" })
@@ -163,7 +163,7 @@ export default {
         const m = await read()
         const mid = m.nav.left + m.nav.width / 2
         t.eq(m.nav.width, 56, "접힘 56")
-        t.eq(m.brand.height, m.bar.height, "접혀도 로고 줄 = 상단바")
+        t.eq(m.brand.height, m.bar.height, "접혀도 로고 줄 = 상단 바")
         t.near(m.logo.left + m.logo.width / 2, mid, 0.5, "고리 가운데")
         t.near(m.av.left + m.av.width / 2, mid, 0.5, "얼굴 가운데")
         t.ok(m.items.length > 3, `칸 ${m.items.length}`)
@@ -172,7 +172,7 @@ export default {
           t.near(m.nav.right - b.right, 8, 0.5, `${i} 오른쪽 8`)
         }
       },
-    "W2 판정 3-5 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 39 표 그대로(줄 목록 아님) · 넘치는 열은 표 안 가로 넘김 · 쪽 넘침 0 · 부모 399에서만 줄 목록":
+    "W2 판정 3-5 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 39 표 그대로(리스트 아님) · 넘치는 열은 표 안 가로 스크롤 · 쪽 넘침 0 · 부모 399에서만 리스트":
       async (t) => {
         await begin(t)
         const TABLE = '[data-slot="data-table"]'
@@ -196,21 +196,21 @@ export default {
           const m = await shown()
           t.eq([m.table, m.list], [true, false], `${vw} 표(부모 ${m.w})`)
           t.eq(await t.overflow(), 0, `${vw} 쪽 넘침`)
-          if (m.w < 640) t.ok(m.over, `${vw} 부모 ${m.w} — 표 안 가로 넘김`)
+          if (m.w < 640) t.ok(m.over, `${vw} 부모 ${m.w} — 표 안 가로 스크롤`)
         }
         await atParent(t, TABLE, 399)
         const n = await shown()
-        t.eq([n.table, n.list], [false, true], "부모 399 줄 목록")
+        t.eq([n.table, n.list], [false, true], "부모 399 리스트")
         await atParent(t, TABLE, 400)
         const w = await shown()
         t.eq([w.table, w.list], [true, false], "부모 400 표")
       },
-    "UC-화면2-03 빈 — 도구 줄은 남고 판 안에 빈 화면 · 「필터 초기화」": async (
+    "UC-화면2-03 빈 — 툴바는 남고 판 안에 빈 화면 · 「필터 초기화」": async (
       t
     ) => {
       await begin(t)
       await t.open({ q: "없는주문" })
-      t.ok(await t.$(TOOLS).isVisible(), "도구 줄")
+      t.ok(await t.$(TOOLS).isVisible(), "툴바")
       t.eq(
         await t.page
           .locator(`${PANEL} [data-slot="empty-state"] a:visible`, {
@@ -221,7 +221,7 @@ export default {
         "필터 초기화"
       )
     },
-    "UC-화면2-04 조건 바꿈 — 도구 줄과 표의 자리 변화 0 · 앞 줄이 남음": async (
+    "UC-화면2-04 조건 바꿈 — 툴바와 표의 자리 변화 0 · 앞 줄이 남음": async (
       t
     ) => {
       await begin(t)
@@ -249,7 +249,7 @@ export default {
         "칩"
       )
     },
-    "UC-화면2-05 성공 — 83(제목 · 설명 · 등록 단추) + 표 줄 36(촘촘)": async (
+    "UC-화면2-05 성공 — 83(제목 · 설명 · 등록 버튼) + 표 줄 36(촘촘)": async (
       t
     ) => {
       await begin(t)
@@ -259,7 +259,7 @@ export default {
       t.eq(
         await head.locator("a", { hasText: "상품 등록" }).count(),
         1,
-        "등록 단추"
+        "등록 버튼"
       )
       const h = await t.page
         .locator(`${PANEL} tbody tr`)
@@ -284,12 +284,12 @@ export default {
     "UC-화면2-07 많음 — 페이지를 옮길 때만 표 맨 위로 · 줄 수 10 · 25 · 50":
       async (t) => {
         await begin(t)
-        // 높이 500 — 끝까지 내리면 표 맨 위가 화면 위 여백(72)보다 올라가는 높이(1280×900은 문서가 내려가지 않는다. 옛 통과는 옆 막대가 검토 막대 88만큼
+        // 높이 500 — 끝까지 내리면 표 맨 위가 화면 위 여백(72)보다 올라가는 높이(1280×900은 문서가 내려가지 않는다. 옛 통과는 사이드바가 검토 막대 88만큼
         // 문서를 늘린 헛 스크롤 덕에 표가 258에 있었을 뿐 표 맨 위로 옮김을 재지 않았다 — 결함 F7 고침 2026-12-08)
         await t.page.setViewportSize({ width: 1280, height: 500 })
         await t.open({ state: "many" })
         t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 10, "10줄")
-        // 끝까지 내리고 스크롤이 멈춘 뒤에 누른다(screen-1과 같은 도구 — 어드민 셸에는 줄어드는 머리글이 없어 스크롤만 본다)
+        // 끝까지 내리고 스크롤이 멈춘 뒤에 누른다(screen-1과 같은 도구 — 어드민 셸에는 줄어드는 헤더가 없어 스크롤만 본다)
         await t.scrolledTo(
           await t.page.evaluate(() => document.body.scrollHeight)
         )
@@ -321,7 +321,7 @@ export default {
         await t.open({ state: "many", size: "25" })
         t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 25, "25줄")
       },
-    "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 상단바 「주문 목록」 — 조건이 모두 되살아남":
+    "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 상단 바 「주문 목록」 — 조건이 모두 되살아남":
       async (t) => {
         await begin(t)
         await t.open({ st: "waiting", sort: "-amount" })
@@ -340,7 +340,7 @@ export default {
         await t.page.waitForURL(/st=waiting/)
         t.ok(/sort=-amount/.test(t.page.url()), "정렬도")
       },
-    "UC-화면2-10 검색어 Enter — 바로 한 번 · 지우면 바로 전체 · 초점은 검색 칸":
+    "UC-화면2-10 검색어 Enter — 바로 한 번 · 지우면 바로 전체 · 포커스는 검색 칸":
       async (t) => {
         await begin(t)
         await t.open()
@@ -351,7 +351,7 @@ export default {
         await t.page.waitForURL(/q=OR-3001/)
         t.ok(
           await input.evaluate((i) => i === document.activeElement),
-          "초점 남음"
+          "포커스 남음"
         )
         await input.fill("")
         await input.press("Enter")
@@ -378,16 +378,16 @@ export default {
       t.ok(!t.page.url().includes("amount"), "앞 응답이 덮지 않음")
       t.eq(await historyLength(t), before, "replace")
     },
-    // D5 찾은 것 25 — 풍선은 Esc를 문서에서 먼저 가로챈다. 메뉴(판도 같은 react-aria Popover)가 열린 채 마우스로 띄운 풍선이
-    // 있으면 Esc를 한 번 더 눌러야 하는지 잰다: 열린 판 밖은 누르기 · 올림이 닿지 않아(react-aria 판의 바깥 막기) 풍선이 뜰 수 없고
-    // Esc 한 번에 메뉴가 닫힌다. 판 안의 풍선은 창 안의 풍선과 같은 꼴(tests/parts/tooltip.mjs 「마우스로 연 풍선도 Esc로 닫힘」)
-    "D5-25 메뉴가 열린 채 — 바깥 풍선 단추에 마우스가 닿지 않음 · Esc 한 번에 메뉴 닫힘 · 닫힌 뒤에는 풍선이 뜸":
+    // D5 찾은 것 25 — 툴팁은 Esc를 문서에서 먼저 가로챈다. 메뉴(판도 같은 react-aria Popover)가 열린 채 마우스로 띄운 툴팁이
+    // 있으면 Esc를 한 번 더 눌러야 하는지 잰다: 열린 판 밖은 누르기 · 올림이 닿지 않아(react-aria 판의 바깥 막기) 툴팁이 뜰 수 없고
+    // Esc 한 번에 메뉴가 닫힌다. 판 안의 툴팁은 창 안의 툴팁과 같은 꼴(tests/parts/tooltip.mjs 「마우스로 연 툴팁도 Esc로 닫힘」)
+    "D5-25 메뉴가 열린 채 — 바깥 툴팁 버튼에 마우스가 닿지 않음 · Esc 한 번에 메뉴 닫힘 · 닫힌 뒤에는 툴팁이 뜸":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
         const tipped = t.page.getByRole("button", { name: "메뉴 접기" })
-        // 메뉴를 열기 전에 잰다 — 머리글의 단추라 메뉴가 열려도 옮기지 않는다
+        // 메뉴를 열기 전에 잰다 — 헤더의 버튼라 메뉴가 열려도 옮기지 않는다
         const r = await tipped.boundingBox()
         await hydrated(t, '[data-slot="theme-menu"]')
         await t.$('[data-slot="theme-menu"]').focus()
@@ -401,13 +401,13 @@ export default {
               null,
             p
           )
-        t.eq(await reach([x, y]), false, "열린 메뉴 밖 — 풍선 단추에 닿지 않음")
+        t.eq(await reach([x, y]), false, "열린 메뉴 밖 — 툴팁 버튼에 닿지 않음")
         await t.page.mouse.move(x, y)
         await t.page.keyboard.press("Escape")
-        // Esc 한 번에 닫힘(풍선이 Esc를 가로채면 여기서 멈춘다). 닫힌 직후 「풍선 없음」은 재지 않는다 —
-        // 멈춘 마우스 아래 요소가 바뀌면 브라우저가 올림을 다시 보내 기다림(200) 뒤 풍선이 뜨는 것이 맞는 동작(부하 10번 중 1번 잼)
+        // Esc 한 번에 닫힘(툴팁이 Esc를 가로채면 여기서 멈춘다). 닫힌 직후 「툴팁 없음」은 재지 않는다 —
+        // 멈춘 마우스 아래 요소가 바뀌면 브라우저가 올림을 다시 보내 기다림(200) 뒤 툴팁이 뜨는 것이 맞는 동작(부하 10번 중 1번 잼)
         await t.page.locator('[role="menu"]').waitFor({ state: "detached" })
-        // 대조 — 메뉴가 닫히면 같은 단추에 풍선이 뜬다(이 단추가 풍선을 가짐)
+        // 대조 — 메뉴가 닫히면 같은 버튼에 툴팁이 뜬다(이 버튼이 툴팁을 가짐)
         await t.page.mouse.move(x + 1, y)
         await t.page.locator('[role="tooltip"]').first().waitFor()
         await t.page.keyboard.press("Escape")
@@ -421,7 +421,7 @@ export default {
         const off = await ctx.browser().newContext({ javaScriptEnabled: false })
         const page = await off.newPage()
         try {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await page.goto(`${t.base}/screens/admin/orders`)
           await page.locator('input[name="q"]').fill("OR-3002")
           await page.keyboard.press("Enter")
@@ -437,7 +437,7 @@ export default {
         t.eq(
           await t.css('[data-slot="side-nav"]', "display"),
           "none",
-          "옆 막대"
+          "사이드바"
         )
       },
     "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),

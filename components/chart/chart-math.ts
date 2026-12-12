@@ -1,4 +1,4 @@
-// 차트의 셈 — 눈금 · 막대 꼴 · 곡선 · 고리 조각 · 글 폭. 대런 어드민 components/kit/charts/svg.tsx:43-85 · 되살림-D:177-180
+// 차트의 셈 — 눈금 · 막대 꼴 · 곡선 · 고리 조각 · 글 너비. 대런 어드민 components/kit/charts/svg.tsx:43-85 · 복원-D:177-180
 
 /** 값 — 음수 · NaN은 개발 때 던지고 운영에서는 0(05 40-32) */
 export function cleanValue(v: number, where: string): number {
@@ -75,9 +75,9 @@ export function arc(
 
 let probe: HTMLSpanElement | null = null
 const widths = new Map<string, number>()
-/** 글꼴이 바뀌면(늦게 온 글꼴) 잰 폭을 버린다 */
+/** 글꼴이 바뀌면(늦게 온 글꼴) 잰 너비를 버린다 */
 export const forgetTextWidths = () => widths.clear()
-/** 글 폭(px) — 숨은 span으로 잰다(캔버스는 고정폭 숫자 tabular-nums를 모른다). 서버에서는 한글 1em · 그 밖 0.64em으로 어림 */
+/** 글 너비(px) — 숨은 span으로 잰다(캔버스는 고정폭 숫자 tabular-nums를 모른다). 서버에서는 한글 1em · 그 밖 0.64em으로 어림 */
 export function textWidth(text: string, size: number, family: string) {
   const key = `${size}|${family}|${text}`
   const hit = widths.get(key)
@@ -102,5 +102,5 @@ export function textWidth(text: string, size: number, family: string) {
   return w
 }
 
-/** 기본 값 글 — 쉼표 */
+/** 기본 값 텍스트 — 쉼표 */
 export const comma = (v: number) => v.toLocaleString("ko-KR")

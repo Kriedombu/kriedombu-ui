@@ -150,7 +150,7 @@ function Live({ id, rowAction }: { id: string; rowAction?: boolean }) {
       <EditableTable
         data-testid={id}
         label="품목 표"
-        // 줄 끝 단추가 있는 표는 마지막 칸이 글 칸(선택 칸의 Enter는 목록을 연다)
+        // 줄 끝 버튼이 있는 표는 마지막 칸이 글 칸(선택 칸의 Enter는 목록을 연다)
         columns={
           rowAction ? COLUMNS.filter((c) => c.kind !== "select") : COLUMNS
         }

@@ -1,4 +1,4 @@
-// 120 PrevNext — 명세 60의 시험 줄 · UC-120 · 05 60·70-11
+// 120 PrevNext — 명세 60의 테스트 줄 · UC-120 · 05 60·70-11
 import { axe } from "../axe.mjs"
 
 const btn = (t, id, name) =>
@@ -11,7 +11,7 @@ const of = (t, id) =>
 export default {
   slug: "prev-next",
   tests: {
-    "다음 — 「4 / 12」 · onChange 한 번 · 가운데 글 폭이 바뀌어도 단추가 움직이지 않음":
+    "다음 — 「4 / 12」 · onChange 한 번 · 가운데 글 너비가 바뀌어도 버튼이 움직이지 않음":
       async (t) => {
         await t.open()
         const next = btn(t, "pn", "다음")
@@ -24,10 +24,18 @@ export default {
         t.near((await next.boundingBox()).x, x0, 0.5, "자리 그대로")
         const c = '[data-testid="pn"] .kui-prev-next-of'
         t.ok((await t.rect(c)).w >= 64, "최소 64")
-        t.eq(await t.css(c, "font-variant-numeric"), "tabular-nums", "숫자 폭")
-        t.eq(await t.css(c, "color"), await t.token("@pn", "muted"), "흐린 글")
+        t.eq(
+          await t.css(c, "font-variant-numeric"),
+          "tabular-nums",
+          "숫자 너비"
+        )
+        t.eq(
+          await t.css(c, "color"),
+          await t.token("@pn", "muted"),
+          "보조 텍스트"
+        )
       },
-    "끝에 닿으면 그 단추 비활성(0.5) · 초점은 가운데 글로(body로 빠지지 않음) · 1에서도":
+    "끝에 닿으면 그 버튼 비활성(0.5) · 포커스는 가운데 글로(body로 빠지지 않음) · 1에서도":
       async (t) => {
         await t.open()
         await btn(t, "end", "다음").focus()
@@ -59,7 +67,7 @@ export default {
       await t.dbl(btn(t, "end", "다음"))
       t.eq(await of(t, "end"), "12 / 12", "끝")
     },
-    "읽기 — nav 「항목 이동」 · 단추 「이전」 「다음」 · 가운데 글은 status가 아님":
+    "읽기 — nav 「항목 이동」 · 버튼 「이전」 「다음」 · 가운데 글은 status가 아님":
       async (t) => {
         await t.open()
         t.eq(await t.$("@pn").getAttribute("aria-label"), "항목 이동", "이름")
@@ -140,7 +148,7 @@ export default {
       t.eq(await btn(t, "one", "이전").isDisabled(), true, "이전 꺼짐")
       t.eq(await btn(t, "one", "다음").isDisabled(), true, "다음 꺼짐")
     },
-    "320 · 밀도 셋 — 한 줄 · 넘침 0 · 단추 32 · 40 · 48 · 사이 8": async (
+    "320 · 밀도 셋 — 한 줄 · 넘침 0 · 버튼 32 · 40 · 48 · 사이 8": async (
       t
     ) => {
       await t.page.setViewportSize({ width: 320, height: 800 })

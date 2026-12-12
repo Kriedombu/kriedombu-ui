@@ -1,6 +1,6 @@
 "use client"
 
-// 링크 밖의 이동(목록 조건)이 도는 동안을 이동 막대(72)에 알린다(명세 101 · 어드민 nav-pending.tsx)
+// 링크 밖의 이동(목록 쿼리)이 도는 동안을 내비게이션 진행 바(72)에 알린다(명세 101 · 어드민 nav-pending.tsx)
 import { useEffect, useSyncExternalStore } from "react"
 
 let count = 0
@@ -13,7 +13,7 @@ const subscribe = (l: () => void) => {
   }
 }
 
-/** 이 값이 참인 동안 이동 막대가 돈다 */
+/** 이 값이 참인 동안 내비게이션 진행 바가 돈다 */
 export function useNavBusy(isPending: boolean) {
   useEffect(() => {
     if (!isPending) return

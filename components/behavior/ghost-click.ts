@@ -1,7 +1,7 @@
 // 고스트 클릭 막기(결정 186) — 같은 연속 클릭(더블클릭)의 둘째 누름이 첫 누름과 다른 컨트롤에 떨어지면 그 누름을 통째로 삼킨다.
-// 꼴: 첫 누름이 제 자리의 것을 바꾼다(창이 닫힘 · 단추가 사라짐 · 창이 열려 덮음 · 자리가 밀림) → 사람의 더블클릭 간격 안에
-//   둘째 누름이 그 자리에 새로 온 것(닫힌 창 아래 줄의 단추 · 맨 위로 단추 아래 본문)을 누른다.
-//   서버가 사람의 더블클릭 간격보다 빨리 답하면 처리 중 잠금(UC-39-08)으로는 막지 못한다 — 잠긴 단추가 이미 없다.
+// 꼴: 첫 누름이 제 자리의 것을 바꾼다(창이 닫힘 · 버튼이 사라짐 · 창이 열려 덮음 · 자리가 밀림) → 사람의 더블클릭 간격 안에
+//   둘째 누름이 그 자리에 새로 온 것(닫힌 창 아래 줄의 버튼 · 맨 위로 버튼 아래 본문)을 누른다.
+//   서버가 사람의 더블클릭 간격보다 빨리 답하면 처리 중 잠금(UC-39-08)으로는 막지 못한다 — 잠긴 버튼이 이미 없다.
 // 근거: Google 「Creating Fast Buttons for Mobile Web Applications」의 click buster — 문서 캡처 단계에서 누른 자리 근처 ·
 //   짧은 시간 안의 클릭을 다른 처리보다 먼저 막는다(Dart ClickBuster.dart · PageSpeed ghost_click_buster.js).
 // 「같은 연속 클릭인가」는 운영 체제가 정한다(결정 186 후속) — 마우스는 클릭 수(UI Events detail · 사용자의 더블클릭 속도 설정을 따름).
@@ -11,8 +11,8 @@
 //   react-aria usePress는 pointerdown에서 누름을 시작하고 click에서 onPress를 부른다 — pointerdown을 놓치면 click이 와도 누르지 않고,
 //   pointerdown을 받고 click을 놓치면 80ms 뒤 스스로 click()한다. 그래서 판정은 누름이 앱에 닿기 전에 끝난다.
 //   터치 · 펜은 클릭 수가 늦게(손을 뗀 뒤) 오므로 시간 500ms(Windows GetDoubleClickTime 기본) · 거리 25px(click buster)로 가른다.
-// 같은 컨트롤을 두 번 누르는 더블클릭(글 고르기 · 처리 중 단추 다시 누름)은 그대로 지나간다. 키보드는 보지 않는다.
-// 시간은 performance.now — 시험이 쥔 시계(page.clock)로 두 누름 사이를 정할 수 있다
+// 같은 컨트롤을 두 번 누르는 더블클릭(글 고르기 · 처리 중 버튼 다시 누름)은 그대로 지나간다. 키보드는 보지 않는다.
+// 시간은 performance.now — 테스트가 쥔 시계(page.clock)로 두 누름 사이를 정할 수 있다
 
 const MULTI_MS = 500
 const SLOP = { mouse: 4, pen: 4, touch: 25 } as Record<string, number>
@@ -45,7 +45,7 @@ const CONTROL = [
 const controlOf = (t: EventTarget | null): Element | null =>
   t instanceof Element ? t.closest(CONTROL) : null
 
-/** 삼킬 것 — 둘째 누름이 내는 사건 모두(react-aria usePress는 pointer, 초점 · 글 고르기는 mouse, 링크 · 앱 처리는 click) */
+/** 삼킬 것 — 둘째 누름이 내는 사건 모두(react-aria usePress는 pointer, 포커스 · 글 고르기는 mouse, 링크 · 앱 처리는 click) */
 const SWALLOW = [
   "pointerdown",
   "mousedown",
@@ -55,7 +55,7 @@ const SWALLOW = [
   "dblclick",
 ] as const
 
-/** 다시 보낼 pointerdown에 옮길 값 — react-aria는 width · height 0을 낭독기 누름으로 본다 */
+/** 다시 보낼 pointerdown에 옮길 값 — react-aria는 width · height 0을 스크린 리더 누름으로 본다 */
 const POINTER_INIT = [
   "pointerId",
   "width",
@@ -225,7 +225,7 @@ function install(): () => void {
 
 /**
  * 고스트 클릭 막기를 켠다 — 문서에 하나(여럿이 불러도 하나 · 마지막이 끄면 꺼짐). 돌려준 함수로 끈다.
- * AriaRouter(NextRouter)가 레이아웃 효과에서 부른다 — 다른 전역 누름 듣개(떠날 때 안내 · 초점 되돌리기)보다 먼저 듣게
+ * AriaRouter(NextRouter)가 레이아웃 효과에서 부른다 — 다른 전역 누름 듣개(이탈 확인 · 포커스 되돌리기)보다 먼저 듣게
  */
 export function guardGhostClicks(): () => void {
   if (typeof window === "undefined") return () => {}

@@ -1,16 +1,16 @@
 // 패키지 검사(첫 일 3절 1 · 3 · 8 · UC-103-06 · UC-다-03) — 묶음(tgz)을 새로 만들어 임시 폴더에 풀고 잰다(레포의 dist가 아니라 나가는 것을)
-//  ① 묶음에 든 파일 = package.json · README.md · CHANGELOG.md(판 기록) · LICENSE · 패키지 문서 docs/ 10(scripts/lib/docs.mjs PKG_DOCS · 결정 196) · bin · dist(.js · .d.ts · .css · .json)뿐 — 견본 앱 · 시험 · 목 · 비밀 · 이 컴퓨터 경로 0
-//  ② 묶음의 package.json = 패키지 몫(scripts/lib/pkg-manifest.mjs) — 견본 앱 의존성 · scripts 없음 · dist가 부르는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
+//  ① 묶음에 든 파일 = package.json · README.md · CHANGELOG.md(판 기록) · LICENSE · 패키지 문서 docs/ 10(scripts/lib/docs.mjs PKG_DOCS · 결정 196) · bin · dist(.js · .d.ts · .css · .json)뿐 — 데모 앱 · 테스트 · 목 · 비밀 · 이 컴퓨터 경로 0
+//  ② 묶음의 package.json = 패키지 몫(scripts/lib/pkg-manifest.mjs) — 데모 앱 의존성 · scripts 없음 · dist가 부르는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
 //  ③ exports의 모든 진입점이 열린다(설치한 자리에서 이름으로) — JS는 불러 보고, CSS · JSON은 원본과 같은지
 //  ④ 내보낸 이름 = 원본(components/index.ts · next/index.ts · app-common/index.ts · app-common/next/index.ts · theme/index.ts) — 타입까지(.d.ts) · 실행 값(import)
-//  ⑤ 부품 파일 머리의 "use client"가 dist에도 같은 파일에 남는다
+//  ⑤ 컴포넌트 파일 머리의 "use client"가 dist에도 같은 파일에 남는다
 //  ⑥ kriedombu-ui · /app · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 부르는 곳은 dist/next/만(/app/next는 그 파일을 다시 내보냄 — 결정 104 ②)
-//  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 견본 테마 15종(app/_themes/seeds.css)과 같은 글자
-//  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 묶음의 bin `copies`(앱이 돌리는 한 벌 검사 · D6)가 ×2로 실패
-//  ⑨ 조립 검사(D10 ②)가 묶음에서도 — bin `check`가 dist의 판정 자료로 돌고(덮기 하나를 심으면 1 · 탈출 표기면 0 · Pretendard 판이 다르면 1),
+//  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 데모 테마 15종(app/_themes/seeds.css)과 같은 글자
+//  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 묶음의 bin `copies`(앱이 돌리는 중복 설치 검사 · D6)가 ×2로 실패
+//  ⑨ 컴포지션 검사(D10 ②)가 묶음에서도 — bin `check`가 dist의 판정 자료로 돌고(오버라이드 하나를 심으면 1 · 억제 주석면 0 · Pretendard 판이 다르면 1),
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
-//  ⑩ 에이전트 지식(D10 ⑤)이 묶음에 — 부품 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 부품마다 · 원본과 같은 글자) ·
-//     황금 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 자리에 있음
+//  ⑩ 에이전트 지식(D10 ⑤)이 묶음에 — 컴포넌트 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 컴포넌트마다 · 원본과 같은 글자) ·
+//     예제 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 자리에 있음
 //  ⑪ (결정 198 · D18) 트리 셰이킹 — 묶음 package.json의 sideEffects = CSS만 · dist의 .js에 맨 import(부르기만 하는 import "x" — sideEffects가 지우는 것) 0
 import { PKG_DOCS } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
@@ -98,7 +98,7 @@ try {
   for (const f of files) {
     if (PKG_DOCS.includes(f)) continue // 패키지 문서(영어 이름 10)만 docs/에서 싣는다
     if (!OK.test(f)) fail.push(`묶음에 들어가면 안 되는 파일 — ${f}`)
-    if (BAD_PATH.test(f)) fail.push(`견본 앱 · 시험 · 비밀 자리 — ${f}`)
+    if (BAD_PATH.test(f)) fail.push(`데모 앱 · 테스트 · 비밀 자리 — ${f}`)
   }
   const BAD_TEXT = [
     // 절대 경로만 — 주석의 「components/home/…」 같은 상대 경로는 아니다
@@ -112,7 +112,7 @@ try {
     ],
     [
       /lib\/mock|@\/(app|lib|components)\/|NEXT_PUBLIC_REVIEW|__review|\?state=/,
-      "견본 앱 · 목 · 검토 장치",
+      "데모 앱 · 목 · 검토 장치",
     ],
   ]
   for (const f of files.filter(
@@ -152,7 +152,7 @@ try {
   // ⑪ 트리 셰이킹
   if (JSON.stringify(pkg.sideEffects) !== JSON.stringify(SIDE_EFFECTS))
     fail.push(
-      `묶음 package.json의 sideEffects가 ${JSON.stringify(SIDE_EFFECTS)}가 아니다 — 안 쓰는 부품까지 앱에 실린다`
+      `묶음 package.json의 sideEffects가 ${JSON.stringify(SIDE_EFFECTS)}가 아니다 — 안 쓰는 컴포넌트까지 앱에 실린다`
     )
   for (const f of walk(path.join(at, "dist")).filter((x) => x.endsWith(".js")))
     for (const m of readFileSync(f, "utf8").matchAll(
@@ -385,11 +385,11 @@ try {
   )
   if (fromCli.some((x) => x.status))
     fail.push(
-      `CLI가 견본 씨앗에서 실패 — ${fromCli.find((x) => x.status).stderr}`
+      `CLI가 데모 시드에서 실패 — ${fromCli.find((x) => x.status).stderr}`
     )
   else if (head + fromCli.map((x) => x.stdout).join("") !== seedsCss)
     fail.push(
-      "CLI가 만든 견본 테마 15종이 build-themes의 app/_themes/seeds.css와 다르다"
+      "CLI가 만든 데모 테마 15종이 build-themes의 app/_themes/seeds.css와 다르다"
     )
   const CASES = [
     [["--seed", "#2d76c5"], { seed: "#2d76c5" }],
@@ -398,7 +398,7 @@ try {
       { seed: "#2D76C5" },
       { name: "brand" },
     ],
-    // 빈틈 G12-2 — 뿌리 선택자 · 역할 밖 앱 값(모드마다) · name과 함께면 던짐 · 뿌리 꼴이 아니면 던짐
+    // 누락 기능 G12-2 — 루트 선택자 · 역할 밖 앱 값(모드마다) · name과 함께면 던짐 · 루트 꼴이 아니면 던짐
     [
       [
         "--seed",
@@ -457,12 +457,12 @@ try {
         "--override",
         "muted.light=#cccccc",
         "--allow",
-        "muted=시험",
+        "muted=테스트",
       ],
       {
         seed: "#2d76c5",
         overrides: { muted: { light: "#cccccc" } },
-        allow: { muted: "시험" },
+        allow: { muted: "테스트" },
       },
     ],
     [
@@ -493,7 +493,7 @@ try {
   }
   if (thrown < 3)
     fail.push(
-      `던지는 경우가 ${thrown}개 — 잘못된 씨앗 · 없는 역할 · 대비에 걸리는 덮기 셋을 재야 한다`
+      `던지는 경우가 ${thrown}개 — 잘못된 시드 · 없는 역할 · 대비에 걸리는 오버라이드 셋을 재야 한다`
     )
   if (
     !cli([
@@ -503,8 +503,8 @@ try {
       "--override",
       "muted.light=#cccccc",
       "--allow",
-      "muted=시험",
-    ]).stdout.includes("통과 muted — 시험")
+      "muted=테스트",
+    ]).stdout.includes("통과 muted — 테스트")
   )
     fail.push("CLI의 --allow 이유가 CSS 머리 주석에 없다")
   for (const args of [
@@ -589,7 +589,7 @@ try {
   if (single.stdout.trim() !== "1" || /두 벌/.test(single.stderr))
     fail.push("한 벌인데 사본 오류가 난다")
 
-  // ⑨ 조립 검사 — 묶음의 bin check · eslint · testing
+  // ⑨ 컴포지션 검사 — 묶음의 bin check · eslint · testing
   const appSrc = path.join(app, "app")
   mkdirSync(appSrc, { recursive: true })
   // 피어로 이은 pretendard는 레포의 것(심링크) — 판을 바꿔 보려고 사본으로 갈아 끼운다(레포의 것은 건드리지 않는다)
@@ -623,17 +623,17 @@ try {
     )
   writePage('<Panel title="x" className="mt-2" />')
   const dirty = kit()
-  if (dirty.status !== 1 || !/나\. 부품에 넘김/.test(dirty.stderr))
+  if (dirty.status !== 1 || !/나\. 컴포넌트에 넘김/.test(dirty.stderr))
     fail.push(
-      `묶음의 bin check가 부품 덮기를 잡지 못한다(종료 ${dirty.status})`
+      `묶음의 bin check가 컴포넌트 오버라이드를 잡지 못한다(종료 ${dirty.status})`
     )
   writePage(
-    '<Panel\n      title="x"\n      // kui-allow overrides: 시험\n      className="mt-2"\n    />'
+    '<Panel\n      title="x"\n      // kui-allow overrides: 테스트\n      className="mt-2"\n    />'
   )
   const allow = kit()
-  if (allow.status !== 0 || !/탈출 장부 1건/.test(allow.stdout))
+  if (allow.status !== 0 || !/억제 목록 1건/.test(allow.stdout))
     fail.push(
-      `묶음의 bin check가 탈출 표기를 장부에 세지 않는다(종료 ${allow.status})`
+      `묶음의 bin check가 억제 주석을 장부에 세지 않는다(종료 ${allow.status})`
     )
   setFont("0.0.1")
   const oldFont = kit()
@@ -648,7 +648,7 @@ try {
      console.log(JSON.stringify([Object.keys(kuiPlugin.rules).length, Object.values(kuiLint[0].rules).filter((x) => x === "error").length, kuiLint[0].linterOptions.noInlineConfig, typeof t.checkRender]))`,
     { cwd: app }
   )
-  // 규칙 수는 원본 RULES에서 — 손으로 적은 수(옛 14)는 규칙을 더할 때마다 어긋났다(빈틈 F13 열넷 → 열여섯)
+  // 규칙 수는 원본 RULES에서 — 손으로 적은 수(옛 14)는 규칙을 더할 때마다 어긋났다(누락 기능 F13 열넷 → 열여섯)
   const ruleCount = Object.keys(RULES).length
   if (
     lintEntry.stdout.trim() !==
@@ -658,7 +658,7 @@ try {
       `묶음의 kriedombu-ui/eslint · testing이 기대와 다르다 — ${lintEntry.stdout.trim() || lintEntry.stderr.split("\n").find((l) => /Error/.test(l))}`
     )
 
-  // ⑩ 에이전트 지식 — 매니페스트 · 황금 페이지 · AGENTS.md 샘플
+  // ⑩ 에이전트 지식 — 매니페스트 · 예제 페이지 · AGENTS.md 샘플
   const sameText = (packed, source) =>
     existsSync(path.join(at, packed)) &&
     readFileSync(path.join(at, packed), "utf8") === readFileSync(source, "utf8")
@@ -681,7 +681,7 @@ try {
   for (const g of goldenSlugs)
     if (!sameText(`dist/golden/${g}.tsx`, `golden/${g}.tsx`))
       fail.push(
-        `묶음의 황금 페이지가 원본과 다르거나 없다 — dist/golden/${g}.tsx`
+        `묶음의 예제 페이지가 원본과 다르거나 없다 — dist/golden/${g}.tsx`
       )
   if (!sameText("dist/manifest/AGENTS.md", "components/manifest/AGENTS.md"))
     fail.push("묶음에 앱 AGENTS.md 샘플이 없다 — dist/manifest/AGENTS.md")
@@ -713,7 +713,7 @@ try {
     process.exitCode = 1
   } else
     console.log(
-      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 견본 15 + 경우 ${CASES.length} · 두 벌 판정 · 조립 검사(bin check · eslint · testing) · 에이전트 지식(매니페스트 ${manifestNames.length + 1} · 황금 페이지 ${goldenSlugs.length} · AGENTS.md)`
+      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 데모 15 + 경우 ${CASES.length} · 두 벌 판정 · 컴포지션 검사(bin check · eslint · testing) · 에이전트 지식(매니페스트 ${manifestNames.length + 1} · 예제 페이지 ${goldenSlugs.length} · AGENTS.md)`
     )
 } finally {
   rmSync(tmp, { recursive: true, force: true })

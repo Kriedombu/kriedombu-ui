@@ -32,14 +32,14 @@ export type MenuSection = {
   selectionMode?: "none" | "single"
 }
 export type MenuProps = DomProps & {
-  /** 여는 단추 — 이 패키지의 Button · IconButton */
+  /** 여는 버튼 — 이 패키지의 Button · IconButton */
   trigger: ReactNode
   /** 메뉴 이름 */
   label: string
   sections: readonly MenuSection[]
   /** 맨 위 이름 줄(눌리지 않음) */
   header?: { label: string; badge?: ReactNode }
-  /** 동작 — opener는 연 단추(창이 닫힌 뒤 초점을 돌려줄 자리). 메뉴가 다 닫힌 뒤에 불린다 */
+  /** 동작 — opener는 연 버튼(창이 닫힌 뒤 포커스를 돌려줄 자리). 메뉴가 다 닫힌 뒤에 불린다 */
   onAction?: (id: string, opener: HTMLElement | null) => void
   placement?: "bottom start" | "bottom end" | "top start" | "top end"
   isOpen?: boolean
@@ -81,7 +81,7 @@ export function Menu({
       anchor.current?.querySelector<HTMLElement>("button, a") ?? null
     if (onAction)
       afterMenusClose(() => {
-        // 메뉴가 닫히며 초점이 아직 돌아오지 않았으면 — 여기서 여는 창이 연 자리를 기억하게
+        // 메뉴가 닫히며 포커스가 아직 돌아오지 않았으면 — 여기서 여는 창이 연 자리를 기억하게
         if (document.activeElement === document.body) opener?.focus()
         onAction(String(key), opener)
       })
@@ -137,7 +137,7 @@ export function Menu({
           <TabOut anchor={anchor}>
             <Dropdown.Menu
               {...domProps(rest, "menu")}
-              // 이름 줄은 초점이 가지 않아 메뉴 이름에 잇는다(05 50-9)
+              // 이름 줄은 포커스가 가지 않아 메뉴 이름에 잇는다(05 50-9)
               aria-labelledby={
                 header
                   ? [labelId, headId, header.badge && badgeId]
@@ -181,7 +181,7 @@ export function Menu({
   )
 }
 
-/** Tab은 메뉴를 닫고 연 단추 다음으로 — react-aria는 판 안에 초점을 가둔다(명세 62 키보드 · APG) */
+/** Tab은 메뉴를 닫고 연 버튼 다음으로 — react-aria는 판 안에 포커스를 가둔다(명세 62 키보드 · APG) */
 function TabOut({
   anchor,
   children,
@@ -197,7 +197,7 @@ function TabOut({
         if (e.key !== "Tab" || !state) return
         e.stopPropagation()
         flushSync(() => state.close())
-        // 연 단추에서 브라우저의 Tab이 이어진다
+        // 연 버튼에서 브라우저의 Tab이 이어진다
         anchor.current?.querySelector<HTMLElement>("button, a")?.focus()
       }}
     >

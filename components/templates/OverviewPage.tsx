@@ -1,7 +1,7 @@
-// 틀 · 개요(대시보드 · 설정 · 보고서처럼 판 여러 개를 위에서 아래로) — 영역 header → actions → notice → main(D10 ④)
-// 뼈대: Container(width) 안에 위아래 --sec · 영역 사이 --sec(70 틀 공통 「본문 자리」). 영역 순서 = 읽는 순서 = Tab 순서
-// 첫 화면 띠(hero — 결정 161 G4): 머리 대신 틀 맨 위 화면 폭 띠(글 + 끝까지 닿는 그림 · page-hero.tsx) → 알림 → 본문. hero와 header는 둘 중 하나(h1 하나)
-// 근거: Primer PageLayout(Header · Content · 폭 열거형) · Polaris s-page(primary-action 단추 하나) · SAP Fiori Overview Page · Primer Brand Hero(자리 정해진 첫 화면)
+// 템플릿 · 개요(대시보드 · 설정 · 보고서처럼 판 여러 개를 위에서 아래로) — 영역 header → actions → notice → main(D10 ④)
+// 뼈대: Container(width) 안에 위아래 --sec · 영역 사이 --sec(70 템플릿 공통 「본문 자리」). 영역 순서 = 읽는 순서 = Tab 순서
+// 첫 화면 밴드(hero — 결정 161 G4): 머리 대신 템플릿 맨 위 화면 너비 밴드(글 + 끝까지 닿는 그림 · page-hero.tsx) → 알림 → 본문. hero와 header는 둘 중 하나(h1 하나)
+// 근거: Primer PageLayout(Header · Content · 너비 열거형) · Polaris s-page(primary-action 버튼 하나) · SAP Fiori Overview Page · Primer Brand Hero(자리 정해진 첫 화면)
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -18,14 +18,14 @@ import { HeroBand } from "./page-hero.tsx"
 import type { PageHeadSlots, PageHero, PageWidth } from "./types.ts"
 
 export type OverviewPageProps = DomProps & {
-  /** 페이지 폭 — page 1200(기본) · wide 880 · full */
+  /** 페이지 너비 — page 1200(기본) · wide 880 · full */
   width?: PageWidth
   /** 본문(판 · 숫자 타일 · 차트 판 — 위에서 아래로 --sec) */
   children: ReactNode
 } & (
     | (PageHeadSlots & { hero?: never })
     | (Pick<PageHeadSlots, "notice" | "loading"> & {
-        /** 첫 화면 띠 — 머리(header) 대신 틀 맨 위 화면 폭 띠(제목 h1 · 설명 · 행동 둘 · 끝까지 닿는 그림 — 결정 161 G4). header · 머리 행동과 함께 받지 않음 */
+        /** 첫 화면 밴드 — 머리(header) 대신 템플릿 맨 위 화면 너비 밴드(제목 h1 · 설명 · 액션 둘 · 끝까지 닿는 그림 — 결정 161 G4). header · 머리 액션과 함께 받지 않음 */
         hero: PageHero
         header?: never
         primaryAction?: never
@@ -33,7 +33,7 @@ export type OverviewPageProps = DomProps & {
       })
   )
 
-/** 개요 틀 — 머리(또는 첫 화면 띠) · 알림 · 본문을 위에서 아래로 */
+/** 개요 템플릿 — 머리(또는 첫 화면 밴드) · 알림 · 본문을 위에서 아래로 */
 export function OverviewPage({
   width = "page",
   header,

@@ -1,4 +1,4 @@
-// 56 ConfirmDialog — 명세 50의 시험 줄 · UC-56 · UC-가 · UC-나
+// 56 ConfirmDialog — 명세 50의 테스트 줄 · UC-56 · UC-가 · UC-나
 import { axe } from "../axe.mjs"
 import { WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
@@ -35,7 +35,7 @@ export default [
   {
     slug: "confirm-dialog",
     tests: {
-      "열고 확인 — 역할 · 이름 · 설명 · 순서 · 색 · 한 번 나가고 닫힘 · 초점 연 단추(UC-56-01 · 04)":
+      "열고 확인 — 역할 · 이름 · 설명 · 순서 · 색 · 한 번 나가고 닫힘 · 포커스 연 버튼(UC-56-01 · 04)":
         async (t) => {
           await t.open({ theme: "web" })
           t.eq(await isCovered(t), false, "열기 전 표지")
@@ -69,22 +69,22 @@ export default [
           )
           const c = await t.rect(CAN)
           const a = await t.rect(ACT)
-          t.ok(c.right <= a.x, "닫기 → 주 단추")
-          t.near(a.x - c.right, 8, 0.5, "단추 사이 8")
+          t.ok(c.right <= a.x, "닫기 → primary 버튼")
+          t.near(a.x - c.right, 8, 0.5, "버튼 사이 8")
           const d = await t.rect(DLG)
           t.near(d.right - a.right, 16, 0.6, "오른쪽 끝")
-          t.near(d.w, 448, 0.5, "폭 448")
+          t.near(d.w, 448, 0.5, "너비 448")
           t.eq(
             await t.css(ACT, "background-color"),
             await t.token(ACT, "danger-fill"),
-            "주 단추 색"
+            "primary 버튼 색"
           )
           await t.$(ACT).hover()
           await t.wait(200)
           t.eq(
             await t.css(ACT, "background-color"),
             await t.token(ACT, "danger-fill-hover"),
-            "주 단추 올림"
+            "primary 버튼 올림"
           )
           t.eq(
             await t.css(`${DLG} .kui-dialog-notes`, "list-style-type"),
@@ -99,7 +99,7 @@ export default [
           t.eq(
             await t.css(`${DLG} .kui-dialog-notes`, "color"),
             await t.token(DLG, "muted"),
-            "흐린 글"
+            "보조 텍스트"
           )
           await t.$(ACT).click()
           await gone(t, S)
@@ -108,7 +108,7 @@ export default [
           await focusIs(t, "basic")
           t.eq(await isCovered(t), false, "닫힌 뒤 속성째 없음")
         },
-      "단추로만 닫힘 — × 0 · Esc · 바깥 · 닫기(UC-56-02 · 03)": async (t) => {
+      "버튼으로만 닫힘 — × 0 · Esc · 바깥 · 닫기(UC-56-02 · 03)": async (t) => {
         await t.open()
         await open(t, "basic")
         t.eq(await t.page.locator('[data-slot="dialog-close"]').count(), 0, "×")
@@ -126,13 +126,13 @@ export default [
         t.eq(await num(t, "basic-n"), "0", "나가지 않음")
         await focusIs(t, "basic")
       },
-      "글쇠 — 처음 초점은 창 · Tab은 닫기 → 주 단추만 · Enter · Space(UC-56-03 · UC-가-04)":
+      "키 — 처음 포커스는 창 · Tab은 닫기 → primary 버튼만 · Enter · Space(UC-56-03 · UC-가-04)":
         async (t) => {
           await t.open()
           await t.$("@basic").focus()
           await t.page.keyboard.press("Enter")
           await shown(t, S)
-          t.eq(await focus(t), S, "처음 초점 창")
+          t.eq(await focus(t), S, "처음 포커스 창")
           t.eq(await t.css(DLG, "outline-style"), "none", "창 테두리 없음")
           const seen = []
           for (let i = 0; i < 5; i++) {
@@ -150,7 +150,7 @@ export default [
             ],
             "Tab"
           )
-          t.eq(await t.css(CAN, "outline-width"), "2px", "초점 고리")
+          t.eq(await t.css(CAN, "outline-width"), "2px", "포커스 링")
           await t.page.keyboard.press("Shift+Tab")
           t.eq(await focus(t), "confirm-action", "Shift+Tab")
           await t.page.keyboard.press("Escape")
@@ -159,7 +159,7 @@ export default [
           t.eq(await num(t, "basic-n"), "0", "Esc로 나가지 않음")
           await t.page.keyboard.press("Space")
           await gone(t, S)
-          t.eq(await num(t, "basic-n"), "1", "Space = 초점 있는 단추")
+          t.eq(await num(t, "basic-n"), "1", "Space = 포커스 있는 버튼")
           await focusIs(t, "basic")
           await t.page.keyboard.press("Enter")
           await shown(t, S)
@@ -168,7 +168,7 @@ export default [
           await gone(t, S)
           t.eq(await num(t, "basic-n"), "1", "Enter = 닫기")
         },
-      "처리 중 — spinnerPlacement end면 「삭제 중」 뒤에 도는 표시 · 겹침 0(W2 D2 1)":
+      "처리 중 — spinnerPlacement end면 「삭제 중」 뒤에 스피너 · 겹침 0(W2 D2 1)":
         async (t) => {
           await t.open()
           await open(t, "slow-end")
@@ -176,9 +176,9 @@ export default [
           await busyBeside(t, ACT, "삭제 중 end", "end")
           t.ok(/삭제 중/.test(await t.$(ACT).innerText()), "보이는 글")
         },
-      "처리 중 — 한 번만 · 폭 그대로 · 흐리지 않음 · 닫는 길 모두 잠김 · 초점 그대로(UC-56-05 · UC-나-01 · 02 · 07)":
+      "처리 중 — 한 번만 · 너비 그대로 · 흐리지 않음 · 닫는 길 모두 잠김 · 포커스 그대로(UC-56-05 · UC-나-01 · 02 · 07)":
         async (t) => {
-          // 견본의 삭제 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 창이 닫힌다
+          // 데모의 삭제 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 창이 닫힌다
           await t.openHeld()
           await open(t, "slow")
           const a = await t.rect(ACT)
@@ -186,29 +186,29 @@ export default [
           await t.dbl(t.$(ACT))
           await t.tick(80)
           t.eq(await num(t, "slow-n"), "1", "두 번 눌러도 한 번")
-          t.eq(await t.rect(ACT), a, "주 단추 상자")
+          t.eq(await t.rect(ACT), a, "primary 버튼 상자")
           t.eq(await t.rect(CAN), c, "닫기 상자")
           t.eq(await t.css(ACT, "opacity"), "1", "흐리지 않음")
           t.ok(/삭제 중/.test(await t.$(ACT).innerText()), "보이는 글")
           const dot = await t.rect(`${ACT} .kui-busy-dot`)
-          t.eq([dot.w, dot.h], [16, 16], "도는 표시 16")
+          t.eq([dot.w, dot.h], [16, 16], "스피너 16")
           await busyBeside(t, ACT, "삭제 중")
           t.eq(
             await t.page
               .locator(`${ACT} [role="status"], ${ACT} [aria-label="Loading"]`)
               .count(),
             0,
-            "도는 표시는 읽지 않음"
+            "스피너는 읽지 않음"
           )
           t.eq(await t.$(CAN).isDisabled(), true, "닫기 비활성")
           t.eq(await t.css(CAN, "opacity"), "0.5", "닫기 0.5")
-          t.eq(await focus(t), "confirm-action", "초점 그대로")
+          t.eq(await focus(t), "confirm-action", "포커스 그대로")
           for (const k of ["Escape", "Enter", "Space"])
             await t.page.keyboard.press(k)
           await outside(t)
           await t.tick(100)
           t.eq(await count(t, S), 1, "열린 채")
-          t.eq(await num(t, "slow-n"), "1", "글쇠로도 한 번")
+          t.eq(await num(t, "slow-n"), "1", "키로도 한 번")
           await t.tick(1200)
           await gone(t, S)
           await focusIsHeld(t, "slow")
@@ -264,9 +264,9 @@ export default [
           await gone(t, S)
           t.eq(await isCovered(t), false, "표지")
         },
-      "중단 — 글이 바뀌고 이것만 눌림 · 폭 그대로 · 한 번 · 닫히고 초점(UC-56-06 · 07 · 05 50-3)":
+      "중단 — 글이 바뀌고 이것만 눌림 · 너비 그대로 · 한 번 · 닫히고 포커스(UC-56-06 · 07 · 05 50-3)":
         async (t) => {
-          // 견본의 처리 흉내 4초 · 중단을 알아차리는 0.5초(setTimeout) — 쥔 시계로. 누름 · 읽기가 0.5초 안에 드는지를 실제 시간에 맡기면 부하에서 창이 먼저 닫힌다
+          // 데모의 처리 흉내 4초 · 중단을 알아차리는 0.5초(setTimeout) — 쥔 시계로. 누름 · 읽기가 0.5초 안에 드는지를 실제 시간에 맡기면 부하에서 창이 먼저 닫힌다
           await t.openHeld()
           await open(t, "abort")
           const c = await t.rect(CAN)
@@ -275,8 +275,8 @@ export default [
           await t.tick(100)
           t.ok(/중단/.test(await t.$(CAN).innerText()), "중단")
           t.eq(await t.$(CAN).isDisabled(), false, "눌림")
-          t.eq(await t.rect(CAN), c, "닫는 단추 폭")
-          t.eq(await t.rect(ACT), a, "주 단추 폭")
+          t.eq(await t.rect(CAN), c, "닫는 버튼 너비")
+          t.eq(await t.rect(ACT), a, "primary 버튼 너비")
           await t.page.keyboard.press("Escape")
           await outside(t)
           t.eq(await count(t, S), 1, "Esc · 바깥 막힘")
@@ -285,7 +285,7 @@ export default [
           t.eq(await num(t, "aborted"), "1", "onAbort")
           t.eq(await num(t, "signal"), "aborted", "signal")
           t.ok(/중단하는 중/.test(await t.$(CAN).innerText()), "중단하는 중")
-          t.eq(await t.rect(CAN), c, "중단 중 폭")
+          t.eq(await t.rect(CAN), c, "중단 중 너비")
           await busyBeside(t, CAN, "중단하는 중")
           await t.$(CAN).click({ force: true })
           t.eq(await num(t, "aborted"), "1", "두 번 눌러도 한 번")
@@ -306,7 +306,7 @@ export default [
       "진행 글 — role=status로 바뀌고 아래가 밀리지 않음(UC-56-08)": async (
         t
       ) => {
-        // 견본의 진행 글 바꿈 0.3초(setTimeout) — 쥔 시계로(실제 0.12 · 0.47초로 재면 부하에서 앞 · 뒤가 어긋난다)
+        // 데모의 진행 글 바꿈 0.3초(setTimeout) — 쥔 시계로(실제 0.12 · 0.47초로 재면 부하에서 앞 · 뒤가 어긋난다)
         await t.openHeld()
         await open(t, "abort")
         const st = `${DLG} [role="status"]`
@@ -323,15 +323,15 @@ export default [
         t.eq((await t.rect(ACT)).y, a.y, "밀리지 않음")
         await t.tick(350)
         await t.page
-          .locator(st, { hasText: "2단계 가운데 2단계" })
+          .locator(st, { hasText: "2단계 중 2단계" })
           .waitFor({ timeout: WAIT_MS })
           .catch(() => {})
-        t.eq(await t.$(st).textContent(), "2단계 가운데 2단계", "바뀐 글")
+        t.eq(await t.$(st).textContent(), "2단계 중 2단계", "바뀐 글")
         t.eq((await t.rect(ACT)).y, a.y, "바뀌어도")
       },
-      "거절 — 열린 채 · 65 danger 한 번 · 안의 단추 · 다시 누르면 다시 한 번 · 다시 열면 없음(UC-56-09 · UC-나-05)":
+      "거절 — 열린 채 · 65 danger 한 번 · 안의 버튼 · 다시 누르면 다시 한 번 · 다시 열면 없음(UC-56-09 · UC-나-05)":
         async (t) => {
-          // 견본의 거절 흉내 0.4초(setTimeout) — 쥔 시계로. 「처리 중에는 앞 이유를 걷음」을 실제 0.1초 뒤에 읽으면 부하에서 거절이 먼저 다시 온다
+          // 데모의 거절 흉내 0.4초(setTimeout) — 쥔 시계로. 「처리 중에는 앞 이유를 제거」을 실제 0.1초 뒤에 읽으면 부하에서 거절이 먼저 다시 온다
           await t.openHeld()
           await open(t, "reject")
           t.eq(
@@ -347,14 +347,14 @@ export default [
           t.eq(await al.getAttribute("data-tone"), "danger", "종류")
           t.ok(/먼저 바꿨습니다/.test(await al.innerText()), "제목")
           t.ok(/새로고침한 뒤/.test(await al.innerText()), "이유")
-          t.eq(await t.$("@reload").count(), 1, "단추")
-          t.eq(await focus(t), "confirm-action", "초점을 빼앗지 않음")
+          t.eq(await t.$("@reload").count(), 1, "버튼")
+          t.eq(await focus(t), "confirm-action", "포커스를 빼앗지 않음")
           const body = await t.rect(`${DLG} [data-slot="dialog-body"]`)
           const box = await t.rect(`${DLG} [data-slot="alert"]`)
           t.ok(box.bottom <= body.bottom + 0.5, "본문 안")
           await t.$(ACT).click()
           await t.tick(100)
-          t.eq(await al.count(), 0, "처리 중에는 앞 이유를 걷음")
+          t.eq(await al.count(), 0, "처리 중에는 앞 이유를 제거")
           await t.tick(300)
           await al.waitFor()
           t.eq(await num(t, "reject-n"), "2", "다시 한 번")
@@ -402,7 +402,7 @@ export default [
         const al = t.page.locator(`${DLG} [data-slot="alert"]`)
         await al.waitFor()
         t.ok(/처리하지 못했습니다/.test(await al.innerText()), "제목")
-        t.ok(/잠시 뒤 다시 시도해 주십시오/.test(await al.innerText()), "풀이")
+        t.ok(/잠시 뒤 다시 시도해 주십시오/.test(await al.innerText()), "설명")
         t.eq(await count(t, S), 1, "열린 채")
         t.eq(await t.$(CAN).isDisabled(), false, "처리 중이 풀림")
       },
@@ -417,14 +417,14 @@ export default [
           "기본 글 없음"
         )
       },
-      "이름을 쳐야 하는 삭제 — 처음부터 켜짐 · 다르면 오류와 초점 · 맞으면 한 번(UC-56-10 · 11 · 05 50-4)":
+      "이름을 쳐야 하는 삭제 — 처음부터 켜짐 · 다르면 오류와 포커스 · 맞으면 한 번(UC-56-10 · 11 · 05 50-4)":
         async (t) => {
           await t.open()
           await open(t, "typed")
-          t.eq(await focus(t), S, "처음 초점 창")
+          t.eq(await focus(t), S, "처음 포커스 창")
           const input = t.page.locator(`${DLG} input`)
           t.eq(await input.count(), 1, "칸 하나")
-          // 창이 넘긴 자리 이름이 칸 뿌리에 남는다 — Field가 제 이름(field)으로 덮지 않는다(D8 후속)
+          // 창이 넘긴 자리 이름이 칸 루트에 남는다 — Field가 제 이름(field)으로 덮지 않는다(D8 후속)
           t.eq(
             await t.page
               .locator(`${DLG} [data-slot="confirm-type"] input`)
@@ -438,7 +438,7 @@ export default [
                 name: "확인을 위해 「강남점」을(를) 입력해 주십시오",
               })
               .count(),
-            "이름표"
+            "라벨"
           )
           t.eq(await t.$(ACT).isDisabled(), false, "처음부터 켜짐")
           const a = await t.rect(ACT)
@@ -449,7 +449,7 @@ export default [
           t.eq(
             await input.evaluate((e) => e === document.activeElement),
             true,
-            "초점은 칸"
+            "포커스는 칸"
           )
           t.eq(await input.getAttribute("aria-invalid"), "true", "오류")
           const id = await input.getAttribute("aria-describedby")
@@ -472,7 +472,7 @@ export default [
           t.eq(await num(t, "typed-n"), "0", "다르면")
           // 앞뒤 빈칸과 자모 나눔(NFD)은 같은 글
           await input.fill(`  ${"강남점".normalize("NFD")} `)
-          t.eq((await t.rect(ACT)).w, a.w, "폭 그대로")
+          t.eq((await t.rect(ACT)).w, a.w, "너비 그대로")
           await t.page.mouse.move(2, 2)
           await t.wait(200)
           t.eq(await t.css(ACT, "background-color"), bg, "모양 그대로")
@@ -503,7 +503,7 @@ export default [
           t.eq(await input.inputValue(), "", "빔")
           t.eq(await count(t, S), 1, "안내 없음")
         },
-      "폭 1280 · 480 · 360 · 320 — 가운데 · 넘침 0 · 480 이하 같은 폭(UC-56-13)":
+      "너비 1280 · 480 · 360 · 320 — 가운데 · 넘침 0 · 480 이하 같은 너비(UC-56-13)":
         async (t) => {
           for (const w of [1280, 481, 480, 360, 320]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -521,7 +521,7 @@ export default [
             const a = await t.rect(ACT)
             const c = await t.rect(CAN)
             if (w <= 480) {
-              t.near(a.w, c.w, 0.6, `${w} 같은 폭`)
+              t.near(a.w, c.w, 0.6, `${w} 같은 너비`)
               t.near(
                 Math.max(a.right, c.right) - Math.min(a.x, c.x),
                 d.w - 32,
@@ -531,7 +531,7 @@ export default [
             } else t.ok(a.w > c.w + 20, `${w} 글 길이`)
           }
         },
-      "줄 100 — 90dvh까지 · 본문만 스크롤 · 단추 줄이 보임 · Tab이 본문에 닿음(UC-56-13)":
+      "줄 100 — 90dvh까지 · 본문만 스크롤 · 버튼 그룹이 보임 · Tab이 본문에 닿음(UC-56-13)":
         async (t) => {
           await t.page.setViewportSize({ width: 360, height: 600 })
           await t.open()
@@ -539,7 +539,7 @@ export default [
           const d = await t.rect(DLG)
           t.ok(d.h <= 540.5, `높이 ${d.h}`)
           const a = await t.rect(ACT)
-          t.ok(a.bottom <= d.bottom && a.y > 0, "단추가 보임")
+          t.ok(a.bottom <= d.bottom && a.y > 0, "버튼이 보임")
           const body = `${DLG} [data-slot="dialog-body"]`
           t.ok(
             await t.$(body).evaluate((e) => e.scrollHeight > e.clientHeight),
@@ -547,23 +547,20 @@ export default [
           )
           const y0 = (await t.rect(`${DLG} .kui-dialog-title`)).y
           await t.page.keyboard.press("Tab")
-          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
-          t.eq(await focus(t), "dialog-body", "본문에 초점")
-          t.eq(await t.css(body, "outline-width"), "2px", "보이는 초점")
+          t.eq(await focus(t), "dialog-body", "본문에 포커스")
+          t.eq(await t.css(body, "outline-width"), "2px", "보이는 포커스")
           await t.page.keyboard.press("End")
           await t.wait(400)
-          t.ok(
-            await t.$(body).evaluate((e) => e.scrollTop > 100),
-            "글쇠 스크롤"
-          )
+          t.ok(await t.$(body).evaluate((e) => e.scrollTop > 100), "키 스크롤")
           t.eq(
             (await t.rect(`${DLG} .kui-dialog-title`)).y,
             y0,
             "머리는 그대로"
           )
         },
-      "주 단추 색 · 머리 그림 · 막힌 확인(UC-56-14)": async (t) => {
+      "primary 버튼 색 · 머리 그림 · 막힌 확인(UC-56-14)": async (t) => {
         for (const mode of ["light", "dark"]) {
           await t.open({ theme: "web", mode })
           for (const k of ["danger", "warning", "success", "info", "null"]) {
@@ -602,7 +599,7 @@ export default [
         t.eq(await t.$(ACT).isDisabled(), true, "막힘")
         t.eq(await t.css(ACT, "opacity"), "0.5", "0.5")
       },
-      "밀도 셋 — 여백 · 모서리 · 글(토큰)": async (t) => {
+      "밀도 셋 — 여백 · radius · 글(토큰)": async (t) => {
         for (const [d, p, r, s, lh] of [
           ["compact", "16px", "8px", "16px", "24px"],
           ["regular", "24px", "12px", "18px", "26px"],
@@ -611,7 +608,7 @@ export default [
           await t.open({ density: d, radius: "base" })
           await open(t, "basic")
           t.eq(await t.css(DLG, "padding-top"), p, `${d} 여백`)
-          t.eq(await t.css(DLG, "border-top-left-radius"), r, `${d} 모서리`)
+          t.eq(await t.css(DLG, "border-top-left-radius"), r, `${d} radius`)
           t.eq(
             await t.css(`${DLG} .kui-dialog-title`, "font-size"),
             s,
@@ -629,17 +626,17 @@ export default [
           )
         }
       },
-      "구역의 밀도 · 모서리 · 모드를 물려받음(UC-가-08 · 05 50-1)": async (
+      "구역의 밀도 · radius · 모드를 물려받음(UC-가-08 · 05 50-1)": async (
         t
       ) => {
         await t.open({ density: "compact", radius: "base", mode: "light" })
         await open(t, "scoped")
         const root = t.page.locator(".kui-backdrop")
         t.eq(await root.getAttribute("data-density"), "roomy", "밀도")
-        t.eq(await root.getAttribute("data-radius"), "up", "모서리")
+        t.eq(await root.getAttribute("data-radius"), "up", "radius")
         t.eq(await root.getAttribute("data-theme"), "dark", "모드")
         t.eq(await t.css(DLG, "padding-top"), "32px", "여백 32")
-        t.eq((await t.rect(ACT)).h, 48, "단추 48")
+        t.eq((await t.rect(ACT)).h, 48, "버튼 48")
         t.eq(
           await t.css(DLG, "background-color"),
           await t.token(DLG, "overlay"),
@@ -650,7 +647,7 @@ export default [
         const [r] = fg.match(/\d+/g).map(Number)
         t.ok(r > 150, "다크의 밝은 글")
       },
-      "연 채 테마를 바꿈 — 닫히지 않고 새 색 · 초점 그대로(UC-가-12)": async (
+      "연 채 테마를 바꿈 — 닫히지 않고 새 색 · 포커스 그대로(UC-가-12)": async (
         t
       ) => {
         await t.open({ theme: "web" })
@@ -671,9 +668,11 @@ export default [
           (await t.css(".kui-backdrop", "background-color")) !== b,
           "새 가림막"
         )
-        t.eq(await focus(t), "confirm-cancel", "초점")
+        t.eq(await focus(t), "confirm-cancel", "포커스")
       },
-      "바깥에서 연 창 · 열 때만 그리는 창 — 연 단추로(UC-가-05)": async (t) => {
+      "바깥에서 연 창 · 열 때만 그리는 창 — 연 버튼으로(UC-가-05)": async (
+        t
+      ) => {
         await t.open()
         for (const id of ["outside", "mounted"]) {
           await open(t, id)
@@ -687,7 +686,7 @@ export default [
         }
         t.eq(await isCovered(t), false, "표지")
       },
-      "토스트가 함께 떠 있어도 초점이 늦지 않음(UC-가-11)": async (t) => {
+      "토스트가 함께 떠 있어도 포커스가 늦지 않음(UC-가-11)": async (t) => {
         await t.open()
         await open(t, "outside")
         await t.$(ACT).click()
@@ -701,7 +700,7 @@ export default [
         await focusIs(t, "outside")
         t.ok(Date.now() - t0 < 1500, "늦지 않음")
       },
-      "메뉴에서 연 창 — 메뉴가 닫힌 뒤 열리고 닫으면 메뉴를 연 단추(UC-가-07)":
+      "메뉴에서 연 창 — 메뉴가 닫힌 뒤 열리고 닫으면 메뉴를 연 버튼(UC-가-07)":
         async (t) => {
           await t.open()
           await t.$("@menu").focus()
@@ -711,7 +710,7 @@ export default [
           await t.page.keyboard.press("Enter")
           await shown(t, S)
           t.eq(await t.page.getByRole("menu").count(), 0, "메뉴는 닫힘")
-          t.eq(await focus(t), S, "초점은 창")
+          t.eq(await focus(t), S, "포커스는 창")
           await t.wait(300)
           t.eq(await focus(t), S, "빼앗기지 않음")
           t.eq(await num(t, "picked"), "1", "onAction 한 번")
@@ -720,23 +719,23 @@ export default [
           await gone(t, S)
           await focusIs(t, "menu")
         },
-      "연 단추가 사라지면 — returnFocus(나중에 사라져도) · 없으면 본문(UC-가-06)":
+      "연 버튼이 사라지면 — returnFocus(나중에 사라져도) · 없으면 본문(UC-가-06)":
         async (t) => {
           await t.open()
           await open(t, "with-가")
           await t.$(ACT).click()
           await gone(t, S)
-          await focusIs(t, "with-나", "다음 줄의 같은 단추")
+          await focusIs(t, "with-나", "다음 줄의 같은 버튼")
           await open(t, "with-다")
           await t.$(CAN).click()
           await gone(t, S)
-          await focusIs(t, "with-다", "닫기면 연 단추")
+          await focusIs(t, "with-다", "닫기면 연 버튼")
           await open(t, "without-가")
           await t.$(ACT).click()
           await gone(t, S)
           await focusIs(t, "main", "본문")
         },
-      "결과 자리로 초점 — 창이 빼앗지 않음(66과 함께)": async (t) => {
+      "결과 자리로 포커스 — 창이 빼앗지 않음(66과 함께)": async (t) => {
         await t.open()
         await open(t, "to-slot")
         await t.$(ACT).click()
@@ -748,7 +747,7 @@ export default [
       "앱이 처리 중을 정함 — 끝나면 닫힘 · 이유가 있으면 열린 채": async (
         t
       ) => {
-        // 견본의 처리 중 0.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 처리 중이 끝난 뒤에 와 다시 불렸다(DOUBLE_GAP=600 옛 꼴 「2 ≠ 1」)
+        // 데모의 처리 중 0.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 처리 중이 끝난 뒤에 와 다시 불렸다(DOUBLE_GAP=600 옛 꼴 「2 ≠ 1」)
         await t.openHeld()
         await open(t, "pending-app")
         await t.dbl(t.$(ACT))
@@ -778,7 +777,7 @@ export default [
         await t.$(ACT).click()
       }),
       "열린 채 axe — 스크롤되는 본문": openAxe((t) => open(t, "many")),
-      "움직임 줄이기 — 열고 닫는 움직임 0(UC-56-14)": async (t) => {
+      "동작 줄이기 — 열고 닫는 모션 0(UC-56-14)": async (t) => {
         await t.page.emulateMedia({ reducedMotion: "reduce" })
         await t.open()
         await t.$("@basic").click()
@@ -799,22 +798,22 @@ export default [
         await t.wait(30)
         t.eq(await count(t, S), 0, "바로 닫힘")
         await focusIs(t, "basic")
-        // 처리 중에도 폭은 그대로(UC-나-08)
+        // 처리 중에도 너비는 그대로(UC-나-08)
         await open(t, "slow")
         const a = await t.rect(ACT)
         await t.$(ACT).click()
         await t.wait(60)
-        t.eq(await t.rect(ACT), a, "처리 중 폭")
+        t.eq(await t.rect(ACT), a, "처리 중 너비")
         t.ok(/삭제 중/.test(await t.$(ACT).innerText()), "글")
       },
-      "강제 색 — 창의 경계가 보임": Object.assign(async (t) => {
+      "강제 색상 — 창의 경계가 보임": Object.assign(async (t) => {
         if (t.engine !== "chromium") return
         await t.page.emulateMedia({ forcedColors: "active" })
         await t.open()
         await open(t, "basic")
         t.eq(await t.css(DLG, "border-top-width"), "1px", "경계")
         t.eq(await t.css(DLG, "border-top-style"), "solid", "경계")
-        t.ok((await t.css(ACT, "border-top-width")) === "1px", "단추 경계")
+        t.ok((await t.css(ACT, "border-top-width")) === "1px", "버튼 경계")
       }, {}),
       "새로고침 — 열리지 않은 처음 상태(UC-가-13)": async (t) => {
         await t.open()

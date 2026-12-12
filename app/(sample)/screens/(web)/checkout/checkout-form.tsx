@@ -1,9 +1,9 @@
 "use client"
 
-// 화면4 폼 — 왼쪽 48 판들(받는 곳 13 · 21, 결제 방법 30), 오른쪽 54 요약 판(45 합계 + 꽉 찬 주 단추)
-// 주문: 검사 → 첫 오류 칸에 초점(116 요약은 쓰지 않음) · 한 시도 한 키(열 번 눌러도 · 끊긴 뒤 다시 보내도 주문 하나) ·
+// 화면4 폼 — 왼쪽 48 판들(받는 곳 13 · 21, 결제 방법 30), 오른쪽 54 요약 판(45 합계 + 꽉 찬 primary 버튼)
+// 주문: 검사 → 첫 오류 칸에 포커스(116 요약은 쓰지 않음) · 한 시도 한 키(열 번 눌러도 · 끊긴 뒤 다시 보내도 주문 하나) ·
 // 거절(금액이 바뀜)은 폼 위 65 알림 한 번 · 성공은 완료 화면으로 replace(05 60·70-26) · 적다가 떠나면 61
-// 붙기 전 제출은 아무 일도 하지 않는다(method="dialog" — 대화 상자 밖 폼은 보내지도 옮기지도 않음)
+// 하이드레이션 전 제출은 아무 일도 하지 않는다(method="dialog" — 대화 상자 밖 폼은 보내지도 옮기지도 않음)
 import { useRef, useState } from "react"
 import {
   AddressFields,
@@ -28,10 +28,10 @@ import type { Checkout, PlacedOrder, ScreenState } from "@/lib/screens/types"
 import { post, toSave } from "../../../_sample/client-api"
 
 const c = screenCopy.checkout
-/** 떠날 때 안내(61)가 보는 칸 — 처음 값과 다르면 바뀜(13 Field처럼 안에서 조절되는 칸 · 주소 찾기 · 결제 방법도) */
+/** 이탈 확인(61)이 보는 칸 — 처음 값과 다르면 바뀜(13 Field처럼 안에서 조절되는 칸 · 주소 찾기 · 결제 방법도) */
 const FIELDS = ["name", "phone", "zip", "address", "detail", "pay"]
 
-/** 견본의 우편번호 창 — 실제 창은 앱의 것(명세). 고르면 견본 주소를 넣는다 */
+/** 데모의 우편번호 창 — 실제 창은 앱의 것(명세). 고르면 데모 주소를 넣는다 */
 const POSTCODE: Postcode = {
   open: async (done) => done("13487", "경기도 성남시 분당구 판교로 1"),
 }
@@ -82,7 +82,7 @@ export function CheckoutForm({
       },
       () => {
         const id = placedId.current
-        // 61 done — 더해 둔 기록 칸을 걷은 뒤 옮긴다(먼저 옮기면 걷는 뒤로 가기가 폼으로 되돌림)
+        // 61 done — 더해 둔 기록 칸을 제거한 뒤 옮긴다(먼저 옮기면 제거하는 뒤로 가기가 폼으로 되돌림)
         guard.done(`/screens/checkout/done?id=${id}`, "replace")
       }
     )
@@ -189,7 +189,7 @@ export function CheckoutForm({
       description={notice.text}
     />
   )
-  // 뼈대는 폼 틀 FormPage(wide 880 — 두 열: 본문 + 요약 320 · 한 열: 가운데 560 · 요약이 아래). 폼 요소는 틀 밖에서 감싼다
+  // 뼈대는 폼 템플릿 FormPage(wide 880 — 두 열: 본문 + 요약 320 · 한 열: 가운데 560 · 요약이 아래). 폼 요소는 템플릿 밖에서 감싼다
   return (
     <form
       ref={form}

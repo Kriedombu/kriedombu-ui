@@ -88,7 +88,7 @@
   "stories": [
     {
       "id": "gallery--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Gallery } from \"kriedombu-ui\"\n\n<Gallery label=\"준마이 긴조 사진\" images={images} ratio=\"4:5\" />"
     },
     {
@@ -99,7 +99,7 @@
     {
       "id": "gallery--3",
       "name": "데모 앱 /parts/gallery",
-      "snippet": "import { Gallery } from \"kriedombu-ui\"\n\n<Gallery label={`${NAME}(견본과 같은 장)`} images={FIVE_OK} />"
+      "snippet": "import { Gallery } from \"kriedombu-ui\"\n\n<Gallery label={`${NAME}(데모와 같은 장)`} images={FIVE_OK} />"
     }
   ]
 }

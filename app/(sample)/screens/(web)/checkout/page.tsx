@@ -1,5 +1,5 @@
 // 화면4 폼(주문서 · 웹)(명세 70 화면4 · 판정 「5번도 둘다 가능하긴한데 A도 좌우 마진을 주는게 좋지 않겠니?」 · 1B 2B 3B)
-// 폼 틀 FormPage wide(880 · 좌우 여백 포함 · D10 ④)로 가운데 — 부모 800부터 본문 1fr + 320, 아래는 요약 판이 맨 아래. 배치 선택 ?layout=one(한 열 560 · 요약이 아래)
+// 폼 템플릿 FormPage wide(880 · 좌우 여백 포함 · D10 ④)로 가운데 — 부모 800부터 본문 1fr + 320, 아래는 요약 판이 맨 아래. 배치 선택 ?layout=one(한 열 560 · 요약이 아래)
 import type { Metadata } from "next"
 import { ButtonLink, EmptyState, FormPage, Skeleton } from "kriedombu-ui"
 

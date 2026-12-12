@@ -35,16 +35,16 @@ export function AriaRouter({
   timeZone = "Asia/Seoul",
   children,
 }: {
-  /** 앱의 클라이언트 이동 — 떠날 때 안내를 거쳐 불린다 */
+  /** 앱의 클라이언트 이동 — 이탈 확인을 거쳐 불린다 */
   navigate: (href: string) => void
-  /** 안쪽 글 링크를 그릴 앱의 링크 부품(Next의 Link) */
+  /** 안쪽 글 링크를 그릴 앱의 링크 컴포넌트(Next의 Link) */
   link?: ElementType | null
   locale?: string
   timeZone?: string
   children: ReactNode
 }) {
   const value = useMemo(() => ({ link, timeZone }), [link, timeZone])
-  // 고스트 클릭 막기(결정 186 — ghost-click.ts) — 앱 뿌리에 한 번. 레이아웃 효과라 자식의 효과(떠날 때 안내의 클릭 듣개)보다 먼저 듣는다
+  // 고스트 클릭 막기(결정 186 — ghost-click.ts) — 앱 루트에 한 번. 레이아웃 효과라 자식의 효과(이탈 확인의 클릭 듣개)보다 먼저 듣는다
   useLayoutEffect(() => guardGhostClicks(), [])
   return (
     <I18nProvider locale={locale}>
@@ -62,7 +62,7 @@ export const useTimeZone = () => useContext(LinkContext).timeZone
 const isInner = (href: string | undefined) =>
   Boolean(href && href.startsWith("/") && !href.startsWith("//"))
 
-/** 안쪽 주소는 앱의 링크 부품, 바깥 · 새 탭 · 내려받기는 <a> */
+/** 안쪽 주소는 앱의 링크 컴포넌트, 바깥 · 새 탭 · 내려받기는 <a> */
 export function AppLink({ scroll, prefetch, replace, ...props }: LinkProps) {
   const { link: Link } = useContext(LinkContext)
   const plain =

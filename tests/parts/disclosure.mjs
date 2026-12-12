@@ -1,4 +1,4 @@
-// 51 Disclosure · DisclosureGroup · LatestFold — 명세 40의 시험 줄과 유즈케이스
+// 51 Disclosure · DisclosureGroup · LatestFold — 명세 40의 테스트 줄과 유즈케이스
 import {
   WAIT_MS,
   ease,
@@ -25,9 +25,9 @@ const trig = (t, group, name) =>
 const DIV = '[data-testid="divided"]'
 const divItem = (n) => `${DIV} .kui-faq-item:nth-child(${n}) details`
 /**
- * HeroUI 펼침(line · Disclosure · LatestFold) — 이름이 name인 단추를 누르고, 펼친 안(aria-controls)에 전환이 생기는 그때(transitionrun)
- * 움직임을 at(ms)에 멈춰 높이 · 투명도를 잰다(늦은 기계에서도 같은 자리 · W2 D2 51). 꺾쇠의 시간 · 곡선도 함께.
- * 붙은 뒤(t.open)에 누른다 — react-aria useDisclosure는 useIsSSR가 false가 되기 전에 열면 움직임 없이 바로 펼친다(처음 그림과 같은 길)
+ * HeroUI 펼침(line · Disclosure · LatestFold) — 이름이 name인 버튼을 누르고, 펼친 안(aria-controls)에 전환이 생기는 그때(transitionrun)
+ * 모션을 at(ms)에 멈춰 높이 · 투명도를 잰다(늦은 기계에서도 같은 자리 · W2 D2 51). 꺾쇠의 시간 · 곡선도 함께.
+ * 붙은 뒤(t.open)에 누른다 — react-aria useDisclosure는 useIsSSR가 false가 되기 전에 열면 모션 없이 바로 펼친다(처음 그림과 같은 길)
  */
 const panelAt = async (t, group, name, at = 75) => {
   await t.page.evaluate(
@@ -141,7 +141,7 @@ export default [
           await b.click()
           t.eq(await b.getAttribute("aria-expanded"), "false", "접힘")
         },
-      "UC-51-02 · 03 Tab 머리마다 · Enter 펼침 · Space 접음 · 접힌 내용엔 초점이 가지 않음":
+      "UC-51-02 · 03 Tab 머리마다 · Enter 펼침 · Space 접음 · 접힌 내용엔 포커스가 가지 않음":
         async (t) => {
           await t.open()
           const spec = trig(t, "line", "상품 정보")
@@ -161,7 +161,7 @@ export default [
           await t.page.keyboard.press("Space")
           t.eq(await spec.getAttribute("aria-expanded"), "false", "Space")
         },
-      "UC-51-04 제목 안의 단추 · aria-expanded · aria-controls": async (t) => {
+      "UC-51-04 제목 안의 버튼 · aria-expanded · aria-controls": async (t) => {
         await t.open()
         const b = trig(t, "line", "상품 정보")
         t.eq(await b.evaluate((e) => e.parentElement.tagName), "H3", "제목 안")
@@ -172,7 +172,7 @@ export default [
         )
         t.eq(await b.getAttribute("aria-expanded"), "false", "처음 접힘")
       },
-      "UC-51-05 · 06 · D-09 공지 — 「공지 펼치기 / 공지 접기」 · 최신은 링크 · 단추 폭 같음 · 목록에서 최신을 뺌 · 0개면 최신만":
+      "UC-51-05 · 06 · D-09 공지 — 「공지 펼치기 / 공지 접기」 · 최신은 링크 · 버튼 너비 같음 · 목록에서 최신을 뺌 · 0개면 최신만":
         async (t) => {
           await t.open()
           const box = t.$("@notice-560")
@@ -188,7 +188,7 @@ export default [
           await b.click()
           const c = box.getByRole("button", { name: "공지 접기" })
           await c.waitFor()
-          t.eq((await c.boundingBox()).width, w0, "폭 같음")
+          t.eq((await c.boundingBox()).width, w0, "너비 같음")
           t.eq(
             await box.locator(".kui-latest-list li").count(),
             3,
@@ -226,7 +226,7 @@ export default [
       },
       "UC-51-08 card — 자바스크립트 없이 눌러서 열림 · 여럿 함께": noJs(
         async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/disclosure`)
           const s = t.page.locator('[data-testid="faq"] summary')
           await s.nth(0).click()
@@ -238,7 +238,7 @@ export default [
           )
         }
       ),
-      "card — 머리 48 · 카드 사이 8 · 답 위 선 · 올림 row-hover · 초점 안쪽 · 조절됨 · 비활성":
+      "card — 머리 48 · 카드 사이 8 · 답 위 선 · 올림 row-hover · 포커스 안쪽 · 제어됨 · 비활성":
         async (t) => {
           await t.open()
           const s = t.page.locator('[data-testid="faq"] summary')
@@ -296,7 +296,7 @@ export default [
             "0.5"
           )
         },
-      "W2 판정 2-2 divided — 테두리 · 바탕 없음 · 묶음 사이에만 선 · 머리 600 · 머리 48 · 좌우 0 · 펼친 안 아래 16 · 초점 바깥 2":
+      "W2 판정 2-2 divided — 테두리 · 바탕 없음 · 묶음 사이에만 선 · 머리 600 · 머리 48 · 좌우 0 · 펼친 안 아래 16 · 포커스 바깥 2":
         async (t) => {
           await t.open()
           const sep = await t.token(DIV, "separator")
@@ -322,7 +322,7 @@ export default [
               ["1px", sep, ...none],
               ["1px", sep, ...none],
             ],
-            "첫 묶음 위 선 없음 · 사이만 1px separator · 테두리 · 바탕 · 모서리 없음"
+            "첫 묶음 위 선 없음 · 사이만 1px separator · 테두리 · 바탕 · radius 없음"
           )
           t.eq(
             await t.$(DIV).evaluate((g) => getComputedStyle(g).rowGap),
@@ -359,10 +359,10 @@ export default [
           t.eq(
             await s.evaluate((e) => getComputedStyle(e).outlineOffset),
             "2px",
-            "초점 바깥 2"
+            "포커스 바깥 2"
           )
         },
-      "W2 판정 2-2 divided — 펼칠 때 · 접을 때 높이 · 투명도 · 꺾쇠가 150ms에 함께 움직임(75ms 지점이 처음과 끝 사이)":
+      "W2 판정 2-2 divided — 펼칠 때 · 접을 때 높이 · 투명도 · 꺾쇠가 150ms에 함께 모션(75ms 지점이 처음과 끝 사이)":
         async (t) => {
           await t.open()
           const sel = divItem(2)
@@ -409,7 +409,7 @@ export default [
             "펼친 안 · 꺾쇠 150ms"
           )
         },
-      "W2 판정 2-2 divided — 움직임 줄이기면 바로 펼치고 접음": reduced(
+      "W2 판정 2-2 divided — 동작 줄이기면 바로 펼치고 접음": reduced(
         async (t) => {
           await t.open()
           const sel = divItem(2)
@@ -421,7 +421,7 @@ export default [
           t.eq([c.open, c.closing], [false, false], "누른 그때 접힘")
         }
       ),
-      "W2 D2 51 card — 펼칠 때 · 접을 때 높이 · 투명도 · 꺾쇠가 150ms에 함께 움직임(75ms 지점이 처음과 끝 사이)":
+      "W2 D2 51 card — 펼칠 때 · 접을 때 높이 · 투명도 · 꺾쇠가 150ms에 함께 모션(75ms 지점이 처음과 끝 사이)":
         async (t) => {
           await t.open()
           const sel = '[data-testid="faq-s"] .kui-faq-item:nth-child(2) details'
@@ -495,9 +495,9 @@ export default [
             )
           }
         },
-      "W2 D2 51 붙은 뒤 표시(html data-kui-hydrated) — 찍힌 그때 펼친 안이 모두 움직임 준비를 마침(react-aria useIsSSR 뒤 hidden=until-found)":
+      "W2 D2 51 붙은 뒤 표시(html data-kui-hydrated) — 찍힌 그때 펼친 안이 모두 모션 준비를 마침(react-aria useIsSSR 뒤 hidden=until-found)":
         async (t) => {
-          // 표시가 하이드레이션 그림(useIsSSR 아직 true)에 찍히면 t.open 뒤 누른 펼침이 움직임 없이 열린다 — 표시의 자리를 지킨다
+          // 표시가 하이드레이션 그림(useIsSSR 아직 true)에 찍히면 t.open 뒤 누른 펼침이 모션 없이 열린다 — 표시의 자리를 지킨다
           await t.page.addInitScript(() => {
             new MutationObserver((_, o) => {
               if (!document.documentElement?.hasAttribute("data-kui-hydrated"))
@@ -519,7 +519,7 @@ export default [
           t.ok(m && m.panels > 3, `펼친 안 ${m?.panels}`)
           t.eq(m.ssr, 0, "서버 그림의 hidden이 남은 펼친 안 0")
         },
-      "W2 D2 51 움직임 줄이기 — 모든 꼴의 펼친 안 · 꺾쇠가 바로(card는 누른 그때 다 펼침)":
+      "W2 D2 51 동작 줄이기 — 모든 꼴의 펼친 안 · 꺾쇠가 바로(card는 누른 그때 다 펼침)":
         reduced(async (t) => {
           await t.open()
           const d = await t.page.evaluate(() =>
@@ -541,7 +541,7 @@ export default [
           t.eq([o.open, o.now.h], [true, o.body], "card 누른 그때 다 펼침")
         }),
       "W2 판정 2-2 divided — 자바스크립트 없이 눌러서 열림": noJs(async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/disclosure`)
         await t.page.locator(`${DIV} summary`).nth(1).click()
         t.eq(
@@ -600,7 +600,7 @@ export default [
           await b.click()
           t.eq(await t.$("@calls").textContent(), "3", "누른 만큼")
         },
-      "UC-51-11 · 05 40-7 collapseBelow — 768은 단추 없이 펼침 · 767은 붙은 뒤 접힘 · 넘나들면 사람이 바꾼 상태":
+      "UC-51-11 · 05 40-7 collapseBelow — 768은 버튼 없이 펼침 · 767은 붙은 뒤 접힘 · 넘나들면 사람이 바꾼 상태":
         async (t) => {
           await t.open()
           await t.page.waitForFunction(() =>
@@ -613,7 +613,7 @@ export default [
           t.eq(
             await t.$("@cb-768").getByRole("button").count(),
             0,
-            "768 단추 없음"
+            "768 버튼 없음"
           )
           t.eq(await shown(t, '[data-testid="cb-767-body"]'), false, "767 접힘")
           const b = t.$("@cb-767").getByRole("button")
@@ -625,7 +625,7 @@ export default [
           t.eq(
             await t.$("@cb-767").getByRole("button").count(),
             0,
-            "넓히면 단추 없음"
+            "넓히면 버튼 없음"
           )
           await box.evaluate((e) => (e.style.width = "767px"))
           await t.wait(200)
@@ -656,7 +656,7 @@ export default [
       },
       "UC-51-12 자바스크립트가 꺼진 폰 — 펼친 채 모두 보임": Object.assign(
         noJs(async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/disclosure`)
           t.eq(await shown(t, '[data-testid="cb-767-body"]'), true, "767")
           t.eq(await shown(t, '[data-testid="cb-768-body"]'), true, "768")
@@ -668,7 +668,7 @@ export default [
           },
         }
       ),
-      "UC-51-13 긴 제목 · 표 칸 안 · 줄 목록 안 — 360 · 320 넘침 0 · 꺾쇠는 남음":
+      "UC-51-13 긴 제목 · 표 칸 안 · 리스트 안 — 360 · 320 넘침 0 · 꺾쇠는 남음":
         async (t) => {
           for (const w of [360, 320]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -681,7 +681,7 @@ export default [
             t.ok(c && c.width === 16, `${w} 꺾쇠`)
           }
         },
-      "UC-51-14 비활성 0.5 · 눌러도 안 열림 · 인쇄에서 펼침 단추 숨김": async (
+      "UC-51-14 비활성 0.5 · 눌러도 안 열림 · 인쇄에서 펼침 버튼 숨김": async (
         t
       ) => {
         await t.open()
@@ -706,7 +706,7 @@ export default [
           "꺾쇠 숨김"
         )
       },
-      "UC-51-14 움직임 줄이기 — 꺾쇠가 바로": reduced(async (t) => {
+      "UC-51-14 동작 줄이기 — 꺾쇠가 바로": reduced(async (t) => {
         await t.open()
         t.ok(
           parseFloat(

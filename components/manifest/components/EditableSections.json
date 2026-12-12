@@ -52,7 +52,7 @@
     },
     {
       "id": "editable-sections--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { DetailList, EditableSection, EditableSections, Field } from \"kriedombu-ui\"\n\n<EditableSections defaultEditing={null}>\n  <EditableSection\n    id=\"contact\"\n    title=\"담당자\"\n    view={<DetailList items={contact} />}\n    form={<Field label=\"담당자 이름\" name=\"name\" />}\n    onSubmit={saveContact}\n    doneMessage=\"담당자를 저장했습니다\"\n  />\n  <EditableSection\n    id=\"address\"\n    title=\"배송지\"\n    view={<DetailList items={address} />}\n    form={<Field label=\"주소\" name=\"address\" />}\n    onSubmit={saveAddress}\n    doneMessage=\"배송지를 저장했습니다\"\n  />\n</EditableSections>"
     }
   ]

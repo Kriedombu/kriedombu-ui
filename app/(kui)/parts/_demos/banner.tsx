@@ -18,7 +18,7 @@ import {
 import { COLS } from "./_cols"
 import { KO60, Section } from "./_section"
 
-/** 남은 분 — 붙기 전에는 같은 글자 수의 「--」 */
+/** 남은 분 — 하이드레이션 전에는 같은 글자 수의 「--」 */
 function useLeft(start: boolean) {
   const [left, setLeft] = useState<number | null>(null)
   useEffect(() => {
@@ -29,7 +29,7 @@ function useLeft(start: boolean) {
   return left === null ? "--" : String(left).padStart(2, "0")
 }
 
-/** 홍보 판 견본 자료 — 표지 글 · 행동 둘 · 그림(결정 161 G6) */
+/** 홍보 판 데모 자료 — 표지 글 · 액션 둘 · 그림(결정 161 G6) */
 const SLIDES: {
   eyebrow: string
   title: string
@@ -74,7 +74,7 @@ export default function BannerDemo() {
   const mm = useLeft(true)
   return (
     <>
-      <Section id="strip" title="얇은 안내 띠 — 한 줄 · 좁으면 줄인 글">
+      <Section id="strip" title="얇은 안내 밴드 — 한 줄 · 좁으면 줄인 글">
         <Banner
           variant="strip"
           data-testid="strip"
@@ -89,7 +89,7 @@ export default function BannerDemo() {
           }}
         />
         <p data-testid="below" style={{ margin: 0 }}>
-          띠 아래 글
+          밴드 아래 글
         </p>
       </Section>
       <Section id="widths" title="부모 641 · 640 · 320">
@@ -139,8 +139,8 @@ export default function BannerDemo() {
       </Section>
       <Section
         id="actions"
-        title="홍보 판 — 표지 글 · 행동 둘 · 하나(바탕 옅은 판)"
-        note="행동이 있으면 바탕은 옅은 판입니다 — 주 버튼이 강조색이라 강조색 바탕에 묻히기 때문입니다"
+        title="홍보 판 — 표지 글 · 액션 둘 · 하나(바탕 옅은 판)"
+        note="액션이 있으면 바탕은 옅은 판입니다 — 주 버튼이 강조색이라 강조색 바탕에 묻히기 때문입니다"
       >
         <Stack gap="section">
           <Banner
@@ -212,7 +212,7 @@ export default function BannerDemo() {
           </div>
         </Stack>
       </Section>
-      <Section id="rail" title="슬라이드 안 — 장마다 그림 · 행동(Rail full)">
+      <Section id="rail" title="슬라이드 안 — 장마다 그림 · 액션(Rail full)">
         <Rail data-testid="rail" title="안내" itemSize="full" controls="footer">
           {SLIDES.map((s, i) => (
             <Banner
@@ -229,7 +229,7 @@ export default function BannerDemo() {
       </Section>
       <Section
         id="narrow"
-        title="좁은 폭 320 — 한글 60자 · 행동 둘 · 뜻 있는 그림"
+        title="좁은 너비 320 — 한글 60자 · 액션 둘 · 뜻 있는 그림"
       >
         <div style={{ width: "min(320px, 100%)" }}>
           <Banner
@@ -247,8 +247,8 @@ export default function BannerDemo() {
       </Section>
       <Section
         id="profile"
-        title="옆칸 회원 판(D-L3) — 새 컴포넌트가 아니라 지금 컴포넌트 조립"
-        note="AsidePanel 안 판 셋 — 머리(Person + 보조 버튼) · 내 현황(DetailList) · 종료 임박(LinkCard 가로 꼴 · 그림 96 안쪽). 판 안에 카드를 넣지 않습니다(렌더 검사 「표면 안 표면」)"
+        title="사이드 영역 회원 판(D-L3) — 새 컴포넌트가 아니라 지금 컴포넌트 컴포지션"
+        note="AsidePanel 안 판 셋 — 머리(Person + 보조 버튼) · 내 현황(DetailList) · 종료 임박(LinkCard 가로 꼴 · 그림 96 안쪽). 판 안에 카드를 넣지 않습니다(렌더 검사 「서피스 안 서피스」)"
       >
         <div style={{ width: "min(320px, 100%)" }}>
           <AsidePanel data-testid="profile" aria-label="회원 현황">

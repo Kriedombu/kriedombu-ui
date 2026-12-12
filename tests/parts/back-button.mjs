@@ -1,4 +1,4 @@
-// 9 BackButton · RetryButton · ReloadButton — 명세 10의 시험 줄 · UC-9 · 결정 161 G11(화면 새로고침)
+// 9 BackButton · RetryButton · ReloadButton — 명세 10의 테스트 줄 · UC-9 · 결정 161 G11(화면 새로고침)
 import { SZ } from "../lib.mjs"
 
 const path = (t) => {
@@ -6,8 +6,8 @@ const path = (t) => {
   return u.pathname + u.search
 }
 /**
- * 다시 시도의 처리 중 · 화살표 · 도는 표시를 바뀔 때마다(__log) · 그림 틀마다(__frames — 처리 중 내내) 화면 안에서 적는다.
- * 그림 틀 기록은 처리 중이 풀리면 멈춘다
+ * 다시 시도의 처리 중 · 화살표 · 스피너를 바뀔 때마다(__log) · 그림 템플릿마다(__frames — 처리 중 내내) 화면 안에서 적는다.
+ * 그림 템플릿 기록은 처리 중이 풀리면 멈춘다
  */
 const watch = (t, id) =>
   t.page.evaluate((i) => {
@@ -31,11 +31,11 @@ const watch = (t, id) =>
         // 돌고 있는 각(행렬) — 멈춘 화살표는 none
         angle: icon.transform,
         dot: Boolean(dot && getComputedStyle(dot).display !== "none"),
-        // 글 자리 — 쉬는 동안의 글(W2 D2 71)로 폭을 잡아 겹친 글(.kui-stable)이 된다
+        // 글 자리 — 쉬는 동안의 글(W2 D2 71)로 너비를 잡아 겹친 글(.kui-stable)이 된다
         label: getComputedStyle(
           el.querySelector(":scope > .kui-label, :scope > .kui-stable")
         ).opacity,
-        // 화살표를 감싼 자리(단추가 처리 중에 감추는 자리)
+        // 화살표를 감싼 자리(버튼이 처리 중에 감추는 자리)
         iconShown: getComputedStyle(svg.closest(".kui-button-icon")).opacity,
         iconAt: [r.x, r.y],
         box: [b.x, b.y, b.width, b.height],
@@ -104,7 +104,7 @@ const reloadsBy = async (t, what, press) => {
 }
 /** 앞 화면이 있는 채로 연다 */
 const openFrom = async (t) => {
-  // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+  // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
   await t.page.goto(`${t.base}/parts/busy-mark`)
   await t.open()
 }
@@ -112,7 +112,7 @@ const openFrom = async (t) => {
 export default {
   slug: "back-button",
   tests: {
-    "50:491 테두리 꼴 — 선 control-line 1px · 단추와 링크가 같은 높이 · 뒤로 감":
+    "50:491 테두리 꼴 — 선 control-line 1px · 버튼과 링크가 같은 높이 · 뒤로 감":
       async (t) => {
         await openFrom(t)
         for (const id of ["outline", "outline-link"]) {
@@ -138,7 +138,7 @@ export default {
         const svg = await t.rect('[data-testid="href"] svg')
         t.eq([svg.w, svg.h], [16, 16], "화살표")
         const box = await t.rect("@href")
-        // 좌우 12 − 당김 6(ghost는 테두리 자리가 없다 — 견본 9의 그림 x 6)
+        // 좌우 12 − 당김 6(ghost는 테두리 자리가 없다 — 데모 9의 그림 x 6)
         t.near(svg.x - box.x, 12 - 6, 0.6, "당김")
         await t.page.evaluate(() => (window.__same = 1))
         await t.$("@href").focus()
@@ -199,7 +199,7 @@ export default {
       await p.locator('[data-testid="history"]').click()
       await p.waitForURL("**/parts/button")
     },
-    "기본 글 「뒤로」 · 글 링크 꼴은 사이 4 · 24 이상 · 초점 고리": async (
+    "기본 글 「뒤로」 · 글 링크 꼴은 사이 4 · 24 이상 · 포커스 링": async (
       t
     ) => {
       await t.open()
@@ -212,26 +212,26 @@ export default {
         "링크색"
       )
       t.ok(/link "상품 목록"/.test(await t.aria("@link")), "역할")
-      t.ok(/button "주문 목록"/.test(await t.aria("@link-history")), "단추")
+      t.ok(/button "주문 목록"/.test(await t.aria("@link-history")), "버튼")
       const g = await t.rect('[data-testid="link"] svg')
       t.eq([g.w, g.h], [16, 16], "화살표")
       await t.$("@link-history").focus()
       await t.page.keyboard.press("Tab")
       await t.page.keyboard.press("Shift+Tab")
-      t.eq(await t.focused(), "link-history", "초점")
+      t.eq(await t.focused(), "link-history", "포커스")
       t.eq(await t.css("@link-history", "outline-width"), "2px", "고리")
       t.eq(await t.css("@link-history", "outline-offset"), "2px", "띄움")
     },
     "자바스크립트가 없어도 href 뒤로는 이동": Object.assign(
       async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/back-button`)
         await t.$("@href").click()
         await t.page.waitForURL("**/parts/button?from=list")
       },
       { context: { javaScriptEnabled: false } }
     ),
-    "다시 시도 — 처리 중 내내 글 · 화살표 그대로 · 화살표만 되풀이해 돎 · 가운데 도는 표시 0 · 1.2초 뒤 바퀴 끝에 풀림 · 폭 그대로(W2 D2 71)":
+    "다시 시도 — 처리 중 내내 글 · 화살표 그대로 · 화살표만 되풀이해 돎 · 가운데 스피너 0 · 1.2초 뒤 바퀴 끝에 풀림 · 너비 그대로(W2 D2 71)":
       async (t) => {
         await t.open()
         await watch(t, "retry")
@@ -251,11 +251,11 @@ export default {
           t.eq(
             [x.dot, x.label, x.iconShown],
             [false, "1", "1"],
-            "글 · 화살표 그대로 · 가운데 도는 표시 0"
+            "글 · 화살표 그대로 · 가운데 스피너 0"
           )
           t.eq(x.iconAt, idle.iconAt, "화살표 자리")
         }
-        // 첫 바퀴(0.6초) 뒤에도 돈다 — 옛 꼴은 여기서 가운데 도는 표시로 바뀌었다
+        // 첫 바퀴(0.6초) 뒤에도 돈다 — 옛 꼴은 여기서 가운데 스피너로 바뀌었다
         const later = busy.filter((x) => x.at - at > 700)
         t.ok(later.length > 3, `0.7초 뒤 처리 중 ${later.length}`)
         t.ok(
@@ -283,7 +283,7 @@ export default {
         )
         await freed(t)
       },
-    "다시 시도 iconPlacement — end면 화살표가 글 뒤 · 처리 중에도 그 자리에서 돎 · 폭은 start와 같음(세 밀도 · W2 D2 71)":
+    "다시 시도 iconPlacement — end면 화살표가 글 뒤 · 처리 중에도 그 자리에서 돎 · 너비는 start와 같음(세 밀도 · W2 D2 71)":
       async (t) => {
         for (const d of ["compact", "regular", "roomy"]) {
           await t.open({ density: d })
@@ -312,7 +312,7 @@ export default {
             (await t.rect("@retry-end")).w,
             (await t.rect("@retry")).w,
             0.01,
-            `${d} 폭 = start`
+            `${d} 너비 = start`
           )
           if (d !== "regular") continue
           await watch(t, "retry-end")
@@ -332,7 +332,7 @@ export default {
         }
       },
     "연달아 다섯 번 — 한 번만": async (t) => {
-      // 견본의 일 2초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다섯 누름 · Enter가 2초를 넘겨 다시 실행됐다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+      // 데모의 일 2초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다섯 누름 · Enter가 2초를 넘겨 다시 실행됐다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
       await t.openHeld()
       for (let i = 0; i < 5; i++) await t.$("@slow").click({ force: true })
       await t.page.keyboard.press("Enter")
@@ -352,15 +352,15 @@ export default {
       t.ok(ms >= 1980, `처리 중 ${ms}`)
       t.ok(
         all.every((x) => !x.dot),
-        "가운데 도는 표시 0(W2 D2 71)"
+        "가운데 스피너 0(W2 D2 71)"
       )
       await t.$("@slow").click()
       t.eq(await t.$("@slow-runs").textContent(), "2", "다시")
     },
     "먼저 끝나도 한 바퀴는 다 돎": async (t) => {
-      // 일(견본 0.05초 setTimeout)과 바퀴(CSS kui-turn 0.6초)를 둘 다 쥔다 — 일은 쥔 시계(t.tick), 바퀴는 도는 그 자리(data-turning이 붙는 관찰)에서
-      // 멈춰 두었다가 일이 끝난 뒤 놓는다(움직임 붙잡기). 실제 시간으로 재면 부하에서 일이 첫 바퀴 끝(0.6초)을 넘겨 두 바퀴가 됐다(LATE_TIMERS=600 · 1205-1247ms).
-      // 한 바퀴는 화살표 움직임의 바퀴 끝 사건(animationiteration · elapsedTime)으로 센다 — 풀릴 때 [600]ms 하나(0이면 바퀴 전에 풀림 · 둘이면 두 바퀴)
+      // 일(데모 0.05초 setTimeout)과 바퀴(CSS kui-turn 0.6초)를 둘 다 쥔다 — 일은 쥔 시계(t.tick), 바퀴는 도는 그 자리(data-turning이 붙는 관찰)에서
+      // 멈춰 두었다가 일이 끝난 뒤 놓는다(모션 붙잡기). 실제 시간으로 재면 부하에서 일이 첫 바퀴 끝(0.6초)을 넘겨 두 바퀴가 됐다(LATE_TIMERS=600 · 1205-1247ms).
+      // 한 바퀴는 화살표 모션의 바퀴 끝 사건(animationiteration · elapsedTime)으로 센다 — 풀릴 때 [600]ms 하나(0이면 바퀴 전에 풀림 · 둘이면 두 바퀴)
       await t.openHeld()
       await watch(t, "fast")
       await t.page.evaluate(() => {
@@ -424,7 +424,7 @@ export default {
         "채움"
       )
     },
-    "움직임 줄이기 — 돌지 않음 · 글 · 화살표 그대로 · 실행 같음(W2 D2 71)":
+    "동작 줄이기 — 돌지 않음 · 글 · 화살표 그대로 · 실행 같음(W2 D2 71)":
       Object.assign(
         async (t) => {
           await t.open()
@@ -436,7 +436,7 @@ export default {
             all.every((x) => x.turn === "none"),
             "회전 0"
           )
-          // 움직임 줄이기에서도 가운데 도는 표시로 바꾸지 않는다 — 글과 화살표가 그대로(W2 D2 71)
+          // 동작 줄이기에서도 가운데 스피너로 바꾸지 않는다 — 글과 화살표가 그대로(W2 D2 71)
           t.eq(
             [all[1].busy, all[1].dot, all[1].label, all[1].iconShown],
             ["true", false, "1", "1"],
@@ -458,7 +458,7 @@ export default {
           await t.page.keyboard.press(key)
         })
     },
-    "화면 새로고침(G11) — 단추(링크 아님) · 접근성 이름 「화면 새로고침」 · 테두리 꼴 · md는 다시 시도와 같은 높이 · sm은 --kui-c-h-sm(세 밀도)":
+    "화면 새로고침(G11) — 버튼(링크 아님) · 접근성 이름 「화면 새로고침」 · 테두리 꼴 · md는 다시 시도와 같은 높이 · sm은 --kui-c-h-sm(세 밀도)":
       async (t) => {
         for (const d of ["compact", "regular", "roomy"]) {
           await t.open({ density: d })
@@ -500,7 +500,7 @@ export default {
         t.eq(
           await t.page.getByRole("button", { name: "화면 새로고침" }).count(),
           2,
-          "두 단추 모두 이름으로 찾음"
+          "두 버튼 모두 이름으로 찾음"
         )
       },
     "긴 글 — 360 · 320 넘침 0 · 밀도마다 높이": async (t) => {

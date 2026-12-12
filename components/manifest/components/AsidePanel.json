@@ -4,7 +4,7 @@
   "path": "dist/card/SummaryPanel.d.ts",
   "import": "import { AsidePanel } from \"kriedombu-ui\"",
   "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
-  "avoid": "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 틀의 asideSticky(DetailPage · FormPage)가 옆칸 자리째 따라오게 함",
+  "avoid": "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 템플릿의 asideSticky(DetailPage · FormPage)가 사이드 영역 자리째 따라오게 함",
   "description": "상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다",
   "jsDocTags": {},
   "layer": "유기체",
@@ -43,7 +43,7 @@
   "replaces": {
     "heroui": [],
     "hand": [
-      "표면"
+      "서피스"
     ],
     "skeleton": []
   },
@@ -58,7 +58,7 @@
     {
       "id": "aside-panel--2",
       "name": "데모 앱 /parts/summary-panel",
-      "snippet": "import { ActivityPanel, AsidePanel } from \"kriedombu-ui\"\n\n<AsidePanel aria-label=\"견본과 같은 활동\">\n  <ActivityPanel items={SAMPLE_ACTS} />\n</AsidePanel>"
+      "snippet": "import { ActivityPanel, AsidePanel } from \"kriedombu-ui\"\n\n<AsidePanel aria-label=\"데모와 같은 활동\">\n  <ActivityPanel items={SAMPLE_ACTS} />\n</AsidePanel>"
     },
     {
       "id": "aside-panel--3",

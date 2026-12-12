@@ -1,4 +1,4 @@
-// 조립 비교 실험(액션플랜 D10 ⑥ 「효과 재기」)의 조건 표 · 자리 — prepare · run · measure · summarize가 같이 읽는다
+// 컴포지션 비교 실험(액션플랜 D10 ⑥ 「효과 재기」)의 조건 표 · 자리 — prepare · run · measure · summarize가 같이 읽는다
 // 조건 = D10 단계마다 master의 한 커밋. 그 커밋을 git archive로 꺼내 pnpm pack한 묶음(tgz)을 같은 빈 앱에 설치하고,
 // 그 판의 README가 「앱에서 이렇게 켠다」고 적은 만큼만 켠다(enable). 과제 글(task.txt)은 조건 사이에 바이트까지 같다
 // 자리: TRIAL_DIR(기본 ~/Library/Caches/kriedombu-ui/assembly-trial — 레포 밖 · 재부팅에 지워지지 않는 곳)
@@ -51,21 +51,21 @@ export const CONDITIONS = [
   {
     id: "S1",
     commit: "1aa2dc0",
-    label: "D10 ① 끝 — 패키지 빈틈 셋",
+    label: "D10 ① 끝 — 패키지 누락 기능 셋",
     next: "16.4.5",
     enable: { font: "subset", lint: false, hooks: false, agents: false },
   },
   {
     id: "S2",
     commit: "5dc7588",
-    label: "D10 ② 합친 뒤 — 조립 린트 · check · render · 훅",
+    label: "D10 ② 합친 뒤 — 컴포지션 린트 · check · render · 훅",
     next: "16.5.0",
     enable: { font: "local", lint: true, hooks: true, agents: false },
   },
   {
     id: "S3",
     commit: "f2df099",
-    label: "D10 ③ — 배치 부품 마감",
+    label: "D10 ③ — 배치 컴포넌트 마감",
     next: "16.5.0",
     enable: { font: "local", lint: true, hooks: true, agents: false },
   },
@@ -82,7 +82,7 @@ export const CONDITIONS = [
     // 다시 재기에서 고침 2의 경계가 부른 popstate 순서 결함을 고쳐 0ba5a71로 또 묶음)
     commit: "0ba5a71",
     label:
-      "D10 ⑤ 합침 + ⑥ 고침 넷 — 매니페스트 · 황금 페이지 · AGENTS.md 견본 · 토막 앱 린트 · 셸 Suspense · 날짜 길 · 겹침 짝 · popstate 순서",
+      "D10 ⑤ 합침 + ⑥ 고침 넷 — 매니페스트 · 예제 페이지 · AGENTS.md 데모 · 코드 예 앱 린트 · 셸 Suspense · 날짜 길 · 겹침 짝 · popstate 순서",
     next: "16.5.0",
     enable: { font: "local", lint: true, hooks: true, agents: true },
   },
@@ -100,7 +100,7 @@ export const byId = (id) => {
 export const INSTRUMENT = "S5"
 
 // 바퀴 수 — 첫 바퀴 3회 × 6조건(2026-12-04) 분산을 보고 5회로 늘림(결정 135 — 조건 둘이 한 회 뒤바뀌어도 순위 검정 양쪽 p < 0.05인 가장 작은 수).
-// 씨앗이 같아 앞 바퀴의 순서는 그대로이고 뒤에 바퀴가 붙는다(run.mjs loadPlan이 앞 회차가 같은지 본다)
+// 시드가 같아 앞 바퀴의 순서는 그대로이고 뒤에 바퀴가 붙는다(run.mjs loadPlan이 앞 회차가 같은지 본다)
 export const ROUND = { reps: 5, seed: 20261204 }
 
 // 한 회의 상한 — 시간 · 돈(claude -p --max-budget-usd). 최대 턴은 아래 CLAUDE_ARGS

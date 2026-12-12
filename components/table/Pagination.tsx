@@ -1,8 +1,8 @@
 "use client"
 
 // 41 Pagination — 페이지 번호를 링크로(명세 30의 41 · 05 30-4 · 30-9 · 30-10 · 30-11 · 30-12 · 70-7)
-// HeroUI Pagination의 뼈대(nav · ul · li · 요약)만 쓰고 칸은 앱 링크 — Pagination.Link는 단추라 주소가 없다(대런 웹 kit/page-links.tsx:2-3)
-// 원본: 대런 웹 kit/page-links.tsx:17-143 · 어드민 kit/pagination.tsx:20-181 · 견본 되살림-B.jsx:170-199 · 부품.css:323-325
+// HeroUI Pagination의 뼈대(nav · ul · li · 요약)만 쓰고 칸은 앱 링크 — Pagination.Link는 버튼라 주소가 없다(대런 웹 kit/page-links.tsx:2-3)
+// 원본: 대런 웹 kit/page-links.tsx:17-143 · 어드민 kit/pagination.tsx:20-181 · 데모 복원-B.jsx:170-199 · 컴포넌트.css:323-325
 import { Pagination as HeroPagination } from "@heroui/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import {
@@ -37,7 +37,7 @@ export type PaginationProps = DomProps & {
   unit?: string
   /** 지금 앞뒤 번호 수 */
   siblings?: number
-  /** 같은 탭 이동만(보조 글쇠 · 가운데 단추는 부르지 않음) */
+  /** 같은 탭 이동만(보조 키 · 가운데 버튼은 부르지 않음) */
   onNavigate?: (page: number, event: MouseEvent<HTMLAnchorElement>) => void
   /** 넘긴 뒤 맨 위를 맞출 목록 — 없으면 문서 순서로 바로 앞의 39 · 42 */
   scrollTargetId?: string
@@ -67,7 +67,7 @@ const LISTS =
   '[data-slot="data-table"], [data-slot="list"], [data-slot="line-card-list"], [data-slot="undo-list"]'
 
 /** 바로 앞(문서 순서)의 목록 맨 위로 — 맨 위가 화면 위(scroll-padding-top)보다 올라가 있을 때만(대런 pagination.tsx:35-48).
- *  웹킷의 scrollIntoView는 scroll-padding-top을 덜 둬 맨 위가 붙은 머리글 밑에 들어가 — 문서 스크롤이면 그 줄에 맞춘다 */
+ *  웹킷의 scrollIntoView는 scroll-padding-top을 덜 둬 맨 위가 붙은 헤더 밑에 들어가 — 문서 스크롤이면 그 줄에 맞춘다 */
 function toListTop(from: HTMLElement | null, id?: string) {
   if (!from) return
   const target = id
@@ -127,7 +127,7 @@ export function Pagination({
       window.scrollTo({ top: y, behavior: "instant" })
   }, [page])
 
-  // 눌러서 그 링크가 사라지면(끝 페이지의 다음) 초점을 지금 페이지로(되살림-B 173-174)
+  // 눌러서 그 링크가 사라지면(끝 페이지의 다음) 포커스를 지금 페이지로(복원-B 173-174)
   useEffect(() => {
     if (!moved.current) return
     moved.current = false

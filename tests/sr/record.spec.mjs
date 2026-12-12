@@ -1,6 +1,6 @@
-// 화면 낭독기가 컴포넌트 쪽(견본 판)마다 읽은 말을 원문 그대로 남긴다 — 대본(기대)을 짐작하지 않고 쓰기 위한 재료(D17)
+// 스크린 리더가 컴포넌트 쪽(캔버스 보기)마다 읽은 말을 원문 그대로 남긴다 — 대본(기대)을 짐작하지 않고 쓰기 위한 재료(D17)
 // 화면 배치(useScreenLayout)는 끔 — SR_LAYOUT=1이면 NVDA 사용자 기본값인 켬으로(결과 폴더를 SR_OUT으로 따로 준다 · 붙어 읽힌 곳은 tests/sr/glue.mjs가 끔 기록과 견줌)
-// 쪽 목록은 부품 목차 전부(scripts/lib/paths.mjs parts() — PARTS=slug,…로 좁힘) · 결과는 SR_OUT(기본 .sr-out/<낭독기>)/<slug>.json
+// 쪽 목록은 컴포넌트 목록 전부(scripts/lib/paths.mjs parts() — PARTS=slug,…로 좁힘) · 결과는 SR_OUT(기본 .sr-out/<스크린 리더>)/<slug>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -11,15 +11,15 @@ import { READER, WIN, enterWebContent, test, walk } from "./reader.mjs"
 const OUT = path.resolve(process.env.SR_OUT ?? `.sr-out/${READER}`)
 mkdirSync(OUT, { recursive: true })
 
-// 견본 판 — 쓰는 법 블록 없이 견본만(app/(kui)/parts/[slug]/page.tsx)
+// 캔버스 보기 — 사용법 블록 없이 데모만(app/(kui)/parts/[slug]/page.tsx)
 test.use({ extraHTTPHeaders: { "x-kui-view": "canvas" } })
-// NVDA 강조 표시는 끈다 — 화면을 덮어 다른 시험 그림에 남지 않게(스팀덱 탐침과 같은 설정)
+// NVDA 강조 표시는 끈다 — 화면을 덮어 다른 테스트 그림에 남지 않게(스팀덱 탐침과 같은 설정)
 if (WIN)
   test.use({
     nvdaStartOptions: {
       capture: "initial",
       settings: {
-        // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 단추 · 링크가 한 줄로 읽힘 · 스팀덱 A 측정 2026-12-09).
+        // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 버튼 · 링크가 한 줄로 읽힘 · 스팀덱 A 측정 2026-12-09).
         // 실제 NVDA 사용자의 기본값은 켬 — 대본의 NVDA 줄은 「화면 배치 끔」 기준
         virtualBuffers: { useScreenLayout: process.env.SR_LAYOUT === "1" },
         vision: {
@@ -62,7 +62,7 @@ for (const p of parts())
           stalled,
           steps: said.length,
           ms: Date.now() - started,
-          // 시험 뒤 창 제목 — NVDA 진입 동안 바꾼 제목이 되돌아왔는지
+          // 테스트 뒤 창 제목 — NVDA 진입 동안 바꾼 제목이 되돌아왔는지
           title: await page.title(),
           said,
         },

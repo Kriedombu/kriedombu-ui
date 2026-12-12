@@ -1,10 +1,10 @@
 "use client"
 
 // 75 글 링크(명세 60의 75 · 05 60-1 · 30-6 · 30-1) — 글 안이나 판 · 표 · 알림 안에서 다른 곳으로 가는 글. HeroUI Link를 감싸지 않는다
-// 안쪽 주소는 앱의 링크 부품(101 AppLink), 바깥 · 새 탭 · tel · mailto는 <a>. 새 탭은 바깥 아이콘 16 + 숨은 글(link.newTab)
-// cell은 한 줄 말줄임 — 잘렸을 때만 풍선(title 속성은 쓰지 않는다). 인쇄에서는 둘레 글과 같게(8의 인쇄 규칙)
+// 안쪽 주소는 앱의 링크 컴포넌트(101 AppLink), 바깥 · 새 탭 · tel · mailto는 <a>. 새 탭은 바깥 아이콘 16 + 숨은 글(link.newTab)
+// cell은 한 줄 말줄임 — 잘렸을 때만 툴팁(title 속성은 쓰지 않는다). 인쇄에서는 둘레 글과 같게(8의 인쇄 규칙)
 // 원본: 웹 components/kit/text-link.tsx:13-30 · my/orders/[id]/page.tsx:285-298, 어드민 kit/data-table.tsx:313-329 ·
-//       audit/_components/audit-list.tsx:98-117, 견본 견본.jsx:174 · 되살림-D.jsx:24 · 26 · 279 · 부품.css:51 · 383-388
+//       audit/_components/audit-list.tsx:98-117, 데모 데모.jsx:174 · 복원-D.jsx:24 · 26 · 279 · 컴포넌트.css:51 · 383-388
 import { ExternalLink } from "lucide-react"
 import {
   useEffect,

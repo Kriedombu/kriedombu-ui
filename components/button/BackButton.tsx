@@ -2,8 +2,8 @@
 
 import { ArrowLeft, ChevronLeft } from "lucide-react"
 import { Button as AriaButton } from "react-aria-components"
-// 피어 react-aria에서 부른다 — RouterProvider(react-aria-components → react-aria)와 같은 문맥. @react-aria/utils는 react-aria를 따로 의존해
-//   범위 안 새 판이 한 벌 더 들어오면 문맥이 갈린다(D5 찾은 것 26). 안쪽 경로는 dialog-parts의 LiveAnnouncer와 같은 꼴 — 피어 판이 고정(3.52.1)
+// 피어 react-aria에서 부른다 — RouterProvider(react-aria-components → react-aria)와 같은 컨텍스트. @react-aria/utils는 react-aria를 따로 의존해
+//   범위 안 새 버전이 한 벌 더 들어오면 컨텍스트가 갈린다(D5 찾은 것 26). 안쪽 경로는 dialog-parts의 LiveAnnouncer와 같은 꼴 — 피어 판이 고정(3.52.1)
 import { useRouter } from "react-aria/private/utils/openLink"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -17,15 +17,15 @@ import { IconButton } from "./IconButton.tsx"
 import { LinkRoot } from "./LinkRoot.tsx"
 
 export type BackButtonProps = DomProps & {
-  /** 있으면 링크 — 목록 조건을 붙인 주소는 앱(listBack) */
+  /** 있으면 링크 — 목록 쿼리를 붙인 주소는 앱(listBack) */
   href?: string
   /** href가 없고 히스토리도 없을 때 */
   fallbackHref?: string
   /** 어디로 가는지 */
   label?: string
-  /** outline은 오류 화면의 단추 줄(68) */
+  /** outline은 오류 화면의 버튼 그룹(68) */
   variant?: "ghost" | "outline" | "link"
-  /** 글을 숨기고 왼쪽 화살표(arrow-left)만 — 이름(label)은 화면 읽기 이름 + 풍선(규칙 3). 앱 바 맨 앞(DocumentPage · 규칙 4.7 「뒤로 자리」 ·
+  /** 글을 숨기고 왼쪽 화살표(arrow-left)만 — 이름(label)은 화면 읽기 이름 + 툴팁(규칙 3). 앱 바 맨 앞(DocumentPage · 규칙 4.7 「뒤로 자리」 ·
    *  Material top app bar의 이끄는 아이콘). ghost · outline만(link 꼴은 ghost로 그림) */
   iconOnly?: boolean
 }
@@ -49,7 +49,7 @@ export function BackButton({
   const router = useRouter()
   const text = label ?? copy.back.label
   const common = { ...domProps(rest, "back-button") }
-  // 글 붙은 뒤로는 꺾쇠 16(글 앞 기호) · 아이콘만은 화살표 20(앱 바 이끄는 아이콘 — 머리글 메뉴 단추와 같은 20 · 결정 156)
+  // 글 붙은 뒤로는 꺾쇠 16(글 앞 기호) · 아이콘만은 화살표 20(앱 바 이끄는 아이콘 — 헤더 메뉴 버튼과 같은 20 · 결정 156)
   const icon = iconOnly ? (
     <ArrowLeft size={20} />
   ) : (

@@ -45,7 +45,7 @@ export default function OTPFieldDemo() {
             onComplete={(x) => setDone((d) => [...d, x])}
           />
           <OTPField data-testid="four" label="네 자리" maxLength={4} />
-          <OTPField data-testid="aria" aria-label="이름표 없는 인증번호" />
+          <OTPField data-testid="aria" aria-label="라벨 없는 인증번호" />
         </form>
         <TestOut data-testid="log">{log.join("|")}</TestOut>
         <TestOut data-testid="done">{done.join("|")}</TestOut>
@@ -68,7 +68,7 @@ export default function OTPFieldDemo() {
               })
               focusFirstError(form)
             }
-            // 시험이 거절하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.6초가 시험보다 먼저 끝나던 것
+            // 테스트가 거절하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.6초가 테스트보다 먼저 끝나던 것
             const w = window as Window & {
               __kuiHold?: boolean
               __kuiReject?: () => void
@@ -129,7 +129,7 @@ export default function OTPFieldDemo() {
             <div key={w} style={{ width: w, maxWidth: "100%" }}>
               <OTPField
                 data-testid={`w-${w}`}
-                label={`폭 ${w}`}
+                label={`너비 ${w}`}
                 defaultValue="123456"
               />
             </div>

@@ -1,6 +1,6 @@
 "use client"
 
-// 파일 단추(명세 20) — 단추 + 옆 글(어드민 CSV · 창 안). 대런 어드민 csv-import.tsx · biz-cert-dialog.tsx
+// 파일 버튼(명세 20) — 버튼 + 옆 글(어드민 CSV · 창 안). 대런 어드민 csv-import.tsx · biz-cert-dialog.tsx
 // 고른 뒤 입력 값을 비워 같은 파일도 다시 고를 수 있다
 import { FileUp } from "lucide-react"
 import { useId, useRef, useState, type ReactNode } from "react"

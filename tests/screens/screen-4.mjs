@@ -50,17 +50,17 @@ export default {
           "맨 아래"
         )
       },
-    "UC-화면4-02 한 열 배치 — 폭 560 · 요약이 아래": async (t) => {
+    "UC-화면4-02 한 열 배치 — 너비 560 · 요약이 아래": async (t) => {
       await begin(t)
       await t.open({ layout: "one" })
-      // 한 열은 폼 틀 FormPage one의 열(D10 ④ — 폼 요소는 틀 밖을 감쌈)
+      // 한 열은 폼 템플릿 FormPage one의 열(D10 ④ — 폼 요소는 템플릿 밖을 래퍼)
       t.near((await box(t, "form .kui-form-column")).width, 560, 1, "560")
       t.ok(
         (await box(t, SUM)).y > (await box(t, '[data-testid="pay"]')).y,
         "요약이 아래"
       )
     },
-    "UC-화면4-03 요약 판 주 단추 — 판에 꽉 참": async (t) => {
+    "UC-화면4-03 요약 판 primary 버튼 — 판에 꽉 참": async (t) => {
       await begin(t)
       await t.open()
       const p = await t.page.locator(SUM).evaluate((e) => {
@@ -76,7 +76,7 @@ export default {
       })
       t.near((await box(t, ORDER)).width, p, 1, "꽉 참")
     },
-    "UC-화면4-05 처리 중 — 폭 그대로": async (t) => {
+    "UC-화면4-05 처리 중 — 너비 그대로": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, ORDER)
@@ -84,7 +84,7 @@ export default {
       await t.$(ORDER).evaluate((b) => {
         for (let i = 0; i < 10; i++) b.click()
       })
-      t.near((await box(t, ORDER)).width, w, 0.5, "폭 그대로")
+      t.near((await box(t, ORDER)).width, w, 0.5, "너비 그대로")
       await t.page.waitForURL(/\/checkout\/done\?id=/)
     },
     "UC-화면4-07 거절(금액이 바뀜) — 폼 위 알림 role=alert 한 번 · 적은 값 그대로":
@@ -112,7 +112,7 @@ export default {
           "폼 위"
         )
       },
-    "UC-화면4-08 오류(칸 셋) — 첫 오류 칸에 초점 · 116 요약 없음": async (
+    "UC-화면4-08 오류(칸 셋) — 첫 오류 칸에 포커스 · 116 요약 없음": async (
       t
     ) => {
       await begin(t)
@@ -136,7 +136,7 @@ export default {
         "칸 셋"
       )
     },
-    "UC-화면4-13 · 05 60·70-26 적다가 떠남 — 떠날 때 안내(61)": async (t) => {
+    "UC-화면4-13 · 05 60·70-26 적다가 떠남 — 이탈 확인(61)": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, ORDER)
@@ -147,24 +147,23 @@ export default {
       await t.page.locator('[data-leave="screen"]').first().waitFor()
       t.ok(t.page.url().includes("/checkout"), "머무름")
     },
-    "UC-화면4-14 붙기 전에 주문을 누름 — 새로고침 0 · 적은 글 남음": async (
-      t
-    ) => {
-      await begin(t)
-      const release = await holdScripts(t, "/screens/checkout", ORDER)
-      let navs = 0
-      t.page.on("framenavigated", () => navs++)
-      await t.page.locator('input[name="name"]').fill("붙기 전")
-      await t.$(ORDER).click()
-      await t.wait(300)
-      t.eq(navs, 0, "새로고침 0")
-      await release()
-      t.eq(
-        await t.page.locator('input[name="name"]').inputValue(),
-        "붙기 전",
-        "글 남음"
-      )
-    },
+    "UC-화면4-14 하이드레이션 전에 주문을 누름 — 새로고침 0 · 적은 글 남음":
+      async (t) => {
+        await begin(t)
+        const release = await holdScripts(t, "/screens/checkout", ORDER)
+        let navs = 0
+        t.page.on("framenavigated", () => navs++)
+        await t.page.locator('input[name="name"]').fill("하이드레이션 전")
+        await t.$(ORDER).click()
+        await t.wait(300)
+        t.eq(navs, 0, "새로고침 0")
+        await release()
+        t.eq(
+          await t.page.locator('input[name="name"]').inputValue(),
+          "하이드레이션 전",
+          "글 남음"
+        )
+      },
     "손님 — 4A 로그인 안내": async (t) => {
       await begin(t, { user: "guest" })
       await t.open()

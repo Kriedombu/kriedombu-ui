@@ -1,7 +1,7 @@
-// 모든 부품의 공통 시험(명세 00-공통 10) — 등록표의 부품 쪽마다
-//  ① axe WCAG 2.2 AA 0 — 네 테마 × 세 밀도 전부 + 뽑은 15종 × 두 모드는 색 대비(촘촘) ② 폭 320 · 360 · 768 · 1280 × 세 밀도 가로 넘침 0
-//  ③ 한 줄이어야 할 것의 두 줄 꺾임 · 같은 줄 세로 가운데 1px(C-027 — data-one-line · data-align-row) ④ 올림 크기 변화 0 ⑤ 초점이 보임(Tab마다 outline 2px)
-//  ⑥ 눌리는 자리 24 ⑦ 강제 색 · 움직임 줄이기에서 오류 0
+// 모든 컴포넌트의 공통 테스트(명세 00-공통 10) — 등록표의 컴포넌트 쪽마다
+//  ① axe WCAG 2.2 AA 0 — 네 테마 × 세 밀도 전부 + 뽑은 15종 × 두 모드는 색 대비(촘촘) ② 너비 320 · 360 · 768 · 1280 × 세 밀도 가로 넘침 0
+//  ③ 한 줄이어야 할 것의 두 줄 꺾임 · 같은 줄 세로 가운데 1px(C-027 — data-one-line · data-align-row) ④ 올림 크기 변화 0 ⑤ 포커스가 보임(Tab마다 outline 2px)
+//  ⑥ 눌리는 자리 24 ⑦ 강제 색상 · 동작 줄이기에서 오류 0
 // 환경: ONLY=slug,… · PART=1/3 · FAST=1(네 테마 · 촘촘만) · KUI_BASE
 import { readFileSync } from "node:fs"
 import { chromium } from "playwright"
@@ -22,7 +22,7 @@ import {
   trackApp,
 } from "../tests/lib.mjs"
 
-/** 올림을 해 볼 한도 — 가려진 단추는 올릴 수 없어 넘기는 것이 정상이다(끝까지 기다리는 것이 통과의 길 · WAIT_MS가 아님) */
+/** 올림을 해 볼 한도 — 가려진 버튼은 올릴 수 없어 넘기는 것이 정상이다(끝까지 기다리는 것이 통과의 길 · WAIT_MS가 아님) */
 const TRY_MS = 1500
 
 const only = process.env.ONLY?.split(",").filter(Boolean)
@@ -31,8 +31,8 @@ const FAST = process.env.FAST === "1"
 const CONCURRENCY = Number(process.env.COMMON_CONCURRENCY ?? 4)
 const DENSITIES = FAST ? ["compact"] : ["compact", "regular", "roomy"]
 const seeds = JSON.parse(readFileSync("app/_themes/seeds.json", "utf8"))
-// 시간 제한 단위 = 한 쪽의 한 모드(라이트 · 다크 — axe · 폭 · 올림 · 초점) 또는 한 미디어(강제 색 · 움직임 줄이기).
-//   상한 = 180초 — 2026-12-01 잰 가장 긴 단위 11.3초(screen-1 light — axe 21번 · 폭 12 · 올림 60 · Tab 40 · 동시 4)의 약 16배 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 한 쪽의 한 모드(라이트 · 다크 — axe · 너비 · 올림 · 포커스) 또는 한 미디어(강제 색상 · 동작 줄이기).
+//   상한 = 180초 — 2026-12-01 잰 가장 긴 단위 11.3초(screen-1 light — axe 21번 · 너비 12 · 올림 60 · Tab 40 · 동시 4)의 약 16배 · LINE_TIMEOUT_MS로 덮음
 const LIMIT = unitLimit(180_000)
 
 const server = process.env.KUI_BASE
@@ -44,9 +44,9 @@ try {
   const browser = await chromium.launch()
   const { parts, screens } = await runUnit("목차", LIMIT, async (own) => {
     const home = own(await browser.newPage())
-    // 붙기 전 읽기: 목차 링크 주소만
+    // 하이드레이션 전 읽기: 목차 링크 주소만
     await home.goto(server.base)
-    // 부품 쪽(/parts/<slug>)과 견본 화면 · 틀(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
+    // 컴포넌트 쪽(/parts/<slug>)과 샘플 화면 · 템플릿(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
     const parts = await home
       .locator('a[href^="/parts/"]')
       .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
@@ -67,7 +67,7 @@ try {
   const slugs = all
     .filter((s) => !only || only.includes(s))
     .filter((_, i) => i % pn === pi - 1)
-  if (!slugs.length) throw new Error("견본 쪽이 없다")
+  if (!slugs.length) throw new Error("데모 쪽이 없다")
 
   const runAxe = async (page, at, rules) => {
     axeRuns++
@@ -80,7 +80,7 @@ try {
     for (const [id, n, t, why] of v)
       failures.push(`${at} — axe ${id} ×${n} ${t} ${why.slice(0, 160)}`)
   }
-  // 한 쪽의 한 모드 — ① axe ② 폭 ③ 한 줄 · 가운데(라이트) ④ 올림 ⑥ 24 ⑤ 초점(라이트)
+  // 한 쪽의 한 모드 — ① axe ② 너비 ③ 한 줄 · 가운데(라이트) ④ 올림 ⑥ 24 ⑤ 포커스(라이트)
   const oneMode = async (own, slug, mode) => {
     {
       const ctx = own(
@@ -91,7 +91,7 @@ try {
           timezoneId: "Asia/Seoul",
         })
       )
-      // 늦음 주입(LATE_RENDER 등 — 환경 변수가 없으면 하는 일 없음 · tests/lib.mjs injectLate)
+      // 지연 주입(LATE_RENDER 등 — 환경 변수가 없으면 하는 일 없음 · tests/lib.mjs injectLate)
       await injectLate(ctx)
       // 앱 요청 · 옮김 기록 — axe 전 조용함(appQuiet)이 읽는다
       const page = trackApp(await ctx.newPage())
@@ -109,7 +109,7 @@ try {
         failures.push(`${slug} — 응답 ${res?.status()}`)
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(500)
-      // 테마 · 밀도 · 모서리를 바꾸고 크기가 멈출 때까지(setLook — 크기 감시가 건 다시 그림 뒤 · check:test-waits ㉙)
+      // 테마 · 밀도 · radius를 바꾸고 크기가 멈출 때까지(setLook — ResizeObserver가 건 다시 그림 뒤 · check:test-waits ㉙)
       const set = (theme, density) =>
         setLook(
           page,
@@ -242,7 +242,7 @@ try {
             )
         }
         await page.mouse.move(0, 0)
-        // ⑤ 초점
+        // ⑤ 포커스
         await page.evaluate(() => {
           document.activeElement?.blur?.()
           window.scrollTo(0, 0)
@@ -253,13 +253,14 @@ try {
             let el = document.activeElement
             if (!el || el === document.body || !el.closest("[data-demo]"))
               return null
-            // 같은 출처 iframe(셸 틀 데모 — D10 ④)은 그 안 문서의 초점 요소를 본다 — 고리는 iframe 안에 그려진다
+            // 같은 출처 iframe(셸 템플릿 데모 — D10 ④)은 그 안 문서의 포커스 요소를 본다 — 고리는 iframe 안에 그려진다
             while (el?.tagName === "IFRAME" && el.contentDocument)
               el = el.contentDocument.activeElement
-            if (!el) return "iframe 안 초점 없음"
+            if (!el) return "iframe 안 포커스 없음"
             const doc = el.ownerDocument
             const win = doc.defaultView
-            if (el === doc.body) return "iframe 안 초점이 문서 몸통(고리 없음)"
+            if (el === doc.body)
+              return "iframe 안 포커스가 문서 몸통(고리 없음)"
             let seen = false
             for (let x = el; x && x !== doc.body; x = x.parentElement) {
               const s = win.getComputedStyle(x)
@@ -290,7 +291,7 @@ try {
               : `${el.tagName.toLowerCase()} ${el.getAttribute("aria-label") ?? el.textContent?.slice(0, 20)}`
           })
           if (f) {
-            failures.push(`${slug} — 초점이 안 보임 ${f}`)
+            failures.push(`${slug} — 포커스가 안 보임 ${f}`)
             break
           }
         }
@@ -299,7 +300,7 @@ try {
         failures.push(`${slug} ${mode} — 브라우저 오류 ${e}`)
     }
   }
-  // 한 쪽의 한 미디어 — ⑦ 강제 색 · 움직임 줄이기에서 오류 0
+  // 한 쪽의 한 미디어 — ⑦ 강제 색상 · 동작 줄이기에서 오류 0
   const oneMedia = async (own, slug, media) => {
     {
       const ctx = own(
@@ -347,7 +348,7 @@ try {
   await closeWithin(browser)
   if (!failures.length)
     console.log(
-      `공통 시험 통과 — ${slugs.length}부품 · axe ${axeRuns}번 · 폭 320/360/768/1280 × 밀도 ${DENSITIES.length}`
+      `공통 테스트 통과 — ${slugs.length}컴포넌트 · axe ${axeRuns}번 · 너비 320/360/768/1280 × 밀도 ${DENSITIES.length}`
     )
 } catch (e) {
   // 목차 단위가 넘거나 쪽이 없음 — 이름 있는 실패 한 줄로
@@ -357,7 +358,7 @@ try {
 }
 if (failures.length) {
   console.error(
-    `공통 시험 실패 ${failures.length}\n- ${failures.slice(0, 80).join("\n- ")}`
+    `공통 테스트 실패 ${failures.length}\n- ${failures.slice(0, 80).join("\n- ")}`
   )
   process.exit(1)
 }

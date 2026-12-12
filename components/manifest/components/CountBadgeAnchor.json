@@ -5,7 +5,7 @@
   "import": "import { CountBadgeAnchor } from \"kriedombu-ui\"",
   "summary": "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 줄 끝 · 필터 버튼",
   "avoid": "상태는 StatusBadge · 0은 그리지 않음",
-  "description": "아이콘 단추 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글)",
+  "description": "아이콘 버튼 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글)",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -61,17 +61,17 @@
   "stories": [
     {
       "id": "count-badge-anchor--1",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { Bell } from \"lucide-react\"\nimport { CountBadgeAnchor, IconButton } from \"kriedombu-ui\"\n\n<CountBadgeAnchor count={unread} label={(n) => `읽지 않은 알림 ${n}건`}>\n  <IconButton label=\"알림\" icon={<Bell />} />\n</CountBadgeAnchor>"
     },
     {
       "id": "count-badge-anchor--2",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { SlidersHorizontal } from \"lucide-react\"\nimport { CountBadgeAnchor, IconButton } from \"kriedombu-ui\"\n\n<CountBadgeAnchor count={applied} max={9} label={(n) => `필터 ${n}개 적용`}>\n  <IconButton label=\"필터\" icon={<SlidersHorizontal />} variant=\"ghost\" />\n</CountBadgeAnchor>"
     },
     {
       "id": "count-badge-anchor--3",
-      "name": "쓰는 법 덧토막 3",
+      "name": "사용법 추가 코드 예 3",
       "snippet": "import { ShoppingCart } from \"lucide-react\"\nimport { CountBadgeAnchor, IconButton } from \"kriedombu-ui\"\n\n<CountBadgeAnchor count={cart.length} max={99}>\n  <IconButton label=\"장바구니\" icon={<ShoppingCart />} onPress={openCart} />\n</CountBadgeAnchor>"
     }
   ]

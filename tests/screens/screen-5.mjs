@@ -1,4 +1,4 @@
-// 화면5 · 5r 설정 — 명세 70 화면5(시험: 한 구역을 열어도 옆 카드의 높이와 자리 그대로) · UC-화면5-01-13 · 05 40-12-14 · 60·70-28
+// 화면5 · 5r 설정 — 명세 70 화면5(테스트: 한 구역을 열어도 옆 카드의 높이와 자리 그대로) · UC-화면5-01-13 · 05 40-12-14 · 60·70-28
 import {
   addressCheck,
   atParent,
@@ -23,7 +23,7 @@ export default {
   path: "/screens/admin/settings",
   tests: {
     ...stateTests(),
-    "W2 판정 5-1 칸 폭 — 담당자 이름 · 연락처 1/2(한 줄) · 회사 상호 · 사업자등록번호 1/2(한 줄 — 1/4는 구역 카드 안 107에 「123-45-67890」이 넘침) · 비밀번호 1/1 · 주소 1/1(칸 자리가 400 아래면 1/1 · 20 0-1)":
+    "W2 판정 5-1 칸 너비 — 담당자 이름 · 연락처 1/2(한 줄) · 회사 상호 · 사업자등록번호 1/2(한 줄 — 1/4는 구역 카드 안 107에 「123-45-67890」이 넘침) · 비밀번호 1/1 · 주소 1/1(칸 자리가 400 아래면 1/1 · 20 0-1)":
       async (t) => {
         await begin(t)
         for (const w of [1280, 360]) {
@@ -87,7 +87,7 @@ export default {
           "한 열"
         )
       },
-    "UC-화면5-02 · 70 시험 담당자 「수정」 — 그 카드만 높이가 바뀌고(칸 둘이 한 줄이면 줄어듦 · W2 판정 5-1) 옆 카드의 높이와 자리 그대로 · 나머지 「수정」 잠김":
+    "UC-화면5-02 · 70 테스트 담당자 「수정」 — 그 카드만 높이가 바뀌고(칸 둘이 한 줄이면 줄어듦 · W2 판정 5-1) 옆 카드의 높이와 자리 그대로 · 나머지 「수정」 잠김":
       async (t) => {
         await begin(t)
         await t.open()
@@ -134,7 +134,7 @@ export default {
       const v = await t.$(sec("manager")).textContent()
       t.ok(v.includes("—") && v.includes("값 없음"), v)
     },
-    "UC-화면5-05 · 06 저장 — 폭 그대로 · 두 번 눌러도 토스트 하나 · 보기 꼴 · 초점은 그 「수정」":
+    "UC-화면5-05 · 06 저장 — 너비 그대로 · 두 번 눌러도 토스트 하나 · 보기 꼴 · 포커스는 그 「수정」":
       async (t) => {
         await begin(t)
         await t.open()
@@ -152,7 +152,7 @@ export default {
           (await saveBtn(t, "manager").boundingBox()).width,
           w,
           0.5,
-          "폭 그대로"
+          "너비 그대로"
         )
         await t.page
           .locator('[data-slot="toast"]', {
@@ -203,7 +203,7 @@ export default {
           "값 그대로"
         )
       },
-    "UC-화면5-08 오류 — 첫 오류 칸에 초점": async (t) => {
+    "UC-화면5-08 오류 — 첫 오류 칸에 포커스": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, `${sec("manager")} [data-slot="section-edit"]`)
@@ -216,7 +216,7 @@ export default {
         () => document.activeElement?.getAttribute("name") === "name"
       )
     },
-    "UC-화면5-11 고치는 중 다른 화면으로 — 떠날 때 안내": async (t) => {
+    "UC-화면5-11 고치는 중 다른 화면으로 — 이탈 확인": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, `${sec("manager")} [data-slot="section-edit"]`)
@@ -237,7 +237,7 @@ export default {
         const sw = t.page.locator('[data-testid="notify-ad"] input')
         await hydrated(t, '[data-testid="notify-ad"] input')
         await edit(t, "manager").click()
-        // 구역이 열리며 첫 칸에 초점이 간다 — 파이어폭스는 그 스크롤을 다음 그림 틀에 해, 자리를 잰 뒤 옮겨 간 스위치를 헛누를 수 있다. 멈춘 뒤 누른다
+        // 구역이 열리며 첫 칸에 포커스가 간다 — 파이어폭스는 그 스크롤을 다음 그림 템플릿에 해, 자리를 잰 뒤 옮겨 간 스위치를 헛누를 수 있다. 멈춘 뒤 누른다
         await t.still('[data-testid="notify-ad"]', { frames: 3 })
         await t.$('[data-testid="notify-ad"] label').click()
         await t.page
@@ -258,7 +258,7 @@ export default {
           .locator('[data-slot="toast"]', { hasText: "변경하지 못했습니다" })
           .first()
           .waitFor()
-        // 누르기 전 값으로 되돌아감(견본 값은 정적 — 앞에서 켠 값은 화면을 다시 열면 처음 값)
+        // 누르기 전 값으로 되돌아감(데모 값은 정적 — 앞에서 켠 값은 화면을 다시 열면 처음 값)
         await until(
           t,
           (b) =>

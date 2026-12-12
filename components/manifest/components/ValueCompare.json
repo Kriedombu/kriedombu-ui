@@ -88,7 +88,7 @@
   "stories": [
     {
       "id": "value-compare--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ValueCompare } from \"kriedombu-ui\"\n\n<ValueCompare label=\"변경 충돌 비교\" leftLabel=\"내 입력\" rightLabel=\"저장된 값\" items={conflicts} />"
     },
     {

@@ -1,15 +1,15 @@
-// 창 묶음(56-63) 시험이 함께 쓰는 도구
+// 창 묶음(56-63) 테스트가 함께 쓰는 도구
 import { AsyncLocalStorage } from "node:async_hooks"
 
 import { WAIT_MS, hydratedEl, hydratedPage } from "./lib.mjs"
 
 export const SLOTS = ["confirm-dialog", "form-dialog", "drawer", "bottom-sheet"]
 
-// 끌기 시험은 혼자 돈다 — 파이어폭스는 한 브라우저의 쪽들이 마우스 하나를 나눠 써서, 옆 시험의 누름이 끌기에 섞이고
-// 끌기의 포인터 붙잡기가 옆 시험의 누름을 삼킨다(PARTS_CONCURRENCY=2에서 잼 · 하나면 통과)
+// 끌기 테스트는 혼자 돈다 — 파이어폭스는 한 브라우저의 쪽들이 마우스 하나를 나눠 써서, 옆 테스트의 누름이 끌기에 섞이고
+// 끌기의 포인터 붙잡기가 옆 테스트의 누름을 삼킨다(PARTS_CONCURRENCY=2에서 잼 · 하나면 통과)
 let solo = null
 let using = 0
-/** 혼자 도는 시험 안에서 부른 shared는 기다리지 않는다 */
+/** 혼자 도는 테스트 안에서 부른 shared는 기다리지 않는다 */
 const mine = new AsyncLocalStorage()
 const pause = (ms) => new Promise((r) => setTimeout(r, ms))
 export async function alone(fn) {
@@ -35,7 +35,7 @@ export async function shared(fn) {
   }
 }
 
-/** 단추로 열고 다 나타날 때까지 */
+/** 버튼으로 열고 다 나타날 때까지 */
 export async function openBy(t, id, slot) {
   await hydrated(t, `[data-testid="${id}"]`)
   await shared(() => t.$(`@${id}`).click())
@@ -64,7 +64,7 @@ export async function shown(t, slot) {
   }
   await settle(t)
 }
-/** 열고 닫는 움직임이 끝날 때까지 — 가림막 · 창 · 서랍 · 뜨는 판(메뉴 · 달력 포함) · 풍선(63 — 들어올 때 scale 0.9 + 4px 0.15초) */
+/** 열고 닫는 모션이 끝날 때까지 — 가림막 · 창 · 드로어 · 오버레이(메뉴 · 달력 포함) · 툴팁(63 — 들어올 때 scale 0.9 + 4px 0.15초) */
 export async function settle(t) {
   await t.page.waitForFunction(
     () =>
@@ -90,7 +90,7 @@ export async function gone(t, slot, n = 0) {
 export const count = (t, slot) =>
   t.page.locator(`[data-slot="${slot}"]`).count()
 
-/** 초점 있는 것의 이름 — 시험 자리 → 조각 이름 → id → 태그 */
+/** 포커스 있는 것의 이름 — 테스트 자리 → 조각 이름 → id → 태그 */
 export const focus = (t) =>
   t.page.evaluate(() => {
     const a = document.activeElement
@@ -101,8 +101,8 @@ export const focus = (t) =>
       ""
     )
   })
-/** 초점이 그것이 될 때까지(창이 닫히고 프레임을 기다려 돌려준다) — 상한은 시각(WAIT_MS)으로 센다(되풀이 수로 세면 부하에서 길이가 들쭉날쭉) */
-export async function focusIs(t, want, what = "초점") {
+/** 포커스가 그것이 될 때까지(창이 닫히고 프레임을 기다려 돌려준다) — 상한은 시각(WAIT_MS)으로 센다(되풀이 수로 세면 부하에서 길이가 들쭉날쭉) */
+export async function focusIs(t, want, what = "포커스") {
   let got = ""
   const end = Date.now() + WAIT_MS
   for (;;) {
@@ -113,10 +113,10 @@ export async function focusIs(t, want, what = "초점") {
   t.eq(got, want, what)
 }
 /**
- * focusIs의 쥔 시계 판(t.openHeld) — 창이 닫힌 뒤 초점을 돌려주는 일(react-aria FocusScope · 그림 틀 rAF)이 쥔 시계 안이라
- * 기다리는 동안 앱 시계를 한 틀(16ms)씩 옮긴다. 상한은 실제 시각(WAIT_MS). read로 초점의 다른 값(aria-label 등)을 읽을 수 있다
+ * focusIs의 쥔 시계 판(t.openHeld) — 창이 닫힌 뒤 포커스를 돌려주는 일(react-aria FocusScope · 그림 템플릿 rAF)이 쥔 시계 안이라
+ * 기다리는 동안 앱 시계를 한 템플릿(16ms)씩 옮긴다. 상한은 실제 시각(WAIT_MS). read로 포커스의 다른 값(aria-label 등)을 읽을 수 있다
  */
-export async function focusIsHeld(t, want, what = "초점", read = focus) {
+export async function focusIsHeld(t, want, what = "포커스", read = focus) {
   let got = ""
   const end = Date.now() + WAIT_MS
   for (;;) {
@@ -153,7 +153,7 @@ export const named = (t, sel) =>
         description: text(el.getAttribute("aria-describedby")),
       }
     })
-/** 앞 화면을 하나 만들고 견본으로 온다 — 뒤로 가기를 재려면 같은 문서의 앞 칸이 있어야 한다 */
+/** 앞 화면을 하나 만들고 데모로 온다 — 뒤로 가기를 재려면 같은 문서의 앞 칸이 있어야 한다 */
 export async function comeFrom(t, slug, query = "") {
   await t.page.goto(`${t.base}/`, { waitUntil: "load" })
   await hydratedPage(t.page)

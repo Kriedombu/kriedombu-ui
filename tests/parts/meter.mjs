@@ -1,8 +1,8 @@
-// 73 Meter — 명세 50의 시험 줄 · UC-73
+// 73 Meter — 명세 50의 테스트 줄 · UC-73
 import { axe } from "../axe.mjs"
 import { K, holdTransition } from "../lib.mjs"
 
-// 역할 · 값은 막대(Track)에 — 이름표가 역할 밖 글로 읽히게(결정 174 C7). 뿌리에는 역할이 없다
+// 역할 · 값은 막대(Track)에 — 라벨이 역할 밖 글로 읽히게(결정 174 C7). 루트에는 역할이 없다
 const meter = (t, id) =>
   t.$(`@${id}`).evaluate((root) => {
     const el = root.querySelector('[role="meter"]')
@@ -15,19 +15,19 @@ const meter = (t, id) =>
       name: el?.getAttribute("aria-label") ?? null,
     }
   })
-/** 지금 채움 폭의 몫(%) — 차오르는 중에도 그 자리에서 읽는다 */
+/** 지금 채움 너비의 몫(%) — 차오르는 중에도 그 자리에서 읽는다 */
 const shareNow = (t, id) =>
   t.$(`@${id}`).evaluate((el) => {
     const a = el.querySelector(".kui-progress-fill").getBoundingClientRect()
     const b = el.querySelector(".kui-progress-track").getBoundingClientRect()
     return (a.width / b.width) * 100
   })
-/** 채움 폭의 몫(%) — 차오름(0.3초 · W2 D2 73)이 끝나 멈춘 뒤 */
+/** 채움 너비의 몫(%) — 차오름(0.3초 · W2 D2 73)이 끝나 멈춘 뒤 */
 const share = async (t, id) => {
   await t.still(`[data-testid="${id}"] .kui-progress-fill`)
   return shareNow(t, id)
 }
-/** 늦음 주입 — 차오름(처음 · 바뀜)을 60초로 늘리거나 끈다. 문서가 그려지기 전에 넣어 처음 그림부터 받는다 */
+/** 지연 주입 — 차오름(처음 · 바뀜)을 60초로 늘리거나 끈다. 문서가 그려지기 전에 넣어 처음 그림부터 받는다 */
 const slowFill = (t, css) =>
   t.page.addInitScript((rule) => {
     document.addEventListener("DOMContentLoaded", () => {
@@ -41,7 +41,7 @@ export default [
   {
     slug: "meter",
     tests: {
-      "정원 7 / 30 — 이름 왼쪽 · 값 오른쪽 · 막대 8 · 모서리 4 · 채움 23%":
+      "정원 7 / 30 — 이름 왼쪽 · 값 오른쪽 · 막대 8 · radius 4 · 채움 23%":
         async (t) => {
           for (const [density, k, b] of [
             ["compact", `${K.compact}px`, "14px"],
@@ -66,7 +66,7 @@ export default [
                 "border-radius"
               ),
               "4px",
-              "모서리"
+              "radius"
             )
             t.near(label.x, root.x, 0.6, "이름 왼쪽")
             t.near(value.right, root.right, 0.6, "값 오른쪽")
@@ -98,7 +98,9 @@ export default [
             )
           }
         },
-      "읽기 — role=meter 하나 · 값 속성 · 값 글이 이름과 함께": async (t) => {
+      "읽기 — role=meter 하나 · 값 속성 · 값 텍스트가 이름과 함께": async (
+        t
+      ) => {
         await t.open()
         t.eq(
           await meter(t, "seats"),
@@ -113,8 +115,8 @@ export default [
           "속성"
         )
         t.ok(/meter "정원"/.test(await t.aria("@seats")), "이름")
-        // 이름표 · 값 글은 역할 밖 — 뿌리에 역할이 없고 이름표는 막대 앞 글(결정 174 C7)
-        t.eq(await t.$("@seats").getAttribute("role"), null, "뿌리 역할 없음")
+        // 라벨 · 값 텍스트는 역할 밖 — 루트에 역할이 없고 라벨은 막대 앞 글(결정 174 C7)
+        t.eq(await t.$("@seats").getAttribute("role"), null, "루트 역할 없음")
         t.eq(
           await t
             .$("@seats")
@@ -122,7 +124,7 @@ export default [
               (el) => !!el.querySelector('[role="meter"] .kui-progress-label')
             ),
           false,
-          "이름표는 역할 밖"
+          "라벨은 역할 밖"
         )
       },
       "0 · 1 · 99 · 100 — 채움과 기본 퍼센트": async (t) => {
@@ -140,12 +142,12 @@ export default [
           )
         }
       },
-      "넘침 · 음수 — 값은 자르고 준 글은 그대로 · 막대가 틀을 넘지 않음":
+      "넘침 · 음수 — 값은 자르고 준 글은 그대로 · 막대가 템플릿을 넘지 않음":
         async (t) => {
           await t.open()
           const over = await meter(t, "over")
           t.eq([over.now, over.text], ["100", "120 / 100 — 한도 넘음"], "넘침")
-          t.near(await share(t, "over"), 100, 0.1, "틀 안")
+          t.near(await share(t, "over"), 100, 0.1, "템플릿 안")
           const minus = await meter(t, "minus")
           t.eq([minus.now, minus.text], ["0", "0%"], "음수")
           const c = await meter(t, "clamped")
@@ -199,7 +201,7 @@ export default [
             "읽는 자리 없음"
           )
         },
-      "늦음 주입 — 처음 그림은 0에서 차오르는 중(W2 D2 73)": async (t) => {
+      "지연 주입 — 처음 그림은 0에서 차오르는 중(W2 D2 73)": async (t) => {
         // 처음 그림: 차오름을 60초로 — 다 그린 뒤에도 아직 차오르는 중(옛 꼴은 바로 23%)
         await slowFill(t, "animation-duration:60s !important")
         await t.open()
@@ -207,7 +209,7 @@ export default [
         const first = await shareNow(t, "seats")
         t.ok(first < 20, `처음 그림이 0에서 차오르는 중(${first})`)
       },
-      "늦음 주입 — 값이 바뀌면 옛 값에서 새 값으로 차오르는 중(W2 D2 73)":
+      "지연 주입 — 값이 바뀌면 옛 값에서 새 값으로 차오르는 중(W2 D2 73)":
         async (t) => {
           await slowFill(
             t,
@@ -215,7 +217,7 @@ export default [
           )
           await t.open()
           t.near(await shareNow(t, "seats"), 23.33, 0.5, "처음은 바로")
-          // 움직임 붙잡기 — 전환을 길이의 2% 지점에 멈춰 읽는다. 몇 틀 뒤 읽으면 누름부터의 실제 시간만큼 더 차서(빠른 시작 곡선 — 부하 1.4초쯤이면 한도 0.3을 넘음)
+          // 모션 붙잡기 — 전환을 길이의 2% 지점에 멈춰 읽는다. 몇 템플릿 뒤 읽으면 누름부터의 실제 시간만큼 더 차서(빠른 시작 곡선 — 부하 1.4초쯤이면 한도 0.3을 넘음)
           // 시각에 매인다(79 stepper와 같은 꼴 · 2026-12-04 훑기 — tests/lib.mjs holdTransition)
           const [add] = await holdTransition(t.page, {
             target: '[data-testid="seats"] .kui-progress-fill',
@@ -226,7 +228,7 @@ export default [
           const mid = await shareNow(t, "seats")
           t.ok(mid >= 23.33 && mid < 26.67 - 0.3, `옛 값과 새 값 사이(${mid})`)
         },
-      "움직임 줄이기 — 차오름 없이 바로(W2 D2 73)": Object.assign(
+      "동작 줄이기 — 차오름 없이 바로(W2 D2 73)": Object.assign(
         async (t) => {
           await t.open()
           const F = '[data-testid="seats"] .kui-progress-fill'
@@ -248,7 +250,7 @@ export default [
         )
         t.ok(/meter "이번 달 한도"/.test(await t.aria("@hidden")), "읽힘")
       },
-      "초점이 가지 않음": async (t) => {
+      "포커스가 가지 않음": async (t) => {
         await t.open()
         t.eq(
           await t.page
@@ -279,7 +281,7 @@ export default [
             t.eq(await axe(t.page), "", `${theme} ${mode}`)
           }
       },
-      "강제 색 — 채움과 테두리가 보임 · 크기 그대로": Object.assign(
+      "강제 색상 — 채움과 테두리가 보임 · 크기 그대로": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()

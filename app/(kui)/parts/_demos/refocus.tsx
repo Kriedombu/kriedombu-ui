@@ -81,13 +81,13 @@ function FiveKinds() {
       <Drawer
         trigger={
           <Button variant="outline" data-testid="drawer">
-            필터 서랍
+            필터 드로어
           </Button>
         }
         placement="right"
         title="필터"
       >
-        <p>서랍 안</p>
+        <p>드로어 안</p>
       </Drawer>
       <BottomSheet
         trigger={
@@ -116,7 +116,7 @@ function FiveKinds() {
   )
 }
 
-/** 연 단추가 삭제와 함께 사라짐 — 초점은 본문(#main) */
+/** 연 버튼이 삭제와 함께 사라짐 — 포커스는 본문(#main) */
 function Vanish() {
   const [open, setOpen] = useState(false)
   const [gone, setGone] = useState(false)
@@ -147,7 +147,7 @@ function Vanish() {
   )
 }
 
-/** 줄 메뉴에서 창 — 메뉴가 다 닫힌 뒤에 연다 */
+/** 행 메뉴에서 창 — 메뉴가 다 닫힌 뒤에 연다 */
 function FromMenu() {
   const [open, setOpen] = useState(false)
   return (
@@ -155,10 +155,10 @@ function FromMenu() {
       <Menu
         trigger={
           <Button variant="outline" data-testid="row-menu">
-            『택배박스』 줄 메뉴
+            『택배박스』 행 메뉴
           </Button>
         }
-        label="『택배박스』 줄 메뉴"
+        label="『택배박스』 행 메뉴"
         sections={[
           {
             id: "row",

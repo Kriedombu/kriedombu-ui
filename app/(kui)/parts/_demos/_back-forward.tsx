@@ -7,7 +7,7 @@ import { DemoField } from "./_field"
 
 const LINK = { display: "inline-block", minHeight: 24 }
 
-/** 103 견본의 움직이는 쪽 — 목록(step 없음) ↔ 상세(?step=detail) · 해시 · 조건 바꾸기 */
+/** 103 데모의 움직이는 쪽 — 목록(step 없음) ↔ 상세(?step=detail) · 해시 · 조건 바꾸기 */
 export function BackForwardClient() {
   const { params, set } = useListQuery()
   const step = params.get("step") === "detail" ? "상세" : "목록"

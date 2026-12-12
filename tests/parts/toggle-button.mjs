@@ -1,4 +1,4 @@
-// 5 ToggleButton — 명세 10의 시험 줄 · UC-5
+// 5 ToggleButton — 명세 10의 테스트 줄 · UC-5
 const pressed = (t, id) => t.$(id).getAttribute("aria-pressed")
 
 export default {
@@ -18,7 +18,7 @@ export default {
       t.eq(await pressed(t, "@off"), "false", "두 번")
       t.eq(await t.$("@log").textContent(), "true,false,true,false", "네 번")
     },
-    "켜고 끄고 올리고 눌러도 폭 · 높이 그대로": async (t) => {
+    "켜고 끄고 올리고 눌러도 너비 · 높이 그대로": async (t) => {
       await t.open()
       for (const id of ["@off", "@icon-text", "@icon"]) {
         const a = await t.rect(id)
@@ -76,7 +76,7 @@ export default {
         t.eq([r.w, r.h], [h, h], `${d} 그림만`)
       }
     },
-    "키보드 — Enter · Space가 한 번씩 뒤집음 · Tab은 하나씩 · 방향키는 옮기지 않음 · 초점 고리":
+    "키보드 — Enter · Space가 한 번씩 뒤집음 · Tab은 하나씩 · 방향키는 옮기지 않음 · 포커스 링":
       async (t) => {
         await t.open()
         await t.$("@off").focus()
@@ -87,7 +87,7 @@ export default {
         t.eq(
           await t.css("@on", "border-top-color"),
           await t.token("@on", "sel-border"),
-          "초점에서도 선"
+          "포커스에서도 선"
         )
         await t.page.keyboard.press("ArrowRight")
         t.eq(await t.focused(), "on", "방향키")
@@ -104,7 +104,7 @@ export default {
       await t.$("@on").click()
       t.eq((await t.aria("@on")).trim(), '- button "굵게"', "꺼짐")
     },
-    "조절됨 — 앱이 바꿔야 켜짐": async (t) => {
+    "제어됨 — 앱이 바꿔야 켜짐": async (t) => {
       await t.open()
       await t.$("@controlled").click()
       t.eq(await pressed(t, "@controlled"), "true", "바꿈")
@@ -112,12 +112,12 @@ export default {
       t.eq(await pressed(t, "@stuck"), "false", "안 바꿈")
       t.eq(await t.$("@tries").textContent(), "1", "불림")
     },
-    "그림만 — 풍선과 이름": async (t) => {
+    "그림만 — 툴팁과 이름": async (t) => {
       await t.open()
       await t.$("@icon").hover()
       const tip = t.page.locator('[data-slot="tooltip"]')
       await tip.waitFor()
-      t.eq((await tip.innerText()).trim(), "굵게", "풍선")
+      t.eq((await tip.innerText()).trim(), "굵게", "툴팁")
       t.ok(/button "굵게"/.test(await t.aria("@icon")), "이름")
     },
     "비활성 — onChange 0 · 0.5": async (t) => {
@@ -133,7 +133,7 @@ export default {
         t.eq(await t.overflow(), 0, `${w}`)
       }
     },
-    "강제 색 — 켜짐이 2px 테두리 · 크기 그대로": Object.assign(
+    "강제 색상 — 켜짐이 2px 테두리 · 크기 그대로": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()
@@ -145,7 +145,7 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
-    "움직임 줄이기 — 전환 0": Object.assign(
+    "동작 줄이기 — 전환 0": Object.assign(
       async (t) => {
         await t.open()
         const d = await t.css("@off", "transition-duration")

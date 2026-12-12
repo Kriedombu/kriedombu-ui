@@ -82,7 +82,7 @@ export default function UndoListDemo() {
       <Section id="sample" title="시안 43과 같은 줄 — 이름 한 줄">
         <UndoList
           data-testid="sample-one"
-          label="견본 한 줄"
+          label="데모 한 줄"
           items={[
             {
               id: "s0",

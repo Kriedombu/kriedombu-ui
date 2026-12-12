@@ -1,8 +1,8 @@
 "use client"
 
 // 115 EditableTable — 표의 칸을 늘 입력 칸으로 두고 그 자리에서 고친다(명세 30의 115 · 05 30-14 · 30-18 · 30-24 - 30-30)
-// HTML 표 — 격자(react-aria grid)를 쓰지 않는다: 화살표가 글자 사이를 옮겨야 한다. 저장 시점은 앱(onChange 글자마다 · onCommit 칸 · onSubmitRow 줄)
-// 원본: 대런에 없음. 견본 견본.jsx:50-51 · 137 · 비교7.jsx:14-15 · 부품.css:144 · 154
+// HTML 표 — 그리드(react-aria grid)를 쓰지 않는다: 화살표가 글자 사이를 옮겨야 한다. 저장 시점은 앱(onChange 글자마다 · onCommit 칸 · onSubmitRow 줄)
+// 원본: 대런에 없음. 데모 데모.jsx:50-51 · 137 · 비교7.jsx:14-15 · 컴포넌트.css:144 · 154
 import { Check, X } from "lucide-react"
 import {
   useId,
@@ -29,7 +29,7 @@ export type EditableColumn = {
   options?: readonly { value: string; label: string }[]
   /** 기본 number면 true */
   isNumeric?: boolean
-  /** 칸 최소 폭(px) — 기본 72 */
+  /** 칸 최소 너비(px) — 기본 72 */
   minWidth?: number
 }
 export type EditableCellValue = {
@@ -64,7 +64,7 @@ export type EditableTableProps = DomProps & {
   onCommit?: (rowId: string, colId: string, value: string) => void
   /** 줄 저장 결과(첫 칸 아래) — 「저장함」은 앱이 지울 때까지(05 30-28) */
   rowStatus?: Record<string, RowStatus | undefined>
-  /** 줄 끝 단추 — 있으면 그 단추와 마지막 칸의 Enter가 onSubmitRow(05 30-29) */
+  /** 줄 끝 버튼 — 있으면 그 버튼과 마지막 칸의 Enter가 onSubmitRow(05 30-29) */
   rowAction?: { label: string }
   onSubmitRow?: (rowId: string) => void
   isReadOnly?: boolean
@@ -110,7 +110,7 @@ export function EditableTable({
   }
   const editable = columns.filter((c) => c.kind !== "read")
   const last = editable.at(-1)?.id
-  // 열 폭은 칸 최소 폭의 비율로 고정한다 — 메시지 · 값이 바뀌어도 열 폭 변화 0(웹킷은 자동 배치에서 메시지가 폭을 흔든다)
+  // 열 너비는 칸 최소 너비의 비율로 고정한다 — 메시지 · 값이 바뀌어도 열 너비 변화 0(웹킷은 자동 배치에서 메시지가 너비를 흔든다)
   const widths = [
     ...columns.map((c) => (c.minWidth ?? 72) + 16),
     ...(rowAction ? [96] : []),
@@ -295,7 +295,7 @@ export function EditableTable({
                             inputMode={numeric ? "decimal" : undefined}
                             value={cell.value}
                             readOnly={locked}
-                            // 붙기 전에는 받지 않는다(05 30-7) — 모양은 그대로
+                            // 하이드레이션 전에는 받지 않는다(05 30-7) — 모양은 그대로
                             disabled={off || !ready}
                             onFocus={(e: FocusEvent<HTMLInputElement>) => {
                               entry.current.set(k, e.currentTarget.value)

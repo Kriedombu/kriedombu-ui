@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 게이트 몫 + 고친 줄 되풀이 — 맥은 VS Code 터미널에서 `pnpm gate:repeat:mac` · 스팀덱은 scripts/gate-repeat-deck.bat 더블클릭(Claude 세션 없이)
 # 맥에서 Terminal.app으로 띄우는 .command는 macOS 26.4+ 터미널 보호(XProtect)가 막는다(2026-12-06 — docs/decisions.md 결정 151) — 실행기 파일은 지웠다(결정 166)
-# 인자: mac | deck [--repeat-only]. deck은 origin/master 머리로 받아 시험만 돈다(결정 126 — 고치기 · 커밋 없음)
+# 인자: mac | deck [--repeat-only]. deck은 origin/master 머리로 받아 테스트만 돈다(결정 126 — 고치기 · 커밋 없음)
 # --repeat-only: 게이트 몫을 건너뛰고 검토 빌드 + 이번 단계(아래 STEPS) + 되풀이 줄만 · 환경 PICK=이름,이름 — 단계 · 되풀이 줄 가운데 고른 것만(이름은 STEPS · REPEATS 첫 칸)
 # ① 게이트 몫(scripts/gate-run.mjs --part) ② 되풀이 줄(아래 REPEATS — 고친 줄을 부하(PARTS_CONCURRENCY=3)를 걸고 n벌)
 # 결과: 맥 ~/Library/Caches/kriedombu-ui/repeat/<커밋>-mac/결과.md · 스팀덱 ~/.cache/kriedombu-ui/repeat/<커밋>-deck/결과.md
@@ -40,13 +40,13 @@ run() { # 이름 명령…
   [ $code -ne 0 ] && grep -E '^- ' "$log" | head -30 | sed 's/^/    /' >> "$RES"
   echo "  종료 $code"
 }
-# ① 게이트 몫(검토 빌드를 그 안에서 함) · 되풀이만일 때는 검토 빌드부터 — 부품을 고친 커밋을 옛 빌드로 재지 않게(2026-12-06 결정 154)
+# ① 게이트 몫(검토 빌드를 그 안에서 함) · 되풀이만일 때는 검토 빌드부터 — 컴포넌트를 고친 커밋을 옛 빌드로 재지 않게(2026-12-06 결정 154)
 if [ "$2" = --repeat-only ]; then run build-review pnpm -s build:review
 else run "gate-$part" node scripts/gate-run.mjs --part "$part" --no-notify; fi
 # ①′ 이번 단계(--repeat-only 때만 · 검토 빌드 뒤 · 되풀이 줄 앞) — 이번 회차(결정 174 스팀덱 고침 → 맥 몫 · 결정 175): 이름|명령
-#   기준 되살리기 PARTS = 기준 목록에 있는데 맥 캐시(BASE_CACHE)에 PNG가 없던 쪽 19(462장 · 2026-12-10 잼) — 바이트가 다른 조각만 캐시를 쓰므로 그때 「기준 그림 없음」이 되지 않게
+#   기준 복원 PARTS = 기준 목록에 있는데 맥 캐시(BASE_CACHE)에 PNG가 없던 쪽 19(462장 · 2026-12-10 잼) — 바이트가 다른 조각만 캐시를 쓰므로 그때 「기준 이미지 없음」이 되지 않게
 STEPS=(
-  "기준-되살리기|env PARTS=back-forward-refresh,status-tabs,panel,product-card,error-state,page-head,photo,photo-manager,container,grid,admin-frame,list-page,detail-page,form-page,overview-page,list-detail-page,document-page,sales,stats-toolbar pnpm -s visual:restore"
+  "기준-복원|env PARTS=back-forward-refresh,status-tabs,panel,product-card,error-state,page-head,photo,photo-manager,container,grid,admin-frame,list-page,detail-page,form-page,overview-page,list-detail-page,document-page,sales,stats-toolbar pnpm -s visual:restore"
   "그림-16조합|pnpm -s check:visual"
 )
 if [ "$2" = --repeat-only ]; then
@@ -58,7 +58,7 @@ if [ "$2" = --repeat-only ]; then
 fi
 # ② 되풀이 줄 — 이번 회차(결정 174 스팀덱 보고 5절): 이름|ONLY|GREP|REPEAT[|ENGINES — 비면 위 engines]
 #   ① 스팀덱 Windows WebKit 26.6에서 고치기 전 코드로도 빨강이던 줄 → 맥 WebKit 판정
-#   ② 세 엔진 동시일 때만 빨강(흔들림 추정) → 세 엔진 · 부하 3 · 10벌(실패율을 모르는 줄 — 전역 규칙 5③)
+#   ② 세 엔진 동시일 때만 빨강(불안정 추정) → 세 엔진 · 부하 3 · 10벌(실패율을 모르는 줄 — 전역 규칙 5③)
 REPEATS=(
   "webkit-윈도우빨강|stat-tiles,save-toggle,side-nav,filter,slider,error-summary,text-link,frame-4a,screen-7|.|1|webkit"
   "photo-manager-03-06|photo-manager|UC-92-0[36]|10|chromium,firefox,webkit"

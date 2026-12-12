@@ -1,4 +1,4 @@
-// 43 UndoList — 명세 30의 43 시험 줄 · 05 30-3 · 30-15 · 30-19 · 30-20 · UC-43
+// 43 UndoList — 명세 30의 43 테스트 줄 · 05 30-3 · 30-15 · 30-19 · 30-20 · UC-43
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -17,7 +17,7 @@ export default [
   {
     slug: "undo-list",
     tests: {
-      "삭제 — 묻지 않고 그 자리에 글과 실행 취소 · onRemove 한 번 · 초점은 그 실행 취소(UC-43-01 · 05 30-19)":
+      "삭제 — 묻지 않고 그 자리에 글과 실행 취소 · onRemove 한 번 · 포커스는 그 실행 취소(UC-43-01 · 05 30-19)":
         async (t) => {
           // 0.5초 막음은 performance.now로 잰다(UndoList.tsx) — 쥔 시계로. 실제 시간이면 부하에서 두 누름 사이가 0.5초를 넘어
           // 둘째 누름이 그 자리에 생긴 실행 취소를 눌렀다(DOUBLE_GAP=600 옛 꼴 30초 멈춤)
@@ -35,18 +35,18 @@ export default [
             "글"
           )
           t.eq(await t.$("@list-removed").textContent(), "u1", "onRemove 한 번")
-          t.eq(await focusedLabel(t), "『친환경 완충재』 실행 취소", "초점")
+          t.eq(await focusedLabel(t), "『친환경 완충재』 실행 취소", "포커스")
           t.eq(
             await status(t, "list"),
             "『친환경 완충재』 항목을 삭제했습니다.",
-            "읽는 글(role=status · 단추는 그 밖)"
+            "읽는 글(role=status · 버튼은 그 밖)"
           )
           t.eq(
             await t.page
               .locator('[data-testid="list"] [role="status"] button')
               .count(),
             0,
-            "status 안에 단추 없음"
+            "status 안에 버튼 없음"
           )
           t.eq(
             await t.page.locator('[data-slot="toast"]').count(),
@@ -61,7 +61,7 @@ export default [
             "알림 바탕"
           )
         },
-      "실행 취소 — 같은 자리 · onUndo 한 번 · 「되살렸습니다」 · 초점은 살린 줄의 삭제(UC-43-02 · 05 30-15)":
+      "실행 취소 — 같은 자리 · onUndo 한 번 · 「복원했습니다」 · 포커스는 살린 줄의 삭제(UC-43-02 · 05 30-15)":
         async (t) => {
           // 0.5초 막음은 performance.now로 잰다 — 쥔 시계로(두 번 누름 사이가 부하에서 0.5초를 넘으면 두 번째 누름이 다시 지운다)
           await t.openHeld()
@@ -86,9 +86,9 @@ export default [
               document.activeElement?.getAttribute("aria-label") ===
               "『친환경 완충재』 삭제"
           )
-          t.eq(await status(t, "list"), "되살렸습니다", "한 번 읽음")
+          t.eq(await status(t, "list"), "복원했습니다", "한 번 읽음")
         },
-      "둘을 연달아 — 줄마다 따로 남고 다음 삭제가 앞 것을 지우지 않음 · 둘 다 되살림(UC-43-03 · 05 30-19)":
+      "둘을 연달아 — 줄마다 따로 남고 다음 삭제가 앞 것을 지우지 않음 · 둘 다 복원(UC-43-03 · 05 30-19)":
         async (t) => {
           await t.open()
           await hydrated(t, del("list", "이중골 택배 박스"))
@@ -151,7 +151,9 @@ export default [
           "남음"
         )
       },
-      "서버가 거절하면 되살아나고 초점은 그 줄의 삭제(UC-43-08)": async (t) => {
+      "서버가 거절하면 되살아나고 포커스는 그 줄의 삭제(UC-43-08)": async (
+        t
+      ) => {
         await t.open()
         await hydrated(t, del("refuse", "거절되는 상품"))
         await t.page.locator(del("refuse", "거절되는 상품")).click()
@@ -179,7 +181,7 @@ export default [
           t.eq(
             Math.round((await t.rect(del("list", "친환경 완충재"))).h),
             h,
-            `${d} 단추 높이`
+            `${d} 버튼 높이`
           )
         }
         t.eq(
@@ -209,11 +211,11 @@ export default [
           "올림 foreground"
         )
       },
-      "grid — 칸 아래 단추 · 360 · 320 넘침 0(UC-43-10)": async (t) => {
+      "grid — 칸 아래 버튼 · 360 · 320 넘침 0(UC-43-10)": async (t) => {
         await t.open()
         const c = await t.rect(`${item("grid", 0)} .kui-undo-content`)
         const b = await t.rect(del("grid", "이중골 택배 박스"))
-        t.ok(b.y >= c.bottom - 0.5, "단추는 칸 아래")
+        t.ok(b.y >= c.bottom - 0.5, "버튼은 칸 아래")
         await t.page.locator(del("grid", "이중골 택배 박스")).click()
         await t.page.locator(undoBtn("grid", "이중골 택배 박스")).waitFor()
         t.eq(
@@ -227,7 +229,7 @@ export default [
           t.eq(await t.overflow(), 0, `${w}`)
         }
       },
-      "인쇄에서 삭제 단추 감춤(05 30-18)": async (t) => {
+      "인쇄에서 삭제 버튼 감춤(05 30-18)": async (t) => {
         await t.open()
         await t.page.emulateMedia({ media: "print" })
         t.eq(

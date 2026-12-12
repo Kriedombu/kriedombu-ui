@@ -1,4 +1,4 @@
-// 31 Select · SortMenu · 33 MultiSelect — 명세 10의 시험 줄과 유즈케이스
+// 31 Select · SortMenu · 33 MultiSelect — 명세 10의 테스트 줄과 유즈케이스
 
 import { axeViolations } from "../axe.mjs"
 import { openAxe } from "../open-axe.mjs"
@@ -16,17 +16,17 @@ const opt = (n) => `.kui-list-panel .kui-option >> nth=${n}`
 const open = async (t, id) => {
   await t.$(trig(id)).click()
   await t.page.locator(panel).waitFor()
-  // 나타나는 움직임이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  // 나타나는 모션이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
   await t.still(panel)
 }
 const closed = async (t) => {
   await t.page.locator(panel).waitFor({ state: "detached", timeout: WAIT_MS })
-  // 초점이 칸으로 돌아오는 그림 틀
+  // 포커스가 칸으로 돌아오는 그림 템플릿
   await t.wait(80)
 }
 const focusIs = (t, sel) =>
   t.$(sel).evaluate((el) => el === document.activeElement)
-/** 지금 초점이 있는 줄의 글 */
+/** 지금 포커스가 있는 줄의 글 */
 const line = (t) =>
   t.page.evaluate(() => {
     const el = document.activeElement
@@ -63,9 +63,7 @@ const reduced = (f) =>
 const select = {
   slug: "select",
   tests: {
-    "열자마자 고름 — 판이 커지는 움직임이 없어 쪽 스크롤이 그대로": async (
-      t
-    ) => {
+    "열자마자 고름 — 판이 커지는 모션이 없어 쪽 스크롤이 그대로": async (t) => {
       await t.open()
       await t.page.evaluate(() => window.scrollTo(0, 20))
       await t.$(trig("base")).focus()
@@ -96,7 +94,7 @@ const select = {
         t.eq(
           await t.css(text("base"), "color"),
           await t.token("@base", "field-placeholder"),
-          "흐린 글"
+          "보조 텍스트"
         )
         await open(t, "base")
         await t.$(opt(3)).click()
@@ -104,7 +102,7 @@ const select = {
         t.eq(await t.$(text("base")).textContent(), "인천", "글")
         t.eq(await t.$("@base-value").textContent(), "incheon", "값")
         t.eq(await t.$("@base-count").textContent(), "1", "onChange")
-        t.ok(await focusIs(t, trig("base")), "초점은 칸")
+        t.ok(await focusIs(t, trig("base")), "포커스는 칸")
         await t.page.mouse.move(0, 0)
         await open(t, "base")
         t.eq(
@@ -132,7 +130,7 @@ const select = {
           "올림"
         )
       },
-    "UC-31-02 Space로 엶 · End · Home · 글자 · Enter 고르고 닫힘 · 초점 칸":
+    "UC-31-02 Space로 엶 · End · Home · 글자 · Enter 고르고 닫힘 · 포커스 칸":
       async (t) => {
         await t.open()
         for (const k of ["Enter", "Space", "ArrowDown", "ArrowUp"]) {
@@ -140,7 +138,7 @@ const select = {
           await t.page.keyboard.press(k)
           await t.page.locator(panel).waitFor({ timeout: WAIT_MS })
           await t.wait(150)
-          t.ok(await line(t), `${k}로 열리고 줄에 초점`)
+          t.ok(await line(t), `${k}로 열리고 줄에 포커스`)
           await t.page.keyboard.press("Escape")
           await closed(t)
         }
@@ -159,8 +157,8 @@ const select = {
         await t.page.keyboard.press("Enter")
         await closed(t)
         t.eq(await t.$("@base-value").textContent(), "busan", "Enter")
-        t.ok(await focusIs(t, trig("base")), "초점")
-        // 글자 — 한글은 입력기가 글쇠를 Process로 내보내 react-aria가 글자를 받지 못한다(영문 · 숫자만)
+        t.ok(await focusIs(t, trig("base")), "포커스")
+        // 글자 — 한글은 입력기가 키를 Process로 내보내 react-aria가 글자를 받지 못한다(영문 · 숫자만)
         await t.$(trig("inco")).focus()
         await t.page.keyboard.press("Enter")
         await t.wait(250)
@@ -170,20 +168,20 @@ const select = {
         await t.page.keyboard.press("Escape")
         await closed(t)
       },
-    "UC-31-03 Esc · 바깥 — 값 그대로 · 초점은 칸": async (t) => {
+    "UC-31-03 Esc · 바깥 — 값 그대로 · 포커스는 칸": async (t) => {
       await t.open()
       await open(t, "base")
       await t.page.keyboard.press("ArrowDown")
       await t.page.keyboard.press("Escape")
       await closed(t)
       t.eq(await t.$("@base-value").textContent(), "null", "값")
-      t.ok(await focusIs(t, trig("base")), "Esc 초점")
+      t.ok(await focusIs(t, trig("base")), "Esc 포커스")
       await open(t, "base")
       await t.page.mouse.click(900, 20)
       await closed(t)
       t.eq(await t.$("@base-value").textContent(), "null", "값")
       await t.wait(100)
-      t.ok(await focusIs(t, trig("base")), "바깥 초점")
+      t.ok(await focusIs(t, trig("base")), "바깥 포커스")
     },
     "Tab은 판을 닫고 다음 칸": async (t) => {
       await t.open()
@@ -197,14 +195,14 @@ const select = {
       t.eq(await t.focused(), "after", "다음 칸")
       t.eq(await t.$("@base-value").textContent(), "null", "값 그대로")
     },
-    "UC-31-04 감춘 이름표도 이름 · 필수가 읽힘 · 별표 안 읽힘 · 오류 이어짐 · axe 0":
+    "UC-31-04 감춘 라벨도 이름 · 필수가 읽힘 · 별표 안 읽힘 · 오류 이어짐 · axe 0":
       async (t) => {
         await t.open()
         t.ok(
           /button "선택해 주십시오 바이어 필수"/.test(await name(t, "req")),
           `이름 ${await name(t, "req")}`
         )
-        t.ok(/이름표 없는 칸 필수/.test(await name(t, "aria")), "aria-label")
+        t.ok(/라벨 없는 칸 필수/.test(await name(t, "aria")), "aria-label")
         t.ok(!/\*/.test(await name(t, "star")), "별표 안 읽힘")
         t.eq(
           await t.css(
@@ -231,7 +229,7 @@ const select = {
             })
           ).length
         t.eq(await run(), 0, "axe")
-        // 잰 것: 단추에 aria-required를 붙이면 걸린다 — 그래서 이름에 넣는다(05 정-18)
+        // 잰 것: 버튼에 aria-required를 붙이면 걸린다 — 그래서 이름에 넣는다(05 정-18)
         await t
           .$(trig("req"))
           .evaluate((el) => el.setAttribute("aria-required", "true"))
@@ -280,7 +278,7 @@ const select = {
       await closed(t)
       t.eq(await t.$(text("inco")).textContent(), "정하지 않음", "글")
     },
-    "UC-31-06 거절 — 선 danger · 글 시작 맞춤 · 도움말 감춤 · 초점": async (
+    "UC-31-06 거절 — 선 danger · 글 시작 맞춤 · 도움말 감춤 · 포커스": async (
       t
     ) => {
       await t.open()
@@ -288,7 +286,7 @@ const select = {
         .locator('[data-testid="req-form"] button[type="submit"]')
         .click()
       await t.wait(150)
-      t.ok(await focusIs(t, trig("req")), "초점")
+      t.ok(await focusIs(t, trig("req")), "포커스")
       t.eq(
         await t.css(trig("req"), "border-top-color"),
         await t.token("@req", "danger"),
@@ -319,7 +317,7 @@ const select = {
             await t.page.keyboard.press(k)
           await t.type("부")
           await t.wait(200)
-          t.eq(await t.page.locator(panel).count(), 0, `${id} 글쇠`)
+          t.eq(await t.page.locator(panel).count(), 0, `${id} 키`)
           t.eq(await t.$(text(id)).textContent(), "서울", `${id} 값`)
         }
         t.eq(
@@ -351,7 +349,7 @@ const select = {
           "주의 선"
         )
       },
-    "UC-31-08 긴 보기 — 판이 화면 안 · 줄바꿈 · 칸 폭 이상 · 320": async (
+    "UC-31-08 긴 보기 — 판이 화면 안 · 줄바꿈 · 칸 너비 이상 · 320": async (
       t
     ) => {
       for (const w of [1280, 360, 320]) {
@@ -361,7 +359,7 @@ const select = {
         const p = await t.rect(panel)
         const f = await t.rect(trig("long"))
         t.ok(p.x >= 0 && p.right <= w, `${w} 화면 안 ${p.x}-${p.right}`)
-        t.ok(p.w >= f.w - 0.5, `${w} 칸 폭 이상`)
+        t.ok(p.w >= f.w - 0.5, `${w} 칸 너비 이상`)
         t.ok((await t.rect(opt(0))).h > 40, `${w} 줄바꿈`)
         t.eq(await t.overflow(), 0, `${w} 넘침`)
         t.eq(
@@ -395,7 +393,7 @@ const select = {
       await closed(t)
       t.eq(await t.$(text("ghost")).textContent(), "선택해 주십시오", "없는 값")
     },
-    "UC-31-10 SortMenu — 이름 · 값 · 체크 · 폭은 글 길이 · 아래가 안 밀림":
+    "UC-31-10 SortMenu — 이름 · 값 · 체크 · 너비는 글 길이 · 아래가 안 밀림":
       async (t) => {
         await t.open()
         t.ok(
@@ -425,9 +423,9 @@ const select = {
           ),
           "글과 이름"
         )
-        t.ok((await t.rect("@sort")).w > w, "폭은 글 길이")
+        t.ok((await t.rect("@sort")).w > w, "너비는 글 길이")
         t.near(await gap(), y, 0.5, "안 밀림")
-        t.ok(await focusIs(t, "@sort"), "초점")
+        t.ok(await focusIs(t, "@sort"), "포커스")
         await t.page.keyboard.press("Enter")
         await t.page.getByRole("menu").waitFor()
         await t.wait(250)
@@ -464,13 +462,13 @@ const select = {
       t.eq(await t.$("@base-count").textContent(), "0", "onChange")
       t.eq(await t.$("@base-value").textContent(), "null", "값")
     },
-    "UC-31-12 밀도 — 높이 · 글 · 세로 가운데 · 옆 단추와 같음 · 판도 구역의 밀도":
+    "UC-31-12 밀도 — 높이 · 글 · 세로 가운데 · 옆 버튼과 같음 · 판도 구역의 밀도":
       async (t) => {
         for (const [d, h, fs] of DENS) {
           await t.open({ density: d })
           const f = await t.rect(trig("fit"))
           t.eq(f.h, h, `${d} 높이`)
-          t.eq((await t.rect("@btn")).h, h, `${d} 단추`)
+          t.eq((await t.rect("@btn")).h, h, `${d} 버튼`)
           t.eq(await t.css(text("fit"), "font-size"), fs, `${d} 글`)
           const x = await t.rect(text("fit"))
           t.near(x.y + x.h / 2, f.y + f.h / 2, 0.6, `${d} 세로 가운데`)
@@ -514,13 +512,13 @@ const select = {
       )
     },
     "UC-31-13 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/city=/)
       t.eq(new URL(t.page.url()).searchParams.get("city"), "busan", "값")
     }),
-    "잘린 값은 올림과 초점에 풍선": async (t) => {
+    "잘린 값은 올림과 포커스에 툴팁": async (t) => {
       await t.open()
       await t.$(trig("long")).hover()
       await t.page
@@ -543,12 +541,12 @@ const select = {
       )
       await t.$(trig("ghost")).focus()
       await t.page.keyboard.press("Tab")
-      t.ok(await focusIs(t, trig("long")), "초점")
+      t.ok(await focusIs(t, trig("long")), "포커스")
       await t.page
         .locator('[data-slot="tooltip"]')
         .waitFor({ timeout: WAIT_MS })
     },
-    "초점 고리 2 · 띄움 -1 · 마우스로 눌러도 · 올림 선 muted": async (t) => {
+    "포커스 링 2 · 띄움 -1 · 마우스로 눌러도 · 올림 선 muted": async (t) => {
       await t.open()
       await t.$(trig("base")).hover()
       t.eq(
@@ -562,7 +560,7 @@ const select = {
       t.eq(await t.css(trig("base"), "outline-width"), "2px", "고리")
       t.eq(await t.css(trig("base"), "outline-offset"), "-1px", "띄움")
     },
-    "UC-31-14 움직임 줄이기 — 화살표 안 돎": reduced(async (t) => {
+    "UC-31-14 동작 줄이기 — 화살표 안 돎": reduced(async (t) => {
       await t.open()
       const d = await t.css(
         '[data-testid="base"] .kui-select-arrow',
@@ -570,7 +568,7 @@ const select = {
       )
       t.ok(parseFloat(d) < 0.001, d)
     }),
-    "UC-31-14 강제 색 — 선과 지금 줄이 보임": forced(async (t) => {
+    "UC-31-14 강제 색상 — 선과 지금 줄이 보임": forced(async (t) => {
       await t.open()
       t.eq(await t.css(trig("base"), "border-top-width"), "1px", "선")
       await t.$(trig("base")).focus()
@@ -619,51 +617,50 @@ const multi = {
       t.eq(await t.$(text("base")).textContent(), "선택해 주십시오", "자리글")
       t.eq(await t.$("@base-value").textContent(), "", "값")
     },
-    "UC-33-03 다섯 — 한 줄 말줄임 · 칸 폭 그대로 · 올림과 초점에 풍선": async (
-      t
-    ) => {
-      await t.open()
-      t.eq((await t.rect(trig("cut"))).w, 160, "칸 폭")
-      t.ok(
-        await t
-          .$(text("cut"))
-          .evaluate(
-            (el) =>
-              el.scrollWidth > el.clientWidth &&
-              getComputedStyle(el).textOverflow === "ellipsis"
-          ),
-        "말줄임"
-      )
-      t.eq((await t.rect(trig("cut"))).h, 32, "한 줄")
-      await t.$(trig("cut")).hover()
-      await t.page
-        .locator('[data-slot="tooltip"]')
-        .waitFor({ timeout: WAIT_MS })
-      t.eq(
-        await t.$('[data-slot="tooltip"]').textContent(),
-        "승인 대기, 출고 준비, 배송 중, 배송 완료, 취소",
-        "전체 글"
-      )
-      await t.page.mouse.move(0, 0)
-      await t.page
-        .locator('[data-slot="tooltip"]')
-        .waitFor({ state: "detached", timeout: WAIT_MS })
-      await t.$("@after").focus()
-      await t.page.keyboard.press("Tab")
-      t.ok(await focusIs(t, trig("cut")), "초점")
-      await t.page
-        .locator('[data-slot="tooltip"]')
-        .waitFor({ timeout: WAIT_MS })
-      await t.page.keyboard.press("Tab")
-      await t.page
-        .locator('[data-slot="tooltip"]')
-        .waitFor({ state: "detached", timeout: WAIT_MS })
-      t.eq(
-        await t.$(trig("cut")).evaluate((el) => el.hasAttribute("title")),
-        false,
-        "title 없음"
-      )
-    },
+    "UC-33-03 다섯 — 한 줄 말줄임 · 칸 너비 그대로 · 올림과 포커스에 툴팁":
+      async (t) => {
+        await t.open()
+        t.eq((await t.rect(trig("cut"))).w, 160, "칸 너비")
+        t.ok(
+          await t
+            .$(text("cut"))
+            .evaluate(
+              (el) =>
+                el.scrollWidth > el.clientWidth &&
+                getComputedStyle(el).textOverflow === "ellipsis"
+            ),
+          "말줄임"
+        )
+        t.eq((await t.rect(trig("cut"))).h, 32, "한 줄")
+        await t.$(trig("cut")).hover()
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ timeout: WAIT_MS })
+        t.eq(
+          await t.$('[data-slot="tooltip"]').textContent(),
+          "승인 대기, 출고 준비, 배송 중, 배송 완료, 취소",
+          "전체 글"
+        )
+        await t.page.mouse.move(0, 0)
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ state: "detached", timeout: WAIT_MS })
+        await t.$("@after").focus()
+        await t.page.keyboard.press("Tab")
+        t.ok(await focusIs(t, trig("cut")), "포커스")
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ timeout: WAIT_MS })
+        await t.page.keyboard.press("Tab")
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ state: "detached", timeout: WAIT_MS })
+        t.eq(
+          await t.$(trig("cut")).evaluate((el) => el.hasAttribute("title")),
+          false,
+          "title 없음"
+        )
+      },
     "UC-33-04 Enter · Space · ↓로 엶 · Space와 Enter는 켬 · 끔 · Esc는 닫고 값 유지":
       async (t) => {
         await t.open()
@@ -689,7 +686,7 @@ const multi = {
         t.eq(await t.page.locator(panel).count(), 1, "열린 채")
         await t.page.keyboard.press("Escape")
         await closed(t)
-        t.ok(await focusIs(t, trig("base")), "초점")
+        t.ok(await focusIs(t, trig("base")), "포커스")
         t.eq(await t.$("@base-value").textContent(), "ready", "값 유지")
       },
     "05 10-20 열린 채 Tab은 판을 닫고 다음 칸": async (t) => {
@@ -727,7 +724,7 @@ const multi = {
           "줄마다"
         )
       },
-    "UC-33-06 거절 — 선 · 글 · 이 칸에 초점 · 별표 안 읽힘": async (t) => {
+    "UC-33-06 거절 — 선 · 글 · 이 칸에 포커스 · 별표 안 읽힘": async (t) => {
       await t.open()
       t.ok(!/\*/.test(await name(t, "req")), "별표")
       t.ok(/받을 상태 필수/.test(await name(t, "req")), "필수")
@@ -735,7 +732,7 @@ const multi = {
         .locator('[data-testid="req-form"] button[type="submit"]')
         .click()
       await t.wait(150)
-      t.ok(await focusIs(t, trig("req")), "초점")
+      t.ok(await focusIs(t, trig("req")), "포커스")
       t.eq(
         await t.css(trig("req"), "border-top-color"),
         await t.token("@req", "danger"),
@@ -747,10 +744,10 @@ const multi = {
         "도움말"
       )
     },
-    "UC-33-07 formatValue · 폭 그대로": async (t) => {
+    "UC-33-07 formatValue · 너비 그대로": async (t) => {
       await t.open()
       t.eq(await t.$(text("format")).textContent(), "3개 선택", "글")
-      t.eq((await t.rect(trig("format"))).w, 240, "폭")
+      t.eq((await t.rect(trig("format"))).w, 240, "너비")
     },
     "UC-33-08 폼 값 — 하나 · 둘 · 처음 값 · 폼 동작": async (t) => {
       await t.open()
@@ -776,7 +773,7 @@ const multi = {
       )
     },
     "UC-33-08 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/multi-select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/state=/)
@@ -828,7 +825,7 @@ const multi = {
           t.eq((await t.rect(trig("base"))).h, h, d)
         }
       },
-    "UC-33-12 강제 색 — 체크가 보임 · 움직임": forced(async (t) => {
+    "UC-33-12 강제 색상 — 체크가 보임 · 모션": forced(async (t) => {
       await t.open()
       await open(t, "cut")
       t.eq(

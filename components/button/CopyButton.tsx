@@ -22,14 +22,14 @@ export type CopyButtonProps = DomProps & {
   onFailed?: () => void
   /** 됨에서 평소로(ms) */
   resetMs?: number
-  /** md 단추 높이 · sm 작은 높이(121 코드 블록의 머리 줄) */
+  /** md 버튼 높이 · sm 작은 높이(121 코드 블록의 헤더 행) */
   size?: Extract<ButtonSize, "md" | "sm">
 }
 
 /** 클립보드가 막힌 브라우저 · 안전하지 않은 주소 — 화면 밖 글 칸으로 한 번 더 */
 function copyByArea(text: string) {
   const had = document.activeElement as HTMLElement | null
-  // 창 안이면 창 안에 — 밖에 두면 창이 초점을 되찾아 복사할 글이 풀린다
+  // 창 안이면 창 안에 — 밖에 두면 창이 포커스를 되찾아 복사할 글이 풀린다
   const host =
     had?.closest('[role="dialog"], [role="alertdialog"]') ?? document.body
   const area = document.createElement("textarea")

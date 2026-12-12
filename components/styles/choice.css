@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 선택 묶음(28-38) — HeroUI의 화면 폭 크기 · 누를 때 줄어듦 · 그림자 고리를 모두 덮는다 */
+  /* 선택 묶음(28-38) — HeroUI의 화면 너비 크기 · 누를 때 줄어듦 · 그림자 고리를 모두 덮는다 */
 
   /* ── 28 · 29 묶음과 낱개 */
   .kui-choice-group {
@@ -9,11 +9,11 @@
     width: 100%;
     min-width: 0;
   }
-  /* 부모 폭으로 열을 바꾸는 것만 — 컨테이너는 글 길이로 줄어드는 자리에서 폭이 0이 된다 */
+  /* 부모 너비로 열을 바꾸는 것만 — 컨테이너는 글 길이로 줄어드는 자리에서 너비가 0이 된다 */
   .kui-choice-wide {
     container: kui / inline-size;
   }
-  /* 비활성 — 뿌리를 흐린다(20의 0-3). 아래 글도 함께 흐리고 aria-disabled로 알린다. 안에서 다시 흐리지 않는다 */
+  /* 비활성 — 루트를 흐린다(20의 0-3). 아래 글도 함께 흐리고 aria-disabled로 알린다. 안에서 다시 흐리지 않는다 */
   .kui-choice-group[data-disabled="true"],
   .kui-select[data-disabled="true"],
   .kui-combo-box[data-disabled="true"],
@@ -66,9 +66,9 @@
     max-width: 100%;
     cursor: default;
   }
-  /* 누르는 자리(label)는 줄 전체 — 뿌리(.kui-choice · .kui-switch)가 보기를 왼쪽에 모아도(align-items: flex-start) 이 줄만은 뿌리 폭을 채운다.
-     글 폭만 눌리던 결함(D8 후속 — user-web backlog 47 · 잎 실측 줄 528 · 이름표 92). 근거: WAI-ARIA APG Radio Group · Checkbox(이름표를 눌러도 고름) ·
-     WCAG 2.2 2.5.8(누르는 자리). 겉모양은 그대로 — 글이 꺾이는 폭은 전과 같은 뿌리 폭(max-width 100%) */
+  /* 누르는 자리(label)는 줄 전체 — 루트(.kui-choice · .kui-switch)가 보기를 왼쪽에 모아도(align-items: flex-start) 이 줄만은 루트 너비를 채운다.
+     글 너비만 눌리던 결함(D8 후속 — user-web backlog 47 · 사용하는 앱 실측 줄 528 · 라벨 92). 근거: WAI-ARIA APG Radio Group · Checkbox(라벨을 눌러도 고름) ·
+     WCAG 2.2 2.5.8(누르는 자리). 겉모양은 그대로 — 글이 꺾이는 너비는 전과 같은 루트 너비(max-width 100%) */
   .kui-choice-row {
     position: relative;
     display: inline-flex;
@@ -76,7 +76,7 @@
     align-items: flex-start;
     gap: var(--kui-space-3);
     max-width: 100%;
-    /* 눌리는 자리 24 — 글과 네모는 위에 붙고 남는 자리는 아래(견본 28 · 28r · 34: 한 줄 글 20이 줄의 맨 위) */
+    /* 눌리는 자리 24 — 글과 네모는 위에 붙고 남는 자리는 아래(데모 28 · 28r · 34: 한 줄 글 20이 줄의 맨 위) */
     min-height: 24px;
     color: var(--foreground);
     font-size: var(--kui-b);
@@ -115,7 +115,7 @@
     flex: none;
     margin-top: calc((var(--kui-b-lh) - var(--kui-space-4)) / 2);
     border: 1px solid var(--field-border);
-    /* 견본에서 잰 값 — HeroUI rounded-md는 --radius에 묶여 앱마다 달라진다 */
+    /* 데모에서 잰 값 — HeroUI rounded-md는 --radius에 묶여 앱마다 달라진다 */
     border-radius: 4.5px;
     outline: none;
     background: var(--surface);
@@ -197,7 +197,7 @@
     align-items: stretch;
     min-width: 0;
   }
-  /* 칸 수를 정함 — 1은 늘 하나 · 2는 놓인 자리(kui) 640 이상에서 둘(29 RadioGroup · 28 Checkbox의 columns와 같은 문턱) */
+  /* 칸 수를 정함 — 1은 늘 하나 · 2는 놓인 자리(kui) 640 이상에서 둘(29 RadioGroup · 28 Checkbox의 columns와 같은 임계값) */
   .kui-choice-cards:is([data-columns="1"], [data-columns="2"]) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -237,7 +237,7 @@
     cursor: pointer;
     user-select: none;
   }
-  /* 카드 어디를 눌러도 이 칸의 누름 — 초점 고리도 여기에 */
+  /* 카드 어디를 눌러도 이 칸의 누름 — 포커스 링도 여기에 */
   .kui-choice-card-ring {
     position: absolute;
     inset: -1px;
@@ -336,7 +336,7 @@
   .kui-choice-card[data-readonly="true"] .kui-choice-card-body {
     cursor: default;
   }
-  /* 까닭이 있는 비활성 — 카드는 흐리지 않고 표시만 */
+  /* 이유가 있는 비활성 — 카드는 흐리지 않고 표시만 */
   .kui-choice-card[data-blocked] .kui-choice-card-mark {
     opacity: 0.5;
   }
@@ -421,7 +421,7 @@
     width: fit-content;
     max-width: 100%;
   }
-  /* 칸 폭 1/2 · 1/4(명세 20 0-1 · 10 31 — W2 판정 5-1). 글 칸(input.css)과 같은 식 — 틈 --k를 넣고 셈 · 부모 400 아래는 1/1 */
+  /* 칸 너비 1/2 · 1/4(명세 20 0-1 · 10 31 — W2 판정 5-1). 글 칸(input.css)과 같은 식 — 틈 --k를 넣고 셈 · 부모 400 아래는 1/1 */
   .kui-select[data-width="half"] {
     width: max(
       calc((100% - var(--kui-k)) / 2),
@@ -434,7 +434,7 @@
       min(100%, calc((400px - 100%) * 999))
     );
   }
-  /* 폼 칸 묶음 안에서는 두 칸 · 한 칸(글 칸과 같은 규칙 — input.css 폼 틀) */
+  /* 폼 칸 묶음 안에서는 두 칸 · 한 칸(글 칸과 같은 규칙 — input.css 폼 템플릿) */
   .kui-form > .kui-select[data-width="half"],
   .kui-form-section > .kui-select[data-width="half"],
   .kui-edit-fields > .kui-select[data-width="half"] {
@@ -479,7 +479,7 @@
     transform: none !important;
     transition: none;
   }
-  /* 감춘 이름표 — HeroUI의 별표(대체 글 없음)가 이름에 들어가지 않게 */
+  /* 감춘 라벨 — HeroUI의 별표(대체 글 없음)가 이름에 들어가지 않게 */
   .label.kui-sr-only::after {
     content: none !important;
   }
@@ -559,7 +559,7 @@
     padding-inline-end: var(--kui-space-1);
   }
   .kui-combo-field .kui-combo-input {
-    /* width 0 — 입력의 타고난 폭(20자)이 좁은 부모를 넓히지 않게 */
+    /* width 0 — 입력의 타고난 너비(20자)가 좁은 부모를 넓히지 않게 */
     flex: 1 1 0;
     min-width: 0;
     width: 0;
@@ -707,7 +707,7 @@
     line-height: var(--kui-x-lh);
   }
 
-  /* ── 31 정렬 단추 — 글 길이(2D), 칩 옆에서는 32(05 10-26) */
+  /* ── 31 정렬 버튼 — 글 길이(2D), 칩 옆에서는 32(05 10-26) */
   .kui-button[data-slot="sort-menu"] {
     gap: var(--kui-space-2);
     padding-inline: var(--kui-i-px);
@@ -721,8 +721,8 @@
     height: var(--kui-space-6);
   }
 
-  /* ── 35 나눔 선택 · 점수 */
-  /* 글 길이(2D) — 같은 폭 · 점수만 부모를 채운다 */
+  /* ── 35 segmented control · 점수 */
+  /* 글 길이(2D) — 같은 너비 · 점수만 부모를 채운다 */
   .kui-seg {
     display: flex;
     flex-direction: column;
@@ -850,9 +850,9 @@
     border-color: var(--danger);
   }
 
-  /* ── 36 필터 줄 · 필터 단추 · 왼쪽 필터 칸 · 서랍 */
-  /* 필터 줄은 한 줄을 다 쓰는 도구 줄. 검색 칸은 도구 줄 값 224에서 320까지(명세 10 36 — 칸 폭 1/1 · 1/2 · 1/4와 따로) — 남는 폭을 다 먹지 않고,
-     부모가 「검색 224 + 필터 단추 + 정렬」을 담는 동안 한 줄(W2 판정 2-6). 부모 400 아래(폰)는 어느 도구 줄도 한 줄이 못 되어 검색이 한 줄 꽉 */
+  /* ── 36 필터 줄 · 필터 버튼 · 왼쪽 필터 칸 · 드로어 */
+  /* 필터 줄은 한 줄을 다 쓰는 툴바. 검색 칸은 툴바 값 224에서 320까지(명세 10 36 — 칸 너비 1/1 · 1/2 · 1/4와 따로) — 남는 너비를 다 먹지 않고,
+     부모가 「검색 224 + 필터 버튼 + 정렬」을 담는 동안 한 줄(W2 판정 2-6). 부모 400 아래(폰)는 어느 툴바도 한 줄이 못 되어 검색이 한 줄 꽉 */
   .kui-filter-bar {
     container: kui / inline-size;
     display: flex;
@@ -878,7 +878,7 @@
     max-width: 100%;
     margin-inline-start: auto;
   }
-  /* 점선 단추 — 글 길이 + 고른 값만(2D). 칩 줄 옆이면 32(05 10-26 · 30-39) */
+  /* 점선 버튼 — 글 길이 + 고른 값만(2D). 칩 줄 옆이면 32(05 10-26 · 30-39) */
   .kui-button[data-slot="filter-pick"] {
     gap: var(--kui-space-2);
     padding-inline: var(--kui-i-px);
@@ -915,7 +915,7 @@
     line-height: var(--kui-x-lh);
     font-weight: 400;
   }
-  /* 판 — 펼친 목록(31)과 같은 꼴. 폭은 단추 이상, 대런 w-48보다 좁지 않게. 값이 많으면 판 안에서 스크롤 */
+  /* 판 — 펼친 목록(31)과 같은 꼴. 너비는 버튼 이상, 대런 w-48보다 좁지 않게. 값이 많으면 판 안에서 스크롤 */
   .kui-filter-pick-panel {
     min-width: max(var(--trigger-width), 192px);
     padding: 0;
@@ -958,7 +958,7 @@
     outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
-  /* 왼쪽 필터 칸 — 묶음 사이 --sec, 줄 높이 --c-h. 폭은 배치(94)가 정한다 */
+  /* 왼쪽 필터 칸 — 묶음 사이 --sec, 줄 높이 --c-h. 너비는 배치(94)가 정한다 */
   .kui-filter-panel {
     display: flex;
     flex-direction: column;
@@ -1027,7 +1027,7 @@
     font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
-  /* 켜고 끄는 링크 줄의 네모 — 28의 네모와 같은 꼴(모서리 4.5 · 견본에서 잰 값) */
+  /* 켜고 끄는 링크 줄의 네모 — 28의 네모와 같은 꼴(radius 4.5 · 데모에서 잰 값) */
   .kui-filter-box {
     display: grid;
     place-items: center;
@@ -1096,8 +1096,8 @@
   }
   .kui-chip {
     position: relative;
-    /* 글 칸의 최소가 0인 격자 — 긴 글이 부모를 넓히지 않고 안에서 잘린다.
-       × 칸은 있을 때만 생기는 암묵 칸이다 — 정해 둔 빈 칸이 사이 4를 남겨 × 없는 칩(38)이 견본보다 4 넓었다 */
+    /* 글 칸의 최소가 0인 그리드 — 긴 글이 부모를 넓히지 않고 안에서 잘린다.
+       × 칸은 있을 때만 생기는 암묵 칸이다 — 정해 둔 빈 칸이 사이 4를 남겨 × 없는 칩(38)이 데모보다 4 넓었다 */
     display: inline-grid;
     grid-template-columns: minmax(0, max-content);
     grid-auto-flow: column;
@@ -1138,10 +1138,10 @@
       background: transparent;
     }
   }
-  /* 37 링크 칩 — 칩 전체가 「이 필터 빼기」 링크라 × 쪽 올림 없이 칩 전체에 일반 단추(1 outline · ghost)의 올림 · 누름 · 전환(W2 판정 4-1).
-     올림 hover · 누름 sel = button.css outline · ghost의 --_bg-hover · --_bg-press. 전환 = 단추가 HeroUI .button에서 받는 그대로
-     (heroui styles button.css 11-14: 바탕 · 그림자 100ms cubic-bezier(0, 0, 0.2, 1) — transform 250ms는 단추도 transform: none이라 움직이지 않음).
-     움직임 줄이기는 base.css가 0.01ms로 */
+  /* 37 링크 칩 — 칩 전체가 「이 필터 빼기」 링크라 × 쪽 올림 없이 칩 전체에 일반 버튼(1 outline · ghost)의 올림 · 누름 · 전환(W2 판정 4-1).
+     올림 hover · 누름 sel = button.css outline · ghost의 --_bg-hover · --_bg-press. 전환 = 버튼이 HeroUI .button에서 받는 그대로
+     (heroui styles button.css 11-14: 바탕 · 그림자 100ms cubic-bezier(0, 0, 0.2, 1) — transform 250ms는 버튼도 transform: none이라 움직이지 않음).
+     동작 줄이기는 base.css가 0.01ms로 */
   a.kui-chip[data-on] {
     transition:
       background-color var(--kui-motion-fast-01) var(--kui-ease-out),
@@ -1173,7 +1173,7 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
-  /* 굵은 글을 숨겨 겹친다 — 선택해 굵어져도 폭이 그대로 */
+  /* 굵은 글을 숨겨 겹친다 — 선택해 굵어져도 너비가 그대로 */
   .kui-chip-keep {
     display: inline-grid;
     min-width: 0;
@@ -1229,9 +1229,9 @@
     translate: none !important;
     transform: none;
   }
-  /* 상태 칩 × 올림 — × 그림 7에 맞춘 원 15 = 그림 + 양쪽 4(HeroUI close-button.css 5 · 41-43: 단추 24 = 그림 16 + 안쪽 여백 p-1 4 — 같은 둘레 4를 7 그림에).
+  /* 상태 칩 × 올림 — × 그림 7에 맞춘 원 15 = 그림 + 양쪽 4(HeroUI close-button.css 5 · 41-43: 버튼 24 = 그림 16 + 안쪽 여백 p-1 4 — 같은 둘레 4를 7 그림에).
      예전 올림(누르는 자리 24의 선 안쪽 22 네모 · 전환 없이 0초에 켜짐)을 바꿈. 누르는 자리 24(::after)는 그대로 · 바탕 없음.
-     색 lite(W2 판정 1 그대로) · 전환 = 단추와 같은 바탕 100ms cubic-bezier(0, 0, 0.2, 1)(W2 판정 4-1) */
+     색 lite(W2 판정 1 그대로) · 전환 = 버튼과 같은 바탕 100ms cubic-bezier(0, 0, 0.2, 1)(W2 판정 4-1) */
   .kui-chip button.kui-chip-x::before {
     content: "";
     position: absolute;
@@ -1241,7 +1241,7 @@
     pointer-events: none;
     transition: background-color var(--kui-motion-fast-01) var(--kui-ease-out);
   }
-  /* HeroUI .close-button svg의 크기 16 · 바깥 여백(-2 · 2)을 걷는다 — 그대로면 그림이 3 × 7로 눌림. 그림은 원(::before) 위에 */
+  /* HeroUI .close-button svg의 크기 16 · 바깥 여백(-2 · 2)을 제거한다 — 그대로면 그림이 3 × 7로 눌림. 그림은 원(::before) 위에 */
   .kui-chip .kui-chip-x svg {
     position: relative;
     width: 100%;
@@ -1275,9 +1275,9 @@
   .kui-status-tabs .kui-chip {
     min-height: var(--kui-space-5);
   }
-  /* 한 줄(wrap={false} · D10 F3) — 칩 줄이 제 안에서 가로로 스크롤. 스크롤 칸은 세로도 잘라 칩 초점 테두리(2 + 떨어짐 2)가 잘리므로
-     둘레 4만큼 안쪽 여백 + 같은 만큼 번짐(음수 바깥 여백 — 자리는 줄바꿈 꼴과 같음). 초점으로 옮길 때도 둘레 4를 남김(scroll-padding).
-     스크롤 막대는 얇게 남긴다 — 숨기면 가로 휠이 없는 마우스 사용자가 넘친 칩이 있는지 모름(Material 3 scrollable tabs는 끌기 · 화살표 단추) */
+  /* 한 줄(wrap={false} · D10 F3) — 칩 줄이 제 안에서 가로로 스크롤. 스크롤 칸은 세로도 잘라 칩 포커스 테두리(2 + 떨어짐 2)가 잘리므로
+     둘레 4만큼 안쪽 여백 + 같은 만큼 번짐(음수 바깥 여백 — 자리는 줄바꿈 꼴과 같음). 포커스로 옮길 때도 둘레 4를 남김(scroll-padding).
+     스크롤 막대는 얇게 남긴다 — 숨기면 가로 휠이 없는 마우스 사용자가 넘친 칩이 있는지 모름(Material 3 scrollable tabs는 끌기 · 화살표 버튼) */
   .kui-status-tabs[data-wrap="false"] .kui-chip-row {
     flex-wrap: nowrap;
     margin: calc(-1 * var(--kui-space-1));
@@ -1306,7 +1306,7 @@
     translate: none !important;
   }
 
-  /* 강제 색(05 20-6) — 테두리 CanvasText, 선택은 2px Highlight, 점 · 아이콘은 글자색 */
+  /* 강제 색상(05 20-6) — 테두리 CanvasText, 선택은 2px Highlight, 점 · 아이콘은 글자색 */
   @media (forced-colors: active) {
     .kui-choice-box,
     .kui-choice-card-mark,

@@ -3,7 +3,7 @@
   "name": "Menu",
   "path": "dist/overlay/Menu.d.ts",
   "import": "import { Menu } from \"kriedombu-ui\"",
-  "summary": "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
+  "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)",
   "avoid": "값 선택은 Select · 긴 안내는 FormDialog(info)",
   "description": "",
   "jsDocTags": {},
@@ -98,7 +98,7 @@
   "stories": [
     {
       "id": "menu--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Button, Menu } from \"kriedombu-ui\"\n\n<Menu\n  trigger={<Button variant=\"ghost\">계정</Button>}\n  label=\"계정 메뉴\"\n  sections={[{ id: \"me\", items: [{ id: \"logout\", label: \"로그아웃\" }] }]}\n  onAction={run}\n/>"
     },
     {

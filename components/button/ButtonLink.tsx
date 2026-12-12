@@ -28,7 +28,7 @@ export type ButtonLinkProps = DomProps &
     describedBy?: string
   }
 
-/** 단추 모양의 링크 — 서버 컴포넌트에서도 그린다 */
+/** 버튼 모양의 링크 — 서버 컴포넌트에서도 그린다 */
 export function ButtonLink({
   href,
   variant = "primary",

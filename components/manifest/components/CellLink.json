@@ -70,12 +70,12 @@
   "stories": [
     {
       "id": "cell-link--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { CellLink, DataTable, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"no\", label: \"주문 번호\", cell: (o) => <CellLink href={`/orders/${o.id}`}>{o.no}</CellLink> },\n  { id: \"amount\", label: \"금액\", cell: (o) => o.amount },\n]\n<DataTable label=\"주문 목록\" columns={columns} rows={orders} />"
     },
     {
       "id": "cell-link--2",
-      "name": "황금 페이지 list-detail-page",
+      "name": "예제 페이지 list-detail-page",
       "snippet": "import { CellLink } from \"kriedombu-ui\"\n\n<CellLink href={`${PATH}?id=${a.id}`} replace>\n  {a.no}\n</CellLink>"
     },
     {

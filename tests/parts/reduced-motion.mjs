@@ -1,4 +1,4 @@
-// 107 useReducedMotion · ScrollTop — 명세 70의 시험 줄 · UC-107 · 05 60·70-34(ScrollTop은 앱이 고름 — 견본 셸에 둠)
+// 107 useReducedMotion · ScrollTop — 명세 70의 테스트 줄 · UC-107 · 05 60·70-34(ScrollTop은 앱이 고름 — 데모 셸에 둠)
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -13,7 +13,7 @@ const scrollDown = async (t) => {
     const el = document.querySelector('[data-testid="moves"]')
     window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 300)
   })
-  // 스크롤 · 머리글이 멈춘 뒤의 자리
+  // 스크롤 · 헤더가 멈춘 뒤의 자리
   await t.scrolledTo(null)
   const y = await scrollY(t)
   t.ok(y >= 800, `내린 자리 ${y}`)
@@ -23,38 +23,30 @@ const scrollDown = async (t) => {
 export default {
   slug: "reduced-motion",
   tests: {
-    "UC-107-01 서버 · 붙기 전은 true(움직임 없음) · 붙은 뒤 설정값":
+    "UC-107-01 서버 · 하이드레이션 전은 true(모션 없음) · 붙은 뒤 설정값":
       Object.assign(
         async (t) => {
           const page = await (
             await t.page.request.get(`${t.base}/parts/reduced-motion`)
           ).text()
           t.ok(/data-testid="rm"[^>]*>true</.test(page), "서버 HTML은 true")
-          t.ok(/transition:none/.test(page), "서버 HTML은 움직임 없음")
+          t.ok(/transition:none/.test(page), "서버 HTML은 모션 없음")
           await start(t)
           t.eq(await t.$("@rm").textContent(), "false", "붙은 뒤(설정 없음)")
         },
         { context: { reducedMotion: "no-preference" } }
       ),
-    "UC-107-02 설정을 켰다 끄면 바로 따름 · 움직임도 따름": Object.assign(
+    "UC-107-02 설정을 켰다 끄면 바로 따름 · 모션도 따름": Object.assign(
       async (t) => {
         await start(t)
         t.eq(await t.$("@rm").textContent(), "false", "처음")
-        t.eq(
-          await t.css("@mover", "transition-duration"),
-          "0.3s",
-          "움직임 있음"
-        )
+        t.eq(await t.css("@mover", "transition-duration"), "0.3s", "모션 있음")
         await t.page.emulateMedia({ reducedMotion: "reduce" })
         await t.page.waitForFunction(
           () =>
             document.querySelector('[data-testid="rm"]')?.textContent === "true"
         )
-        t.eq(
-          await t.css("@mover", "transition-property"),
-          "none",
-          "움직임 없음"
-        )
+        t.eq(await t.css("@mover", "transition-property"), "none", "모션 없음")
         await t.page.emulateMedia({ reducedMotion: "no-preference" })
         await t.page.waitForFunction(
           () =>
@@ -103,7 +95,7 @@ export default {
       })
       t.eq(await scrollY(t), 0, "새 경로는 맨 위")
     },
-    "UC-107-05 조건 바꾸기 · 해시 · 첫 그림은 스크롤을 건드리지 않음": async (
+    "UC-107-05 조건 바꾸기 · 해시 · 첫 렌더는 스크롤을 건드리지 않음": async (
       t
     ) => {
       await start(t)
@@ -117,13 +109,13 @@ export default {
       await t.wait(300)
       const atHash = await scrollY(t)
       t.ok(atHash > y, `해시 — 그 자리로(${atHash})`)
-      // 해시 주소로 들어온 첫 그림 — 맨 위로 되돌리지 않는다
+      // 해시 주소로 들어온 첫 렌더 — 맨 위로 되돌리지 않는다
       await t.page.goto(`${t.base}/parts/reduced-motion#scroll-end`, {
         waitUntil: "load",
       })
       await hydrated(t, '[data-testid="to-other"]')
       await t.wait(300)
-      t.ok((await scrollY(t)) > 800, "첫 그림의 해시 자리")
+      t.ok((await scrollY(t)) > 800, "첫 렌더의 해시 자리")
     },
   },
 }

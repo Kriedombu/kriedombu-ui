@@ -1,4 +1,4 @@
-// 쓰는 법 — 이동(75-82 · 120) · 원문 docs/명세/60-이동-글.md
+// 사용법 — 이동(75-82 · 120) · 원문 docs/명세/60-이동-글.md
 import type { Usage } from "../usage.ts"
 
 export const NAV: Record<string, Usage> = {
@@ -26,7 +26,7 @@ export const NAV: Record<string, Usage> = {
 </p>`,
   },
   breadcrumb: {
-    when: "지금 화면이 어디 아래인지 보일 때 — bar(어드민 상단바 안) · page(웹 본문 위)",
+    when: "지금 화면이 어디 아래인지 보일 때 — bar(어드민 상단 바 안) · page(웹 본문 위)",
     avoid: "같은 목록의 이전 · 다음은 PrevNext · 앞 화면으로는 BackButton",
     props: [
       {
@@ -43,12 +43,12 @@ export const NAV: Record<string, Usage> = {
       {
         name: "label",
         of: "SetCrumb",
-        note: "화면이 상단바(bar) 마지막 칸 글을 알릴 때",
+        note: "화면이 상단 바(bar) 마지막 칸 글을 알릴 때",
       },
       {
         name: "parentHref",
         of: "SetCrumb",
-        note: "바로 위 칸(상위 화면) 주소 — 온 목록의 조건을 되살릴 때",
+        note: "바로 위 칸(상위 화면) 주소 — 온 목록의 조건을 복원할 때",
       },
     ],
     code: `import { Breadcrumb } from "kriedombu-ui"
@@ -67,7 +67,7 @@ export const NAV: Record<string, Usage> = {
       },
       { name: "label", of: "Tabs", note: "그룹 이름" },
       { name: "variant", of: "Tabs", note: "box · underline" },
-      { name: "selectedKey", of: "Tabs", note: "보이는 탭(조절됨)" },
+      { name: "selectedKey", of: "Tabs", note: "보이는 탭(제어됨)" },
     ],
     code: `import { Tabs } from "kriedombu-ui"
 
@@ -143,7 +143,7 @@ export const NAV: Record<string, Usage> = {
       {
         name: "isRail",
         of: "SideNav",
-        note: "접힘(조절됨 — 앱이 쿠키에 저장)",
+        note: "접힘(제어됨 — 앱이 쿠키에 저장)",
       },
       { name: "current", of: "SideNav", note: "지금 위치 주소" },
       { name: "brand", of: "SideNav", note: "로고 줄 이름" },
@@ -174,7 +174,7 @@ const groups: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", ic
     avoid: "목록의 페이지는 Pagination",
     props: [
       { name: "total", of: "PrevNext", note: "항목 수" },
-      { name: "value", of: "PrevNext", note: "지금 번호(조절됨)" },
+      { name: "value", of: "PrevNext", note: "지금 번호(제어됨)" },
       { name: "prevHref", of: "PrevNext", note: "링크 형식 — 이전 주소" },
       { name: "nextHref", of: "PrevNext", note: "링크 형식 — 다음 주소" },
     ],

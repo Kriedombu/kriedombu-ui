@@ -32,7 +32,7 @@
       "tsType": {
         "name": "BankValue"
       },
-      "description": "{ bank, other }(조절됨)"
+      "description": "{ bank, other }(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -126,7 +126,7 @@
   "stories": [
     {
       "id": "bank-field--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { BankField } from \"kriedombu-ui\"\n\n<BankField banks={[\"국민은행\", \"신한은행\"]} name=\"bank\" value={bank} onChange={setBank} />"
     },
     {

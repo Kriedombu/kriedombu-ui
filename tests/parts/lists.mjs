@@ -1,4 +1,4 @@
-// 87 BulletList · NumberList — 명세 60의 시험 줄 · UC-87
+// 87 BulletList · NumberList — 명세 60의 테스트 줄 · UC-87
 import { axe } from "../axe.mjs"
 
 /** 체크(::before)의 세로 가운데와 첫 줄의 세로 가운데 */
@@ -72,12 +72,12 @@ export default {
       )
       t.eq(await t.$("@none").evaluate((e) => e.tagName), "UL", "목록")
     },
-    "번호 목록 열둘 — 왼쪽 20(+ 두 자리 폭) · 줄 사이 8 · 10 이상이 왼쪽에서 잘리지 않음":
+    "번호 목록 열둘 — 왼쪽 20(+ 두 자리 너비) · 줄 사이 8 · 10 이상이 왼쪽에서 잘리지 않음":
       async (t) => {
         await t.open()
         t.eq(await t.css("@number3", "padding-left"), "20px", "왼쪽 20")
         t.eq(await t.css("@number3", "row-gap"), "8px", "줄 사이")
-        // 표시 상자는 ::marker라 재지 못한다 — 두 자리 칸이 한 자리 칸보다 넓다(최소 「12.」 폭)
+        // 표시 상자는 ::marker라 재지 못한다 — 두 자리 칸이 한 자리 칸보다 넓다(최소 「12.」 너비)
         const pad = parseFloat(await t.css("@number", "padding-left"))
         const need = await t.$("@number").evaluate((ol) => {
           const s = document.createElement("span")
@@ -109,7 +109,7 @@ export default {
       })
       t.ok(lines.length > 1 && new Set(lines).size === 1, `줄 시작 ${lines}`)
     },
-    "강제 색 — 체크가 사라져도 글 그대로(장식)": Object.assign(
+    "강제 색상 — 체크가 사라져도 글 그대로(장식)": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

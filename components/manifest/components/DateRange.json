@@ -4,7 +4,7 @@
   "path": "dist/input/DateRange.d.ts",
   "import": "import { DateRange } from \"kriedombu-ui\"",
   "summary": "시작과 끝 날짜 둘을 받을 때",
-  "avoid": "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 도구 줄",
+  "avoid": "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 툴바",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",
@@ -116,7 +116,7 @@
       "tsType": {
         "name": "DateRangeValue"
       },
-      "description": "{ from, to }(조절됨)"
+      "description": "{ from, to }(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -175,7 +175,7 @@
   "stories": [
     {
       "id": "date-range--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { DateRange } from \"kriedombu-ui\"\n\n<DateRange label=\"주문일\" name=\"period\" value={range} onChange={setRange} />"
     },
     {

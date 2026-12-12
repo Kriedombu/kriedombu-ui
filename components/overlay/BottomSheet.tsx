@@ -1,6 +1,6 @@
 "use client"
 
-// 59 아래 시트 — 좁은 폭에서 아래에서 올라오는 판. 손잡이와 × 둘 다(05 50-9)
+// 59 bottom sheet — 좁은 너비에서 아래에서 올라오는 판. 손잡이와 × 둘 다(05 50-9)
 import { Sheet, type SheetProps } from "./sheet.tsx"
 
 export type BottomSheetProps = SheetProps & {

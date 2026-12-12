@@ -87,7 +87,7 @@ function baseColumns(
   ]
 }
 
-/** 주소로 정렬하는 표 — 링크 정렬 · 고정 열의 입금 확인 · 줄 메뉴 · 지금 줄 */
+/** 주소로 정렬하는 표 — 링크 정렬 · 고정 열의 입금 확인 · 행 메뉴 · 지금 줄 */
 export function LiveTable() {
   const sp = useSearchParams()
   const sort: TableSort = {
@@ -196,7 +196,7 @@ export function LiveTable() {
         isOpen={pay !== null}
         onOpenChange={(v) => {
           if (v) return
-          // 거절되었으면 닫을 때 목록을 새로 받는다 — 다른 사람이 먼저 확인한 줄은 단추가 사라진다
+          // 거절되었으면 닫을 때 목록을 새로 받는다 — 다른 사람이 먼저 확인한 줄은 버튼이 사라진다
           if (refused && pay) setPaid((p) => [...p, pay.id])
           setPay(null)
         }}
@@ -221,7 +221,7 @@ export function LiveTable() {
             setRefused(true)
             throw new Error("refused")
           }
-          // 다음 줄의 같은 단추 → 없으면 그 줄의 이름 링크(대런 payments-list.tsx:92-114)
+          // 다음 줄의 같은 버튼 → 없으면 그 줄의 이름 링크(대런 payments-list.tsx:92-114)
           const all = [
             ...document.querySelectorAll<HTMLElement>(
               '[data-testid="live"] [data-pay]'
@@ -400,7 +400,7 @@ export function NarrowTables() {
         <div key={w} className="demo-box" style={{ width: w }}>
           <DataTable
             data-testid={`list-${w}`}
-            label={`좁은 폭 ${w}`}
+            label={`좁은 너비 ${w}`}
             columns={[
               ...cols.map((c) =>
                 c.id === "goods" ? { ...c, bareInList: true } : c
@@ -481,7 +481,7 @@ export function FlushTable() {
   )
 }
 
-/** 클라이언트 정렬 — 링크 없이 머리 칸이 단추처럼(앱이 상태로 정렬) */
+/** 클라이언트 정렬 — 링크 없이 머리 칸이 버튼처럼(앱이 상태로 정렬) */
 export function ClientSort() {
   const [sort, setSort] = useState<TableSort>({
     column: "id",
@@ -507,7 +507,7 @@ export function Sections() {
     <>
       <Section
         id="live"
-        title="주소로 정렬 · 고정 열의 입금 확인 · 줄 메뉴 · 지금 줄"
+        title="주소로 정렬 · 고정 열의 입금 확인 · 행 메뉴 · 지금 줄"
       >
         <LiveTable />
       </Section>

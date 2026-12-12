@@ -1,4 +1,4 @@
-// 2A 휴대폰 — 이어짐 · 명세 70 2A(시험: 아래 고정 이동 단추 줄 없음 — W2 판정 3-1 · 초점이 가려지지 않음 · 글쇠로 세 구역) · UC-2A-01-11
+// 2A 휴대폰 — 이어짐 · 명세 70 2A(테스트: 아래 고정 이동 버튼 그룹 없음 — W2 판정 3-1 · 포커스가 가려지지 않음 · 키로 세 구역) · UC-2A-01-11
 import {
   addressCheck,
   begin,
@@ -10,7 +10,7 @@ import { setLook } from "../lib.mjs"
 
 const PANE = '[data-slot="split-pane"]'
 const phone = { width: 375, height: 667 }
-/** 화면 아래에 붙는 것(고정 · 붙음 — 셸의 머리 줄 말고 틀 안) */
+/** 화면 아래에 붙는 것(고정 · 붙음 — 셸의 헤더 행 말고 템플릿 안) */
 const bottomFixed = (t) =>
   t.page.evaluate(() =>
     [...document.querySelectorAll('[data-testid="frame"] *')]
@@ -23,7 +23,7 @@ export default {
   path: "/screens/admin/review/1?frame=2a",
   tests: {
     ...stateTests(),
-    "UC-2A-01 375 — 위 줄 → 문서 → 대화 → 점수 · 화면 하나만 스크롤 · 아래 고정 이동 단추 줄 없음(W2 판정 3-1) · 탭 없음":
+    "UC-2A-01 375 — 위 줄 → 문서 → 대화 → 점수 · 화면 하나만 스크롤 · 아래 고정 이동 버튼 그룹 없음(W2 판정 3-1) · 탭 없음":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize(phone)
@@ -85,7 +85,7 @@ export default {
           "구역 제목 셋"
         )
       },
-    "UC-2A-02 · 03 「대화」로 가는 단추 · 링크 없음(W2 판정 3-1) — 대화 구역은 문서 바로 아래로 이어짐":
+    "UC-2A-02 · 03 「대화」로 가는 버튼 · 링크 없음(W2 판정 3-1) — 대화 구역은 문서 바로 아래로 이어짐":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize(phone)
@@ -102,9 +102,9 @@ export default {
         const talk = await t.rect("#sec-talk")
         t.ok(talk.y > doc.bottom, "문서 다음 대화")
       },
-    "UC-2A-04 Tab으로 끝까지 — 아래 고정 줄이 없어 초점이 화면 안(W2 판정 3-1 · 108)":
+    "UC-2A-04 Tab으로 끝까지 — 아래 고정 줄이 없어 포커스가 화면 안(W2 판정 3-1 · 108)":
       async (t) => {
-        // 웹킷은 Tab 초점의 스크롤에 scroll-padding-bottom(108)을 쓰지 않는다 — 114 쪽 변수가 가려진 초점을 밀어 보정(세 엔진 모두 잰다)
+        // 웹킷은 Tab 포커스의 스크롤에 scroll-padding-bottom(108)을 쓰지 않는다 — 114 쪽 변수가 가려진 포커스를 밀어 보정(세 엔진 모두 잰다)
         await begin(t)
         await t.page.setViewportSize(phone)
         await t.open({ frame: "" })
@@ -135,7 +135,7 @@ export default {
           )
             hidden.push(`${after.name} ${Math.round(after.bottom)}/${limit}`)
         }
-        t.eq(hidden, [], "가린 초점")
+        t.eq(hidden, [], "가린 포커스")
       },
     "UC-2A-05 320 · 밀도 셋 — 아래 고정 줄 없음 · float-h 0 · 가로 넘침 0(W2 판정 3-1)":
       async (t) => {
@@ -174,7 +174,7 @@ export default {
           .locator('[data-slot="toast"]', { hasText: "점수를 저장했습니다" })
           .first()
         await toast.waitFor()
-        // 들어오는 움직임(올라옴)이 끝난 자리에서 잰다
+        // 들어오는 모션(올라옴)이 끝난 자리에서 잰다
         await t.still('[data-slot="toast"]')
         const tb = await toast.boundingBox()
         t.ok(

@@ -29,7 +29,7 @@ function InScope({ id }: { id: string }) {
   )
 }
 
-/** 아래에 붙은 막대 56 — 높이를 --kui-float-h에 적는다(114 usePageVar · 토스트 card가 그만큼 올라감 05 50-15) */
+/** 아래에 sticky 바 56 — 높이를 --kui-float-h에 적는다(114 usePageVar · 토스트 card가 그만큼 올라감 05 50-15) */
 function FloatBar() {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-float-h", ref)
@@ -272,7 +272,7 @@ export default function ToastDemo() {
             title="남은 한도"
             trigger={
               <Button variant="outline" data-testid="pop">
-                말풍선
+                popover
               </Button>
             }
           >

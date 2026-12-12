@@ -1,15 +1,15 @@
 // 층 검사(액션플랜-디자인시스템 D2 · Atomic Design — Brad Frost 2장) — 서버 없이 돈다
-//  ① 부품 목차(app/(kui)/parts/_registry/*.ts)와 견본 화면 대장(app/(sample)/_sample/registry.ts)의 줄마다 layer가 하나 있고, 그 값이 층 다섯
+//  ① 컴포넌트 목차(app/(kui)/parts/_registry/*.ts)와 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts)의 줄마다 layer가 하나 있고, 그 값이 층 다섯
 //     (app/(kui)/parts/layers.ts) 가운데 하나다 — 새 줄에 층을 안 붙이면 빨강
-//  ② 대장 글의 줄(slug가 있는 객체) 수 = 층이 붙은 줄 수 — 글에서 읽는 꼴이 줄을 놓치지 않는다
+//  ② 레지스트리 글의 줄(slug가 있는 객체) 수 = 층이 붙은 줄 수 — 글에서 읽는 꼴이 줄을 놓치지 않는다
 //  ③ 한 slug가 두 번 나오지 않는다(두 층 0) · 층 다섯이 모두 한 줄 이상
-//  ④ 견본 화면 = 페이지 · 화면 틀 = 템플릿(대장의 group과 layer가 어긋나지 않음) · 부품 쪽은 페이지가 아님(화면 대장의 몫)
-//     부품 쪽의 템플릿은 패키지 templates 층의 틀만(group 「틀」 — D10 ④) — 틀 묶음 줄은 모두 템플릿, 다른 묶음은 템플릿이 아님
-//  ⑥ 패키지 templates 층(components/templates/index.ts)이 내보낸 부품(값)마다 틀 묶음 줄이 있다(이름 칸에) — 새 틀을 대장 없이 내보내면 빨강
-//  ⑦ 틀의 칸 질의 이름(components/styles/templates.css의 container)은 kui가 아니다 — 부품이 쓰는 이름 kui를 틀이 가지면
-//     안쪽 부품의 @container kui 질의가 틀 폭을 잰다(D10 ④ 견본 3A 폭 360에서 패널 단추가 꽉 참으로 바뀐 것)
-//  ⑧ 패키지 부품 · 틀의 뒤로 주소(`back`이 든 href 식)는 BackButton으로만 그린다(규칙 4.7 「뒤로 자리」 · 결정 139) — COMPONENTS_DIR로 바꿈(위반 주입)
-//  ⑤ docs/W2-부품판정.json — 열쇠가 모두 대장의 slug · status는 좋음 · 다시 · 판정 안 됨 · date는 YYYY-MM-DD · 좋음 · 다시는 ref · words가 있음
+//  ④ 샘플 화면 = 페이지 · 화면 템플릿 = 템플릿(레지스트리의 group과 layer가 어긋나지 않음) · 컴포넌트 쪽은 페이지가 아님(화면 레지스트리의 몫)
+//     컴포넌트 쪽의 템플릿은 패키지 templates 층의 템플릿만(group 「템플릿」 — D10 ④) — 템플릿 묶음 줄은 모두 템플릿, 다른 묶음은 템플릿이 아님
+//  ⑥ 패키지 templates 층(components/templates/index.ts)이 내보낸 컴포넌트(값)마다 템플릿 묶음 줄이 있다(이름 칸에) — 새 템플릿을 레지스트리 없이 내보내면 빨강
+//  ⑦ 템플릿의 칸 질의 이름(components/styles/templates.css의 container)은 kui가 아니다 — 컴포넌트가 쓰는 이름 kui를 템플릿이 가지면
+//     안쪽 컴포넌트의 @container kui 질의가 템플릿 너비를 잰다(D10 ④ 데모 3A 너비 360에서 패널 버튼이 꽉 참으로 바뀐 것)
+//  ⑧ 패키지 컴포넌트 · 템플릿의 뒤로 주소(`back`이 든 href 식)는 BackButton으로만 그린다(규칙 4.7 「뒤로 자리」 · 결정 139) — COMPONENTS_DIR로 바꿈(위반 주입)
+//  ⑤ docs/W2-컴포넌트판정.json — 열쇠가 모두 레지스트리의 slug · status는 좋음 · 다시 · 판정 안 됨 · date는 YYYY-MM-DD · 좋음 · 다시는 ref · words가 있음
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -24,7 +24,7 @@ if (names.join(",") !== "원자,분자,유기체,템플릿,페이지")
 
 const P = parts()
 const S = screens()
-// ② 대장 글의 줄 수(layer와 상관없이 slug가 있는 객체)
+// ② 레지스트리 글의 줄 수(layer와 상관없이 slug가 있는 객체)
 const PART_DIR = "app/(kui)/parts/_registry"
 const rawParts = readdirSync(PART_DIR)
   .filter((f) => f.endsWith(".ts"))
@@ -35,12 +35,12 @@ const rawParts = readdirSync(PART_DIR)
   ]).length
 if (rawParts !== P.length)
   failures.push(
-    `부품 목차 글의 줄 ${rawParts} ≠ 읽은 줄 ${P.length} — 목차(registry.ts)에 들지 않은 묶음 파일이 있는가`
+    `컴포넌트 목록 글의 줄 ${rawParts} ≠ 읽은 줄 ${P.length} — 목차(registry.ts)에 들지 않은 묶음 파일이 있는가`
   )
 
 // ①
 const rows = [
-  ...P.map((p) => ({ ...p, kind: "부품", where: p.file })),
+  ...P.map((p) => ({ ...p, kind: "컴포넌트", where: p.file })),
   ...S.map((s) => ({
     ...s,
     kind: "화면",
@@ -64,28 +64,28 @@ for (const n of names)
   if (!rows.some((r) => r.layer === n)) failures.push(`층 「${n}」에 줄이 없다`)
 // ④
 for (const s of S) {
-  // 견본 화면 · 황금 페이지(D10 ⑤ — 틀에 실제 내용을 넣은 한 장)는 페이지, 화면 틀은 템플릿
+  // 샘플 화면 · 예제 페이지(D10 ⑤ — 템플릿에 실제 내용을 넣은 한 장)는 페이지, 화면 템플릿은 템플릿
   const want =
-    s.group === "견본 화면" || s.group === "황금 페이지" ? "페이지" : "템플릿"
+    s.group === "샘플 화면" || s.group === "예제 페이지" ? "페이지" : "템플릿"
   if (s.layer && s.layer !== want)
     failures.push(
-      `견본 화면 대장 ${s.slug} — ${s.group}은 ${want}(지금 ${s.layer})`
+      `샘플 화면 레지스트리 ${s.slug} — ${s.group}은 ${want}(지금 ${s.layer})`
     )
 }
-const FRAME_GROUP = "틀"
+const FRAME_GROUP = "템플릿"
 for (const p of P) {
   if (p.layer === "페이지")
     failures.push(
-      `부품 쪽 ${p.slug}이 페이지 — 페이지는 견본 화면 대장의 견본 화면`
+      `컴포넌트 쪽 ${p.slug}이 페이지 — 페이지는 샘플 화면 레지스트리의 샘플 화면`
     )
   else if (p.layer === "템플릿" && p.group !== FRAME_GROUP)
     failures.push(
-      `부품 쪽 ${p.slug}이 템플릿인데 묶음이 「${p.group}」 — 부품 쪽 템플릿은 패키지 틀(묶음 「${FRAME_GROUP}」 · components/templates)만`
+      `컴포넌트 쪽 ${p.slug}이 템플릿인데 묶음이 「${p.group}」 — 컴포넌트 쪽 템플릿은 패키지 템플릿(묶음 「${FRAME_GROUP}」 · components/templates)만`
     )
   else if (p.group === FRAME_GROUP && p.layer !== "템플릿")
-    failures.push(`틀 묶음 ${p.slug}이 ${p.layer} — 틀은 템플릿`)
+    failures.push(`템플릿 묶음 ${p.slug}이 ${p.layer} — 템플릿은 템플릿`)
 }
-// ⑥ 내보낸 틀마다 대장 줄
+// ⑥ 내보낸 템플릿마다 레지스트리 줄
 const TPL_INDEX = process.env.TEMPLATES_INDEX ?? "components/templates/index.ts"
 const exported = [
   ...readFileSync(TPL_INDEX, "utf8").matchAll(/export\s*\{([^}]*)\}\s*from/g),
@@ -93,26 +93,27 @@ const exported = [
   .flatMap((m) => m[1].split(","))
   .map((x) => x.trim())
   .filter((x) => x && !x.startsWith("type ") && /^[A-Z]/.test(x))
-if (!exported.length) failures.push(`${TPL_INDEX}에서 내보낸 틀을 읽지 못했다`)
+if (!exported.length)
+  failures.push(`${TPL_INDEX}에서 내보낸 템플릿을 읽지 못했다`)
 const frameNames = P.filter((p) => p.group === FRAME_GROUP).flatMap((p) =>
   (p.name ?? "").split("·").map((x) => x.trim())
 )
 for (const n of exported)
   if (!frameNames.includes(n))
     failures.push(
-      `틀 ${n}이 내보내졌는데 부품 목차 틀 묶음(app/(kui)/parts/_registry/frame.ts)의 이름 칸에 없다`
+      `템플릿 ${n}이 내보내졌는데 컴포넌트 목록 템플릿 묶음(app/(kui)/parts/_registry/frame.ts)의 이름 칸에 없다`
     )
-// ⑦ 틀의 칸 질의 이름
+// ⑦ 템플릿의 칸 질의 이름
 const TPL_CSS = process.env.TEMPLATES_CSS ?? "components/styles/templates.css"
 for (const m of readFileSync(TPL_CSS, "utf8").matchAll(
   /container(?:-name)?\s*:\s*([^;/]+)/g
 ))
   if (m[1].trim().split(/\s+/).includes("kui"))
     failures.push(
-      `${TPL_CSS} — 틀의 칸 질의 이름에 kui(「${m[0].trim()}」) — 틀은 kui-page · kui-list처럼 제 이름을 쓴다(안쪽 부품의 @container kui를 가로챔)`
+      `${TPL_CSS} — 템플릿의 칸 질의 이름에 kui(「${m[0].trim()}」) — 템플릿은 kui-page · kui-list처럼 제 이름을 쓴다(안쪽 컴포넌트의 @container kui를 가로챔)`
     )
-// ⑧ 뒤로는 BackButton으로만(규칙 4.7 「뒤로 자리」 · 결정 139) — 패키지 부품 · 틀에서 뒤로 주소(`back`이 든 href 식)를 받은 요소는 BackButton이다.
-//    글 링크(TextLink) · AppLink · 날 a로 그리면 빨강 — 앞의 문서 틀이 작은 글 링크로 제목 앞에 둔 것(판정 C3-23 · 24)이 다시 생기지 않게
+// ⑧ 뒤로는 BackButton으로만(규칙 4.7 「뒤로 자리」 · 결정 139) — 패키지 컴포넌트 · 템플릿에서 뒤로 주소(`back`이 든 href 식)를 받은 요소는 BackButton이다.
+//    글 링크(TextLink) · AppLink · 날 a로 그리면 빨강 — 앞의 문서 템플릿이 작은 글 링크로 제목 앞에 둔 것(판정 C3-23 · 24)이 다시 생기지 않게
 const COMP_DIR = process.env.COMPONENTS_DIR ?? "components"
 const tsxFiles = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -146,15 +147,15 @@ const J = judgements()
 const STATUS = ["좋음", "다시", "판정 안 됨"]
 for (const [slug, j] of Object.entries(J)) {
   if (!count.has(slug))
-    failures.push(`docs/W2-부품판정.json — 대장에 없는 slug ${slug}`)
+    failures.push(`docs/W2-컴포넌트판정.json — 레지스트리에 없는 slug ${slug}`)
   if (!STATUS.includes(j?.status))
     failures.push(
-      `docs/W2-부품판정.json ${slug} — status 「${j?.status}」(${STATUS.join(" · ")})`
+      `docs/W2-컴포넌트판정.json ${slug} — status 「${j?.status}」(${STATUS.join(" · ")})`
     )
   if (!/^\d{4}-\d{2}-\d{2}$/.test(j?.date ?? ""))
-    failures.push(`docs/W2-부품판정.json ${slug} — date 「${j?.date}」`)
+    failures.push(`docs/W2-컴포넌트판정.json ${slug} — date 「${j?.date}」`)
   if (j?.status !== "판정 안 됨" && (!j?.ref || !j?.words))
-    failures.push(`docs/W2-부품판정.json ${slug} — ref · words가 없다`)
+    failures.push(`docs/W2-컴포넌트판정.json ${slug} — ref · words가 없다`)
 }
 
 if (failures.length) {
@@ -164,5 +165,5 @@ if (failures.length) {
 const by = names.map((n) => `${n} ${rows.filter((r) => r.layer === n).length}`)
 const good = Object.values(J).filter((j) => j.status === "좋음").length
 console.log(
-  `층 검사 통과 — ${rows.length}줄(부품 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}줄(좋음 ${good}) · 뒤로 주소 ${backHrefs}곳 BackButton`
+  `층 검사 통과 — ${rows.length}줄(컴포넌트 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}줄(좋음 ${good}) · 뒤로 주소 ${backHrefs}곳 BackButton`
 )

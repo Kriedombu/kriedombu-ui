@@ -1,4 +1,4 @@
-// 16 QuantityField — 명세 16의 시험 줄과 유즈케이스 UC-16. 단위의 기준은 최소값(대런), 가까운 쪽(같으면 위)
+// 16 QuantityField — 명세 16의 테스트 줄과 유즈케이스 UC-16. 단위의 기준은 최소값(대런), 가까운 쪽(같으면 위)
 import { DENSITIES, THEMES, beforeHydration, control } from "../input-tools.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -23,7 +23,7 @@ const put = async (t, id, v, key = "Tab") => {
 export default {
   slug: "quantity-field",
   tests: {
-    "UC-16-01 −/+ — 한 단위 · onChange · 글 없음 · 크기 그대로 · 폭 128 · 160 · 192":
+    "UC-16-01 −/+ — 한 단위 · onChange · 글 없음 · 크기 그대로 · 너비 128 · 160 · 192":
       async (t) => {
         for (const [d, w, h] of [
           ["compact", 128, 32],
@@ -35,7 +35,7 @@ export default {
           const a = await t.rect(box)
           t.eq([a.w, a.h], [w, h], `${d} 칸`)
           const b = await inc(t, "ten").boundingBox()
-          t.eq([b.width, b.height], [h, h - 2], `${d} 단추`)
+          t.eq([b.width, b.height], [h, h - 2], `${d} 버튼`)
           await inc(t, "ten").hover()
           await t.page.mouse.down()
           await t.wait(100)
@@ -106,7 +106,7 @@ export default {
       await put(t, "offset", "9")
       t.eq(await control(t, "offset").inputValue(), "11", "9는 11")
     },
-    "확정해도 값이 그대로면(12 → 10) 되돌아간 까닭을 알림": async (t) => {
+    "확정해도 값이 그대로면(12 → 10) 되돌아간 이유를 알림": async (t) => {
       await t.open()
       await put(t, "ten", "12")
       t.eq(await control(t, "ten").inputValue(), "10", "값")
@@ -142,7 +142,7 @@ export default {
         t.eq(await el.inputValue(), "12", "그대로")
         await el.focus()
         await t.page.keyboard.press("Tab")
-        t.eq(await el.inputValue(), "12", "초점만")
+        t.eq(await el.inputValue(), "12", "포커스만")
         t.eq(await log(t, "odd"), "", "알림 없음")
         await inc(t, "odd").click()
         t.eq([await el.inputValue(), await note(t, "odd")], ["15", ""], "+")
@@ -162,11 +162,11 @@ export default {
         await inc(t, "low").click()
         t.eq(await control(t, "low").inputValue(), "5", "+는 최소")
       },
-    "UC-16-05 · 05 20-11 비우고 떠남 — 앞 값을 되살리고 onEmpty 글 · NaN과 0은 알리지 않음":
+    "UC-16-05 · 05 20-11 비우고 떠남 — 앞 값을 복원하고 onEmpty 글 · NaN과 0은 알리지 않음":
       async (t) => {
         await t.open()
         await put(t, "empty", "")
-        t.eq(await control(t, "empty").inputValue(), "10", "되살림")
+        t.eq(await control(t, "empty").inputValue(), "10", "복원")
         t.ok((await note(t, "empty")).startsWith("담은 수량은 그대로"), "글")
         t.eq(await log(t, "empty"), "", "알림 없음")
         await control(t, "empty-none").focus()
@@ -248,7 +248,7 @@ export default {
           }
         }
       },
-    "UC-16-07 글쇠 — 위 · 아래 · PageUp/Down · Home/End · Enter(읽기 전용에서도 제출 0)":
+    "UC-16-07 키 — 위 · 아래 · PageUp/Down · Home/End · Enter(읽기 전용에서도 제출 0)":
       async (t) => {
         await t.open()
         const el = control(t, "range")
@@ -283,7 +283,7 @@ export default {
         await t.page.keyboard.press("ArrowUp")
         t.eq(await control(t, "s-readonly").inputValue(), "5", "읽기 전용 값")
       },
-    "UC-16-08 이름 — 칸 · −/+ · 최소의 까닭 · 감춘 이름표 · label만 준 꼴":
+    "UC-16-08 이름 — 칸 · −/+ · 최소의 이유 · 감춘 라벨 · label만 준 꼴":
       async (t) => {
         await t.open()
         t.ok(
@@ -306,7 +306,7 @@ export default {
             "『제주 감귤』 수량 늘리기",
             null,
           ],
-          "단추"
+          "버튼"
         )
         await inc(t, "ten").click()
         t.eq(
@@ -321,10 +321,10 @@ export default {
         )
         t.ok(
           await t.$('[data-testid="plain"] label').isVisible(),
-          "보이는 이름표"
+          "보이는 라벨"
         )
         const lb = await t.rect('[data-testid="ten"] label')
-        t.ok(lb.w <= 1 && lb.h <= 1, "감춘 이름표는 자리를 차지하지 않음")
+        t.ok(lb.w <= 1 && lb.h <= 1, "감춘 라벨은 자리를 차지하지 않음")
         t.eq(
           await t.$('[data-testid="ten"] .kui-qty-hint').textContent(),
           "최소 10묶음 · 5묶음 단위",
@@ -355,7 +355,7 @@ export default {
       ),
     "UC-16-10 저장 중 + 다섯 번 — 되돌아가지 않음 · 모양 그대로 · 거절 글":
       async (t) => {
-        // 견본의 저장 흉내 0.5초(setTimeout) — 쥔 시계로. 다섯 번 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 누름이 벌어져 저장 밖으로 나간다
+        // 데모의 저장 흉내 0.5초(setTimeout) — 쥔 시계로. 다섯 번 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 누름이 벌어져 저장 밖으로 나간다
         await t.openHeld({ theme: "web" })
         const el = control(t, "save")
         const bg = await t.css(
@@ -505,7 +505,7 @@ export default {
         },
         { context: { locale: "en-US" } }
       ),
-    "강제 색 — 꺼진 −가 다른 단추와 갈림": Object.assign(
+    "강제 색상 — 꺼진 −가 다른 버튼과 갈림": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()
@@ -519,7 +519,7 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
-    "붙기 전에 친 글 — 초점이 있으면 떠날 때 확정 · 떠났으면 붙은 직후 확정(05 20-5)":
+    "하이드레이션 전에 친 글 — 포커스가 있으면 떠날 때 확정 · 떠났으면 붙은 직후 확정(05 20-5)":
       async (t) => {
         await beforeHydration(t, "quantity-field", async () => {
           await control(t, "early").focus()

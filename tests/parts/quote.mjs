@@ -1,10 +1,10 @@
-// 119 Quote — 명세 60의 시험 줄 · UC-119 · 05 60-15
+// 119 Quote — 명세 60의 테스트 줄 · UC-119 · 05 60-15
 import { axe } from "../axe.mjs"
 
 export default {
   slug: "quote",
   tests: {
-    "왼쪽 줄 3 --lite · 안 여백 12 · 아래 줄 --x 흐린 글 위 4 · 링크는 둘레 글색 밑줄":
+    "왼쪽 줄 3 --lite · 안 여백 12 · 아래 줄 --x 보조 텍스트 위 4 · 링크는 둘레 글색 밑줄":
       async (t) => {
         for (const [d, x] of [
           ["compact", "12px"],
@@ -23,7 +23,7 @@ export default {
           t.eq(
             await t.css(f, "color"),
             await t.token("@link", "muted"),
-            "흐린 글"
+            "보조 텍스트"
           )
           t.eq(await t.css(f, "margin-top"), "4px", "위 4")
           const a = '[data-testid="link"] a'
@@ -62,7 +62,7 @@ export default {
       const snap = await t.$("@link").ariaSnapshot()
       t.ok(snap.indexOf("열흘") < snap.indexOf("3페이지 원문 보기"), "차례")
     },
-    "원문이 사라지면 — 글 흐림 · 링크 없음 · 까닭 글(기본 quote.gone · 앱 goneText)":
+    "원문이 사라지면 — 글 흐림 · 링크 없음 · 이유 글(기본 quote.gone · 앱 goneText)":
       async (t) => {
         await t.open()
         t.eq(
@@ -80,7 +80,9 @@ export default {
           "기본 글"
         )
         t.ok(
-          (await t.$("@gone-own").textContent()).includes("계약서가 새 판으로"),
+          (await t.$("@gone-own").textContent()).includes(
+            "계약서가 새 버전으로"
+          ),
           "앱의 글"
         )
       },
@@ -105,7 +107,7 @@ export default {
         "글로"
       )
     },
-    "강제 색 — 왼쪽 줄이 보임": Object.assign(
+    "강제 색상 — 왼쪽 줄이 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

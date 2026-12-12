@@ -1,8 +1,8 @@
 "use client"
 
-// 85 자르기 · 줄바꿈(명세 60의 85 · 05 30-1 · 60-5) — 잘렸을 때만 풍선(63). 초점을 받는 요소 안이 아니면 Tab으로도 닿는다.
+// 85 자르기 · 줄바꿈(명세 60의 85 · 05 30-1 · 60-5) — 잘렸을 때만 툴팁(63). 포커스를 받는 요소 안이 아니면 Tab으로도 닿는다.
 // title 속성은 쓰지 않는다(키보드로 볼 수 없고 화면 읽기가 두 번 읽는다). 자른 글 전체가 이름으로 읽힌다(보이는 것만 잘림)
-// 원본: 어드민 kit/data-table.tsx:331-344 · 웹 app/globals.css:158-163 · product-card.tsx:170 · 견본 견본.jsx:184
+// 원본: 어드민 kit/data-table.tsx:331-344 · 웹 app/globals.css:158-163 · product-card.tsx:170 · 데모 데모.jsx:184
 import {
   useEffect,
   useRef,
@@ -19,11 +19,11 @@ export type TruncateProps = DomProps & {
   children: string
   /** 2 이상이면 그 줄 수에서 자른다 */
   lines?: number
-  /** 표 칸의 최대 폭(대런은 칸마다 8-18rem) */
+  /** 표 칸의 최대 너비(대런은 칸마다 8-18rem) */
   maxWidth?: string
-  /** 풍선 글 — 기본은 children, null이면 풍선을 달지 않는다(초점 자리도 없음) */
+  /** 툴팁 글 — 기본은 children, null이면 툴팁을 달지 않는다(포커스 자리도 없음) */
   title?: string | null
-  /** 링크 · 단추 안에 있으면 false — 감싼 것이 초점을 받는다 */
+  /** 링크 · 버튼 안에 있으면 false — 감싼 것이 포커스를 받는다 */
   isFocusable?: boolean
 }
 
@@ -65,7 +65,7 @@ export function Truncate({
         ref={ref}
         data-cut={cut ? "" : undefined}
         className="kui-truncate"
-        // 받은 최대 폭은 변수로 — CSS가 칸 안에 묶는다(표 칸 밖은 min(최대, 100%) · 결함 F17). 인라인 max-width는 CSS의 100%를 덮었다
+        // 받은 최대 너비는 변수로 — CSS가 칸 안에 묶는다(표 칸 밖은 min(최대, 100%) · 결함 F17). 인라인 max-width는 CSS의 100%를 덮었다
         style={
           {
             "--kui-truncate-max": maxWidth,

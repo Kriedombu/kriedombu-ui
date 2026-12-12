@@ -1,4 +1,4 @@
-// 76 Breadcrumb · SetCrumb — 명세 60의 시험 줄 · UC-76
+// 76 Breadcrumb · SetCrumb — 명세 60의 테스트 줄 · UC-76
 import { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
@@ -23,7 +23,7 @@ const crumbs = (t, id) =>
       }))
     )
 
-/** @set 상단바의 마지막 칸이 그 글이 될 때까지(5초) — 끝내 다르면 그때 글로 실패 */
+/** @set 상단 바의 마지막 칸이 그 글이 될 때까지(5초) — 끝내 다르면 그때 글로 실패 */
 async function setLast(t, want) {
   const sel = '[data-testid="set"] [aria-current="page"]'
   await t.page
@@ -70,42 +70,41 @@ export default {
           "지금 하나"
         )
       },
-    "page — --x 흐린 글 · 사이 8 · 구분 14 · 줄바꿈 · 지금은 본문색": async (
-      t
-    ) => {
-      for (const [d, fs] of [
-        ["compact", "12px"],
-        ["roomy", "14px"],
-      ]) {
-        await t.open({ density: d })
-        const a = '[data-testid="page"] .breadcrumbs__link >> nth=0'
-        t.eq(await t.css(a, "font-size"), fs, `${d} 글`)
-        t.eq(
-          await t.css(a, "color"),
-          await t.token("@page", "muted"),
-          `${d} 색`
-        )
-        t.eq(
-          await t.css('[data-testid="page"] ol', "column-gap"),
-          "8px",
-          "사이"
-        )
-        t.eq(
-          await t.css('[data-testid="page"] ol', "flex-wrap"),
-          "wrap",
-          "줄바꿈"
-        )
-        const sep = await t.rect(
-          '[data-testid="page"] [data-slot="breadcrumbs-separator"]'
-        )
-        t.eq([sep.w, sep.h], [14, 14], "구분 아이콘")
-        t.eq(
-          await t.css('[data-testid="page"] [aria-current="page"]', "color"),
-          await t.token("@page", "foreground"),
-          "지금"
-        )
-      }
-    },
+    "page — --x 보조 텍스트 · 사이 8 · 구분 14 · 줄바꿈 · 지금은 본문색":
+      async (t) => {
+        for (const [d, fs] of [
+          ["compact", "12px"],
+          ["roomy", "14px"],
+        ]) {
+          await t.open({ density: d })
+          const a = '[data-testid="page"] .breadcrumbs__link >> nth=0'
+          t.eq(await t.css(a, "font-size"), fs, `${d} 글`)
+          t.eq(
+            await t.css(a, "color"),
+            await t.token("@page", "muted"),
+            `${d} 색`
+          )
+          t.eq(
+            await t.css('[data-testid="page"] ol', "column-gap"),
+            "8px",
+            "사이"
+          )
+          t.eq(
+            await t.css('[data-testid="page"] ol', "flex-wrap"),
+            "wrap",
+            "줄바꿈"
+          )
+          const sep = await t.rect(
+            '[data-testid="page"] [data-slot="breadcrumbs-separator"]'
+          )
+          t.eq([sep.w, sep.h], [14, 14], "구분 아이콘")
+          t.eq(
+            await t.css('[data-testid="page"] [aria-current="page"]', "color"),
+            await t.token("@page", "foreground"),
+            "지금"
+          )
+        }
+      },
     "bar — --b · 사이 6 · 구분 12 · 칸 24 × 24 · 지금 본문색 600 · 줄바꿈 없음":
       async (t) => {
         for (const [d, fs] of [
@@ -113,7 +112,7 @@ export default {
           ["roomy", "16px"],
         ]) {
           await t.open({ density: d })
-          // 바쁜 기계의 웹킷은 붙은 직후 한 번 폭 0으로 잴 때가 있다 — 그려질 때까지 기다린 뒤 잰다
+          // 바쁜 기계의 웹킷은 붙은 직후 한 번 너비 0으로 잴 때가 있다 — 그려질 때까지 기다린 뒤 잰다
           await t.page.waitForFunction(
             () =>
               document
@@ -174,7 +173,7 @@ export default {
           const c = await crumbs(t, `@bar-${w}`)
           t.ok(c[0].w >= 24 && c[1].w >= 24, `${w} 앞 칸 ${c[0].w} ${c[1].w}`)
           const box = await t.rect(`@bar-${w}`)
-          t.ok(box.w <= w + 0.5, `${w} 폭 ${box.w}`)
+          t.ok(box.w <= w + 0.5, `${w} 너비 ${box.w}`)
           const last = await t
             .$(`[data-testid="bar-${w}"] .kui-crumb-text >> nth=2`)
             .evaluate((el) => [
@@ -202,7 +201,7 @@ export default {
             ?.textContent === "상세"
       )
     },
-    "SetCrumb — 상단바(bar)만 바꾸고 본문 위(page)는 그대로(원본 웹 page-crumbs는 읽지 않음 · 문서 높이 그대로)":
+    "SetCrumb — 상단 바(bar)만 바꾸고 본문 위(page)는 그대로(원본 웹 page-crumbs는 읽지 않음 · 문서 높이 그대로)":
       async (t) => {
         await t.open()
         const read = () =>
@@ -269,12 +268,12 @@ export default {
           "뗀 뒤"
         )
       },
-    "서버 첫 그림과 붙은 뒤가 같음(하이드레이션 경고 0)": async (t) => {
+    "서버 첫 렌더와 붙은 뒤가 같음(하이드레이션 경고 0)": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/breadcrumb`)
       const html = await res.text()
       t.ok(html.includes('aria-label="현재 위치"'), "서버의 이름")
       await t.open()
-      // 콘솔 오류(하이드레이션 경고 포함)는 시험 틀이 실패로 센다
+      // 콘솔 오류(하이드레이션 경고 포함)는 테스트 템플릿이 실패로 센다
       t.eq(
         await t.$('[data-testid="set"] [aria-current="page"]').textContent(),
         "상세",
@@ -342,7 +341,7 @@ export default {
         try {
           put("", "kriedombu-ui")
           t.eq(run().status, 0, "한 벌")
-          // 앱의 다른 패키지가 제 kriedombu-ui를 따로 가짐 — 상단바와 화면이 다른 저장소를 봄
+          // 앱의 다른 패키지가 제 kriedombu-ui를 따로 가짐 — 상단 바와 화면이 다른 저장소를 봄
           put("", "admin-shell")
           put("node_modules/admin-shell", "kriedombu-ui")
           const two = run()

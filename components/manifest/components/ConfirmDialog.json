@@ -4,7 +4,7 @@
   "path": "dist/overlay/ConfirmDialog.d.ts",
   "import": "import { ConfirmDialog } from \"kriedombu-ui\"",
   "summary": "되돌릴 수 없거나 크게 바꾸는 일 전에 물을 때 — 삭제 · 취소 · 입금 확인",
-  "avoid": "되살릴 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
+  "avoid": "복원할 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
   "description": "확인 창 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다",
   "jsDocTags": {},
   "layer": "유기체",
@@ -177,13 +177,13 @@
   "stories": [
     {
       "id": "confirm-dialog--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Button, ConfirmDialog } from \"kriedombu-ui\"\n\n<ConfirmDialog\n  trigger={<Button variant=\"danger\">주문 취소</Button>}\n  title=\"주문을 취소하시겠습니까?\"\n  action=\"취소\"\n  tone=\"danger\"\n  onConfirm={cancelOrder}\n/>"
     },
     {
       "id": "confirm-dialog--2",
       "name": "데모 앱 /parts/confirm-dialog",
-      "snippet": "import { Button, ConfirmDialog } from \"kriedombu-ui\"\n\n<ConfirmDialog\n  trigger={<Button variant=\"danger\">주문 취소</Button>}\n  title=\"주문을 취소하시겠습니까?\"\n  notes={[\n    \"한 번 하면 되돌릴 수 없습니다.\",\n    \"그사이 다른 사람이 먼저 할 수 있습니다.\",\n  ]}\n  action=\"주문 취소\"\n  onConfirm={() => setN((x) => x + 1)}\n  onOpenChange={(v) => {\n    if (!v) setCloses((x) => x + 1)\n  }}\n>\n  출고 준비를 시작한 주문입니다.\n</ConfirmDialog>"
+      "snippet": "import { Button, ConfirmDialog } from \"kriedombu-ui\"\n\n<ConfirmDialog\n  trigger={<Button variant=\"danger\">주문 취소</Button>}\n  title=\"주문을 취소하시겠습니까?\"\n  notes={[\n    \"이 작업은 되돌릴 수 없습니다.\",\n    \"그사이 다른 사람이 먼저 할 수 있습니다.\",\n  ]}\n  action=\"주문 취소\"\n  onConfirm={() => setN((x) => x + 1)}\n  onOpenChange={(v) => {\n    if (!v) setCloses((x) => x + 1)\n  }}\n>\n  출고 준비를 시작한 주문입니다.\n</ConfirmDialog>"
     },
     {
       "id": "confirm-dialog--3",

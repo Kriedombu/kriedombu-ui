@@ -1,4 +1,4 @@
-// 49 LinkCard · LinkTiles · 52 StatTiles — 명세 40의 시험 줄과 유즈케이스
+// 49 LinkCard · LinkTiles · 52 StatTiles — 명세 40의 테스트 줄과 유즈케이스
 import { K, SZ } from "../lib.mjs"
 
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
@@ -23,7 +23,7 @@ const visits = (t) => t.page.evaluate(() => window.history.length)
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 
-/** 카드 안 조각의 자리(카드 바깥 상자 기준) · 카드 모서리 변수 */
+/** 카드 안 조각의 자리(카드 바깥 상자 기준) · 카드 radius 변수 */
 const geo = (t, s) =>
   t.$(s).evaluate((c) => {
     const R = (e) => e?.getBoundingClientRect()
@@ -66,7 +66,7 @@ const geo = (t, s) =>
 const linkCard = {
   slug: "link-card",
   tests: {
-    "UC-49-01 상자 어디를 눌러도 한 번 이동 · 안에 다른 초점 자리 0": async (
+    "UC-49-01 상자 어디를 눌러도 한 번 이동 · 안에 다른 포커스 자리 0": async (
       t
     ) => {
       await t.open()
@@ -77,7 +77,7 @@ const linkCard = {
             (e) => e.querySelectorAll("a, button, input, [tabindex]").length
           ),
         0,
-        "안쪽 초점 자리"
+        "안쪽 포커스 자리"
       )
       const len = await visits(t)
       await t
@@ -227,7 +227,7 @@ const linkCard = {
         )
         t.ok(/할 일/.test(await t.aria("@todo")), "할 일 글")
       },
-    "UC-49-08 · 12 잘린 타일 이름에만 풍선(올림 · 초점 · Esc) · 폭이 바뀌면 다시 잼":
+    "UC-49-08 · 12 잘린 타일 이름에만 툴팁(올림 · 포커스 · Esc) · 너비가 바뀌면 다시 잼":
       async (t) => {
         await t.open()
         const tip = t.page.getByRole("tooltip")
@@ -258,7 +258,7 @@ const linkCard = {
         await t.$("@tiles-760-3").focus()
         await tab(t)
         await t.wait(400)
-        t.eq(await tip.count(), 0, "늘리면 풍선 없음")
+        t.eq(await tip.count(), 0, "늘리면 툴팁 없음")
       },
     "UC-49-09 타일 4열 → 부모 760 이상 8열 · 사이 8": async (t) => {
       await t.open()
@@ -304,7 +304,7 @@ const linkCard = {
             window.__kuiGo++
         })
       })
-      // 처리 중 보장: 첫 누름이 견본의 isPending을 켜고 풀지 않는다(link-card.tsx 감싼 div onClick — 타이머 없는 걸쇠)
+      // 처리 중 보장: 첫 누름이 데모의 isPending을 켜고 풀지 않는다(link-card.tsx 감싼 div onClick — 타이머 없는 걸쇠)
       await t.$("@pend").click()
       await t.$("@pend").click({ force: true, noWaitAfter: true })
       await t.$("@pend").click({ force: true, noWaitAfter: true })
@@ -314,26 +314,26 @@ const linkCard = {
       t.eq(await visits(t), len + 1, "이동 한 번")
       t.eq(await t.css("@pend", "opacity"), "1", "흐림 없음")
     },
-    "UC-49-13 움직임 줄이기 — 선 색이 바로": reduced(async (t) => {
+    "UC-49-13 동작 줄이기 — 선 색이 바로": reduced(async (t) => {
       await t.open()
       t.ok(
         parseFloat(await t.css("@orders", "transition-duration")) < 0.02,
         "전환 0"
       )
     }),
-    "UC-49-13 강제 색 — 둘레 선 · 초점 고리": forced(async (t) => {
+    "UC-49-13 강제 색상 — 둘레 선 · 포커스 링": forced(async (t) => {
       await t.open()
       t.eq(await t.css("@orders", "border-top-style"), "solid", "선")
       await t.$("@orders").focus()
       t.eq(await t.css("@orders", "outline-style"), "solid", "고리")
     }),
     "UC-49-14 자바스크립트 없이 — 진짜 링크로 이동": noJs(async (t) => {
-      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/link-card`)
       await t.page.locator('[data-testid="tax"]').click()
       await t.page.waitForURL(/#to-tax$/)
     }),
-    "UC-49-20 그림 자리 세로 — 그림이 선 안쪽 위 · 양옆 끝까지(위 두 모서리 = 모서리 − 1 · 그림 모서리 0) · 그림 ↔ 글 --k · 위 글은 제목 위 --x · muted(D9)":
+    "UC-49-20 그림 자리 세로 — 그림이 선 안쪽 위 · 양옆 끝까지(위 두 radius = radius − 1 · 그림 radius 0) · 그림 ↔ 글 --k · 위 글은 제목 위 --x · muted(D9)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -344,9 +344,9 @@ const linkCard = {
               [1, 1, 1],
               `${d} ${id} 그림이 선 안쪽 끝까지`
             )
-            t.eq(g.mediaRadius, `${g.r - 1}px`, `${d} ${id} 위 모서리`)
-            t.eq(g.mediaBottomRadius, "0px", `${d} ${id} 아래 모서리`)
-            t.eq(g.photoRadius, "0px", `${d} ${id} 그림 모서리`)
+            t.eq(g.mediaRadius, `${g.r - 1}px`, `${d} ${id} 위 radius`)
+            t.eq(g.mediaBottomRadius, "0px", `${d} ${id} 아래 radius`)
+            t.eq(g.photoRadius, "0px", `${d} ${id} 그림 radius`)
             t.near(
               g.body.top - (g.media.top + g.media.h),
               K[d],
@@ -372,7 +372,7 @@ const linkCard = {
           }
         }
       },
-    "UC-49-21 가로 — 그림 칸 96 · 안쪽 여백 안 왼쪽 위 · 글은 그림 오른쪽 --k · 긴 글도 카드 폭 안(D9)":
+    "UC-49-21 가로 — 그림 칸 96 · 안쪽 여백 안 왼쪽 위 · 글은 그림 오른쪽 --k · 긴 글도 카드 너비 안(D9)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -394,7 +394,7 @@ const linkCard = {
           t.eq(await t.overflow(), 0, `${d} 넘침`)
         }
       },
-    "UC-49-22 그림 자리 카드도 링크 하나 — 안 초점 자리 0 · 그림은 숨김 · 이름 = 위 글 + 제목 + 보조 글 · 그림을 눌러도 한 번 이동(D9)":
+    "UC-49-22 그림 자리 카드도 링크 하나 — 안 포커스 자리 0 · 그림은 숨김 · 이름 = 위 글 + 제목 + 보조 글 · 그림을 눌러도 한 번 이동(D9)":
       async (t) => {
         await t.open()
         for (const id of ["m-book", "h-book"]) {
@@ -405,7 +405,7 @@ const linkCard = {
                 (e) => e.querySelectorAll("a, button, input, [tabindex]").length
               ),
             0,
-            `${id} 안쪽 초점 자리`
+            `${id} 안쪽 포커스 자리`
           )
           t.eq(
             await t
@@ -553,7 +553,7 @@ const statTiles = {
           e.getBoundingClientRect().toJSON(),
           e.parentElement.getBoundingClientRect().toJSON(),
         ])
-      t.near(a.width, li.width, 0.5, "칸 전체 폭")
+      t.near(a.width, li.width, 0.5, "칸 전체 너비")
       t.near(a.height, li.height, 0.5, "칸 전체 높이")
       await tab(t)
       t.eq(
@@ -660,7 +660,9 @@ const statTiles = {
       t.eq(await t.$("@mixed").locator("ul").count(), 1, "한 판")
       t.eq(await t.$("@mixed").locator("li").count(), 2, "두 칸")
     },
-    "UC-52-11 읽는 꼴 — 흰 판 · 최소 240 · 사이 16 · 초점 없음": async (t) => {
+    "UC-52-11 읽는 꼴 — 흰 판 · 최소 240 · 사이 16 · 포커스 없음": async (
+      t
+    ) => {
       await t.open()
       const p = t.$("@read").locator('[data-slot="stat-tile"]').first()
       t.eq(
@@ -685,7 +687,7 @@ const statTiles = {
       t.eq(
         await t.$("@read").locator("a, [tabindex]").count(),
         0,
-        "초점 자리 없음"
+        "포커스 자리 없음"
       )
     },
     "UC-52-12 이름 배지에 글 · 아이콘 없음 · 무채 배지 바탕 lite": async (
@@ -707,8 +709,8 @@ const statTiles = {
         "lite"
       )
     },
-    // 칸 나눔선은 구분선(CanvasText · W2 D2 52) — 점검 표가 이 이름을 가리킨다
-    "UC-52-14 강제 색 — 칸 나눔선이 보임": forced(async (t) => {
+    // 칸 구분선은 구분선(CanvasText · W2 D2 52) — 점검 표가 이 이름을 가리킨다
+    "UC-52-14 강제 색상 — 칸 구분선이 보임": forced(async (t) => {
       await t.open()
       const lines = await dividers(t, "@seven-1200")
       t.ok(lines.v.length === 5 && lines.h.length === 3, "선 수")
@@ -762,7 +764,7 @@ const statTiles = {
           }
         }
       },
-    // 글 값(결정 161 · 빈틈 G8) — 판정 G8-1 · 2 · 5: 숫자 줄 안 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자는 숫자에만
+    // 글 값(결정 161 · 누락 기능 G8) — 판정 G8-1 · 2 · 5: 숫자 줄 안 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자는 숫자에만
     "G8-1 · 2 · 5 글 값 칸 — 숫자 셋 + 등급 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자 끔 · 세 밀도":
       async (t) => {
         for (const [d, i] of DENS) {

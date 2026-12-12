@@ -45,9 +45,9 @@ export function ErrorFill({
   variant?: "page" | "block"
   level?: 1 | 2 | 3 | 4
   code?: number
-  /** 보조 단추(왼쪽) — 주 동작 다시 시도는 오른쪽(규칙 12 · 05 10-10) */
+  /** 보조 버튼(왼쪽) — 주요 액션 다시 시도는 오른쪽(규칙 12 · 05 10-10) */
   secondary?: ReactNode
-  /** 들어오면 제목에 초점(안내 한 장 — 05 정한 것 34) */
+  /** 들어오면 제목에 포커스(안내 한 장 — 05 정한 것 34) */
   focusTitle?: boolean
 }) {
   const refresh = useRefresh()

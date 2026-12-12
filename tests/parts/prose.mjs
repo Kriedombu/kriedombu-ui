@@ -1,4 +1,4 @@
-// 118 Prose — 명세 60의 시험 줄 · UC-118 · 05 60-7 · 60-14
+// 118 Prose — 명세 60의 테스트 줄 · UC-118 · 05 60-7 · 60-14
 import { axe } from "../axe.mjs"
 
 const tab = (t, shift = "") =>
@@ -7,7 +7,7 @@ const tab = (t, shift = "") =>
 export default {
   slug: "prose",
   tests: {
-    "1280 — 최대 폭 640 · 글 --b · 제목 --t(위 0 · 아래 12) · 소제목 600 위 24 아래 8 · 문단 아래 12 · 번호 20 · 줄 사이 4":
+    "1280 — 최대 너비 640 · 글 --b · 제목 --t(위 0 · 아래 12) · 소제목 600 위 24 아래 8 · 문단 아래 12 · 번호 20 · 줄 사이 4":
       async (t) => {
         await t.open()
         t.eq((await t.rect("@prose")).w, 640, "640")
@@ -34,17 +34,17 @@ export default {
           "번호"
         )
       },
-    "밀도 — 글 14 · 16 · 16 · 폭 640 그대로": async (t) => {
+    "밀도 — 글 14 · 16 · 16 · 너비 640 그대로": async (t) => {
       for (const [d, fs] of [
         ["regular", "16px"],
         ["roomy", "16px"],
       ]) {
         await t.open({ density: d })
         t.eq(await t.css("@p", "font-size"), fs, d)
-        t.eq((await t.rect("@prose")).w, 640, `${d} 폭`)
+        t.eq((await t.rect("@prose")).w, 640, `${d} 너비`)
       }
     },
-    "링크 — --link + 밑줄 띄움 2 · 굵기 400(600 아님) · 글 링크 부품도 같게 · 초점 바깥 2px":
+    "링크 — --link + 밑줄 띄움 2 · 굵기 400(600 아님) · 글 링크 컴포넌트도 같게 · 포커스 바깥 2px":
       async (t) => {
         await t.open()
         for (const id of ["@a", "@tl"]) {

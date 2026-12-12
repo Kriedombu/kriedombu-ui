@@ -14,11 +14,11 @@ export type ChoiceOption = {
 
 export type ChoiceFieldProps = DomProps &
   FieldCommonProps & {
-    /** 이름표를 감춘다 — 이름은 남는다 */
+    /** 라벨을 감춘다 — 이름은 남는다 */
     isLabelHidden?: boolean
   }
 
-/** 부품마다의 속성에서 칸의 공통을 떼어 낸다 */
+/** 컴포넌트마다의 속성에서 칸의 공통을 떼어 낸다 */
 export function splitField(props: ChoiceFieldProps) {
   const {
     label,
@@ -69,7 +69,7 @@ export function splitField(props: ChoiceFieldProps) {
     isDisabled,
     isReadOnly,
     isPending,
-    /** 글쇠와 누름을 막는 것 — 읽기 전용이거나 저장 중 */
+    /** 키와 누름을 막는 것 — 읽기 전용이거나 저장 중 */
     isLocked: Boolean(isReadOnly || isPending),
     isRequired,
     name,

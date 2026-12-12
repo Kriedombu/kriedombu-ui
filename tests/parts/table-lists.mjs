@@ -1,4 +1,4 @@
-// 42 List · 44 DetailList · 45 TotalsList · 46 Timeline — 명세 30의 시험 줄 · UC-42 · 44 · 45 · 46
+// 42 List · 44 DetailList · 45 TotalsList · 46 Timeline — 명세 30의 테스트 줄 · UC-42 · 44 · 45 · 46
 import { K } from "../lib.mjs"
 const css = (t, sel, p) =>
   t.page
@@ -11,7 +11,7 @@ export default [
   {
     slug: "list",
     tests: {
-      "꼴 셋 — plain 위 선 + 줄 아래 선 · card 테두리 + 모서리 · flush 테두리 없음 · 글 크기(UC-42-01)":
+      "꼴 셋 — plain 위 선 + 줄 아래 선 · card 테두리 + radius · flush 테두리 없음 · 글 크기(UC-42-01)":
         async (t) => {
           for (const [d, py, cp] of [
             ["compact", "8px", "12px"],
@@ -145,10 +145,10 @@ export default [
           await t.page.mouse.up()
           await t.page.waitForURL(/o=1/)
         },
-      "키보드 — 링크 줄마다 멈춤 · 초점 2 안쪽 -2 · Enter 이동(UC-42-03)":
+      "키보드 — 링크 줄마다 멈춤 · 포커스 2 안쪽 -2 · Enter 이동(UC-42-03)":
         async (t) => {
           await t.open()
-          // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — 초점과 Enter만 잰다
+          // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — 포커스와 Enter만 잰다
           if (t.engine === "webkit") {
             await t.page
               .locator('[data-testid="card"] a.kui-rows-row')
@@ -297,7 +297,7 @@ export default [
         )
       },
       "자바스크립트 끔 — 서버가 그린 링크로 이동(UC-42-10)": noJs(async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/list`, { waitUntil: "load" })
         await t.page
           .locator('[data-testid="card"] a.kui-rows-row')
@@ -351,7 +351,7 @@ export default [
           "한 줄 lined 선 없음"
         )
       },
-      "이름 끝에서 값까지 lined 12 · boxed 24 이하 · 긴 이름은 40% 이하(UC-44-03 · 명세 시험)":
+      "이름 끝에서 값까지 lined 12 · boxed 24 이하 · 긴 이름은 40% 이하(UC-44-03 · 명세 테스트)":
         async (t) => {
           await t.open()
           const gap = async (id) => {
@@ -381,7 +381,7 @@ export default [
             "boxed 160 이하"
           )
         },
-      "빈 값 「—」 · 0 · 「없음」 · 풀이 · 줄 끝 동작 · 단추는 다음 줄(UC-44-04 · 06)":
+      "빈 값 「—」 · 0 · 「없음」 · 설명 · 줄 끝 동작 · 버튼은 다음 줄(UC-44-04 · 06)":
         async (t) => {
           await t.open()
           for (const id of ["v-null", "v-undef", "v-empty"])
@@ -412,7 +412,7 @@ export default [
           t.eq(
             await css(t, '[data-testid="v-note"] .kui-detail-note', "color"),
             await t.token('[data-testid="v-note"]', "muted"),
-            "풀이 muted"
+            "설명 muted"
           )
           for (const id of ["v-action", "v-action-btn"]) {
             const val = await t.rect(`[data-testid="${id}"] .kui-detail-value`)
@@ -460,15 +460,15 @@ export default [
               )
             })
           const btn = await t.rect('[data-testid="v-button"] .kui-button')
-          t.near(btn.y - text, 8, 0.6, "단추는 다음 줄 사이 8")
+          t.near(btn.y - text, 8, 0.6, "버튼은 다음 줄 사이 8")
           const dt = await t.rect('[data-testid="v-button"] dt')
           const dd = await t.rect('[data-testid="v-button"] .kui-detail-text')
           // 이름 칸과 값 칸은 같은 여백(8) 안에서 첫 줄이 시작한다
           t.near(dt.y + 8, dd.y, 0.6, "이름과 첫 줄이 같은 높이")
         },
-      "줄 끝 글 링크(75)는 이동 — 자바스크립트 없이도 · 초점 고리(UC-44-06)":
+      "줄 끝 글 링크(75)는 이동 — 자바스크립트 없이도 · 포커스 링(UC-44-06)":
         noJs(async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/detail-list`, {
             waitUntil: "load",
           })
@@ -590,7 +590,7 @@ export default [
   {
     slug: "totals-list",
     tests: {
-      "값 오른쪽 끝이 같음 · 고른 폭 · 합계 크기 · 선 위아래 8(UC-45-01 · 07)":
+      "값 오른쪽 끝이 같음 · 고른 너비 · 합계 크기 · 선 위아래 8(UC-45-01 · 07)":
         async (t) => {
           for (const [d, b, s] of [
             ["compact", "14px", "16px"],
@@ -613,7 +613,7 @@ export default [
                 "fontVariantNumeric"
               ),
               "tabular-nums",
-              "고른 폭"
+              "고른 너비"
             )
             t.eq(
               await css(
@@ -691,7 +691,7 @@ export default [
           const alone = await t.rect('[data-testid="alone"] [data-total]')
           t.ok(
             Math.abs(busy.h - 9 - alone.h) <= 0.5, // 선 위 여백 8 + 선 1
-            `도는 표시로 줄이 높아지지 않음 ${busy.h}`
+            `스피너로 줄이 높아지지 않음 ${busy.h}`
           )
           t.eq(
             await t.page
@@ -706,7 +706,7 @@ export default [
   {
     slug: "timeline",
     tests: {
-      "점 8 강조색 · 잇는 선 2 border · 마지막 뒤 선 없음 · 때 --x muted 고른 폭(UC-46-01)":
+      "점 8 강조색 · 잇는 선 2 border · 마지막 뒤 선 없음 · 때 --x muted 고른 너비(UC-46-01)":
         async (t) => {
           for (const [d, k] of Object.entries(K).map(([n, v]) => [
             n,
@@ -766,7 +766,7 @@ export default [
           t.eq(
             await css(t, when, "fontVariantNumeric"),
             "tabular-nums",
-            "고른 폭"
+            "고른 너비"
           )
         },
       "넘긴 차례 그대로 · ol · 점과 선은 읽지 않음 · time dateTime · 되돌아감은 글로(UC-46-02 · 03 · 08)":
@@ -778,7 +778,7 @@ export default [
           const b = await t.page
             .locator('[data-testid="reverse"] .kui-timeline-text')
             .allTextContents()
-          t.eq(b, [...a].reverse(), "부품이 뒤집지 않음")
+          t.eq(b, [...a].reverse(), "컴포넌트가 뒤집지 않음")
           const snap = await t.page
             .locator('[data-testid="dots"]')
             .ariaSnapshot()
@@ -841,7 +841,7 @@ export default [
           t.eq(await t.overflow(), 0, `${w}`)
         }
       },
-      "활동 — 얼굴 = 88 Avatar text 정사각 · 모서리 8 · 바탕 accent-soft · 첫 글자 · 사람 이름 500 · 「누가」 없으면 점 · 빈 이름은 사람 그림(UC-46-06 · 05 30-22 · 05 잇기 둘째 54)":
+      "활동 — 얼굴 = 88 Avatar text 정사각 · radius 8 · 바탕 accent-soft · 첫 글자 · 사람 이름 500 · 「누가」 없으면 점 · 빈 이름은 사람 그림(UC-46-06 · 05 30-22 · 05 잇기 둘째 54)":
         async (t) => {
           const FACE = '[data-testid="activity"] [data-slot="avatar"]'
           for (const [d, size] of [
@@ -873,7 +873,7 @@ export default [
             await t.token('[data-testid="activity"]', "accent-soft-foreground"),
             "글 accent-soft-foreground"
           )
-          t.eq(await css(t, FACE, "borderTopLeftRadius"), "8px", "모서리 8")
+          t.eq(await css(t, FACE, "borderTopLeftRadius"), "8px", "radius 8")
           const faces = await t.page.locator(FACE).allTextContents()
           t.eq(faces.slice(0, 2), ["김", "박"], "빈칸을 뗀 첫 글자")
           t.eq(
@@ -926,7 +926,7 @@ export default [
         )
       },
       "자바스크립트 끔 — 글 · 때가 있음(UC-46-10)": noJs(async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/timeline`, { waitUntil: "load" })
         t.eq(await t.page.locator('[data-testid="dots"] li').count(), 4, "줄")
         t.eq(

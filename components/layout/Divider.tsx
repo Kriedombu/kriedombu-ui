@@ -1,6 +1,6 @@
 "use client"
 
-// 95 Divider — 나눔선(명세 40의 95). HeroUI Separator를 감싼다. 선은 테두리로 그려 강제 색 모드에서도 남는다
+// 95 Divider — 구분선(명세 40의 95). HeroUI Separator를 감싼다. 선은 테두리로 그려 강제 색상 모드에서도 남는다
 import { Separator } from "@heroui/react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -26,7 +26,7 @@ export function Divider({
       <Separator
         orientation={orientation}
         {...own}
-        // 장식 — 역할과 방향을 걷는다(react-aria는 role을 늘 separator로 덮는다)
+        // 장식 — 역할과 방향을 제거한다(react-aria는 role을 늘 separator로 덮는다)
         render={(p) => <div {...p} role="none" aria-orientation={undefined} />}
       />
     )

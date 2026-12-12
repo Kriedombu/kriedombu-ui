@@ -59,7 +59,7 @@
     },
     {
       "id": "status-line--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { StatusLine } from \"kriedombu-ui\"\n\n<StatusLine tone=\"danger\">{error ? \"저장하지 못했습니다\" : null}</StatusLine>"
     }
   ]

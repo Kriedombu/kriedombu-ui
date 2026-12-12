@@ -1,5 +1,5 @@
-// 화면1 목록(상품 · 웹)(명세 70 화면1 · 판정 1AB 2A 3B) — 80 → 83(제목 · 건수 · 필터 단추) → 37(걸린 조건) → 94 CardGrid의 50 → 41. 정렬은 31
-// 카드는 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(?cards=sm|md|lg — 3B). 필터 자리는 둘이고 앱이 고른다 — 왼쪽(기본 · 부모 760부터 208 + 32, 아래는 36 서랍) · 위쪽(?filter=top — 제목 아래 가로 줄)
+// 화면1 목록(상품 · 웹)(명세 70 화면1 · 판정 1AB 2A 3B) — 80 → 83(제목 · 건수 · 필터 버튼) → 37(걸린 조건) → 94 CardGrid의 50 → 41. 정렬은 31
+// 카드는 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(?cards=sm|md|lg — 3B). 필터 자리는 둘이고 앱이 고른다 — 왼쪽(기본 · 부모 760부터 208 + 32, 아래는 36 드로어) · 위쪽(?filter=top — 제목 아래 가로 줄)
 import type { Metadata } from "next"
 import { CardGrid, ListPage, Skeleton } from "kriedombu-ui"
 
@@ -57,7 +57,7 @@ export default async function ProductsPage({
     )
   }
   const filterAt = one(sp.filter) === "top" ? "top" : "left"
-  // 뼈대(폭 · 필터 칸 · 위아래 여백)는 목록 틀 ListPage — 본문 안에서 건수 · 알림과 함께 그린다
+  // 뼈대(너비 · 필터 칸 · 위아래 여백)는 목록 템플릿 ListPage — 본문 안에서 건수 · 알림과 함께 그린다
   return (
     <ProductsList
       data={r.data}

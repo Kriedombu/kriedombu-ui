@@ -100,7 +100,7 @@
       "defaultValue": {
         "value": "plain"
       },
-      "description": "오른쪽에 보일 값 글"
+      "description": "오른쪽에 보일 값 텍스트"
     },
     "isDisabled": {
       "required": false,
@@ -150,7 +150,7 @@
   "stories": [
     {
       "id": "slider--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Slider } from \"kriedombu-ui\"\n\n<Slider label=\"도수\" minValue={0} maxValue={20} step={0.5} value={abv} onChange={setAbv} />"
     },
     {

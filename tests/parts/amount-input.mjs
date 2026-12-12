@@ -1,4 +1,4 @@
-// 15 AmountInput — 명세 15의 시험 줄과 유즈케이스 UC-15
+// 15 AmountInput — 명세 15의 테스트 줄과 유즈케이스 UC-15
 import {
   beforeHydration,
   checkStates,
@@ -12,7 +12,7 @@ import {
 const INT = "숫자만 입력해 주십시오. 소수점과 글자는 쓸 수 없습니다."
 const DEC = "숫자만 입력해 주십시오. 소수 2째 자리까지 쓸 수 있습니다."
 const NEG = "0 이상의 숫자를 입력해 주십시오."
-/** 견본 앱의 규칙(100원 이상) — 앱이 errorMessage로 넘긴 글(W2 D2 15) */
+/** 데모 앱의 규칙(100원 이상) — 앱이 errorMessage로 넘긴 글(W2 D2 15) */
 const APP = "공급 단가는 100원 이상이어야 합니다."
 const err = (t, id) =>
   t.page
@@ -45,7 +45,7 @@ export default {
         t.eq(await t.css(inner, "text-align"), "end", "오른쪽")
         t.ok(
           (await t.css(inner, "font-variant-numeric")).includes("tabular-nums"),
-          "같은 폭"
+          "같은 너비"
         )
         const unit = '[data-testid="price"] .kui-affix'
         t.eq(
@@ -67,9 +67,9 @@ export default {
           "단위 여백"
         )
         t.eq(await described(el), "원 / 100 이상 정수", "설명에 단위")
-        // 다시 초점이 와도 쉼표를 떼지 않는다(대런)
+        // 다시 포커스가 와도 쉼표를 떼지 않는다(대런)
         await el.focus()
-        t.eq(await el.inputValue(), "1,284,500", "다시 초점")
+        t.eq(await el.inputValue(), "1,284,500", "다시 포커스")
       },
     "UC-15-02 「12a3」 「100.5」 「1e5」 「12원」 「-5」 — 글이 남고 NaN · 오류 글":
       async (t) => {
@@ -96,7 +96,7 @@ export default {
         await el.blur()
         t.eq(await err(t, "price"), [APP], "앱의 오류")
         await el.fill("1a")
-        t.eq(await err(t, "price"), [INT], "부품의 글이 앞섬")
+        t.eq(await err(t, "price"), [INT], "컴포넌트의 글이 앞섬")
       },
     "UC-15-03 빈 값 null · 빈칸만 null · 0은 0 · 쉼표와 빈칸이 섞인 붙여 넣기":
       async (t) => {
@@ -112,11 +112,11 @@ export default {
           await el.blur()
           t.eq(await t.$("@price-out").textContent(), out, `「${v}」 값`)
           t.eq(await el.inputValue(), shown, `「${v}」 글`)
-          // 0은 견본 앱의 규칙(100원 이상)에 걸림 — 부품의 오류는 없다
+          // 0은 데모 앱의 규칙(100원 이상)에 걸림 — 컴포넌트의 오류는 없다
           t.eq(
             await err(t, "price"),
             v === "0" ? [APP] : [],
-            `「${v}」 부품 오류 없음`
+            `「${v}」 컴포넌트 오류 없음`
           )
         }
       },
@@ -196,7 +196,7 @@ export default {
         "spinbutton 없음"
       )
     },
-    "UC-15-07 오류가 떠도 「저장」 첫 누름이 나가고 초점이 이 칸으로 · 맞는 값은 쉼표 없는 수":
+    "UC-15-07 오류가 떠도 「저장」 첫 누름이 나가고 포커스가 이 칸으로 · 맞는 값은 쉼표 없는 수":
       async (t) => {
         await t.open()
         const el = control(t, "price")
@@ -205,7 +205,7 @@ export default {
         await t.$("@save").click()
         await t.wait(80)
         t.eq(await t.$("@sent").textContent(), "막음", "제출 사건 1회")
-        t.ok(await el.evaluate((x) => x === document.activeElement), "초점")
+        t.ok(await el.evaluate((x) => x === document.activeElement), "포커스")
         await el.fill("5000")
         await t.$("@save").click()
         await t.wait(80)
@@ -232,7 +232,7 @@ export default {
         t.eq(await p.inputValue(), "", "null이면 비움")
         t.eq(await err(t, "price"), [], "오류 풀림")
       },
-    "UC-15-09 초점 안에서 생긴 「수가 아님」은 한 번 읽음 · 이름에 별표 없음":
+    "UC-15-09 포커스 안에서 생긴 「수가 아님」은 한 번 읽음 · 이름에 별표 없음":
       async (t) => {
         // 읽기는 SETTLE 150(setTimeout) 뒤 — 쥔 시계로
         await t.openHeld()
@@ -267,7 +267,7 @@ export default {
       await el.blur()
       t.eq(await el.inputValue(), "1284500", "groupOnBlur=false")
     },
-    "앞자리 0 — 떠나면 지워 「1」로 보임(쉼표 칸 · 쉼표 없는 칸) · 견본 설명(W2 D2 15)":
+    "앞자리 0 — 떠나면 지워 「1」로 보임(쉼표 칸 · 쉼표 없는 칸) · 데모 설명(W2 D2 15)":
       async (t) => {
         await t.open()
         const note = await t.$('[data-demo="basic"]').innerText()
@@ -275,7 +275,7 @@ export default {
           /공급 단가는 100원 이상/.test(note) &&
             /치는 동안에는 친 글을 바꾸지 않음/.test(note) &&
             /커서가 글 끝으로 튐/.test(note),
-          "견본 설명"
+          "데모 설명"
         )
         t.ok(!/앱의 오류입니다/.test(note), "옛 설명 없음")
         for (const [id, typed, left, e] of [
@@ -293,7 +293,7 @@ export default {
           t.eq(await err(t, id), e, `${id} ${typed} 떠난 뒤 오류`)
         }
       },
-    "견본 앱의 규칙 — 100원 미만은 떠날 때 · 저장할 때 알림 · 치는 동안 안 뜸 · 100 이상으로 고치면 바로 거둠(W2 D2 15)":
+    "데모 앱의 규칙 — 100원 미만은 떠날 때 · 저장할 때 알림 · 치는 동안 안 뜸 · 100 이상으로 고치면 바로 거둠(W2 D2 15)":
       async (t) => {
         await t.open()
         const el = control(t, "price")
@@ -318,7 +318,7 @@ export default {
         await t.$("@save").click()
         await t.wait(80)
         t.eq(await err(t, "price"), [APP], "저장할 때 알림")
-        t.ok(await el.evaluate((x) => x === document.activeElement), "초점")
+        t.ok(await el.evaluate((x) => x === document.activeElement), "포커스")
         t.ok(/막음$/.test(await t.$("@sent").textContent()), "보내지 않음")
         await el.fill("100")
         await t.$("@save").click()
@@ -327,7 +327,7 @@ export default {
         await t.$("@reset").click()
         t.eq(await err(t, "price"), [], "초기화")
       },
-    "UC-15-11 붙기 전에 친 글이 남고 onChange 한 번": async (t) => {
+    "UC-15-11 하이드레이션 전에 친 글이 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "amount-input", async () => {
         await control(t, "early").click()
         await t.type("3000")
@@ -350,7 +350,7 @@ export default {
           t.eq(await el.inputValue(), "ㅁ", "조합")
           await cdp.send("Input.insertText", { text: "ㅁ" })
         } else await el.fill("ㅁ")
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         t.eq(await el.inputValue(), "ㅁ", "남음")
         t.eq(await err(t, "price"), [INT], "오류")
@@ -364,26 +364,27 @@ export default {
           t.eq(await t.overflow(), 0, `${w} 넘침`)
         }
       },
-    "UC-15-13 열리며 다음 프레임에 초점 · 밀도마다 높이 · 아래 글 맞춤": async (
-      t
-    ) => {
-      await t.open()
-      await t.$("@open").click()
-      await t.wait(150)
-      t.ok(
-        await control(t, "auto").evaluate((x) => x === document.activeElement),
-        "초점"
-      )
-      for (const [d, h] of [
-        ["compact", 32],
-        ["regular", 40],
-        ["roomy", 48],
-      ]) {
-        await t.open({ density: d })
-        t.eq((await t.rect('[data-testid="price"] .kui-box')).h, h, d)
-        const l = await lefts(t, "price")
-        t.eq(l.note, l.text, `${d} 아래 글은 칸의 안쪽`)
-      }
-    },
+    "UC-15-13 열리며 다음 프레임에 포커스 · 밀도마다 높이 · 아래 글 맞춤":
+      async (t) => {
+        await t.open()
+        await t.$("@open").click()
+        await t.wait(150)
+        t.ok(
+          await control(t, "auto").evaluate(
+            (x) => x === document.activeElement
+          ),
+          "포커스"
+        )
+        for (const [d, h] of [
+          ["compact", 32],
+          ["regular", 40],
+          ["roomy", 48],
+        ]) {
+          await t.open({ density: d })
+          t.eq((await t.rect('[data-testid="price"] .kui-box')).h, h, d)
+          const l = await lefts(t, "price")
+          t.eq(l.note, l.text, `${d} 아래 글은 칸의 안쪽`)
+        }
+      },
   },
 }

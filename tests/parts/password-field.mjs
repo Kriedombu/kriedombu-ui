@@ -1,4 +1,4 @@
-// 24 PasswordField — 명세 24의 시험 줄과 유즈케이스 UC-24
+// 24 PasswordField — 명세 24의 테스트 줄과 유즈케이스 UC-24
 import {
   beforeHydration,
   checkStates,
@@ -15,7 +15,7 @@ const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 export default {
   slug: "password-field",
   tests: {
-    "UC-24-01 · 03 누르면 보임 · 이름은 그대로 · 눌림만 바뀜 · 칸 폭과 값 그대로":
+    "UC-24-01 · 03 누르면 보임 · 이름은 그대로 · 눌림만 바뀜 · 칸 너비와 값 그대로":
       async (t) => {
         await t.open()
         const el = control(t, "pw")
@@ -52,13 +52,13 @@ export default {
           "값 · 알림 · 제출"
         )
       },
-    "UC-24-02 키보드 — Tab 두 번 · Enter · Space, 초점이 단추에 남고 폼을 내지 않음":
+    "UC-24-02 키보드 — Tab 두 번 · Enter · Space, 포커스가 버튼에 남고 폼을 내지 않음":
       async (t) => {
         await t.open()
         await control(t, "pw").focus()
         await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
         const b = btn(t, "pw")
-        t.ok(await active(b), "보기 단추")
+        t.ok(await active(b), "보기 버튼")
         t.eq(
           await b.evaluate((x) => getComputedStyle(x).outlineWidth),
           "2px",
@@ -75,7 +75,7 @@ export default {
         ]) {
           await t.page.keyboard.press(k)
           t.eq(await control(t, "pw").getAttribute("type"), type, k)
-          t.ok(await active(b), `${k} 뒤 초점`)
+          t.ok(await active(b), `${k} 뒤 포커스`)
         }
         await b.click()
         t.ok(
@@ -113,17 +113,17 @@ export default {
       })
       t.eq(await t.$("@out").textContent(), "filled-by-manager|1|0", "채운 값")
     },
-    "UC-24-06 로그인 처리 중 비활성(칸 · 단추) · 실패해도 값이 남음": async (
+    "UC-24-06 로그인 처리 중 비활성(칸 · 버튼) · 실패해도 값이 남음": async (
       t
     ) => {
-      // 견본의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.1초 앞 · 1초 뒤가 어긋난다)
+      // 데모의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.1초 앞 · 1초 뒤가 어긋난다)
       await t.openHeld()
       const el = control(t, "login")
       await el.fill("secret12")
       await t.$("@go").click()
       await t.tick(100)
       t.ok(await el.isDisabled(), "칸")
-      t.ok(await btn(t, "login").isDisabled(), "단추")
+      t.ok(await btn(t, "login").isDisabled(), "버튼")
       await t.tick(900)
       await t.page
         .waitForFunction(
@@ -135,7 +135,7 @@ export default {
       t.eq(await el.inputValue(), "secret12", "값")
       t.ok((await t.$("@failed").textContent()).length > 0, "알림")
     },
-    "UC-24-07 상태와 겹침 · 읽기 전용에서도 보기 단추는 눌림 · 비활성이면 비활성":
+    "UC-24-07 상태와 겹침 · 읽기 전용에서도 보기 버튼은 눌림 · 비활성이면 비활성":
       async (t) => {
         await checkStates(t, [
           "plain",
@@ -153,10 +153,10 @@ export default {
           t.eq(await control(t, `s-${n}`).getAttribute("type"), "text", n)
           t.ok(await control(t, `s-${n}`).evaluate((x) => x.readOnly), n)
         }
-        t.ok(await btn(t, "s-disabled").isDisabled(), "비활성 단추")
+        t.ok(await btn(t, "s-disabled").isDisabled(), "비활성 버튼")
         t.ok(await btn(t, "s-disabled-invalid").isDisabled(), "비활성 + 오류")
       },
-    "UC-24-08 긴 비밀번호 · 360 · 320 · 세 밀도 — 단추 24 · 칸 안 · 가리지 않음":
+    "UC-24-08 긴 비밀번호 · 360 · 320 · 세 밀도 — 버튼 24 · 칸 안 · 가리지 않음":
       async (t) => {
         for (const w of [360, 320])
           for (const [d, h] of [
@@ -179,18 +179,18 @@ export default {
             )
             t.ok(
               i.x + i.width <= b.x + 0.5,
-              `${w} ${d} 글자가 단추 밑으로 안 감`
+              `${w} ${d} 글자가 버튼 밑으로 안 감`
             )
           }
       },
-    "UC-24-09 빈 채 냄 — 별표 없이 필수로 읽히고 첫 오류 칸 초점 · 한 번":
+    "UC-24-09 빈 채 냄 — 별표 없이 필수로 읽히고 첫 오류 칸 포커스 · 한 번":
       async (t) => {
         await t.open()
         await spyLive(t, "login")
         await t.$("@go").click()
         await t.wait(400)
         const el = control(t, "login")
-        t.ok(await active(el), "초점")
+        t.ok(await active(el), "포커스")
         t.eq(await el.getAttribute("aria-required"), "true", "필수")
         t.eq(await described(el), "비밀번호를 입력해 주십시오", "오류 글")
         t.eq(await liveLog(t), [], "live 없음")
@@ -202,7 +202,9 @@ export default {
           "별표 없음"
         )
       },
-    "UC-24-10 붙기 전에 친 비밀번호가 남고 onChange 한 번": async (t) => {
+    "UC-24-10 하이드레이션 전에 친 비밀번호가 남고 onChange 한 번": async (
+      t
+    ) => {
       await beforeHydration(t, "password-field", async () => {
         await control(t, "early").click()
         await t.type("pw1234")
@@ -210,7 +212,7 @@ export default {
       t.eq(await t.$("@early-out").textContent(), "pw1234|1", "알림")
       t.eq(await control(t, "early").inputValue(), "pw1234", "값")
     },
-    "UC-24-11 · 05 20-34 밀도와 다크를 바꿔도 보임 · 값이 남음 · 한 폼에 둘이면 이름표를 붙임":
+    "UC-24-11 · 05 20-34 밀도와 다크를 바꿔도 보임 · 값이 남음 · 한 폼에 둘이면 라벨을 붙임":
       async (t) => {
         await t.open()
         await btn(t, "pw").click()
@@ -231,7 +233,7 @@ export default {
           "이름"
         )
       },
-    "강제 색에서 눈 아이콘이 보임": Object.assign(
+    "강제 색상에서 눈 아이콘이 보임": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()

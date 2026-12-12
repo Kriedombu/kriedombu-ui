@@ -48,7 +48,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "보일 값 글(「70만 / 100만원」)"
+      "description": "보일 값 텍스트(「70만 / 100만원」)"
     },
     "tone": {
       "required": false,
@@ -89,7 +89,7 @@
   "stories": [
     {
       "id": "meter--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter label=\"이번 달 주문 한도\" value={70} maxValue={100} valueLabel=\"70만 / 100만원\" />"
     },
     {

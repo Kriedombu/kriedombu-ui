@@ -1,4 +1,4 @@
-// 70 CountBadge — 명세 50의 시험 줄 · UC-70 · UC-라-06
+// 70 CountBadge — 명세 50의 테스트 줄 · UC-70 · UC-라-06
 import { axe } from "../axe.mjs"
 
 const SLOT = '[data-slot="count-badge"]'
@@ -28,12 +28,12 @@ export default [
         ])
           t.eq(await text(t, id), want, id)
       },
-      "줄 안 — 높이 20 · 최소 20 · 12/16 · 둥글게 · 폭이 늘면 알약 · 숫자 폭 고정":
+      "줄 안 — 높이 20 · 최소 20 · 12/16 · 둥글게 · 너비가 늘면 필 · 숫자 너비 고정":
         async (t) => {
           await t.open({ theme: "web" })
           const r = await t.rect(b("in-1"))
           t.eq([r.w, r.h], [20, 20], "한 자리 동그라미")
-          t.ok((await t.rect(b("in-100"))).w > 20, "알약")
+          t.ok((await t.rect(b("in-100"))).w > 20, "필")
           t.eq((await t.rect(b("in-100"))).h, 20, "높이 그대로")
           t.eq(await t.css(b("in-1"), "border-radius"), "10px", "둥글게")
           t.eq(await t.css(b("in-1"), "padding-left"), "4px", "좌우 4")
@@ -73,7 +73,7 @@ export default [
                 `${density} ${n} 위로 6`
               )
               const center = icon.x + icon.w / 2
-              if (n < 10) t.eq(c.w, 16, `${density} ${n} 폭`)
+              if (n < 10) t.eq(c.w, 16, `${density} ${n} 너비`)
               t.near(
                 c.right - (center + 10),
                 6,
@@ -130,7 +130,7 @@ export default [
             "제 id"
           )
         },
-      "바뀌어도 저절로 읽지 않음 · 아이콘 자리와 크기 변화 0 · 숫자 폭 고정":
+      "바뀌어도 저절로 읽지 않음 · 아이콘 자리와 크기 변화 0 · 숫자 너비 고정":
         async (t) => {
           await t.open()
           const s = '[data-testid="live"]'
@@ -147,7 +147,7 @@ export default [
           const w = (await t.rect(b("digit"))).w
           await t.$("@add").click()
           t.eq(await text(t, "live"), ["4"], "4")
-          t.eq((await t.rect(b("digit"))).w, w, "숫자 폭")
+          t.eq((await t.rect(b("digit"))).w, w, "숫자 너비")
           t.eq([await t.rect(s), await t.rect(`${s} svg`)], a, "담은 뒤")
           await t.$("@clear").click()
           t.eq(await text(t, "live"), [], "사라짐")
@@ -175,7 +175,7 @@ export default [
         )
         await t.page.mouse.up()
       },
-      "머리글 320 — 옆 단추의 누르는 자리를 덮지 않음 · 배지를 눌러도 제 단추 · 넘침 0":
+      "헤더 320 — 옆 버튼의 누르는 자리를 덮지 않음 · 배지를 눌러도 제 버튼 · 넘침 0":
         async (t) => {
           for (const w of [320, 360]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -186,10 +186,10 @@ export default [
             t.ok(c.right <= f.x + 0.6, `${w} ${c.right} ≤ ${f.x}`)
             const own = await t.rect(b("h-filter"))
             await t.page.mouse.click(own.x + own.w / 2, own.y + own.h / 2)
-            t.eq(await t.$("@pressed").textContent(), "1", `${w} 제 단추`)
+            t.eq(await t.$("@pressed").textContent(), "1", `${w} 제 버튼`)
           }
         },
-      "겹친 배지 — 바탕색 2px 고리(크기 그대로) · 줄 안은 고리 없음 · 견본 찜 · 필터 단추는 ghost(W2 D2 70)":
+      "겹친 배지 — 배경색 2px 고리(크기 그대로) · 줄 안은 고리 없음 · 데모 찜 · 필터 버튼은 ghost(W2 D2 70)":
         async (t) => {
           for (const mode of ["light", "dark"]) {
             await t.open({ theme: "web", mode })
@@ -221,7 +221,7 @@ export default [
             t.eq(await axe(t.page), "", `${theme} ${mode}`)
           }
       },
-      "강제 색 — 숫자와 테두리가 보임": Object.assign(
+      "강제 색상 — 숫자와 테두리가 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()

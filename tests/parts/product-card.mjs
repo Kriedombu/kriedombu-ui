@@ -1,4 +1,4 @@
-// 50 ProductCard — 명세 40의 시험 줄과 유즈케이스
+// 50 ProductCard — 명세 40의 테스트 줄과 유즈케이스
 import { RADIUS } from "../../components/tokens/source.mjs"
 import { K, SZ } from "../lib.mjs"
 
@@ -34,7 +34,9 @@ export default [
           await t.$(card).locator("h3").click()
           await t.page.waitForFunction(() => location.hash === "#p-box")
         },
-      "UC-50-02 값 글과 수량 칸을 눌러도 이동 0 · 수량만 바뀜": async (t) => {
+      "UC-50-02 값 텍스트와 수량 칸을 눌러도 이동 0 · 수량만 바뀜": async (
+        t
+      ) => {
         await t.open()
         await t.$("@box").locator('[data-testid="price"]').click()
         await t.$("@box").locator("input").click()
@@ -53,7 +55,7 @@ export default [
           "수량 바뀜"
         )
       },
-      "UC-50-03 폰에서 수량 단추를 눌러도 이동 0 · 올림 표시 없음":
+      "UC-50-03 폰에서 수량 버튼을 눌러도 이동 0 · 올림 표시 없음":
         Object.assign(
           async (t) => {
             await t.page.setViewportSize({ width: 360, height: 800 })
@@ -157,7 +159,7 @@ export default [
             "배지 없으면 설명 없음"
           )
         },
-      "UC-50-07 · 05 40-6 긴 이름 두 줄에서 끝남 · 카드 폭 안 · 잘리면 풍선":
+      "UC-50-07 · 05 40-6 긴 이름 두 줄에서 끝남 · 카드 너비 안 · 잘리면 툴팁":
         async (t) => {
           await t.open()
           for (const s of ["@long", "@en"]) {
@@ -170,7 +172,7 @@ export default [
             t.ok(h <= lh * 2 + 0.5, `${s} 두 줄 ${h}`)
             t.ok(w <= (await t.rect(s)).right + 0.5, `${s} 카드 안`)
           }
-          // 이름 칸은 블록 상자로 제목 폭을 채운다(짧은 이름도 — 85 여러 줄 꼴보다 50의 규칙이 이긴다)
+          // 이름 칸은 블록 상자로 제목 너비를 채운다(짧은 이름도 — 85 여러 줄 꼴보다 50의 규칙이 이긴다)
           for (const s of ["@box", "@broken"]) {
             const [d, w, full] = await t
               .$(s)
@@ -185,7 +187,7 @@ export default [
               })
             // 파이어폭스는 -webkit-box를 flow-root로 적는다
             t.ok(!/inline/.test(d), `${s} 블록 상자 ${d}`)
-            t.near(w, full, 0.5, `${s} 제목 폭을 채움`)
+            t.near(w, full, 0.5, `${s} 제목 너비를 채움`)
           }
           await t.page.waitForFunction(() =>
             document
@@ -196,7 +198,7 @@ export default [
           await t.page.getByRole("tooltip").waitFor()
           t.ok(
             (await t.page.getByRole("tooltip").innerText()).length >= 60,
-            "풍선에 전체"
+            "툴팁에 전체"
           )
         },
       "UC-50-08 같은 줄 카드의 높이 · 값 줄 y가 같음(이름 한 줄 · 두 줄 · 배지 유무 · 수량 유무)":
@@ -234,7 +236,7 @@ export default [
             "링크와 값 구역 사이 4(배지 칸 없음 · W2 판정 2-1)"
           )
         },
-      "W2 D2 50 사진 위 배지는 모두 바탕 있는 티켓(신상품 · 반품 불가도) — 바탕 불투명 · 글 대비 4.5 이상(네 테마) · 여백 · 모서리 = 69 배지":
+      "W2 D2 50 사진 위 배지는 모두 바탕 있는 티켓(신상품 · 반품 불가도) — 바탕 불투명 · 글 대비 4.5 이상(네 테마) · 여백 · radius = 69 배지":
         async (t) => {
           for (const theme of ["web", "admin"])
             for (const mode of ["light", "dark"]) {
@@ -291,7 +293,7 @@ export default [
                 t.eq(
                   [x.pad, x.radius],
                   ref,
-                  `${theme} ${mode} ${x.text} 여백 · 모서리`
+                  `${theme} ${mode} ${x.text} 여백 · radius`
                 )
               }
             }
@@ -378,7 +380,7 @@ export default [
             "빈 배지 칸 없음"
           )
         },
-      "W2 판정 4-3 꼴 둘 — 선 separator · 모서리 --card-r · 바탕 surface · flush 사진 위 끝까지(여백은 글 쪽만) · inset 여백 둘레(사진도 안쪽) · 세 밀도":
+      "W2 판정 4-3 꼴 둘 — 선 separator · radius --card-r · 바탕 surface · flush 사진 위 끝까지(여백은 글 쪽만) · inset 여백 둘레(사진도 안쪽) · 세 밀도":
         async (t) => {
           for (const [d, i] of DENS) {
             await t.open({ density: d })
@@ -431,16 +433,16 @@ export default [
                 }
               })
               const at = `${d} ${s}`
-              // 모서리 토큰은 견본 쪽의 모서리 단계(base · up)를 따른다 — 그 쪽의 --kui-card-r 값이 단계 표의 하나인지도 본다
+              // radius 토큰은 데모 쪽의 radius 단계(base · up)를 따른다 — 그 쪽의 --kui-card-r 값이 단계 표의 하나인지도 본다
               const r = m.r
               t.ok(
                 [RADIUS.base, RADIUS.up].some((x) => x["card-r"][i] === r),
-                `${at} --card-r ${r}이 밀도 ${d}의 모서리 단계 값`
+                `${at} --card-r ${r}이 밀도 ${d}의 radius 단계 값`
               )
               t.eq(m.variant, v, `${at} 꼴`)
               t.eq(m.border, ["1px", m.sep], `${at} 선 separator 1`)
               t.eq(m.bg, m.surface, `${at} 바탕 surface`)
-              t.eq(m.radius, `${r}px`, `${at} 모서리 --card-r`)
+              t.eq(m.radius, `${r}px`, `${at} radius --card-r`)
               if (v === "flush") {
                 t.near(m.photo.top, 1, 0.5, `${at} 사진 위 끝까지(선 안쪽)`)
                 t.near(m.photo.left, 1, 0.5, `${at} 사진 왼쪽 끝까지`)
@@ -448,7 +450,7 @@ export default [
                 t.eq(
                   m.photo.radius,
                   [`${r - 1}px`, `${r - 1}px`, "0px"],
-                  `${at} 사진 위 모서리 = 모서리 − 1 · 아래 없음`
+                  `${at} 사진 위 radius = radius − 1 · 아래 없음`
                 )
               } else {
                 t.near(m.photo.top, 1 + p, 0.5, `${at} 사진 위 여백 --card-p`)
@@ -457,7 +459,7 @@ export default [
                 t.eq(
                   m.photo.radius,
                   Array(3).fill(`${r * 0.75}px`),
-                  `${at} 사진 모서리 89 그대로(--card-r × 0.75)`
+                  `${at} 사진 radius 89 그대로(--card-r × 0.75)`
                 )
               }
               t.near(m.nameLeft, 1 + p, 0.5, `${at} 글 왼쪽 여백 --card-p`)
@@ -483,7 +485,7 @@ export default [
                   color: after.borderTopColor,
                   width: after.borderTopWidth,
                   border,
-                  // 겹친 선이 카드 선 자리 그대로(-1 · 카드 테두리 상자) — 테두리 상자 폭으로 견줌(box-sizing에 따라 width가 다름)
+                  // 겹친 선이 카드 선 자리 그대로(-1 · 카드 테두리 상자) — 테두리 상자 너비로 견줌(box-sizing에 따라 width가 다름)
                   box: ["width", "height"].map(
                     (k) =>
                       parseFloat(after[k]) +
@@ -527,7 +529,7 @@ export default [
             )
           }
         },
-      "W2 판정 4-3 배지 — 두 꼴 모두 사진 안 오른쪽 위 8 · flush는 사진 둥근 모서리 · 카드 선과 겹치지 않음 · 세 밀도 · 모서리 up":
+      "W2 판정 4-3 배지 — 두 꼴 모두 사진 안 오른쪽 위 8 · flush는 사진 둥근 radius · 카드 선과 겹치지 않음 · 세 밀도 · radius up":
         async (t) => {
           for (const [d] of DENS)
             for (const radius of ["base", "up"]) {
@@ -544,7 +546,7 @@ export default [
                     c.querySelector(".kui-product-badges > :not(.kui-sr-only)")
                   )
                   const cr = R(c)
-                  // 배지 오른쪽 위 꼭짓점이 사진 둥근 모서리 원 안(모서리 자리면) — 둥글게 잘린 바깥에 걸리지 않음
+                  // 배지 오른쪽 위 꼭짓점이 사진 둥근 radius 원 안(radius 자리면) — 둥글게 잘린 바깥에 걸리지 않음
                   const dx = pr.right - rad - b.right
                   const dy = pr.top + rad - b.top
                   const inCorner =
@@ -563,7 +565,7 @@ export default [
                 t.near(m.top, 8, 0.5, `${at} 사진 위에서 8`)
                 t.near(m.right, 8, 0.5, `${at} 사진 오른쪽에서 8`)
                 t.ok(m.inside, `${at} 사진 안`)
-                t.ok(m.inCorner, `${at} 사진 둥근 모서리 안`)
+                t.ok(m.inCorner, `${at} 사진 둥근 radius 안`)
                 t.ok(
                   m.fromLine[0] >= 8 - 0.5 && m.fromLine[1] >= 8 - 0.5,
                   `${at} 카드 선에서 8 이상 ${m.fromLine}`
@@ -571,7 +573,7 @@ export default [
               }
             }
         },
-      "UC-50-20 그림 자리(media) — 사진 칸과 같은 자리(flush 선 안쪽 위 끝까지 · 위 두 모서리 = 모서리 − 1) · 위 글은 이름 위 · 설명은 두 줄까지 · 값 · 단추는 링크 밖(D9)":
+      "UC-50-20 그림 자리(media) — 사진 칸과 같은 자리(flush 선 안쪽 위 끝까지 · 위 두 radius = radius − 1) · 위 글은 이름 위 · 설명은 두 줄까지 · 값 · 버튼은 링크 밖(D9)":
         async (t) => {
           for (const [d] of DENS) {
             await t.open({ density: d })
@@ -610,12 +612,12 @@ export default [
                 }
               })
               t.eq(g.media, [1, 1, 1], `${d} ${id} 그림이 선 안쪽 위 끝까지`)
-              t.eq(g.radius, [`${g.r - 1}px`, "0px"], `${d} ${id} 모서리`)
+              t.eq(g.radius, [`${g.r - 1}px`, "0px"], `${d} ${id} radius`)
               t.near(
                 g.square[1],
                 g.square[0],
                 0.5,
-                `${d} ${id} 그림 자리 1:1 틀(격자 기본 photoRatio — D9 판정 · 결정 161 G10-3)`
+                `${d} ${id} 그림 자리 1:1 템플릿(그리드 기본 photoRatio — D9 판정 · 결정 161 G10-3)`
               )
               t.ok(
                 g.inLink && g.descInLink,
@@ -633,7 +635,7 @@ export default [
             }
           }
           await t.$("@m-book").getByRole("button", { name: "예약" }).click()
-          t.eq(await hash(t), "", "단추를 눌러도 이동 0")
+          t.eq(await hash(t), "", "버튼을 눌러도 이동 0")
           t.eq(
             await t
               .$("@m-book")
@@ -716,7 +718,7 @@ export default [
             .$("@h-inset")
             .getByRole("button", { name: "알림 받기" })
             .click()
-          t.eq(await hash(t), "", "가로 꼴 단추를 눌러도 이동 0")
+          t.eq(await hash(t), "", "가로 꼴 버튼을 눌러도 이동 0")
           await t.$("@h-flush").locator("h3").click()
           await t.page.waitForFunction(() => location.hash === "#p-h-flush")
         },
@@ -789,7 +791,7 @@ export default [
             )
           }
           // 배지를 눌러도 상품으로 — 누름을 받지 않아 밑의 것이 받는다. 값 구역은 링크 밖이라 이동 0
-          // force — 누름을 받지 않는 요소라 행동 검사(「누름을 받는가」)를 건너뛰고 그 자리를 누른다
+          // force — 누름을 받지 않는 요소라 액션 검사(「누름을 받는가」)를 건너뛰고 그 자리를 누른다
           await t
             .$("@m-book")
             .locator(".kui-product-badges > :not(.kui-sr-only)")
@@ -797,7 +799,7 @@ export default [
             .click({ force: true })
           t.eq(await hash(t), "", "값 구역 배지를 눌러도 이동 0")
         },
-      "값 자리 = 84 Price — 풀이는 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
+      "값 자리 = 84 Price — 설명은 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
         async (t) => {
           for (const w of [1280, 360]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -813,10 +815,10 @@ export default [
                   p.querySelector(".kui-price-note").getBoundingClientRect(),
                 ])
               t.eq(slot, "price", `${w} ${s} 84`)
-              t.ok(note.top >= value.bottom - 0.5, `${w} ${s} 풀이는 다음 줄`)
+              t.ok(note.top >= value.bottom - 0.5, `${w} ${s} 설명은 다음 줄`)
               ys.push(value.top)
             }
-            // 같은 줄의 넷은 넓은 폭에서(좁은 폭은 두 열이라 줄이 갈림)
+            // 같은 줄의 넷은 넓은 너비에서(좁은 너비는 두 열이라 줄이 갈림)
             if (w === 1280)
               t.ok(
                 Math.max(...ys) - Math.min(...ys) < 0.5,
@@ -905,7 +907,7 @@ export default [
           await t.$("@out").locator("h3").click()
           await t.page.waitForFunction(() => location.hash === "#p-out")
         },
-      "결정 161 G10 그림 비율 — 격자 photoRatio마다 세로 틀 = 비율(사진 · media 모두 · 안 그림이 틀을 채움) · 카드 폭 전체 · 같은 줄 틀 높이 같음 · 격자 밖 카드 ratio · 가로 꼴은 안 그림 비율 그대로 · 부모 328 · 넘침 0":
+      "결정 161 G10 그림 비율 — 그리드 photoRatio마다 세로 템플릿 = 비율(사진 · media 모두 · 안 그림이 템플릿을 채움) · 카드 너비 전체 · 같은 줄 템플릿 높이 같음 · 그리드 밖 카드 ratio · 가로 꼴은 안 그림 비율 그대로 · 부모 328 · 넘침 0":
         async (t) => {
           const Q = {
             "1:1": 1,
@@ -915,7 +917,7 @@ export default [
             "4:3": 4 / 3,
             "16:9": 16 / 9,
           }
-          // 카드의 그림 틀(링크 첫 자식 — 사진 갈래는 89 틀 · media는 그림 자리)과 안 그림
+          // 카드의 그림 템플릿(링크 첫 자식 — 사진 갈래는 89 템플릿 · media는 그림 자리)과 안 그림
           const frameOf = (s) =>
             t.$(s).evaluate((c) => {
               const f = c.querySelector(".kui-product-link > :first-child")
@@ -943,22 +945,22 @@ export default [
                   .locator("ul")
                   .getAttribute("data-photo-ratio"),
                 r,
-                `${w} 격자 ${r} 표시`
+                `${w} 그리드 ${r} 표시`
               )
               const both = []
               for (const kind of ["photo", "media"]) {
                 const g = await frameOf(`@r-${r}-${kind}`)
                 const at = `${w} ${r} ${kind}`
-                t.eq(g.ratio, r, `${at} 카드가 격자 비율을 받음`)
-                t.near(g.h, g.w / q, 1, `${at} 틀 높이 = 폭 ÷ 비율`)
+                t.eq(g.ratio, r, `${at} 카드가 그리드 비율을 받음`)
+                t.near(g.h, g.w / q, 1, `${at} 템플릿 높이 = 너비 ÷ 비율`)
                 t.near(
                   g.w,
                   g.card - 2,
                   0.5,
-                  `${at} 카드 폭 전체(flush 선 안쪽)`
+                  `${at} 카드 너비 전체(flush 선 안쪽)`
                 )
-                t.near(g.iw, g.w, 0.5, `${at} 안 그림이 틀 폭을 채움`)
-                t.near(g.ih, g.h, 0.5, `${at} 안 그림이 틀 높이를 채움`)
+                t.near(g.iw, g.w, 0.5, `${at} 안 그림이 템플릿 너비를 채움`)
+                t.near(g.ih, g.h, 0.5, `${at} 안 그림이 템플릿 높이를 채움`)
                 both.push(g)
               }
               if (both[0].top === both[1].top)
@@ -966,12 +968,12 @@ export default [
                   both[0].h,
                   both[1].h,
                   0.5,
-                  `${w} ${r} 같은 줄 틀 높이 같음`
+                  `${w} ${r} 같은 줄 템플릿 높이 같음`
                 )
             }
             const solo = await frameOf("@r-solo")
-            t.eq(solo.ratio, "3:4", `${w} 격자 밖 카드 ratio`)
-            t.near(solo.h, (solo.w * 4) / 3, 1, `${w} 격자 밖 3:4 틀`)
+            t.eq(solo.ratio, "3:4", `${w} 그리드 밖 카드 ratio`)
+            t.near(solo.h, (solo.w * 4) / 3, 1, `${w} 그리드 밖 3:4 템플릿`)
             // 가로 꼴(G10-6) — 그림 열 96 · media는 안 그림 2:3 그대로
             const h = await t
               .$("@h-inset")
@@ -984,7 +986,7 @@ export default [
             t.near(h[1], 144, 1, `${w} 가로 꼴 안 그림 2:3 그대로`)
             // 부모 328 · 세로로 긴 2:3 · 12자리 값
             const n = await frameOf("@r-328-a")
-            t.near(n.h, n.w * 1.5, 1, `${w} 부모 328 2:3 틀`)
+            t.near(n.h, n.w * 1.5, 1, `${w} 부모 328 2:3 템플릿`)
             const p = await t
               .$("@r-328-a")
               .locator('[data-testid="price"]')

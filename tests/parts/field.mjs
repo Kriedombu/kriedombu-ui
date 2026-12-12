@@ -1,4 +1,4 @@
-// 13 Field · 폼 틀 — 명세 20의 0절 · 13의 시험 줄과 유즈케이스 UC-13
+// 13 Field · 폼 템플릿 — 명세 20의 0절 · 13의 테스트 줄과 유즈케이스 UC-13
 import { ABSENT_MS, K, WAIT_MS, setLook } from "../lib.mjs"
 import {
   axName,
@@ -12,7 +12,7 @@ import {
   spyLive,
 } from "../input-tools.mjs"
 
-/** 견본의 저장 흉내 0.6초(setTimeout)를 쥔 시계로 옮긴 뒤 — 보낸 수 · 성공 수가 want가 될 때까지(React 그리기). 끝내 아니면 읽는 자리에서 빨강 */
+/** 데모의 저장 흉내 0.6초(setTimeout)를 쥔 시계로 옮긴 뒤 — 보낸 수 · 성공 수가 want가 될 때까지(React 그리기). 끝내 아니면 읽는 자리에서 빨강 */
 const outIs = (t, want) =>
   t.page
     .waitForFunction(
@@ -21,7 +21,7 @@ const outIs = (t, want) =>
       { timeout: WAIT_MS }
     )
     .catch(() => {})
-/** 쥔 시계를 옮긴 뒤 — 그 칸 안에 초점이 올 때까지 */
+/** 쥔 시계를 옮긴 뒤 — 그 칸 안에 포커스가 올 때까지 */
 const focusIn = (t, id) =>
   t.page
     .waitForFunction(
@@ -38,7 +38,7 @@ export default [
   {
     slug: "field",
     tests: {
-      "밀도마다 칸 32 · 40 · 48 · 글 · 좌우, 단추와 같은 높이": async (t) => {
+      "밀도마다 칸 32 · 40 · 48 · 글 · 좌우, 버튼과 같은 높이": async (t) => {
         for (const [d, h, fs, px, x] of [
           ["compact", 32, "14px", "8px", "12px"],
           ["regular", 40, "16px", "12px", "14px"],
@@ -53,14 +53,14 @@ export default [
           t.eq(
             await t.css('[data-testid="who"] label', "font-size"),
             x,
-            `${d} 이름표`
+            `${d} 라벨`
           )
           t.eq(
             await t.css('[data-testid="who"] .kui-field-note', "font-size"),
             x,
             `${d} 아래 글`
           )
-          t.eq((await t.rect("@kb-end")).h, h, `${d} 단추`)
+          t.eq((await t.rect("@kb-end")).h, h, `${d} 버튼`)
           t.eq(await t.css("@who", "row-gap"), "8px", `${d} 사이`)
         }
         await t.page.setViewportSize({ width: 360, height: 800 })
@@ -71,7 +71,7 @@ export default [
           "휴대폰에서도 14"
         )
       },
-      "UC-13-01 올림 · 이름표 누름 · 빈 자리 · 초점 고리 · 글자마다 onChange":
+      "UC-13-01 올림 · 라벨 누름 · 빈 자리 · 포커스 링 · 글자마다 onChange":
         async (t) => {
           await t.open({ theme: "web" })
           const box = '[data-testid="who"] .kui-box'
@@ -84,20 +84,20 @@ export default [
           const label = t.$('[data-testid="who"] label')
           const lb = await label.boundingBox()
           const rb = await t.rect("@who")
-          t.ok(lb.width < rb.w / 2, "이름표 폭은 글 길이")
+          t.ok(lb.width < rb.w / 2, "라벨 너비는 글 길이")
           await t.page.mouse.click(rb.right - 4, lb.y + lb.height / 2)
           t.ok(
             !(await control(t, "who").evaluate(
               (el) => el === document.activeElement
             )),
-            "빈 자리를 눌러도 초점 없음"
+            "빈 자리를 눌러도 포커스 없음"
           )
           await label.click()
           t.ok(
             await control(t, "who").evaluate(
               (el) => el === document.activeElement
             ),
-            "이름표를 누르면 초점"
+            "라벨을 누르면 포커스"
           )
           await t.page.evaluate(() => document.activeElement.blur())
           await t.$(box).click()
@@ -126,7 +126,7 @@ export default [
             "값 색"
           )
         },
-      "UC-13-02 접근 이름에 별표 없음 · 필수는 aria-required · 한 폼에 표시 하나":
+      "UC-13-02 접근 가능한 이름에 별표 없음 · 필수는 aria-required · 한 폼에 표시 하나":
         async (t) => {
           await t.open()
           const req = control(t, "req")
@@ -167,7 +167,7 @@ export default [
             "(선택)"
           )
         },
-      "UC-13-03 Tab — 읽기 전용은 가고 비활성은 건너뜀 · 글쇠 안 듦 · Enter는 폼을 한 번":
+      "UC-13-03 Tab — 읽기 전용은 가고 비활성은 건너뜀 · 키 안 듦 · Enter는 폼을 한 번":
         async (t) => {
           await t.open()
           await control(t, "kb-1").focus()
@@ -186,18 +186,18 @@ export default [
             "읽기 전용의 고리"
           )
           await t.type("zzz")
-          t.eq(await control(t, "kb-2").inputValue(), "A", "글쇠 안 듦")
+          t.eq(await control(t, "kb-2").inputValue(), "A", "키 안 듦")
           await t.page.keyboard.press("Tab")
           t.eq(await t.focused(), "kb-end", "비활성을 건너뜀")
         },
-      "UC-13-04 오류 → 주의 → 도움말, 이름표 색은 그대로 · 설명이 함께 바뀜 · 바로 바뀜":
+      "UC-13-04 오류 → 주의 → 도움말, 라벨 색은 그대로 · 설명이 함께 바뀜 · 바로 바뀜":
         async (t) => {
           await t.open({ theme: "web" })
           const el = control(t, "sw")
           const fg = await t.token("@sw", "foreground")
           t.eq(await described(el), "오류 글입니다.", "오류 설명")
           t.eq(await el.getAttribute("aria-invalid"), "true", "aria-invalid")
-          t.eq(await t.css('[data-testid="sw"] label', "color"), fg, "이름표")
+          t.eq(await t.css('[data-testid="sw"] label', "color"), fg, "라벨")
           await t.$("@sw-next").click()
           t.eq(await described(el), "주의 글입니다.", "주의 설명")
           t.eq(await el.getAttribute("aria-invalid"), null, "오류 아님")
@@ -266,41 +266,44 @@ export default [
           t.eq(await el.isDisabled(), dis, `${n} 비활성`)
         }
       },
-      "UC-13-06 첫 오류 칸으로 초점 · 한 번만 읽음(낼 때는 live 아님)": async (
-        t
-      ) => {
-        await t.open()
-        // 앞서 들렀다 떠난 칸(b)의 오류도 낼 때 생긴 것이면 읽지 않는다
-        await control(t, "b").focus()
-        await t.page.keyboard.press("Tab")
-        await spyLive(t, "a")
-        await t.$("@save").click()
-        await t.wait(500)
-        t.eq(
-          await t.page
-            .locator('[data-testid="form"] [data-field-live]')
-            .allTextContents(),
-          ["", "", ""],
-          "다른 칸도 읽지 않음"
-        )
-        t.ok(
-          await control(t, "a").evaluate((el) => el === document.activeElement),
-          "첫 칸"
-        )
-        t.eq(
-          await described(control(t, "a")),
-          "받는 분을 입력해 주십시오",
-          "설명"
-        )
-        t.eq(await liveLog(t), [], "live로 다시 읽지 않음")
-        await control(t, "a").fill("김담당")
-        await t.$("@save").click()
-        await t.wait(200)
-        t.ok(
-          await control(t, "b").evaluate((el) => el === document.activeElement),
-          "다음 오류 칸"
-        )
-      },
+      "UC-13-06 첫 오류 칸으로 포커스 · 한 번만 읽음(낼 때는 live 아님)":
+        async (t) => {
+          await t.open()
+          // 앞서 들렀다 떠난 칸(b)의 오류도 낼 때 생긴 것이면 읽지 않는다
+          await control(t, "b").focus()
+          await t.page.keyboard.press("Tab")
+          await spyLive(t, "a")
+          await t.$("@save").click()
+          await t.wait(500)
+          t.eq(
+            await t.page
+              .locator('[data-testid="form"] [data-field-live]')
+              .allTextContents(),
+            ["", "", ""],
+            "다른 칸도 읽지 않음"
+          )
+          t.ok(
+            await control(t, "a").evaluate(
+              (el) => el === document.activeElement
+            ),
+            "첫 칸"
+          )
+          t.eq(
+            await described(control(t, "a")),
+            "받는 분을 입력해 주십시오",
+            "설명"
+          )
+          t.eq(await liveLog(t), [], "live로 다시 읽지 않음")
+          await control(t, "a").fill("김담당")
+          await t.$("@save").click()
+          await t.wait(200)
+          t.ok(
+            await control(t, "b").evaluate(
+              (el) => el === document.activeElement
+            ),
+            "다음 오류 칸"
+          )
+        },
       "칸을 떠날 때 생긴 오류는 한 번 읽음(05 20-2)": async (t) => {
         // 읽기는 SETTLE 150(setTimeout) 뒤 — 쥔 시계로
         await t.openHeld()
@@ -328,10 +331,10 @@ export default [
           "설명에 링크 글"
         )
         await t.page.keyboard.press("Tab")
-        // 웹킷은 기본으로 링크를 Tab으로 건너뛴다(맥 설정) — 초점은 줄 수 있다
+        // 웹킷은 기본으로 링크를 Tab으로 건너뛴다(맥 설정) — 포커스는 줄 수 있다
         const link = t.$('[data-testid="taken"] a')
         if (t.engine === "webkit") await link.focus()
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         t.eq(await t.focused(), "로그인", "링크")
         t.eq(
@@ -373,7 +376,7 @@ export default [
           t.eq((await t.rect("@phone")).h, before.h, "오류로 바뀌어도 높이")
           t.ok(
             await el.evaluate((x) => x === document.activeElement),
-            "오류 칸 초점"
+            "오류 칸 포커스"
           )
           await el.fill("01000000000")
           await t.$("@phone-go").click()
@@ -425,7 +428,7 @@ export default [
             t.ok(m.lines > 1, `${d} 여러 줄`)
           }
         },
-      "UC-13-12 붙기 전에 친 글이 남고 onChange 한 번": Object.assign(
+      "UC-13-12 하이드레이션 전에 친 글이 남고 onChange 한 번": Object.assign(
         async (t) => {
           await beforeHydration(t, "field", async () => {
             await control(t, "early").click()
@@ -489,34 +492,33 @@ export default [
           "막힌 뒤 글자 자리"
         )
       },
-      "UC-13-14 초점이 있는 채 밀도 · 다크를 바꿔도 값과 초점이 남음": async (
-        t
-      ) => {
-        await t.open()
-        await control(t, "who").click()
-        await t.type("김담당")
-        for (const [d, h] of [
-          ["roomy", 48],
-          ["regular", 40],
-        ]) {
-          await setLook(
-            t.page,
-            { density: d, theme: "dark" },
-            { on: ".kui-scope" }
-          )
-          t.eq((await t.rect('[data-testid="who"] .kui-box')).h, h, d)
-          t.eq(await control(t, "who").inputValue(), "김담당", "값")
-          t.ok(
-            await control(t, "who").evaluate(
-              (el) => el === document.activeElement
-            ),
-            "초점"
-          )
-        }
-      },
-      "강제 색 — 테두리와 초점 고리가 보이고 오류는 × + 글": Object.assign(
+      "UC-13-14 포커스가 있는 채 밀도 · 다크를 바꿔도 값과 포커스가 남음":
         async (t) => {
-          if (t.engine === "webkit") return // 웹킷은 강제 색을 흉내 내지 못한다
+          await t.open()
+          await control(t, "who").click()
+          await t.type("김담당")
+          for (const [d, h] of [
+            ["roomy", 48],
+            ["regular", 40],
+          ]) {
+            await setLook(
+              t.page,
+              { density: d, theme: "dark" },
+              { on: ".kui-scope" }
+            )
+            t.eq((await t.rect('[data-testid="who"] .kui-box')).h, h, d)
+            t.eq(await control(t, "who").inputValue(), "김담당", "값")
+            t.ok(
+              await control(t, "who").evaluate(
+                (el) => el === document.activeElement
+              ),
+              "포커스"
+            )
+          }
+        },
+      "강제 색상 — 테두리와 포커스 링이 보이고 오류는 × + 글": Object.assign(
+        async (t) => {
+          if (t.engine === "webkit") return // 웹킷은 강제 색상을 흉내 내지 못한다
           await t.open()
           const box = '[data-testid="who"] .kui-box'
           t.eq(await t.css(box, "border-top-width"), "1px", "테두리")
@@ -531,7 +533,7 @@ export default [
         },
         { context: { forcedColors: "active" } }
       ),
-      "뿌리에 id · data-slot, 오류의 첫 초점 자리는 입력": async (t) => {
+      "루트에 id · data-slot, 오류의 첫 포커스 자리는 입력": async (t) => {
         await t.open()
         t.eq(await t.$("@who").getAttribute("data-slot"), "field", "slot")
         t.eq(
@@ -539,7 +541,7 @@ export default [
             .locator('[data-testid="who"] [data-focus-target]')
             .evaluate((el) => el.tagName),
           "INPUT",
-          "초점 자리"
+          "포커스 자리"
         )
         t.ok(
           await t.page
@@ -548,9 +550,9 @@ export default [
           "aria-label만 있는 칸의 이름"
         )
       },
-      "W2 판정 5-1 칸 폭 — full 1/1 · half (부모 − --k) ÷ 2 · quarter (부모 − 3 --k) ÷ 4 · 칸 상자도 같은 폭 · 부모 400 아래 1/1 · 세 밀도":
+      "W2 판정 5-1 칸 너비 — full 1/1 · half (부모 − --k) ÷ 2 · quarter (부모 − 3 --k) ÷ 4 · 칸 상자도 같은 너비 · 부모 400 아래 1/1 · 세 밀도":
         async (t) => {
-          // 부모 안쪽 폭 대비 — 틈 --k를 넣고 셈한 비율(20 0-1). 부모가 400 아래면 1/1
+          // 부모 안쪽 너비 대비 — 틈 --k를 넣고 셈한 비율(20 0-1). 부모가 400 아래면 1/1
           const want = (box, k, w) =>
             box < 400
               ? box
@@ -585,7 +587,7 @@ export default [
               )
               const at = `${vw} ${d} ${id}`
               t.near((await t.rect(`@${id}`)).w, want(box, k, w), 0.5, at)
-              // 칸 상자도 뿌리를 따라 줄어든다(이름표 · 아래 글과 같은 폭)
+              // 칸 상자도 루트를 따라 줄어든다(라벨 · 아래 글과 같은 너비)
               const inner = await t
                 .$(`@${id}`)
                 .evaluate(
@@ -599,7 +601,7 @@ export default [
               t.near(inner, want(box, k, w), 0.5, `${at} 칸 상자`)
             }
             t.eq((await t.rect("@w-narrow")).w, 200, `${vw} ${d} 좁은 부모 1/1`)
-            // 문턱 — 부모 399는 1/1 · 400은 비율
+            // 임계값 — 부모 399는 1/1 · 400은 비율
             for (const p of [399, 400]) {
               const half = (await t.rect(`@w-${p}-half`)).w
               const quarter = (await t.rect(`@w-${p}-quarter`)).w
@@ -677,9 +679,9 @@ export default [
               if (i)
                 t.ok(f[row[0]].top > f[rows[i - 1][0]].top, `${at} 다음 줄`)
             }
-            t.near(f["g-h1"].w, (g.w - k) / 2, 0.5, `${d} 1/2 폭`)
-            t.near(f["g-q3"].w, (g.w - 3 * k) / 4, 0.5, `${d} 1/4 폭`)
-            t.near(f["g-full"].w, g.w, 0.5, `${d} 1/1 폭`)
+            t.near(f["g-h1"].w, (g.w - k) / 2, 0.5, `${d} 1/2 너비`)
+            t.near(f["g-q3"].w, (g.w - 3 * k) / 4, 0.5, `${d} 1/4 너비`)
+            t.near(f["g-full"].w, g.w, 0.5, `${d} 1/1 너비`)
             // 묶음 399 — 모두 한 줄씩 1/1
             t.near(m.n, 399, 0.5, `${d} 좁은 묶음 399`)
             for (const id of ["n-h1", "n-h2", "n-q1"])
@@ -695,19 +697,23 @@ export default [
   {
     slug: "form-frame",
     tests: {
-      "결정 198 ③ 자바스크립트 끔 · action 없는 폼 — 눌러도 · Enter도 보내지 않음 · 주소 그대로 · 값 그대로 · 단추는 aria-disabled(모양 그대로)":
+      "결정 198 ③ 자바스크립트 끔 · action 없는 폼 — 눌러도 · Enter도 보내지 않음 · 주소 그대로 · 값 그대로 · 버튼은 aria-disabled(모양 그대로)":
         async (t, { ctx }) => {
-          // 붙기 전(끝내 붙지 않음): 자바스크립트 끔 — 서버 그림의 method="dialog"가 브라우저 기본 제출(지금 주소로 GET)을 막는가
+          // 하이드레이션 전(끝내 붙지 않음): 자바스크립트 끔 — 서버 그림의 method="dialog"가 브라우저 기본 제출(지금 주소로 GET)을 막는가
           const off = await ctx.browser().newContext({
             javaScriptEnabled: false,
             locale: "ko-KR",
           })
           try {
             const page = await off.newPage()
-            // 붙기 전: 자바스크립트 끔 — 끝내 붙지 않는 쪽의 서버 그림 · 브라우저 기본 제출을 잰다
+            // 하이드레이션 전: 자바스크립트 끔 — 끝내 붙지 않는 쪽의 서버 그림 · 브라우저 기본 제출을 잰다
             await page.goto(`${t.base}/parts/form-frame`, { waitUntil: "load" })
             const frame = page.locator('[data-testid="frame"]')
-            t.eq(await frame.getAttribute("method"), "dialog", "붙기 전 method")
+            t.eq(
+              await frame.getAttribute("method"),
+              "dialog",
+              "하이드레이션 전 method"
+            )
             const save = page.locator('[data-testid="save"]')
             t.eq(
               await save.getAttribute("aria-disabled"),
@@ -740,7 +746,7 @@ export default [
           }
         },
       "UC-13-08 성공 — 폼 높이 변화 0 · 값 그대로": async (t) => {
-        // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로(실제 0.9초로 기다리면 부하에서 타이머가 늦어 성공이 아직 없었다)
+        // 데모의 저장 흉내 0.6초(setTimeout) — 쥔 시계로(실제 0.9초로 기다리면 부하에서 타이머가 늦어 성공이 아직 없었다)
         await t.openHeld()
         await control(t, "who").fill("김담당")
         await control(t, "phone").fill("01000000000")
@@ -754,7 +760,7 @@ export default [
         t.eq(await t.$("@out").textContent(), "1|1", "보냄 · 성공")
         t.eq(await control(t, "who").inputValue(), "김담당", "값")
       },
-      "빈 폼 — 첫 오류 칸 초점 · 브라우저 말풍선 없음(noValidate) · 단추는 막지 않음":
+      "빈 폼 — 첫 오류 칸 포커스 · 브라우저 popover 없음(noValidate) · 버튼은 막지 않음":
         async (t) => {
           await t.open()
           t.eq(await t.$("@frame").getAttribute("novalidate"), "", "noValidate")
@@ -768,9 +774,9 @@ export default [
           )
           t.eq(await t.$("@out").textContent(), "0|0", "보내지 않음")
         },
-      "일부만 채운 날짜 — 보내지 않고 그 칸에 초점 · 다 지우면 보냄 · 앞 시도의 칸 오류는 막지 않음":
+      "일부만 채운 날짜 — 보내지 않고 그 칸에 포커스 · 다 지우면 보냄 · 앞 시도의 칸 오류는 막지 않음":
         async (t) => {
-          // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로
+          // 데모의 저장 흉내 0.6초(setTimeout) — 쥔 시계로
           await t.openHeld()
           await control(t, "who").fill("김담당")
           await control(t, "phone").fill("01000000000")
@@ -790,7 +796,7 @@ export default [
             await t
               .$("@wish")
               .evaluate((el) => el.contains(document.activeElement)),
-            "날짜 칸의 초점"
+            "날짜 칸의 포커스"
           )
           t.eq(await t.$("@wish").getAttribute("data-invalid"), "true", "오류")
           await year.click()
@@ -802,7 +808,7 @@ export default [
         },
       "거절 · 오류 · 성공 + 경고 — 늘 있는 live 자리에 알림 · 값 그대로":
         async (t) => {
-          // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로(실제 0.9초로 기다리면 부하에서 타이머가 늦어 알림이 아직 없었다)
+          // 데모의 저장 흉내 0.6초(setTimeout) — 쥔 시계로(실제 0.9초로 기다리면 부하에서 타이머가 늦어 알림이 아직 없었다)
           await t.openHeld()
           const live = t.$('[data-testid="frame"] .kui-form-notice')
           t.eq(await live.getAttribute("aria-live"), "polite", "live")
@@ -834,12 +840,12 @@ export default [
             await control(t, "who").evaluate(
               (el) => el === document.activeElement
             ),
-            "칸 오류의 초점"
+            "칸 오류의 포커스"
           )
         },
       "UC-13-07 저장 중 — 칸은 읽기 전용 · 모양 그대로 · 다시 내도 요청 1회":
         async (t) => {
-          // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로. 다시 낸 Enter 둘이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장 밖으로 나가 요청이 둘이 된다
+          // 데모의 저장 흉내 0.6초(setTimeout) — 쥔 시계로. 다시 낸 Enter 둘이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장 밖으로 나가 요청이 둘이 된다
           await t.openHeld({ theme: "web" })
           await control(t, "who").fill("김담당")
           await control(t, "phone").fill("01000000000")
@@ -861,7 +867,7 @@ export default [
           await outIs(t, "1|1")
           t.eq(await t.$("@out").textContent(), "1|1", "요청 1회")
         },
-      "단추 — 480은 꽉, 481은 글 길이 · 칸 사이 --k": async (t) => {
+      "버튼 — 480은 꽉, 481은 글 길이 · 칸 사이 --k": async (t) => {
         await t.open()
         t.eq((await t.rect("@w-480")).w, 480, "480")
         t.ok((await t.rect("@w-481")).w < 200, "481")

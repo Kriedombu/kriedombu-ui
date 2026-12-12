@@ -1,11 +1,11 @@
-// 조립 비교 실험 준비(액션플랜 D10 ⑥) — 조건마다 ① 그 커밋의 묶음(tgz) ② 그 묶음을 설치한 빈 앱 원본 ③ 빈 앱 확인(lint · build)
+// 컴포지션 비교 실험 준비(액션플랜 D10 ⑥) — 조건마다 ① 그 커밋의 묶음(tgz) ② 그 묶음을 설치한 빈 앱 원본 ③ 빈 앱 확인(lint · build)
 //   node scripts/assembly-trial/prepare.mjs pack <조건>     git archive <커밋> → pnpm install(오프라인 먼저) → pnpm pack → packs/<조건>.tgz
 //   node scripts/assembly-trial/prepare.mjs app <조건>      빈 앱 원본 apps/<조건>/ 쓰기 → pnpm install
 //   node scripts/assembly-trial/prepare.mjs verify <조건>   빈 앱 원본에서 lint · build(원시 종료 코드) → apps/<조건>/.trial/verify.json
 //   node scripts/assembly-trial/prepare.mjs all             빠진 것만 차례로(run.mjs가 처음에 부른다)
 //   node scripts/assembly-trial/prepare.mjs status          조건마다 무엇이 끝났는가
-// 빈 앱 = 웹 보일러플레이트(conditions.mjs BASE — 읽기만)의 도구 설정(tsconfig · eslint 바탕 · prettier · next.config 머리글 · .gitignore ·
-// pnpm-workspace)에서 화면 · 견본 · 프리셋 · 검토 막대 · 목 API · 검사 스크립트를 걷은 「새 앱 첫날」 + 그 조건 README 1-5절의 설치 꼴
+// 빈 앱 = 웹 보일러플레이트(conditions.mjs BASE — 읽기만)의 도구 설정(tsconfig · eslint 바탕 · prettier · next.config 헤더 · .gitignore ·
+// pnpm-workspace)에서 화면 · 데모 · 프리셋 · 검토 막대 · 목 API · 검사 스크립트를 제거한 「새 앱 첫날」 + 그 조건 README 1-5절의 설치 꼴
 // (패키지 · 피어 · postcss · 앱 CSS · 루트 레이아웃) + README가 켜라고 적은 장치(12 린트 · 15 훅 · 16 AGENTS.md — conditions.mjs enable)
 import { execFileSync, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -125,7 +125,7 @@ export function pack(id) {
 
 // ── ② 빈 앱 원본 ──
 /** README 1절의 설치 줄 — `pnpm add kriedombu-ui@… 이름@판 …` · `pnpm add -D …` */
-// h — 번호 절 머리: 옛 README(0.7.0까지)는 「### n. 」 · 새 꼴(결정 196)은 docs/getting-started.md 「## n. 」
+// h — 번호 섹션 제목: 옛 README(0.7.0까지)는 「### n. 」 · 새 꼴(결정 196)은 docs/getting-started.md 「## n. 」
 export function readmeInstall(readme, h = "###") {
   const sec =
     readme
@@ -248,7 +248,7 @@ const nextConfig: NextConfig = {
 
 export default nextConfig
 `
-/** README 12절(조립 린트)의 내보내는 꼴 — 지금 판(HEAD) README에서 읽는다(D10 ⑥ 고침 1: 이름 붙여 내보내는 꼴. 손으로 쓴 우회 없음).
+/** README 12절(컴포지션 린트)의 내보내는 꼴 — 지금 판(HEAD) README에서 읽는다(D10 ⑥ 고침 1: 이름 붙여 내보내는 꼴. 손으로 쓴 우회 없음).
  *  옛 조건(S1-S4)의 README 12는 익명 꼴(`export default [...]` — eslint-config-next 경고 1)이지만 빈 앱은 조건마다 같은 꼴로 둔다
  *  (조건 사이 차이 = 그 판 패키지와 장치 켜기만 — 권고 기록 D10 ⑥) */
 function lintExport() {
@@ -261,7 +261,7 @@ function lintExport() {
     .join("\n")
     .trim()
   if (!tail?.includes("...kuiLint") || !tail.includes("appConfig"))
-    throw new Error("README 12절 린트 토막을 읽지 못했다")
+    throw new Error("README 12절 린트 코드 예를 읽지 못했다")
   return tail.replaceAll("appConfig", "eslintConfig")
 }
 function eslintConfig(lint) {
@@ -290,7 +290,7 @@ const GLOBALS_CSS = `@import "kriedombu-ui/layers.css";
 @import "kriedombu-ui/theme/darren-web.css";
 `
 
-/** 빈 앱 원본의 파일 목록(경로 → 글 · Buffer) — 시험이 바이트를 대조할 수 있게 함수로 */
+/** 빈 앱 원본의 파일 목록(경로 → 글 · Buffer) — 테스트가 바이트를 대조할 수 있게 함수로 */
 export function appFiles(id) {
   const c = byId(id)
   const pkgDir = packDir(id)
@@ -322,7 +322,7 @@ export function appFiles(id) {
       `${id}: 묶음의 claude-settings.json 유무가 조건 표와 다르다`
     )
   if (c.enable.agents !== has("dist/manifest/AGENTS.md"))
-    throw new Error(`${id}: 묶음의 AGENTS.md 견본 유무가 조건 표와 다르다`)
+    throw new Error(`${id}: 묶음의 AGENTS.md 데모 유무가 조건 표와 다르다`)
 
   const basePkg = JSON.parse(fromBase("package.json"))
   const pick = (names) =>
@@ -516,9 +516,7 @@ if (import.meta.main) {
     else if (cmd === "all") all()
     else if (cmd === "status") console.table(status())
     else {
-      console.error(
-        "쓰는 법: prepare.mjs pack|app|verify <조건> · all · status"
-      )
+      console.error("사용법: prepare.mjs pack|app|verify <조건> · all · status")
       process.exitCode = 2
     }
   } catch (e) {

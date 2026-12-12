@@ -1,11 +1,11 @@
 "use client"
 
-// 55 Banner — 홍보 판(block) · 얇은 안내 띠(strip)(명세 40의 55 · 05 40-18 · 결정 161 빈틈 G6)
-// 원본: 대런 웹 components/site/demo-bar.tsx:20-83(띠) · components/home/home-sections.tsx:57-92(배너)
-// block 자료(G6 판정 — docs/빈틈-G-판정.md G6-1 … G6-12): 제목 위 표지 글(글 꼴 · Carbon Card eyebrow · Dawn caption) ·
-//   행동 둘까지(primary + secondary — Polaris CalloutCard · MediaCard · Primer · Dawn) · 판 한 칸의 그림(끝 칸 글 3 : 그림 2 — Polaris MediaCard · Dawn split).
-//   행동과 판 전체 링크(href)는 형으로 함께 못 쓴다 — 판 전체가 <a>면 안에 단추를 둘 수 없다(HTML a 내용 모형 · MDN).
-//   바탕은 부품이 고른다: 행동이 있으면 옅은 판(--sel — 주 단추가 --action이라 같은 바탕에 묻힘 · G6-4), 없으면 --action. 판 밖으로 걸친 그림 · 최소 높이는 두지 않는다(G6-5 · G6-12)
+// 55 Banner — 홍보 판(block) · 얇은 안내 밴드(strip)(명세 40의 55 · 05 40-18 · 결정 161 누락 기능 G6)
+// 원본: 대런 웹 components/site/demo-bar.tsx:20-83(밴드) · components/home/home-sections.tsx:57-92(배너)
+// block 자료(G6 판정 — docs/누락-기능-G-판정.md G6-1 … G6-12): 제목 위 표지 글(글 꼴 · Carbon Card eyebrow · Dawn caption) ·
+//   액션 둘까지(primary + secondary — Polaris CalloutCard · MediaCard · Primer · Dawn) · 판 한 칸의 그림(끝 칸 글 3 : 그림 2 — Polaris MediaCard · Dawn split).
+//   액션과 판 전체 링크(href)는 형으로 함께 못 쓴다 — 판 전체가 <a>면 안에 버튼을 둘 수 없다(HTML a 내용 모형 · MDN).
+//   바탕은 컴포넌트가 고른다: 액션이 있으면 옅은 판(--sel — primary 버튼이 --action이라 같은 바탕에 묻힘 · G6-4), 없으면 --action. 판 밖으로 걸친 그림 · 최소 높이는 두지 않는다(G6-5 · G6-12)
 import { ExternalLink } from "lucide-react"
 import { useId, useRef, type ReactNode } from "react"
 
@@ -56,13 +56,13 @@ export type BannerProps = DomProps &
         actions?: never
       })
     | (BannerBlockBase & {
-        /** 행동 둘까지 — 앞 = 주 단추 · 뒤 = 보조 단추. 있으면 판 바탕이 옅은 판 · href와 함께 못 씀 */
+        /** 액션 둘까지 — 앞 = primary 버튼 · 뒤 = 보조 버튼. 있으면 판 바탕이 옅은 판 · href와 함께 못 씀 */
         actions: readonly [BannerAction, BannerAction?]
         href?: never
       })
     | {
         variant: "strip"
-        /** 넓은 글 — 늘 한 줄, 넘치면 말줄임 + 풍선 */
+        /** 넓은 글 — 늘 한 줄, 넘치면 말줄임 + 툴팁 */
         text: string
         /** 좁은 글(부모 640 이하). 없으면 text */
         shortText?: string
@@ -126,7 +126,7 @@ function Strip({
   )
 }
 
-/** block 행동 줄 — 주 단추가 앞(판정 그림 G6-2 · Polaris CalloutCard · Dawn 단추 1 · 2) · 안내는 숨긴 설명 */
+/** block 액션 바 — primary 버튼이 앞(판정 그림 G6-2 · Polaris CalloutCard · Dawn 버튼 1 · 2) · 안내는 숨긴 설명 */
 function BlockActions({
   actions,
 }: {
@@ -188,7 +188,7 @@ export function Banner(props: BannerProps) {
         )}
         <Heading className="kui-banner-title">{title}</Heading>
         {/* 제목 ↔ 설명 띄움은 판 전체 링크일 때만(링크 이름 「제목 설명」 — 결정 174 A) · 설명 글 첫머리에 둔다.
-            두 블록 사이에 두면 NVDA 열람 모드가 공백만 든 그 줄을 「빈줄」로 읽었다(결정 183 N2 — 원인 가르기 banner 12 · tests/sr-blanks.mjs) */}
+            두 블록 사이에 두면 NVDA 브라우즈 모드가 공백만 든 그 줄을 「빈줄」로 읽었다(결정 183 N2 — 원인 가르기 banner 12 · tests/sr-blanks.mjs) */}
         {description && (
           <div className="kui-banner-text">
             {href && <SrGap />}
@@ -220,7 +220,7 @@ export function Banner(props: BannerProps) {
     "data-media": media ? "end" : undefined,
     className: "kui-banner",
   } as const
-  // 판 칸 폭(640 — G6-6)을 재는 칸. 판 자신은 제 폭을 질의할 수 없어 감싼다(strip의 .kui-strip-box와 같은 꼴)
+  // 판 칸 너비(640 — G6-6)를 재는 칸. 판 자신은 제 너비를 질의할 수 없어 감싼다(strip의 .kui-strip-box와 같은 꼴)
   return (
     <div className="kui-banner-box">
       {href ? (

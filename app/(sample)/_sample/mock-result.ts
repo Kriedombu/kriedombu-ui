@@ -1,4 +1,4 @@
-// 목 결과 → 견본 화면의 결과 모양(lib/screens/types ApiResult) — 서버 조회와 브라우저 명령이 함께 쓴다
+// 목 결과 → 샘플 화면의 결과 모양(lib/screens/types ApiResult) — 서버 조회와 브라우저 명령이 함께 쓴다
 import type { MockResponse } from "@/lib/mock/http"
 import type { ApiResult, Problem } from "@/lib/screens/types"
 

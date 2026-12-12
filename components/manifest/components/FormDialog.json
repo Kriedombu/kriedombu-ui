@@ -160,7 +160,7 @@
   "stories": [
     {
       "id": "form-dialog--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Button, Field, FormDialog } from \"kriedombu-ui\"\n\n<FormDialog trigger={<Button variant=\"outline\">담당자 수정</Button>} title=\"담당자 정보\" onSubmit={save}>\n  <Field label=\"이름\" name=\"name\" />\n</FormDialog>"
     },
     {

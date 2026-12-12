@@ -49,7 +49,7 @@ export default function SliderDemo() {
             step={5}
             defaultValue={147}
           />
-          <Slider data-testid="aria" aria-label="이름표 없는 막대" />
+          <Slider data-testid="aria" aria-label="라벨 없는 막대" />
         </form>
         <TestOut data-testid="v">{v}</TestOut>
         <TestOut data-testid="ends">{ends.join("|")}</TestOut>

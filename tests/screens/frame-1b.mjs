@@ -1,4 +1,4 @@
-// 1B 문서 + 패널 — 명세 70 1B(시험: 끌기 · 글쇠로 같은 결과 · 각 칸이 따로 스크롤 · 강제 색 모드에서 막대가 보임 · 끄는 중 글이 선택되지 않음) · UC-1B-01-13 · 05 40-14
+// 1B 문서 + 패널 — 명세 70 1B(테스트: 끌기 · 키로 같은 결과 · 각 칸이 따로 스크롤 · 강제 색상 모드에서 막대가 보임 · 끄는 중 글이 선택되지 않음) · UC-1B-01-13 · 05 40-14
 import {
   addressCheck,
   begin,
@@ -55,7 +55,7 @@ export default {
             .getByRole("link", { name: "신청서 목록", exact: true })
             .count(),
           1,
-          "뒤로 — 화살표 단추 · 이름은 상위 화면(결정 156)"
+          "뒤로 — 화살표 버튼 · 이름은 상위 화면(결정 156)"
         )
         t.eq(
           await t.page.locator(`${top} [data-slot="prev-next"]`).count(),
@@ -68,7 +68,7 @@ export default {
           "한 줄 말줄임"
         )
       },
-    "UC-1B-02 막대를 왼쪽 끝까지 끔 — 왼쪽 칸 320 아래로 줄지 않음 · 끄는 동안 글 선택 없음 · 놓으면 폭 기억":
+    "UC-1B-02 막대를 왼쪽 끝까지 끔 — 왼쪽 패널 320 아래로 줄지 않음 · 끄는 동안 글 선택 없음 · 놓으면 너비 기억":
       async (t) => {
         await begin(t)
         await t.open()
@@ -99,33 +99,34 @@ export default {
           (await t.page.context().cookies()).some(
             (c) => c.name === "kui-ratio"
           ),
-          "폭 기억(쿠키)"
+          "너비 기억(쿠키)"
         )
       },
-    "UC-1B-03 글쇠 ← → · Home · End — 한 번에 5% · 끝 · 끌기와 같은 결과":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, BAR)
-        await t.$(BAR).focus()
-        await t.page.keyboard.press("ArrowLeft")
-        t.eq(await now(t), 45, "← 5%")
-        await t.page.keyboard.press("ArrowRight")
-        await t.page.keyboard.press("ArrowRight")
-        t.eq(await now(t), 55, "→")
-        await t.page.keyboard.press("Home")
-        t.eq(
-          await now(t),
-          Number(await t.$(BAR).getAttribute("aria-valuemin")),
-          "Home"
-        )
-        await t.page.keyboard.press("End")
-        t.eq(
-          await now(t),
-          Number(await t.$(BAR).getAttribute("aria-valuemax")),
-          "End"
-        )
-      },
+    "UC-1B-03 키 ← → · Home · End — 한 번에 5% · 끝 · 끌기와 같은 결과": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, BAR)
+      await t.$(BAR).focus()
+      await t.page.keyboard.press("ArrowLeft")
+      t.eq(await now(t), 45, "← 5%")
+      await t.page.keyboard.press("ArrowRight")
+      await t.page.keyboard.press("ArrowRight")
+      t.eq(await now(t), 55, "→")
+      await t.page.keyboard.press("Home")
+      t.eq(
+        await now(t),
+        Number(await t.$(BAR).getAttribute("aria-valuemin")),
+        "Home"
+      )
+      await t.page.keyboard.press("End")
+      t.eq(
+        await now(t),
+        Number(await t.$(BAR).getAttribute("aria-valuemax")),
+        "End"
+      )
+    },
     "UC-1B-04 화면 읽기 — separator · vertical · 이름 · valuenow/min/max · aria-controls":
       async (t) => {
         await begin(t)
@@ -143,7 +144,7 @@ export default {
           )
         t.eq(a, [true, true, true, true, true], "속성")
       },
-    "UC-1B-05 끌기 대신 단추 셋 — 같은 결과 · 잡는 자리 24": async (t) => {
+    "UC-1B-05 끌기 대신 버튼 셋 — 같은 결과 · 잡는 자리 24": async (t) => {
       await begin(t)
       await t.open()
       const tools = t.page.locator(
@@ -184,7 +185,7 @@ export default {
         const w = await t.$('[data-testid="write"]').boundingBox()
         t.ok(w.y + w.height <= 900, "글 쓰는 줄 보임")
       },
-    "UC-1B-07 부모 768 → 767 — 767에서 2A(막대 없음 · 아래 고정 이동 단추 없음 — W2 판정 3-1)":
+    "UC-1B-07 부모 768 → 767 — 767에서 2A(막대 없음 · 아래 고정 이동 버튼 없음 — W2 판정 3-1)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -203,10 +204,10 @@ export default {
         t.eq(
           await t.page.locator('[data-slot="split-pane"] nav').count(),
           0,
-          "아래 고정 이동 단추 없음"
+          "아래 고정 이동 버튼 없음"
         )
       },
-    "UC-1B-08 폭을 바꾸고 새로고침 · 다음 항목 — 첫 그림부터 그 폭": async (
+    "UC-1B-08 너비를 바꾸고 새로고침 · 다음 항목 — 첫 렌더부터 그 너비": async (
       t
     ) => {
       await begin(t)
@@ -237,7 +238,7 @@ export default {
         "글 그대로"
       )
     },
-    "2A 점수 — 점수 범위 오류(첫 오류 칸 초점)": async (t) => {
+    "2A 점수 — 점수 범위 오류(첫 오류 칸 포커스)": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, '[data-testid="score-save"]')
@@ -250,7 +251,7 @@ export default {
         () => document.activeElement?.getAttribute("name") === "value"
       )
     },
-    "UC-1B-12 적던 댓글을 두고 120 — 떠날 때 안내": async (t) => {
+    "UC-1B-12 적던 댓글을 두고 120 — 이탈 확인": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, '[data-testid="send"]')
@@ -258,14 +259,14 @@ export default {
       await t.page.locator('[data-slot="prev-next"] a').last().click()
       await t.page.locator('[data-leave="screen"]').first().waitFor()
     },
-    "UC-1B-13 강제 색 · 움직임 줄이기 — 막대가 보임 · 폭 바뀜에 전환 없음":
+    "UC-1B-13 강제 색상 · 동작 줄이기 — 막대가 보임 · 너비 바뀜에 전환 없음":
       async (t, { ctx }) => {
         const fc = await ctx
           .browser()
           .newContext({ forcedColors: "active", reducedMotion: "reduce" })
         const page = await fc.newPage()
         try {
-          // 붙기 전 읽기: 강제 색에서 CSS 값만 읽는다
+          // 하이드레이션 전 읽기: 강제 색상에서 CSS 값만 읽는다
           await page.goto(`${t.base}/screens/admin/review/1`)
           const bc = await page
             .locator(BAR)

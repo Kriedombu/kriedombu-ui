@@ -1,10 +1,10 @@
-// 97 ChartFrame · Bars · Legend — 명세 40의 시험 줄 · 유즈케이스 UC-97 · 05 40-32 · 33
+// 97 ChartFrame · Bars · Legend — 명세 40의 테스트 줄 · 유즈케이스 UC-97 · 05 40-32 · 33
 import { axe } from "../axe.mjs"
 import { easeNums, easeOf, motionMs } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const svg = (id) => q(id, 'svg[role="img"]')
-/** 그려지고 들어오는 움직임(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝날 때까지(t.entered · chart-area-donut과 같은 꼴) */
+/** 그려지고 들어오는 모션(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝날 때까지(t.entered · chart-area-donut과 같은 꼴) */
 const ready = async (t, id) => {
   await t.$(svg(id)).waitFor()
   await t.entered(svg(id))
@@ -23,13 +23,13 @@ const bars = (t, id) =>
 const opacities = async (t, id) => (await bars(t, id)).map((b) => b[0])
 const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()
 /**
- * 막대 i의 자리(화면 기준) — 공용 t.box(상자가 비지 않고 그림 틀 둘 동안 같으며 막대를 감싼 것에 도는 움직임이 없을 때 · 5초 넘으면 빨강).
- * 파이어폭스는 scaleY(0)인 막대(들어오는 움직임의 첫 틀 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(잼 2026-11-29: 시각 0에 멈춘 움직임에서
+ * 막대 i의 자리(화면 기준) — 공용 t.box(상자가 비지 않고 그림 템플릿 둘 동안 같으며 막대를 감싼 것에 도는 모션이 없을 때 · 5초 넘으면 빨강).
+ * 파이어폭스는 scaleY(0)인 막대(들어오는 모션의 첫 템플릿 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(잼 2026-11-29: 시각 0에 멈춘 모션에서
  * {x:56,y:149,0×0} · 크로뮴 · 웹킷은 제 x에 높이 0). 그 자리를 누르면 칸 밖이라 「누르면 선택: "null" ≠ "3"」으로 흔들렸다
  */
 const barBox = (t, id, i) =>
   t.box(t.page.locator(q(id, ".kui-chart-bar")).nth(i))
-/** 다 들어온 뒤의 막대 폭 — 들어오는 동안(0 · 0×0)의 폭으로 「최대 28」을 재면 맞아 버린다 */
+/** 다 들어온 뒤의 막대 너비 — 들어오는 동안(0 · 0×0)의 너비로 「최대 28」을 재면 맞아 버린다 */
 const barWidths = async (t, id) => {
   const n = await t.page.locator(q(id, ".kui-chart-bar")).count()
   const w = []
@@ -50,7 +50,7 @@ const inside = (a, b) =>
 export default {
   slug: "chart-bars",
   tests: {
-    "UC-97-01 막대 accent · 위만 둥근 5 · 가로 격자 점선(0은 실선) · 높이 224 · 막대 폭 칸 0.6(최대 28)":
+    "UC-97-01 막대 accent · 위만 둥근 5 · 가로 그리드 점선(0은 실선) · 높이 224 · 막대 너비 칸 0.6(최대 28)":
       async (t) => {
         await t.open()
         await ready(t, "weeks")
@@ -68,7 +68,7 @@ export default {
           `최대 28 ${w}`
         )
         const d = await t.$(q("weeks", ".kui-chart-bar")).getAttribute("d")
-        t.ok(/^M[\d.]+,[\d.]+V[\d.]+Q/.test(d), "위 모서리 곡선")
+        t.ok(/^M[\d.]+,[\d.]+V[\d.]+Q/.test(d), "위 radius 곡선")
         t.ok(/V[\d.]+Z$/.test(d), "바닥은 각짐")
         const grid = await t.page
           .locator(q("weeks", "[data-tick] line"))
@@ -84,7 +84,7 @@ export default {
           grid.slice(1).every((g) => g[1] === "3 3"),
           "나머지 점선"
         )
-        t.eq(grid[0][2], await t.token("@weeks", "border"), "격자 border")
+        t.eq(grid[0][2], await t.token("@weeks", "border"), "그리드 border")
         t.eq(
           await t.css(q("weeks", ".kui-chart-axis"), "fill"),
           await t.token("@weeks", "muted"),
@@ -96,7 +96,7 @@ export default {
           "고정폭 숫자"
         )
       },
-    "UC-97-02 올리면 띠 sel · 나머지 0.4 · 툴팁이 판 밖으로 나가지 않음":
+    "UC-97-02 올리면 밴드 sel · 나머지 0.4 · 툴팁이 판 밖으로 나가지 않음":
       async (t) => {
         await t.open()
         await ready(t, "weeks")
@@ -113,9 +113,9 @@ export default {
           t.eq(
             await t.css(q("weeks", ".kui-chart-band"), "fill"),
             await t.token("@weeks", "sel"),
-            "띠 sel"
+            "밴드 sel"
           )
-          // 자리 옮김(0.1초)이 끝난 뒤 — 시각을 세지 않고 움직임이 멈추기를
+          // 자리 옮김(0.1초)이 끝난 뒤 — 시각을 세지 않고 모션이 멈추기를
           await t.still(q("weeks", '[data-slot="chart-tip"]'))
           const tip = await t.rect(q("weeks", '[data-slot="chart-tip"]'))
           t.ok(
@@ -140,7 +140,7 @@ export default {
           /11\.16 - 11\.22.*1,380,000원/.test(
             await t.$(q("weeks", '[data-slot="chart-tip"]')).textContent()
           ),
-          "range · 값 글"
+          "range · 값 텍스트"
         )
         await t.page.mouse.move(0, 0)
         await t.page.waitForFunction(
@@ -189,7 +189,7 @@ export default {
         "두 번째 누름 해제"
       )
     },
-    "UC-97-03 Tab → 마지막 칸 · ← 끝에서 멈춤 · Home · End · Esc 해제(초점 남음) · 고리":
+    "UC-97-03 Tab → 마지막 칸 · ← 끝에서 멈춤 · Home · End · Esc 해제(포커스 남음) · 고리":
       async (t) => {
         await t.open()
         await ready(t, "weeks")
@@ -227,7 +227,7 @@ export default {
           await t
             .$(svg("weeks"))
             .evaluate((el) => el === document.activeElement),
-          "초점 남음"
+          "포커스 남음"
         )
       },
     "UC-97-04 img + 제목 · 설명은 요약 · 칸이 바뀌면 「이름 값」 polite":
@@ -263,7 +263,7 @@ export default {
           "제목 단계 3"
         )
       },
-    "빈틈 G19 날짜 축 글은 짧은 꼴 「08.31」(숫자 꼴에서 연도만 뺀 것 · 솎은 뒤 남은 글 모두 · 마지막 칸 11.16)":
+    "누락 기능 G19 날짜 축 글은 짧은 꼴 「08.31」(숫자 꼴에서 연도만 뺀 것 · 솎은 뒤 남은 글 모두 · 마지막 칸 11.16)":
       async (t) => {
         await t.open()
         await ready(t, "weeks")
@@ -338,7 +338,7 @@ export default {
       )
       t.ok(
         (await t.page.locator(q("zero", "[data-tick] line")).count()) > 1,
-        "격자"
+        "그리드"
       )
       const one = await barWidths(t, "one")
       t.eq(one.length, 1, "한 칸")
@@ -431,7 +431,7 @@ export default {
           t.ok(d.length > 0, `${id} 요약`)
         }
       },
-    "UC-97-12 처음 30%가 보일 때 한 번 420ms · 폭을 줄였다 늘려도 다시 움직이지 않음":
+    "UC-97-12 처음 30%가 보일 때 한 번 420ms · 너비를 줄였다 늘려도 다시 움직이지 않음":
       async (t) => {
         await t.page.addInitScript(() => {
           window.__grow = []
@@ -480,7 +480,7 @@ export default {
           "다시 움직이지 않음"
         )
       },
-    "UC-97-12 움직임 줄이기 — 자라는 움직임 없음": Object.assign(
+    "UC-97-12 동작 줄이기 — 자라는 모션 없음": Object.assign(
       async (t) => {
         await t.page.addInitScript(() => {
           window.__grow = 0
@@ -493,7 +493,7 @@ export default {
         await t.open()
         await ready(t, "weeks")
         await t.page.waitForTimeout(500)
-        t.eq(await t.page.evaluate(() => window.__grow), 0, "움직임 없음")
+        t.eq(await t.page.evaluate(() => window.__grow), 0, "모션 없음")
         t.ok(
           parseFloat(
             await t.css(q("weeks", ".kui-chart-bar"), "transition-duration")
@@ -503,14 +503,14 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "UC-97-13 폰 360 · 320 — 폭에 맞춰 다시 그림 · 넘침 0": async (t) => {
+    "UC-97-13 폰 360 · 320 — 너비에 맞춰 다시 그림 · 넘침 0": async (t) => {
       for (const w of [360, 320]) {
         await t.page.setViewportSize({ width: w, height: 900 })
         await t.open()
         await ready(t, "weeks")
         const s = await t.rect(svg("weeks"))
         const p = await t.rect(q("weeks", '[data-slot="bars"]'))
-        t.eq(s.w, p.w, `${w} 폭`)
+        t.eq(s.w, p.w, `${w} 너비`)
         t.eq(await t.overflow(), 0, `${w} 넘침`)
       }
       // 다시 열지 않고 줄였다 늘림 — 부모를 따라 다시 그림
@@ -560,7 +560,7 @@ export default {
         }
         await hoverBar(t, "status", 2)
         await t.$(q("status", '[data-slot="chart-tip"]')).waitFor()
-        // 풍선이 다 들어온 뒤 잰다(들어오는 중의 섞인 색 — check:test-waits ㉖)
+        // 툴팁이 다 들어온 뒤 잰다(들어오는 중의 섞인 색 — check:test-waits ㉖)
         await t.still(q("status", '[data-slot="chart-tip"]'))
         t.eq(
           await axe(t.page, '[data-testid="status"]'),
@@ -569,7 +569,7 @@ export default {
         )
       }
     },
-    "UC-97-14 강제 색 — 막대 · 격자가 보임": Object.assign(
+    "UC-97-14 강제 색상 — 막대 · 그리드가 보임": Object.assign(
       async (t) => {
         await t.open()
         await ready(t, "weeks")
@@ -585,13 +585,13 @@ export default {
           () => getComputedStyle(document.body).backgroundColor
         )
         t.ok(bar !== bg && bar !== "none", `막대 ${bar} · 바탕 ${bg}`)
-        t.ok(grid !== bg && grid !== "none", `격자 ${grid}`)
+        t.ok(grid !== bg && grid !== "none", `그리드 ${grid}`)
       },
       { context: { forcedColors: "active" } }
     ),
     "UC-97-14 자바스크립트 꺼짐 — 제목과 요약은 읽힘": Object.assign(
       async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/chart-bars`, { waitUntil: "load" })
         t.eq(
           await t.$(q("weeks", "figcaption h3")).textContent(),
@@ -606,7 +606,7 @@ export default {
       },
       { context: { javaScriptEnabled: false } }
     ),
-    "좁은 폭 긴 글 — 범례 넘침 0": async (t) => {
+    "좁은 너비 긴 글 — 범례 넘침 0": async (t) => {
       for (const w of [360, 320]) {
         await t.page.setViewportSize({ width: w, height: 900 })
         await t.open()

@@ -30,7 +30,7 @@ function Person({
   id: string
   mode?: "reject" | "down" | "danger" | "slow"
   ms?: number
-  /** 「저장 중」 옆 도는 표시 자리(W2 D2 1) */
+  /** 「저장 중」 옆 스피너 자리(W2 D2 1) */
   spinner?: SpinnerPlacement
 }) {
   const [saved, setSaved] = useState<Values>(BASE)
@@ -48,7 +48,7 @@ function Person({
           <Button variant="outline" data-testid={id}>
             {mode === "danger"
               ? "거래 정지"
-              : `담당자 수정 ${mode ?? ""}${spinner ? ` — 도는 표시 ${spinner}` : ""}`}
+              : `담당자 수정 ${mode ?? ""}${spinner ? ` — 스피너 ${spinner}` : ""}`}
           </Button>
         }
         title={mode === "danger" ? "거래를 정지합니다" : "담당자 정보"}
@@ -179,7 +179,7 @@ export default function FormDialogDemo() {
             kind="info"
             trigger={
               <Button variant="outline" data-testid="info-footer">
-                아래 단추가 있는 안내
+                아래 버튼이 있는 안내
               </Button>
             }
             title="이용 안내"

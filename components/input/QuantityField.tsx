@@ -1,6 +1,6 @@
 "use client"
 
-// 수량 칸(명세 16) — 대런 웹 cart-picker.tsx:177-273 · qty-note.ts · 되살림-A 16r
+// 수량 칸(명세 16) — 대런 웹 cart-picker.tsx:177-273 · qty-note.ts · 복원-A 16r
 //  - 확정(떠남 · Enter)할 때 최소 · 단위에 맞추고 말없이 바꾸지 않는다. 단위의 기준은 대런(HeroUI NumberField)대로 최소값, 가까운 쪽으로(같으면 위)
 //  - 저장된 값이 단위에 어긋나면 그대로 보이고, 바꾸는 순간 단위에 맞춘다
 import { NumberField } from "@heroui/react"
@@ -28,18 +28,18 @@ import {
 import { rootDomProps } from "./field-shell.tsx"
 
 export type QuantityFieldProps = DomProps & {
-  /** 접근 이름 — 없으면 itemName으로 만든다(둘 가운데 하나는 필수) */
+  /** 접근 가능한 이름 — 없으면 itemName으로 만든다(둘 가운데 하나는 필수) */
   label?: string
   /** 상품 이름 — −/+의 이름에도 쓴다 */
   itemName?: string
-  /** 이름표를 보인다 */
+  /** 라벨을 보인다 */
   showLabel?: boolean
   /** 빈 칸은 NaN */
   value?: number
   defaultValue?: number
   /** 0보다 큰 수만 알린다 */
   onChange?: (v: number) => void
-  /** 칸을 비우고 떠났을 때 — 앞 값은 되살리고 돌려준 글을 보인다(had = 앞 값이 있었는지) */
+  /** 칸을 비우고 떠났을 때 — 앞 값은 복원하고 돌려준 글을 보인다(had = 앞 값이 있었는지) */
   onEmpty?: (had: boolean) => string | null
   /** 최소 주문 수량 · 최대 · 주문 단위 */
   minValue?: number
@@ -98,7 +98,7 @@ function adjustNote(
     : copy.snappedToStep(step, v)
 }
 
-/** 붙기 전에 친 글 — 붙은 직후 받는다(05 20-5). 이미 떠났으면 바로 확정한다 */
+/** 하이드레이션 전에 친 글 — 붙은 직후 받는다(05 20-5). 이미 떠났으면 바로 확정한다 */
 function TakeEarly({
   inputRef,
   onTake,
@@ -194,7 +194,7 @@ export function QuantityField({
     setNote(text ? adjustNote(copy, text, v, rule) : null)
     tell(v)
   }
-  // 확정했는데 값이 그대로면 onChange가 없다 — 친 글이 되돌아간 까닭을 알린다
+  // 확정했는데 값이 그대로면 onChange가 없다 — 친 글이 되돌아간 이유를 알린다
   const settle = () =>
     setTimeout(() => {
       const text = typed.current
@@ -233,7 +233,7 @@ export function QuantityField({
         isRequired,
         isPending,
       })}
-      // 터치로 −/+를 누르는 순간 react-aria가 단추에 초점을 주며 화면을 민다 — 먼저 스크롤 없이 초점을 둔다
+      // 터치로 −/+를 누르는 순간 react-aria가 버튼에 포커스를 주며 화면을 민다 — 먼저 스크롤 없이 포커스를 둔다
       onPointerDownCapture={(e) => {
         const b = (e.target as Element).closest("button")
         if (!b) return

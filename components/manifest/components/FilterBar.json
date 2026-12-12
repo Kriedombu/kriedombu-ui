@@ -3,7 +3,7 @@
   "name": "FilterBar",
   "path": "dist/choice/FilterBar.d.ts",
   "import": "import { FilterBar } from \"kriedombu-ui\"",
-  "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+  "summary": "목록을 조건으로 좁힐 때 — 목록 위 툴바(어드민) · 왼쪽 패널 또는 드로어(웹)",
   "avoid": "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
   "description": "서버 컴포넌트에서도 그린다",
   "jsDocTags": {},
@@ -37,7 +37,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "도구 줄 오른쪽 정렬 자리"
+      "description": "툴바 오른쪽 정렬 자리"
     }
   },
   "passthrough": [
@@ -55,7 +55,7 @@
   "stories": [
     {
       "id": "filter-bar--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { FilterBar, FilterPick, SortMenu } from \"kriedombu-ui\"\n\n<FilterBar label=\"주문 필터\" sort={<SortMenu options={SORTS} />}>\n  <FilterPick label=\"상태\" options={STATES} value={state} onChange={setState} />\n</FilterBar>"
     },
     {

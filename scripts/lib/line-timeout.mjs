@@ -1,9 +1,9 @@
-// 시험 단위의 바깥 시간 제한 — 브라우저를 띄우는 시험기(scripts/check-*.mjs · scripts/lib/visual-shots.mjs)가 같이 쓴다
+// 테스트 단위의 바깥 시간 제한 — 브라우저를 띄우는 테스트-도구(scripts/check-*.mjs · scripts/lib/visual-shots.mjs)가 같이 쓴다
 // 원인 꼴: 「안쪽 기다림이 풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춤」 — page.evaluate · context.close에는 시간 제한이 없고,
-//   파이어폭스는 그림 틀(rAF) 약속이 풀리지 않는 일이 있다(Mozilla 1937118 · Playwright 30399 · 부하 30바퀴 중 1번 출력 없이 멈춤 — 2026-12-01).
-//   근거: Playwright Test는 시험마다 timeout(기본 30초)을 두고, 넘으면 그 시험 이름으로 실패하고 fixture(context · page)를 닫는다 — 같은 생각을 우리 시험기에
-// 쓰는 법:
-//   const LIMIT = unitLimit(120_000)   // 시험기마다의 기본값(머리 주석에 까닭) — 환경 변수 LINE_TIMEOUT_MS가 있으면 그 값
+//   파이어폭스는 그림 템플릿(rAF) 약속이 풀리지 않는 일이 있다(Mozilla 1937118 · Playwright 30399 · 부하 30바퀴 중 1번 출력 없이 멈춤 — 2026-12-01).
+//   근거: Playwright Test는 테스트마다 timeout(기본 30초)을 두고, 넘으면 그 테스트 이름으로 실패하고 fixture(context · page)를 닫는다 — 같은 생각을 우리 테스트 도구에
+// 사용법:
+//   const LIMIT = unitLimit(120_000)   // 테스트 도구마다의 기본값(머리 주석에 이유) — 환경 변수 LINE_TIMEOUT_MS가 있으면 그 값
 //   await runUnit(`${engine} · ${slug} · ${name}`, LIMIT, async (own) => {
 //     const ctx = own(await browser.newContext(...))   // own()에 맡긴 것은 단위가 끝나든 넘든 닫는다(닫기도 CLOSE_MS 뒤 넘어감)
 //     ...
@@ -11,7 +11,7 @@
 //   - 단위가 LIMIT 안에 끝나지 않으면 「<이름> — N초 안에 끝나지 않음(멈춤)」 오류로 거절한다 — 맡긴 것을 먼저 닫아 안쪽의 멈춘 기다림도 풀어 준다
 //   - closeWithin(x): 닫기 하나(브라우저 · 맥락 · 쪽)를 시간 제한과 함께 — 멈춘 쪽은 닫기도 멈출 수 있다
 // 다시 생기지 않게: check:test-waits ⑦이 `.launch(`를 부르는 scripts/*.mjs · scripts/lib/*.mjs가 runUnit을 쓰는지 본다
-// LINE_TIMES=1이면 끝날 때 가장 긴 단위 셋을 찍는다 — 시험기마다의 기본값을 잰 값으로 정할 때
+// LINE_TIMES=1이면 끝날 때 가장 긴 단위 셋을 찍는다 — 테스트 도구마다의 기본값을 잰 값으로 정할 때
 
 import { execFile } from "node:child_process"
 import { readdir, stat } from "node:fs/promises"
@@ -24,7 +24,7 @@ const OS_READ_MS = 5_000
 /** 닫기 하나를 기다리는 상한 */
 export const CLOSE_MS = 10_000
 
-/** 시험기의 기본값 — LINE_TIMEOUT_MS가 있으면 그 값(위반 주입 · 느린 기계) */
+/** 테스트 도구의 기본값 — LINE_TIMEOUT_MS가 있으면 그 값(위반 주입 · 느린 기계) */
 export function unitLimit(fallbackMs) {
   const v = process.env.LINE_TIMEOUT_MS
   if (v === undefined || v === "") return fallbackMs
@@ -98,7 +98,7 @@ const run = (cmd, args) =>
 
 /**
  * 엔진이 사라진 단위의 운영체제 쪽 증거 — 리눅스: since(밀리초) 뒤의 커널 기록(journalctl -k — 암호 없이 읽힘 · dmesg는 sudo)에서 segfault · OOM 줄,
- * 맥: ~/Library/Logs/DiagnosticReports에 since 뒤 생긴 충돌 보고 파일 이름. 못 읽으면 「없음 · 못 읽음」. read는 시험이 갈아 끼운다
+ * 맥: ~/Library/Logs/DiagnosticReports에 since 뒤 생긴 충돌 보고 파일 이름. 못 읽으면 「없음 · 못 읽음」. read는 테스트가 갈아 끼운다
  */
 export async function osEvidence(
   since,
@@ -146,9 +146,9 @@ if (process.env.LINE_TIMES === "1")
   })
 
 /**
- * 엔진 쪽 사라짐 기록 — own()에 맡긴 맥락(BrowserContext)의 쪽 · 맡긴 쪽(Page)마다 충돌(crash) · 시험기가 닫기 전의 닫힘,
+ * 엔진 쪽 사라짐 기록 — own()에 맡긴 맥락(BrowserContext)의 쪽 · 맡긴 쪽(Page)마다 충돌(crash) · 테스트 도구가 닫기 전의 닫힘,
  * 맥락이 속한 브라우저의 끊김(disconnected)을 gone에 적는다. 원인 꼴: 스팀덱 webkit tooltip UC-63-04(게이트 ae6ca8c · 4,328건 중 1)가
- * 「page.evaluate: Target page, context or browser has been closed」만 남겨 엔진 충돌인지 시험의 닫음인지 가를 수 없었다(결정 141).
+ * 「page.evaluate: Target page, context or browser has been closed」만 남겨 엔진 충돌인지 테스트의 닫음인지 가를 수 없었다(결정 141).
  * 근거: Playwright Page 「crash」 이벤트(쪽 프로세스가 죽음) · Browser 「disconnected」(브라우저 프로세스가 죽거나 닫힘)
  */
 function watchGone(x, gone, state) {
@@ -163,14 +163,14 @@ function watchGone(x, gone, state) {
       gone.add("페이지 충돌(page crash — 엔진의 페이지 프로세스가 죽음)")
     )
     p.once("close", () => {
-      if (!state.closing) gone.add("페이지가 시험 중에 닫힘")
+      if (!state.closing) gone.add("페이지가 테스트 중에 닫힘")
     })
   }
   if (typeof x.pages === "function") {
     x.pages().forEach(onPage)
     x.on("page", onPage)
     x.once("close", () => {
-      if (!state.closing) gone.add("맥락이 시험 중에 닫힘")
+      if (!state.closing) gone.add("맥락이 테스트 중에 닫힘")
     })
     const b = x.browser?.()
     if (b && typeof b.on === "function") {
@@ -205,7 +205,7 @@ export async function runUnit(name, ms, fn) {
   const work = Promise.resolve()
     .then(() => fn(own))
     .catch(async (err) => {
-      // 엔진 쪽에서 사라진 것이 있으면 실패 줄에 붙인다(「Target … has been closed」만으로는 충돌 · 끊김 · 시험의 닫음을 가를 수 없다)
+      // 엔진 쪽에서 사라진 것이 있으면 실패 줄에 붙인다(「Target … has been closed」만으로는 충돌 · 끊김 · 테스트의 닫음을 가를 수 없다)
       // 충돌 · 끊김이면 엔진 판과 운영체제 쪽 증거(커널 segfault · OOM)도 — 메모리 부족인지 엔진 결함인지가 결과 파일에서 갈린다(결정 157)
       if (gone.size && err instanceof Error) {
         const parts = [...gone]

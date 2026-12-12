@@ -1,21 +1,21 @@
 openapi: 3.1.0
 info:
-  title: kriedombu-ui — 부품 공개 API · 토큰 이름
+  title: kriedombu-ui — 컴포넌트 공개 API · 토큰 이름
   version: 0.8.0
   description: |
     웹 · 어드민이 같이 쓰는 디자인 시스템 패키지 `kriedombu-ui`의 약속 파일이다(액션플랜 W1 「공개 API와 토큰 이름」 · CLAUDE.md 파생 기록 7).
-    HTTP API는 없다 — 견본 앱의 목 API와 그 `paths` 계약은 뺐다(결정 97). 그래서 `paths`는 비어 있다.
-    - **`x-kui` = 부품 공개 API.** 진입점(package.json `exports`)마다 내보내는 이름, 부품마다 공개 속성(이름 · 타입 · 기본값 · 필수),
+    HTTP API는 없다 — 데모 앱의 목 API와 그 `paths` 계약은 뺐다(결정 97). 그래서 `paths`는 비어 있다.
+    - **`x-kui` = 컴포넌트 공개 API.** 진입점(package.json `exports`)마다 내보내는 이름, 컴포넌트마다 공개 속성(이름 · 타입 · 기본값 · 필수),
       훅 · 함수의 부르는 꼴
-    - **`x-kui-tokens` = 토큰 이름.** tokens.json(DTCG 2025.10)의 `--kui-*`(밀도 · 모서리 · 고정 · 간격) · 토큰 층에만 있는 런타임 이름 ·
-      부품 안 변수(토큰이 아님 — 부품이 넣거나 기본값을 둠) · 색 역할 이름(테마가 이름 그대로 CSS 변수로 쓴다)
-    - **`x-planned` = 만들지 않는 부품의 자리**
+    - **`x-kui-tokens` = 토큰 이름.** tokens.json(DTCG 2025.10)의 `--kui-*`(밀도 · radius · 고정 · 간격) · 토큰 층에만 있는 런타임 이름 ·
+      컴포넌트 안 변수(토큰이 아님 — 컴포넌트가 넣거나 기본값을 둠) · 색 역할 이름(테마가 이름 그대로 CSS 변수로 쓴다)
+    - **`x-planned` = 만들지 않는 컴포넌트의 자리**
     세 절 모두 코드(components/)가 원본이고 `pnpm contract:kui`가 맨 아래 표시 줄 사이를 다시 쓴다(손으로 고치지 않는다).
     어긋나면 `pnpm check:contract`가 실패한다
 paths: {}
 # ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──
 x-kui:
-  description: "부품의 공개 API — 진입점마다 내보내는 이름 · 부품 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 부품이 정하는 값은 빈칸이고 쓰는 법의 「기본」 풀이가 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)"
+  description: "컴포넌트의 공개 API — 진입점마다 내보내는 이름 · 컴포넌트 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 컴포넌트가 정하는 값은 빈칸이고 사용법의 「기본」 설명이 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)"
   package: "kriedombu-ui"
   entries:
     ".":
@@ -1090,7 +1090,7 @@ x-kui:
     AriaRouter:
       entry: "."
       source: "components/behavior/aria-router.tsx"
-      props: "{ /** 앱의 클라이언트 이동 — 떠날 때 안내를 거쳐 불린다 */ navigate: (href: string) => void /** 안쪽 글 링크를 그릴 앱의 링크 부품(Next의 Link) */ link?: ElementType | null locale?: string timeZone?: string children: ReactNode }"
+      props: "{ /** 앱의 클라이언트 이동 — 이탈 확인을 거쳐 불린다 */ navigate: (href: string) => void /** 안쪽 글 링크를 그릴 앱의 링크 컴포넌트(Next의 Link) */ link?: ElementType | null locale?: string timeZone?: string children: ReactNode }"
       attributes:
         navigate: { type: "(href: string) => void", required: true }
         link: { type: "ElementType | null", required: false, default: "null" }
@@ -4063,7 +4063,7 @@ x-kui:
       source: "components/behavior/list-back.ts"
       signature: ["(href: string, path: string, query: string) => string"]
 x-kui-tokens:
-  description: "토큰 이름 — 화면 · 잎은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 층 · 테마 생성기이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다"
+  description: "토큰 이름 — 화면 · 사용하는 앱은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 층 · 테마 생성기이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다"
   source: "components/tokens/tokens.json"
   density:
     - "--kui-c-h"
@@ -4162,7 +4162,7 @@ x-kui-tokens:
       - "--kui-toast-h"
       - "--kui-screen-h"
   local:
-    description: "부품 안 변수 — 토큰이 아니다. 부품이 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다(readBy). 화면이 값을 정하지 않는다"
+    description: "컴포넌트 안 변수 — 토큰이 아니다. 컴포넌트가 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다(readBy). 화면이 값을 정하지 않는다"
     names:
       "--kui-detail-name":
         readBy: ["components/styles/table.css"]
@@ -4281,36 +4281,36 @@ x-kui-tokens:
       - "warning-soft"
       - "warning-soft-foreground"
 x-planned:
-  description: "만들지 않는 부품 — 자리만 둔다(내보내지 않음). 만들게 되면 여기서 빼고 x-kui에 나온다"
+  description: "만들지 않는 컴포넌트 — 자리만 둔다(내보내지 않음). 만들게 되면 여기서 빼고 x-kui에 나온다"
   components:
     Tree:
       number: 47
       name: "트리"
       status: "만들지 않음 · 자리만"
-      reason: "부품 목록 「해당 없음」(쓰는 화면 없음)이고 견본에 그려져 있지 않다."
+      reason: "컴포넌트 목록 「해당 없음」(쓰는 화면 없음)이고 데모에 그려져 있지 않다."
       evidence:
         - "docs/명세/30-표와-목록.md 「47 Tree — 트리」"
-        - "docs/부품-목록.md 「47 Tree」 줄 — 해당 없음"
-        - "docs/W1-첫일.md 3절 「부품은 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
-        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 부품 목록)"
+        - "docs/컴포넌트-목록.md 「47 Tree」 줄 — 해당 없음"
+        - "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
+        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)"
     ContextMenu:
       number: 111
       name: "오른쪽 누름 메뉴"
       status: "만들지 않음 · 자리만"
-      reason: "부품 목록 111 「해당 없음」(쓰는 화면 없음), 견본에도 그리지 않았습니다(`견본.jsx:211` 「쓰는 화면이 없어 그리지 않은 것」). 줄의 동작은 RowMenu(40)를 씁니다."
+      reason: "컴포넌트 목록 111 「해당 없음」(쓰는 화면 없음), 데모에도 그리지 않았습니다(`데모.jsx:211` 「쓰는 화면이 없어 그리지 않은 것」). 줄의 동작은 RowMenu(40)를 씁니다."
       evidence:
         - "docs/명세/60-이동-글.md 「111 ContextMenu — 오른쪽 누름 메뉴」"
-        - "docs/부품-목록.md 「111 ContextMenu」 줄 — 해당 없음"
-        - "docs/W1-첫일.md 3절 「부품은 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
-        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 부품 목록)"
+        - "docs/컴포넌트-목록.md 「111 ContextMenu」 줄 — 해당 없음"
+        - "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
+        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)"
     ProgressCircle:
       number: 113
       name: "진행 원"
       status: "만들지 않음 · 자리만"
-      reason: "부품 목록 113 「해당 없음」(쓰는 화면 없음 · 처리 중 표시로 충분), 견본에도 그림이 없다."
+      reason: "컴포넌트 목록 113 「해당 없음」(쓰는 화면 없음 · 처리 중 표시로 충분), 데모에도 그림이 없다."
       evidence:
         - "docs/명세/50-창-알림-상태.md 「113 ProgressCircle — 진행 원」"
-        - "docs/부품-목록.md 「113 ProgressCircle」 줄 — 해당 없음"
-        - "docs/W1-첫일.md 3절 「부품은 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
-        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 부품 목록)"
+        - "docs/컴포넌트-목록.md 「113 ProgressCircle」 줄 — 해당 없음"
+        - "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
+        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)"
 # ── 만들어진 절 끝 ──

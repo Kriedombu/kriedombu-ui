@@ -1,4 +1,4 @@
-// 61 LeaveGuard — 명세 50의 시험 줄 · UC-61
+// 61 LeaveGuard — 명세 50의 테스트 줄 · UC-61
 import { beforeHydration, control } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
 import { NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
@@ -25,7 +25,7 @@ const noAsk = async (t, what) => {
   await t.wait(400)
   t.eq(await t.page.locator(ASK).count(), 0, `${what} 안내 0`)
 }
-/** 앞 화면(목차) → 이 견본. 뒤로 갈 곳이 같은 문서에 있다 */
+/** 앞 화면(목차) → 이 데모. 뒤로 갈 곳이 같은 문서에 있다 */
 const start = async (t) => {
   await comeFrom(t, "leave-guard")
   await hydrated(t, '[data-testid="a"] [data-testid="a-save"]')
@@ -39,7 +39,7 @@ const stay = async (t) => {
   await gone(t, "confirm-dialog")
 }
 const back = (t) => t.page.evaluate(() => history.back())
-/** 61이 더한 기록 칸을 걷는 뒤로 가기를 0.3초 늦춘다(느린 기기 · 웹킷의 비동기 순서를 굳힘) */
+/** 61이 더한 기록 칸을 제거하는 뒤로 가기를 0.3초 늦춘다(느린 기기 · 웹킷의 비동기 순서를 굳힘) */
 const slowBack = (t) =>
   t.page.evaluate(() => {
     const real = history.back.bind(history)
@@ -53,7 +53,7 @@ export default [
   {
     slug: "leave-guard",
     tests: {
-      "바꾼 채 링크 — 묻는 창 · 글 · 그림 · 색 · 단추로만(UC-61-01 · 04)":
+      "바꾼 채 링크 — 묻는 창 · 글 · 그림 · 색 · 버튼으로만(UC-61-01 · 04)":
         async (t) => {
           await t.open({ theme: "web" })
           await hydrated(t, '[data-testid="to-mark"]')
@@ -74,7 +74,7 @@ export default [
           t.eq(
             await t.page.locator(`${ASK} button`).allInnerTexts(),
             ["계속 입력", "떠나기"],
-            "단추"
+            "버튼"
           )
           t.eq(
             await t
@@ -115,7 +115,7 @@ export default [
         await t.page.waitForURL("**/parts/mark")
         await noAsk(t, "저장 뒤")
       },
-      "계속 입력 — 주소와 값 그대로 · 초점은 누른 링크(UC-61-03)": async (
+      "계속 입력 — 주소와 값 그대로 · 포커스는 누른 링크(UC-61-03)": async (
         t
       ) => {
         await t.open()
@@ -128,7 +128,7 @@ export default [
         t.eq(await t.$("@a-memo").inputValue(), "요청", "값")
         await focusIs(t, "to-mark")
       },
-      "계속 입력 뒤 초점은 한 번만 옴 · 그사이 사람이 옮긴 초점을 빼앗지 않음(05 56 · 102)":
+      "계속 입력 뒤 포커스는 한 번만 옴 · 그사이 사람이 옮긴 포커스를 빼앗지 않음(05 56 · 102)":
         async (t) => {
           await t.open()
           await hydrated(t, '[data-testid="to-mark"]')
@@ -173,11 +173,11 @@ export default [
                   })
                 })
             )
-            await focusIs(t, "a-name", `${when} 옮긴 초점`)
+            await focusIs(t, "a-name", `${when} 옮긴 포커스`)
             t.eq(
               await t.page.evaluate(() => window.__arrive),
               when === "돌아온 바로 뒤" ? 1 : 0,
-              `${when} 링크에 온 초점 수`
+              `${when} 링크에 온 포커스 수`
             )
             here(t, when)
           }
@@ -265,7 +265,7 @@ export default [
         await t.page.reload()
         t.eq(seen, ["beforeunload"], "바꿈")
       },
-      "단추 · 메뉴 항목으로 옮김 — 같은 안내 · 메뉴가 닫힌 뒤(UC-61-09)":
+      "버튼 · 메뉴 항목으로 옮김 — 같은 안내 · 메뉴가 닫힌 뒤(UC-61-09)":
         async (t) => {
           await t.open()
           await hydrated(t, '[data-testid="to-leave"]')
@@ -281,7 +281,7 @@ export default [
           await asked(t)
           t.eq(await t.page.getByRole("menu").count(), 0, "메뉴는 닫힘")
           await stay(t)
-          await focusIs(t, "menu", "메뉴 단추로")
+          await focusIs(t, "menu", "메뉴 버튼으로")
           here(t, "그대로")
           await t.$("@to-leave").click()
           await asked(t)
@@ -322,7 +322,7 @@ export default [
           await t.$("@to-mark").click()
           await t.page.waitForURL("**/parts/mark")
         },
-      "바뀐 값이 되돌아감 · 저장하고 머묾 — 더한 칸을 걷고 화면 전환 0 · 뒤로가 헛돌지 않음(UC-61-12)":
+      "바뀐 값이 되돌아감 · 저장하고 머묾 — 더한 칸을 제거하고 화면 전환 0 · 뒤로가 헛돌지 않음(UC-61-12)":
         async (t) => {
           await start(t)
           const len = await t.page.evaluate(() => history.length)
@@ -403,7 +403,7 @@ export default [
           await t.$("@to-mark").click()
           await t.page.waitForURL("**/parts/mark")
         },
-      "formRef 꼴 · 선택 칸(31) — 입력 사건 없이 바뀐 값도 뒤로 가기에 묻는다 · 되돌리면 칸을 걷음":
+      "formRef 꼴 · 선택 칸(31) — 입력 사건 없이 바뀐 값도 뒤로 가기에 묻는다 · 되돌리면 칸을 제거":
         async (t) => {
           await start(t)
           const len = await t.page.evaluate(() => history.length)
@@ -431,9 +431,9 @@ export default [
           await back(t)
           await atStart(t)
         },
-      "formRef 꼴 · 붙기 전에 친 글도 바뀐 것(05 20-5)": async (t) => {
+      "formRef 꼴 · 하이드레이션 전에 친 글도 바뀐 것(05 20-5)": async (t) => {
         await beforeHydration(t, "leave-guard", async () => {
-          // 웹킷은 붙기 전(스크립트를 막은 동안) 누름의 「멈춘 요소」 기다림이 끝나지 않는다 — 초점으로
+          // 웹킷은 하이드레이션 전(스크립트를 막은 동안) 누름의 「멈춘 요소」 기다림이 끝나지 않는다 — 포커스로
           await control(t, "early").focus()
           await t.type("님")
         })
@@ -443,7 +443,7 @@ export default [
         await t.$("@to-mark").click()
         await asked(t)
       },
-      "저장하고 옮김(done replace) — 걷는 뒤로 가기가 느려도(0.3초) 걷은 뒤 옮겨 폼으로 되돌아가지 않음 · 뒤로는 앞 화면":
+      "저장하고 옮김(done replace) — 제거하는 뒤로 가기가 느려도(0.3초) 제거한 뒤 옮겨 폼으로 되돌아가지 않음 · 뒤로는 앞 화면":
         async (t) => {
           await start(t)
           await control(t, "early").fill("박서준")
@@ -451,14 +451,14 @@ export default [
           await slowBack(t)
           await t.$("@c-done").click()
           await t.page.waitForURL("**/parts/mark")
-          // 걷는 뒤로 가기(비동기)가 옮긴 뒤에 오면 폼으로 되돌아간다 — 1초(걷기의 끝)를 넘겨 본다
+          // 제거하는 뒤로 가기(비동기)가 옮긴 뒤에 오면 폼으로 되돌아간다 — 1초(제거의 끝)를 넘겨 본다
           await t.wait(1200)
           t.eq(path(t), "/parts/mark", "옮긴 화면에 머묾")
           await noAsk(t, "묻지 않음")
           await back(t)
           await atStart(t)
         },
-      "걷는 중에 누른 링크 — 되돌린 바로 뒤 링크는 걷은 뒤에 옮김(뒤로 가기가 느려도 0.3초)":
+      "제거하는 중에 누른 링크 — 되돌린 바로 뒤 링크는 제거한 뒤에 옮김(뒤로 가기가 느려도 0.3초)":
         async (t) => {
           await start(t)
           await control(t, "early").fill("박서준")
@@ -485,7 +485,7 @@ export default [
         t.eq(
           await t.page.locator(`${ASK} button`).allInnerTexts(),
           ["계속 작성", "나가기"],
-          "단추"
+          "버튼"
         )
         t.eq(
           await t.page.locator(ASK).getByText("떠나기").count(),
@@ -509,7 +509,7 @@ export default [
         await back(t)
         await atStart(t)
       },
-      "폭 360 · 320 — 가운데 · 넘침 0 · 두 단추 같은 폭(UC-61-14)": async (
+      "너비 360 · 320 — 가운데 · 넘침 0 · 두 버튼 같은 너비(UC-61-14)": async (
         t
       ) => {
         for (const w of [360, 320]) {
@@ -522,7 +522,7 @@ export default [
           t.eq(await t.overflow(), 0, `${w} 넘침`)
           const d = await t.rect(ASK)
           t.near(d.x + d.w / 2, w / 2, 1, "가운데")
-          t.near((await t.rect(STAY)).w, (await t.rect(GO)).w, 0.6, "같은 폭")
+          t.near((await t.rect(STAY)).w, (await t.rect(GO)).w, 0.6, "같은 너비")
         }
       },
       "열린 채 axe": openAxe(async (t) => {

@@ -120,11 +120,11 @@ export default function FileButtonDemo() {
             data-testid="pending-error"
             label="처리 중과 오류"
             isPending
-            pendingText="올리는 중"
+            pendingText="업로드 중"
             errorMessage="오류 글입니다."
           />
           <FileButton data-testid="many" label="여럿" multiple accept=".pdf" />
-          <FileButton data-testid="aria" aria-label="이름표 없는 파일" />
+          <FileButton data-testid="aria" aria-label="라벨 없는 파일" />
         </div>
       </Section>
       <Section id="list" title="파일 목록 — 모든 상태">

@@ -15,7 +15,7 @@ import {
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 접은 옆 메뉴의 꼴 — 기다림 0 · 오른쪽 8 · 이름과 같은 글이라 잇지 않는다 */
+/** 접은 사이드 내비게이션의 꼴 — 기다림 0 · 오른쪽 8 · 이름과 같은 글이라 잇지 않는다 */
 function Rail({ isOpen }: { isOpen: boolean }) {
   return (
     <nav
@@ -50,7 +50,7 @@ export default function TooltipDemo() {
   const [n, setN] = useState(0)
   return (
     <>
-      <Section id="basic" title="아이콘 버튼 · 풀이">
+      <Section id="basic" title="아이콘 버튼 · 설명">
         <div className="demo-row">
           <Tooltip content="이번 달에 남은 주문 한도입니다.">
             <Button
@@ -68,13 +68,13 @@ export default function TooltipDemo() {
             variant="ghost"
             data-testid="named"
           />
-          <Tooltip content="꺼진 풍선" isDisabled>
+          <Tooltip content="꺼진 툴팁" isDisabled>
             <Button variant="outline" data-testid="off">
-              꺼진 풍선
+              꺼진 툴팁
             </Button>
           </Tooltip>
           <Button variant="outline" data-testid="after">
-            다음 단추
+            다음 버튼
           </Button>
         </div>
       </Section>
@@ -105,7 +105,7 @@ export default function TooltipDemo() {
         <div className="demo-row">
           <Tooltip content={`${KO60} ${EN60}`}>
             <Button variant="outline" data-testid="long">
-              긴 풍선
+              긴 툴팁
             </Button>
           </Tooltip>
         </div>
@@ -146,7 +146,7 @@ export default function TooltipDemo() {
       </Section>
       <Section id="scope" title="roomy · 다크 스코프">
         <Scope density="roomy" radius="up" mode="dark">
-          <Tooltip content="구역의 풍선">
+          <Tooltip content="구역의 툴팁">
             <Button variant="outline" data-testid="scoped">
               구역
             </Button>

@@ -1,4 +1,4 @@
-// 견본의 그림 — 인터넷 없이 열리게 그려 넣는다(되살림-A SHOTS). 크기를 적어 세 엔진이 같은 크기로 읽는다
+// 데모의 그림 — 인터넷 없이 열리게 그려 넣는다(복원-A SHOTS). 크기를 적어 세 엔진이 같은 크기로 읽는다
 const draw = (body: string, bg = "#efece6", w = 400, h = 400) =>
   "data:image/svg+xml," +
   encodeURIComponent(
@@ -37,9 +37,9 @@ export const BOTTLE = draw(
   400,
   800
 )
-/** 붙기 전에 깨지는 주소(바로 실패) */
+/** 하이드레이션 전에 깨지는 주소(바로 실패) */
 export const BROKEN = "data:image/png;base64,iVBORw0KGgo="
 /** 404 — 서버가 없다고 답한다 */
 export const MISSING = "/kui-missing/photo.png"
-/** 시험이 늦게 답하게 가로채는 주소(가로채지 않으면 404) */
+/** 테스트가 늦게 답하게 가로채는 주소(가로채지 않으면 404) */
 export const SLOW = "/kui-slow/photo.svg"

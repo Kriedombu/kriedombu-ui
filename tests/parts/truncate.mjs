@@ -1,4 +1,4 @@
-// 85 Truncate · Wrap — 명세 60의 시험 줄 · UC-85 · 05 30-1 · 60-5
+// 85 Truncate · Wrap — 명세 60의 테스트 줄 · UC-85 · 05 30-1 · 60-5
 import { axe } from "../axe.mjs"
 
 const tip = (t) => t.page.locator('[role="tooltip"]')
@@ -20,12 +20,12 @@ export default {
             el.hasAttribute("data-cut"),
           ]
         })
-        t.ok(m[0] <= 192.5, `${id} 폭 ${m[0]}`)
+        t.ok(m[0] <= 192.5, `${id} 너비 ${m[0]}`)
         t.eq(m.slice(1), ["ellipsis", "nowrap", true], id)
       }
       t.eq(await t.$("@short").getAttribute("data-cut"), null, "짧은 글")
     },
-    "잘렸을 때만 풍선 · title 속성 없음 · 이름은 전체 글 한 번": async (t) => {
+    "잘렸을 때만 툴팁 · title 속성 없음 · 이름은 전체 글 한 번": async (t) => {
       await t.open()
       t.eq(await t.page.locator("main [title]").count(), 0, "title 없음")
       await t.$("@cut").hover()
@@ -40,13 +40,13 @@ export default {
       await tip(t).waitFor({ state: "detached" })
       await t.$("@short").hover()
       await t.wait(500)
-      t.eq(await tip(t).count(), 0, "안 잘린 글은 풍선 없음")
+      t.eq(await tip(t).count(), 0, "안 잘린 글은 툴팁 없음")
       t.ok(
         (await t.$("@cut").ariaSnapshot()).includes("대형 묶음 상품"),
         "읽는 글 전체"
       )
     },
-    "키보드 — 잘린 글은 Tab으로 닿아 풍선(Esc 닫힘) · 안 잘린 글 · 링크 안의 글은 초점 없음":
+    "키보드 — 잘린 글은 Tab으로 닿아 툴팁(Esc 닫힘) · 안 잘린 글 · 링크 안의 글은 포커스 없음":
       async (t) => {
         await t.open()
         t.eq(await t.$("@cut").getAttribute("tabindex"), "0", "잘린 글")
@@ -58,7 +58,7 @@ export default {
           null,
           "링크 안"
         )
-        // 견본의 main(tabIndex -1)에서 시작 — 첫 Tab이 잘린 첫 글
+        // 데모의 main(tabIndex -1)에서 시작 — 첫 Tab이 잘린 첫 글
         await t.page.locator("main").focus()
         await t.page.keyboard.press("Tab")
         t.eq(await t.focused(), "cut", "Tab으로 닿음")
@@ -80,17 +80,19 @@ export default {
       t.near(m[0], m[1] * 2, 0.5, `두 줄 높이 ${m}`)
       t.ok(m[2], "잘림")
     },
-    "title={null}은 풍선 없음(초점 자리도 없음) · title은 그 글": async (t) => {
+    "title={null}은 툴팁 없음(포커스 자리도 없음) · title은 그 글": async (
+      t
+    ) => {
       await t.open()
-      t.eq(await t.$("@no-tip").getAttribute("tabindex"), null, "초점 없음")
+      t.eq(await t.$("@no-tip").getAttribute("tabindex"), null, "포커스 없음")
       await t.$("@no-tip").hover()
       await t.wait(500)
-      t.eq(await tip(t).count(), 0, "풍선 없음")
+      t.eq(await tip(t).count(), 0, "툴팁 없음")
       await t.$("@own-tip").hover()
       await tip(t).waitFor()
       t.eq(await tip(t).textContent(), "전체 이름", "그 글")
     },
-    "칸 폭을 넓히면 말줄임이 바로 풀림": async (t) => {
+    "칸 너비를 넓히면 말줄임이 바로 풀림": async (t) => {
       await t.open()
       t.eq(await t.$("@follow").getAttribute("data-cut"), "", "좁음")
       await t.$("@widen").click()
@@ -103,7 +105,7 @@ export default {
       t.eq(
         await t.$("@follow").getAttribute("tabindex"),
         null,
-        "풀리면 초점 자리 없음"
+        "풀리면 포커스 자리 없음"
       )
     },
     "Wrap — 영문 60자가 부모 200 안에서 끊김 · 한글은 어절 · 넘침 0": async (

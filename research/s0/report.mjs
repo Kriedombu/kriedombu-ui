@@ -17,10 +17,10 @@ table{border-collapse:collapse;width:100%;margin:8px 0 24px;font-variant-numeric
 <h1>S0 전수 점검 — 대런 웹 · 대런 어드민 · 사케</h1>
 <p>실제로 그려진 화면을 같은 방법으로 잰 값입니다(360 · 1280 · 라이트). 막대는 그 앱에서 차지하는 비율이고, 붉은 숫자는 레퍼런스(Radix Themes 3.2.1)에 없는 값입니다. 글자는 글자 수, 간격과 높이는 쓰인 횟수로 셉니다.</p>
 <p>웹 11쪽 · 어드민 11쪽 · 사케 5쪽. 사케는 86e5cc2 복사본을 빌드해 목 데이터로 쟀습니다. 다크와 눌림 · 오류 같은 상태는 아직 재지 않았습니다.</p>
-<h2>글자</h2>${tbl("size", R.size, "", "글자 크기", 0)}<div class="wrap"><table><caption>굵기와 조합</caption><tr><th>앱</th><th>굵은 글(600 이상)의 비</th><th>크기 · 줄 높이 · 굵기 조합(전체)</th><th>한 화면 최대 조합</th><th>한 화면 최대 테두리 상자(1280)</th><th>모서리 값</th></tr>${bold}</table></div>
-<h2>간격</h2><div class="two">${tbl("gap", R.gap, "", "부품 사이(gap)", 0)}${tbl("pad", R.gap, "", "안쪽 여백(padding)", 0)}</div>
+<h2>글자</h2>${tbl("size", R.size, "", "글자 크기", 0)}<div class="wrap"><table><caption>굵기와 조합</caption><tr><th>앱</th><th>굵은 글(600 이상)의 비</th><th>크기 · 줄 높이 · 굵기 조합(전체)</th><th>한 화면 최대 조합</th><th>한 화면 최대 테두리 상자(1280)</th><th>radius 값</th></tr>${bold}</table></div>
+<h2>간격</h2><div class="two">${tbl("gap", R.gap, "", "컴포넌트 사이(gap)", 0)}${tbl("pad", R.gap, "", "안쪽 여백(padding)", 0)}</div>
 <h2>누르는 것의 높이</h2><div class="two">${tbl("ctl", R.ctl, "", "360", 360)}${tbl("ctl", R.ctl, "", "1280", 1280)}</div>
-<h2>카드</h2><div class="wrap"><table><tr><th>앱</th><th>폭</th><th>카드 크기(많은 순)</th></tr>${cards}</table></div>
+<h2>카드</h2><div class="wrap"><table><tr><th>앱</th><th>너비</th><th>카드 크기(많은 순)</th></tr>${cards}</table></div>
 <h2>화면 캡처</h2><p>왼쪽 1280, 오른쪽 360입니다.</p>${shots}</html>`)
 for (const a of A) console.log(NAME[a], "크기", JSON.stringify(Object.fromEntries(Object.entries(sum(D[a], "size")).map(([k, n]) => [k, pct(n, tot(sum(D[a], "size")))]).filter(([, p]) => p >= 1))), "굵은글", pct(D[a].reduce((s, x) => s + x.bold, 0), D[a].reduce((s, x) => s + x.chars, 0)))
 for (const a of A) for (const vw of [360, 1280]) { const m = sum(D[a].filter((r) => r.vw === vw), "ctl"); console.log(NAME[a], vw, "높이", Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 8).map((x) => x.join("×")).join(" ")) }

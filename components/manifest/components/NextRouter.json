@@ -3,11 +3,11 @@
   "name": "NextRouter",
   "path": "dist/next/next-router.d.ts",
   "import": "import { NextRouter } from \"kriedombu-ui/next\"",
-  "summary": "Next 앱의 루트에 한 번 — 링크 · 이동 · 떠날 때 안내를 Next 라우터로 잇는다",
-  "description": "Next 앱의 루트에 한 번 — 링크 · 이동 · 떠날 때 안내를 Next 라우터로 잇는다",
+  "summary": "Next 앱의 루트에 한 번 — 링크 · 이동 · 이탈 확인을 Next 라우터로 잇는다",
+  "description": "Next 앱의 루트에 한 번 — 링크 · 이동 · 이탈 확인을 Next 라우터로 잇는다",
   "jsDocTags": {
     "root": [
-      "앱 뿌리에 한 번 — docs/getting-started.md 5절(check:usage ⑪)"
+      "앱 루트에 한 번 — docs/getting-started.md 5절(check:usage ⑪)"
     ]
   },
   "layer": null,
@@ -45,7 +45,7 @@
   "stories": [
     {
       "id": "next-router--1",
-      "name": "docs/getting-started.md 토막 1",
+      "name": "docs/getting-started.md 코드 예 1",
       "snippet": "import localFont from \"next/font/local\"\nimport \"./globals.css\"\nimport { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from \"kriedombu-ui\"\nimport { NextRouter, RouteAnnouncer } from \"kriedombu-ui/next\"\n\nconst pretendard = localFont({\n  src: \"../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2\",\n  weight: \"45 920\",\n  variable: \"--kui-font-body\",\n})\nconst THEME = { storageKey: \"my-theme\", colors: { light: \"#ffffff\", dark: \"#12140f\" } }\n\n<html lang=\"ko\" data-theme=\"light\" data-density=\"compact\" data-radius=\"up\" className={`light ${pretendard.variable}`} suppressHydrationWarning>\n  <head>\n    <ThemeScript config={THEME} />\n  </head>\n  <body>\n    <NextRouter>\n      <ThemeConfigProvider config={THEME}>\n        {children}\n        <RouteAnnouncer />\n        <Toaster />\n        <LeaveGuard />\n      </ThemeConfigProvider>\n    </NextRouter>\n  </body>\n</html>"
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "id": "next-router--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { NextRouter, RouteAnnouncer } from \"kriedombu-ui/next\"\n\n<NextRouter locale=\"ko-KR\" timeZone=\"Asia/Seoul\">\n  {children}\n  <RouteAnnouncer />\n</NextRouter>"
     }
   ]

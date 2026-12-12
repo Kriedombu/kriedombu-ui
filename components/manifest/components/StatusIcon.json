@@ -4,7 +4,7 @@
   "path": "dist/status/StatusIcon.d.ts",
   "import": "import { StatusIcon } from \"kriedombu-ui\"",
   "summary": "상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H).",
-  "description": "상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H). 그림은 승인된 견본(견본.jsx:17-20). 늘 장식이다",
+  "description": "상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H). 그림은 승인된 데모(데모.jsx:17-20). 늘 장식이다",
   "jsDocTags": {},
   "layer": null,
   "layerEn": null,
@@ -66,7 +66,7 @@
     },
     {
       "id": "status-icon--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { StatusIcon } from \"kriedombu-ui\"\n\n<p role=\"status\">\n  <StatusIcon kind=\"success\" size={16} />\n  저장했습니다\n</p>"
     }
   ]

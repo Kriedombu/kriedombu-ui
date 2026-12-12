@@ -1,4 +1,4 @@
-// 황금 페이지 · 문서 + 패널 틀 DocumentPage(D10 ⑤) — 문서 한 장을 앞뒤로 넘기며 검토하는 화면(계약서 검토). 셸은 AdminFrame(admin-frame.tsx)
+// 예제 페이지 · 문서 + 패널 템플릿 DocumentPage(D10 ⑤) — 문서 한 장을 앞뒤로 넘기며 검토하는 화면(계약서 검토). 셸은 AdminFrame(admin-frame.tsx)
 // 영역: 위 줄(뒤로 · 제목 h1 · 앞뒤 이동) → 남은 높이를 채우는 본문. 본문은 SplitPane 두 칸(문서 · 검토 칸) — 칸마다 따로 스크롤
 // 위 줄은 자료(bar)로만 받는다 — 제목 · 뒤로 링크 · 앞뒤 주소
 import {

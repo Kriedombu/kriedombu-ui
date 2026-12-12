@@ -1,4 +1,4 @@
-// 시스템 검사 7 — 화면 높이는 dvh(W1-첫일 3절 11 · 50:91 · 50:188 「HeroUI는 85vh — dvh로 바꿈」 · 50:222 「견본 35vh를 dvh로」 ·
+// 시스템 검사 7 — 화면 높이는 dvh(W1-첫일 3절 11 · 50:91 · 50:188 「HeroUI는 85vh — dvh로 바꿈」 · 50:222 「데모 35vh를 dvh로」 ·
 //   70:206 · 70:275 「100dvh」 · 40:554 `--kui-screen-h`)
 // 보는 것: components/ · app/의 CSS와 코드(주석 뺌 · 문자열 안은 봄)에서 vh · svh · lvh 단위(휴대폰 주소 막대에 따라 화면이 가려지거나 남음)와
 //   Tailwind의 화면 높이 클래스(h-screen · min-h-screen · max-h-screen = 100vh, h-svh · h-lvh, 대괄호 값 안의 vh).
@@ -7,7 +7,7 @@
 // ② 아래 고정 막대 몫(결정 161 G14 · WCAG C43): tokens.css의 `--kui-screen-h` 정의마다 `var(--kui-bottom-h)`를 빼고, base.css의 html이
 //    `padding-bottom: var(--kui-bottom-h)` — 화면 높이와 문서 끝 여백이 같은 변수를 한 곳에서. 하나라도 빠지면 짧은 쪽에서 막대 높이만큼 헛 스크롤
 //    (브라우저 검사는 check:layout 10). StickyBar 자리 div(`sticky-bar-space`)가 다시 생겨도 빨강(여백이 두 번 셈)
-// 환경: SCREEN_ROOTS(쉼표 — 위반 주입 시험용. 기본 components,app) · SCREEN_TOKENS · SCREEN_BASE(② 대상 파일 — 위반 주입 시험용)
+// 환경: SCREEN_ROOTS(쉼표 — 위반 주입 테스트용. 기본 components,app) · SCREEN_TOKENS · SCREEN_BASE(② 대상 파일 — 위반 주입 테스트용)
 import { existsSync } from "node:fs"
 import path from "node:path"
 
@@ -86,7 +86,7 @@ for (const file of files) {
   const at = text.indexOf("sticky-bar-space")
   if (at >= 0)
     bad.push(
-      `${file}:${lineOf(text, at)} sticky-bar-space — 막대 자리 div는 걷었다(문서 끝 여백은 html 한 곳 · G14)`
+      `${file}:${lineOf(text, at)} sticky-bar-space — 막대 자리 div는 제거했다(문서 끝 여백은 html 한 곳 · G14)`
     )
 }
 

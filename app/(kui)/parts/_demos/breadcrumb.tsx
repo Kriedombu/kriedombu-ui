@@ -32,7 +32,7 @@ export default function BreadcrumbDemo() {
           ]}
         />
       </Section>
-      <Section id="bar" title="상단바(bar) — 28 · 29자">
+      <Section id="bar" title="상단 바(bar) — 28 · 29자">
         <div className="demo-col">
           <div className="demo-box" style={{ display: "flex" }}>
             <Breadcrumb
@@ -58,7 +58,7 @@ export default function BreadcrumbDemo() {
           </div>
         </div>
       </Section>
-      <Section id="narrow" title="상단바 360 · 320">
+      <Section id="narrow" title="상단 바 360 · 320">
         <div className="demo-scroll" data-scroll-x="">
           {[360, 320].map((w) => (
             <div
@@ -92,7 +92,7 @@ export default function BreadcrumbDemo() {
           />
         </div>
         {crumb && <SetCrumb label="A-012 한빛식품" />}
-        {/* 둘째는 바로 위 칸 주소도 — 온 목록의 조건(쪽 · 거름)을 되살림 */}
+        {/* 둘째는 바로 위 칸 주소도 — 온 목록의 조건(쪽 · 거름)을 복원 */}
         {crumb2 && (
           <SetCrumb
             label="B-034 바른유통"

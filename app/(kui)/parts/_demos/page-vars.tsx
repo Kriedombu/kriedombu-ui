@@ -5,7 +5,7 @@ import { Button, Field, useFocusInHeader, usePageVar } from "kriedombu-ui"
 
 import { Section } from "./_section"
 
-/** 붙은 머리글 — 높이를 --kui-header-h에, 안에 초점이 있으면 <html data-focus-in-header> */
+/** 붙은 헤더 — 높이를 --kui-header-h에, 안에 포커스가 있으면 <html data-focus-in-header> */
 function Header({ thin }: { thin: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-header-h", ref)
@@ -23,12 +23,12 @@ function Header({ thin }: { thin: boolean }) {
         padding: thin ? "4px 8px" : "16px 8px",
       }}
     >
-      <Field label="머리글 검색" data-testid="header-search" />
+      <Field label="헤더 검색" data-testid="header-search" />
     </div>
   )
 }
 
-/** 아래에 붙은 막대 — 높이를 --kui-float-h에 */
+/** 아래에 sticky 바 — 높이를 --kui-float-h에 */
 function Bar({ id, height }: { id: string; height: number }) {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-float-h", ref)
@@ -50,7 +50,7 @@ function Bar({ id, height }: { id: string; height: number }) {
   )
 }
 
-/** 위 띠 — 높이를 --kui-top-h에(합) */
+/** 위 밴드 — 높이를 --kui-top-h에(합) */
 function Strip({ id }: { id: string }) {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-top-h", ref)
@@ -92,14 +92,14 @@ export default function PageVarsDemo() {
             data-testid="toggle-thin"
             onPress={() => setThin((v) => !v)}
           >
-            머리글 {thin ? "두껍게" : "얇게"}
+            헤더 {thin ? "두껍게" : "얇게"}
           </Button>
           <Button
             variant="outline"
             data-testid="add-strip"
             onPress={() => setStrips((n) => (n + 1) % 3)}
           >
-            위 띠 {strips}개
+            위 밴드 {strips}개
           </Button>
           <a
             href="#far-title"

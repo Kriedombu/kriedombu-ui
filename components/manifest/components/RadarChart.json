@@ -60,7 +60,7 @@
   "stories": [
     {
       "id": "radar-chart--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { RadarChart } from \"kriedombu-ui\"\n\n<RadarChart label=\"맛 지표\" data={taste} />"
     },
     {

@@ -11,9 +11,9 @@ export type RetryButtonProps = DomProps & {
   /** 약속을 돌려주면 끝날 때까지 처리 중 */
   onRetry: () => void | Promise<unknown>
   label?: string
-  /** 오류 화면의 주 동작은 primary */
+  /** 오류 화면의 주요 액션은 primary */
   variant?: "outline" | "primary"
-  /** md 단추 높이(--kui-c-h) · sm 얇은 단추(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 창(66)은 sm(W2 D2 66) */
+  /** md 버튼 높이(--kui-c-h) · sm 얇은 버튼(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 창(66)은 sm(W2 D2 66) */
   size?: "md" | "sm"
   /** 도는 화살표의 자리 — start 글 앞 · end 글 뒤(1 Button spinnerPlacement와 같은 꼴 · W2 D2 71) */
   iconPlacement?: "start" | "end"
@@ -41,7 +41,7 @@ const quiet = (e: unknown) => {
   if (process.env.NODE_ENV !== "production") console.error(e)
 }
 
-/** 도는 화살표가 지금 바퀴를 마칠 때 — 그림이 없거나 사건이 오지 않으면(숨은 탭 · 움직임이 멈춘 엔진) 한 바퀴 시간 뒤 */
+/** 도는 화살표가 지금 바퀴를 마칠 때 — 그림이 없거나 사건이 오지 않으면(숨은 탭 · 모션이 멈춘 엔진) 한 바퀴 시간 뒤 */
 const turnDone = (icon: Element | null | undefined) =>
   new Promise<void>((done) => {
     const t = setTimeout(finish, TURN_MS + 100)
@@ -91,7 +91,7 @@ export function RetryButton({
     if (Date.now() - s.at > STREAK_MS) s.n = 0
     s.n++
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    // 처리 중 내내 글과 화살표가 그대로 있고 화살표만 돈다 — 가운데 도는 표시로 바꾸지 않는다(W2 D2 71). 움직임 줄이기면 돌지 않는다
+    // 처리 중 내내 글과 화살표가 그대로 있고 화살표만 돈다 — 가운데 스피너로 바꾸지 않는다(W2 D2 71). 동작 줄이기면 돌지 않는다
     setPhase("busy")
     let work: Promise<unknown>
     try {
@@ -139,7 +139,7 @@ export function RetryButton({
       variant={variant}
       size={size}
       isPending={busy}
-      // 쉬는 동안의 글로 폭이 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
+      // 쉬는 동안의 글로 너비가 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
       labels={[name, copy.retry.wait(Math.ceil(REST_MAX_MS / 1000))]}
       startIcon={iconPlacement === "start" ? icon : undefined}
       endIcon={iconPlacement === "end" ? icon : undefined}

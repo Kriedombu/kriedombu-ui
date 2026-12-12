@@ -1,7 +1,7 @@
-// 쓰는 법 덧토막(D10 ⑤) — 부품 매니페스트(scripts/manifest.mjs → components/manifest/)의 코드 토막 셋(stories)을 쓰는 법 · 패키지 문서 · 황금 페이지 · 부품 견본 · 견본 화면에서
-// 다 채우지 못한 부품만 손으로 더한다. 키 = 계약 부품 이름(쓰는 법 줄 하나가 여러 이름을 덮고, 대장 줄이 없는 기반 부품도 있어 slug가 아니라 이름)
-// 검사: pnpm check:usage(이름이 계약 부품 · 토막이 그 이름을 씀 · import가 진입점에서 나감 · 컴파일 — 쓰는 법 코드와 같은 길) · pnpm check:manifest(토막 셋이 찼는가)
-// 글: 부품 견본의 꼴을 따르고(데이터 · 처리기는 토막 밖 이름) · 같은 쪽의 쓰는 법과 겹치지 않는 쓰임을 보인다
+// 사용법 추가 코드 예(D10 ⑤) — 컴포넌트 매니페스트(scripts/manifest.mjs → components/manifest/)의 코드 예 셋(stories)을 사용법 · 패키지 문서 · 예제 페이지 · 컴포넌트 데모 · 샘플 화면에서
+// 다 채우지 못한 컴포넌트만 손으로 더한다. 키 = 계약 컴포넌트 이름(사용법 줄 하나가 여러 이름을 덮고, 레지스트리 줄이 없는 기반 컴포넌트도 있어 slug가 아니라 이름)
+// 검사: pnpm check:usage(이름이 계약 컴포넌트 · 코드 예가 그 이름을 씀 · import가 진입점에서 나감 · 컴파일 — 사용법 코드와 같은 길) · pnpm check:manifest(코드 예 셋이 찼는가)
+// 글: 컴포넌트 데모의 꼴을 따르고(데이터 · 처리기는 코드 예 밖 이름) · 같은 쪽의 사용법과 겹치지 않는 쓰임을 보인다
 export const EXAMPLES: Readonly<Record<string, readonly string[]>> = {
   AdminFrame: [
     `import { AdminFrame } from "kriedombu-ui"
@@ -38,7 +38,7 @@ export const EXAMPLES: Readonly<Record<string, readonly string[]>> = {
   AriaRouter: [
     `import { AriaRouter } from "kriedombu-ui"
 
-// Next가 아닌 앱 — 앱 라우터의 이동 함수를 넘긴다(Next 앱은 kriedombu-ui/next의 라우터 부품)
+// Next가 아닌 앱 — 앱 라우터의 이동 함수를 넘긴다(Next 앱은 kriedombu-ui/next의 라우터 컴포넌트)
 <AriaRouter navigate={(href) => navigate(href)} locale="ko-KR" timeZone="Asia/Seoul">
   {children}
 </AriaRouter>`,
@@ -188,7 +188,7 @@ import { CountBadgeAnchor, IconButton } from "kriedombu-ui"
   FilterToggle: [
     `import { FilterDrawer, FilterPanel, FilterToggle, Row, SearchField } from "kriedombu-ui"
 
-// 검색 줄 끝 — 필터 칸이 숨는 폭에서만 단추가 보이고, 서랍은 링크 꼴(주소가 조건)
+// 검색 줄 끝 — 필터 칸이 숨는 너비에서만 버튼이 보이고, 드로어는 링크 꼴(주소가 조건)
 <Row justify="between">
   <SearchField label="상품 검색" name="q" />
   <FilterToggle>
@@ -340,7 +340,7 @@ import { ListPending } from "kriedombu-ui/app/next"
   ListQueryProvider: [
     `import { ListPending, ListQueryProvider } from "kriedombu-ui/app/next"
 
-// 목록 화면을 감싼다 — 안의 조건 바꾸기(목록 조건 훅 · 검색 글 훅)가 같은 isPending을 본다
+// 목록 화면을 감싼다 — 안의 조건 바꾸기(목록 쿼리 훅 · 검색 글 훅)가 같은 isPending을 본다
 <ListQueryProvider>
   <ListPending />
   {children}
@@ -392,7 +392,7 @@ import { NavDrawerRow } from "kriedombu-ui"
   SiteFrame: [
     `import { SiteFrame } from "kriedombu-ui"
 
-// 머리글 자리는 데이터로만(결정 161 G1) — 위 띠 · 검색 · 주요 행동 · 계정 메뉴(링크 · 누름 묶음)
+// 헤더 자리는 데이터로만(결정 161 G1) — 위 밴드 · 검색 · 주요 액션 · 계정 메뉴(링크 · 누름 묶음)
 <SiteFrame
   brand={{ name: "자재몰", href: "/" }}
   nav={menu}
@@ -417,7 +417,7 @@ import { NavDrawerRow } from "kriedombu-ui"
   NavLocation: [
     `import { NavLocation } from "kriedombu-ui"
 
-// Next가 아닌 앱 — 라우터의 지금 주소를 셸에 넘긴다(Next 앱은 kriedombu-ui/next의 위치 부품이 대신 넘긴다)
+// Next가 아닌 앱 — 라우터의 지금 주소를 셸에 넘긴다(Next 앱은 kriedombu-ui/next의 위치 컴포넌트가 대신 넘긴다)
 <NavLocation value={{ pathname: location.pathname, search: location.search }}>
   {shell}
 </NavLocation>`,
@@ -438,7 +438,7 @@ import { Suspense } from "react"
 import { usePathname, useSearchParams } from "next/navigation"
 import { NavProgress } from "kriedombu-ui"
 
-// 질의를 읽는 잎만 Suspense 안에 — 정적으로 미리 그리는 경로의 next build가 통과
+// 질의를 읽는 사용하는 앱만 Suspense 안에 — 정적으로 미리 그리는 경로의 next build가 통과
 function RouteProgress() {
   const pathname = usePathname()
   const query = useSearchParams().toString()
@@ -550,14 +550,14 @@ export function AppProgress() {
 </html>`,
     `import { AriaRouter, ThemeSync } from "kriedombu-ui"
 
-// Next가 아닌 앱의 뿌리 — 기본 저장 이름(theme)을 쓰면 테마 설정 공급자 없이 이것 하나
+// Next가 아닌 앱의 루트 — 기본 storageKey(theme)를 쓰면 테마 설정 공급자 없이 이것 하나
 <AriaRouter navigate={navigate}>
   <ThemeSync />
   {children}
 </AriaRouter>`,
     `import { ThemeSync } from "kriedombu-ui"
 
-// 기본 설정(저장 이름 theme)으로 모드를 맞춘다 — 설정을 바꾸면 테마 설정 공급자
+// 기본 설정(storageKey theme)으로 모드를 맞춘다 — 설정을 바꾸면 테마 설정 공급자
 <body>
   {children}
   <ThemeSync />

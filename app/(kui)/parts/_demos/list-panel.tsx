@@ -1,7 +1,7 @@
 "use client"
 
 // 화면2r ListPanel — 주소가 조건을 든다(101 useListQuery · 필터 · 정렬 · 검색 replace, 페이지 push)
-// 필터 자리는 36 필터 단추(FilterPick — 점선 · 고른 값만 · 판 아래 해제)
+// 필터 자리는 36 필터 버튼(FilterPick — 점선 · 고른 값만 · 판 아래 해제)
 import {
   ButtonLink,
   CellEnd,
@@ -228,7 +228,7 @@ function Screen() {
 export default function ListPanelDemo() {
   return (
     <>
-      <Section id="screen" title="목록 패널 — 도구 줄 · 조건 줄 · 표 · 페이지">
+      <Section id="screen" title="목록 패널 — 툴바 · 조건 줄 · 표 · 페이지">
         <Screen />
       </Section>
       <div style={{ height: 900 }} data-testid="spacer" />

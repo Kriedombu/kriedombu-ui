@@ -1,4 +1,4 @@
-// 25 OTPField — 명세 25의 시험 줄과 유즈케이스 UC-25
+// 25 OTPField — 명세 25의 테스트 줄과 유즈케이스 UC-25
 import {
   DENSITIES,
   THEMES,
@@ -119,7 +119,7 @@ export default {
       t.eq(await described(el), "문자로 받은 숫자 6자리입니다.", "설명")
       t.ok(
         await t.page
-          .getByRole("textbox", { name: "이름표 없는 인증번호" })
+          .getByRole("textbox", { name: "라벨 없는 인증번호" })
           .count(),
         "aria-label"
       )
@@ -146,13 +146,13 @@ export default {
       await t.$('[data-testid="four"] label').click()
       t.ok(
         await input(t, "four").evaluate((x) => x === document.activeElement),
-        "이름표를 누르면 초점"
+        "라벨을 누르면 포커스"
       )
     },
-    "UC-25-06 확인 중 잠김(모양 그대로) · 거절 — 초점과 오류 · 비활성 + 오류":
+    "UC-25-06 확인 중 잠김(모양 그대로) · 거절 — 포커스와 오류 · 비활성 + 오류":
       async (t) => {
         await t.open({ theme: "web" })
-        // 거절하는 때를 시험이 정한다(견본의 0.6초 대신) — 확인 중을 재는 동안 끝나지 않게
+        // 거절하는 때를 테스트가 정한다(데모의 0.6초 대신) — 확인 중을 재는 동안 끝나지 않게
         await t.page.evaluate(() => (window.__kuiHold = true))
         await input(t, "check").focus()
         await t.type("111111", { delay: 30 })
@@ -187,7 +187,7 @@ export default {
           .catch(() => {})
         t.ok(
           await input(t, "check").evaluate((x) => x === document.activeElement),
-          "초점"
+          "포커스"
         )
         t.eq(
           await described(input(t, "check")),
@@ -223,7 +223,7 @@ export default {
       await t.wait(80)
       t.eq(await t.$("@done").textContent(), "123456|123457", "두 번")
     },
-    "UC-25-08 · 05 20-32 자리 폭 · 높이 · 사이 8, 좁으면 사이 4 · 폭이 줄고 높이는 그대로 · 넘침 0 · 숫자 굵기 400(입력 글 — HeroUI 600을 덮음)":
+    "UC-25-08 · 05 20-32 자리 너비 · 높이 · 사이 8, 좁으면 사이 4 · 너비가 줄고 높이는 그대로 · 넘침 0 · 숫자 굵기 400(입력 글 — HeroUI 600을 덮음)":
       async (t) => {
         await t.open()
         await paste(t, "a", "123456")
@@ -318,7 +318,7 @@ export default {
         "올림"
       )
     },
-    "W2 D2 25 숫자는 친 그때 바로 보임 — 들어오는 움직임(투명도 · 크기) 없음 · 지울 때도 바로":
+    "W2 D2 25 숫자는 친 그때 바로 보임 — 들어오는 모션(투명도 · 크기) 없음 · 지울 때도 바로":
       async (t) => {
         await t.open()
         await input(t, "a").focus()
@@ -343,7 +343,7 @@ export default {
             ["1", "none", 0, "1", "none"],
             ["2", "none", 0, "1", "none"],
           ],
-          "친 숫자 — 움직임 없음 · 투명도 1 · 크기 그대로"
+          "친 숫자 — 모션 없음 · 투명도 1 · 크기 그대로"
         )
         await t.page.keyboard.press("Backspace")
         t.eq(await shown(t, "a"), "1_____", "지우면 바로 빔")
@@ -358,10 +358,10 @@ export default {
                 .filter((a) => a.animationName !== "caret-blink").length
           ),
           0,
-          "자리 안에 커서 말고 도는 움직임 없음"
+          "자리 안에 커서 말고 도는 모션 없음"
         )
       },
-    "UC-25-09 움직임 줄이기 — 커서 · 글자의 움직임 없음": Object.assign(
+    "UC-25-09 동작 줄이기 — 커서 · 글자의 모션 없음": Object.assign(
       async (t) => {
         await t.open()
         await input(t, "a").focus()
@@ -378,12 +378,12 @@ export default {
                 )
               })
             ),
-          "움직임"
+          "모션"
         )
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "강제 색 — 자리 테두리와 지금 자리가 갈림": Object.assign(
+    "강제 색상 — 자리 테두리와 지금 자리가 갈림": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()
@@ -400,14 +400,14 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
-    "UC-25-10 값이 있는 칸에 초점이 남은 채 문서의 선택이 밖으로 나가면 되찾지 않음 — VoiceOver가 다음 글로 넘어감(결정 190)":
+    "UC-25-10 값이 있는 칸에 포커스가 남은 채 문서의 선택이 밖으로 나가면 되찾지 않음 — VoiceOver가 다음 글로 넘어감(결정 190)":
       async (t) => {
         await t.open()
         for (const typed of ["123", "123456"]) {
           await input(t, "a").focus()
           await t.type(typed, { delay: 40 })
           t.eq(await shown(t, "a"), typed.padEnd(6, "_"), "친 번호")
-          // VoiceOver 커서가 다음 글로 가면 문서의 선택은 그 글로, DOM 초점은 입력에 남는다
+          // VoiceOver 커서가 다음 글로 가면 문서의 선택은 그 글로, DOM 포커스는 입력에 남는다
           const seen = await t.page.evaluate(async () => {
             const el = document.querySelector('[data-testid="a"] input')
             const p = document.createElement("p")
@@ -440,7 +440,7 @@ export default {
             await t.page.keyboard.press("Backspace")
         }
       },
-    "05 20-5 붙기 전에 친 번호가 남고 onChange 한 번": async (t) => {
+    "05 20-5 하이드레이션 전에 친 번호가 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "otp-field", async () => {
         await input(t, "early").focus()
         await t.type("1234")

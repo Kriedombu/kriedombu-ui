@@ -1,4 +1,4 @@
-// 94 SplitPane — 명세 40의 94 · 05 40-14 · 40-28-30의 시험 줄과 유즈케이스
+// 94 SplitPane — 명세 40의 94 · 05 40-14 · 40-28-30의 테스트 줄과 유즈케이스
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const bar = (id) => `[data-testid="${id}"] [role="separator"]`
 const w = (t, s) => t.$(s).evaluate((e) => e.getBoundingClientRect().width)
@@ -9,7 +9,7 @@ export default [
   {
     slug: "split-pane",
     tests: {
-      "UC-94-07 처음 반반 · 끌어 왼쪽 끝까지 — 320에서 멈춤 · 글 고르기 막음 · 놓으면 앱에 알림 · 문서 틀 위로 지나도 끌림":
+      "UC-94-07 처음 반반 · 끌어 왼쪽 끝까지 — 320에서 멈춤 · 글 고르기 막음 · 놓으면 앱에 알림 · 문서 템플릿 위로 지나도 끌림":
         async (t) => {
           await t.open()
           const A = await avail(t, "wide")
@@ -18,7 +18,7 @@ export default [
           const y = b.y + 200
           await t.page.mouse.move(b.x + 4, y)
           await t.page.mouse.down()
-          // 오른쪽 문서 틀(iframe) 위로 지난다
+          // 오른쪽 문서 템플릿(iframe) 위로 지난다
           const frame = await t.rect('[data-testid="wide"] iframe')
           await t.page.mouse.move(b.x + 120, y, { steps: 4 })
           await t.page.mouse.move(frame.x + 20, y, { steps: 8 })
@@ -45,10 +45,10 @@ export default [
             "onRatioChange"
           )
         },
-      "UC-94-08 키보드 — ← 5% · → 5% · Home · End · Enter 반반 ↔ 앞 폭 · 고리":
+      "UC-94-08 키보드 — ← 5% · → 5% · Home · End · Enter 반반 ↔ 앞 너비 · 고리":
         async (t) => {
           await t.open()
-          // 막대 뒤의 첫 단추에서 Shift+Tab — 키보드로 막대에 선다
+          // 막대 뒤의 첫 버튼에서 Shift+Tab — 키보드로 막대에 선다
           await t.page
             .locator('[data-testid="wide"] .kui-split-pane-tools button')
             .first()
@@ -64,7 +64,7 @@ export default [
                 getComputedStyle(e).outlineWidth,
               ]),
             [true, "2px"],
-            "막대에 초점 · 고리"
+            "막대에 포커스 · 고리"
           )
           await t.page.keyboard.press("ArrowLeft")
           t.eq(await now(t, "wide"), "45", "← 5%")
@@ -93,10 +93,10 @@ export default [
           t.eq(
             await now(t, "wide"),
             await t.$(bar("wide")).getAttribute("aria-valuemax"),
-            "Enter 앞 폭"
+            "Enter 앞 너비"
           )
         },
-      "UC-94-09 role separator · 이름 · 값 · aria-controls 앞 칸 · 값 글 · 단추 묶음 이름":
+      "UC-94-09 role separator · 이름 · 값 · aria-controls 앞 칸 · 값 텍스트 · 버튼 그룹 이름":
         async (t) => {
           await t.open()
           const m = await t.$(bar("wide")).evaluate((e) => ({
@@ -117,24 +117,24 @@ export default [
           )
           t.eq(
             await t.$(bar("wide")).getAttribute("aria-valuetext"),
-            "왼쪽 칸 50%",
-            "값 글"
+            "왼쪽 패널 50%",
+            "값 텍스트"
           )
           t.eq(
             await t.$(bar("narrow")).getAttribute("aria-valuetext"),
             "문서 50%",
-            "값 글 — 앞 칸 이름"
+            "값 텍스트 — 앞 칸 이름"
           )
           t.eq(
             await t
               .$('[data-testid="wide"] .kui-split-pane-tools')
               .getAttribute("aria-label"),
-            "칸 너비 조절 단추",
-            "단추 묶음 이름은 막대와 다름"
+            "패널 너비 조절 버튼",
+            "버튼 그룹 이름은 막대와 다름"
           )
           t.ok(m.min > 0 && m.min < 50 && m.max > 50 && m.max < 100, "범위")
           t.ok(
-            /separator "칸 너비 조절"/.test(
+            /separator "패널 너비 조절"/.test(
               await t.page.locator(bar("wide")).ariaSnapshot()
             ),
             "이름"
@@ -146,7 +146,7 @@ export default [
             "앱 이름"
           )
         },
-      "UC-94-10 끌기를 대신하는 단추 셋 — 막대 위쪽 가운데 · 왼쪽 넓게 = 오른쪽 320 · 반반 · 오른쪽 넓게":
+      "UC-94-10 끌기를 대신하는 버튼 셋 — 막대 위쪽 가운데 · 왼쪽 넓게 = 오른쪽 320 · 반반 · 오른쪽 넓게":
         async (t) => {
           await t.open()
           const b = await t.rect(bar("wide"))
@@ -160,14 +160,14 @@ export default [
               .locator('[data-testid="wide"]')
               .getByRole("button", { name: n })
           await btn("왼쪽 넓게").click()
-          t.near(await w(t, "#wide-panel"), 320, 1.5, "오른쪽 칸 320")
+          t.near(await w(t, "#wide-panel"), 320, 1.5, "오른쪽 패널 320")
           await btn("반반").click()
           t.eq(await now(t, "wide"), "50", "반반")
           await btn("오른쪽 넓게").click()
-          t.near(await w(t, "#wide-doc"), 320, 1, "왼쪽 칸 320")
+          t.near(await w(t, "#wide-doc"), 320, 1, "왼쪽 패널 320")
           t.ok(Number(await t.$("@saved").textContent()) < 0.3, "앱에 알림")
         },
-      "UC-94-11 · 05 60·70-30 부모 768 → 767 — 위아래로 · 막대 없음 · 아래 고정 이동 단추 줄 없음 · float-h 0 · 적던 글과 초점 그대로(W2 판정 3-1)":
+      "UC-94-11 · 05 60·70-30 부모 768 → 767 — 위아래로 · 막대 없음 · 아래 고정 이동 버튼 그룹 없음 · float-h 0 · 적던 글과 포커스 그대로(W2 판정 3-1)":
         async (t) => {
           await t.open()
           t.eq(
@@ -192,7 +192,7 @@ export default [
           const panel = await t.rect("#n-panel")
           t.ok(panel.y >= doc.bottom - 0.5, "위아래로 이어짐")
           t.eq(await memo.inputValue(), "적던 글", "적던 글 그대로")
-          // 아래에 고정되는 것 — 이동 단추 줄(nav · 링크 · 고정 자리) 모두 없음(W2 판정 3-1)
+          // 아래에 고정되는 것 — 이동 버튼 그룹(nav · 링크 · 고정 자리) 모두 없음(W2 판정 3-1)
           t.eq(
             await t.$("@narrow").evaluate((root) => ({
               nav: root.querySelectorAll("nav").length,
@@ -202,7 +202,7 @@ export default [
               ).length,
             })),
             { nav: 0, links: 0, fixed: 0 },
-            "아래 고정 이동 단추 줄 없음"
+            "아래 고정 이동 버튼 그룹 없음"
           )
           t.eq(
             await t.page.evaluate(() =>
@@ -224,10 +224,15 @@ export default [
           )
           t.eq(await memo.inputValue(), "적던 글", "다시 넓어져도 글 그대로")
         },
-      "UC-94-12 앱이 기억한 폭(defaultRatio) — 없으면 반반": async (t) => {
+      "UC-94-12 앱이 기억한 너비(defaultRatio) — 없으면 반반": async (t) => {
         await t.open({ ratio: "0.3" })
         const A = await avail(t, "wide")
-        t.near(await w(t, "#wide-doc"), Math.max(320, 0.3 * A), 1, "기억한 폭")
+        t.near(
+          await w(t, "#wide-doc"),
+          Math.max(320, 0.3 * A),
+          1,
+          "기억한 너비"
+        )
         await t.open()
         t.near(await w(t, "#wide-doc"), A / 2, 1, "반반")
       },
@@ -248,7 +253,7 @@ export default [
           0,
           "다른 칸은 그대로"
         )
-        // 따로 스크롤하는 칸은 글쇠로 닿는다(넘칠 때만) · 이름은 구역 이동 단추의 글
+        // 따로 스크롤하는 칸은 키로 닿는다(넘칠 때만) · 이름은 구역 이동 버튼의 글
         t.eq(await cells.first().getAttribute("tabindex"), "0", "넘친 칸 Tab")
         t.eq(await cells.last().getAttribute("tabindex"), null, "안 넘친 칸")
         t.ok(
@@ -266,7 +271,7 @@ export default [
         t.ok(right <= b.x + 0.5, "막대 왼쪽에서 끝남")
         t.eq(await t.overflow(), 0, "넘침 0")
       },
-      "조절됨(ratio) — 최소 320으로 자르고 · 앱이 바꾸지 않으면 그대로": async (
+      "제어됨(ratio) — 최소 320으로 자르고 · 앱이 바꾸지 않으면 그대로": async (
         t
       ) => {
         await t.open()
@@ -316,7 +321,7 @@ export default [
             t.eq([g.width, g.height], [2, 24], `${mode} 손잡이 2 × 24`)
           }
         },
-      "UC-94-14 강제 색 — 막대와 손잡이가 보임": forced(async (t) => {
+      "UC-94-14 강제 색상 — 막대와 손잡이가 보임": forced(async (t) => {
         await t.open()
         t.eq(await t.css(bar("wide"), "border-left-style"), "solid", "선")
         t.ok(

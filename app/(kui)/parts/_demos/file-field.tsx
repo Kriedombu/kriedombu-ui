@@ -95,7 +95,7 @@ export default function FileFieldDemo() {
           <FileField data-testid="s-plain" label="빈 칸" />
           <FileField
             data-testid="s-current"
-            label="이미 올린 파일"
+            label="이미 업로드한 파일"
             name="current"
             isRequired
             current={{ name: "사업자등록증_나란상사_2026.pdf", size: 1240000 }}
@@ -129,7 +129,7 @@ export default function FileFieldDemo() {
             label="끌어다 놓기 없음"
             acceptsDrop={false}
           />
-          <FileField data-testid="aria" aria-label="이름표 없는 파일" />
+          <FileField data-testid="aria" aria-label="라벨 없는 파일" />
         </form>
       </Section>
       <Section id="long" title="긴 글">

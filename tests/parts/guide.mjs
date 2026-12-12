@@ -1,8 +1,8 @@
-// 한 페이지 설명(/guide — 액션플랜-디자인시스템 D4 「한 페이지 설명(사장님 · 개발자 · 디자이너)」)
-//  절 차례(데이터 SECTIONS) · 목차(78 세로 — 넓으면 왼쪽에 붙고 지금 절 표시 · 390은 위 링크 줄) · 「누가 무엇을」 세 줄 걷음(D4-1) ·
+// 한 페이지 설명(/guide — 액션플랜-디자인시스템 D4 「가이드(사장님 · 개발자 · 디자이너)」)
+//  절 차례(데이터 SECTIONS) · 목차(78 세로 — 넓으면 왼쪽에 붙고 지금 절 표시 · 390은 위 링크 줄) · 「누가 무엇을」 세 줄 제거(D4-1) ·
 //  녹색 강조(웹 테마 강조 역할 · 대비 글 4.5 · 선 3 · 라이트 · 다크) · 링크가 다 열림(페이지 안 앵커는 그 절이 있음) · 첫 화면(/)에서 링크
-//  토큰 값 = tokens.json(DTCG — 페이지가 적은 수를 원본과 견줌) · 테마 넷의 색 = docs/명세/테마-값.json · 층별 수 = 대장
-//  axe 0(라이트 · 미리 보기 다크 · 기기 다크) · 폭 390 가로 넘침 0(라이트 · 다크) · 설치 토막 = 데이터 · 7절 정한 기준 · 넓히는 법 = 데이터(근거 줄 · 코드 블록)
+//  토큰 값 = tokens.json(DTCG — 페이지가 적은 수를 원본과 견줌) · 테마 넷의 색 = docs/명세/테마-값.json · 층별 수 = 레지스트리
+//  axe 0(라이트 · 미리 보기 다크 · 기기 다크) · 너비 390 가로 넘침 0(라이트 · 다크) · 설치 코드 예 = 데이터 · 7절 정한 기준 · 넓히는 법 = 데이터(근거 줄 · 코드 블록)
 import { readFileSync } from "node:fs"
 
 import { axe } from "../axe.mjs"
@@ -72,7 +72,7 @@ const shown = (t) =>
     )
   )
 
-/** 강조 자리의 색과 대비 — 글은 그 바탕, 띠(안쪽 그림자)는 안쪽 바탕 · 바깥 바탕 둘과 */
+/** 강조 자리의 색과 대비 — 글은 그 바탕, 밴드(안쪽 그림자)는 안쪽 바탕 · 바깥 바탕 둘과 */
 const accentCheck = (t) =>
   t.page.evaluate((toc) => {
     const rgb = (s) =>
@@ -140,8 +140,8 @@ const accentCheck = (t) =>
         "절 링크": cr(fg(link), bg(link)),
       },
       line: {
-        "띠 · 지금 절 바탕": cr(strip, bg(cur)),
-        "띠 · 목차 바탕": cr(strip, bg(nav)),
+        "밴드 · 지금 절 바탕": cr(strip, bg(cur)),
+        "밴드 · 목차 바탕": cr(strip, bg(nav)),
       },
     }
   }, TOC)
@@ -186,7 +186,7 @@ export default {
   slug: "guide",
   path: "/guide",
   tests: {
-    "D4 절 차례 · 목차 = 절 · 「누가 무엇을」 세 줄 걷음 · 머리(이름 · 제목 · 한 줄)":
+    "D4 절 차례 · 목차 = 절 · 「누가 무엇을」 세 줄 제거 · 머리(이름 · 제목 · 한 줄)":
       async (t) => {
         await t.open()
         const got = await t.page
@@ -230,7 +230,7 @@ export default {
             ),
           ],
           [0, false, []],
-          "걷은 세 줄 없음"
+          "제거한 세 줄 없음"
         )
         t.eq(
           await t.page.evaluate(() => {
@@ -246,7 +246,7 @@ export default {
           "머리 — 이름 · 제목(넉넉 밀도의 t 28) · 한 줄"
         )
       },
-    "D4 목차 — 넓으면 왼쪽에 붙음 · 지금 절 표시(처음 · 스크롤 · 누름 · 쪽 끝) · 초점이 절 제목":
+    "D4 목차 — 넓으면 왼쪽에 붙음 · 지금 절 표시(처음 · 스크롤 · 누름 · 쪽 끝) · 포커스가 절 제목":
       Object.assign(
         async (t) => {
           await t.open()
@@ -266,11 +266,11 @@ export default {
           // 붙음 — 내려도 목차가 화면 위쪽에 남음
           const r = await t.rect(TOC)
           t.ok(r.y >= 0 && r.y < 80 && r.bottom <= 900, `붙은 목차 위 ${r.y}`)
-          // 누름 — 그 절로 가고 초점이 제목 · 주소 해시 · 지금 절
+          // 누름 — 그 절로 가고 포커스가 제목 · 주소 해시 · 지금 절
           await tocLink(t, "5. 배치 규칙").click()
           await t.settledScroll(null, { frames: 7 })
           await waitCurrent(t, "layout-h")
-          t.eq(await t.focused(), "5. 배치 규칙", "초점이 절 제목")
+          t.eq(await t.focused(), "5. 배치 규칙", "포커스가 절 제목")
           t.ok(t.page.url().endsWith("#layout-h"), "주소 해시")
           // 쪽 끝 — 해시 절이 화면 밖이면 마지막 절
           await t.scrolledTo(
@@ -307,7 +307,7 @@ export default {
             )
             t.ok(
               got.hue >= 60 && got.hue <= 160,
-              `${mode} 띠 색상 ${got.hue}° — 녹색`
+              `${mode} 밴드 색상 ${got.hue}° — 녹색`
             )
             for (const [k, v] of Object.entries(got.text))
               t.ok(v >= 4.5, `${mode} ${k} 대비 ${v}`)
@@ -343,7 +343,7 @@ export default {
               1,
               `${layer} 대표 ${s}`
             )
-        // 붙은 뒤에 눌러 앱 이동 길을 잰다(붙기 전이면 브라우저 이동 — check:test-waits ⑰)
+        // 붙은 뒤에 눌러 앱 이동 길을 잰다(하이드레이션 전이면 브라우저 이동 — check:test-waits ⑰)
         await openReady(t.page, `${t.base}/`)
         const link = t.page.locator(
           '[data-testid="guide-link"] a[href="/guide"]'
@@ -357,97 +357,96 @@ export default {
           "눌러서 열림"
         )
       },
-    "D4 토큰 값 = tokens.json(글 단계 · 간격 · 모서리 · 밀도 · 움직임)": async (
-      t
-    ) => {
-      await t.open()
-      const cells = (sel) =>
-        t.page
-          .locator(`${sel} [data-token]`)
-          .evaluateAll((rows) =>
-            rows.map((r) => [
-              r.dataset.token,
-              [...r.querySelectorAll("td")].map((td) => td.textContent),
-              r.textContent,
-            ])
-          )
-      const D = DENSITY_NAMES.map((d) => d.id)
-      const dens = await cells('[data-testid="density"]')
-      t.eq(
-        dens.map(([k, tds]) => [k, tds.slice(1)]),
-        DENSITY_ROWS.map((r) => [
-          r.token,
-          D.map((d) => v(TOKENS.density[d][r.token])),
-        ]),
-        "밀도 표"
-      )
-      const type = await cells('[data-testid="type-steps"]')
-      t.eq(
-        type.map(([k, tds]) => [k, tds[1]]),
-        TYPE_STEPS.map((s) => [
-          s.size,
-          D.map(
-            (d) =>
-              `${v(TOKENS.density[d][s.size])}/${v(TOKENS.density[d][s.lh])}`
-          ).join(" · "),
-        ]),
-        "글 단계"
-      )
-      // 표시 단계(결정 161 G5) — 밀도와 상관없는 한 값
-      const display = await cells('[data-testid="display-steps"]')
-      t.eq(
-        display.map(([k, , text]) => [k, text.split(" — ")[0]]),
-        DISPLAY_STEPS.map((s) => [
-          `display-${s.step}`,
-          `${s.step} · ${v(TOKENS.display[`display-${s.step}`])}/${v(TOKENS.display[`display-${s.step}-lh`])} · 자간 ${v(TOKENS.display[`display-${s.step}-ls`])}`,
-        ]),
-        "표시 단계"
-      )
-      const rad = await cells('[data-testid="radius"]')
-      t.eq(
-        rad.map(([k, tds]) => [k, tds.slice(1)]),
-        RADIUS_ROWS.map((r) => [
-          r.token,
-          ["base", "up"].map((k) =>
-            D.map((d) => v(TOKENS.radius[k][d][r.token])).join(" · ")
-          ),
-        ]),
-        "모서리"
-      )
-      const space = await cells('[data-testid="space"]')
-      t.eq(
-        space.map(([k, , text]) => [k, text]),
-        Object.entries(TOKENS.space).map(([k, d]) => [k, `${k} · ${v(d)}`]),
-        "간격"
-      )
-      // 막대 폭이 토큰 변수에서 옴 — 그려진 폭 = 값
-      const bars = await t.page
-        .locator('[data-testid="space"] [data-token] span[aria-hidden]')
-        .evaluateAll((s) => s.map((x) => x.getBoundingClientRect().width))
-      t.eq(
-        bars,
-        Object.values(TOKENS.space).map((d) => d.$value.value),
-        "간격 막대 폭"
-      )
-      const motion = await cells('[data-testid="motion"]')
-      t.eq(
-        motion.map(([k, , text]) => [
-          k,
-          text.includes(`${TOKENS.motion[k].$value.value}ms`),
-        ]),
-        MOTION_ROWS.map((r) => [r.token, true]),
-        "움직임 시간"
-      )
-      // 밀도 셋 견본 — 구역의 밀도대로 단추 높이
-      const h = await t.page
-        .locator('[data-testid="density-live"] [data-density-sample] button')
-        .evaluateAll((b) => b.map((x) => x.getBoundingClientRect().height))
-      t.eq(
-        h,
-        D.map((d) => TOKENS.density[d]["c-h"].$value.value),
-        "밀도 견본 단추 높이"
-      )
-    },
+    "D4 토큰 값 = tokens.json(타이포그래피 스케일 · 간격 · radius · 밀도 · 모션)":
+      async (t) => {
+        await t.open()
+        const cells = (sel) =>
+          t.page
+            .locator(`${sel} [data-token]`)
+            .evaluateAll((rows) =>
+              rows.map((r) => [
+                r.dataset.token,
+                [...r.querySelectorAll("td")].map((td) => td.textContent),
+                r.textContent,
+              ])
+            )
+        const D = DENSITY_NAMES.map((d) => d.id)
+        const dens = await cells('[data-testid="density"]')
+        t.eq(
+          dens.map(([k, tds]) => [k, tds.slice(1)]),
+          DENSITY_ROWS.map((r) => [
+            r.token,
+            D.map((d) => v(TOKENS.density[d][r.token])),
+          ]),
+          "밀도 표"
+        )
+        const type = await cells('[data-testid="type-steps"]')
+        t.eq(
+          type.map(([k, tds]) => [k, tds[1]]),
+          TYPE_STEPS.map((s) => [
+            s.size,
+            D.map(
+              (d) =>
+                `${v(TOKENS.density[d][s.size])}/${v(TOKENS.density[d][s.lh])}`
+            ).join(" · "),
+          ]),
+          "타이포그래피 스케일"
+        )
+        // 디스플레이 스케일(결정 161 G5) — 밀도와 상관없는 한 값
+        const display = await cells('[data-testid="display-steps"]')
+        t.eq(
+          display.map(([k, , text]) => [k, text.split(" — ")[0]]),
+          DISPLAY_STEPS.map((s) => [
+            `display-${s.step}`,
+            `${s.step} · ${v(TOKENS.display[`display-${s.step}`])}/${v(TOKENS.display[`display-${s.step}-lh`])} · 자간 ${v(TOKENS.display[`display-${s.step}-ls`])}`,
+          ]),
+          "디스플레이 스케일"
+        )
+        const rad = await cells('[data-testid="radius"]')
+        t.eq(
+          rad.map(([k, tds]) => [k, tds.slice(1)]),
+          RADIUS_ROWS.map((r) => [
+            r.token,
+            ["base", "up"].map((k) =>
+              D.map((d) => v(TOKENS.radius[k][d][r.token])).join(" · ")
+            ),
+          ]),
+          "radius"
+        )
+        const space = await cells('[data-testid="space"]')
+        t.eq(
+          space.map(([k, , text]) => [k, text]),
+          Object.entries(TOKENS.space).map(([k, d]) => [k, `${k} · ${v(d)}`]),
+          "간격"
+        )
+        // 막대 너비가 토큰 변수에서 옴 — 그려진 너비 = 값
+        const bars = await t.page
+          .locator('[data-testid="space"] [data-token] span[aria-hidden]')
+          .evaluateAll((s) => s.map((x) => x.getBoundingClientRect().width))
+        t.eq(
+          bars,
+          Object.values(TOKENS.space).map((d) => d.$value.value),
+          "간격 막대 너비"
+        )
+        const motion = await cells('[data-testid="motion"]')
+        t.eq(
+          motion.map(([k, , text]) => [
+            k,
+            text.includes(`${TOKENS.motion[k].$value.value}ms`),
+          ]),
+          MOTION_ROWS.map((r) => [r.token, true]),
+          "모션 시간"
+        )
+        // 밀도 셋 데모 — 구역의 밀도대로 버튼 높이
+        const h = await t.page
+          .locator('[data-testid="density-live"] [data-density-sample] button')
+          .evaluateAll((b) => b.map((x) => x.getBoundingClientRect().height))
+        t.eq(
+          h,
+          D.map((d) => TOKENS.density[d]["c-h"].$value.value),
+          "밀도 데모 버튼 높이"
+        )
+      },
     "D4 테마 넷 — 미리 보기의 색 = docs/명세/테마-값.json · axe": async (t) => {
       await t.open()
       for (const theme of ["web", "admin"])
@@ -483,7 +482,7 @@ export default {
           )
         }
     },
-    "D4 층별 부품 수 = 대장 · 층 다섯": async (t) => {
+    "D4 층별 컴포넌트 수 = 레지스트리 · 층 다섯": async (t) => {
       await t.open()
       const got = await t.page
         .locator('[data-guide="layers"] [data-layer]')
@@ -502,7 +501,7 @@ export default {
         "층별 수"
       )
     },
-    "D4 설치 토막 = 데이터 · 패키지 문서(README · docs/)와 같은 글": async (
+    "D4 설치 코드 예 = 데이터 · 패키지 문서(README · docs/)와 같은 글": async (
       t
     ) => {
       await t.open()
@@ -519,16 +518,16 @@ export default {
       t.eq(
         got,
         INSTALL.map((c) => [c.id, c.code, c.lang, 1]),
-        "설치 토막 · 언어 · 복사 단추(121 코드 블록)"
+        "설치 코드 예 · 언어 · 복사 버튼(121 코드 블록)"
       )
       const readme = readDocs(".")
       t.eq(
         INSTALL.filter((c) => !readme.includes(c.code)).map((c) => c.id),
         [],
-        "패키지 문서에 없는 토막"
+        "패키지 문서에 없는 코드 예"
       )
     },
-    "D10 ④ 템플릿 선택 — 줄 = 데이터(틀 이름 · 황금 페이지 링크 · 견본 화면 링크 · 링크는 견본 화면 대장 경로) · 배치 규칙 절 안":
+    "D10 ④ 템플릿 선택 — 줄 = 데이터(템플릿 이름 · 예제 페이지 링크 · 샘플 화면 링크 · 링크는 샘플 화면 레지스트리 경로) · 배치 규칙 절 안":
       async (t) => {
         await t.open()
         const got = await t.page
@@ -542,13 +541,13 @@ export default {
         t.eq(
           got,
           TEMPLATE_PICK.map((r) => [r.name, [r.golden, ...r.samples]]),
-          "틀 줄 · 황금 페이지 · 견본 화면"
+          "템플릿 줄 · 예제 페이지 · 샘플 화면"
         )
         const known = new Set(screens().map((s) => s.path))
         t.eq(
           got.flatMap(([, h]) => h).filter((h) => !known.has(h)),
           [],
-          "대장에 없는 황금 페이지"
+          "레지스트리에 없는 예제 페이지"
         )
       },
     "D4 7절 정한 기준 · 넓히는 법 — 따른 곳 · 고른 기준 · 묻는 순서 · 팔레트 규칙 · 넓히는 법 = 데이터 · 근거 줄 · 코드 블록 · axe":
@@ -604,7 +603,7 @@ export default {
           CRITERIA_REFS.map((r) => `${r.file}:${r.line}`),
           "근거 줄"
         )
-        // 근거 줄은 절 끝의 작은 글(--x · 흐린 색)
+        // 근거 줄은 절 끝의 작은 글(--x · 보조 텍스트 색)
         const [fs, xs, last] = await t.page
           .locator(`${sec} [data-testid="criteria-refs"]`)
           .evaluate((p) => [
@@ -624,7 +623,7 @@ export default {
     },
     ...Object.fromEntries(
       ["light", "dark"].map((mode) => [
-        `D4 폭 390 · 기기 ${mode === "light" ? "라이트" : "다크"} — 목차가 위 링크 줄 · 넘침 0 · axe 0`,
+        `D4 너비 390 · 기기 ${mode === "light" ? "라이트" : "다크"} — 목차가 위 링크 줄 · 넘침 0 · axe 0`,
         Object.assign(
           async (t) => {
             await t.open()

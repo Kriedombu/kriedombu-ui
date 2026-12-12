@@ -29,7 +29,7 @@ const FIRST: Pick[] = [
 ]
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`
 
-/** 담기 막대 — 펼친 목록 · 합계 · 단추 둘 · 거절 알림 · 전체 비우기 */
+/** 담기 막대 — 펼친 목록 · 합계 · 버튼 둘 · 거절 알림 · 전체 비우기 */
 function Cart({
   many = 0,
   hasReturn = false,
@@ -88,7 +88,7 @@ function Cart({
         ))}
         <div style={{ height: 400 }} />
         <Button variant="outline" data-testid="tail" ref={back}>
-          맨 아래 단추
+          맨 아래 버튼
         </Button>
         <TestOut data-testid="sent">{sent}</TestOut>
         <TestOut data-testid="hidden">{hidden}</TestOut>
@@ -195,7 +195,7 @@ function Save({ position }: { position: "fixed" | "sticky" }) {
   )
 }
 
-/** 글쇠판 · 안전 영역 없이도 접힌 채 시작하는 꼴(조절됨) */
+/** 키판 · 안전 영역 없이도 접힌 채 시작하는 꼴(제어됨) */
 function Folded() {
   const [isOpen, setOpen] = useState(false)
   return (
@@ -203,7 +203,7 @@ function Folded() {
       className="demo-box"
       tabIndex={0}
       role="region"
-      aria-label="접힌 막대 틀"
+      aria-label="접힌 막대 템플릿"
       style={{ maxHeight: 200, overflowY: "auto" }}
     >
       <p style={{ height: 160 }}>본문</p>
@@ -234,12 +234,12 @@ export default function StickyBarDemo() {
   const bar = q.get("bar") ?? "cart"
   return (
     <>
-      <Section id="frame" title="틀 안 — sticky">
+      <Section id="frame" title="템플릿 안 — sticky">
         <div
           data-testid="frame"
           tabIndex={0}
           role="region"
-          aria-label="틀"
+          aria-label="템플릿"
           style={{
             height: 260,
             overflowY: "auto",
@@ -249,7 +249,7 @@ export default function StickyBarDemo() {
           <div className="demo-col" style={{ padding: 16 }}>
             {Array.from({ length: 12 }, (_, i) => (
               <Button key={i} variant="outline" data-testid={`in${i}`}>
-                틀 안 단추 {i + 1}
+                템플릿 안 버튼 {i + 1}
               </Button>
             ))}
           </div>
@@ -263,7 +263,7 @@ export default function StickyBarDemo() {
           </StickyBar>
         </div>
       </Section>
-      <Section id="folded" title="접힌 채 · 조절됨">
+      <Section id="folded" title="접힌 채 · 제어됨">
         <Folded />
       </Section>
       <Section id="save-frame" title="저장 막대 — 바뀐 곳">
@@ -271,7 +271,7 @@ export default function StickyBarDemo() {
           style={{ height: 240, overflowY: "auto" }}
           tabIndex={0}
           role="region"
-          aria-label="저장 틀"
+          aria-label="저장 템플릿"
         >
           {bar !== "save" && <Save position="sticky" />}
         </div>

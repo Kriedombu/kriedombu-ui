@@ -1,4 +1,4 @@
-// 74 Mark · DueText — 명세 50의 시험 줄 · UC-74
+// 74 Mark · DueText — 명세 50의 테스트 줄 · UC-74
 import { axe } from "../axe.mjs"
 
 const TONE = {
@@ -11,35 +11,34 @@ export default [
   {
     slug: "mark",
     tests: {
-      "Mark — 체크 16 + 있음(본문색) · × 16 + 없음(흐린 글) · 덮은 글": async (
-        t
-      ) => {
-        await t.open({ theme: "web" })
-        for (const [id, kind, text, color] of [
-          ["on", "success", "있음", "foreground"],
-          ["off", "danger", "없음", "muted"],
-          ["own-on", "success", "서류 확인됨", "foreground"],
-        ]) {
-          t.eq(
-            await t
-              .$(`[data-testid="${id}"] svg`)
-              .evaluate((el) => [
-                el.dataset.kind,
-                el.getBoundingClientRect().width,
-                el.getAttribute("aria-hidden"),
-              ]),
-            [kind, 16, "true"],
-            `${id} 아이콘`
-          )
-          t.eq(await t.$(`@${id}`).textContent(), text, `${id} 글`)
-          t.eq(
-            await t.css(`@${id}`, "color"),
-            await t.token(`@${id}`, color),
-            `${id} 색`
-          )
-          t.eq(await t.css(`@${id}`, "column-gap"), "4px", "사이 4")
-        }
-      },
+      "Mark — 체크 16 + 있음(본문색) · × 16 + 없음(보조 텍스트) · 덮은 글":
+        async (t) => {
+          await t.open({ theme: "web" })
+          for (const [id, kind, text, color] of [
+            ["on", "success", "있음", "foreground"],
+            ["off", "danger", "없음", "muted"],
+            ["own-on", "success", "서류 확인됨", "foreground"],
+          ]) {
+            t.eq(
+              await t
+                .$(`[data-testid="${id}"] svg`)
+                .evaluate((el) => [
+                  el.dataset.kind,
+                  el.getBoundingClientRect().width,
+                  el.getAttribute("aria-hidden"),
+                ]),
+              [kind, 16, "true"],
+              `${id} 아이콘`
+            )
+            t.eq(await t.$(`@${id}`).textContent(), text, `${id} 글`)
+            t.eq(
+              await t.css(`@${id}`, "color"),
+              await t.token(`@${id}`, color),
+              `${id} 색`
+            )
+            t.eq(await t.css(`@${id}`, "column-gap"), "4px", "사이 4")
+          }
+        },
       "밀도 — Mark --b · DueText --x": async (t) => {
         for (const [density, b, x] of [
           ["compact", "14px", "12px"],
@@ -76,7 +75,7 @@ export default [
             )
           }
       },
-      "DueText — 글은 그대로 · 숫자 폭 고정 · 아이콘 14는 줄 때만": async (
+      "DueText — 글은 그대로 · 숫자 너비 고정 · 아이콘 14는 줄 때만": async (
         t
       ) => {
         await t.open()
@@ -85,13 +84,13 @@ export default [
         t.eq(
           await t.css("@later", "font-variant-numeric"),
           "tabular-nums",
-          "숫자 폭"
+          "숫자 너비"
         )
         t.near(
           (await t.rect("@n-0")).w,
           (await t.rect("@n-1")).w,
           0.1,
-          "0과 1의 폭"
+          "0과 1의 너비"
         )
         t.eq(
           await t
@@ -163,7 +162,7 @@ export default [
           "한 줄"
         )
       },
-      "읽기 — 글만 · 초점 없음": async (t) => {
+      "읽기 — 글만 · 포커스 없음": async (t) => {
         await t.open()
         for (const k of ["on", "off", "later", "today", "over", "icon"])
           t.eq(
@@ -198,7 +197,7 @@ export default [
             t.eq(await axe(t.page), "", `${theme} ${mode}`)
           }
       },
-      "강제 색 — 글과 아이콘이 보임": Object.assign(
+      "강제 색상 — 글과 아이콘이 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()

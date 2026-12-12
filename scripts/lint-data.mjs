@@ -1,13 +1,13 @@
-// 조립 검사 자료 만들기(D10 ②) — 계약(contract/openapi.yaml)과 부품 원본(components/)에서 components/lint/kui-names.json을 쓴다.
+// 컴포지션 검사 자료 만들기(D10 ②) — 계약(contract/openapi.yaml)과 컴포넌트 원본(components/)에서 components/lint/kui-names.json을 쓴다.
 // 린트 규칙(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin `check`가 이 JSON 하나를 읽는다(묶음에는 dist/lint/kui-names.json으로 — pkg-build가 JSON을 그대로 옮김).
-// 조립 측정기(scripts/measure-assembly.mjs)는 같은 판정 함수(components/lint/assembly.ts)에 계약을 직접 준다 — 이름이 같은 곳에서 나온다
-//   components  계약 x-kui.entries의 부품 이름(모든 진입점)
+// 컴포지션 측정기(scripts/measure-assembly.mjs)는 같은 판정 함수(components/lint/assembly.ts)에 계약을 직접 준다 — 이름이 같은 곳에서 나온다
+//   components  계약 x-kui.entries의 컴포넌트 이름(모든 진입점)
 //   roles       계약 x-kui-tokens.roles.names(색 역할)
-//   slots       components/의 data-slot 이름(domProps(…, "이름") · data-slot="이름" · slot="이름") — 덮기 검사 라 · 마
-//   surfaces    표면 부품 → 뿌리 자리 이름(assembly.ts SURFACE_SUFFIX · NOT_SURFACE · slotOf) — 자리 이름이 slots에 없으면 실패
+//   slots       components/의 data-slot 이름(domProps(…, "이름") · data-slot="이름" · slot="이름") — 오버라이드 검사 라 · 마
+//   surfaces    서피스 컴포넌트 → 루트 자리 이름(assembly.ts SURFACE_SUFFIX · NOT_SURFACE · slotOf) — 자리 이름이 slots에 없으면 실패
 //   shadows     테마 그림자 이름(--shadow-이름 — HeroUI 테마 · components/styles). Tailwind 4는 `shadow-이름`을 이 이름이면 그림자로 읽는다 — 색 역할과 겹쳐도(surface) 그림자(D10 F1)
-//   placement   조립 필드(assembly-fields.ts)의 allowedIn · mustNotContain을 자리 이름으로 편 것(D10 ⑤ — 렌더 검사 ⑤가 읽음).
-//               무리 @frame · @page는 원소의 자리로, @templates(앱 코드가 그리지 않음 — 린트 몫) · @surface(표면 겹침 — ①이 따로 셈)는 뺀다
+//   placement   컴포지션 필드(assembly-fields.ts)의 allowedIn · mustNotContain을 자리 이름으로 편 것(D10 ⑤ — 렌더 검사 ⑤가 읽음).
+//               그룹 @frame · @page는 원소의 자리로, @templates(앱 코드가 그리지 않음 — 린트 몫) · @surface(서피스 겹침 — ①이 따로 셈)는 뺀다
 // 검사: REPLACES · NOT_SURFACE · PLAIN_PARTS의 이름이 계약에 있다(없는 이름을 안내하지 않게)
 // 사용: pnpm lint-data(다시 씀) · pnpm check:kit의 첫 줄 `node scripts/lint-data.mjs --check`(어긋나면 1)
 import { readFileSync, writeFileSync } from "node:fs"
@@ -50,7 +50,7 @@ for (const n of surfacesOf(components)) {
   const s = slotOf(n)
   if (!slots.has(s))
     fail.push(
-      `표면 부품 ${n}의 자리 이름 ${s}가 components/에 없다(domProps(…, "${s}"))`
+      `서피스 컴포넌트 ${n}의 자리 이름 ${s}가 components/에 없다(domProps(…, "${s}"))`
     )
   surfaces[n] = s
 }
@@ -79,7 +79,7 @@ for (const f of shadowFiles) {
 if (!shadows.size)
   fail.push("테마 그림자 이름(--shadow-*)을 하나도 읽지 못했다")
 
-// placement — 부품 이름 · 무리 → 자리 이름
+// placement — 컴포넌트 이름 · 그룹 → 자리 이름
 const slotOfPart = (n) => ASSEMBLY_FIELDS[n]?.slot ?? slotOf(n)
 const groupMembers = (g) =>
   Object.entries(ASSEMBLY_FIELDS)
@@ -92,7 +92,7 @@ const toSlots = (list, who) =>
         .filter((x) => x !== "@templates" && x !== "@surface")
         .flatMap((x) => {
           const names = x.startsWith("@") ? groupMembers(x) : [x]
-          if (!names.length) fail.push(`${who} — 무리 ${x}에 원소가 없다`)
+          if (!names.length) fail.push(`${who} — 그룹 ${x}에 원소가 없다`)
           for (const n of names)
             if (!all.has(n)) fail.push(`${who} — ${n}이 계약에 없다`)
           return names.map(slotOfPart)
@@ -108,10 +108,10 @@ for (const [n, f] of Object.entries(ASSEMBLY_FIELDS).sort(([a], [b]) =>
   if (!allowedIn.length && !mustNotContain.length) continue
   const s = slotOfPart(n)
   if (!slots.has(s))
-    fail.push(`조립 필드 ${n}의 자리 이름 ${s}가 components/에 없다`)
+    fail.push(`컴포지션 필드 ${n}의 자리 이름 ${s}가 components/에 없다`)
   for (const x of [...allowedIn, ...mustNotContain])
     if (!slots.has(x))
-      fail.push(`조립 필드 ${n} — 자리 이름 ${x}가 components/에 없다`)
+      fail.push(`컴포지션 필드 ${n} — 자리 이름 ${x}가 components/에 없다`)
   const row = (placement[s] ??= {
     names: [],
     allowedIn: [],
@@ -147,9 +147,11 @@ if (process.argv.includes("--check")) {
 } else writeFileSync(OUT, text)
 
 if (fail.length) {
-  console.error(`조립 검사 자료 실패 ${fail.length}건\n- ${fail.join("\n- ")}`)
+  console.error(
+    `컴포지션 검사 자료 실패 ${fail.length}건\n- ${fail.join("\n- ")}`
+  )
   process.exit(1)
 }
 console.log(
-  `조립 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 부품 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 그림자 ${json.shadows.length} · 표면 ${Object.keys(surfaces).length} · 자리 규칙 ${Object.keys(placement).length}`
+  `컴포지션 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 컴포넌트 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 그림자 ${json.shadows.length} · 서피스 ${Object.keys(surfaces).length} · 자리 규칙 ${Object.keys(placement).length}`
 )

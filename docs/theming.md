@@ -12,8 +12,8 @@ npx kriedombu-ui theme --seed "#2d76c5" > theme.css
 
 ### Apps that pick a preset per page
 
-`<html>`에 맞는 뿌리 선택자를 `root`로 줍니다.
-라이트와 다크 값이 뿌리와 그 아래 스코프 두 꼴로 나와서, `Scope mode`와 거기서 연 다이얼로그, 목록, 토스트가 그 테마의 값을 받습니다.
+`<html>`에 맞는 루트 선택자를 `root`로 줍니다.
+라이트와 다크 값이 루트와 그 아래 스코프 두 꼴로 나와서, `Scope mode`와 거기서 연 다이얼로그, 목록, 토스트가 그 테마의 값을 받습니다.
 
 ```ts
 import { createTheme, themeToCss } from "kriedombu-ui/theme"

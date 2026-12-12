@@ -65,7 +65,7 @@ export default function TimeFieldDemo() {
               defaultValue={v}
             />
           ))}
-          <TimeField data-testid="aria" aria-label="이름표 없는 시각" />
+          <TimeField data-testid="aria" aria-label="라벨 없는 시각" />
           <TimeField
             data-testid="h24"
             label="24시간제(오전 · 오후 없음)"

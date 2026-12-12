@@ -1,4 +1,4 @@
-// 쓰는 법 — 입력(13-27 · 109) · 원문 docs/명세/20-입력.md
+// 사용법 — 입력(13-27 · 109) · 원문 docs/명세/20-입력.md
 import type { Usage } from "../usage.ts"
 
 export const INPUT: Record<string, Usage> = {
@@ -35,7 +35,7 @@ export const INPUT: Record<string, Usage> = {
 <Field label="담당자" name="manager" width="half" />`,
   },
   "form-frame": {
-    when: "저장하는 폼 하나의 틀 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
+    when: "저장하는 폼 하나의 템플릿 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
     avoid:
       "다이얼로그 안의 칸 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
     props: [
@@ -43,7 +43,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "action",
         of: "FormFrame",
-        note: "받는 곳(주소 · 서버 함수) — 있으면 붙기 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 붙기 전 제출을 틀이 막고 붙은 뒤엔 onSubmit만",
+        note: "받는 곳(주소 · 서버 함수) — 있으면 하이드레이션 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 하이드레이션 전 제출을 템플릿이 막고 붙은 뒤엔 onSubmit만",
       },
       {
         name: "notice",
@@ -153,10 +153,10 @@ export const INPUT: Record<string, Usage> = {
   "date-range": {
     when: "시작과 끝 날짜 둘을 받을 때",
     avoid:
-      "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 도구 줄",
+      "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 툴바",
     props: [
       { name: "label", of: "DateRange", note: "그룹 이름" },
-      { name: "value", of: "DateRange", note: "{ from, to }(조절됨)" },
+      { name: "value", of: "DateRange", note: "{ from, to }(제어됨)" },
       { name: "onChange", of: "DateRange", note: "바뀔 때" },
       { name: "withCalendar", of: "DateRange", note: "달력 패널 버튼을 붙임" },
     ],
@@ -247,7 +247,7 @@ export const INPUT: Record<string, Usage> = {
     avoid: "계좌 번호 · 예금주는 Field",
     props: [
       { name: "banks", of: "BankField", note: "은행 이름 목록" },
-      { name: "value", of: "BankField", note: "{ bank, other }(조절됨)" },
+      { name: "value", of: "BankField", note: "{ bank, other }(제어됨)" },
       {
         name: "otherMaxLength",
         of: "BankField",
@@ -317,7 +317,7 @@ export const INPUT: Record<string, Usage> = {
         of: "TimeField",
         note: "12(기본 · 오전/오후) · 24(오전/오후 없음)",
       },
-      { name: "value", of: "TimeField", note: "값(조절됨)" },
+      { name: "value", of: "TimeField", note: "값(제어됨)" },
       { name: "onChange", of: "TimeField", note: "바뀔 때" },
       { name: "minValue", of: "TimeField", note: "가장 이른 시각" },
       {
@@ -339,7 +339,7 @@ export const INPUT: Record<string, Usage> = {
       { name: "minValue", of: "Slider", note: "최소" },
       { name: "maxValue", of: "Slider", note: "최대" },
       { name: "step", of: "Slider", note: "한 칸" },
-      { name: "formatValue", of: "Slider", note: "오른쪽에 보일 값 글" },
+      { name: "formatValue", of: "Slider", note: "오른쪽에 보일 값 텍스트" },
     ],
     code: `import { Slider } from "kriedombu-ui"
 

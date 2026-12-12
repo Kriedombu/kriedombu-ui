@@ -9,7 +9,7 @@ import { screenCopy } from "@/lib/screens/screen-copy"
 const c = screenCopy.fail
 
 function Boom(): never {
-  throw new Error("견본 — 그리다 실패(오류 화면 시험)")
+  throw new Error("데모 — 그리다 실패(오류 화면 테스트)")
 }
 
 export function FailDemo() {

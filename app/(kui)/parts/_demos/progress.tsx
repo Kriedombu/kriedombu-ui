@@ -16,7 +16,7 @@ import {
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 정해진 때 뒤에 주소가 바뀌는 이동 — 이동 막대는 뿌리(app/providers)에 있다. 보조 글쇠 · 가운데 단추는 브라우저의 새 탭으로 둔다(점검 4) */
+/** 정해진 때 뒤에 주소가 바뀌는 이동 — 내비게이션 진행 바는 루트(app/providers)에 있다. 보조 키 · 가운데 버튼은 브라우저의 새 탭으로 둔다(점검 4) */
 const after = (ms: number | null, to: string) => (e: MouseEvent) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
   e.preventDefault()
@@ -134,13 +134,13 @@ export default function ProgressDemo() {
           <ButtonLink href="/parts/mark" variant="outline" data-testid="real">
             진짜 이동
           </ButtonLink>
-          <ListBusy ms={900} id="list" label="목록 조건 바꿈(0.9초)" />
+          <ListBusy ms={900} id="list" label="목록 쿼리 바꿈(0.9초)" />
           <ListBusy ms={60000} id="stuck" label="응답 없는 목록" />
           <Popover
             title="창"
             trigger={
               <Button variant="outline" data-testid="pop">
-                말풍선
+                popover
               </Button>
             }
           >
@@ -197,8 +197,8 @@ export default function ProgressDemo() {
             maxValue={8}
             valueText="3 / 8개"
           />
-          <ProgressBar data-testid="over" label="올리는 중" value={130} />
-          <ProgressBar data-testid="minus" label="올리는 중" value={-4} />
+          <ProgressBar data-testid="over" label="업로드 중" value={130} />
+          <ProgressBar data-testid="minus" label="업로드 중" value={-4} />
           <ProgressBar data-testid="unknown" label="내보내는 중" />
           <ProgressBar
             data-testid="hidden"

@@ -25,14 +25,14 @@ function Summary() {
   )
 }
 
-/** 옆칸 따라옴(결정 161 G7)이 보이게 옆칸보다 긴 본문 — 판 여덟 */
+/** 사이드 영역 따라옴(결정 161 G7)이 보이게 사이드 영역보다 긴 본문 — 판 여덟 */
 function LongMain() {
   return Array.from({ length: 8 }, (_, i) => (
     <InfoPanel key={i} title={`기록 ${i + 1}`} />
   ))
 }
 
-/** 따라오는 옆칸 — 결제 금액 판 + 주 동작 */
+/** 따라오는 사이드 영역 — 결제 금액 판 + 주요 액션 */
 function Pay({ testid }: { testid: string }) {
   return (
     <SummaryPanel
@@ -56,7 +56,7 @@ const LONG_EMAIL =
 const ROLES = ["최고 관리자", "관리자", "보기 전용"]
 const STATUSES = ["대기", "진행", "완료"]
 
-/** 결정 161 G3 — 관리자 상세 꼴(보조 넷 + 주 · 아이콘 줄)과 항목 상세 꼴(보조만 · 아이콘 없음). 누른 행동은 dp-log에 적는다 */
+/** 결정 161 G3 — 관리자 상세 꼴(보조 넷 + 주 · 아이콘 줄)과 항목 상세 꼴(보조만 · 아이콘 없음). 누른 액션은 dp-log에 적는다 */
 function ActionRows() {
   const [log, setLog] = useState("")
   const [role, setRole] = useState("관리자")
@@ -111,8 +111,8 @@ function ActionRows() {
     <>
       <Section
         id="more"
-        title="행동 넘침 — 보조 넷 + 주(아이콘 줄) · 부모 480 아래는 「더보기」 하나"
-        note="관리자 상세 꼴(결정 161 G3) — 이름 붙은 메뉴(테두리 + 글 + 꺾쇠) · 넓은 폭은 보조 둘까지 버튼이고 나머지는 「더보기」(위험은 맨 아래 섹션) · 아이콘은 글 앞 · 줄 전체에 · 배지 아이콘 · 긴 이메일 meta는 칸 안에서 끊음"
+        title="액션 넘침 — 보조 넷 + 주(아이콘 줄) · 부모 480 아래는 「더보기」 하나"
+        note="관리자 상세 꼴(결정 161 G3) — 이름 붙은 메뉴(테두리 + 글 + 꺾쇠) · 넓은 너비는 보조 둘까지 버튼이고 나머지는 「더보기」(위험은 맨 아래 섹션) · 아이콘은 글 앞 · 줄 전체에 · 배지 아이콘 · 긴 이메일 meta는 칸 안에서 끊음"
       >
         <DetailPage
           data-testid="dp-more"
@@ -144,7 +144,7 @@ function ActionRows() {
           }}
         >
           <Panel title="기본 정보" headingLevel={2}>
-            <p data-testid="dp-log">{log || "아직 누른 행동이 없습니다"}</p>
+            <p data-testid="dp-log">{log || "아직 누른 액션이 없습니다"}</p>
           </Panel>
         </DetailPage>
       </Section>
@@ -198,8 +198,8 @@ export default function DetailPageDemo() {
     <>
       <Section
         id="aside-320"
-        title="본문 + 옆칸 320(기본) — 부모 800부터 두 칸"
-        note="한 객체면 상세 틀(Fiori Object Page) — 머리(상위 링크 · 제목 · 상태 · 보조 줄) · 보조 [인쇄] + 주 [승인]. 상위 링크는 제목 위 자기 줄 — 브레드크럼이 있는 셸(AdminFrame)에서는 넘기지 않음"
+        title="본문 + 사이드 영역 320(기본) — 부모 800부터 두 칸"
+        note="한 객체면 상세 템플릿(Fiori Object Page) — 머리(상위 링크 · 제목 · 상태 · 보조 줄) · 보조 [인쇄] + 주 [승인]. 상위 링크는 제목 위 자기 줄 — 브레드크럼이 있는 셸(AdminFrame)에서는 넘기지 않음"
       >
         <DetailPage
           data-testid="dp-320"
@@ -233,7 +233,7 @@ export default function DetailPageDemo() {
           </Panel>
         </DetailPage>
       </Section>
-      <Section id="aside-256" title="옆칸 256">
+      <Section id="aside-256" title="사이드 영역 256">
         <DetailPage
           data-testid="dp-256"
           header={{ title: "거래처 상세" }}
@@ -245,7 +245,7 @@ export default function DetailPageDemo() {
       </Section>
       <Section
         id="half"
-        title="반반(half) — 부모 760부터 · 옆칸 최대 448(상품 상세)"
+        title="반반(half) — 부모 760부터 · 사이드 영역 최대 448(상품 상세)"
       >
         <DetailPage
           data-testid="dp-half"
@@ -260,8 +260,8 @@ export default function DetailPageDemo() {
       </Section>
       <Section
         id="aside-head"
-        title="옆칸 머리(headerAt aside) — 제목은 옆칸 맨 위(사진 옆 · 결정 162 G16) · 한 열이면 사진 → 제목 → 구매 칸"
-        note="같은 header 자료를 옆칸 맨 위 PageHead로 — 옆칸 머리면 머리 행동을 받지 않음(구매 버튼은 옆칸 내용)"
+        title="사이드 영역 머리(headerAt aside) — 제목은 사이드 영역 맨 위(사진 옆 · 결정 162 G16) · 한 열이면 사진 → 제목 → 구매 칸"
+        note="같은 header 자료를 사이드 영역 맨 위 PageHead로 — 사이드 영역 머리면 머리 액션을 받지 않음(구매 버튼은 사이드 영역 내용)"
       >
         <DetailPage
           data-testid="dp-aside-head"
@@ -280,8 +280,8 @@ export default function DetailPageDemo() {
       </Section>
       <Section
         id="band"
-        title="띠 머리(header.band) — 상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동을 화면 폭 띠에(결정 161 G4)"
-        note="띠 위아래는 틀 값 --sec · 띠 안 머리는 본문과 같은 페이지 폭 · 같은 왼쪽 선. 아래 본문 · 옆칸은 그대로"
+        title="밴드 머리(header.band) — 상위 링크 · 제목 · 상태 · 설명 · 번호 · 액션을 화면 너비 밴드에(결정 161 G4)"
+        note="밴드 위아래는 템플릿 값 --sec · 밴드 안 머리는 본문과 같은 페이지 너비 · 같은 왼쪽 선. 아래 본문 · 사이드 영역은 그대로"
       >
         <DetailPage
           data-testid="dp-band"
@@ -305,7 +305,7 @@ export default function DetailPageDemo() {
       </Section>
       <Section
         id="band-loading"
-        title="띠 머리 · 불러오는 중 — 제목은 숨은 h1, 띠 자리와 상위 링크는 그대로"
+        title="밴드 머리 · 불러오는 중 — 제목은 숨은 h1, 밴드 자리와 상위 링크는 그대로"
       >
         <DetailPage
           data-testid="dp-band-loading"
@@ -326,14 +326,14 @@ export default function DetailPageDemo() {
       </Section>
       <Section
         id="sticky"
-        title="옆칸 따라옴(asideSticky) — 두 열에서 헤더 아래 --sec에 붙어 따라옴 · 한 열은 본문 아래(결정 161 G7)"
-        note="따라오는 것은 옆칸 자리째(틀이 정함 — 판에 따라옴을 걸지 않음). 위 = 헤더 + --sec(compact 24 · regular 32 · roomy 40). 옆칸이 (화면 − 헤더 − 틈)보다 길면 따라오지 않음 · 아래 고정 막대는 화면 높이에서 빠짐"
+        title="사이드 영역 따라옴(asideSticky) — 두 열에서 헤더 아래 --sec에 붙어 따라옴 · 한 열은 본문 아래(결정 161 G7)"
+        note="따라오는 것은 사이드 영역 자리째(템플릿이 정함 — 판에 따라옴을 걸지 않음). 위 = 헤더 + --sec(compact 24 · regular 32 · roomy 40). 사이드 영역이 (화면 − 헤더 − 틈)보다 길면 따라오지 않음 · 아래 고정 막대는 화면 높이에서 빠짐"
       >
         <DetailPage
           data-testid="dp-sticky"
           header={{
             title: "OR-1125-12",
-            meta: "본문 판 여덟 · 옆칸 결제 금액",
+            meta: "본문 판 여덟 · 사이드 영역 결제 금액",
           }}
           asideSticky
           aside={<Pay testid="dp-sticky-pay" />}
@@ -343,8 +343,8 @@ export default function DetailPageDemo() {
       </Section>
       <Section
         id="sticky-half"
-        title="반반(half) 구매 칸도 따라옴 — 부모 760부터(이 데모는 페이지 폭 800 · 부모 768)"
-        note="반반은 부모 760부터 두 칸이라 같은 폭의 320 옆칸(부모 800부터)보다 먼저 따라옴(결정 161 G7-5)"
+        title="반반(half) 구매 칸도 따라옴 — 부모 760부터(이 데모는 페이지 너비 800 · 부모 768)"
+        note="반반은 부모 760부터 두 칸이라 같은 너비의 320 사이드 영역(부모 800부터)보다 먼저 따라옴(결정 161 G7-5)"
       >
         <div style={{ width: "min(800px, 100%)" }}>
           <DetailPage
@@ -360,7 +360,7 @@ export default function DetailPageDemo() {
       </Section>
       <Section
         id="sticky-tall"
-        title="옆칸이 화면보다 김 — 따라오지 않음(결정 161 G7-4)"
+        title="사이드 영역이 화면보다 김 — 따라오지 않음(결정 161 G7-4)"
       >
         <DetailPage
           data-testid="dp-sticky-tall"
@@ -382,7 +382,7 @@ export default function DetailPageDemo() {
       <Section
         id="sticky-main"
         title="본문 칸 따라옴(mainSticky) — 사진 칸이 헤더 아래 --sec에 붙어 따라옴 · 칸마다 따로 잼(결정 162 G17)"
-        note="옆칸 따라옴(asideSticky)과 같은 위 틈 · 같은 잣대. 둘 다 켜면 짧은 칸은 따라오고 긴 칸(이 데모는 구매 칸 — 판 여덟)은 풀림 · 한 열은 따라오지 않음"
+        note="사이드 영역 따라옴(asideSticky)과 같은 위 틈 · 같은 잣대. 둘 다 켜면 짧은 칸은 따라오고 긴 칸(이 데모는 구매 칸 — 판 여덟)은 풀림 · 한 열은 따라오지 않음"
       >
         <DetailPage
           data-testid="dp-sticky-main"
@@ -397,7 +397,7 @@ export default function DetailPageDemo() {
           </Panel>
         </DetailPage>
       </Section>
-      <Section id="one" title="옆칸 없음 — 한 열">
+      <Section id="one" title="사이드 영역 없음 — 한 열">
         <DetailPage data-testid="dp-one" header={{ title: "공지 상세" }}>
           <InfoPanel title="공지" />
         </DetailPage>

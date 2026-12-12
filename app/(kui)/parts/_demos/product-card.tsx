@@ -18,7 +18,7 @@ import { TestOut } from "./_test-out"
 /** 비율 여섯(110 PhotoRatio — 결정 161 G10-2) */
 const RATIOS = ["1:1", "4:5", "2:3", "3:4", "4:3", "16:9"] as const
 
-/** 값 자리는 84 Price — 풀이(묶음 · 부가세)는 카드가 늘 다음 줄에 둔다(50 · 84 isStacked) */
+/** 값 자리는 84 Price — 설명(묶음 · 부가세)은 카드가 늘 다음 줄에 둔다(50 · 84 isStacked) */
 function Won({ value, unit }: { value: number; unit?: string }) {
   const copy = useCopy()
   return (
@@ -245,7 +245,7 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="media"
-        title="그림 자리 · 위 글 · 설명(D9) — 사진 대신 아무 그림 · 1:1 틀"
+        title="그림 자리 · 위 글 · 설명(D9) — 사진 대신 아무 그림 · 1:1 템플릿"
         note="media에 89 Photo의 시드 색 표지(장식 — alt 빈 글) · 위 글은 이름 위 · 설명은 규격 아래 두 줄까지. 값 · 동작은 그대로 링크 밖"
       >
         <CardGrid size="md">
@@ -351,8 +351,8 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="ratio"
-        title="그림 비율 — 격자 하나가 정함(CardGrid photoRatio · 기본 1:1 · 결정 161 G10)"
-        note="격자마다 비율 하나 — 사진(photo) · 그림 자리(media) 모두 그 틀이고 카드 폭을 다 씀(세로로 긴 2:3 · 3:4도). 격자 밖 카드는 ratio. 가로 꼴은 위 절 그대로(안 그림 비율)"
+        title="그림 비율 — 그리드 하나가 정함(CardGrid photoRatio · 기본 1:1 · 결정 161 G10)"
+        note="그리드마다 비율 하나 — 사진(photo) · 그림 자리(media) 모두 그 템플릿이고 카드 너비를 다 씀(세로로 긴 2:3 · 3:4도). 그리드 밖 카드는 ratio. 가로 꼴은 위 절 그대로(안 그림 비율)"
       >
         <div style={{ display: "grid", gap: 24 }}>
           {RATIOS.map((r, i) => (
@@ -400,7 +400,7 @@ export default function ProductCardDemo() {
               data-testid="r-solo"
               ratio="3:4"
               href="#p-r-solo"
-              name="격자 밖 카드 3:4"
+              name="그리드 밖 카드 3:4"
               photo={{ src: "/icon.svg" }}
               price={<Won value={15000} />}
             />

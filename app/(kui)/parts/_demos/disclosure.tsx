@@ -48,7 +48,7 @@ const FAQ = [
   ],
   ["견적", "견적은 어디서 봅니까?", "내 거래의 견적에서 볼 수 있습니다."],
 ]
-/** 그림 비교 짝(견본 51r 자주 묻는 질문 넷)과 같은 글 */
+/** 스크린샷 비교 짝(데모 51r 자주 묻는 질문 넷)과 같은 글 */
 const SAMPLE_FAQ = [
   FAQ[0],
   [
@@ -86,7 +86,7 @@ export default function DisclosureDemo() {
           </DisclosureItem>
         </DisclosureGroup>
       </Section>
-      <Section id="multi" title="여럿 펼침 · 조절됨">
+      <Section id="multi" title="여럿 펼침 · 제어됨">
         <DisclosureGroup data-testid="multi" allowsMultipleExpanded>
           <DisclosureItem id="a" title="첫째">
             첫째 내용
@@ -137,7 +137,7 @@ export default function DisclosureDemo() {
         <DisclosureGroup
           variant="card"
           data-testid="faq-s"
-          aria-label="자주 묻는 질문(견본과 같은 넷)"
+          aria-label="자주 묻는 질문(데모와 같은 넷)"
         >
           {SAMPLE_FAQ.map(([m, q, a], i) => (
             <DisclosureItem key={q} id={`s${i}`} meta={m} title={q}>

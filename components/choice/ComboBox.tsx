@@ -36,7 +36,7 @@ export type ComboBoxProps = ChoiceFieldProps & {
   onChange?: (value: string) => void
   /** 해제하면 이 값(「전체」 보기가 있으면 그 값) */
   emptyValue?: string
-  /** 맞는 보기가 없을 때 판 안 글 */
+  /** 맞는 옵션이 없을 때 판 안 글 */
   emptyText?: string
   placeholder?: string
 }
@@ -68,11 +68,11 @@ export function ComboBox({
   /** 사람이 칸을 비웠다(× · 쳐서 다 지움) — 닫힐 때 emptyValue로 */
   const [cleared, setCleared] = useState(false)
   const [seen, setSeen] = useState(picked)
-  // 닫히며 글을 되돌리면 react-aria가 친 글로 보고 다시 연다(Esc · 맞는 보기 없는 Enter) — 그 한 번만 열지 않게
+  // 닫히며 글을 되돌리면 react-aria가 친 글로 보고 다시 연다(Esc · 맞는 옵션 없는 Enter) — 그 한 번만 열지 않게
   const [quiet, setQuiet] = useState(false)
   useEffect(() => {
     if (!quiet) return
-    // react-aria의 효과(자식)가 먼저 돈 뒤 바로 푼다 — 그림 틀을 기다리면 곧장 다시 들어온 초점에 안 열린다
+    // react-aria의 효과(자식)가 먼저 돈 뒤 바로 푼다 — 그림 템플릿을 기다리면 곧장 다시 들어온 포커스에 안 열린다
     let live = true
     queueMicrotask(() => live && setQuiet(false))
     return () => {
@@ -80,17 +80,17 @@ export function ComboBox({
     }
   }, [quiet])
   const inputRef = useRef<HTMLInputElement>(null)
-  // × 뒤 칸에 초점 — 판을 열지 않는 차례(quiet)가 그려진 뒤에 준다. 누름 안에서 바로 주면 비운 글(입력 바뀜)로 판이 열리고
-  // 값이 바뀌어 react-stately가 곧 닫아 목록이 네 틀 번쩍이고(그 사이 판이 칸 옆 엉뚱한 자리) 쪽이 밀렸다(W2 D2 32)
+  // × 뒤 칸에 포커스 — 판을 열지 않는 차례(quiet)가 그려진 뒤에 준다. 누름 안에서 바로 주면 비운 글(입력 바뀜)로 판이 열리고
+  // 값이 바뀌어 react-stately가 곧 닫아 목록이 네 템플릿 번쩍이고(그 사이 판이 칸 옆 엉뚱한 자리) 쪽이 밀렸다(W2 D2 32)
   const refocus = useRef(false)
   useLayoutEffect(() => {
     if (!refocus.current) return
     refocus.current = false
     inputRef.current?.focus()
   })
-  // 붙기 전에 친 글(05 20-5) — 칸에 머물러 있으면 그 글을 받아 거르고, react-aria가 놓친 초점을 다시 주어 판을 연다.
+  // 하이드레이션 전에 친 글(05 20-5) — 칸에 머물러 있으면 그 글을 받아 거르고, react-aria가 놓친 포커스를 다시 주어 판을 연다.
   // 이미 떠났으면 닫힌 것과 같다 — 비웠으면 emptyValue(④), 아니면 고른 이름(③). 값을 고르지 않았으므로 onChange는 ④에서만
-  // 누르면 모든 보기(UC-32-01) — 초점만으로는 열지 않는다(결정 182: 열린 동안 react-aria가 칸 · 판 밖을 aria-hidden으로 감춰
+  // 누르면 모든 보기(UC-32-01) — 포커스만으로는 열지 않는다(결정 182: 열린 동안 react-aria가 칸 · 판 밖을 aria-hidden으로 감춰
   // VoiceOver 커서가 칸에 닿기만 해도 판 안에 갇혔다 — HeroUI 기본 menuTrigger "focus" · react-spectrum #4937)
   const openAll = useRef<(() => void) | null>(null)
   const took = useRef(false)
@@ -136,7 +136,7 @@ export function ComboBox({
       : String((f.rest as Record<string, unknown>)["aria-label"] ?? "")
   const canClear = picked !== emptyValue && !f.isLocked && !f.isDisabled
 
-  // 읽기 전용 — 입력 칸 대신 이름표 + 값 글(결정 182 B6). readonly 콤보 입력은 NVDA가 「편집 가능」으로 읽는다(Chromium이 readonly
+  // 읽기 전용 — 입력 칸 대신 라벨 + 값 텍스트(결정 182 B6). readonly 콤보 입력은 NVDA가 「편집 가능」으로 읽는다(Chromium이 readonly
   // 입력도 편집 가능으로 넘기고 NVDA는 콤보상자의 읽기 전용을 버림 — aria-readonly도 효과 없음). 폼 값은 숨은 입력
   if (f.isReadOnly) {
     const { "aria-label": aria, ...rest } = f.rest as Record<string, unknown>
@@ -224,7 +224,7 @@ export function ComboBox({
           onInput={(e) => setCleared(!e.currentTarget.value.trim())}
         />
         {canClear && (
-          // 맨 button — react-aria Button은 ComboBox 안에서 두 번째 열기 단추가 된다(대런 실측)
+          // 맨 button — react-aria Button은 ComboBox 안에서 두 번째 열기 버튼이 된다(대런 실측)
           <button
             type="button"
             className="kui-combo-clear"
@@ -284,7 +284,7 @@ export function ComboBox({
   )
 }
 
-/** 판 상태를 바깥 누름 처리에 넘긴다 — ComboBox 안에서만 react-aria 상태 문맥이 있다(select-base의 SelectStateContext와 같은 길) */
+/** 판 상태를 바깥 누름 처리에 넘긴다 — ComboBox 안에서만 react-aria 상태 컨텍스트가 있다(select-base의 SelectStateContext와 같은 길) */
 function OpenOnPress({
   openRef,
 }: {

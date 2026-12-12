@@ -80,7 +80,7 @@
     },
     {
       "id": "latest-fold--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { LatestFold } from \"kriedombu-ui\"\n\n<LatestFold\n  title=\"공지\"\n  latest={{ title: \"설 연휴 배송 안내\", href: \"/notice/12\" }}\n  items={notices.map((n: Notice) => ({ title: n.title, href: `/notice/${n.id}`, date: n.date }))}\n  more={{ label: \"공지 모두 보기\", href: \"/notice\" }}\n/>"
     }
   ]

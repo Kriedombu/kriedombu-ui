@@ -1,4 +1,4 @@
-// 48 Panel · 54 SummaryPanel · AsidePanel · ActivityPanel · 55 Banner — 명세 40의 시험 줄과 유즈케이스
+// 48 Panel · 54 SummaryPanel · AsidePanel · ActivityPanel · 55 Banner — 명세 40의 테스트 줄과 유즈케이스
 import { checkRender } from "../../components/testing/index.ts"
 import { SZ } from "../lib.mjs"
 
@@ -19,7 +19,7 @@ const inner = (t, s) =>
 const panel = {
   slug: "panel",
   tests: {
-    "UC-48-01 · 11 바탕 surface · 선 separator · 그림자 0 · 여백 · 모서리 · 제목 — 세 밀도":
+    "UC-48-01 · 11 바탕 surface · 선 separator · 그림자 0 · 여백 · radius · 제목 — 세 밀도":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d, radius: "base" })
@@ -43,7 +43,7 @@ const panel = {
           t.eq(
             await t.css("@basic", "border-top-left-radius"),
             `${[8, 8, 12][i]}px`,
-            `${d} 모서리`
+            `${d} radius`
           )
           const h = t.$("@basic").locator(".kui-panel-title")
           t.eq(
@@ -95,7 +95,7 @@ const panel = {
       t.eq(await t.css("@basic", "border-top-color"), line, "선")
       t.eq(await t.css("@basic", "cursor"), "auto", "커서")
     },
-    "UC-48-06 판에는 초점이 서지 않음 · 앱이 제목에 초점을 보낼 때만 tabIndex=-1":
+    "UC-48-06 판에는 포커스가 서지 않음 · 앱이 제목에 포커스를 보낼 때만 tabIndex=-1":
       async (t) => {
         await t.open()
         t.eq(await t.$("@basic").getAttribute("tabindex"), null, "판")
@@ -106,7 +106,7 @@ const panel = {
         )
         await t.page.locator("h1").click()
         await t.page.keyboard.press("Tab")
-        t.eq(await t.focused(), "act", "첫 Tab은 판 안의 단추")
+        t.eq(await t.focused(), "act", "첫 Tab은 판 안의 버튼")
         await t.$("@to-title").click()
         t.eq(
           await t.page.evaluate(() => [
@@ -115,7 +115,7 @@ const panel = {
             document.activeElement.textContent,
           ]),
           ["H3", "-1", "배송지"],
-          "제목에 초점"
+          "제목에 포커스"
         )
       },
     "UC-48-07 · D-02 긴 제목 + 동작 — 부모 480 이하에서 동작이 아랫줄 · 넘침 0":
@@ -167,7 +167,7 @@ const panel = {
           el.querySelector("dt").getBoundingClientRect().width,
           el.querySelector("dt").scrollWidth,
         ])
-      t.ok(short[0] < 100, `짧은 이름은 글 폭 ${short[0]}`)
+      t.ok(short[0] < 100, `짧은 이름은 글 너비 ${short[0]}`)
     },
     "UC-48-09 판 안 표의 바깥 테두리 0": async (t) => {
       await t.open()
@@ -181,7 +181,7 @@ const panel = {
           side
         )
     },
-    "UC-48-10 부모 480 이하의 판에서 단추 꽉 · 481은 글 길이": async (t) => {
+    "UC-48-10 부모 480 이하의 판에서 버튼 꽉 · 481은 글 길이": async (t) => {
       await t.open()
       t.near(
         (await t.rect("@btn-480")).w,
@@ -191,7 +191,7 @@ const panel = {
       )
       t.ok((await t.rect("@btn-481")).w < 200, "481 글 길이")
     },
-    "D10 ③ 표면 안 표면은 스스로 평평 — 안쪽 판 · 알림의 테두리 투명 · 그림자 0 · 바탕과 여백은 그대로 · 바깥 판은 그대로":
+    "D10 ③ 서피스 안 서피스는 스스로 평평 — 안쪽 판 · 알림의 테두리 투명 · 그림자 0 · 바탕과 여백은 그대로 · 바깥 판은 그대로":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -220,7 +220,7 @@ const panel = {
           )
         }
       },
-    "UC-48-12 강제 색 — 둘레 선이 보임": forced(async (t) => {
+    "UC-48-12 강제 색상 — 둘레 선이 보임": forced(async (t) => {
       await t.open()
       t.eq(await t.css("@basic", "border-top-style"), "solid", "선")
       t.eq(await t.css("@basic", "border-top-width"), "1px", "두께")
@@ -257,7 +257,7 @@ const contrastOf = (t, fg, bg) =>
     },
     [fg, bg]
   )
-/** 견본 절 하나만 남김(null이면 모두 숨김) — 렌더 검사가 쪽 전체를 세므로(주 동작 수 · 표면 겹침) 다른 절을 숨기고 잰다 */
+/** 데모 절 하나만 남김(null이면 모두 숨김) — 렌더 검사가 쪽 전체를 세므로(주요 액션 수 · 서피스 겹침) 다른 절을 숨기고 잰다 */
 const only = (t, id) =>
   t.page.evaluate((keep) => {
     for (const s of document.querySelectorAll("[data-demo]"))
@@ -273,11 +273,11 @@ const htmlVar = (t, n) =>
 const summary = {
   slug: "summary-panel",
   tests: {
-    "UC-54-01 제목 → 보조 줄 → 합계 → 동작 · 판 320에서 단추 꽉 · 여백 세 밀도":
+    "UC-54-01 제목 → 보조 줄 → 합계 → 동작 · 판 320에서 버튼 꽉 · 여백 세 밀도":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
-          t.eq((await t.rect("@sum")).w, 320, `${d} 옆칸 320`)
+          t.eq((await t.rect("@sum")).w, 320, `${d} 사이드 영역 320`)
           t.eq(
             await t.css("@sum", "padding-left"),
             `${[12, 16, 24][i]}px`,
@@ -287,11 +287,11 @@ const summary = {
             (await t.rect("@order")).w,
             await inner(t, "@sum"),
             0.5,
-            `${d} 단추 꽉`
+            `${d} 버튼 꽉`
           )
           const order = await t.$("@sum").evaluate((el) =>
             [...el.children].map((c) =>
-              // 합계는 45 TotalsList(뿌리 data-slot) — 앱이 넣은 것
+              // 합계는 45 TotalsList(루트 data-slot) — 앱이 넣은 것
               c.getAttribute("data-slot") === "totals-list"
                 ? "totals-list"
                 : c.className || c.getAttribute("data-slot")
@@ -310,7 +310,7 @@ const summary = {
           )
         }
       },
-    // 따라옴(UC-54-02 · 03 · D-16)은 판에서 걷어 틀 옆칸으로 — tests/parts/templates.mjs detail-page 「옆칸 따라옴」(결정 161 G7-8)
+    // 따라옴(UC-54-02 · 03 · D-16)은 판에서 제거해 템플릿 사이드 영역으로 — tests/parts/templates.mjs detail-page 「사이드 영역 따라옴」(결정 161 G7-8)
     "D-15 한 열(부모 600)은 본문 아래 · 판은 붙지 않음": async (t) => {
       await t.open()
       t.ok((await t.css("@one", "position")) !== "sticky", "판은 붙지 않음")
@@ -339,9 +339,15 @@ const summary = {
         t.ok(tot.right <= r.right + 0.5, `${w} 합계가 판 안`)
       }
     },
-    "UC-54-07 · D-17 옆칸 aside 이름 · 안의 요약 판은 section": async (t) => {
+    "UC-54-07 · D-17 사이드 영역 aside 이름 · 안의 요약 판은 section": async (
+      t
+    ) => {
       await t.open()
-      t.eq(await t.$("@aside").evaluate((e) => e.tagName), "ASIDE", "옆칸")
+      t.eq(
+        await t.$("@aside").evaluate((e) => e.tagName),
+        "ASIDE",
+        "사이드 영역"
+      )
       t.ok(
         /complementary "주문 요약과 활동"/.test(await t.aria("@aside")),
         "이름"
@@ -358,7 +364,7 @@ const summary = {
       )
       t.eq(await t.page.locator("aside aside").count(), 0, "겹친 aside 0")
     },
-    "UC-54-08 · 09 활동 — ol · 얼굴 사진은 읽지 않음 · 첫 글자 · 빈 이름은 사람 그림 · 0건 글":
+    "UC-54-08 · 09 활동 — ol · 아바타는 읽지 않음 · 첫 글자 · 빈 이름은 사람 그림 · 0건 글":
       async (t) => {
         await t.open()
         const items = t.$("@activity").locator("ol > li")
@@ -392,7 +398,7 @@ const summary = {
           "50건 모두"
         )
       },
-    "UC-54-11 판에는 초점이 서지 않음": async (t) => {
+    "UC-54-11 판에는 포커스가 서지 않음": async (t) => {
       await t.open()
       for (const s of ["@sum", "@aside", "@activity"])
         t.eq(await t.$(s).getAttribute("tabindex"), null, s)
@@ -408,7 +414,7 @@ const summary = {
         "다음 Tab도 판이 아님"
       )
     },
-    "UC-54-12 얼굴 사진 = 88 Avatar text — 본문 줄 + 보조 줄 · 모서리 8 · accent-soft 바탕 · 이름이 사진을 밀지 않음":
+    "UC-54-12 아바타 = 88 Avatar text — 본문 줄 + 보조 줄 · radius 8 · accent-soft 바탕 · 이름이 사진을 밀지 않음":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -433,7 +439,7 @@ const summary = {
           t.eq(
             await f.evaluate((e) => getComputedStyle(e).borderTopLeftRadius),
             "8px",
-            `${d} 모서리`
+            `${d} radius`
           )
         }
       },
@@ -478,10 +484,10 @@ const banner = {
         await t.$("@block-link").click()
         await t.page.waitForURL(/from=block/)
       },
-    "UC-55-02 block 링크 아님 — div · 초점 없음": async (t) => {
+    "UC-55-02 block 링크 아님 — div · 포커스 없음": async (t) => {
       await t.open()
       t.eq(await t.$("@block").evaluate((e) => e.tagName), "DIV", "div")
-      t.eq(await t.$("@block").getAttribute("tabindex"), null, "초점")
+      t.eq(await t.$("@block").getAttribute("tabindex"), null, "포커스")
       t.ok(/\[level=3\]/.test(await t.aria("@block")), "단계 3")
     },
     "UC-55-03 strip — 바탕 sel · 아래 선 border · 한 줄 높이 · 고정 아님(세 밀도)":
@@ -506,7 +512,7 @@ const banner = {
           t.eq(await t.css("@strip", "position"), "static", `${d} 고정 아님`)
         }
       },
-    "UC-55-04 · D-18 긴 글 — 한 줄 · 글은 말줄임 + 풍선 · 링크는 줄지 않음":
+    "UC-55-04 · D-18 긴 글 — 한 줄 · 글은 말줄임 + 툴팁 · 링크는 줄지 않음":
       async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 900 })
@@ -532,7 +538,7 @@ const banner = {
           await t.page.getByRole("tooltip").waitFor()
           t.ok(
             (await t.page.getByRole("tooltip").innerText()).length >= 60,
-            `${w} 풍선에 전체 글`
+            `${w} 툴팁에 전체 글`
           )
           t.eq(await t.overflow(), 0, `${w} 넘침`)
         }
@@ -602,7 +608,7 @@ const banner = {
           "알림 영역 아님"
         )
       },
-    "UC-55-08 「--분」 → 「04분」 — 띠 폭 · 높이 · 아래 y 변화 0": async (
+    "UC-55-08 「--분」 → 「04분」 — 밴드 너비 · 높이 · 아래 y 변화 0": async (
       t
     ) => {
       await t.page.addInitScript(() => {
@@ -642,7 +648,7 @@ const banner = {
       await t.open()
       const link = t.$("@strip-641").locator("a")
       await link.focus()
-      // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+      // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
       await t.still(":focus", { frames: 3 })
       t.eq(
         await link.evaluate((e) => [
@@ -655,10 +661,10 @@ const banner = {
       const b = await link.boundingBox()
       t.ok(b.height >= 24 && b.width >= 24, "24 이상")
       await t.page.keyboard.press("Enter")
-      // 견본 링크는 지금 쪽과 다른 주소 — 같은 주소를 기다리면 누름 앞뒤를 가르지 못한다(guardPage 앞 단계 주소 · check:test-waits ⑳)
+      // 데모 링크는 지금 쪽과 다른 주소 — 같은 주소를 기다리면 누름 앞뒤를 가르지 못한다(guardPage 앞 단계 주소 · check:test-waits ⑳)
       await t.page.waitForURL(/\/parts\/banner\?from=strip-641$/)
     },
-    "UC-55-10 --kui-top-h = 띠 높이의 합 · --kui-float-h는 그대로": async (
+    "UC-55-10 --kui-top-h = 밴드 높이의 합 · --kui-float-h는 그대로": async (
       t
     ) => {
       await t.open()
@@ -671,10 +677,10 @@ const banner = {
           .map((e) => e.offsetHeight)
           .reduce((a, b) => a + b, 0)
       )
-      t.eq(await htmlVar(t, "--kui-top-h"), `${sum}px`, "위 띠 합")
+      t.eq(await htmlVar(t, "--kui-top-h"), `${sum}px`, "위 밴드 합")
       t.eq(await htmlVar(t, "--kui-float-h"), "0px", "아래 막대는 0")
     },
-    "UC-55-11 인쇄에서 띠가 나오지 않음": async (t) => {
+    "UC-55-11 인쇄에서 밴드가 나오지 않음": async (t) => {
       await t.open()
       await t.page.emulateMedia({ media: "print" })
       t.eq(
@@ -685,13 +691,13 @@ const banner = {
         "인쇄"
       )
     },
-    "UC-55-12 강제 색 — block 경계 · strip 아래 선": forced(async (t) => {
+    "UC-55-12 강제 색상 — block 경계 · strip 아래 선": forced(async (t) => {
       await t.open()
       t.eq(await t.css("@block", "border-top-style"), "solid", "block 선")
-      t.eq(await t.css("@act2", "border-top-style"), "solid", "행동 판 선")
+      t.eq(await t.css("@act2", "border-top-style"), "solid", "액션 판 선")
       t.eq(await t.css("@strip", "border-bottom-style"), "solid", "strip 선")
     }),
-    "UC-55-13 G6-4 행동 있는 판 — 바탕 옅은 판(sel) · 글 foreground · 표지 글 muted · 대비 4.5 · 주 단추가 바탕과 갈림(두 테마 × 라이트 · 다크)":
+    "UC-55-13 G6-4 액션 있는 판 — 바탕 옅은 판(sel) · 글 foreground · 표지 글 muted · 대비 4.5 · primary 버튼이 바탕과 갈림(두 테마 × 라이트 · 다크)":
       async (t) => {
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {
@@ -722,11 +728,11 @@ const banner = {
                 '[data-testid="act2"] [data-variant="primary"]',
                 "background-color"
               )) !== bg,
-              `${at} 주 단추 바탕이 판 바탕과 다름(묻히지 않음)`
+              `${at} primary 버튼 바탕이 판 바탕과 다름(묻히지 않음)`
             )
           }
       },
-    "UC-55-14 G6-4 행동 없는 판 — 바탕 action · 표지 글은 바탕 위 글색 · 대비 4.5(두 테마 × 라이트 · 다크)":
+    "UC-55-14 G6-4 액션 없는 판 — 바탕 action · 표지 글은 바탕 위 글색 · 대비 4.5(두 테마 × 라이트 · 다크)":
       async (t) => {
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {
@@ -774,7 +780,7 @@ const banner = {
           }
         }
       },
-    "UC-55-16 G6-2 행동 — 앞 주 단추 · 뒤 보조 · 판은 링크 아님 · 새 탭 안내는 설명":
+    "UC-55-16 G6-2 액션 — 앞 primary 버튼 · 뒤 보조 · 판은 링크 아님 · 새 탭 안내는 설명":
       async (t) => {
         await t.open()
         t.eq(await t.$("@act2").evaluate((e) => e.tagName), "DIV", "판은 div")
@@ -841,7 +847,7 @@ const banner = {
         const mb = await part("media-meant", ".kui-banner-body")
         t.ok(mm.shown, "640 뜻 있는 그림 보임")
         t.ok(mm.bottom <= mb.y + 0.5, "글 위로 쌓음")
-        t.near(mm.w, await inner(t, "@media-meant"), 1, "한 열 폭")
+        t.near(mm.w, await inner(t, "@media-meant"), 1, "한 열 너비")
         t.ok(
           /img "첫 주문 무료 배송 안내 그림"/.test(
             await t.aria("@media-meant")
@@ -850,7 +856,7 @@ const banner = {
         )
         t.ok(!/img/.test(await t.aria("@media-wide")), "장식 그림은 읽지 않음")
       },
-    "UC-55-18 G6-7 넘김 줄 — 장마다 그림 · 보이는 주 단추 하나(렌더 검사)":
+    "UC-55-18 G6-7 넘김 줄 — 장마다 그림 · 보이는 primary 버튼 하나(렌더 검사)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -859,15 +865,19 @@ const banner = {
           3,
           "장마다 그림"
         )
-        // 견본 쪽 틀(머리 · 목차)의 주 동작은 빼고 센다 — 절을 모두 숨긴 수가 바탕
+        // 데모 쪽 템플릿(머리 · 목차)의 주요 액션은 빼고 센다 — 절을 모두 숨긴 수가 바탕
         await only(t, null)
         const base = await checkRender(t.page, { font: false })
         await only(t, "rail")
         const r = await checkRender(t.page, { font: false })
-        t.eq(r.primary[0].count - base.primary[0].count, 1, "보이는 주 단추")
-        t.eq(r.nested, base.nested, "표면 안 표면")
+        t.eq(
+          r.primary[0].count - base.primary[0].count,
+          1,
+          "보이는 primary 버튼"
+        )
+        t.eq(r.nested, base.nested, "서피스 안 서피스")
       },
-    "UC-55-19 좁은 폭 360 · 320 — 넘침 0 · 한글 60자 · 행동 둘이 판 안 · 뜻 있는 그림 보임":
+    "UC-55-19 좁은 너비 360 · 320 — 넘침 0 · 한글 60자 · 액션 둘이 판 안 · 뜻 있는 그림 보임":
       async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 900 })
@@ -887,7 +897,7 @@ const banner = {
                 }),
               box
             ),
-            `${w} 글 · 단추가 판 안`
+            `${w} 글 · 버튼이 판 안`
           )
           t.eq(
             await t
@@ -899,7 +909,7 @@ const banner = {
           )
         }
       },
-    "UC-55-20 G6-8 · 9 · 10 옆칸 회원 판 — 지금 부품 조립 · 표면 안 표면 0 · 그림 96 안쪽":
+    "UC-55-20 G6-8 · 9 · 10 사이드 영역 회원 판 — 지금 컴포넌트 컴포지션 · 서피스 안 서피스 0 · 그림 96 안쪽":
       async (t) => {
         await t.open()
         const card = await t.rect(
@@ -913,7 +923,7 @@ const banner = {
         const base = await checkRender(t.page, { font: false })
         await only(t, "profile")
         const r = await checkRender(t.page, { font: false })
-        t.eq(r.nested, base.nested, "표면 안 표면")
+        t.eq(r.nested, base.nested, "서피스 안 서피스")
       },
   },
 }

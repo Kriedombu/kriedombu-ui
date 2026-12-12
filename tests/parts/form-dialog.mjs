@@ -1,4 +1,4 @@
-// 57 FormDialog — 명세 50의 시험 줄 · UC-57 · UC-가-09 · 10
+// 57 FormDialog — 명세 50의 테스트 줄 · UC-57 · UC-가-09 · 10
 import { K, WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
@@ -53,7 +53,7 @@ const suites = [
   {
     slug: "form-dialog",
     tests: {
-      "열고 저장 — 역할 · 이름 · 처음 초점 첫 칸 · 취소 → 저장 · 한 번 · 안내 없이 닫힘(UC-57-01)":
+      "열고 저장 — 역할 · 이름 · 처음 포커스 첫 칸 · 취소 → 저장 · 한 번 · 안내 없이 닫힘(UC-57-01)":
         async (t) => {
           await t.open({ theme: "web" })
           await open(t, "form")
@@ -66,7 +66,7 @@ const suites = [
           t.eq(
             await t.css(SAVE, "background-color"),
             await t.token(SAVE, "action"),
-            "주 단추"
+            "primary 버튼"
           )
           t.eq(await t.$(SAVE).getAttribute("type"), "submit", "제출")
           t.eq(
@@ -83,7 +83,7 @@ const suites = [
           await focusIs(t, "form")
           t.eq(await isCovered(t), false, "표지")
         },
-      "× — 28 정사각 · 위와 끝에서 8 · 모서리 · 올림 · 초점 고리": async (
+      "× — 28 정사각 · 위와 끝에서 8 · radius · 올림 · 포커스 링": async (
         t
       ) => {
         await t.open({ density: "compact", radius: "base" })
@@ -93,7 +93,7 @@ const suites = [
         t.eq([x.w, x.h], [28, 28], "28")
         t.near(x.y - d.y, 8, 0.6, "위 8")
         t.near(d.right - x.right, 8, 0.6, "끝 8")
-        t.eq(await t.css(X, "border-top-left-radius"), "4px", "모서리")
+        t.eq(await t.css(X, "border-top-left-radius"), "4px", "radius")
         t.eq(await t.$(X).getAttribute("aria-label"), "창 닫기", "이름")
         await t.$(X).hover()
         await t.wait(200)
@@ -111,9 +111,9 @@ const suites = [
         await t.$(X).focus()
         await t.page.keyboard.press("Tab")
         await t.page.keyboard.press("Shift+Tab")
-        t.eq(await t.css(X, "outline-width"), "2px", "초점 고리")
+        t.eq(await t.css(X, "outline-width"), "2px", "포커스 링")
       },
-      "안 바꿈 — 넷 다 바로 닫힘 · 안내 0 · 초점 연 단추(UC-57-02)": async (
+      "안 바꿈 — 넷 다 바로 닫힘 · 안내 0 · 포커스 연 버튼(UC-57-02)": async (
         t
       ) => {
         await t.open()
@@ -180,7 +180,7 @@ const suites = [
             await gone(t, S)
           }
         },
-      "안내가 겹친 채 — Esc · 바깥은 둘 다 그대로 · Tab은 위 창 단추 둘(UC-가-10)":
+      "안내가 겹친 채 — Esc · 바깥은 둘 다 그대로 · Tab은 위 창 버튼 둘(UC-가-10)":
         async (t) => {
           await t.open()
           await open(t, "form")
@@ -228,7 +228,7 @@ const suites = [
           t.eq(await count(t, S), 1, "열린 채")
           t.eq(await count(t, "confirm-dialog"), 0, "안내 없음")
         },
-      "처리 중 — spinnerPlacement end면 「저장 중」 뒤에 도는 표시 · 겹침 0(W2 D2 1)":
+      "처리 중 — spinnerPlacement end면 「저장 중」 뒤에 스피너 · 겹침 0(W2 D2 1)":
         async (t) => {
           await t.open()
           await open(t, "slow-end")
@@ -237,9 +237,9 @@ const suites = [
           await busyBeside(t, SAVE, "저장 중 end", "end")
           t.ok(/저장 중/.test(await t.$(SAVE).innerText()), "저장 중")
         },
-      "처리 중 — 넷 다 잠김 · 한 번 · 폭 그대로 · 칸은 읽기 전용(모양 그대로) · 초점 그대로(UC-57-06 · 05 50-5)":
+      "처리 중 — 넷 다 잠김 · 한 번 · 너비 그대로 · 칸은 읽기 전용(모양 그대로) · 포커스 그대로(UC-57-06 · 05 50-5)":
         async (t) => {
-          // 견본의 저장 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 치기 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 창이 닫힌다
+          // 데모의 저장 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 치기 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 창이 닫힌다
           await t.openHeld()
           await open(t, "slow")
           await t.$("@slow-name").fill("박서준")
@@ -256,13 +256,13 @@ const suites = [
           await t.page.keyboard.press("Enter")
           await t.tick(100)
           t.eq(await num(t, "slow-n"), "1", "Enter 여러 번 = 한 번")
-          t.eq(await t.rect(SAVE), a, "저장 폭")
-          t.eq(await t.rect(CAN), c, "취소 폭")
+          t.eq(await t.rect(SAVE), a, "저장 너비")
+          t.eq(await t.rect(CAN), c, "취소 너비")
           t.ok(/저장 중/.test(await t.$(SAVE).innerText()), "저장 중")
           await busyBeside(t, SAVE, "저장 중")
           t.eq(await t.$(X).isDisabled(), true, "× 잠김")
           t.eq(await t.$(CAN).isDisabled(), true, "취소 잠김")
-          t.eq(await focus(t), "slow-name", "초점 그대로")
+          t.eq(await focus(t), "slow-name", "포커스 그대로")
           t.eq(await look(), before, "모양 그대로")
           t.eq(
             await t.$("@slow-name").evaluate((e) => e.readOnly),
@@ -321,7 +321,11 @@ const suites = [
             await t.$(`@${id}-name`).fill("박서준")
             await t.$(SAVE).click()
             await t.wait(80)
-            t.eq(await focus(t), "form-submit", "처리 중에도 초점은 저장 단추")
+            t.eq(
+              await focus(t),
+              "form-submit",
+              "처리 중에도 포커스는 저장 버튼"
+            )
             const al = t.page.locator(`${DLG} [data-slot="alert"]`)
             await al.waitFor()
             t.eq(await focus(t), "form-submit", "실패 뒤에도")
@@ -384,7 +388,7 @@ const suites = [
         await gone(t, S)
         t.eq(await num(t, "form-n"), "1", "제출 한 번")
       },
-      "안내 창 — form · 아래 단추 없음 · 처음 초점 창 · Esc · 바깥 · ×(UC-57-11)":
+      "안내 창 — form · 아래 버튼 없음 · 처음 포커스 창 · Esc · 바깥 · ×(UC-57-11)":
         async (t) => {
           await t.open()
           for (const [k, go] of Object.entries(WAYS)) {
@@ -394,9 +398,9 @@ const suites = [
             t.eq(
               await t.page.locator(`${DLG} .kui-dialog-footer`).count(),
               0,
-              "아래 단추 없음"
+              "아래 버튼 없음"
             )
-            t.eq(await focus(t), "info-dialog", "초점 창")
+            t.eq(await focus(t), "info-dialog", "포커스 창")
             const n = await named(t, DLG)
             t.eq([n.role, n.name], ["dialog", "배송비 기준"], "이름")
             await go(t)
@@ -413,7 +417,7 @@ const suites = [
           await gone(t, S)
           await focusIs(t, "info-footer")
         },
-      "바깥에서 연 창 — 첫 칸 · 닫으면 연 단추": async (t) => {
+      "바깥에서 연 창 — 첫 칸 · 닫으면 연 버튼": async (t) => {
         await t.open()
         for (let i = 0; i < 2; i++) {
           await open(t, "outside")
@@ -437,7 +441,9 @@ const suites = [
           "도는 것"
         )
       },
-      "폭 360 · 320 — 가운데 창 · 같은 폭 단추 · × 28(UC-57-10)": async (t) => {
+      "너비 360 · 320 — 가운데 창 · 같은 너비 버튼 · × 28(UC-57-10)": async (
+        t
+      ) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
           await t.open()
@@ -447,11 +453,16 @@ const suites = [
           const d = await t.rect(DLG)
           t.near(d.x + d.w / 2, w / 2, 1, "가운데")
           t.near(d.y + d.h / 2, 400, 2, "세로 가운데")
-          t.near((await t.rect(SAVE)).w, (await t.rect(CAN)).w, 0.6, "같은 폭")
+          t.near(
+            (await t.rect(SAVE)).w,
+            (await t.rect(CAN)).w,
+            0.6,
+            "같은 너비"
+          )
           t.eq((await t.rect(X)).w, 28, "×")
         }
       },
-      "칸 30 · 긴 글 — 본문만 스크롤 · 머리와 단추가 보임 · ×와 안 겹침 · 넘침 0(UC-57-14)":
+      "칸 30 · 긴 글 — 본문만 스크롤 · 머리와 버튼이 보임 · ×와 안 겹침 · 넘침 0(UC-57-14)":
         async (t) => {
           for (const [w, d] of [
             [1280, "compact"],
@@ -503,10 +514,10 @@ const suites = [
         t.eq(
           await t.page.locator(".kui-backdrop").getAttribute("data-density"),
           "roomy",
-          "뿌리"
+          "루트"
         )
         t.eq(await t.css(DLG, "padding-top"), "32px", "여백")
-        t.eq((await t.rect(SAVE)).h, 48, "단추")
+        t.eq((await t.rect(SAVE)).h, 48, "버튼")
         await t.page.keyboard.press("Escape")
         await gone(t, S)
       },
@@ -522,7 +533,7 @@ const suites = [
           t.eq(await count(t, "confirm-dialog"), 1, "안내 하나")
           const n = await named(t, ask)
           t.eq(n.name, "이 화면을 떠나시겠습니까?", "61의 글")
-          // 위 안내에만 초점
+          // 위 안내에만 포커스
           const seen = new Set()
           for (let i = 0; i < 4; i++) {
             await t.page.keyboard.press("Tab")
@@ -618,7 +629,7 @@ const suites = [
   },
 ]
 
-// 끌기 시험은 혼자 돈다(overlay-lib alone)
+// 끌기 테스트는 혼자 돈다(overlay-lib alone)
 for (const [k, f] of Object.entries(suites[0].tests))
   if (["글을 드래그로"].some((x) => k.startsWith(x)))
     suites[0].tests[k] = Object.assign((t, x) => alone(() => f(t, x)), f)

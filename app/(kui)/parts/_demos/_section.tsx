@@ -1,4 +1,4 @@
-/** 견본 한 절 — id는 시험이 찾는 자리(data-demo) */
+/** 데모 한 절 — id는 테스트가 찾는 자리(data-demo) */
 export function Section({
   id,
   title,
@@ -7,7 +7,7 @@ export function Section({
 }: {
   id: string
   title: string
-  /** 절 머리 아래 한 줄 — 이 절이 무엇을 보이는지(흉내 낸 앱의 일 등) */
+  /** 섹션 제목 아래 한 줄 — 이 절이 무엇을 보이는지(흉내 낸 앱의 일 등) */
   note?: string
   children: React.ReactNode
 }) {
@@ -19,8 +19,8 @@ export function Section({
     </section>
   )
 }
-/** 길이 시험의 글 — 한글 60자 · 영문 한 낱말 60자 */
+/** 길이 테스트의 글 — 한글 60자 · 영문 한 낱말 60자 */
 export const KO60 =
-  "온누리농산물영농조합법인경기남부지점온라인구매담당자전용이중골택배박스대형묶음상품이름이아주길게이어지는경우를시험하는글자"
+  "온누리농산물영농조합법인경기남부지점온라인구매담당자전용이중골택배박스대형묶음상품이름이아주길게이어지는경우를테스트하는글자"
 export const EN60 =
   "Pneumonoultramicroscopicsilicovolcanoconiosisabcdefghijklmno"

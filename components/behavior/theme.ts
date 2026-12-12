@@ -1,4 +1,4 @@
-// 화면 모드 — 시스템(기본) · 라이트 · 다크. 저장 · 첫 그림 · 구독(명세 106 · 어드민 lib/theme.ts)
+// 화면 모드 — 시스템(기본) · 라이트 · 다크. 저장 · 첫 렌더 · 구독(명세 106 · 어드민 lib/theme.ts)
 // 값 import가 없다 — 머리 인라인 스크립트의 해시를 앱이 빌드 때 만들 수 있게 순수 함수로 둔다
 export type ModeChoice = "system" | "light" | "dark"
 export type ResolvedMode = "light" | "dark"
@@ -33,7 +33,7 @@ export function resolveMode(mode: ModeChoice): ResolvedMode {
     : "light"
 }
 
-/** <html>에 모드를 붙인다(첫 그림 스크립트와 같은 일) */
+/** <html>에 모드를 붙인다(첫 렌더 스크립트와 같은 일) */
 export function applyMode(config: ThemeConfig, mode = readMode(config)) {
   const theme = resolveMode(mode)
   const html = document.documentElement

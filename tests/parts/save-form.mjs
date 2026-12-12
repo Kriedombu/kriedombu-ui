@@ -1,4 +1,4 @@
-// 105 useReady · useSave · fieldsOf · focusFirstError — 명세 70의 시험 줄 · UC-105 · 05 60·70-21 · 05 「useSave」
+// 105 useReady · useSave · fieldsOf · focusFirstError — 명세 70의 테스트 줄 · UC-105 · 05 60·70-21 · 05 「useSave」
 import { pick } from "../behavior-lib.mjs"
 import { described } from "../input-tools.mjs"
 import { WAIT_MS, untouched } from "../lib.mjs"
@@ -36,7 +36,7 @@ const values = async (t) => [
 export default {
   slug: "save-form",
   tests: {
-    "UC-105-01 · 05-21 붙기 전 누른 저장 — 전송 0 · 새로고침 0 · 주소 그대로 · 모양 그대로":
+    "UC-105-01 · 05-21 하이드레이션 전 누른 저장 — 전송 0 · 새로고침 0 · 주소 그대로 · 모양 그대로":
       async (t) => {
         let release
         const gate = new Promise((r) => (release = r))
@@ -48,7 +48,7 @@ export default {
         t.page.on("request", (r) => {
           if (r.resourceType() === "document") docs++
         })
-        // 붙기 전: 스크립트를 붙잡아 붙기 전 상태를 잰 뒤 놓고 ready를 기다린다
+        // 하이드레이션 전: 스크립트를 붙잡아 하이드레이션 전 상태를 잰 뒤 놓고 ready를 기다린다
         await t.page.goto(`${t.base}/parts/save-form`, {
           waitUntil: "commit",
         })
@@ -79,7 +79,7 @@ export default {
         t.eq(await sent(t), [], "전송 0")
         t.eq(await t.$("@save").getAttribute("aria-disabled"), null, "풀림")
       },
-    "UC-105-10 서버 첫 그림은 useReady false · 붙은 뒤 true · 하이드레이션 경고 0":
+    "UC-105-10 서버 첫 렌더는 useReady false · 붙은 뒤 true · 하이드레이션 경고 0":
       async (t) => {
         const html = await (
           await t.page.request.get(`${t.base}/parts/save-form`)
@@ -88,7 +88,7 @@ export default {
         await start(t)
         t.eq(await t.$("@ready").textContent(), "true", "붙은 뒤")
       },
-    "UC-105-02 칸 셋이 비고 Enter — 보내지 않고 첫 오류 칸(DOM 순서)에 초점 · 설명으로 읽힘":
+    "UC-105-02 칸 셋이 비고 Enter — 보내지 않고 첫 오류 칸(DOM 순서)에 포커스 · 설명으로 읽힘":
       async (t) => {
         await start(t)
         await input(t, "memo").focus()
@@ -107,9 +107,9 @@ export default {
           "aria-invalid"
         )
       },
-    "UC-105-03 두 번 누름 — 전송 1 · isPending(흐리지 않음 · 폭 그대로 · 처리 중 글)":
+    "UC-105-03 두 번 누름 — 전송 1 · isPending(흐리지 않음 · 너비 그대로 · 처리 중 글)":
       async (t) => {
-        // 견본의 응답 0.4초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 응답 뒤에 와 처리 중을 놓쳤다(SLOWMO=1500 옛 꼴 빨강).
+        // 데모의 응답 0.4초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 응답 뒤에 와 처리 중을 놓쳤다(SLOWMO=1500 옛 꼴 빨강).
         // 쥔 시계는 다시 연 문서에도 이어진다(page.clock — 심기 · 멈춤을 새 문서에 다시 건다)
         await t.openHeld()
         await hydrated(t, '[data-testid="save"]')
@@ -120,12 +120,12 @@ export default {
         await t.page.keyboard.press("Enter")
         await t.page.waitForSelector('[data-testid="save"][data-pending]')
         t.eq(await t.css("@save", "opacity"), "1", "흐리지 않음")
-        t.eq((await t.rect("@save")).w, w, "폭")
+        t.eq((await t.rect("@save")).w, w, "너비")
         t.ok(/처리 중/.test(await t.$("@save").innerText()), "읽는 글")
         await t.tick(400)
         await idle(t)
         t.eq((await sent(t)).length, 1, "전송 1")
-        // 다시 그리기 전에 두 번(같은 일 안의 제출 둘) — 단추가 아니라 훅이 막는다
+        // 다시 그리기 전에 두 번(같은 일 안의 제출 둘) — 버튼이 아니라 훅이 막는다
         await t.open()
         await hydrated(t, '[data-testid="save"]')
         await fill(t)
@@ -184,7 +184,7 @@ export default {
       t.eq(await t.page.locator(TOAST).count(), 0, "토스트 0")
       t.eq(await t.$("@refreshes").textContent(), "0", "refresh 0")
     },
-    "UC-105-06 끊김 · 500 → 다시 저장 — 알림 · 값 그대로 · 같은 키 · 단추 글 「저장」":
+    "UC-105-06 끊김 · 500 → 다시 저장 — 알림 · 값 그대로 · 같은 키 · 버튼 글 「저장」":
       async (t) => {
         for (const label of ["끊김", "500"]) {
           await start(t)
@@ -194,7 +194,7 @@ export default {
           await t.$("@notice").waitFor({ timeout: WAIT_MS })
           await idle(t)
           t.eq(await values(t), ["나란상사", "buy@naran.kr", "문 앞"], "값")
-          t.eq((await t.$("@save").innerText()).trim(), "저장", "단추 글")
+          t.eq((await t.$("@save").innerText()).trim(), "저장", "버튼 글")
           await t.$("@save").click()
           await t.page.waitForFunction(
             () =>
@@ -243,7 +243,7 @@ export default {
         t.eq(await t.page.locator(TOAST).count(), 1, "토스트")
         t.eq(await t.$("@refreshes").textContent(), "1", "refresh")
       },
-    "서버 칸 오류 — 그 칸에 초점 · 알림 0": async (t) => {
+    "서버 칸 오류 — 그 칸에 포커스 · 알림 0": async (t) => {
       await start(t)
       await answer(t, "칸 오류").click()
       await fill(t)

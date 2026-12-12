@@ -8,14 +8,14 @@
 @import "./_themes/named.css";
 @import "./_themes/seeds.css";
 
-/* 견본 앱의 틀 — 부품이 아니라 견본을 늘어놓는 자리 */
+/* 데모 앱의 템플릿 — 컴포넌트가 아니라 데모를 늘어놓는 자리 */
 .demo-page {
   container: kui / inline-size;
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px 16px 120px;
 }
-/* 본문 글은 견본 쪽(body = --b)처럼 구역 밀도의 본문 크기 — 둘레 글을 물려받는 부품(86 · 112)을 견본과 같은 크기로 본다 */
+/* 본문 글은 데모 쪽(body = --b)처럼 구역 밀도의 본문 크기 — 둘레 글을 물려받는 컴포넌트(86 · 112)를 데모와 같은 크기로 본다 */
 .demo-section {
   border-top: 1px solid var(--separator);
   padding-block: 16px 24px;

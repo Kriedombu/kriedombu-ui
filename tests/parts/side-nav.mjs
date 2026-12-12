@@ -1,4 +1,4 @@
-// 81 SideNav 뼈대 — 명세 60의 시험 줄 · UC-81 · 05 60-4 · 60·70-2 · 3 · 9
+// 81 SideNav 뼈대 — 명세 60의 테스트 줄 · UC-81 · 05 60-4 · 60·70-2 · 3 · 9
 import { axe } from "../axe.mjs"
 import { WAIT_MS, headerH } from "../lib.mjs"
 
@@ -6,7 +6,7 @@ const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const side = '[data-testid="side"]'
 const toggle = (t) => t.page.locator('[data-testid="rail"]')
-// 접힘 하위 판(W2 판정 11) — 묶음 단추와 그 판
+// 접힘 하위 판(W2 판정 11) — 묶음 버튼과 그 판
 const flyBtn = (t, name) =>
   t.page
     .locator(side)
@@ -15,7 +15,7 @@ const flyBtn = (t, name) =>
 const flyOf = (t, name) =>
   flyBtn(t, name).locator("xpath=following-sibling::*[1]")
 const expanded = (t, name) => flyBtn(t, name).getAttribute("aria-expanded")
-/** 열림 · 닫힘이 그림 틀 둘 동안 그대로일 때의 값(판은 움직임이 없다 — React가 그린 뒤를 읽는다) */
+/** 열림 · 닫힘이 그림 템플릿 둘 동안 그대로일 때의 값(판은 모션이 없다 — React가 그린 뒤를 읽는다) */
 const openState = async (t, name) => {
   await t.frames(2)
   return [
@@ -34,14 +34,14 @@ const focusedText = (t) =>
 export default {
   slug: "side-nav",
   tests: {
-    "W2 D2 81 견본 상단바 = 로고 줄 — 높이(머리글 식 headerH) · 아래 선 y · 선 두께 같음(세 밀도 × 두 테마 × 펼침 · 접힘)":
+    "W2 D2 81 데모 상단 바 = 로고 줄 — 높이(헤더 식 headerH) · 아래 선 y · 선 두께 같음(세 밀도 × 두 테마 × 펼침 · 접힘)":
       async (t) => {
         for (const rail of ["0", "1"])
           for (const density of ["compact", "regular", "roomy"])
             for (const mode of ["light", "dark"]) {
               await t.page.emulateMedia({ colorScheme: mode })
               await t.open({ density, mode, rail })
-              // 옆 막대 폭 움직임이 끝난 뒤
+              // 사이드바 너비 모션이 끝난 뒤
               await t.box(`${side} .kui-side-brand`)
               const [bar, brand] = await t.page.evaluate((s) => {
                 const r = (el) => {
@@ -64,10 +64,10 @@ export default {
               t.eq([bar.line, brand.line], ["1px", "1px"], `${what} 선 두께`)
             }
       },
-    "펼침 — 폭 256 · 항목 40 · 모서리 8 · 14/20 500 · 지금 = --nav-active + 왼쪽 2px --accent 띠 · 품은 묶음은 글과 아이콘만":
+    "펼침 — 너비 256 · 항목 40 · radius 8 · 14/20 500 · 지금 = --nav-active + 왼쪽 2px --accent 밴드 · 품은 묶음은 글과 아이콘만":
       async (t) => {
         await t.open({ theme: "admin" })
-        t.eq((await t.rect(side)).w, 256, "폭")
+        t.eq((await t.rect(side)).w, 256, "너비")
         const cur = `${side} [aria-current="page"]`
         t.eq(await t.page.locator(cur).count(), 1, "지금 하나")
         t.eq(
@@ -77,7 +77,7 @@ export default {
         )
         const r = await t.rect(cur)
         t.eq(r.h, 40, "높이")
-        t.eq(await t.css(cur, "border-top-left-radius"), "8px", "모서리")
+        t.eq(await t.css(cur, "border-top-left-radius"), "8px", "radius")
         t.eq(await t.css(cur, "font-size"), "14px", "글")
         t.eq(await t.css(cur, "font-weight"), "500", "굵기")
         t.eq(
@@ -89,7 +89,7 @@ export default {
           const s = getComputedStyle(el, "::before")
           return [s.width, s.backgroundColor]
         })
-        t.eq(band, ["2px", await t.token(side, "accent")], "띠")
+        t.eq(band, ["2px", await t.token(side, "accent")], "밴드")
         const bandX = await t.page.locator(cur).evaluate((el) => {
           const panel = el.closest(".kui-side-panel").getBoundingClientRect()
           const b = el.getBoundingClientRect()
@@ -113,7 +113,7 @@ export default {
           "묶음 글색"
         )
       },
-    "접기 단추 — 256 → 56(W2 판정 3-2) · 200ms · 판은 고정 폭(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
+    "접기 버튼 — 256 → 56(W2 판정 3-2) · 200ms · 판은 고정 너비(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
       async (t) => {
         await t.open()
         const b = toggle(t)
@@ -155,7 +155,7 @@ export default {
         t.eq(await b.getAttribute("aria-expanded"), "false", "접힘")
         t.eq((await t.rect(`${side} .kui-side-panel`)).w, 56, "판 56")
       },
-    "접힌 채 새로 고침 — 첫 그림부터 56(쿠키 값 · W2 판정 3-2) · 깜박임 0":
+    "접힌 채 새로 고침 — 첫 렌더부터 56(쿠키 값 · W2 판정 3-2) · 깜박임 0":
       async (t) => {
         await t.page.addInitScript(() => {
           window.__widths = []
@@ -179,10 +179,10 @@ export default {
         const ws = await t.page.evaluate(() => window.__widths)
         t.ok(
           ws.length > 0 && ws.every((w) => w === 56),
-          `폭 ${[...new Set(ws)]}`
+          `너비 ${[...new Set(ws)]}`
         )
       },
-    "접힌 항목 — 훑으면 풍선이 바로(0.1초 안) · 앞 풍선은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
+    "접힌 항목 — 훑으면 툴팁이 바로(0.1초 안) · 앞 툴팁은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
       async (t) => {
         // 「바로」를 실제 시간(누름 포함 0.6초)으로 재면 부하에서 올림 동작이 늘어 넘는다 — 쥔 시계로 앱 시간 0.1초 안(지연 200을 거치지 않음)
         await t.openHeld({ rail: "1" })
@@ -221,7 +221,7 @@ export default {
           "이름"
         )
       },
-    "접힌 항목 — 지연 0 풍선을 쓰는지(코드 값)": async (t) => {
+    "접힌 항목 — 지연 0 툴팁을 쓰는지(코드 값)": async (t) => {
       await t.open({ rail: "1" })
       await t.page.evaluate(() => {
         window.__open = 0
@@ -238,11 +238,11 @@ export default {
       const dt = (await t.page.evaluate(() => window.__open)) - at
       t.ok(dt < 100, `0.1초 안 ${dt.toFixed(0)}ms`)
     },
-    "키보드 — 접힌 채 Tab에 풍선 · Esc에 닫힘(초점 그대로) · 떠나면 닫힘 · 고리 안쪽 2px":
+    "키보드 — 접힌 채 Tab에 툴팁 · Esc에 닫힘(포커스 그대로) · 떠나면 닫힘 · 고리 안쪽 2px":
       async (t) => {
         await t.open({ rail: "1" })
         const items = t.page.locator(`${side} .kui-side-item`)
-        // 거래처 → 통계(묶음이 아닌 링크 — 묶음 단추는 하위 판을 연다)
+        // 거래처 → 통계(묶음이 아닌 링크 — 묶음 버튼은 하위 판을 연다)
         await items.nth(3).focus()
         await tab(t)
         await t.page.waitForSelector('[role="tooltip"]')
@@ -257,24 +257,24 @@ export default {
           await t.page.evaluate(() =>
             document.activeElement?.classList.contains("kui-side-item")
           ),
-          "초점 그대로"
+          "포커스 그대로"
         )
         await tab(t)
         await t.page.waitForSelector('[role="tooltip"]')
         await t.page.evaluate(() => document.activeElement.blur())
         await t.page.waitForSelector('[role="tooltip"]', { state: "detached" })
       },
-    "터치 — 접힌 항목을 누르면 풍선 없이 이동": Object.assign(
+    "터치 — 접힌 항목을 누르면 툴팁 없이 이동": Object.assign(
       async (t) => {
         if (t.engine === "firefox") return
         await t.open({ rail: "1" })
         await t.page.locator(`${side} .kui-side-item`).nth(0).tap()
         await t.page.waitForURL("**/parts/side-nav?at=home")
-        t.eq(await t.page.locator('[role="tooltip"]').count(), 0, "풍선 없음")
+        t.eq(await t.page.locator('[role="tooltip"]').count(), 0, "툴팁 없음")
       },
       { context: { hasTouch: true, isMobile: true } }
     ),
-    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-current — 결정 174 B4) · 접힌 것은 옆 하위 판을 여는 단추(W2 판정 11)":
+    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-current — 결정 174 B4) · 접힌 것은 옆 하위 판을 여는 버튼(W2 판정 11)":
       async (t) => {
         await t.open()
         const prod = t.page.locator(`${side} button`, { hasText: "상품" })
@@ -340,7 +340,7 @@ export default {
         )
         t.eq(await railOrder.getAttribute("aria-current"), "true", "품은 묶음")
       },
-    "좁은 폭 — 셸 767은 메뉴 단추 + 왼쪽 서랍 288 · 링크에 닫힘 · 768은 막대":
+    "좁은 너비 — 셸 767은 메뉴 버튼 + 왼쪽 드로어 288 · 링크에 닫힘 · 768은 막대":
       async (t) => {
         for (const [w, wide] of [
           [767, false],
@@ -348,14 +348,14 @@ export default {
         ]) {
           await t.page.setViewportSize({ width: w + 32, height: 800 })
           await t.open()
-          t.eq((await t.rect("@shell")).w, w, "셸 폭")
+          t.eq((await t.rect("@shell")).w, w, "셸 너비")
           t.eq(await t.page.locator(side).isVisible(), wide, `${w} 막대`)
           t.eq(
             await t.page.locator('[data-testid="trigger"] button').isVisible(),
             !wide,
-            `${w} 단추`
+            `${w} 버튼`
           )
-          t.eq(await toggle(t).isVisible(), wide, `${w} 접기 단추`)
+          t.eq(await toggle(t).isVisible(), wide, `${w} 접기 버튼`)
         }
         await t.page.setViewportSize({ width: 767 + 32, height: 800 })
         await t.open()
@@ -370,10 +370,10 @@ export default {
         await t.page.waitForURL("**/parts/side-nav?at=accounts")
         await dlg.waitFor({ state: "detached" })
       },
-    "조절됨 — 눌러도 접히지 않고 onRailChange(true) 한 번": async (t) => {
+    "제어됨 — 눌러도 접히지 않고 onRailChange(true) 한 번": async (t) => {
       await t.open()
       await t.page.locator('[data-testid="rail-c"]').click()
-      // 알림이 그려진 뒤(접는 렌더가 있었다면 같은 때) 접기 움직임(0.2초)이 있었다면 끝난 뒤의 폭 — 첫머리는 아직 256이라 바로 재면 맞아 버린다
+      // 알림이 그려진 뒤(접는 렌더가 있었다면 같은 때) 접기 모션(0.2초)이 있었다면 끝난 뒤의 너비 — 첫머리는 아직 256이라 바로 재면 맞아 버린다
       await t.page
         .waitForFunction(
           () =>
@@ -404,7 +404,7 @@ export default {
         await t.open()
         t.eq(await t.overflow(), 0, "넘침")
       },
-    "밀도와 무관한 고정 값 · 로고 줄은 상단바와 같은 식 c-h + gut + k(촘촘 60 · 넉넉 80 — W2 판정 3-2)":
+    "밀도와 무관한 고정 값 · 로고 줄은 상단 바와 같은 식 c-h + gut + k(촘촘 60 · 넉넉 80 — W2 판정 3-2)":
       async (t) => {
         for (const [d, logo] of [
           ["compact", 60],
@@ -416,7 +416,7 @@ export default {
             40,
             `${d} 항목`
           )
-          t.eq((await t.rect(side)).w, 256, `${d} 폭`)
+          t.eq((await t.rect(side)).w, 256, `${d} 너비`)
           t.eq(
             (await t.rect(`${side} .kui-side-brand`)).h,
             logo,
@@ -483,7 +483,7 @@ export default {
           "다른 묶음 바탕 없음"
         )
       },
-    "W2 판정 2-4 · 3-2 — 접힘 판 56 = 좌우 여백 8 + 메뉴 칸 40×40 정사각형 · 칸 가운데 · 아이콘 20 가운데 · 띠는 판 왼쪽 끝":
+    "W2 판정 2-4 · 3-2 — 접힘 판 56 = 좌우 여백 8 + 메뉴 칸 40×40 정사각형 · 칸 가운데 · 아이콘 20 가운데 · 밴드는 판 왼쪽 끝":
       async (t) => {
         await t.open({ rail: "1" })
         const m = await t.$(side).evaluate((s) => {
@@ -533,9 +533,9 @@ export default {
           )
         }
         if (m.band !== null)
-          t.near(m.band, m.panel.left, 0.5, "띠는 판 왼쪽 끝")
+          t.near(m.band, m.panel.left, 0.5, "밴드는 판 왼쪽 끝")
       },
-    "W2 판정 11 — 묶음 아이콘에 올리면 옆 하위 판: 막대 오른쪽 8 · 단추 위 4 · 폭 200 · 머리 = 묶음 이름 · 하위 링크 · 지금 위치 줄 · 떠나면 닫힘":
+    "W2 판정 11 — 묶음 아이콘에 올리면 옆 하위 판: 막대 오른쪽 8 · 버튼 위 4 · 너비 200 · 머리 = 묶음 이름 · 하위 링크 · 지금 위치 줄 · 떠나면 닫힘":
       async (t) => {
         await t.open({ rail: "1" })
         t.eq(await openState(t, "주문"), ["false", false], "처음 닫힘")
@@ -552,8 +552,8 @@ export default {
         const btn = await t.box(flyBtn(t, "주문"))
         const aside = await t.box(side)
         t.near(f.x, aside.x + aside.width + 8, 0.5, "막대 오른쪽 8")
-        t.near(f.y, btn.y - 4, 0.5, "단추 위 4")
-        t.near(f.width, 200, 0.5, "폭 200")
+        t.near(f.y, btn.y - 4, 0.5, "버튼 위 4")
+        t.near(f.width, 200, 0.5, "너비 200")
         t.eq(
           await fly.locator(".kui-side-fly-head").textContent(),
           "주문",
@@ -580,7 +580,7 @@ export default {
         t.eq(
           await t.page.locator('[role="tooltip"]').count(),
           0,
-          "묶음은 이름 풍선 없음(판 머리가 대신)"
+          "묶음은 이름 툴팁 없음(판 머리가 대신)"
         )
         // 떠나면 닫힘(쪽 본문으로)
         await t.page.mouse.move(
@@ -625,12 +625,12 @@ export default {
         await t.tick(100)
         t.eq(await openState(t, "상품"), ["false", false], "350에 닫힘")
       },
-    "W2 판정 11 — 키보드: Tab 초점에 열림 → 판 안 링크 · ↑ ↓ Home End · Esc · ←로 닫고 단추로 · Enter · Space · ↑로 열고 첫 · 끝 링크 · 묶음 밖으로 나가면 닫힘":
+    "W2 판정 11 — 키보드: Tab 포커스에 열림 → 판 안 링크 · ↑ ↓ Home End · Esc · ←로 닫고 버튼으로 · Enter · Space · ↑로 열고 첫 · 끝 링크 · 묶음 밖으로 나가면 닫힘":
       async (t) => {
         await t.open({ rail: "1" })
         await t.page.locator(`${side} .kui-side-item`).nth(0).focus()
         await tab(t)
-        t.eq(await openState(t, "주문"), ["true", true], "Tab 초점에 열림")
+        t.eq(await openState(t, "주문"), ["true", true], "Tab 포커스에 열림")
         await tab(t)
         t.eq(await focusedText(t), "주문 목록", "Tab → 판 안 첫 링크")
         for (const [k, want] of [
@@ -647,7 +647,7 @@ export default {
         t.eq(await openState(t, "주문"), ["false", false], "Esc 닫힘")
         t.ok(
           await flyBtn(t, "주문").evaluate((e) => e === document.activeElement),
-          "Esc 뒤 초점은 단추"
+          "Esc 뒤 포커스는 버튼"
         )
         await t.page.keyboard.press("Enter")
         t.eq(await openState(t, "주문"), ["true", true], "Enter 열림")
@@ -656,7 +656,7 @@ export default {
         t.eq(await openState(t, "주문"), ["false", false], "← 닫힘")
         t.ok(
           await flyBtn(t, "주문").evaluate((e) => e === document.activeElement),
-          "← 뒤 초점은 단추"
+          "← 뒤 포커스는 버튼"
         )
         await t.page.keyboard.press(" ")
         t.eq(await openState(t, "주문"), ["true", true], "Space 열림")
@@ -664,7 +664,7 @@ export default {
         await t.page.keyboard.press("Escape")
         await t.page.keyboard.press("ArrowUp")
         t.eq(await focusedText(t), "주문 등록", "↑ → 끝 링크")
-        // 끝 링크에서 Tab — 다음 묶음 단추로, 앞 판은 닫힘
+        // 끝 링크에서 Tab — 다음 묶음 버튼으로, 이전 버전은 닫힘
         await tab(t)
         t.eq(
           await openState(t, "주문"),
@@ -674,7 +674,7 @@ export default {
         t.eq(
           await openState(t, "상품"),
           ["true", true],
-          "다음 묶음은 초점에 열림"
+          "다음 묶음은 포커스에 열림"
         )
         await tab(t)
         await tab(t)
@@ -699,26 +699,25 @@ export default {
         await t.page.mouse.click(...away)
         t.eq(await openState(t, "상품"), ["false", false], "판 밖 누름에 닫힘")
       },
-    "W2 판정 11 — 접힌 채 하위 페이지로 이동 · 판 닫힘 · 초점은 단추로": async (
-      t
-    ) => {
-      await t.open({ rail: "1" })
-      await flyBtn(t, "상품").hover()
-      const link = flyOf(t, "상품").getByRole("link", { name: "재고" })
-      await link.waitFor()
-      await link.click()
-      await t.page.waitForURL("**/parts/side-nav?at=stock")
-      t.eq(await openState(t, "상품"), ["false", false], "판 닫힘")
-      t.ok(
-        await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
-        "접힌 채"
-      )
-      t.eq((await t.box(side)).width, 56, "56 그대로")
-      t.ok(
-        await flyBtn(t, "상품").evaluate((e) => e === document.activeElement),
-        "초점은 단추"
-      )
-    },
+    "W2 판정 11 — 접힌 채 하위 페이지로 이동 · 판 닫힘 · 포커스는 버튼으로":
+      async (t) => {
+        await t.open({ rail: "1" })
+        await flyBtn(t, "상품").hover()
+        const link = flyOf(t, "상품").getByRole("link", { name: "재고" })
+        await link.waitFor()
+        await link.click()
+        await t.page.waitForURL("**/parts/side-nav?at=stock")
+        t.eq(await openState(t, "상품"), ["false", false], "판 닫힘")
+        t.ok(
+          await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
+          "접힌 채"
+        )
+        t.eq((await t.box(side)).width, 56, "56 그대로")
+        t.ok(
+          await flyBtn(t, "상품").evaluate((e) => e === document.activeElement),
+          "포커스는 버튼"
+        )
+      },
     "W2 판정 11 — 터치: 묶음을 누르면 판 · 하위 링크로 이동": Object.assign(
       async (t) => {
         if (t.engine === "firefox") return
@@ -731,7 +730,7 @@ export default {
       },
       { context: { hasTouch: true, isMobile: true } }
     ),
-    "W2 판정 11 — 강제 색: 하위 판 테두리 · 지금 위치 줄 띠": Object.assign(
+    "W2 판정 11 — 강제 색상: 하위 판 테두리 · 지금 위치 줄 밴드": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open({ rail: "1" })
@@ -749,12 +748,12 @@ export default {
             .locator('[aria-current="page"]')
             .evaluate((e) => getComputedStyle(e).borderLeftWidth),
           "2px",
-          "지금 위치 띠"
+          "지금 위치 밴드"
         )
       },
       { context: { forcedColors: "active" } }
     ),
-    "W2 판정 11 — 움직임 줄이기: 하위 판에 움직임 없음": Object.assign(
+    "W2 판정 11 — 동작 줄이기: 하위 판에 모션 없음": Object.assign(
       async (t) => {
         await t.open({ rail: "1" })
         await flyBtn(t, "주문").hover()
@@ -766,7 +765,7 @@ export default {
             e.getAnimations({ subtree: true }).length,
           ]),
           [true, "none", 0],
-          "움직임"
+          "모션"
         )
       },
       { context: { reducedMotion: "reduce" } }
@@ -774,7 +773,7 @@ export default {
     "읽기 — div + nav 「주 메뉴」 + 목록(묶음 제목이 이름) · 주 메뉴를 보조 영역(aside)에 넣지 않음(결정 174 D2)":
       async (t) => {
         await t.open()
-        t.eq(await t.$(side).evaluate((e) => e.tagName), "DIV", "뿌리 div")
+        t.eq(await t.$(side).evaluate((e) => e.tagName), "DIV", "루트 div")
         t.eq(
           await t.$(`${side} nav`).getAttribute("aria-label"),
           "주 메뉴",
@@ -785,7 +784,7 @@ export default {
           "묶음 이름"
         )
       },
-    "움직임 줄이기 — 전환 없음": Object.assign(
+    "동작 줄이기 — 전환 없음": Object.assign(
       async (t) => {
         await t.open()
         t.ok(
@@ -795,12 +794,12 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "강제 색 — 왼쪽 띠가 보임": Object.assign(
+    "강제 색상 — 왼쪽 밴드가 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()
         const cur = `${side} [aria-current="page"]`
-        t.eq(await t.css(cur, "border-left-width"), "2px", "띠(테두리)")
+        t.eq(await t.css(cur, "border-left-width"), "2px", "밴드(테두리)")
       },
       { context: { forcedColors: "active" } }
     ),
@@ -809,7 +808,7 @@ export default {
       await t.page.emulateMedia({ media: "print" })
       t.eq(await t.css(side, "display"), "none", "인쇄")
     },
-    "axe — 네 테마 · 접힘 · 접힘 하위 판(네 테마) · 연 서랍": async (t) => {
+    "axe — 네 테마 · 접힘 · 접힘 하위 판(네 테마) · 연 드로어": async (t) => {
       if (t.engine !== "chromium") return
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
@@ -834,9 +833,9 @@ export default {
       await t.page.locator('[data-testid="trigger"] button').click()
       await t.page.getByRole("dialog").waitFor()
       await t.wait(400)
-      t.eq(await axe(t.page, '[role="dialog"]'), "", "서랍")
+      t.eq(await axe(t.page, '[role="dialog"]'), "", "드로어")
     },
-    "D6 서버 컴포넌트에서 이름으로 — SideNavRoot · SideNavTrigger · SideNavRailToggle: 서버 HTML에 그려짐 · 접기 단추가 같은 뿌리의 막대를 접음 · 좁으면 메뉴 단추가 서랍을 엶":
+    "D6 서버 컴포넌트에서 이름으로 — SideNavRoot · SideNavTrigger · SideNavRailToggle: 서버 HTML에 그려짐 · 접기 버튼이 같은 루트의 막대를 접음 · 좁으면 메뉴 버튼이 드로어를 엶":
       async (t) => {
         const s = '[data-testid="side-s"]'
         const res = await t.page.request.get(`${t.base}/parts/side-nav`)
@@ -845,7 +844,7 @@ export default {
         for (const id of ["side-s", "trigger-s", "rail-s"])
           t.ok(html.includes(`data-testid="${id}"`), `서버 HTML ${id}`)
         await t.open()
-        t.eq(await t.$(s).evaluate((e) => e.tagName), "DIV", "뿌리 div")
+        t.eq(await t.$(s).evaluate((e) => e.tagName), "DIV", "루트 div")
         t.eq(
           await t.$(`${s} nav`).getAttribute("aria-label"),
           "서버 메뉴",
@@ -865,7 +864,7 @@ export default {
           await dlg
             .getByRole("link", { name: "대시보드", exact: true })
             .isVisible(),
-          "서랍 링크"
+          "드로어 링크"
         )
       },
   },

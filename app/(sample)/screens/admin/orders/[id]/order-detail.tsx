@@ -1,6 +1,6 @@
 "use client"
 
-// 상세r의 본문 — 승인(한 시도 한 키 · 처리 중 다시 눌러도 안 나감 · 성공은 토스트 + 새로 받기 C-030 · 거절과 먼저 바뀜은 알림 role=alert 한 번)
+// 상세r의 본문 — 승인(한 시도 한 키 · 처리 중 다시 눌러도 안 나감 · 성공은 토스트 + 새로고침 C-030 · 거절과 먼저 바뀜은 알림 role=alert 한 번)
 // 배송 메모는 53 EditableSection(한 번에 한 구역 · 실패는 구역 안 알림 · 성공 + 경고는 구역 안 warning) · 파일은 파일r FileValue
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -44,9 +44,9 @@ import { post, toSave } from "../../../../_sample/client-api"
 import { isRetryable } from "@/lib/screens/result"
 
 const c = screenCopy.order
-// 거래명세서 — 견본 글 파일을 data URI로 내려준다(HTTP 목 API는 뺐다 — 결정 97)
+// 거래명세서 — 데모 글 파일을 data URI로 내려준다(HTTP 목 API는 뺐다 — 결정 97)
 const statementHref = (id: string) =>
-  `data:text/plain;charset=utf-8,${encodeURIComponent(`거래명세서 ${id}\n견본 파일입니다.\n`)}`
+  `data:text/plain;charset=utf-8,${encodeURIComponent(`거래명세서 ${id}\n데모 파일입니다.\n`)}`
 const s = screenCopy.orders.status
 const TONE: Record<OrderStatus, StatusTone> = {
   paid: "info",
@@ -249,10 +249,10 @@ export function OrderDetailView({
       {file}
     </>
   )
-  // 상세 틀 DetailPage full(D10 ④) — 머리(제목 · 배지 · 보조 줄) · 행동(인쇄 보조 + 승인 주) · 알림 · 본문 + 옆칸 320
+  // 상세 템플릿 DetailPage full(D10 ④) — 머리(제목 · 배지 · 보조 줄) · 액션(인쇄 보조 + 승인 주) · 알림 · 본문 + 사이드 영역 320
   return (
     <>
-      {/* 상위 이동은 상단바 현재 위치 하나(결정 147) — 「주문 목록」 칸이 온 목록의 조건을 되살린다(listBack이 거른 주소) */}
+      {/* 상위 이동은 상단 바 현재 위치 하나(결정 147) — 「주문 목록」 칸이 온 목록의 조건을 복원한다(listBack이 거른 주소) */}
       <SetCrumb label={o.id} parentHref={back} />
       <DetailPage
         width="full"

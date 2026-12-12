@@ -1,6 +1,6 @@
-// 쓰는 법 — 화면 없는 동작(100-108) · 파일r · 원문 docs/명세/70-화면틀-동작.md
-// 화면이 없는 동작(100-108 · 114 — 114는 _usage/layout.ts)의 「언제 쓰나」는 쉬운 한 줄(D4 지시 — 사장님 · 디자이너도 읽음)
-// 101 · 103 · 104 · 105는 앱 공용 진입점(kriedombu-ui/app · kriedombu-ui/app/next — 결정 104 ②) — 코드 토막도 그 진입점에서 부른다(check:usage)
+// 사용법 — 화면 없는 동작(100-108) · 파일r · 원문 docs/명세/70-화면-템플릿-동작.md
+// 화면이 없는 동작(100-108 · 114 — 114는 _usage/layout.ts)의 「사용할 때」는 쉬운 한 줄(D4 지시 — 사장님 · 디자이너도 읽음)
+// 101 · 103 · 104 · 105는 앱 공용 진입점(kriedombu-ui/app · kriedombu-ui/app/next — 결정 104 ②) — 코드 예도 그 진입점에서 부른다(check:usage)
 import type { Usage } from "../usage.ts"
 
 export const BEHAVIOR: Record<string, Usage> = {
@@ -154,7 +154,7 @@ save.run(formRef.current, () => ({ name: fieldsOf(formRef.current!)("name") }))`
       {
         name: "config",
         of: "ThemeScript",
-        note: "저장 이름 · 모드별 색 — head에 한 번",
+        note: "storageKey · 모드별 색 — head에 한 번",
       },
       {
         name: "mode",
@@ -165,7 +165,7 @@ save.run(formRef.current, () => ({ name: fieldsOf(formRef.current!)("name") }))`
       {
         name: "config",
         of: "ThemeConfigProvider",
-        note: "ThemeScript와 같은 설정 — 모드 버튼이 같은 저장 이름을 쓰고 다른 탭 · 기기 모드를 맞춤",
+        note: "ThemeScript와 같은 설정 — 모드 버튼이 같은 storageKey를 쓰고 다른 탭 · 기기 모드를 맞춤",
       },
     ],
     code: `import { ThemeConfigProvider, ThemeScript } from "kriedombu-ui"
@@ -216,7 +216,7 @@ const reduce = useReducedMotion()
       },
     ],
     lang: "ts",
-    code: `/* 패키지 CSS를 부르면 초점 고리 · 앵커 여백이 걸립니다 */
+    code: `/* 패키지 CSS를 부르면 포커스 링 · 앵커 여백이 걸립니다 */
 import "kriedombu-ui/styles.css"`,
   },
   "file-value": {

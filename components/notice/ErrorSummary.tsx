@@ -1,6 +1,6 @@
 "use client"
 
-// 116 오류 요약 — 대런 어드민 error-summary.tsx. 제출 뒤 초점은 앱이 ref로 준다(다음 프레임)
+// 116 오류 요약 — 대런 어드민 error-summary.tsx. 제출 뒤 포커스는 앱이 ref로 준다(다음 프레임)
 // 항목은 75 TextLink(둘레 글색 · 혼자 선 링크 — 눌리는 높이 24). 크기 · 띄움은 요약의 목록 글을 따른다(notice.css)
 import { useId, type MouseEvent, type Ref } from "react"
 
@@ -21,7 +21,7 @@ export type ErrorSummaryProps = DomProps & {
   items: readonly ErrorSummaryItem[]
   title?: string
   hint?: string
-  /** 그 칸에 초점 — 없으면 href의 요소로 */
+  /** 그 칸에 포커스 — 없으면 href의 요소로 */
   onGo?: (key: string) => void
 }
 
@@ -36,7 +36,7 @@ function go(href: string) {
     el.querySelector<HTMLElement>("[data-focus-target]") ??
     (el.matches(FOCUSABLE) ? el : el.querySelector<HTMLElement>(FOCUSABLE)) ??
     el
-  // 고정 머리글 · 아래 막대에 가리지 않게 — scroll-padding을 지키는 길로
+  // 고정 헤더 · 아래 막대에 가리지 않게 — scroll-padding을 지키는 길로
   to.focus({ preventScroll: true })
   ;(to.closest("[data-invalid][data-slot]") ?? to).scrollIntoView({
     block: "nearest",

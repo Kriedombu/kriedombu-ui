@@ -1,8 +1,8 @@
-// 앱이 처음 열 때 받는 JS · CSS 크기(결정 198 · D18 성능 예산) — check:golden-app ⑥이 홀로 선 앱(묶음 설치 · 일반 빌드)에서 잰다
+// 앱이 처음 열 때 받는 JS · CSS 크기(결정 198 · D18 성능 예산) — check:golden-app ⑥이 독립 실행 앱(묶음 설치 · 일반 빌드)에서 잰다
 //  - 잰 값 = 브라우저 Resource Timing의 encodedBodySize(next start가 gzip으로 보낸 바이트) 합 · 같은 주소는 한 번 · KB = 1024바이트
 //  - 기다림 = load 사건까지 — Next가 HTML에 적은 스크립트(async)는 load 전에 받는다. 붙은 뒤 늦게 부르는 조각(dynamic import)은 첫 로드가 아니다
-//  - 한도 = docs/명세/크기-예산.json(잰 값 + 10% · 10KB 단위 올림 — 늘리려면 사용자 판정)
-//  - 견본 앱은 재지 않는다 — 대장이 모든 부품을 불러 앱의 실제 무게를 대표하지 않는다(docs/D18-성능.md 1절)
+//  - 한도 = docs/명세/번들-크기-예산.json(잰 값 + 10% · 10KB 단위 올림 — 늘리려면 사용자 판정)
+//  - 데모 앱은 재지 않는다 — 레지스트리가 모든 컴포넌트를 불러 앱의 실제 무게를 대표하지 않는다(docs/D18-성능.md 1절)
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -11,8 +11,8 @@ import { chromium } from "playwright"
 import { runUnit, unitLimit } from "./line-timeout.mjs"
 import { startServer } from "./server.mjs"
 
-export const BUDGET_FILE = "docs/명세/크기-예산.json"
-/** 뿌리 레이아웃만 그리는 빈 페이지 — 패키지가 모든 앱 바닥에 더하는 몫을 잰다 */
+export const BUDGET_FILE = "docs/명세/번들-크기-예산.json"
+/** 루트 레이아웃만 그리는 빈 페이지 — 패키지가 모든 앱 바닥에 더하는 몫을 잰다 */
 export const EMPTY_ROUTE = "/kui-size-empty"
 export const EMPTY_PAGE = "export default function Page() {\n  return null\n}\n"
 
@@ -31,7 +31,7 @@ export async function firstLoad(cwd, routes) {
       await runUnit(`크기 ${route}`, LIMIT, async (own) => {
         const ctx = own(await browser.newContext({ locale: "ko-KR" }))
         const page = await ctx.newPage()
-        // 붙기 전: 붙기를 기다리지 않는다 — load까지 받은 바이트(첫 로드)만 잰다
+        // 하이드레이션 전: 붙기를 기다리지 않는다 — load까지 받은 바이트(첫 로드)만 잰다
         const res = await page.goto(server.base + route, { waitUntil: "load" })
         const entries = await page.evaluate(() =>
           performance
@@ -77,7 +77,7 @@ export function judgeSize(repo, rows) {
   }
   const names = {
     emptyPageJs: `빈 페이지 JS(${EMPTY_ROUTE} — 패키지 바닥)`,
-    goldenPageJsMax: `가장 무거운 황금 페이지 JS(${heaviest?.route})`,
+    goldenPageJsMax: `가장 무거운 예제 페이지 JS(${heaviest?.route})`,
     css: "CSS",
   }
   for (const k of Object.keys(values)) {
@@ -86,7 +86,7 @@ export function judgeSize(repo, rows) {
       fails.push(`${BUDGET_FILE}에 ${k} 한도가 없다`)
     else if (!(values[k] <= limit))
       fails.push(
-        `크기 예산 넘음 — ${names[k]} ${values[k]}KB > 한도 ${limit}KB(${BUDGET_FILE} · 늘리려면 사용자 판정 — 결정 198)`
+        `번들 크기 예산 넘음 — ${names[k]} ${values[k]}KB > 한도 ${limit}KB(${BUDGET_FILE} · 늘리려면 사용자 판정 — 결정 198)`
       )
   }
   return { values, budget, fails }

@@ -19,7 +19,7 @@ const SHIP = [
 ]
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
-/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기(퀵) */
+/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기(퀵) */
 const LOCKED: [string, string, Lock][] = [
   ["early-ro", "읽기 전용", { isReadOnly: true }],
   ["early-pend", "저장 중", { isPending: true }],
@@ -61,7 +61,7 @@ export default function RadioGroupDemo() {
         <div className="demo-col">
           <RadioGroup
             data-testid="early"
-            label="배송 방법(조절됨)"
+            label="배송 방법(제어됨)"
             name="early"
             options={SHIP}
             value={early.v}
@@ -122,7 +122,7 @@ export default function RadioGroupDemo() {
             <Button type="submit">저장</Button>
           </div>
         </form>
-        {/* 컨테이너가 아닌 부모 — 부품이 제 폭을 스스로 잰다 */}
+        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 잰다 */}
         <div style={{ maxWidth: 500 }}>
           <RadioGroup
             data-testid="plain"

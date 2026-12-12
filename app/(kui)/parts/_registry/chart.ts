@@ -6,7 +6,7 @@ export const CHART: Part[] = [
     no: "97",
     slug: "chart-bars",
     name: "ChartFrame · Bars · Legend",
-    title: "차트 틀 · 막대",
+    title: "차트 템플릿 · 막대",
     group,
     layer: "유기체",
     load: () => import("../_demos/chart-bars"),

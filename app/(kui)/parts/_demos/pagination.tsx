@@ -183,12 +183,12 @@ export default function PaginationDemo() {
       </Section>
       <Section
         id="sample"
-        title="시안 41r과 같은 값 — 60개 · 6줄씩 · 3페이지(넓은 너비 · 360 · 없는 페이지 99)"
+        title="시안 41r과 같은 값 — 60개 · 6행씩 · 3페이지(넓은 너비 · 360 · 없는 페이지 99)"
       >
         <div className="demo-col">
           <Pagination
             data-testid="sample-wide"
-            label="넓은 폭 페이지 이동"
+            label="넓은 너비 페이지 이동"
             unit="개"
             page={3}
             size={6}
@@ -198,7 +198,7 @@ export default function PaginationDemo() {
           <div style={{ maxWidth: 360, width: "100%" }}>
             <Pagination
               data-testid="sample-360"
-              label="좁은 폭 페이지 이동"
+              label="좁은 너비 페이지 이동"
               unit="개"
               page={3}
               size={6}
@@ -223,7 +223,7 @@ export default function PaginationDemo() {
             <div key={w} className="demo-box" style={{ width: w }}>
               <Pagination
                 data-testid={`w-${w}`}
-                label={`폭 ${w}`}
+                label={`너비 ${w}`}
                 page={124}
                 size={10}
                 total={12345}

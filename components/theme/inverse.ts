@@ -1,18 +1,18 @@
-// 반전 판 역할(빈틈 G12-5) — 쪽 모드와 반대 밝기로 칠하는 판(홍보 · 배너의 짙은 판). 모드 전환이 아니라 토큰 한 짝이고, 모드마다 뒤집힌다:
-// 라이트 쪽에서 짙고 다크 쪽에서 옅다. 판 위 글 · 보조 글 · 링크 · 초점까지 한 벌(Carbon inverse 토큰 · Polaris text-inverse-secondary).
+// 반전 판 역할(누락 기능 G12-5) — 쪽 모드와 반대 밝기로 칠하는 판(홍보 · 배너의 짙은 판). 모드 전환이 아니라 토큰 한 짝이고, 모드마다 뒤집힌다:
+// 라이트 쪽에서 짙고 다크 쪽에서 옅다. 판 위 글 · 보조 글 · 링크 · 포커스까지 한 벌(Carbon inverse 토큰 · Polaris text-inverse-secondary).
 // 값은 같은 테마 두 모드의 역할(= Radix 단계)에서 고른다 — 새 색을 지어내지 않는다:
 //   inverse            이 모드의 본문 글(중립 12단계) — Radix Themes Tooltip 바탕 `--gray-12`
 //   inverse-foreground 이 모드의 쪽 바탕(중립 1단계) — Radix Themes Tooltip 글 `--gray-1`
 //   inverse-muted      반대 모드의 보조 글(중립 11단계) — Polaris `--p-color-text-inverse-secondary`
 //   inverse-link       반대 모드의 링크(강조 11단계) — Carbon `$link-inverse`(white 테마 값 = g100 테마의 link-primary)
-//   inverse-focus      반대 모드의 초점 — Carbon `$focus-inverse`(white 테마 값 = g100 테마의 focus)
-// 반대 모드 값은 반전 판 위에서 대비가 모자라면 밝기만 옮긴다(WCAG 2.2 AA — 글 4.5 · 초점 3, 다른 역할과 같은 문턱 4.6 · 3.05)
+//   inverse-focus      반대 모드의 포커스 — Carbon `$focus-inverse`(white 테마 값 = g100 테마의 focus)
+// 반대 모드 값은 반전 판 위에서 대비가 모자라면 밝기만 옮긴다(WCAG 2.2 AA — 글 4.5 · 포커스 3, 다른 역할과 같은 임계값 4.6 · 3.05)
 import { until } from "./color.ts"
 
 type Roles = Record<string, string>
 type Mode = "light" | "dark"
 
-/** 반전 판 역할 이름 — 생성 테마 · 굳힌 테마가 모두 갖는다 */
+/** 반전 판 역할 이름 — 생성 테마 · 프리셋 테마가 모두 갖는다 */
 export const INVERSE_ROLES = [
   "inverse",
   "inverse-foreground",

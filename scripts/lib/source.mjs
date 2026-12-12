@@ -1,6 +1,6 @@
 // 사본 ↔ 묶음 스위치(첫 일 3절 7 · 1절 6 「기본값은 사본」) — 환경 변수 하나 KUI_SOURCE
-//   copy(기본) = 레포의 견본 앱이 components/를 바로 부른다(tsconfig paths)
-//   pack       = `pnpm pkg:app`이 pnpm pack으로 만든 tgz를 설치한 견본 앱(묶음 앱)에서 띄운다 — 기준 주소의 「묶음」(첫 일 1절 10)
+//   copy(기본) = 레포의 데모 앱이 components/를 바로 부른다(tsconfig paths)
+//   pack       = `pnpm pkg:app`이 pnpm pack으로 만든 tgz를 설치한 데모 앱(묶음 앱)에서 띄운다 — 기준 주소의 「묶음」(첫 일 1절 10)
 // 묶음 앱의 자리는 KUI_PACK_DIR(기본 OS 임시 폴더/kriedombu-ui-pack-<레포 경로의 sha256 앞 12자>). 레포 밖이어야 한다 — 레포 안이면 위로 올라가며
 // 레포의 node_modules를 찾아 tgz에 빠진 의존성을 가리고, 레포의 tsc · eslint · prettier가 묶음 앱의 사본 파일까지 훑는다
 // 기본 자리를 레포(worktree) 경로마다 달리 한다 — 한 자리를 함께 쓰면 다른 worktree의 pkg:app이 이 worktree의 묶음 앱을 지우고 새로 만들어

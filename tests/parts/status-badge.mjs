@@ -1,4 +1,4 @@
-// 69 StatusBadge · Tag · 공통 마 — 명세 50의 시험 줄 · UC-69 · UC-마
+// 69 StatusBadge · Tag · 공통 마 — 명세 50의 테스트 줄 · UC-69 · UC-마
 const ROLE = {
   info: ["info-soft", "info-foreground"],
   success: ["success-soft", "success-soft-foreground"],
@@ -56,7 +56,7 @@ export default [
           "아이콘"
         )
       },
-      "밀도 — 글 · 여백 · 모서리 · 사이 4": async (t) => {
+      "밀도 — 글 · 여백 · radius · 사이 4": async (t) => {
         for (const [density, fs, lh, py, px, r] of [
           ["compact", "12px", "16px", "2px", "6px", "3px"],
           ["regular", "12px", "16px", "4px", "8px", "4px"],
@@ -98,7 +98,7 @@ export default [
               w,
               k === "warning" || k === "info" ? 7 : 12,
               0.01,
-              `${k} 상자 폭`
+              `${k} 상자 너비`
             )
           }
           // 느낌표 · i — 그림 둘레 양옆 약 2.5(상자 4와 12의 중간), 그림 크기는 12/14 배율 그대로
@@ -175,7 +175,7 @@ export default [
                 `${k} ${n}`
               )
         },
-      "읽기 — 글만 한 번 · 역할 없음 · 초점과 올림 없음": async (t) => {
+      "읽기 — 글만 한 번 · 역할 없음 · 포커스와 올림 없음": async (t) => {
         await t.open()
         t.eq(
           await t
@@ -206,10 +206,10 @@ export default [
             .$("@tag")
             .evaluate((el) => [el.getAttribute("role"), el.tabIndex]),
           [null, -1],
-          "꼬리표"
+          "태그"
         )
       },
-      "꼬리표 — 옅은 칸 · 본문색 · 최소 높이 20 · 12/16 · 수 그대로": async (
+      "태그 — 옅은 칸 · 본문색 · 최소 높이 20 · 12/16 · 수 그대로": async (
         t
       ) => {
         await t.open({ theme: "web" })
@@ -276,7 +276,7 @@ export default [
           t.eq((await t.rect("@beside")).h, one, `${w} 짧은 것은 한 줄`)
         }
       },
-      "강제 색 — 테두리 · 글 · 아이콘으로 구별": Object.assign(
+      "강제 색상 — 테두리 · 글 · 아이콘으로 구별": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()

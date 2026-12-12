@@ -1,11 +1,11 @@
-// 108 초점 고리 · 앵커 자리 — 명세 70의 시험 줄 · UC-108(앵커 여백은 명세대로 --kui-header-h + 12)
+// 108 포커스 링 · 앵커 자리 — 명세 70의 테스트 줄 · UC-108(앵커 여백은 명세대로 --kui-header-h + 12)
 import { hydrated } from "../overlay-lib.mjs"
 
 const start = async (t) => {
   await t.open()
   await hydrated(t, '[data-testid="toggle-thick"]')
 }
-/** 초점이 선 것의 고리 — 그 부품 뿌리(data-slot) 안에서 outline이 그려진 요소 */
+/** 포커스가 선 것의 고리 — 그 컴포넌트 루트(data-slot) 안에서 outline이 그려진 요소 */
 const ring = (t) =>
   t.page.evaluate(() => {
     const el = document.activeElement
@@ -30,7 +30,7 @@ const ring = (t) =>
     }
     return { width: "0px", style: "none", slot: root.getAttribute("data-slot") }
   })
-/** 초점을 키보드로 그 자리까지 */
+/** 포커스를 키보드로 그 자리까지 */
 const tabTo = async (t, testid) => {
   for (let i = 0; i < 60; i++) {
     await t.page.keyboard.press("Tab")
@@ -44,7 +44,7 @@ const tabTo = async (t, testid) => {
     )
     if (inside) return
   }
-  throw new Error(`${testid}에 초점이 닿지 않음`)
+  throw new Error(`${testid}에 포커스가 닿지 않음`)
 }
 const pad = (t, side) =>
   t.page.evaluate(
@@ -55,7 +55,7 @@ const pad = (t, side) =>
 export default {
   slug: "focus-ring",
   tests: {
-    "UC-108-01 Tab — 모두 바깥 2px --focus · 띄움: 단추 · 고르는 부품 2 · 입력 -1 · 스크롤 칸 -2":
+    "UC-108-01 Tab — 모두 바깥 2px --focus · 띄움: 버튼 · 고르는 컴포넌트 2 · 입력 -1 · 스크롤 칸 -2":
       async (t) => {
         await start(t)
         const focusColor = await t.token("@button", "focus")
@@ -99,7 +99,7 @@ export default {
         await tabTo(t, "field")
         t.eq((await ring(t)).shadow, "none", "입력 칸 box-shadow 0")
       },
-    "UC-108-04 붙은 머리글 두 높이에서 Tab · Shift+Tab — 머리글 · 아래 막대에 가린 초점 0":
+    "UC-108-04 붙은 헤더 두 높이에서 Tab · Shift+Tab — 헤더 · 아래 막대에 가린 포커스 0":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 600 })
         await start(t)
@@ -119,7 +119,7 @@ export default {
           const hidden = []
           const check = async (key) => {
             await t.page.keyboard.press(key)
-            // 브라우저의 초점 스크롤 · 웹킷 보정의 밀기(page-vars — 초점 다음 그림 틀)가 끝난 뒤의 자리
+            // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 자리
             await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const el = document.activeElement
@@ -140,15 +140,15 @@ export default {
           await t.$("@item-0").focus()
           for (let i = 0; i < 29; i++) await check("Tab")
           for (let i = 0; i < 29; i++) await check("Shift+Tab")
-          t.eq(hidden, [], `${thick ? "두꺼운" : "얇은"} 머리글 — 가린 초점`)
+          t.eq(hidden, [], `${thick ? "두꺼운" : "얇은"} 헤더 — 가린 포커스`)
         }
       },
-    "UC-108-05 머리글 안 칸에 초점 — 화면이 끌려가지 않음 · 표지 켜고 끔 · CSS에 :has() 0":
+    "UC-108-05 헤더 안 칸에 포커스 — 화면이 끌려가지 않음 · 표지 켜고 끔 · CSS에 :has() 0":
       async (t) => {
         await start(t)
-        // 내린 뒤 스크롤 · 머리글이 멈춘 자리에서 칸의 좌표를 읽는다(움직이는 중의 좌표를 누르면 옆을 누른다)
+        // 내린 뒤 스크롤 · 헤더가 멈춘 자리에서 칸의 좌표를 읽는다(움직이는 중의 좌표를 누르면 옆을 누른다)
         const { y } = await t.scrolledTo(1200)
-        // 사람처럼 그 자리를 눌러 초점 — locator.click은 누르기 전에 스스로 스크롤해(붙은 요소도) 재는 값을 흐린다
+        // 사람처럼 그 자리를 눌러 포커스 — locator.click은 누르기 전에 스스로 스크롤해(붙은 요소도) 재는 값을 흐린다
         const box = await t.rect('[data-testid="header-search"] input')
         await t.page.mouse.click(box.x + 8, box.y + box.h / 2)
         t.eq(
@@ -206,14 +206,14 @@ export default {
         t.eq(await pad(t, "Bottom"), "68px", "아래 여백 = 56 + 12")
         await t.$("@item-29").focus()
         await tabTo(t, "last-field")
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.wait(100)
         const field = await t.rect('[data-testid="last-field"] input')
         const bar = await t.rect("@bar")
         t.ok(field.bottom <= bar.y + 0.5, `막대 위 ${field.bottom}/${bar.y}`)
       },
-    "UC-108-06 아래 막대 바로 뒤의 칸으로 Tab — 막대 + 12 위로 밀림(세 엔진 · 웹킷 보정) · Tab이 아닌 초점은 밀지 않음":
+    "UC-108-06 아래 막대 바로 뒤의 칸으로 Tab — 막대 + 12 위로 밀림(세 엔진 · 웹킷 보정) · Tab이 아닌 포커스는 밀지 않음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 600 })
         await start(t)
@@ -238,7 +238,7 @@ export default {
         await place()
         await t.$("@item-19").focus({ preventScroll: true })
         await t.page.keyboard.press("Tab")
-        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.page.waitForFunction(
           () =>
@@ -248,7 +248,7 @@ export default {
         const r = await t.rect("@item-20")
         const bar = await t.rect("@bar")
         t.ok(r.bottom <= bar.y - 12 + 1, `막대 + 12 위 ${r.bottom}/${bar.y}`)
-        // Tab이 아닌 초점(코드 초점 · preventScroll)은 밀지 않음 — 앱이 고른 자리를 지킴
+        // Tab이 아닌 포커스(코드 포커스 · preventScroll)는 밀지 않음 — 앱이 고른 자리를 지킴
         await t.page.evaluate(() => document.activeElement?.blur())
         await t.wait(600)
         await place()
@@ -264,21 +264,21 @@ export default {
             document.activeElement?.getAttribute("data-testid")
           ),
           "item-20",
-          "코드 초점"
+          "코드 포커스"
         )
         t.eq(
           await t.page.evaluate(() => scrollY),
           y,
-          "Tab이 아닌 초점은 그대로"
+          "Tab이 아닌 포커스는 그대로"
         )
       },
-    "UC-108-07 강제 색 모드 — 고리가 남음(outline)": Object.assign(
+    "UC-108-07 강제 색상 모드 — 고리가 남음(outline)": Object.assign(
       async (t) => {
         await start(t)
         const forced = await t.page.evaluate(
           () => matchMedia("(forced-colors: active)").matches
         )
-        if (!forced) return // 이 엔진은 강제 색을 흉내 내지 못함(웹킷)
+        if (!forced) return // 이 엔진은 강제 색상을 흉내 내지 못함(웹킷)
         await t.$("@toggle-thick").focus()
         await t.page.keyboard.press("Shift+Tab")
         await t.page.keyboard.press("Tab")
@@ -293,7 +293,7 @@ export default {
       await tabTo(t, "utility")
       t.eq(await t.css("@utility", "outline-width"), "4px", "utilities")
     },
-    "앵커 — 두 머리글 높이에서 구역이 머리글 + 12 아래": async (t) => {
+    "앵커 — 두 헤더 높이에서 구역이 헤더 + 12 아래": async (t) => {
       await start(t)
       for (const thick of [false, true]) {
         if (thick) {
@@ -310,7 +310,7 @@ export default {
           title.y - head,
           12,
           1.5,
-          `${thick ? "두꺼운" : "얇은"} 머리글 + 12`
+          `${thick ? "두꺼운" : "얇은"} 헤더 + 12`
         )
         t.eq(
           await t.page.evaluate(() =>
@@ -319,14 +319,14 @@ export default {
               .trim()
           ),
           "0px",
-          "위 띠 없음(앵커 여백과 따로)"
+          "위 밴드 없음(앵커 여백과 따로)"
         )
       }
     },
-    "UC-108-09 붙기 전(자바스크립트 없음) #id로 들어옴 — 기본 머리글 높이 4rem + 12":
+    "UC-108-09 하이드레이션 전(자바스크립트 없음) #id로 들어옴 — 기본 헤더 높이 4rem + 12":
       Object.assign(
         async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/focus-ring#sec-far`, {
             waitUntil: "load",
           })
@@ -334,7 +334,7 @@ export default {
           t.eq(await pad(t, "Top"), "76px", "위 여백 76")
           const head = (await t.rect("@header")).bottom
           const title = await t.rect("@sec-far")
-          t.ok(title.y >= head - 0.5, `머리글 아래 ${title.y}/${head}`)
+          t.ok(title.y >= head - 0.5, `헤더 아래 ${title.y}/${head}`)
           t.near(title.y, 76, 1.5, "76 자리")
         },
         { context: { javaScriptEnabled: false } }

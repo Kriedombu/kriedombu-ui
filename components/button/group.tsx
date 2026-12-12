@@ -1,6 +1,6 @@
 "use client"
 
-// 단추 줄(4)이 안의 단추에게 알리는 것 — 줄이 처리 중이면 주 단추는 처리 중, 나머지는 잠금
+// 버튼 그룹(4)이 안의 버튼에게 알리는 것 — 줄이 처리 중이면 primary 버튼은 처리 중, 나머지는 잠금
 import { createContext, useContext, type ReactNode } from "react"
 
 type GroupItem = { isPending: boolean; isMain: boolean }
@@ -18,7 +18,7 @@ export function GroupItemProvider({
   )
 }
 
-/** 단추 — 자기 처리 중이 앞선다 */
+/** 버튼 — 자기 처리 중이 앞선다 */
 export function useGroupItem(own: {
   isPending?: boolean
   isDisabled?: boolean

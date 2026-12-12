@@ -1,8 +1,8 @@
 {
  "components": [
   {
-   "ko": "단추",
-   "group": "단추",
+   "ko": "버튼",
+   "group": "버튼",
    "radix": "Button",
    "carbon": "Button",
    "seed": "Action Button",
@@ -18,8 +18,8 @@
    ]
   },
   {
-   "ko": "아이콘 단추",
-   "group": "단추",
+   "ko": "아이콘 버튼",
+   "group": "버튼",
    "radix": "IconButton",
    "carbon": "IconButton",
    "seed": "Action Button layout=iconOnly",
@@ -35,8 +35,8 @@
    ]
   },
   {
-   "ko": "단추 묶음",
-   "group": "단추",
+   "ko": "버튼 그룹",
+   "group": "버튼",
    "radix": "없음",
    "carbon": "ButtonSet",
    "seed": "없음",
@@ -50,8 +50,8 @@
    ]
   },
   {
-   "ko": "켜짐/꺼짐 단추(토글)",
-   "group": "단추",
+   "ko": "켜짐/꺼짐 버튼(토글)",
+   "group": "버튼",
    "radix": "Toggle · ToggleGroup(Primitives)",
    "carbon": "부분: IconButton isSelected",
    "seed": "Toggle Button",
@@ -66,8 +66,8 @@
    ]
   },
   {
-   "ko": "떠 있는 단추(FAB)",
-   "group": "단추",
+   "ko": "떠 있는 버튼(FAB)",
+   "group": "버튼",
    "radix": "없음",
    "carbon": "없음(ChatButton은 채팅용 preview)",
    "seed": "Floating Action Button · Contextual Floating Button",
@@ -81,8 +81,8 @@
    ]
   },
   {
-   "ko": "닫기 단추",
-   "group": "단추",
+   "ko": "닫기 버튼",
+   "group": "버튼",
    "radix": "없음(Dialog.Close 조각만)",
    "carbon": "없음(Modal 안에 들어 있음)",
    "seed": "없음",
@@ -94,8 +94,8 @@
    ]
   },
   {
-   "ko": "복사 단추",
-   "group": "단추",
+   "ko": "복사 버튼",
+   "group": "버튼",
    "radix": "없음",
    "carbon": "CopyButton",
    "seed": "없음",
@@ -109,7 +109,7 @@
   },
   {
    "ko": "도구 모음(Toolbar)",
-   "group": "단추",
+   "group": "버튼",
    "radix": "Toolbar(Primitives)",
    "carbon": "부분: TableToolbar(표 전용)",
    "seed": "없음",
@@ -173,7 +173,7 @@
    ]
   },
   {
-   "ko": "입력 앞뒤 붙임(아이콘 · 단위 · 단추)",
+   "ko": "입력 앞뒤 붙임(아이콘 · 단위 · 버튼)",
    "group": "입력",
    "radix": "TextField.Slot",
    "carbon": "없음",
@@ -189,7 +189,7 @@
    ]
   },
   {
-   "ko": "필드 틀(이름표 · 도움말 · 오류)",
+   "ko": "필드 템플릿(라벨 · 도움말 · 오류)",
    "group": "입력",
    "radix": "Form.Field(Primitives) · Label",
    "carbon": "FormGroup · FormLabel",
@@ -206,7 +206,7 @@
    ]
   },
   {
-   "ko": "이름표",
+   "ko": "라벨",
    "group": "입력",
    "radix": "Label(Primitives)",
    "carbon": "FormLabel",
@@ -271,7 +271,7 @@
    ]
   },
   {
-   "ko": "폼 틀",
+   "ko": "폼 템플릿",
    "group": "입력",
    "radix": "Form(Primitives)",
    "carbon": "Form",
@@ -473,7 +473,7 @@
    ]
   },
   {
-   "ko": "미끄럼 막대(슬라이더)",
+   "ko": "슬라이더(슬라이더)",
    "group": "입력",
    "radix": "Slider",
    "carbon": "Slider",
@@ -816,7 +816,7 @@
    ]
   },
   {
-   "ko": "더 보기 목록(무한 스크롤)",
+   "ko": "더 옵션 목록(무한 스크롤)",
    "group": "표와 목록",
    "radix": "없음",
    "carbon": "없음(패턴 「Load more」만)",
@@ -930,7 +930,7 @@
    ]
   },
   {
-   "ko": "옆 서랍",
+   "ko": "옆 드로어",
    "group": "창과 시트",
    "radix": "없음",
    "carbon": "부분: SidePanel(1.121.0 파일에는 있으나 공개 index에 없음)",
@@ -946,7 +946,7 @@
    ]
   },
   {
-   "ko": "아래 시트",
+   "ko": "bottom sheet",
    "group": "창과 시트",
    "radix": "없음",
    "carbon": "없음",
@@ -974,7 +974,7 @@
    ]
   },
   {
-   "ko": "말풍선 판(Popover)",
+   "ko": "popover 판(Popover)",
    "group": "창과 시트",
    "radix": "Popover",
    "carbon": "Popover · Toggletip",
@@ -991,7 +991,7 @@
    ]
   },
   {
-   "ko": "도움말 풍선(Tooltip)",
+   "ko": "툴팁(Tooltip)",
    "group": "창과 시트",
    "radix": "Tooltip",
    "carbon": "Tooltip",
@@ -1070,7 +1070,7 @@
    ]
   },
   {
-   "ko": "쪽 전체 알림 띠",
+   "ko": "쪽 전체 알림 밴드",
    "group": "알림",
    "radix": "없음",
    "carbon": "없음(「some product teams also support banners」만)",
@@ -1160,7 +1160,7 @@
    ]
   },
   {
-   "ko": "위 이동 막대",
+   "ko": "위 내비게이션 진행 바",
    "group": "이동",
    "radix": "NavigationMenu(Primitives)",
    "carbon": "UIShell Header",
@@ -1177,7 +1177,7 @@
    ]
   },
   {
-   "ko": "옆 이동 막대",
+   "ko": "사이드 내비게이션",
    "group": "이동",
    "radix": "없음",
    "carbon": "UIShell SideNav",
@@ -1192,7 +1192,7 @@
    ]
   },
   {
-   "ko": "아래 이동 막대",
+   "ko": "아래 내비게이션 진행 바",
    "group": "이동",
    "radix": "없음",
    "carbon": "없음",
@@ -1205,7 +1205,7 @@
    ]
   },
   {
-   "ko": "바닥글",
+   "ko": "푸터",
    "group": "이동",
    "radix": "없음",
    "carbon": "없음",
@@ -1365,7 +1365,7 @@
    "group": "상태 표시",
    "radix": "Progress",
    "carbon": "ProgressBar",
-   "seed": "없음(로딩 패턴에 설명 · 부품 문서 없음)",
+   "seed": "없음(로딩 패턴에 설명 · 컴포넌트 문서 없음)",
    "antd": "Progress",
    "heroui": "ProgressBar",
    "count": "4/5",
@@ -1440,7 +1440,7 @@
    ]
   },
   {
-   "ko": "글쇠 표시",
+   "ko": "키 표시",
    "group": "글과 값",
    "radix": "Kbd",
    "carbon": "없음",
@@ -1473,7 +1473,7 @@
    "group": "글과 값",
    "radix": "Text truncate",
    "carbon": "cds--text-truncate 클래스(TruncatedText는 공개 index에 없음)",
-   "seed": "없음(부품별 줄바꿈 규칙)",
+   "seed": "없음(컴포넌트별 줄바꿈 규칙)",
    "antd": "Typography ellipsis",
    "heroui": "Typography truncate",
    "count": "4/5",
@@ -1511,7 +1511,7 @@
    ]
   },
   {
-   "ko": "얼굴 사진",
+   "ko": "아바타",
    "group": "사진",
    "radix": "Avatar",
    "carbon": "없음",
@@ -1558,7 +1558,7 @@
    ]
   },
   {
-   "ko": "비율 틀",
+   "ko": "비율 템플릿",
    "group": "사진",
    "radix": "AspectRatio",
    "carbon": "AspectRatio",
@@ -1586,7 +1586,7 @@
    ]
   },
   {
-   "ko": "격자 · 줄 세우기(Grid · Flex)",
+   "ko": "그리드 · 줄 세우기(Grid · Flex)",
    "group": "배치",
    "radix": "Flex · Grid · Box",
    "carbon": "Grid · Stack",
@@ -1602,7 +1602,7 @@
    ]
   },
   {
-   "ko": "본문 너비 틀(Container · Section)",
+   "ko": "본문 너비 템플릿(Container · Section)",
    "group": "배치",
    "radix": "Container · Section",
    "carbon": "Grid · Content",
@@ -1618,7 +1618,7 @@
    ]
   },
   {
-   "ko": "나눔선",
+   "ko": "구분선",
    "group": "배치",
    "radix": "Separator",
    "carbon": "없음",
@@ -1675,7 +1675,7 @@
    ]
   },
   {
-   "ko": "테마 틀",
+   "ko": "테마 템플릿",
    "group": "기타",
    "radix": "Theme",
    "carbon": "Theme",
@@ -1707,7 +1707,7 @@
  ],
  "states": [
   {
-   "component": "단추",
+   "component": "버튼",
    "radix": [
     "hover",
     "active(눌림)",
@@ -1722,7 +1722,7 @@
     "focus",
     "active",
     "disabled",
-    "selected(아이콘 단추)",
+    "selected(아이콘 버튼)",
     "skeleton",
     "(로딩은 InlineLoading으로 바꿔 끼움)"
    ],
@@ -1995,7 +1995,7 @@
     "skeleton"
    ],
    "seed": [
-    "부품 없음"
+    "컴포넌트 없음"
    ],
    "antd": [
     "row hover",
@@ -2038,7 +2038,7 @@
     "Tile expandable: 열림 · 닫힘"
    ],
    "seed": [
-    "부품 없음"
+    "컴포넌트 없음"
    ],
    "antd": [
     "hoverable(hover)",
@@ -2064,7 +2064,7 @@
    "carbon": [
     "열림 · 닫힘",
     "본문 스크롤(머리 · 바닥 고정)",
-    "로딩(본문 위 스피너 · 주 단추 disabled)",
+    "로딩(본문 위 스피너 · primary 버튼 disabled)",
     "danger",
     "passive"
    ],
@@ -2082,7 +2082,7 @@
     "exiting",
     "placement auto · top · center · bottom",
     "focus",
-    "pressed(닫기 단추)"
+    "pressed(닫기 버튼)"
    ],
    "evidence": [
     "https://www.radix-ui.com/primitives/docs/components/dialog",
@@ -2105,7 +2105,7 @@
     "info",
     "success",
     "warning",
-    "닫기 단추 있음 · 없음"
+    "닫기 버튼 있음 · 없음"
    ],
    "seed": [
     "default",
@@ -2195,7 +2195,7 @@
   {
    "component": "쪽 나눔",
    "radix": [
-    "부품 없음"
+    "컴포넌트 없음"
    ],
    "carbon": [
     "enabled",
@@ -2238,7 +2238,7 @@
   {
    "component": "파일 올리기",
    "radix": [
-    "부품 없음"
+    "컴포넌트 없음"
    ],
    "carbon": [
     "enabled",
@@ -2266,7 +2266,7 @@
     "drag hover"
    ],
    "heroui": [
-    "부품 없음(DropZone은 유료 Pro)"
+    "컴포넌트 없음(DropZone은 유료 Pro)"
    ],
    "evidence": [
     "https://www.carbondesignsystem.com/building-blocks/core/components/file-uploader/guidelines.md",
@@ -2369,11 +2369,11 @@
  ],
  "rules": [
   {
-   "topic": "단추 위계",
+   "topic": "버튼 위계",
    "radix": "규칙 없음. 변형 classic · solid · soft · surface · outline · ghost만 있고 기본 solid",
-   "carbon": "주 단추는 화면에 하나. \"Primary buttons should only appear once per screen (not including the application header, modal dialog, or side panel).\" secondary는 주 단추와 짝으로만",
-   "seed": "강한 단추는 화면에 하나. \"High emphasis … 1개 … 가장 중요한 역할의 CTA에 사용\" · 3개 이상 나란히 두지 않음",
-   "antd": "구역마다 주 단추 하나까지. \"there can be at most one primary button in a section.\"(사양서는 단추 묶음마다 하나)",
+   "carbon": "primary 버튼은 화면에 하나. \"Primary buttons should only appear once per screen (not including the application header, modal dialog, or side panel).\" secondary는 primary 버튼과 짝으로만",
+   "seed": "강한 버튼은 화면에 하나. \"High emphasis … 1개 … 가장 중요한 역할의 CTA에 사용\" · 3개 이상 나란히 두지 않음",
+   "antd": "구역마다 primary 버튼 하나까지. \"there can be at most one primary button in a section.\"(사양서는 버튼 그룹마다 하나)",
    "heroui": "맥락마다 하나. \"Primary | Main action to move forward | 1 per context\" · Tertiary는 취소 · 건너뛰기",
    "evidence": [
     "@radix-ui/themes@3.2.1 src/components/_internal/base-button.props.ts",
@@ -2385,10 +2385,10 @@
    ]
   },
   {
-   "topic": "단추 글",
+   "topic": "버튼 글",
    "radix": "없음",
    "carbon": "구체적인 동작. \"Use descriptive words for the actions like Add, Delete, Save and avoid vague words like Done or OK.\"",
-   "seed": "\"버튼 문구는 사용자가 수행할 행동을 명확하고 예측 가능하게 표현해야 합니다.\" 동사형 · 「다음」은 나쁜 예",
+   "seed": "\"버튼 문구는 사용자가 수행할 액션을 명확하고 예측 가능하게 표현해야 합니다.\" 동사형 · 「다음」은 나쁜 예",
    "antd": "동사로 쓰되 기본 글은 OK / Cancel. \"Should use verb (except dropdown buttons)\"",
    "heroui": "없음",
    "evidence": [
@@ -2398,9 +2398,9 @@
    ]
   },
   {
-   "topic": "아이콘 단추 이름표",
-   "radix": "aria-label · aria-labelledby가 필요. 풍선은 요구하지 않음",
-   "carbon": "풍선이 언제나 필요. \"a tooltip is always required with text explaining what the icon button would do if clicked.\"",
+   "topic": "아이콘 버튼 라벨",
+   "radix": "aria-label · aria-labelledby가 필요. 툴팁은 요구하지 않음",
+   "carbon": "툴팁이 언제나 필요. \"a tooltip is always required with text explaining what the icon button would do if clicked.\"",
    "seed": "꼭 필요할 때만 + 접근성 레이블. \"아이콘만으로 의미를 전달하기 때문에 접근성이 떨어집니다. 꼭 필요한 경우에만 접근성 레이블과 함께 사용하는 것을 권장합니다.\"",
    "antd": "\"Buttons with icon only need to provide Tooltip to indicate the meaning of the button.\"",
    "heroui": "예시가 모두 aria-label을 붙임(규칙 글 없음)",
@@ -2413,9 +2413,9 @@
    ]
   },
   {
-   "topic": "단추 로딩",
+   "topic": "버튼 로딩",
    "radix": "loading이면 스피너로 바꾸고 저절로 disabled(크기 유지)",
-   "carbon": "짧은 처리는 InlineLoading을 주 단추 자리에. \"When a user submits a form, disable the primary action button to prevent duplicate submissions.\"",
+   "carbon": "짧은 처리는 InlineLoading을 primary 버튼 자리에. \"When a user submits a form, disable the primary action button to prevent duplicate submissions.\"",
    "seed": "loading은 disabled를 포함하지 않음. \"loading은 disabled를 포함하지 않습니다.\"",
    "antd": "\"loading: adds a loading spinner in button, avoids multiple submits too.\" · delay로 늦게 표시",
    "heroui": "isPending — 누르기 막고 스피너를 쓰는 쪽이 넣음(\"no pointer events during loading\")",
@@ -2446,12 +2446,12 @@
    ]
   },
   {
-   "topic": "이름표 위치",
-   "radix": "없음(Text Field는 이름표를 포함하지 않음)",
-   "carbon": "칸 위 권장. \"When users are entering familiar content and are less likely to make data entry errors, top-alignment is ideal.\" 이름표는 예외 승인 없이는 필수",
+   "topic": "라벨 위치",
+   "radix": "없음(Text Field는 라벨을 포함하지 않음)",
+   "carbon": "칸 위 권장. \"When users are entering familiar content and are less likely to make data entry errors, top-alignment is ideal.\" 라벨은 예외 승인 없이는 필수",
    "seed": "칸 위(Field Header). 명사형 · 마침표 없음 · 한 줄, 최대 두 줄",
    "antd": "기본은 칸 왼쪽(horizontal) · 글이 길거나 영어면 위. \"label which is to the left of input by default\"",
-   "heroui": "칸 위(Label을 먼저 놓는 조립 예시 · 규칙 글 없음)",
+   "heroui": "칸 위(Label을 먼저 놓는 컴포지션 예시 · 규칙 글 없음)",
    "evidence": [
     "https://www.radix-ui.com/themes/docs/components/text-field",
     "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms.md",
@@ -2484,7 +2484,7 @@
    "carbon": "적은 쪽만 글로 표시. \"If the majority of the fields are required, mark only the optional field labels with (optional).\" 별표를 쓰지 않음",
    "seed": "\"한 화면에서 필드의 2/3 이상이 필수 항목이면 '선택'만 표시하고, 그렇지 않으면 '*'만 사용합니다.\"",
    "antd": "requiredMark 기본 true(별표) · optional로 바꾸면 선택 표시",
-   "heroui": "isRequired면 이름표 뒤에 별표(after:content-['*'] · danger 색)",
+   "heroui": "isRequired면 라벨 뒤에 별표(after:content-['*'] · danger 색)",
    "evidence": [
     "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms.md",
     "https://seed-design.io/llms/components/field.txt",
@@ -2508,7 +2508,7 @@
    ]
   },
   {
-   "topic": "제출 단추를 미리 막는가",
+   "topic": "제출 버튼을 미리 막는가",
    "radix": "없음",
    "carbon": "짧은 폼은 채울 때까지 막고 긴 폼은 막지 않음. \"For longer forms, do not disable primary action buttons\"",
    "seed": "둘 다 가능. \"Submit 버튼은 조건 충족 여부에 따라 활성화되거나 항상 활성화 상태로 유지될 수 있습니다.\"",
@@ -2520,10 +2520,10 @@
    ]
   },
   {
-   "topic": "확인 창 단추 순서",
-   "radix": "예시가 취소 → 확인(오른쪽 정렬). 열면 취소에 초점 — \"focus is programmatically moved to a Cancel button element\"",
-   "carbon": "\"Cancel is always the outmost left button option and the primary action is always the outmost right button.\" 입력 없는 창은 주 단추에 첫 초점",
-   "seed": "가로 배열 기본 · 예시 코드가 취소(neutralWeak) → 확인(neutralSolid) · 글이 길면 세로. 단추는 2개 이하",
+   "topic": "확인 창 버튼 순서",
+   "radix": "예시가 취소 → 확인(오른쪽 정렬). 열면 취소에 포커스 — \"focus is programmatically moved to a Cancel button element\"",
+   "carbon": "\"Cancel is always the outmost left button option and the primary action is always the outmost right button.\" 입력 없는 창은 primary 버튼에 첫 포커스",
+   "seed": "가로 배열 기본 · 예시 코드가 취소(neutralWeak) → 확인(neutralSolid) · 글이 길면 세로. 버튼은 2개 이하",
    "antd": "바닥 순서 취소 → 확인(패키지 코드 NormalCancelBtn, NormalOkBtn)",
    "heroui": "예시가 취소(tertiary) → 위험(danger)",
    "evidence": [
@@ -2538,9 +2538,9 @@
    ]
   },
   {
-   "topic": "쪽 본문 단추 순서",
+   "topic": "쪽 본문 버튼 순서",
    "radix": "없음",
-   "carbon": "쪽에서는 주 단추가 왼쪽, 창 · 마법사에서는 오른쪽. \"a primary button will be left-aligned and positioned to the left of the secondary/tertiary button on full-page designs.\"",
+   "carbon": "쪽에서는 primary 버튼이 왼쪽, 창 · 마법사에서는 오른쪽. \"a primary button will be left-aligned and positioned to the left of the secondary/tertiary button on full-page designs.\"",
    "seed": "보조(닫기 · 초기화) 3 : 주 7 비율 권장",
    "antd": "대화 순서 — 바라는 동작을 먼저, 위험을 나중에. \"Ask users the needed actions or your desired actions, then present the risks involved.\"",
    "heroui": "없음",
@@ -2554,7 +2554,7 @@
    "topic": "창 닫기(바깥 누름 · Esc)",
    "radix": "Dialog는 Esc · 바깥으로 닫힘. AlertDialog는 조각 Cancel · Action으로 닫음",
    "carbon": "x · Cancel로 닫고 변경을 되돌림. \"Cancel undoes all applied changes.\"",
-   "seed": "Alert Dialog는 \"명시적인 닫기, 취소 등 버튼을 탭해야 닫힘\" · Dialog는 닫기 단추 · 바깥 · 취소 단추 세 가지 · Menu Sheet · Bottom Sheet는 바깥 누름으로 닫힘",
+   "seed": "Alert Dialog는 \"명시적인 닫기, 취소 등 버튼을 탭해야 닫힘\" · Dialog는 닫기 버튼 · 바깥 · 취소 버튼 세 가지 · Menu Sheet · Bottom Sheet는 바깥 누름으로 닫힘",
    "antd": "Esc 닫기 기본 켬(keyboard true) · 바깥 누름은 mask.closable(6.3.0부터 · 기본값 확인 못 함)",
    "heroui": "AlertDialog는 바깥 누름(isDismissable false) · Esc(isKeyboardDismissDisabled true)로 닫히지 않음 · Modal은 둘 다 닫힘",
    "evidence": [
@@ -2570,9 +2570,9 @@
   },
   {
    "topic": "파괴 동작(삭제)",
-   "radix": "빨강 단추 예시만(color=\"red\")",
-   "carbon": "영향에 따라 3단계 — 되살리기 쉬우면 묻지 않음, 되돌릴 수 없으면 확인, 크면 이름을 치게 함. \"have the user type the name of the resource they are deleting\"",
-   "seed": "Critical은 경고 대상 동작 단추에만. \"Critical Action Button은 경고가 필요한 액션에 지정되어야 합니다.\" · 중요한 변경은 스낵바에 「되돌리기」",
+   "radix": "빨강 버튼 예시만(color=\"red\")",
+   "carbon": "영향에 따라 3단계 — 복원 쉬우면 묻지 않음, 되돌릴 수 없으면 확인, 크면 이름을 치게 함. \"have the user type the name of the resource they are deleting\"",
+   "seed": "Critical은 경고 대상 동작 버튼에만. \"Critical Action Button은 경고가 필요한 액션에 지정되어야 합니다.\" · 중요한 변경은 스낵바에 「되돌리기」",
    "antd": "창으로 두 번 묻지 말고 되돌리기를 줌. \"Using the Modal to double confirm should be avoided, while affording an opportunity to undo is preferred.\" 되돌릴 수 없으면 Popconfirm",
    "heroui": "danger · danger-soft 변형, AlertDialog 예시(규칙 글은 \"Destructive actions | When needed\"뿐)",
    "evidence": [
@@ -2588,7 +2588,7 @@
   },
   {
    "topic": "토스트 시간 · 개수",
-   "radix": "기본 5000ms. hover · 초점 · 창 벗어남에 멈춤. 개수 규칙 없음",
+   "radix": "기본 5000ms. hover · 포커스 · 창 벗어남에 멈춤. 개수 규칙 없음",
    "carbon": "기본은 사라지지 않음(timeout=0) · 5초로 지정 가능. \"Toast notifications persist by default\"",
    "seed": "기본 4초 · 한 번에 하나(나머지는 대기). \"Snackbar는 기본적으로 4초 동안 표시됩니다.\"",
    "antd": "message 3초 · notification 4.5초. hover하면 멈춤. 실패처럼 중요한 것은 창으로(\"more important failure notifications, it is recommended to use a dialog box\")",
@@ -2636,7 +2636,7 @@
   {
    "topic": "본문 알림과 닫기",
    "radix": "role=alert를 쓰는 쪽이 붙임(\"when the user’s immediate attention is required\")",
-   "carbon": "본문 알림은 저절로 사라지지 않음 · Callout은 닫을 수 없음 · 꼭 읽어야 하면 닫기 단추를 빼라고 함",
+   "carbon": "본문 알림은 저절로 사라지지 않음 · Callout은 닫을 수 없음 · 꼭 읽어야 하면 닫기 버튼을 빼라고 함",
    "seed": "경고 · 오류에는 닫기를 쓰지 않음. \"경고·오류 메시지에는 사용하지 않습니다.\"(Page Banner)",
    "antd": "저절로 사라지지 않음 · 닫기는 업무에 따라",
    "heroui": "없음",
@@ -2651,7 +2651,7 @@
    "topic": "빈 화면",
    "radix": "없음",
    "carbon": "제목 · 본문 · 동작 하나. 첫 사용 · 동작 결과 없음 · 오류로 나눔. 왼쪽 정렬. \"Where possible, write this as a positive statement.\"",
-   "seed": "가운데 정렬 Result Section. \"사용자가 무엇을 해야 할지 알려주어 행동을 유도\" · 빈 화면은 주로 아이콘",
+   "seed": "가운데 정렬 Result Section. \"사용자가 무엇을 해야 할지 알려주어 액션을 유도\" · 빈 화면은 주로 아이콘",
    "antd": "이유와 권하는 동작을 알림. \"provide recommended action tips to help users get out of the empty state.\" 스스로 비운 상태는 동작 없이",
    "heroui": "Table renderEmptyState · EmptyState(글 스타일뿐 · 구성 규칙 없음)",
    "evidence": [
@@ -2666,7 +2666,7 @@
   {
    "topic": "로딩: 스켈레톤과 스피너",
    "radix": "둘 다 있음. 쓰는 때 규칙 없음(둘 다 loading 속성으로 자식 크기 유지)",
-   "carbon": "첫 로딩은 스켈레톤(\"should only appear for only a few seconds\"), 동작 하나는 inline loading, 전체는 full-screen. 단추 · 입력에는 스켈레톤을 쓰지 않음",
+   "carbon": "첫 로딩은 스켈레톤(\"should only appear for only a few seconds\"), 동작 하나는 inline loading, 전체는 full-screen. 버튼 · 입력에는 스켈레톤을 쓰지 않음",
    "seed": "1초 이내는 표시하지 않음 · 1-4초 원 · 스켈레톤 · 4-10초 스켈레톤 · 10초 이상 진행률. 스켈레톤과 원을 함께 쓰지 않음",
    "antd": "2초를 넘으면 표시(\"usually more than 2 seconds\") · 스켈레톤은 처음 불러올 때만(\"Only works when loading data for the first time.\")",
    "heroui": "둘 다 있음. 쓰는 때 규칙 없음",
@@ -2704,7 +2704,7 @@
    "radix": "없음",
    "carbon": "정렬 3상태(안 됨 · 오름 · 내림) · 아이콘은 정렬된 열에만, 나머지는 hover 때. \"Only the sorted column displays an icon, and unsorted icons are only visible on hover.\"",
    "seed": "표 없음",
-   "antd": "오름 → 내림 순(sortDirections 기본) · 다음 방향을 풍선으로(showSorterTooltip)",
+   "antd": "오름 → 내림 순(sortDirections 기본) · 다음 방향을 툴팁으로(showSorterTooltip)",
    "heroui": "allowsSorting + sortDescriptor(오름 · 내림). 규칙 글 없음",
    "evidence": [
     "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines.md",
@@ -2741,7 +2741,7 @@
   },
   {
    "topic": "쪽 나눔과 줄 수 고르기",
-   "radix": "부품 없음",
+   "radix": "컴포넌트 없음",
    "carbon": "줄 수 고르기 + 범위 + 이전/다음. 높이는 표 줄 높이와 같게",
    "seed": "표에는 Table Pagination(아래에 둠 · 10, 25, 50 기본) · 목록에는 Pagination. 끝에서 표는 disabled, 목록은 hidden",
    "antd": "표 아래 오른쪽(bottomEnd) 기본",
@@ -2758,9 +2758,9 @@
   {
    "topic": "긴 글 자르기",
    "radix": "truncate 속성(한 줄 말줄임)",
-   "carbon": "잘라도 되지만 제목 · 이름표 · 오류 · 알림은 자르지 않음. \"Truncation should not be used on page headers, titles, labels, error messages, validation messages, or notifications.\" 잘린 글은 풍선으로 전체",
+   "carbon": "잘라도 되지만 제목 · 라벨 · 오류 · 알림은 자르지 않음. \"Truncation should not be used on page headers, titles, labels, error messages, validation messages, or notifications.\" 잘린 글은 툴팁으로 전체",
    "seed": "자르지 않고 줄바꿈이 기본(메뉴). \"말줄임 없이 줄바꿈하여 표시합니다.\" Select 여닫는 칸만 한 줄 말줄임",
-   "antd": "Typography ellipsis(줄 수 · 펼치기 · 풍선) · 표의 시간 · 상태 · 동작은 줄바꿈하지 않음",
+   "antd": "Typography ellipsis(줄 수 · 펼치기 · 툴팁) · 표의 시간 · 상태 · 동작은 줄바꿈하지 않음",
    "heroui": "Typography truncate. FieldError 문서는 \"Text is truncated with ellipsis for long messages\"라고 적지만 3.2.6 CSS는 wrap-break-word(줄바꿈) — 문서와 패키지가 다름",
    "evidence": [
     "https://www.radix-ui.com/themes/docs/components/text",
@@ -2777,7 +2777,7 @@
   {
    "topic": "날짜 표기",
    "radix": "없음",
-   "carbon": "지역에 따름. 형식은 자리표시 글이 아니라 도움말 글 · 이름표에",
+   "carbon": "지역에 따름. 형식은 자리표시 글이 아니라 도움말 글 · 라벨에",
    "seed": "\"2015년 7월 16일\" · 점 축약 \"2015. 7. 16.\"(마지막 점 포함) · 시각 \"오후 9:41\" · 구간은 하이픈으로 통일",
    "antd": "\"YYYY-MM-DD\" · 24시간 · 구간은 `~` 또는 `-`(앞뒤 빈칸)",
    "heroui": "없음(로캘에 따름 — 규칙 글 없음)",
@@ -2806,7 +2806,7 @@
    "topic": "disabled와 read-only",
    "radix": "둘 다 상태로 있음(규칙 글 없음)",
    "carbon": "구분함. disabled는 잠깐 못 쓰는 것, 읽어야 하면 read-only, 권한이 없으면 숨김. \"Don't use a disabled state for components if they need to be read by the user.\"",
-   "seed": "구분함(입력 · Select · Input Button에 Read Only). 스위치는 이름표도 disabled 색으로",
+   "seed": "구분함(입력 · Select · Input Button에 Read Only). 스위치는 라벨도 disabled 색으로",
    "antd": "disabled · readOnly 속성(규칙 글은 이번에 찾지 못함)",
    "heroui": "isDisabled(투명도 낮춤) · isReadOnly(규칙 글 없음)",
    "evidence": [
@@ -2820,7 +2820,7 @@
    ]
   },
   {
-   "topic": "고르기 부품 고르는 기준",
+   "topic": "고르기 컴포넌트 고르는 기준",
    "radix": "없음",
    "carbon": "둘 · 셋 미만은 라디오(\"It is best practice not to use a select if there are fewer than three options\") · 켜고 끄기는 즉시 적용될 때만",
    "seed": "옵션 5개 이상이면 Select · 스위치는 즉시 켜고 끌 때",
@@ -2863,8 +2863,8 @@
    "topic": "문체 · 마침표",
    "radix": "없음",
    "carbon": "확인 못 함(content 지침 쪽을 열지 않음)",
-   "seed": "해요체 · 단추 · 메뉴 · 이름표에는 마침표 없음 · 스낵바 한 문장이면 마침표 생략(이 레포 웹 규칙은 합니다체라 다름)",
-   "antd": "혼자 놓인 글(표 · 이름표 등)에는 마침표 생략. \"unnecessary periods can be omitted\"",
+   "seed": "해요체 · 버튼 · 메뉴 · 라벨에는 마침표 없음 · 스낵바 한 문장이면 마침표 생략(이 레포 웹 규칙은 합니다체라 다름)",
+   "antd": "혼자 놓인 글(표 · 라벨 등)에는 마침표 생략. \"unnecessary periods can be omitted\"",
    "heroui": "없음",
    "evidence": [
     "https://seed-design.io/llms/foundations/writing.txt",

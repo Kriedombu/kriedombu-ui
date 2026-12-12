@@ -1,37 +1,37 @@
-// 그림 비교(check:visual · visual:approve · visual:restore)의 공용 — 찍는 법 · 조합 · 견줌
+// 스크린샷 비교(check:visual · visual:approve · visual:restore)의 공용 — 찍는 법 · 조합 · 견줌
 //
-// D3(2026-12-01 · 액션플랜-디자인시스템 D3 · 05 「D3 그림 비교 기준 바꿈」): 기준은 승인 견본 HTML이 아니라 「마지막으로 승인한 우리 부품 쪽 그림」이다
-// (Storybook · Chromatic의 기준 그림 방식 — 바뀌면 차이를 보이고 사람이 승인하면 새 기준). 견본(부품-견본.html) · 짝 표 · 판정된 차이 목록은 걷었다
+// D3(2026-12-01 · 액션플랜-디자인시스템 D3 · 05 「D3 스크린샷 비교 기준 바꿈」): 기준은 승인 데모 HTML이 아니라 「마지막으로 승인한 우리 컴포넌트 쪽 그림」이다
+// (Storybook · Chromatic의 기준 이미지 방식 — 바뀌면 차이를 보이고 사람이 승인하면 새 기준). 데모(컴포넌트-데모.html) · 짝 표 · 판정된 차이 목록은 제거했다
 //
-// 무엇을 찍나 — 부품 목차(scripts/lib/paths.mjs parts())의 쪽마다 /parts/<slug> 견본 판(요청 머리 x-kui-view: canvas — 쓰는 법 블록 없음)을
-//   조각(unit)으로 나눠 찍는다(units — 아래). 조각 = 견본 절(section.demo-section · 이름은 data-demo) + 절 밖에 보이는 덩어리(이름 「밖<n>」)
-//   — 쪽 통째 한 장이면 작은 차이가 큰 넓이에 묻혀 비율 문턱(RATIO)을 넘지 못한다(잰 쪽 높이 800-4,285)
-// 조합 — 밀도 촘촘 × 테마 4(웹 · 웹 다크 · 어드민 · 어드민 다크) × 폭 2(넓게 · 휴대폰 360) × 모서리 2(기본 · 한 단계 둥글게) = 16
-//   보통 · 넉넉은 토큰 검사(check:tokens · check:token-values) · 부품 시험이 잰다(액션플랜 D3). 모서리 둘은 05:27 사람이 정한 범위 그대로(권고 기록 D3)
+// 무엇을 찍나 — 컴포넌트 목차(scripts/lib/paths.mjs parts())의 쪽마다 /parts/<slug> 캔버스 보기(요청 머리 x-kui-view: canvas — 사용법 블록 없음)를
+//   조각(unit)으로 나눠 찍는다(units — 아래). 조각 = 데모 절(section.demo-section · 이름은 data-demo) + 절 밖에 보이는 덩어리(이름 「밖<n>」)
+//   — 쪽 통째 한 장이면 작은 차이가 큰 넓이에 묻혀 비율 임계값(RATIO)을 넘지 못한다(잰 쪽 높이 800-4,285)
+// 조합 — 밀도 촘촘 × 테마 4(웹 · 웹 다크 · 어드민 · 어드민 다크) × 너비 2(넓게 · 휴대폰 360) × radius 2(기본 · 한 단계 둥글게) = 16
+//   보통 · 넉넉은 토큰 검사(check:tokens · check:token-values) · 컴포넌트 테스트가 잰다(액션플랜 D3). radius 둘은 05:27 사람이 정한 범위 그대로(권고 기록 D3)
 //
-// 기준 — research/기준-그림/기준.sha256.json(커밋 · 조각 그림마다 「바이트 폭x높이 sha256」 또는 「안 보임」). PNG는 커밋하지 않는다(05:26 사람이 정함) —
+// 기준 — research/기준-이미지/기준.sha256.json(커밋 · 요소 스크린샷마다 「바이트 너비x높이 sha256」 또는 「안 보임」). PNG는 커밋하지 않는다(05:26 사람이 정함) —
 //   승인 · 검사 때 찍은 그림을 레포 밖 캐시(BASE_CACHE — sha256 이름의 PNG · 여러 worktree가 함께 씀)에 둔다. 캐시가 비면 `pnpm visual:restore`가
 //   목록에 적힌 승인 판(커밋)을 레포 밖에 풀어 다시 찍어 채운다
 //
 // 찍는 법 — 기준과 검사가 같다. 이 값을 바꾸면 기준이 모두 바뀌므로 차이를 본 뒤 다시 승인한다(`pnpm visual:approve`)
 // - 창 1280 × 800 · 기기 배율 1 · 크로미엄(Playwright 판은 package.json) · 언어 ko-KR · 시간대 Asia/Seoul
 // - 크로미엄 인자: CPU 래스터 · 래스터 스레드 하나(launchOptions — 기본 GPU 래스터는 같은 입력에서도 귀퉁이 화소가 흔들렸다)
-// - 폭 「휴대폰 360」: 창 1280 그대로, 견본 셸(.demo-page)의 max-width만 360(container query가 360을 본다)
+// - 너비 「휴대폰 360」: 창 1280 그대로, 데모 셸(.demo-page)의 max-width만 360(container query가 360을 본다)
 // - 시계: 2026-11-27 10:00(+09:00)에 멈춤(page.clock) — 달력 · 남은 날처럼 오늘에 매인 그림이 날마다 달라지지 않게
-// - 움직임: 브라우저 「움직임 줄이기」 + 모든 전환 · 애니메이션 끔(CSS) · 글자 커서 감춤(CSS)
+// - 모션: 브라우저 「동작 줄이기」 + 모든 전환 · 애니메이션 끔(CSS) · 글자 커서 감춤(CSS)
 // - 글꼴: 앱이 부르는 `pretendard` 패키지(가변 · 동적 서브셋) — 찍기 전에 모든 조각 글꼴을 받고 document.fonts.ready + 두 프레임(settle)
 // - 소수점 자리의 요소는 찍는 동안만 정수 화소 자리로 옮긴다(shot)
 // - 찍기: locator.screenshot과 같은 스크롤 · 정수 상자 · Page.captureScreenshot을 손으로 밟고, 그 사이에 쉼(찍기 앞 스크롤이 무엇을 굴렸으면
 //   SCROLL_REST_MS) + 다시 그리기(요소를 한 프레임 감췄다 되돌림)를 넣는다(capture — 60 pick-open이 굽기마다 갈리던 것 · 2026-11-29)
-// - 마우스는 움직이지 않는다(올림 · 초점 상태가 섞이지 않게)
-// - 주소: /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로 + 폭 CSS(위)
+// - 마우스는 움직이지 않는다(올림 · 포커스 상태가 섞이지 않게)
+// - 주소: /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로 + 너비 CSS(위)
 import { createHash } from "node:crypto"
 import os from "node:os"
 import path from "node:path"
 
 export const REPO = path.resolve(import.meta.dirname, "../..")
-export const BASE_DIR = path.join(REPO, "research/기준-그림")
-/** 커밋하는 sha256 목록 — 승인한 조각 그림의 경로 · 바이트 수 · 폭 × 높이 · sha256 */
+export const BASE_DIR = path.join(REPO, "research/기준-이미지")
+/** 커밋하는 sha256 목록 — 승인한 요소 스크린샷의 경로 · 바이트 수 · 너비 × 높이 · sha256 */
 export const SHA_FILE = path.join(BASE_DIR, "기준.sha256.json")
 /** 기준 PNG 캐시(레포 밖) — 파일 이름이 sha256이라 판이 섞이지 않고 worktree끼리 함께 쓴다. VISUAL_BASE로 바꾼다 */
 export const BASE_CACHE = path.resolve(
@@ -54,7 +54,7 @@ if (
   process.exit(2)
 }
 
-/** 밀도 — 촘촘 하나(액션플랜 D3). 보통 · 넉넉은 토큰 검사 · 부품 시험 */
+/** 밀도 — 촘촘 하나(액션플랜 D3). 보통 · 넉넉은 토큰 검사 · 컴포넌트 테스트 */
 export const DENSITIES = [{ id: "1", name: "촘촘", ours: "compact" }]
 /** 테마 ↔ Scope theme · mode */
 export const THEMES = [
@@ -63,12 +63,12 @@ export const THEMES = [
   { id: "admin-light", label: "어드민", theme: "admin", mode: "light" },
   { id: "admin-dark", label: "어드민 다크", theme: "admin", mode: "dark" },
 ]
-/** 폭 ↔ 견본 셸(.demo-page)의 max-width(없으면 그대로) */
+/** 너비 ↔ 데모 셸(.demo-page)의 max-width(없으면 그대로) */
 export const WIDTHS = [
   { id: "1280", label: "넓게", max: null },
   { id: "360", label: "휴대폰 360", max: 360 },
 ]
-/** 모서리 ↔ Scope radius */
+/** radius ↔ Scope radius */
 export const RADII = [
   { id: "base", label: "기본" },
   { id: "up", label: "한 단계 둥글게" },
@@ -81,7 +81,7 @@ export const launchOptions = () => ({
   ],
 })
 // CPU 래스터 · 래스터 스레드 하나 · 부분 래스터 끔 — 헤드리스 크로미엄의 기본(SwiftShader GPU 래스터)은 같은 입력에서도
-// 둥근 테두리 귀퉁이 · 도는 표시의 안티에일리어싱이 ±1-3 흔들렸다(잰 것 2026-11-28 — docs/게이트-기록.md)
+// 둥근 테두리 귀퉁이 · 스피너의 안티에일리어싱이 ±1-3 흔들렸다(잰 것 2026-11-28 — docs/게이트-기록.md)
 const LAUNCH_ARGS = [
   "--disable-gpu",
   "--num-raster-threads=1",
@@ -89,9 +89,9 @@ const LAUNCH_ARGS = [
 ]
 export const VIEWPORT = { width: 1280, height: 800 }
 export const NOW = new Date("2026-11-27T10:00:00+09:00")
-// [data-visual-mask] — 찍는 차례 · 서버 상태에 매인 값(103 견본 「서버가 그린 번호」 — 서버 프로세스의 세기라 조합 16을 동시에 찍는 차례에 따라
-//   9 · 12처럼 바뀜 · 360폭 8장이 찍을 때마다 바이트가 달라 visual:restore가 승인 그림을 되살리지 못함 2026-12-03)은 글을 투명하게 찍는다(자리는 그대로).
-//   근거: Playwright 스크린샷 mask — 바뀌는 값을 가리고 찍음(https://playwright.dev/docs/test-snapshots · locator.screenshot mask). check:visual이 견본의 모듈 세기에 이 표시가 있는지 본다
+// [data-visual-mask] — 찍는 차례 · 서버 상태에 매인 값(103 데모 「서버가 그린 번호」 — 서버 프로세스의 세기라 조합 16을 동시에 찍는 차례에 따라
+//   9 · 12처럼 바뀜 · 360너비 8장이 찍을 때마다 바이트가 달라 visual:restore가 승인 그림을 복원하지 못함 2026-12-03)은 글을 투명하게 찍는다(자리는 그대로).
+//   근거: Playwright 스크린샷 mask — 바뀌는 값을 가리고 찍음(https://playwright.dev/docs/test-snapshots · locator.screenshot mask). check:visual이 데모의 모듈 세기에 이 표시가 있는지 본다
 const FREEZE_CSS =
   "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}[data-visual-mask]{color:transparent!important}"
 
@@ -137,7 +137,7 @@ export function combos() {
 export const ALL_COMBOS =
   DENSITIES.length * THEMES.length * WIDTHS.length * RADII.length
 
-/** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 4). 한 브라우저 안의 페이지들이 일감(조합 × 부품 쪽)을 나눠 맡는다.
+/** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 4). 한 브라우저 안의 페이지들이 일감(조합 × 컴포넌트 쪽)을 나눠 맡는다.
  *  기본 4(D3 [권고]): 4페이지로 두 바퀴(10,976장 × 2)가 바이트까지 같았고 1페이지와 4페이지(78장)도 같았다 · 찍기 약 1,100초(1페이지는 약 2.4배 — 78장 26초 → 11초) */
 export const JOBS = Math.max(1, Number(process.env.VISUAL_JOBS ?? 4) || 1)
 
@@ -156,7 +156,7 @@ export async function runPool(list, n, work) {
   return out
 }
 
-/** 브라우저 맥락 — 견본 판(x-kui-view: canvas)으로 부른다(scripts/check-parts.mjs와 같은 머리) */
+/** 브라우저 맥락 — 캔버스 보기(x-kui-view: canvas)로 부른다(scripts/check-parts.mjs와 같은 머리) */
 export const contextOptions = (mode = "light") => ({
   viewport: VIEWPORT,
   deviceScaleFactor: 1,
@@ -167,11 +167,11 @@ export const contextOptions = (mode = "light") => ({
   extraHTTPHeaders: { "x-kui-view": "canvas" },
 })
 
-/** 폭 CSS — 견본 셸을 좁힌다(넓게는 빈 글) */
+/** 너비 CSS — 데모 셸을 좁힌다(넓게는 빈 글) */
 export const widthCss = (w) =>
   w?.max ? `.demo-page{max-width:${w.max}px!important}` : ""
 
-/** 시계를 멈추고 움직임을 끈다(+ 붙일 CSS) — goto 전에 부른다 */
+/** 시계를 멈추고 모션을 끈다(+ 붙일 CSS) — goto 전에 부른다 */
 export async function prepare(page, extraCss = "") {
   await page.clock.setFixedTime(NOW)
   await page.addInitScript((css) => {
@@ -202,13 +202,13 @@ export async function settle(page) {
   })
 }
 
-/** 부품 쪽 주소 */
+/** 컴포넌트 쪽 주소 */
 export const oursUrl = (base, slug, { d, t, r }) =>
   `${base}/parts/${slug}?density=${d.ours}&theme=${t.theme}&mode=${t.mode}&radius=${r.id}`
 
 /**
  * 쪽을 조각으로 나눈다(브라우저 안에서 부름) — 조각마다 data-visual-unit에 이름을 적고 이름 목록을 돌려준다.
- * main.demo-page부터 내려가며: h1 · 앱 공용 줄(part-entry) · 쓰는 법 블록은 뺌 · 견본 절(section.demo-section)은 한 조각(이름 data-demo,
+ * main.demo-page부터 내려가며: h1 · 앱 공용 줄(part-entry) · 사용법 블록은 뺌 · 데모 절(section.demo-section)은 한 조각(이름 data-demo,
  * 같은 이름이 또 나오면 「~2」…) · 절을 품은 요소는 아이들로 내려감 · 절을 품지 않고 상자가 있는 요소는 한 조각(「밖<n>」 — 차례대로) ·
  * 상자가 없는 요소(display: contents 등)는 아이들로 내려감. 절 안 조각은 「안 보임」(상자 없음)도 조각으로 남는다(검사가 보임을 견줌)
  */
@@ -250,9 +250,9 @@ export const markUnits = () => {
 }
 
 /** 안쪽 스크롤 칸을 모두 처음 자리로 — 앞서 찍은 요소를 보이게 하려고 굴린 칸이 다음 그림에 남지 않게(찍을 때마다 부름).
- *  (예전 결함: 견본 41r · 60r의 안쪽 칸이 앞 조합에서 굴린 자리로 남아 같은 입력인데 그림이 달랐다)
- *  되돌린 칸이 있으면 scroll 이벤트가 처리되도록 settle까지 기다린다 — 견본 80r 머리글은 안쪽 칸의 scroll 이벤트로
- *  data-scrolled(얇은 머리글)를 바꾸므로, 기다리지 않으면 앞 일감이 굴린 칸의 상태로 찍히기도 했다(토막 나눔에 따라 달라짐 — 게이트 기록).
+ *  (예전 결함: 데모 41r · 60r의 안쪽 칸이 앞 조합에서 굴린 자리로 남아 같은 입력인데 그림이 달랐다)
+ *  되돌린 칸이 있으면 scroll 이벤트가 처리되도록 settle까지 기다린다 — 데모 80r 헤더는 안쪽 칸의 scroll 이벤트로
+ *  data-scrolled(얇은 헤더)를 바꾸므로, 기다리지 않으면 앞 일감이 굴린 칸의 상태로 찍히기도 했다(코드 예 나눔에 따라 달라짐 — 게이트 기록).
  *  되돌린 칸 수를 돌려준다 */
 export async function resetScroll(page) {
   const n = await page.evaluate(() => {
@@ -280,9 +280,9 @@ export const SHOT_TIMEOUT = 120_000
  *  sticky + backdrop-filter 막대(60 pick-open)는 스크롤 · 자리 옮김 뒤 옛 래스터를 옮겨 그린 그림과 새로 그린 그림이 굽기마다 갈렸고,
  *  한 굽기 안에서는 4초 · 8장 내내 같은 값으로 굳었다(「연달아 두 장 같음」 대기로는 풀리지 않음 — 게이트 기록 2026-11-29).
  *  스크롤이 가라앉은 뒤(capture의 쉼) 다시 그리게 하면 새로 그린 쪽 한 값으로 모인다. 두 쪽(기준 굽기 · 우리 그림)이 같은 법.
- *  감춘 동안 그 안의 초점은 크롬이 저절로 푼다 — 그런데 푸는 일은 감춘 다음 프레임 뒤에 하므로 두 프레임 안에 못 끝나면 초점이 남아
- *  초점 고리가 든 그림이 찍혔다(53 editable-section server-error — 16조합 중 1 · 2026-12-11. 잼: 한 프레임만 감추면 10/10 남음 · 두 프레임이면 10/10 풀림).
- *  그래서 손으로 푼다 — 다시 그린 뒤에는 언제나 초점이 없다(결정 192) */
+ *  감춘 동안 그 안의 포커스는 크롬이 저절로 푼다 — 그런데 푸는 일은 감춘 다음 프레임 뒤에 하므로 두 프레임 안에 못 끝나면 포커스가 남아
+ *  포커스 링이 든 그림이 찍혔다(53 editable-section server-error — 16조합 중 1 · 2026-12-11. 잼: 한 프레임만 감추면 10/10 남음 · 두 프레임이면 10/10 풀림).
+ *  그래서 손으로 푼다 — 다시 그린 뒤에는 언제나 포커스가 없다(결정 192) */
 async function repaint(locator) {
   await locator.evaluate(
     (el) =>
@@ -295,7 +295,7 @@ async function repaint(locator) {
         el.style.setProperty("visibility", "hidden", "important")
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
-            // 열린 그림자 나무 · 프레임 속까지는 보지 않는다 — 감춘 안의 초점(겉 요소)만
+            // 열린 그림자 나무 · 프레임 속까지는 보지 않는다 — 감춘 안의 포커스(겉 요소)만
             const on = document.activeElement
             if (
               on &&
@@ -318,7 +318,7 @@ async function repaint(locator) {
 const cdpOf = new WeakMap()
 
 /** 찍기 앞 스크롤이 무엇을 굴렸으면 이만큼(ms) 쉰 뒤 다시 그린다 — 잰 값(2026-11-29): 60 pick-open의 안쪽 칸이 굴러간 직후
- *  100-200ms 동안은 다시 그려도 옛 그림이 나왔고(쉬지 않으면 첫 그림 96장 중 6장), 300ms 쉬면 96장 모두 새 그림 */
+ *  100-200ms 동안은 다시 그려도 옛 그림이 나왔고(쉬지 않으면 첫 렌더 96장 중 6장), 300ms 쉬면 96장 모두 새 그림 */
 export const SCROLL_REST_MS = 300
 
 /** 요소와 그 조상들 · 창의 스크롤 자리(글) — 찍기 앞 스크롤이 무엇을 굴렸는지 보려고 */
@@ -336,11 +336,13 @@ const scrollState = (locator) =>
  *  스크롤 직후에 넣으면 72장 중 11장, 두 프레임(settle) 뒤에 넣으면 616장 중 1장이 옛 그림이었다(게이트 기록 2026-11-29). 그래서 같은 차례를 손으로 밟는다:
  *  ① 스크롤해 보이게(locator.screenshot 안의 것과 같은 Playwright 스크롤) ② 무엇이 굴렀으면 SCROLL_REST_MS 쉼 + settle
  *  ③ 다시 그리기(repaint) ④ 상자 + 창 스크롤로 문서 자리(Playwright와 같은 정수 상자 — enclosingIntRect)
- *  ⑤ Page.captureScreenshot(창에 들어가면 창 밖 찍기 없음 · 배율 1 — scale "css" · 기기 배율 1). 움직임 끄기 · 글자 커서 감추기는 FREEZE_CSS가 이미 함 */
+ *  ⑤ Page.captureScreenshot(창에 들어가면 창 밖 찍기 없음 · 배율 1 — scale "css" · 기기 배율 1). 모션 끄기 · 글자 커서 감추기는 FREEZE_CSS가 이미 함 */
 async function capture(locator) {
   const page = locator.page()
   if (page.context().browser()?.browserType().name() !== "chromium")
-    throw new Error("그림 비교는 크로미엄에서만 찍는다(Page.captureScreenshot)")
+    throw new Error(
+      "스크린샷 비교는 크로미엄에서만 찍는다(Page.captureScreenshot)"
+    )
   const before = await scrollState(locator)
   await locator.scrollIntoViewIfNeeded({ timeout: SHOT_TIMEOUT })
   if ((await scrollState(locator)) !== before)
@@ -373,10 +375,10 @@ async function capture(locator) {
 }
 
 /** 요소 하나를 찍는다 — 소수점 자리에 놓인 요소는 찍는 동안만 정수 화소 자리로 옮긴다(translate로 소수 부분만).
- *  (예전 결함: 견본 50의 카드 높이 348.8이 아래 절을 모두 0.8px 밀어, 자르는 상자가 바깥으로 반올림돼 높이 +1px ·
+ *  (예전 결함: 데모 50의 카드 높이 348.8이 아래 절을 모두 0.8px 밀어, 자르는 상자가 바깥으로 반올림돼 높이 +1px ·
  *  가장자리 번짐이 모양 차이처럼 잡혔다 — 326짝 가운데 241). 이미 translate가 있는 요소는 옮기지 않는다.
  *  창을 굴리거나 요소를 옮겼으면 찍기 전에 settle로 프레임을 기다린다 — 기다리지 않으면 여러 페이지가 같이 돌 때(CPU 부하)
- *  덜 그려진 프레임이 찍혀 견본 80r 머리글의 투명 아래 테두리 줄이 회차마다 달랐다(8페이지 동시에 7가지 — 게이트 기록)
+ *  덜 그려진 프레임이 찍혀 데모 80r 헤더의 투명 아래 테두리 줄이 회차마다 달랐다(8페이지 동시에 7가지 — 게이트 기록)
  */
 export async function shot(locator) {
   const page = locator.page()
@@ -385,7 +387,7 @@ export async function shot(locator) {
   await locator.scrollIntoViewIfNeeded({ timeout: SHOT_TIMEOUT })
   if ((await pos()) !== before) await settle(page)
   // sticky 요소는 합성 레이어라 소수 translate를 합성기가 옛 래스터를 옮겨 그리기도 해(번짐) 부하 아래에서 그림이 흔들렸다
-  // (옛 견본 80r 머리글 — 8페이지 동시에 1-3/8 다름). 그래서 sticky는 가장 가까운 sticky 아닌 조상을 margin으로 옮긴다
+  // (옛 데모 80r 헤더 — 8페이지 동시에 1-3/8 다름). 그래서 sticky는 가장 가까운 sticky 아닌 조상을 margin으로 옮긴다
   // (위 -f · 아래 +f — 주변 배치는 그대로, 배치로 옮기므로 다시 래스터된다 → 3번 × 8페이지 모두 같음)
   const moved = await locator.evaluate((el) => {
     if (getComputedStyle(el).translate !== "none") return null
@@ -447,7 +449,7 @@ export const sha = (buf) => createHash("sha256").update(buf).digest("hex")
 /**
  * 두 PNG(base64)를 브라우저 캔버스로 견준다 — 새 의존성 없이(pixelmatch를 들이지 않음)
  * - 왼쪽 위를 맞춰 두 그림을 겹친다. 넓이는 둘을 덮는 상자, 한쪽에만 있는 자리는 다른 화소
- * - 화소 차이: pixelmatch와 같은 YIQ 거리(흰 바탕에 섞은 뒤) — 문턱 t(0-1)를 넘으면 다름
+ * - 화소 차이: pixelmatch와 같은 YIQ 거리(흰 바탕에 섞은 뒤) — 임계값 t(0-1)를 넘으면 다름
  * - 차이 그림: 다른 화소 빨강 · 같은 화소는 기준(a)을 흐리게
  */
 export async function comparePng(page, a, b, t) {

@@ -67,7 +67,7 @@
   "stories": [
     {
       "id": "file-value--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ButtonLink, FileValue } from \"kriedombu-ui\"\n\n<FileValue name=\"사업자등록증.pdf\" size=\"1.2MB\" actions={<ButtonLink href={url} download>받기</ButtonLink>} />"
     },
     {

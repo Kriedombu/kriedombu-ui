@@ -1,4 +1,4 @@
-// 41 Pagination — 명세 30의 41 시험 줄 · UC-41
+// 41 Pagination — 명세 30의 41 테스트 줄 · UC-41
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -95,7 +95,7 @@ export default [
           t.eq(
             (await t.rect(`${wide("live")} a[aria-current="page"]`)).w,
             w,
-            "지금 칸 폭 그대로"
+            "지금 칸 너비 그대로"
           )
           await t.page.goBack()
           await t.page.waitForFunction(
@@ -104,7 +104,7 @@ export default [
               "5/10"
           )
         },
-      "W2 판정 10 — 글 --c-fs/--c-lh(번호 · 「…」 · 좁은 폭 지금 칸) · 둥근 칸 9999 · 지금 페이지 글 대비 4.5(네 테마)":
+      "W2 판정 10 — 글 --c-fs/--c-lh(번호 · 「…」 · 좁은 너비 지금 칸) · 둥근 칸 9999 · 지금 페이지 글 대비 4.5(네 테마)":
         async (t) => {
           for (const [d, fs, lh] of [
             ["compact", "14px", "20px"],
@@ -139,7 +139,7 @@ export default [
             t.eq(
               await css(t, `${narrow("w-639")} .kui-pager-now`, "fontSize"),
               fs,
-              `${d} 좁은 폭 지금 칸 글`
+              `${d} 좁은 너비 지금 칸 글`
             )
           }
           for (const theme of ["web", "admin"])
@@ -260,7 +260,7 @@ export default [
             )
           }
         },
-      "좁은 폭 — 639는 「이전 · 124 / 1,235 · 다음」(요약과 한 줄 · W2 판정 2-6) · 360은 요약이 윗줄 · 읽기 「전체 1,235페이지 중 124 페이지」 · 지금 칸 tabIndex -1 · 640은 번호(UC-41-07 · 08 · 05 30-12)":
+      "좁은 너비 — 639는 「이전 · 124 / 1,235 · 다음」(요약과 한 줄 · W2 판정 2-6) · 360은 요약이 윗줄 · 읽기 「전체 1,235페이지 중 124 페이지」 · 지금 칸 tabIndex -1 · 640은 번호(UC-41-07 · 08 · 05 30-12)":
         async (t) => {
           await t.open()
           t.ok(await t.page.locator(narrow("w-639")).isVisible(), "639 좁은 꼴")
@@ -303,7 +303,7 @@ export default [
             t.ok(list.right <= box.right + 0.5, `${w} 넘침 0`)
           }
         },
-      "키보드 — 끝 페이지에서 「다음」이 사라지면 초점이 지금 페이지로(UC-41-06)":
+      "키보드 — 끝 페이지에서 「다음」이 사라지면 포커스가 지금 페이지로(UC-41-06)":
         async (t) => {
           await t.open({ page: "31" })
           const next = `${wide("live")} a[data-nav]:last-of-type`
@@ -369,7 +369,7 @@ export default [
               ) || 0
           )
           const top = (await t.rect('[data-testid="list"]')).y
-          // 세 엔진 모두 목록 맨 위가 화면 위(scroll-padding-top) 줄에(웹킷 — 머리글 밑으로 들어가지 않음 · 맨 위로 가지 않음)
+          // 세 엔진 모두 목록 맨 위가 화면 위(scroll-padding-top) 줄에(웹킷 — 헤더 밑으로 들어가지 않음 · 맨 위로 가지 않음)
           t.ok(top >= pad - 2 && top <= pad + 24, `목록 맨 위로 ${top}/${pad}`)
           // 맨 위가 보이면 그대로 — 0이 아닌 자리에서(문서 맨 위로 옮겨지지 않음)
           await t.page.setViewportSize({ width: 1280, height: 1000 })
@@ -395,12 +395,12 @@ export default [
               await t.page
                 .locator('[data-testid="live"] [data-slot="select"]')
                 .ariaSnapshot()
-            ).includes("페이지당 줄 수"),
+            ).includes("페이지당 행 수"),
             "이름"
           )
           const hist = await t.page.evaluate(() => history.length)
           await t.page.locator(trig).click()
-          await t.page.getByRole("option", { name: "25줄씩" }).click()
+          await t.page.getByRole("option", { name: "25행씩" }).click()
           await t.page.waitForURL(/size=25/)
           t.ok(!new URL(t.page.url()).searchParams.has("page"), "1페이지")
           await t.page.waitForFunction(
@@ -465,7 +465,7 @@ export default [
         await t.page.mouse.up()
       },
       "자바스크립트 끔 — 링크로 넘김(UC-41-11)": noJs(async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/pagination?page=5`, {
           waitUntil: "load",
         })
@@ -478,7 +478,7 @@ export default [
         await t.page.emulateMedia({ media: "print" })
         t.eq(await css(t, '[data-testid="live"]', "display"), "none", "감춤")
       },
-      "강제 색 — 지금 페이지가 구분됨": Object.assign(
+      "강제 색상 — 지금 페이지가 구분됨": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open({ page: "5" })

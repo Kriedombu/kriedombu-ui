@@ -1,12 +1,12 @@
-// 테마 검사(명세 01-테마 5) — ① 옮긴 생성 코드가 승인된 코드(research/견본/생성.mjs)와 값이 같은가 ② 고르지 않은 432색 × 두 모드에서 어색한 곳 0
-// ③ 규칙을 하나씩 끄면 걸리는가(위반 주입을 늘 함께 돈다) ④ 굳힌 테마 넷 = 테마-값.json · 대비와 갈림 걸림 0 ⑤ 다크가 라이트의 역할을 모두 정하는가
-// ⑥ createTheme의 덮기 · 이유 · 잘못된 씨앗
-// ⑦ 89 시드 색 자리표시(D9 결정 115): 역할 쌍의 수 = 해시의 색 수(components/photo/tone.ts) · 굳힌 테마 · 뽑은 테마가 모두 같은 값(placeholder.ts) ·
+// 테마 검사(명세 01-테마 5) — ① 옮긴 생성 코드가 승인된 코드(research/데모/생성.mjs)와 값이 같은가 ② 고르지 않은 432색 × 두 모드에서 어색한 곳 0
+// ③ 규칙을 하나씩 끄면 걸리는가(위반 주입을 늘 함께 돈다) ④ 프리셋 테마 넷 = 테마-값.json · 대비와 갈림 걸림 0 ⑤ 다크가 라이트의 역할을 모두 정하는가
+// ⑥ createTheme의 오버라이드 · 이유 · 잘못된 시드
+// ⑦ 89 시드 색 자리표시(D9 결정 115): 역할 쌍의 수 = 해시의 색 수(components/photo/tone.ts) · 프리셋 테마 · 뽑은 테마가 모두 같은 값(placeholder.ts) ·
 //    글이 바탕 위 4.5:1 이상(라이트 · 다크 — WCAG 1.4.3) · 시드 묶음마다 색이 고르게(웹 보일러플레이트 check-tokens 0절과 같은 기준 —
 //    묶음마다 시드 48 · 모든 색이 나오고 한 색이 고른 몫의 두 배 이하. 묶음: 13자리 체크 숫자 꼴 · 「항목 n」 · it-NN)
-// ⑧ 반전 판(빈틈 G12-5 · components/theme/inverse.ts): 모든 테마(뽑은 447 · 굳힌 넷)에 역할 다섯 · 라이트에서 짙고(밝기 0.5 아래) 다크에서 옅음(0.5 위) ·
-//    대비(글 · 보조 글 · 링크 4.5 · 초점 3)는 measure가 잼(위 ① ④의 「어색한 곳 0」) · 덮은 본문을 따라 다시 고름
-// ⑨ themeToCss 선택자(빈틈 G12-2 · 3): 이름 없는 기본은 그대로 · root를 주면 뿌리와 구역 두 꼴 · 이름 테마의 조상 다크 꼴은 라이트 표시를 거름 ·
+// ⑧ 반전 판(누락 기능 G12-5 · components/theme/inverse.ts): 모든 테마(뽑은 447 · 굳힌 넷)에 역할 다섯 · 라이트에서 짙고(밝기 0.5 아래) 다크에서 옅음(0.5 위) ·
+//    대비(글 · 보조 글 · 링크 4.5 · 포커스 3)는 measure가 잼(위 ① ④의 「어색한 곳 0」) · 덮은 본문을 따라 다시 고름
+// ⑨ themeToCss 선택자(누락 기능 G12-2 · 3): 이름 없는 기본은 그대로 · root를 주면 루트와 구역 두 꼴 · 이름 테마의 조상 다크 꼴은 라이트 표시를 거름 ·
 //    root 꼴이 틀리거나 name과 함께면 던짐 · extra는 모드마다 같은 블록에
 import { readFileSync } from "node:fs"
 
@@ -21,7 +21,7 @@ import {
 import { contrast, lch } from "../components/theme/color.ts"
 import { INVERSE_ROLES } from "../components/theme/inverse.ts"
 import { photoTone, TONE_COUNT } from "../components/photo/tone.ts"
-import { SEEDS as SEEDS0, make } from "../research/견본/생성.mjs"
+import { SEEDS as SEEDS0, make } from "../research/데모/생성.mjs"
 
 const fail = []
 const NAME = {
@@ -31,7 +31,7 @@ const NAME = {
   "danger-fill-fg": "danger-fill-foreground",
 }
 
-// 시험 색 — 승인된 시험과 같은 묶음(15종 + 색상 36 × 밝기 · 채도 12)
+// 테스트 색 — 승인된 테스트와 같은 묶음(15종 + 색상 36 × 밝기 · 채도 12)
 const seeds = new Set(SEEDS0.map((x) => x[1]))
 for (let h = 0; h < 360; h += 10)
   for (const [L, C] of [
@@ -50,7 +50,7 @@ for (let h = 0; h < 360; h += 10)
   ])
     seeds.add(hex(L, C, h))
 if (JSON.stringify(SEEDS) !== JSON.stringify(SEEDS0))
-  fail.push("씨앗 15종이 승인된 목록과 다르다")
+  fail.push("시드 15종이 승인된 목록과 다르다")
 
 let same = 0
 for (const s of seeds)
@@ -85,7 +85,7 @@ for (const rule of ["R2", "R3", "R6", "R7", "R8", "R12", "R13"]) {
     fail.push(`규칙 ${rule}을 꺼도 걸리는 것이 없다 — 검사가 지키지 않는다`)
 }
 
-// 굳힌 테마
+// 프리셋 테마
 const spec = JSON.parse(readFileSync("docs/명세/테마-값.json", "utf8"))
 for (const [name, theme] of [
   ["web", darrenWeb],
@@ -95,12 +95,12 @@ for (const [name, theme] of [
     const want = spec[`${name}-${m}`]
     for (const [k, v] of Object.entries(want))
       if (theme[m][k] !== v)
-        fail.push(`굳힌 테마 ${name}-${m} ${k} ${theme[m][k]} ≠ ${v}`)
-    // 대런 라이트 쪽 바탕은 흰색이라 「누르는 카드와 쪽」 등은 명세가 잰 문턱 그대로 — 걸리면 실패
+        fail.push(`프리셋 테마 ${name}-${m} ${k} ${theme[m][k]} ≠ ${v}`)
+    // 대런 라이트 쪽 바탕은 흰색이라 「누르는 카드와 쪽」 등은 명세가 잰 임계값 그대로 — 걸리면 실패
     const bad = measure(theme[m], m)
     if (bad.length)
       fail.push(
-        `굳힌 테마 ${name}-${m} 걸림 — ${bad.map((p) => p.join(" ")).join(" · ")}`
+        `프리셋 테마 ${name}-${m} 걸림 — ${bad.map((p) => p.join(" ")).join(" · ")}`
       )
   }
 
@@ -119,21 +119,21 @@ const throws = (f, what) => {
     /* 맞다 */
   }
 }
-throws(() => createTheme({ seed: "red" }), "잘못된 씨앗")
+throws(() => createTheme({ seed: "red" }), "잘못된 시드")
 throws(
   () => createTheme({ seed: "#2d76c5", overrides: { nope: "#000000" } }),
   "없는 역할"
 )
 throws(
   () => createTheme({ seed: "#2d76c5", overrides: { muted: "#cccccc" } }),
-  "대비에 걸리는 덮기"
+  "대비에 걸리는 오버라이드"
 )
 const ok = createTheme({
   seed: "#2d76c5",
   overrides: { muted: { light: "#cccccc" } },
-  allow: { muted: "시험" },
+  allow: { muted: "테스트" },
 })
-if (!themeToCss(ok).includes("통과 muted — 시험"))
+if (!themeToCss(ok).includes("통과 muted — 테스트"))
   fail.push("덮은 이유가 결과에 남지 않는다")
 throws(
   () => themeToCss({ light: { a: "#000000" }, dark: {} }),
@@ -208,7 +208,7 @@ if (
   ])
 )
   fail.push(
-    "이름 없는 기본 테마의 선택자가 바뀌었다(굳힌 테마 · 어드민 theme.css가 다시 뽑아야 함)"
+    "이름 없는 기본 테마의 선택자가 바뀌었다(프리셋 테마 · 어드민 theme.css가 다시 뽑아야 함)"
   )
 const R = ':root[data-preset="sale"]'
 const rooted = rules(
@@ -225,7 +225,7 @@ const want = [
 if (JSON.stringify(rooted.map((r) => r.sel)) !== JSON.stringify(want))
   fail.push(`root 꼴이 다르다 — ${JSON.stringify(rooted.map((r) => r.sel))}`)
 else {
-  // 구역 꼴(뿌리 아래 [data-theme])이 라이트 · 다크 모두에 있어야 Scope mode가 앱 테마를 받는다
+  // 구역 꼴(루트 아래 [data-theme])이 라이트 · 다크 모두에 있어야 Scope mode가 앱 테마를 받는다
   for (const [i, m] of [
     [0, "light"],
     [1, "dark"],
@@ -339,5 +339,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `테마 검사 통과 — 씨앗 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 굳힌 테마 4 · 반전 판 ${inverseThemes}벌 × 2 · themeToCss 선택자(기본 · root · 이름 가까움) · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
+  `테마 검사 통과 — 시드 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 프리셋 테마 4 · 반전 판 ${inverseThemes}벌 × 2 · themeToCss 선택자(기본 · root · 이름 가까움) · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
 )

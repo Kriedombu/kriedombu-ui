@@ -1,5 +1,5 @@
-// 46 Timeline — 진행 이력(명세 30의 46 · 05 30-2 · 30-22 · 30-23). 넘긴 차례 그대로 — 부품이 뒤집지 않는다. 서버 컴포넌트에서도 그린다
-// 원본: 대런 웹 app/(site)/my/orders/[id]/page.tsx:394-431 · 어드민 kit/side-panel.tsx:77-126 · 견본 부품.css:31 · 423
+// 46 Timeline — 진행 이력(명세 30의 46 · 05 30-2 · 30-22 · 30-23). 넘긴 차례 그대로 — 컴포넌트가 뒤집지 않는다. 서버 컴포넌트에서도 그린다
+// 원본: 대런 웹 app/(site)/my/orders/[id]/page.tsx:394-431 · 어드민 kit/side-panel.tsx:77-126 · 데모 컴포넌트.css:31 · 423
 // 활동 꼴의 얼굴은 88 Avatar(크기 text · 바탕 accent-soft — 명세 30:296 「활동 꼴의 얼굴은 88」 · 05 잇기 둘째 54와 같음)
 import type { ReactNode } from "react"
 

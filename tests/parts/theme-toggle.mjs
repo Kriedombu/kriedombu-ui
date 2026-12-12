@@ -1,4 +1,4 @@
-// 11 ThemeToggle · ThemeMenu — 명세 10의 시험 줄 · UC-11
+// 11 ThemeToggle · ThemeMenu — 명세 10의 테스트 줄 · UC-11
 import { openReady } from "../lib.mjs"
 const html = (t, n) =>
   t.page.evaluate((k) => document.documentElement.getAttribute(k), n)
@@ -18,7 +18,7 @@ const icons = (page, id) =>
 const open = async (t, id) => {
   await t.$(`@${id}`).click()
   await t.page.getByRole("menu").waitFor()
-  // 나타나는 움직임이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  // 나타나는 모션이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
   await t.still('[role="menu"]')
 }
 const row = (t, name) => t.page.getByRole("menuitemradio", { name })
@@ -31,7 +31,7 @@ const dark = (t) =>
 export default {
   slug: "theme-toggle",
   tests: {
-    "토글 — 다크로 · 글과 이름이 될 모드로 · 폭 그대로 · 두 번이면 처음":
+    "토글 — 다크로 · 글과 이름이 될 모드로 · 너비 그대로 · 두 번이면 처음":
       async (t) => {
         await t.open()
         const a = await t.rect("@text")
@@ -51,13 +51,13 @@ export default {
           "바뀐 이름"
         )
         t.eq(await icons(t.page, "text"), ["sun"], "해")
-        t.eq((await t.rect("@text")).w, a.w, "폭")
+        t.eq((await t.rect("@text")).w, a.w, "너비")
         t.ok(/라이트 모드로 변경/.test(await t.aria("@icon")), "아이콘 꼴 이름")
         t.eq(await icons(t.page, "icon"), ["sun"], "아이콘 꼴 그림")
         await t.$("@text").click()
         t.eq(await html(t, "data-theme"), "light", "처음")
       },
-    "세 꼴 — 크기 · 한 줄은 줄 높이 · 아이콘 꼴은 풍선": async (t) => {
+    "세 꼴 — 크기 · 한 줄은 줄 높이 · 아이콘 꼴은 툴팁": async (t) => {
       for (const [d, h, r] of [
         ["compact", 32, 40],
         ["regular", 40, 48],
@@ -73,7 +73,7 @@ export default {
       await t.$("@icon").hover()
       const tip = t.page.locator('[data-slot="tooltip"]')
       await tip.waitFor()
-      t.eq((await tip.innerText()).trim(), "다크 모드로 변경", "풍선")
+      t.eq((await tip.innerText()).trim(), "다크 모드로 변경", "툴팁")
       await t.$("@row").click()
       t.eq(await html(t, "data-theme"), "dark", "한 줄 누름")
     },
@@ -90,7 +90,7 @@ export default {
         await t.open()
         t.ok(
           /button "화면 모드: 시스템 설정"/.test(await t.aria("@menu")),
-          "단추 이름"
+          "버튼 이름"
         )
         t.eq(await icons(t.page, "menu"), ["monitor"], "모니터")
         await open(t, "menu")
@@ -129,36 +129,35 @@ export default {
         await open(t, "menu")
         t.eq(await row(t, "다크").getAttribute("aria-checked"), "true", "체크")
       },
-    "메뉴 — 키보드로 열고 ↑ ↓ Home End · Enter로 바꿈 · 초점은 단추로": async (
-      t
-    ) => {
-      for (const key of ["Enter", "Space"]) {
-        await t.open()
-        await t.$("@menu").focus()
-        await t.page.keyboard.press(key)
-        await t.page.getByRole("menu").waitFor()
-        await t.wait(300)
-        const at = () =>
-          t.page.evaluate(() => document.activeElement.textContent.trim())
-        for (const [k, want] of [
-          ["End", "다크"],
-          ["Home", "시스템 설정"],
-          ["ArrowDown", "라이트"],
-          ["ArrowUp", "시스템 설정"],
-          ["End", "다크"],
-        ]) {
-          await t.page.keyboard.press(k)
-          t.eq(await at(), want, `${key} ${k}`)
+    "메뉴 — 키보드로 열고 ↑ ↓ Home End · Enter로 바꿈 · 포커스는 버튼으로":
+      async (t) => {
+        for (const key of ["Enter", "Space"]) {
+          await t.open()
+          await t.$("@menu").focus()
+          await t.page.keyboard.press(key)
+          await t.page.getByRole("menu").waitFor()
+          await t.wait(300)
+          const at = () =>
+            t.page.evaluate(() => document.activeElement.textContent.trim())
+          for (const [k, want] of [
+            ["End", "다크"],
+            ["Home", "시스템 설정"],
+            ["ArrowDown", "라이트"],
+            ["ArrowUp", "시스템 설정"],
+            ["End", "다크"],
+          ]) {
+            await t.page.keyboard.press(k)
+            t.eq(await at(), want, `${key} ${k}`)
+          }
+          await t.page.keyboard.press("Enter")
+          await closed(t)
+          await dark(t)
+          await t.wait(250)
+          t.eq(await t.focused(), "menu", "포커스")
+          await t.page.evaluate(() => localStorage.clear())
         }
-        await t.page.keyboard.press("Enter")
-        await closed(t)
-        await dark(t)
-        await t.wait(250)
-        t.eq(await t.focused(), "menu", "초점")
-        await t.page.evaluate(() => localStorage.clear())
-      }
-    },
-    "메뉴 — Esc는 안 바꾸고 닫힘 · 초점이 단추로": async (t) => {
+      },
+    "메뉴 — Esc는 안 바꾸고 닫힘 · 포커스가 버튼으로": async (t) => {
       await t.open()
       await t.$("@menu").focus()
       await t.page.keyboard.press("Enter")
@@ -169,45 +168,43 @@ export default {
       await closed(t)
       await t.wait(250)
       t.eq(await html(t, "data-theme"), "light", "모드")
-      t.eq(await t.focused(), "menu", "초점")
+      t.eq(await t.focused(), "menu", "포커스")
     },
-    "메뉴 단추에는 풍선이 겹치지 않음": async (t) => {
+    "메뉴 버튼에는 툴팁이 겹치지 않음": async (t) => {
       await t.open()
       await t.$("@menu").hover()
       await t.wait(500)
-      t.eq(await t.page.locator('[data-slot="tooltip"]').count(), 0, "풍선")
+      t.eq(await t.page.locator('[data-slot="tooltip"]').count(), 0, "툴팁")
     },
-    "첫 그림 — 다크를 저장한 뒤 붙기 전에도 맞는 그림 · 붙은 뒤도 같음": async (
-      t,
-      { ctx }
-    ) => {
-      await t.open()
-      await t.page.evaluate(() =>
-        localStorage.setItem("kui-sample-theme", "dark")
-      )
-      // 스크립트 파일을 막아 붙지 않은 그림을 본다
-      const raw = await ctx.newPage()
-      await raw.route("**/_next/static/**/*.js*", (r) => r.abort())
-      // 붙기 전: 스크립트 파일을 막아 붙지 않은 그림을 본다
-      await raw.goto(`${t.base}/parts/theme-toggle`, {
-        waitUntil: "domcontentloaded",
-      })
-      await raw.waitForTimeout(400)
-      const before = {}
-      for (const id of ["text", "icon", "row", "menu"])
-        before[id] = await icons(raw, id)
-      t.eq(
-        before,
-        { text: ["sun"], icon: ["sun"], row: ["sun"], menu: ["moon"] },
-        "붙기 전"
-      )
-      await raw.close()
-      await t.open()
-      for (const id of ["text", "icon", "row", "menu"])
-        t.eq(await icons(t.page, id), before[id], `붙은 뒤 ${id}`)
-      t.eq(await label(t, "text"), "라이트 모드로 변경", "붙은 뒤 글")
-      t.ok(/화면 모드: 다크/.test(await t.aria("@menu")), "붙은 뒤 이름")
-    },
+    "첫 렌더 — 다크를 저장한 뒤 하이드레이션 전에도 맞는 그림 · 붙은 뒤도 같음":
+      async (t, { ctx }) => {
+        await t.open()
+        await t.page.evaluate(() =>
+          localStorage.setItem("kui-sample-theme", "dark")
+        )
+        // 스크립트 파일을 막아 붙지 않은 그림을 본다
+        const raw = await ctx.newPage()
+        await raw.route("**/_next/static/**/*.js*", (r) => r.abort())
+        // 하이드레이션 전: 스크립트 파일을 막아 붙지 않은 그림을 본다
+        await raw.goto(`${t.base}/parts/theme-toggle`, {
+          waitUntil: "domcontentloaded",
+        })
+        await raw.waitForTimeout(400)
+        const before = {}
+        for (const id of ["text", "icon", "row", "menu"])
+          before[id] = await icons(raw, id)
+        t.eq(
+          before,
+          { text: ["sun"], icon: ["sun"], row: ["sun"], menu: ["moon"] },
+          "하이드레이션 전"
+        )
+        await raw.close()
+        await t.open()
+        for (const id of ["text", "icon", "row", "menu"])
+          t.eq(await icons(t.page, id), before[id], `붙은 뒤 ${id}`)
+        t.eq(await label(t, "text"), "라이트 모드로 변경", "붙은 뒤 글")
+        t.ok(/화면 모드: 다크/.test(await t.aria("@menu")), "붙은 뒤 이름")
+      },
     "시스템 — 기기 설정을 따라감 · 체크는 시스템 설정 그대로": async (t) => {
       await t.page.emulateMedia({ colorScheme: "light" })
       await t.open()
@@ -226,14 +223,14 @@ export default {
     "다른 탭에서 고른 것이 반영": async (t, { ctx }) => {
       await t.open()
       const other = await ctx.newPage()
-      // 붙을 때까지(800ms 쉼은 부하에서 붙기 전에 눌러 누름이 헛돌았다 — check:test-waits ⑰)
+      // 붙을 때까지(800ms 쉼은 부하에서 하이드레이션 전에 눌러 누름이 헛돌았다 — check:test-waits ⑰)
       await openReady(other, `${t.base}/parts/theme-toggle`)
       await other.locator('[data-testid="text"]').click()
       await dark(t)
       t.eq(await label(t, "text"), "라이트 모드로 변경", "글")
       t.ok(/화면 모드: 다크/.test(await t.aria("@menu")), "이름")
     },
-    "조절됨 — 앱이 바꿔야 바뀜 · 문서 모드는 그대로 · 그림은 그 값": async (
+    "제어됨 — 앱이 바꿔야 바뀜 · 문서 모드는 그대로 · 그림은 그 값": async (
       t
     ) => {
       await t.open()
@@ -265,7 +262,7 @@ export default {
       await open(t, "menu-two")
       t.eq(await t.page.getByRole("menuitemradio").count(), 2, "두 줄")
     },
-    "판 폭 208 이상 320 · 90vw 이하 · 넘침 0(1280 · 360 · 320) · 넉넉 구역은 넉넉":
+    "판 너비 208 이상 320 · 90vw 이하 · 넘침 0(1280 · 360 · 320) · 넉넉 구역은 넉넉":
       async (t) => {
         for (const w of [1280, 360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -273,7 +270,7 @@ export default {
           await open(t, "menu-edge")
           await t.wait(300)
           const r = await t.rect(".kui-menu-popover")
-          t.ok(r.w >= 208 && r.w <= Math.min(320, w * 0.9), `${w} 폭 ${r.w}`)
+          t.ok(r.w >= 208 && r.w <= Math.min(320, w * 0.9), `${w} 너비 ${r.w}`)
           t.ok(r.x >= 0 && r.right <= w, `${w} 자리`)
           t.eq(await t.overflow(), 0, `${w} 넘침`)
           await t.page.keyboard.press("Escape")
@@ -290,7 +287,7 @@ export default {
         )
         t.ok((await t.rect('[role="menuitemradio"]')).h >= 48, "줄 높이")
       },
-    "움직임 줄이기 · 강제 색 — 체크가 보임": Object.assign(
+    "동작 줄이기 · 강제 색상 — 체크가 보임": Object.assign(
       async (t) => {
         await t.open()
         await open(t, "menu")

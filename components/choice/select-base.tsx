@@ -63,11 +63,11 @@ export function SelectBase({
   const [first] = useState(keys)
   const shown = text || placeholder || copy.select.placeholder
   const [cutRef, isCut] = useCut(shown)
-  // 단추 역할에는 aria-required · aria-readonly를 쓸 수 없어(axe aria-allowed-attr) 이름에 넣는다(05 정-18)
+  // 버튼 역할에는 aria-required · aria-readonly를 쓸 수 없어(axe aria-allowed-attr) 이름에 넣는다(05 정-18)
   const said = [
     f.isRequired && copy.select.required,
     f.isReadOnly && copy.select.readOnly,
-    // 오류도 이름에 — useSelect는 단추에 aria-invalid를 걸지 않고 단추 역할의 aria-invalid는 ARIA 1.3에서 빠진다(결정 174 B1)
+    // 오류도 이름에 — useSelect는 버튼에 aria-invalid를 걸지 않고 버튼 역할의 aria-invalid는 ARIA 1.3에서 빠진다(결정 174 B1)
     f.isInvalid && copy.select.invalid,
   ]
     .filter(Boolean)
@@ -181,7 +181,7 @@ export function OptionLine({
   )
 }
 
-/** Tab은 판을 닫고 다음 칸으로 — react-aria는 판 안에 초점을 가둔다(05 10-20) */
+/** Tab은 판을 닫고 다음 칸으로 — react-aria는 판 안에 포커스를 가둔다(05 10-20) */
 function TabOut({
   trigger,
   children,
@@ -197,7 +197,7 @@ function TabOut({
         if (e.key !== "Tab" || !state) return
         e.stopPropagation()
         flushSync(() => state.close())
-        // 연 단추에서 브라우저의 Tab이 이어진다
+        // 연 버튼에서 브라우저의 Tab이 이어진다
         trigger.current?.focus()
       }}
     >

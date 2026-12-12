@@ -65,7 +65,7 @@ export function registerToaster(id: string) {
   s.toasters.push(id)
   if (s.toasters.length > 1 && isDev())
     console.error(
-      "kriedombu-ui: <Toaster />가 둘 이상입니다. 앱 뿌리에 하나만 두십시오."
+      "kriedombu-ui: <Toaster />가 둘 이상입니다. 앱 루트에 하나만 두십시오."
     )
   s.listeners.forEach((l) => l())
   return () => {
@@ -82,7 +82,7 @@ export const subscribeToasters = (l: () => void) => {
   }
 }
 
-/** 앞의 몇 개만 나가는 움직임을 한다 — 뒤에 숨은 것까지 하면 백 개에서 화면이 멎고 웹킷은 React의 겹친 갱신 한도(50)에 걸린다(실측) */
+/** 앞의 몇 개만 나가는 모션을 한다 — 뒤에 숨은 것까지 하면 백 개에서 화면이 멎고 웹킷은 React의 겹친 갱신 한도(50)에 걸린다(실측) */
 const ANIMATED = 10
 export function closeToasts(keys: readonly string[]) {
   const { queue } = store()
@@ -113,7 +113,7 @@ const show = (
         { timeout: 0, onClose }
       )
 
-/** 부품 밖에서도 부른다 — 앱의 기본 밀도 */
+/** 컴포넌트 밖에서도 부른다 — 앱의 기본 밀도 */
 export const notify = {
   success: (title: ReactNode, o?: ToastOptions) => show("success", title, o),
   danger: (title: ReactNode, o?: ToastOptions) => show("danger", title, o),

@@ -27,7 +27,7 @@ export default function ThemeToggleDemo() {
           <ThemeMenu modes={["light", "dark"]} data-testid="menu-two" />
         </div>
       </Section>
-      <Section id="control" title="조절됨">
+      <Section id="control" title="제어됨">
         <div className="demo-row">
           <ThemeToggle
             mode={mode === "system" ? "light" : mode}

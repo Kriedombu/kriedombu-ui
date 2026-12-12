@@ -79,7 +79,7 @@ export default function TruncateDemo() {
             data-testid="widen"
             onPress={() => setWide((v) => !v)}
           >
-            폭 변경
+            너비 변경
           </Button>
         </div>
       </Section>

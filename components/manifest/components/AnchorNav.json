@@ -60,7 +60,7 @@
   "stories": [
     {
       "id": "anchor-nav--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { AnchorNav } from \"kriedombu-ui\"\n\n<AnchorNav label=\"상품 정보 바로가기\" items={[{ id: \"spec\", label: \"규격\" }, { id: \"ship\", label: \"배송\" }]} />"
     },
     {
@@ -71,7 +71,7 @@
     {
       "id": "anchor-nav--3",
       "name": "데모 앱 /parts/anchor-nav",
-      "snippet": "import { AnchorNav } from \"kriedombu-ui\"\n\n<AnchorNav\n  label=\"설정 앞 셋 바로가기(견본 78과 같은 셋)\"\n  items={PARTS.slice(0, 3)}\n/>"
+      "snippet": "import { AnchorNav } from \"kriedombu-ui\"\n\n<AnchorNav\n  label=\"설정 앞 셋 바로가기(데모 78과 같은 셋)\"\n  items={PARTS.slice(0, 3)}\n/>"
     }
   ]
 }

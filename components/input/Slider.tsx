@@ -1,6 +1,6 @@
 "use client"
 
-// 미끄럼 막대(명세 27) — 정확한 값이 필요하면 15를 함께 둔다. 끌기의 대신은 글쇠
+// 슬라이더(명세 27) — 정확한 값이 필요하면 15를 함께 둔다. 끌기의 대신은 키
 import { Slider as HeroSlider } from "@heroui/react"
 import {
   useContext,
@@ -23,7 +23,7 @@ export type SliderProps = DomProps & {
   value?: number
   defaultValue?: number
   onChange?: (v: number) => void
-  /** 끌기를 놓았을 때 · 글쇠 한 번마다 */
+  /** 끌기를 놓았을 때 · 키 한 번마다 */
   onChangeEnd?: (v: number) => void
   minValue?: number
   maxValue?: number

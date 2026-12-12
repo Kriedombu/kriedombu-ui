@@ -105,7 +105,7 @@
   "stories": [
     {
       "id": "list-row--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { List, ListRow } from \"kriedombu-ui\"\n\n<List label=\"공지\">\n  <ListRow title=\"12월 휴무 안내\" href=\"/notice/12\" meta=\"2026.12.01\" />\n</List>"
     },
     {

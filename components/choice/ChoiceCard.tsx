@@ -1,6 +1,6 @@
 "use client"
 
-// 고르는 칸(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 까닭) · 어드민 audience-field.tsx
+// 고르는 칸(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 이유) · 어드민 audience-field.tsx
 import {
   Checkbox as HeroCheckbox,
   CheckboxGroup as HeroCheckboxGroup,
@@ -32,7 +32,7 @@ export type ChoiceCardOption = {
   /** 20 × 20, 장식 */
   icon?: ReactNode
   isDisabled?: boolean
-  /** 못 고르는 까닭 — 있으면 흐리지 않고 초점을 받아 읽힌다 */
+  /** 못 고르는 이유 — 있으면 흐리지 않고 포커스를 받아 읽힌다 */
   disabledReason?: ReactNode
 }
 
@@ -57,7 +57,7 @@ export type ChoiceCardProps = Common &
       }
   )
 
-/** 까닭이 있는 비활성 — 초점은 받되 선택되지 않는다(05 10-14) */
+/** 이유가 있는 비활성 — 포커스는 받되 선택되지 않는다(05 10-14) */
 const isBlocked = (o: ChoiceCardOption) =>
   Boolean(o.isDisabled && o.disabledReason)
 
@@ -83,7 +83,7 @@ function One({
   const said = f.isReadOnly && readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
-  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
+  // 하이드레이션 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
   useEarlyOne(
     box,
@@ -139,7 +139,7 @@ function Many({
   )
   const first = options.find((o) => !o.isDisabled)?.value
   const locked = options.filter((o) => o.isDisabled).map((o) => o.value)
-  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
+  // 하이드레이션 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
   useEarlyMany(
     box,

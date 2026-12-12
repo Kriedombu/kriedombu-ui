@@ -3,9 +3,9 @@
   "name": "Alert",
   "path": "dist/notice/Alert.d.ts",
   "import": "import { Alert } from \"kriedombu-ui\"",
-  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 이유가 있는 거절",
   "avoid": "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
-  "description": "화면 안에 남는 알림 — 닫기 단추가 없다(규칙 18)",
+  "description": "화면 안에 남는 알림 — 닫기 버튼이 없다(규칙 18)",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
@@ -39,7 +39,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "풀이"
+      "description": "설명"
     },
     "children": {
       "required": false,
@@ -76,12 +76,12 @@
   "stories": [
     {
       "id": "alert--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Alert } from \"kriedombu-ui\"\n\n<Alert tone=\"warning\" title=\"재고가 부족한 품목이 있습니다\" description=\"수량을 줄이거나 삭제해 주세요.\" />"
     },
     {
       "id": "alert--2",
-      "name": "황금 페이지 detail-page",
+      "name": "예제 페이지 detail-page",
       "snippet": "import { Alert } from \"kriedombu-ui\"\n\n<Alert\n  tone=\"warning\"\n  title=\"재고가 부족한 품목이 있습니다\"\n  description=\"에어캡 롤은 2롤 가운데 1롤만 바로 보낼 수 있습니다.\"\n/>"
     },
     {

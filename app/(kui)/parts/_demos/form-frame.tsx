@@ -148,7 +148,7 @@ export default function FormFrameDemo() {
           {[480, 481].map((w) => (
             <div key={w} style={{ width: w }}>
               <FormFrame
-                aria-label={`폭 ${w}`}
+                aria-label={`너비 ${w}`}
                 actions={
                   <Button fullWidth="narrow" data-testid={`w-${w}`}>
                     저장

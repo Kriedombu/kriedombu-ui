@@ -1,4 +1,4 @@
-// 빈줄 원인 가르기 탐침의 꼴(tests/sr/blank-cause.spec.mjs) — 쪽에서 의심 요소를 끄는 일. 낭독기 없이도 부를 수 있게 따로 둔다
+// 빈줄 원인 가르기 탐침의 꼴(tests/sr/blank-cause.spec.mjs) — 쪽에서 의심 요소를 끄는 일. 스크린 리더 없이도 부를 수 있게 따로 둔다
 // (맥에서 꼴마다 무엇을 끄는지 미리 세어 본다 — 탐침을 스팀덱에 넘기기 전)
 
 /** 끄는 일이 건드리지 않는 것 — 알림 자리(빈 채로 기다림) */
@@ -40,9 +40,9 @@ export const ALL = [
     },
   ],
   [
-    "초점칸끔",
+    "포커스칸끔",
     () => {
-      // 컨트롤이 아닌데 tabindex가 붙은 컨테이너(탭 판 · 스크롤 영역 · 표 싸개 — 키보드 스크롤용 tabindex 0) — NVDA 열람 모드는 따로 다룬다
+      // 컨트롤이 아닌데 tabindex가 붙은 컨테이너(탭 판 · 스크롤 영역 · 표 싸개 — 키보드 스크롤용 tabindex 0) — NVDA 브라우즈 모드는 따로 다룬다
       const widget =
         "a[href],button,input,select,textarea,summary,[contenteditable],[role=button],[role=link],[role=checkbox],[role=radio],[role=switch],[role=tab],[role=menuitem],[role=menuitemradio],[role=menuitemcheckbox],[role=option],[role=slider],[role=spinbutton],[role=combobox],[role=textbox],[role=searchbox],[role=gridcell],[role=row],[role=treeitem],[role=separator]"
       for (const el of document.querySelectorAll("[tabindex]"))

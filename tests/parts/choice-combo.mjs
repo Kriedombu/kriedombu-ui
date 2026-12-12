@@ -1,4 +1,4 @@
-// 32 ComboBox — 명세 10의 시험 줄과 유즈케이스(대런 동작 여섯을 마우스와 키보드로)
+// 32 ComboBox — 명세 10의 테스트 줄과 유즈케이스(대런 동작 여섯을 마우스와 키보드로)
 import { beforeHydration } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -21,7 +21,7 @@ const val = (t, id) => t.$(box(id)).inputValue()
 const out = (t, id = "base") => t.$(`@${id}-value`).textContent()
 const opened = async (t) => {
   await t.page.locator(panel).waitFor({ timeout: WAIT_MS })
-  // 나타나는 움직임(0.15초)이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  // 나타나는 모션(0.15초)이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
   await t.still(panel)
 }
 const closed = (t) =>
@@ -63,7 +63,7 @@ export default [
   {
     slug: "combo-box",
     tests: {
-      "05 20-5 붙기 전에 친 글 — 머물면 그 글로 거르고 판이 열림 · 떠났으면 닫힌 것처럼(③ 고른 이름 · ④ 비우면 emptyValue)":
+      "05 20-5 하이드레이션 전에 친 글 — 머물면 그 글로 거르고 판이 열림 · 떠났으면 닫힌 것처럼(③ 고른 이름 · ④ 비우면 emptyValue)":
         async (t) => {
           const typeIn = async (id, text) => {
             await t.$(box(id)).focus()
@@ -85,7 +85,7 @@ export default [
             "머문 칸 — 값 그대로"
           )
           t.eq(await lines(t), ["가온물류 남동센터"], "머문 칸 — 거른 보기")
-          t.ok(await isFocus(t, box("early")), "머문 칸 — 초점 그대로")
+          t.ok(await isFocus(t, box("early")), "머문 칸 — 포커스 그대로")
           // 이어 치면 그 글에서 이어짐 · 고르면 onChange 한 번
           await t.page.keyboard.press("Backspace")
           t.eq(await val(t, "early"), "가", "이어 침")
@@ -125,12 +125,12 @@ export default [
         )
         t.eq((await lines(t)).length, 6, "모든 보기")
       },
-      // 결정 182 — 초점만으로는 열지 않는다(열린 동안 react-aria가 판 밖을 감춰 VoiceOver 커서가 갇혔다). Tab · 스크립트 초점(낭독기 커서가 옮긴 초점)
+      // 결정 182 — 포커스만으로는 열지 않는다(열린 동안 react-aria가 판 밖을 감춰 VoiceOver 커서가 갇혔다). Tab · 스크립트 포커스(스크린 리더 커서가 옮긴 포커스)
       // 모두 닫힌 채 · ↓로 열면 안 비고 모든 보기
       "UC-32-02 키보드로 들어오면 열지 않음 · ↓로 안 비고 모든 보기": async (
         t
       ) => {
-        // 초점을 react-aria가 받은 그림(data-focused) 뒤에 읽는다 — 초점에 여는 꼴이면 같은 그림에서 aria-expanded가 true
+        // 포커스를 react-aria가 받은 그림(data-focused) 뒤에 읽는다 — 포커스에 여는 꼴이면 같은 그림에서 aria-expanded가 true
         const focusedClosed = async (id, what) => {
           await t.page
             .locator(`${box(id)}[data-focused]`)
@@ -146,7 +146,7 @@ export default [
         await tabInto(t, "base")
         await focusedClosed("base", "Tab")
         await t.$(box("plain")).focus()
-        await focusedClosed("plain", "스크립트 초점")
+        await focusedClosed("plain", "스크립트 포커스")
         await tabInto(t, "base")
         await t.page.keyboard.press("ArrowDown")
         await opened(t)
@@ -179,7 +179,7 @@ export default [
         t.eq(await out(t), "naran", "값")
         t.eq(await val(t, "base"), "나란상사", "글")
         t.eq(await t.$("@base-count").textContent(), "1", "onChange")
-        t.ok(await isFocus(t, box("base")), "초점")
+        t.ok(await isFocus(t, box("base")), "포커스")
       },
       "마우스로 고름 — 값 · 글 · 오른쪽 체크": async (t) => {
         await t.open()
@@ -243,7 +243,7 @@ export default [
           t.eq(await lines(t), ["한빛상사"], "조합 끝")
           t.eq(await t.$("@base-count").textContent(), "0", "onChange")
         },
-      "UC-32-07 맞는 보기 없음 — 앱의 글 · 기본 글 · 읽힘": async (t) => {
+      "UC-32-07 맞는 옵션 없음 — 앱의 글 · 기본 글 · 읽힘": async (t) => {
         await t.open()
         await t.$(box("base")).click()
         await t.type("없는곳")
@@ -267,11 +267,11 @@ export default [
         t.eq(await out(t, "plain"), "", "Enter는 값을 안 바꿈")
         t.eq(await t.$("@submits").textContent(), "0", "폼이 안 나감")
       },
-      "UC-32-08 × — emptyValue · 초점 · 이름 · 24 · 안 겹침": async (t) => {
+      "UC-32-08 × — emptyValue · 포커스 · 이름 · 24 · 안 겹침": async (t) => {
         await t.open()
         t.ok(/button "거래처 선택 해제"/.test(await t.aria("@base")), "× 이름")
         t.ok(
-          /button "거래처 보기 열기"/.test(await t.aria("@base")),
+          /button "거래처 옵션 열기"/.test(await t.aria("@base")),
           "화살표 이름"
         )
         for (const s of [clear("base"), arrow("base")]) {
@@ -286,7 +286,7 @@ export default [
         t.ok(a.y >= f.y && a.bottom <= f.bottom, "화살표 세로")
         await t.$(clear("base")).click()
         t.eq(await out(t), "ALL", "emptyValue")
-        t.ok(await isFocus(t, box("base")), "초점")
+        t.ok(await isFocus(t, box("base")), "포커스")
         await t.page.keyboard.press("Tab")
         await closed(t)
         t.eq(await val(t, "base"), "전체", "닫으면 그 이름")
@@ -299,7 +299,7 @@ export default [
             await t.page.setViewportSize({ width, height: 800 })
             await t.open()
             await settle(t, "base")
-            // 누른 뒤 그림 틀 30개 동안 목록(판 · listbox)과 문서 스크롤을 쪽 안에서 적는다
+            // 누른 뒤 그림 템플릿 30개 동안 목록(판 · listbox)과 문서 스크롤을 쪽 안에서 적는다
             await t.page.evaluate(() => {
               window.__log = []
               window.__watch = () => {
@@ -323,7 +323,7 @@ export default [
             t.eq(
               log.filter(([n]) => n > 0).length,
               0,
-              `${width} 목록이 뜬 틀 0 ${JSON.stringify(log)}`
+              `${width} 목록이 뜬 템플릿 0 ${JSON.stringify(log)}`
             )
             t.eq(
               log.filter(([, y]) => y !== y0).length,
@@ -331,7 +331,7 @@ export default [
               `${width} 쪽 밀림 0 ${JSON.stringify(log)}`
             )
             t.eq(await out(t), "ALL", `${width} emptyValue`)
-            t.ok(await isFocus(t, box("base")), `${width} 초점`)
+            t.ok(await isFocus(t, box("base")), `${width} 포커스`)
             t.eq(
               await val(t, "base"),
               "전체",
@@ -388,17 +388,17 @@ export default [
             .$(clear("base"))
             .evaluate((el) => Boolean(el.closest('[aria-hidden="true"]'))),
           false,
-          "감춘 것에 초점이 앉지 않음"
+          "감춘 것에 포커스가 앉지 않음"
         )
         await t.page.keyboard.press("Tab")
         t.eq(await t.focused(), "after", "다음")
         t.eq(await t.$(arrow("base")).getAttribute("tabindex"), "-1", "화살표")
       },
-      "화살표 단추로 열고 닫음 · ↓로 열고 줄로": async (t) => {
+      "화살표 버튼으로 열고 닫음 · ↓로 열고 줄로": async (t) => {
         await t.open()
         await t.$(arrow("plain")).click()
         await opened(t)
-        t.ok(await isFocus(t, box("plain")), "초점은 칸")
+        t.ok(await isFocus(t, box("plain")), "포커스는 칸")
         await t.page.keyboard.press("Escape")
         await closed(t)
         await t.page.keyboard.press("ArrowDown")
@@ -409,7 +409,7 @@ export default [
           "줄로"
         )
       },
-      "UC-32-11 역할 combobox · 이름 · 별표 안 읽힘 · 거절이면 입력에 초점 · 이어짐":
+      "UC-32-11 역할 combobox · 이름 · 별표 안 읽힘 · 거절이면 입력에 포커스 · 이어짐":
         async (t) => {
           await t.open()
           t.ok(/combobox "출고 거래처"/.test(await t.aria("@req")), "이름")
@@ -419,14 +419,14 @@ export default [
             "aria-required"
           )
           t.ok(
-            /combobox "감춘 이름표"/.test(await t.aria("@hidden")),
-            "감춘 이름표"
+            /combobox "감춘 라벨"/.test(await t.aria("@hidden")),
+            "감춘 라벨"
           )
           await t.page
             .locator('[data-testid="req-form"] button[type="submit"]')
             .click()
           await t.wait(200)
-          t.ok(await isFocus(t, box("req")), "초점")
+          t.ok(await isFocus(t, box("req")), "포커스")
           t.ok(
             /거래처를 선택해 주십시오/.test(await desc(t, box("req"))),
             "이어짐"
@@ -472,7 +472,7 @@ export default [
             t.eq(await val(t, id), "가온물류 남동센터", `${id} 값`)
             t.eq(await t.page.locator(clear(id)).count(), 0, `${id} × 없음`)
           }
-          // 읽기 전용은 입력 칸 대신 글(결정 182 B6) — 칸 · 단추 없이 값 글 · 오류 글은 그대로
+          // 읽기 전용은 입력 칸 대신 글(결정 182 B6) — 칸 · 버튼 없이 값 텍스트 · 오류 글은 그대로
           for (const id of ["ro", "ro-bad"]) {
             t.eq(
               await t.page
@@ -484,7 +484,7 @@ export default [
             t.eq(
               await t.$(`[data-testid="${id}"] .kui-combo-value`).innerText(),
               "가온물류 남동센터",
-              `${id} 값 글`
+              `${id} 값 텍스트`
             )
             t.eq(
               await t.css(`[data-testid="${id}"] .kui-combo-value`, "color"),
@@ -534,7 +534,7 @@ export default [
         t.eq(await t.$(panel).getAttribute("data-density"), "roomy", "판")
         t.ok((await t.rect(`${panel} .kui-option`)).h >= 48, "보기 줄")
       },
-      "초점 고리 2 · 띄움 -1 · 올림 선 muted": async (t) => {
+      "포커스 링 2 · 띄움 -1 · 올림 선 muted": async (t) => {
         await t.open()
         await t.$(field("plain")).hover()
         t.eq(
@@ -593,7 +593,7 @@ export default [
         )
       },
       "UC-32-14 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/combo-box`)
         await t.page
           .locator('[data-testid="echo"] button[type="submit"]')
@@ -601,8 +601,8 @@ export default [
         await t.page.waitForURL(/acc=/)
         t.eq(new URL(t.page.url()).searchParams.get("acc"), "naran", "값")
       }),
-      // aria-hidden-focus — react-aria는 판이 열린 동안 칸과 판 말고를 aria-hidden으로 감춘다(1.21.1). 초점이 나가면 판이 닫히고
-      // 감춤도 풀리므로 감춘 것에 초점이 앉지 않는다 — UC-32-10이 그것을 잰다
+      // aria-hidden-focus — react-aria는 판이 열린 동안 칸과 판 말고를 aria-hidden으로 감춘다(1.21.1). 포커스가 나가면 판이 닫히고
+      // 감춤도 풀리므로 감춘 것에 포커스가 앉지 않는다 — UC-32-10이 그것을 잰다
       "열린 판 axe 0 — 네 테마": openAxe(
         async (t) => {
           await t.$(box("base")).click()
@@ -610,7 +610,7 @@ export default [
         },
         ["aria-hidden-focus"]
       ),
-      "맞는 보기 없는 판 axe 0 — 네 테마": openAxe(
+      "맞는 옵션 없는 판 axe 0 — 네 테마": openAxe(
         async (t) => {
           await t.$(box("base")).click()
           await t.type("없는곳")
@@ -618,11 +618,11 @@ export default [
         },
         ["aria-hidden-focus"]
       ),
-      "UC-32-13 강제 색 — 선이 보임": forced(async (t) => {
+      "UC-32-13 강제 색상 — 선이 보임": forced(async (t) => {
         await t.open()
         t.eq(await t.css(field("base"), "border-top-width"), "1px", "선")
       }),
-      "UC-32-13 움직임 줄이기": reduced(async (t) => {
+      "UC-32-13 동작 줄이기": reduced(async (t) => {
         await t.open()
         const d = await t.css(
           '[data-testid="base"] .kui-combo-trigger svg',

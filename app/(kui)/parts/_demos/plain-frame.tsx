@@ -5,7 +5,7 @@ export default function PlainFrameDemo() {
     <FrameView
       slug="plain-frame"
       name="PlainFrame"
-      note="영역 main 하나(머리글 · 옆 막대 없음). 안에는 FocusPage나 ErrorState page · 황금 페이지 /screens/login · /screens/notice"
+      note="영역 main 하나(헤더 · 사이드바 없음). 안에는 FocusPage나 ErrorState page · 예제 페이지 /screens/login · /screens/notice"
     />
   )
 }

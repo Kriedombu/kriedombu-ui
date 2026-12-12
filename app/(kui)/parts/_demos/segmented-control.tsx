@@ -38,7 +38,7 @@ export default function SegmentedControlDemo() {
         <div className="demo-col">
           <SegmentedControl
             data-testid="early"
-            label="기간(조절됨)"
+            label="기간(제어됨)"
             name="early"
             options={PERIOD}
             value={early.v}
@@ -160,7 +160,7 @@ export default function SegmentedControlDemo() {
           />
           <SegmentedControl
             data-testid="full"
-            label="같은 폭"
+            label="같은 너비"
             fullWidth
             defaultValue="m"
             options={PERIOD}
@@ -194,7 +194,7 @@ export default function SegmentedControlDemo() {
           errorMessage="점수를 선택해 주십시오."
           options={SCORE}
         />
-        {/* 컨테이너가 아닌 부모 — 부품이 제 폭을 스스로 잰다 */}
+        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 잰다 */}
         <div style={{ maxWidth: 380 }}>
           <SegmentedControl
             data-testid="plain"

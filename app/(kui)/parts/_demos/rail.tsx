@@ -42,10 +42,10 @@ function Card({ i, hidden }: { i: number; hidden?: string }) {
 }
 const cards = (n: number) =>
   Array.from({ length: n }, (_, i) => <Card key={i} i={i} />)
-/** 그림 비교 짝(견본 91 — 상품 카드 넷 × 2)과 같은 칸: 자리표시 사진 · 재고 꼬리 · 이름 · 규격 · 금액 */
+/** 스크린샷 비교 짝(데모 91 — 상품 카드 넷 × 2)과 같은 칸: 자리표시 사진 · 재고 꼬리 · 이름 · 규격 · 금액 */
 const SAMPLE_PRODUCTS = [
   ["이중골 택배 박스 A-12", "25개 묶음", 14500, "재고 있음", "success"],
-  ["친환경 완충재 벌집지 롤", "폭 500mm · 100m", 23900, "", ""],
+  ["친환경 완충재 벌집지 롤", "너비 500mm · 100m", 23900, "", ""],
   ["불투명 폴리 봉투(대)", "100장", 9800, "품절 임박", "warning"],
   ["냉장 배송용 은박 보냉 박스 중형 대용량 묶음", "10개 묶음", 31000, "", ""],
 ] as const
@@ -95,7 +95,7 @@ function SampleCard({ i }: { i: number }) {
     </a>
   )
 }
-/** 한 칸 = 줄 폭 전체(배너) — 안내 넷 */
+/** 한 칸 = 줄 너비 전체(배너) — 안내 넷 */
 const NOTICES = [
   ["첫째 안내 — 짧은 제목", "안내 설명 자리. 한두 문장이 들어갑니다."],
   [
@@ -103,7 +103,7 @@ const NOTICES = [
     "이전 · 다음 · 점 · 손가락으로 넘깁니다.",
   ],
   ["셋째 안내", "동작 줄이기를 켜면 미끄러지지 않고 바로 옮깁니다."],
-  ["넷째 안내", "마지막 칸에서는 「다음」이 막힙니다(초점은 남습니다)."],
+  ["넷째 안내", "마지막 칸에서는 「다음」이 막힙니다(포커스는 남습니다)."],
 ] as const
 function Slide({ i }: { i: number }) {
   const [title, text] = NOTICES[i % NOTICES.length]
@@ -133,7 +133,7 @@ function Slide({ i }: { i: number }) {
 }
 const slides = (n: number) =>
   Array.from({ length: n }, (_, i) => <Slide key={i} i={i} />)
-/** 가벼운 칸 — 많음 시험 */
+/** 가벼운 칸 — 많음 테스트 */
 const boxes = (n: number) =>
   Array.from({ length: n }, (_, i) => (
     <a
@@ -151,8 +151,8 @@ const token = (el: Element, name: string) =>
 const ms = (v: string) => parseFloat(v) * (v.endsWith("ms") ? 1 : 1000)
 
 /**
- * 견본의 접고 펼치기(부품 아님) — 접힌 동안은 display: none(폭 0 — 레일이 폭 0에서 시작하는 시험 자리). 펼칠 때 · 접을 때 높이 · 투명도가
- * 51 펼침과 같은 움직임(150ms · 높이 --ease-out-quad · 투명도 --ease-out — 토큰 --kui-motion-moderate-01 · W2 D2 91). 움직임 줄이기면 바로
+ * 데모의 접고 펼치기(컴포넌트 아님) — 접힌 동안은 display: none(너비 0 — 레일이 너비 0에서 시작하는 테스트 자리). 펼칠 때 · 접을 때 높이 · 투명도가
+ * 51 펼침과 같은 모션(150ms · 높이 --ease-out-quad · 투명도 --ease-out — 토큰 --kui-motion-moderate-01 · W2 D2 91). 동작 줄이기면 바로
  */
 function FoldBox({
   phase,
@@ -170,7 +170,7 @@ function FoldBox({
     const was = seen.current
     seen.current = phase
     if (!el || was === phase) return
-    // 하던 움직임은 지운다(끝 처리 없이) — 접는 중에 다시 펼치면 펼침만 남게
+    // 하던 모션은 지운다(끝 처리 없이) — 접는 중에 다시 펼치면 펼침만 남게
     for (const x of el.getAnimations()) x.cancel()
     el.style.overflow = ""
     if (
@@ -236,7 +236,7 @@ export default function RailDemo() {
         </Rail>
       </Section>
       <Section id="sample" title="시안 91과 같은 칸(상품 카드 넷 × 2)">
-        <Rail data-testid="rs" title="추천 상품(견본과 같은 칸)">
+        <Rail data-testid="rs" title="추천 상품(데모와 같은 칸)">
           {Array.from({ length: 8 }, (_, i) => (
             <SampleCard key={i} i={i} />
           ))}
@@ -306,7 +306,7 @@ export default function RailDemo() {
         <Rail data-testid="rnodots" title="점 없음" hasDots={false}>
           {cards(12)}
         </Rail>
-        <Rail data-testid="rnoctl" title="단추 없음" hasControls={false}>
+        <Rail data-testid="rnoctl" title="버튼 없음" hasControls={false}>
           {cards(12)}
         </Rail>
       </Section>

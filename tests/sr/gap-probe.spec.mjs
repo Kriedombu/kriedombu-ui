@@ -1,7 +1,7 @@
-// 띄어쓰기 탐침(결정 174 · 낭독기 고칠 것 A) — 보이는 글 · 감춘 글 · 옆 칸 글 사이 공백이 낭독에서 사라지는 꼴과 고침 후보를 한 페이지에 모아
-// 낭독기가 실제로 읽은 말을 남긴다. 맥 Chromium 접근성 트리에는 공백이 남는데 NVDA에서만 붙은 자리가 있어(Timeline · Price · 페이지 h1),
-// 공용 해법은 낭독기로 재고 고른다. 레퍼런스: Drupal #3591112 · #3592976(감춘 글 앞뒤 ::before · ::after "\00a0")
-// 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record gap-probe` → .sr-out/<낭독기>-probe/gap-probe.json
+// 띄어쓰기 탐침(결정 174 · 스크린 리더 고칠 것 A) — 보이는 글 · 시각적으로 숨긴 텍스트 · 옆 칸 글 사이 공백이 낭독에서 사라지는 꼴과 고침 후보를 한 페이지에 모아
+// 스크린 리더가 실제로 읽은 말을 남긴다. 맥 Chromium 접근성 트리에는 공백이 남는데 NVDA에서만 붙은 자리가 있어(Timeline · Price · 페이지 h1),
+// 공용 해법은 스크린 리더로 재고 고른다. 레퍼런스: Drupal #3591112 · #3592976(시각적으로 숨긴 텍스트 앞뒤 ::before · ::after "\00a0")
+// 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record gap-probe` → .sr-out/<스크린 리더>-probe/gap-probe.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -25,25 +25,25 @@ const CSS = `
 export const CASES = [
   [
     "1",
-    "감춘 글 안 앞 공백(지금 Button)",
+    "시각적으로 숨긴 텍스트 안 앞 공백(지금 Button)",
     "수정 처리 중",
     `<button>수정<span class="sr"> 처리 중</span></button>`,
   ],
   [
     "2",
-    "감춘 글 앞뒤 ::before · ::after 줄바꿈 없는 공백(Drupal)",
+    "시각적으로 숨긴 텍스트 앞뒤 ::before · ::after 줄바꿈 없는 공백(Drupal)",
     "수정 처리 중",
     `<button>수정<span class="sr sr-nbsp">처리 중</span></button>`,
   ],
   [
     "3",
-    "공백을 감춘 글 밖에",
+    "공백을 시각적으로 숨긴 텍스트 밖에",
     "수정 처리 중",
     `<button>수정 <span class="sr">처리 중</span></button>`,
   ],
   [
     "4",
-    "감춘 글 안 앞에 줄바꿈 없는 공백 글자",
+    "시각적으로 숨긴 텍스트 안 앞에 줄바꿈 없는 공백 글자",
     "수정 처리 중",
     `<button>수정<span class="sr">&nbsp;처리 중</span></button>`,
   ],
@@ -162,7 +162,7 @@ export const CASES = [
     "1 Button",
     `<h3 id="k23"></h3><script>document.getElementById("k23").append(document.createTextNode("1"), document.createTextNode(" "), document.createTextNode("Button"), document.createTextNode(" — "), document.createTextNode("버튼"))</script>`,
   ],
-  // 셋째 묶음 — 서버 그림(SSR)의 글 마디 사이 주석(<!-- -->) · 감춘 글 클래스의 ::before · ::after 공백만으로 칸 사이를 띄우는 빈 요소
+  // 셋째 묶음 — 서버 그림(SSR)의 글 마디 사이 주석(<!-- -->) · 시각적으로 숨긴 텍스트 클래스의 ::before · ::after 공백만으로 칸 사이를 띄우는 빈 요소
   [
     "24",
     "제목 안 SSR 글 마디(주석 사이 — 지금 페이지 h1 서버 그림)",
@@ -183,7 +183,7 @@ export const CASES = [
   ],
   [
     "27",
-    "단추 안 감춘 글만(::before · ::after 공백 — 이름이 감춘 글뿐인 단추)",
+    "버튼 안 시각적으로 숨긴 텍스트만(::before · ::after 공백 — 이름이 시각적으로 숨긴 텍스트뿐인 버튼)",
     "닫기",
     `<button><span class="sr sr-nbsp">닫기</span></button>`,
   ],
@@ -214,7 +214,7 @@ test("띄어쓰기 탐침 — 읽은 말 기록", async ({ page, sr, browserName
   await page.setContent(HTML, { waitUntil: "load" })
   const first = await enterWebContent(page, sr, browserName)
   const { said, end, repeated, stalled } = await walk(sr, 400, first)
-  // 맥 Chromium 접근성 트리의 이름 — 낭독기와 견주는 재료(단추 · 링크 · 제목)
+  // 맥 Chromium 접근성 트리의 이름 — 스크린 리더와 견주는 재료(버튼 · 링크 · 제목)
   const tree = await page.locator("main").ariaSnapshot()
   writeFileSync(
     path.join(OUT, "gap-probe.json"),

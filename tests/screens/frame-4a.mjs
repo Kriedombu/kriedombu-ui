@@ -1,4 +1,4 @@
-// 4A 안내 한 장 — 명세 70 4A의 시험 줄(제목 60자 넘침 0 · 폰 세로 스크롤 0) · UC-4A-01-10 · 틀 공통
+// 4A 안내 한 장 — 명세 70 4A의 테스트 줄(제목 60자 넘침 0 · 폰 세로 스크롤 0) · UC-4A-01-10 · 템플릿 공통
 import { pressWhilePending } from "../behavior-lib.mjs"
 import {
   addressCheck,
@@ -24,7 +24,7 @@ export default {
   path: "/screens/notice?kind=404",
   tests: {
     ...stateTests(),
-    "UC-4A-01 404 셸 밖 — 큰 숫자 → 제목 → 설명 → 단추(위 16 — 68 page · 70:347의 8과 다름은 05 줄) · 글 최대 400 · 위아래 48 · 좌우 16 · 전체 높이":
+    "UC-4A-01 404 셸 밖 — 큰 숫자 → 제목 → 설명 → 버튼(위 16 — 68 page · 70:347의 8과 다름은 05 줄) · 글 최대 400 · 위아래 48 · 좌우 16 · 전체 높이":
       async (t) => {
         await begin(t)
         await t.open()
@@ -36,15 +36,15 @@ export default {
         t.ok(code.y < title.y && title.y < text.y && text.y < acts.y, "차례")
         const gap = acts.y - text.bottom
         // 68 page는 사이 8 + 위 16 = 24(50:495). 70:347 「위 8」과 다름은 05 줄 — 완료 꼴(앱)이 같은 값인지 잰다
-        t.near(gap, 24, 1, "단추 줄 위(68 page)")
+        t.near(gap, 24, 1, "버튼 그룹 위(68 page)")
         await t.open({ kind: "done" })
-        // 완료 꼴도 68 page(overline) — 같은 부품이라 같은 간격
+        // 완료 꼴도 68 page(overline) — 같은 컴포넌트이라 같은 간격
         const dt = await box(t, `${err} .kui-error-text`)
         const da = await box(t, `${err} .kui-error-actions`)
         t.near(da.y - dt.bottom, gap, 1, "완료 꼴도 같은 간격")
         await t.open()
         const inner = await box(t, `${err} .kui-error-in`)
-        t.ok(inner.w <= 400.5, `글 폭 ${inner.w}`)
+        t.ok(inner.w <= 400.5, `글 너비 ${inner.w}`)
         const pad = await t.$(err).evaluate((el) => {
           const s = getComputedStyle(el)
           return [s.paddingTop, s.paddingLeft]
@@ -58,7 +58,7 @@ export default {
             ) || "0"
           )
         )
-        t.near(h.h, 900 - top, 1, "전체 높이(화면 − 위 띠)")
+        t.near(h.h, 900 - top, 1, "전체 높이(화면 − 위 밴드)")
       },
     "UC-4A-02 제목 h1이 「오류 404 — 」로 읽히고 큰 숫자는 aria-hidden": async (
       t
@@ -79,7 +79,7 @@ export default {
         "main 하나"
       )
     },
-    "UC-4A-03 완료 — 위 작은 글 「접수번호」(--x · muted · tabular-nums) · 큰 숫자 없음 · 68 page 한 부품":
+    "UC-4A-03 완료 — 위 작은 글 「접수번호」(--x · muted · tabular-nums) · 큰 숫자 없음 · 68 page 한 컴포넌트":
       async (t) => {
         await begin(t)
         await t.open({ kind: "done" })
@@ -92,7 +92,7 @@ export default {
           const c = getComputedStyle(el)
           return [c.fontSize, c.fontVariantNumeric]
         })
-        t.eq(s, ["12px", "tabular-nums"], "작은 글 · 숫자 폭")
+        t.eq(s, ["12px", "tabular-nums"], "작은 글 · 숫자 너비")
         t.eq(
           await p.evaluate((el) => getComputedStyle(el).color),
           await t.token(sel, "muted"),
@@ -103,7 +103,7 @@ export default {
         t.ok(o.y < h.y, "위 글이 제목 위")
         t.near(h.y - o.bottom, 8, 1, "위 글과 제목 사이 8")
       },
-    "UC-4A-04 오류 → 다시 시도 두 번 — 받기 한 번 · 아이콘 한 바퀴 · 주 단추는 채움(오른쪽)":
+    "UC-4A-04 오류 → 다시 시도 두 번 — 받기 한 번 · 아이콘 한 바퀴 · primary 버튼은 채움(오른쪽)":
       async (t) => {
         await begin(t)
         await t.open({ kind: "500" })
@@ -115,7 +115,7 @@ export default {
               b.closest("[data-variant]")?.dataset.variant === "primary" ||
               b.dataset.variant === "primary"
           ),
-          "주 단추 채움"
+          "primary 버튼 채움"
         )
         const home = await box(t, '[data-slot="error-state"] a')
         const retry = await btn.boundingBox()
@@ -123,7 +123,7 @@ export default {
         // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
         t.eq(await pressWhilePending(t, btn), 1, "다시 받기 한 번")
       },
-    "UC-4A-05 권한 없음 — 같은 틀 · 단추 둘(보조 왼쪽 · 주 오른쪽)": async (
+    "UC-4A-05 권한 없음 — 같은 템플릿 · 버튼 둘(보조 왼쪽 · 주 오른쪽)": async (
       t
     ) => {
       await begin(t)
@@ -131,7 +131,7 @@ export default {
       const b = t.page.locator(
         '[data-slot="error-state"] .kui-error-actions > *'
       )
-      t.eq(await b.count(), 2, "단추 둘")
+      t.eq(await b.count(), 2, "버튼 둘")
       const [a, c] = [
         await b.nth(0).boundingBox(),
         await b.nth(1).boundingBox(),
@@ -139,7 +139,7 @@ export default {
       t.ok(a.x < c.x, "보조 왼쪽")
       t.eq(await b.nth(1).textContent(), "홈으로", "주 오른쪽 홈으로")
     },
-    "UC-4A-07 긴 제목 60자 · 375 · 320 — 넘침 0 · 세로 스크롤 0 · 단추 같은 폭으로 꽉 참":
+    "UC-4A-07 긴 제목 60자 · 375 · 320 — 넘침 0 · 세로 스크롤 0 · 버튼 같은 너비로 꽉 참":
       async (t) => {
         await begin(t)
         for (const w of [375, 320]) {
@@ -161,7 +161,7 @@ export default {
             await b.nth(0).boundingBox(),
             await b.nth(1).boundingBox(),
           ]
-          t.near(a.width, c.width, 1, `${w} 같은 폭`)
+          t.near(a.width, c.width, 1, `${w} 같은 너비`)
         }
       },
     "UC-4A-08 완료에서 새로고침 — 같은 완료 · 보내는 요청 0": async (t) => {
@@ -177,7 +177,7 @@ export default {
       )
       t.eq(sent.length, 0, "다시 보내지 않음")
     },
-    "UC-4A-09 들어오면 제목에 초점 → Tab 보조 → 주": async (t) => {
+    "UC-4A-09 들어오면 제목에 포커스 → Tab 보조 → 주": async (t) => {
       await begin(t)
       await t.open()
       await until(t, () => document.activeElement?.tagName === "H1")
@@ -210,7 +210,7 @@ export default {
       })
       const page = await off.newPage()
       try {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await page.goto(`${t.base}/screens/notice?kind=404`)
         t.ok(
           (await page.locator("h1").textContent()).includes(

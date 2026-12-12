@@ -1,15 +1,15 @@
-// 시스템 검사 4 — 카드 폭(W1-첫일 3절 11 · 판정 3B 「작게 · 보통 · 크게를 고르고 끝까지 채움」 — 40 공통 다 · 40 94 시험 줄)
-// 기준(부모 = 격자를 담은 kui 컨테이너의 안쪽 폭 P, 열 사이 16 고정, auto-fill · 최대 폭 없음):
+// 시스템 검사 4 — 카드 너비(W1-첫일 3절 11 · 판정 3B 「작게 · 보통 · 크게를 고르고 끝까지 채움」 — 40 공통 다 · 40 94 테스트 줄)
+// 기준(부모 = 그리드를 담은 kui 컨테이너의 안쪽 너비 P, 열 사이 16 고정, auto-fill · 최대 너비 없음):
 //   P ≤ 480: 세 크기 모두 136(05 「40」 26 — 표의 140을 고침) · 481-639: sm 150 · md 200 · lg 212(05 40-1) ·
 //   640 이상: sm 150 · md 200 · lg 240(05 「40」 26 — 표의 1024 이상 270을 고침)
-//   줄 카드 격자(orientation="horizontal" — 결정 162 G21-2): 폭 · 크기와 상관없이 256
-// 잰다: 견본 앱에서 CardGrid가 있는 쪽마다 두 길 —
-//   가. 그려진 그대로 — 창 320 · 360 · 768 · 1024 · 1280에서 격자마다(견본이 놓은 부모 폭 그대로)
-//   나. 부모 폭을 정해서 — 격자의 뿌리(kui 컨테이너) 폭을 40 94 시험 줄(1168 · 928 · 788 · 640 · 500 · 328)과 경계(480 · 481 · 639 · 1023 · 1024)로
-//       시험이 브라우저 안에서 정함(앱 코드는 그대로 — 견본이 고정 폭 상자에 격자를 둔 곳도 잰다)
-//   격자마다 —
-//   ① 열 수 = max(1, ⌊(P + 16) / (최소 + 16)⌋) ② 칸 폭 = (P − 16(n − 1)) / n(끝까지 채움 · ±0.5) — 칸이 최소보다 좁지 않음
-//   ③ 열 사이 16(카드 꼴 inset이면 12 — W2 판정 4-3 「안쪽 여백 둘레 둘꺼면 카드 gap을 줄여야」 · 격자 data-card) ④ 칸 안의 카드가 칸 폭을 채움(±0.5)
+//   줄 카드 그리드(orientation="horizontal" — 결정 162 G21-2): 너비 · 크기와 상관없이 256
+// 잰다: 데모 앱에서 CardGrid가 있는 쪽마다 두 길 —
+//   가. 그려진 그대로 — 창 320 · 360 · 768 · 1024 · 1280에서 그리드마다(데모가 놓은 부모 너비 그대로)
+//   나. 부모 너비를 정해서 — 그리드의 루트(kui 컨테이너) 너비를 40 94 테스트 줄(1168 · 928 · 788 · 640 · 500 · 328)과 경계(480 · 481 · 639 · 1023 · 1024)로
+//       테스트가 브라우저 안에서 정함(앱 코드는 그대로 — 데모가 고정 너비 상자에 그리드를 둔 곳도 잰다)
+//   그리드마다 —
+//   ① 열 수 = max(1, ⌊(P + 16) / (최소 + 16)⌋) ② 칸 너비 = (P − 16(n − 1)) / n(끝까지 채움 · ±0.5) — 칸이 최소보다 좁지 않음
+//   ③ 열 사이 16(카드 꼴 inset이면 12 — W2 판정 4-3 「안쪽 여백 둘레 둘꺼면 카드 gap을 줄여야」 · 그리드 data-card) ④ 칸 안의 카드가 칸 너비를 채움(±0.5)
 // 환경: ONLY=slug,… · KUI_BASE
 import { chromium } from "playwright"
 
@@ -31,10 +31,10 @@ const MIN = (size, P, orientation) =>
         ? { sm: 150, md: 200, lg: 212 }[size]
         : { sm: 150, md: 200, lg: 240 }[size]
 const PARENTS = [1168, 928, 788, 640, 500, 328, 480, 481, 639, 1023, 1024]
-// 열 사이 — 격자의 카드 꼴(data-card)마다(W2 판정 4-3 · 명세 40 94)
+// 열 사이 — 그리드의 카드 꼴(data-card)마다(W2 판정 4-3 · 명세 40 94)
 const GAPS = { flush: 16, inset: 12 }
 const VIEWPORTS = [320, 360, 768, 1024, 1280]
-// 시간 제한 단위 = 한 쪽(목차 · /parts/<slug> — 창 5 + 부모 11 번 잼). 상한 = 60초 — 2026-12-01 잰 가장 긴 쪽 1.7초(/parts/grid — 격자 39 × 16번)의 약 35배 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 한 쪽(목차 · /parts/<slug> — 창 5 + 부모 11 번 잼). 상한 = 60초 — 2026-12-01 잰 가장 긴 쪽 1.7초(/parts/grid — 그리드 39 × 16번)의 약 35배 · LINE_TIMEOUT_MS로 덮음
 const LIMIT = unitLimit(60_000)
 
 const only = process.env.ONLY?.split(",").filter(Boolean)
@@ -57,14 +57,14 @@ try {
   }
   const all = await runUnit("목차", LIMIT, async (own) => {
     const page = await newPage(own)
-    // 붙기 전 읽기: 목차 링크 주소만
+    // 하이드레이션 전 읽기: 목차 링크 주소만
     await page.goto(server.base)
     return page
       .locator('a[href^="/parts/"]')
       .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
   })
   const slugs = all.filter((s) => !only || only.includes(s))
-  if (!slugs.length) throw new Error("견본 쪽이 없다")
+  if (!slugs.length) throw new Error("데모 쪽이 없다")
   // 쪽 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 쪽 이름으로 빨강
   const one = async (own, slug) => {
     const page = await newPage(own)
@@ -127,7 +127,7 @@ try {
       )
       for (const g of rows) {
         measured++
-        const at = `${slug} [${g.id || "격자"}] ${g.size} · ${how} · 부모 ${g.P.toFixed(1)}`
+        const at = `${slug} [${g.id || "그리드"}] ${g.size} · ${how} · 부모 ${g.P.toFixed(1)}`
         const m = MIN(g.size, g.P, g.orientation)
         const GAP = GAPS[g.card]
         if (GAP === undefined) {
@@ -145,7 +145,7 @@ try {
         const off = g.widths.filter((x) => Math.abs(x - w) > 0.5)
         if (off.length)
           bad.push(
-            `${at} — 칸 폭 ${off.map((x) => x.toFixed(1)).join(" · ")} ≠ ${w.toFixed(1)}(최소 ${m} · ${n}열)`
+            `${at} — 칸 너비 ${off.map((x) => x.toFixed(1)).join(" · ")} ≠ ${w.toFixed(1)}(최소 ${m} · ${n}열)`
           )
         if (g.items > 1 && Math.abs(g.gap - GAP) > 0.01)
           bad.push(`${at} — 열 사이 ${g.gap} ≠ ${GAP}`)
@@ -167,13 +167,13 @@ try {
 } finally {
   server.stop()
 }
-if (!measured) bad.unshift("잰 격자가 없다(견본에 CardGrid가 있는가)")
+if (!measured) bad.unshift("잰 그리드가 없다(데모에 CardGrid가 있는가)")
 if (bad.length) {
-  console.error(`카드 폭 검사 실패 ${bad.length}건`)
+  console.error(`카드 너비 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
-  console.error(`잰 격자 ${measured}번 · 쪽 ${pagesWith.join(" · ")}`)
+  console.error(`잰 그리드 ${measured}번 · 쪽 ${pagesWith.join(" · ")}`)
   process.exit(1)
 }
 console.log(
-  `카드 폭 검사 통과 — 부모 ${PARENTS.join(" · ")} × 격자 · 잰 번 ${measured} · 쪽 ${pagesWith.join(" · ")}`
+  `카드 너비 검사 통과 — 부모 ${PARENTS.join(" · ")} × 그리드 · 잰 번 ${measured} · 쪽 ${pagesWith.join(" · ")}`
 )

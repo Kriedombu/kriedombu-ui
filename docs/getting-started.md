@@ -59,7 +59,7 @@ export default config
 
 `react-aria-components`는 앱에 하나만 있어야 합니다. 둘이면 토스트와 포커스의 Context가 갈립니다.
 
-새로 설치하면 `@heroui/react` 3.2.6 → `@adobe/react-spectrum`의 새 판을 거쳐 더 새 `react-aria-components`가 하나 더 설치됩니다(2026-12-12 확인: `@adobe/react-spectrum` 3.47.8 → `react-aria-components` 1.23.0).
+새로 설치하면 `@heroui/react` 3.2.6 → `@adobe/react-spectrum`의 새 버전을 거쳐 더 새 `react-aria-components`가 하나 더 설치됩니다(2026-12-12 확인: `@adobe/react-spectrum` 3.47.8 → `react-aria-components` 1.23.0).
 `pnpm-workspace.yaml`에 아래를 적은 뒤, `node_modules`를 지우고 다시 설치합니다.
 
 ```yaml
@@ -92,16 +92,16 @@ overrides:
 
 | 막대 | 적는 법 | 그러면 |
 | --- | --- | --- |
-| 화면 아래 고정 막대(검토 막대 등) | `usePageVar("--kui-bottom-h", ref)` | `--kui-screen-h`가 그만큼 줄고(화면 높이 틀과 어드민 옆 막대가 따라옴), 문서 끝 여백이 `html { padding-bottom }` 한 곳에 생깁니다. 포커스, 앵커, 토스트가 막대 위로 비킵니다(WCAG C43) |
-| 셸 틀 밖 위, 흐름 속 막대 | `usePageVar("--kui-top-h", ref)` | 셸 틀의 최소 높이가 줄어 짧은 페이지에서도 푸터가 화면 아래 끝에 맞습니다 |
+| 화면 아래 고정 막대(검토 막대 등) | `usePageVar("--kui-bottom-h", ref)` | `--kui-screen-h`가 그만큼 줄고(화면 높이 템플릿과 어드민 사이드바가 따라옴), 문서 끝 여백이 `html { padding-bottom }` 한 곳에 생깁니다. 포커스, 앵커, 토스트가 막대 위로 비킵니다(WCAG C43) |
+| 셸 템플릿 밖 위, 흐름 속 막대 | `usePageVar("--kui-top-h", ref)` | 셸 템플릿의 최소 높이가 줄어 짧은 페이지에서도 푸터가 화면 아래 끝에 맞습니다 |
 
 - 막대가 둘이면 높이가 합으로 쌓이고, 패키지 `StickyBar`는 앱 막대 위에 섭니다.
 - 맨 위로 버튼이 막대를 비키게 하려면 막대에 `data-float-avoid`를 둡니다.
-- `SiteFrame`의 `top` 띠는 틀이 스스로 적습니다.
-- `AdminFrame`의 옆 막대도 위 막대가 보이는 동안 그만큼 줄어, 아래 끝의 사용자 메뉴가 첫 화면 안에 있습니다. 옆 막대 끝이나 상단바에 포커스가 가도 문서가 밀리지 않습니다. 앱이 덧댈 것은 없습니다.
-- 틀 안(`main` 첫머리 등)에 둔 막대에는 적지 않습니다. 이미 틀 높이에 들어 있어서, 적으면 두 번 빠집니다.
+- `SiteFrame`의 `top` 밴드는 템플릿이 스스로 적습니다.
+- `AdminFrame`의 사이드바도 상단 바가 보이는 동안 그만큼 줄어, 아래 끝의 사용자 메뉴가 첫 화면 안에 있습니다. 사이드바 끝이나 상단 바에 포커스가 가도 문서가 밀리지 않습니다. 앱이 덧댈 것은 없습니다.
+- 템플릿 안(`main` 첫머리 등)에 둔 막대에는 적지 않습니다. 이미 템플릿 높이에 들어 있어서, 적으면 두 번 빠집니다.
 
-**확인:** `Button` 같은 컴포넌트가 테마 색과 모서리로 그려집니다. 맨 글자로만 보이면 위 import 순서를 다시 봅니다.
+**확인:** `Button` 같은 컴포넌트가 테마 색과 radius로 그려집니다. 스타일 없는 텍스트로만 보이면 위 import 순서를 다시 봅니다.
 
 ## 5. Root layout
 
@@ -140,12 +140,12 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 ### `<html>` attributes
 
 - `data-density`: 앱의 기본 밀도(`compact`, `regular`, `roomy`)
-- `data-radius`: 앱의 기본 모서리(`base`, `up`)
+- `data-radius`: 앱의 기본 radius(`base`, `up`)
 
 ### Theme
 
 `ThemeScript`와 `ThemeConfigProvider`에는 같은 설정을 줍니다.
-그래야 모드 버튼(`ThemeToggle`, `ThemeMenu`, `useTheme`)이 같은 저장 이름을 쓰고, `ThemeSync`가 다른 탭과 기기 설정의 모드를 맞춥니다.
+그래야 모드 버튼(`ThemeToggle`, `ThemeMenu`, `useTheme`)이 같은 storageKey를 쓰고, `ThemeSync`가 다른 탭과 기기 설정의 모드를 맞춥니다.
 
 ### One per app
 
@@ -173,16 +173,16 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 
 ## 6. Error screens
 
-앱 루트에 Next 오류 파일 셋을 둡니다. 패키지에 든 황금 페이지(`node_modules/kriedombu-ui/dist/golden/`)를 그대로 옮깁니다.
+앱 루트에 Next 오류 파일 셋을 둡니다. 패키지에 든 예제 페이지(`node_modules/kriedombu-ui/dist/golden/`)를 그대로 옮깁니다.
 
-| 파일 | 뜨는 때 | 황금 페이지 |
+| 파일 | 뜨는 때 | 예제 페이지 |
 | --- | --- | --- |
 | `app/not-found.tsx` | 없는 주소, `notFound()` | `not-found.tsx` |
 | `app/error.tsx` | 페이지를 그리다 실패 | `error.tsx` |
 | `app/global-error.tsx` | 루트 레이아웃까지 실패 | `global-error.tsx` |
 
 - 셋 모두 `PlainFrame` 안의 `ErrorState variant="page"`입니다. 손으로 그리지 않습니다.
-- `focusTitle`로 제목에 포커스를 줍니다. 그리다 실패하면 누른 버튼이 사라져 포커스가 body로 떨어지고, 화면 낭독기가 아무것도 읽지 않습니다.
+- `focusTitle`로 제목에 포커스를 줍니다. 그리다 실패하면 누른 버튼이 사라져 포커스가 body로 떨어지고, 스크린 리더가 아무것도 읽지 않습니다.
 - `error.tsx`의 다시 시도는 Next `retry`입니다(그 구획을 다시 받아 그림). 오류 메시지는 화면에 보이지 않습니다.
 - 앱 루트의 `error.tsx`는 루트 레이아웃 아래를 셸 없는 한 장으로 바꿉니다. 같은 폴더의 `layout.tsx`는 감싸지 않으므로, 루트 레이아웃에서 난 실패는 `global-error.tsx`가 받습니다.
 
@@ -190,14 +190,14 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 
 루트 레이아웃을 바꿔 그리므로 루트 레이아웃이 하던 일을 스스로 합니다.
 
-- `<html>`, `<body>`, 전역 CSS, 글꼴, `ThemeScript`, `ThemeConfigProvider`를 둡니다. 5절과 같은 `<html>` 속성, 글꼴, `THEME`을 써야 모드, 밀도, 모서리, 글꼴이 앱과 같습니다.
+- `<html>`, `<body>`, 전역 CSS, 글꼴, `ThemeScript`, `ThemeConfigProvider`를 둡니다. 5절과 같은 `<html>` 속성, 글꼴, `THEME`을 써야 모드, 밀도, radius, 글꼴이 앱과 같습니다.
 - `metadata`를 내보낼 수 없어 `<title>`을 그립니다.
 - `NextRouter`가 없어서 「홈으로」는 날 링크입니다. 누르면 페이지를 새로 불러옵니다.
 
 ### One panel fails
 
 판 여럿을 두는 페이지(`OverviewPage`)에서 판 하나가 실패해도 페이지 전체가 오류 한 장이 되지 않게, 판 안을 경계로 감쌉니다.
-패키지는 경계 컴포넌트를 두지 않습니다. 황금 페이지 `panel-boundary.tsx`(Next `catchError` + `ErrorState variant="block"`)를 쓰는 페이지와 같은 폴더에 옮깁니다. `overview-page.tsx`가 쓰는 모습입니다.
+패키지는 경계 컴포넌트를 두지 않습니다. 예제 페이지 `panel-boundary.tsx`(Next `catchError` + `ErrorState variant="block"`)를 쓰는 페이지와 같은 폴더에 옮깁니다. `overview-page.tsx`가 쓰는 모습입니다.
 
 ```tsx
 import { DataTable, Panel } from "kriedombu-ui"
@@ -216,7 +216,7 @@ async function RecentOrders() {
 </Panel>
 ```
 
-- 실패한 판만 「이 판을 불러오지 못했습니다」와 다시 시도로 바뀝니다. 페이지 머리와 다른 판은 그대로입니다.
+- 실패한 판만 「이 판을 불러오지 못했습니다」와 다시 시도로 바뀝니다. 페이지 헤더와 다른 판은 그대로입니다.
 - 경계 안에 `Suspense`가 들어 있습니다. 판 안의 서버 컴포넌트가 실패할 때 `Suspense`가 없으면 화면은 같아도 응답 코드가 500이 됩니다.
 - `loading`에는 판을 불러오는 동안 그릴 것을 줍니다. 1초 안은 아무것도 그리지 않고, 1–4초는 `BusyMark`, 4초를 넘기면 `Skeleton`입니다. 시간은 앱이 잽니다.
 - 오류 제목은 `h3`입니다(판 제목이 `h2`). 다른 단계면 `level`을 줍니다.
@@ -240,13 +240,13 @@ async function RecentOrders() {
 패키지는 오류를 기록하지 않습니다. 앱이 기록 자리를 둡니다.
 
 - 서버: `instrumentation.ts`의 `onRequestError`
-- 오류 화면과 판 경계: 황금 페이지의 `useEffect` 안 `console.error` 자리를 앱의 기록 서비스로 바꿉니다
+- 오류 화면과 패널 에러 바운더리: 예제 페이지의 `useEffect` 안 `console.error` 자리를 앱의 기록 서비스로 바꿉니다
 - 그 밖의 브라우저 오류: `instrumentation-client.ts`에서 `window`의 `error`, `unhandledrejection`
 
 **확인:** 없는 주소를 열면 응답 404와 「페이지를 찾을 수 없습니다」가 뜨고 제목에 포커스가 있습니다.
 
 ## Next steps
 
-- [컴포넌트 조립](./composition.md)
+- [컴포넌트 컴포지션](./composition.md)
 - [템플릿 선택](./templates.md)
 - [내 테마 만들기](./theming.md)

@@ -1,4 +1,4 @@
-// 14 TextArea — 명세 14의 시험 줄과 유즈케이스 UC-14
+// 14 TextArea — 명세 14의 테스트 줄과 유즈케이스 UC-14
 import {
   beforeHydration,
   checkStates,
@@ -29,8 +29,8 @@ const size = (loc) =>
     scroll: el.scrollHeight - el.clientHeight,
   }))
 /**
- * 브라우저가 스스로 거는 스크롤이 끝난 뒤의 scrollTop — 공용 t.settledScroll(그림 틀 둘 동안 같을 때 · 5초 넘으면 빨강).
- * 파이어폭스는 select() 뒤 다음 그림 틀에 선택 끝을 보이게 굴린다(잼 2026-11-29: select() 직후 0 → 첫 틀 전에 152).
+ * 브라우저가 스스로 거는 스크롤이 끝난 뒤의 scrollTop — 공용 t.settledScroll(그림 템플릿 둘 동안 같을 때 · 5초 넘으면 빨강).
+ * 파이어폭스는 select() 뒤 다음 그림 템플릿에 선택 끝을 보이게 굴린다(잼 2026-11-29: select() 직후 0 → 첫 템플릿 전에 152).
  * 그 굴림보다 먼저 scrollTop을 넣으면 덮여 「스크롤: 152 ≠ 40」으로 흔들렸다
  */
 const scrollTop = async (t, loc) => (await t.settledScroll(loc)).top
@@ -128,7 +128,7 @@ export default {
           await t.page.mouse.up()
           const c = await el.boundingBox()
           t.ok(c.height > a.height + 30, "늘어남")
-          t.eq(c.width, a.width, "폭 그대로")
+          t.eq(c.width, a.width, "너비 그대로")
         }
       },
     "UC-14-04 자람 — 줄 추가 · 끝 줄바꿈 · 붙여 넣기 · 삭제, 안쪽 스크롤 0 · 보기 값과 높이 차 0":
@@ -166,7 +166,7 @@ export default {
           t.eq(s3.scroll, 0, `${d} 세 줄 스크롤`)
         }
       },
-    "UC-14-05 읽기 전용 — 글을 선택하고 스크롤할 수 있고 글쇠는 안 듦": async (
+    "UC-14-05 읽기 전용 — 글을 선택하고 스크롤할 수 있고 키는 안 듦": async (
       t
     ) => {
       await t.open()
@@ -175,7 +175,7 @@ export default {
       await el.click()
       t.ok(
         await el.evaluate((x) => x === document.activeElement),
-        "초점을 받음"
+        "포커스를 받음"
       )
       await t.type("z")
       t.eq(await el.inputValue(), before, "값 그대로")
@@ -184,7 +184,7 @@ export default {
         await el.evaluate((x) => x.selectionEnd - x.selectionStart > 20),
         "선택"
       )
-      // 선택이 건 스크롤이 끝난 뒤에 굴리고, 굴린 자리가 그림 틀이 지나도 남는지 잰다
+      // 선택이 건 스크롤이 끝난 뒤에 굴리고, 굴린 자리가 그림 템플릿이 지나도 남는지 잰다
       await scrollTop(t, el)
       await el.evaluate((x) => (x.scrollTop = 40))
       t.eq(await scrollTop(t, el), 40, "스크롤")
@@ -215,9 +215,9 @@ export default {
         "disabled-invalid",
       ])
     },
-    "UC-14-07 · 08 필수를 비우고 냄 — 초점 · 한 번 · 저장 중 읽기 전용 · 거절 뒤 글 그대로":
+    "UC-14-07 · 08 필수를 비우고 냄 — 포커스 · 한 번 · 저장 중 읽기 전용 · 거절 뒤 글 그대로":
       async (t) => {
-        // 견본의 저장 흉내 0.5초(setTimeout) · 첫 오류 칸 초점(requestAnimationFrame) — 쥔 시계로
+        // 데모의 저장 흉내 0.5초(setTimeout) · 첫 오류 칸 포커스(requestAnimationFrame) — 쥔 시계로
         await t.openHeld()
         await spyLive(t, "reason")
         await t.$("@save").click()
@@ -225,7 +225,7 @@ export default {
         // 읽는 자리에 들어갈 글이 있으면 그려지도록
         await t.frames(2)
         const el = control(t, "reason")
-        t.ok(await el.evaluate((x) => x === document.activeElement), "초점")
+        t.ok(await el.evaluate((x) => x === document.activeElement), "포커스")
         t.eq(await described(el), "사유를 입력해 주십시오", "설명")
         t.eq(await el.getAttribute("aria-required"), "true", "필수")
         t.eq(await liveLog(t), [], "live 없음")
@@ -252,22 +252,25 @@ export default {
         await t.type("!")
         t.ok((await el.inputValue()).includes("!"), "다시 고칠 수 있음")
       },
-    "UC-14-09 붙기 전에 친 두 줄이 남고 onChange 한 번 · 자란 높이": async (
-      t
-    ) => {
-      await beforeHydration(t, "text-area", async () => {
-        await control(t, "early").click()
-        await t.type("가나")
-        await t.page.keyboard.press("Enter")
-        await t.type("다라")
-      })
-      t.eq(
-        await t.$("@early-out").textContent(),
-        JSON.stringify(["가나\n다라", 1]),
-        "값과 알림"
-      )
-      t.eq(await size(control(t, "early")), { h: 52, scroll: 0 }, "두 줄 높이")
-    },
+    "UC-14-09 하이드레이션 전에 친 두 줄이 남고 onChange 한 번 · 자란 높이":
+      async (t) => {
+        await beforeHydration(t, "text-area", async () => {
+          await control(t, "early").click()
+          await t.type("가나")
+          await t.page.keyboard.press("Enter")
+          await t.type("다라")
+        })
+        t.eq(
+          await t.$("@early-out").textContent(),
+          JSON.stringify(["가나\n다라", 1]),
+          "값과 알림"
+        )
+        t.eq(
+          await size(control(t, "early")),
+          { h: 52, scroll: 0 },
+          "두 줄 높이"
+        )
+      },
     "UC-14-10 긴 글 — 360 · 320 넘침 0 · 영문 낱말이 칸 안에서 줄을 바꿈 · 아래 글 맞춤":
       async (t) => {
         for (const w of [360, 320]) {
@@ -292,7 +295,7 @@ export default {
           t.eq(l.text, l.note, `${d} 왼쪽 차 0`)
         }
       },
-    "UC-14-11 조합 중 자람 · 밀도와 다크를 바꿔도 글과 초점이 남음 · 움직임 없음":
+    "UC-14-11 조합 중 자람 · 밀도와 다크를 바꿔도 글과 포커스가 남음 · 모션 없음":
       async (t) => {
         await t.open()
         const el = control(t, "grow")
@@ -316,7 +319,7 @@ export default {
         )
         t.eq((await size(el)).h, 72, "넉넉 두 줄")
         t.eq(await el.inputValue(), "안녕\n하세요", "글")
-        t.ok(await el.evaluate((x) => x === document.activeElement), "초점")
+        t.ok(await el.evaluate((x) => x === document.activeElement), "포커스")
         t.ok(
           ["0s", "all"].includes(
             await t.css('[data-testid="grow"] textarea', "transition-duration")
@@ -325,7 +328,7 @@ export default {
               '[data-testid="grow"] textarea',
               "transition-property"
             )) === "none",
-          "움직임 없음"
+          "모션 없음"
         )
       },
     "자라는 칸과 글자 수 — 자라도 칸 아래 오른쪽(UC-23-10)": async (t) => {

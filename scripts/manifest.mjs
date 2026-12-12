@@ -1,27 +1,27 @@
-// 부품 매니페스트(액션플랜 D10 ⑤ 「에이전트 지식을 계약에서 생성」) — 계약 · 대장 · 쓰는 법 · 조립 필드에서 부품(틀 포함)마다 JSON 하나를 만든다
-//   나오는 곳: components/manifest/index.json(목차 · 무리) + components/manifest/components/<이름>.json → 묶음 dist/manifest/…(pkg-build가 JSON을 그대로 옮김)
+// 컴포넌트 매니페스트(액션플랜 D10 ⑤ 「에이전트 지식을 계약에서 생성」) — 계약 · 레지스트리 · 사용법 · 컴포지션 필드에서 컴포넌트(템플릿 포함)마다 JSON 하나를 만든다
+//   나오는 곳: components/manifest/index.json(목차 · 그룹) + components/manifest/components/<이름>.json → 묶음 dist/manifest/…(pkg-build가 JSON을 그대로 옮김)
 //   꼴은 Storybook 컴포넌트 매니페스트(components.json — id · name · path · import · summary · description · jsDocTags · stories[{ id · name · snippet }])를 따르고,
 //   속성은 react-docgen 속성 꼴({ required · tsType: { name } · defaultValue: { value } · description })로 계약(contract/openapi.yaml x-kui)에서 옮긴다.
-//   표준에 없는 조립 필드(layer · allowedIn · mustNotContain · replaces · surface · template · golden)는 같은 이름으로 덧붙인다 — 손으로 적는 곳은 components/lint/assembly-fields.ts 하나
+//   표준에 없는 컴포지션 필드(layer · allowedIn · mustNotContain · replaces · surface · template · golden)는 같은 이름으로 덧붙인다 — 손으로 적는 곳은 components/lint/assembly-fields.ts 하나
 //   읽는 곳(한 자료):
 //     계약 x-kui components            이름 · 진입점 · 원본 · 속성(형 · 필수 · 기본 · 갈래)
-//     부품 목차 대장 _registry          층(layer) · 쪽(slug · 제목) — 대장 줄이 없는 하위 부품은 같은 원본 파일의 대장 줄
-//     쓰는 법 usage.ts(check:usage 출처) summary(언제) · avoid(쓰지 말 것) · 속성 풀이 · 첫 코드 토막
+//     컴포넌트 목록 레지스트리 _registry          층(layer) · 쪽(slug · 제목) — 레지스트리 줄이 없는 하위 컴포넌트는 같은 원본 파일의 레지스트리 줄
+//     사용법 usage.ts(check:usage 출처) summary(언제) · avoid(사용하지 않을 때) · 속성 설명 · 첫 코드 예
 //     원본 JSDoc                       description · jsDocTags
-//     조립 필드 assembly-fields.ts      replaces · allowedIn · mustNotContain · notSurface · template(린트 · 렌더 검사가 읽는 같은 자료)
-//     판정 자료 kui-names.json          surface(표면 부품 — 「@surface」를 mustNotContain에)
-//     황금 페이지 golden/golden.json    틀마다 황금 페이지 파일(dist/golden/<slug>.tsx)
+//     컴포지션 필드 assembly-fields.ts      replaces · allowedIn · mustNotContain · notSurface · template(린트 · 렌더 검사가 읽는 같은 자료)
+//     판정 자료 kui-names.json          surface(서피스 컴포넌트 — 「@surface」를 mustNotContain에)
+//     예제 페이지 golden/golden.json    템플릿마다 예제 페이지 파일(dist/golden/<slug>.tsx)
 //   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → 패키지 문서(README · docs/ 10) 울타리 → 황금 페이지 · 데모 앱 부품 쪽(_demos) · 샘플 화면 · 데모 앱 루트에서
-//     그 부품이 그려진 JSX 조각(TS 구문 트리로 잘라 패키지 import만 다시 붙임 · data-testid · className · key를 걷고 · 데모 앱 안쪽 부품이 든 조각은 버림 ·
-//     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 쓰는 법 덧토막(app/(kui)/parts/_usage/examples.ts) 순서로 모아
+//     그 컴포넌트가 그려진 JSX 조각(TS 구문 트리로 잘라 패키지 import만 다시 붙임 · data-testid · className · key를 제거하고 · 데모 앱 안쪽 컴포넌트가 든 조각은 버림 ·
+//     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 사용법 추가-코드-예(app/(kui)/parts/_usage/examples.ts) 순서로 모아
 //     ① check:usage와 같은 compileSnippets(레포 밖 임시 폴더 · tsc)로 컴파일하고 ② 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로
-//     check:usage ⑭와 같은 lintSnippet(scripts/lib/lint-snippets.mjs)으로 린트해 오류 · 경고(next 규칙 포함 — D10 ⑥ 고침 1)가 없는 앞 셋을 쓴다(같은 글은 하나). 틀 안에서만 그리는 뼈대(allowedIn @templates) · 후보가 틀 밖 뼈대에 걸린 부품 · 주인이 뼈대인 하위 부품은
-//     그 뼈대를 대신하는 틀의 토막(「대신 쓰는 틀 …」)으로 채운다 — 앱 코드는 그 틀을 쓴다
+//     check:usage ⑭와 같은 lintSnippet(scripts/lib/lint-snippets.mjs)으로 린트해 오류 · 경고(next 규칙 포함 — D10 ⑥ 고침 1)가 없는 앞 셋을 쓴다(같은 글은 하나). 템플릿 안에서만 그리는 뼈대(allowedIn @templates) · 후보가 템플릿 밖 뼈대에 걸린 컴포넌트 · 주인이 뼈대인 하위 컴포넌트는
+//     그 뼈대를 대신하는 템플릿의 코드 예(「대신 쓰는 템플릿 …」)로 채운다 — 앱 코드는 그 템플릿을 쓴다
 // 사용: pnpm manifest(쓰기) · pnpm check:manifest(= node scripts/manifest.mjs --check — 다시 만든 것 = 커밋한 것 · 아래 대조)
-//   대조: 계약 부품마다 매니페스트 · 매니페스트마다 계약 부품 · 토막 셋 · 조립 필드의 이름(필드 키 · allowedIn · mustNotContain · skeleton)이 계약 부품 · 무리 · 뼈대 요소 ·
-//     「@templates」를 쓰는 부품 = 틀의 skeleton에 적힌 부품 · 황금 페이지 대장 ↔ golden/*.tsx ↔ 견본 화면 대장 ↔ 경로 지도(app/golden/[slug]) ·
-//     앱 AGENTS.md 샘플(components/manifest/AGENTS.md)의 경로가 묶음 자리에 있음 · 패키지 문서가 그 견본을 가리킴
-// 환경: MANIFEST_DIR(쓰는 · 읽는 자리 — 위반 주입 시험용 · 기본 components/manifest)
+//   대조: 계약 컴포넌트마다 매니페스트 · 매니페스트마다 계약 컴포넌트 · 코드 예 셋 · 컴포지션 필드의 이름(필드 키 · allowedIn · mustNotContain · skeleton)이 계약 컴포넌트 · 그룹 · 뼈대 요소 ·
+//     「@templates」를 쓰는 컴포넌트 = 템플릿의 skeleton에 적힌 컴포넌트 · 예제 페이지 레지스트리 ↔ golden/*.tsx ↔ 샘플 화면 레지스트리 ↔ 경로 지도(app/golden/[slug]) ·
+//     앱 AGENTS.md 샘플(components/manifest/AGENTS.md)의 경로가 묶음 자리에 있음 · 패키지 문서가 그 데모를 가리킴
+// 환경: MANIFEST_DIR(쓰는 · 읽는 자리 — 위반 주입 테스트용 · 기본 components/manifest)
 import {
   existsSync,
   mkdirSync,
@@ -128,7 +128,7 @@ function contractComponents() {
       }
   }
   if (Object.keys(out).length < 10)
-    throw new Error("계약에서 부품을 읽지 못했다 — 꼴이 바뀌었는가")
+    throw new Error("계약에서 컴포넌트를 읽지 못했다 — 꼴이 바뀌었는가")
   return out
 }
 
@@ -163,7 +163,7 @@ function jsDocOf(source, name) {
   return docCache.get(source).get(name) ?? { description: "", tags: {} }
 }
 
-// ── JSX 조각 — 파일에서 그 부품이 그려진 요소를 잘라 패키지 import만 다시 붙인다 ──
+// ── JSX 조각 — 파일에서 그 컴포넌트가 그려진 요소를 잘라 패키지 import만 다시 붙인다 ──
 const PKG_MODULE = (m) =>
   m === "kriedombu-ui" ||
   m.startsWith("kriedombu-ui/") ||
@@ -217,8 +217,8 @@ function parsed(file) {
   return fileCache.get(file)
 }
 const tagRoot = (tag) => tag.split(".")[0]
-// 요소의 글 — data-testid · className을 걷고, fold가 있으면 깊이 fold-1 요소의 자식을 「<>{/* … */}</>」 하나로 접는다
-//  (빈 주석 「{/* … */}」만 두면 자식이 없는 것이 되어 children이 필수인 부품이 컴파일되지 않는다 — 조각 요소로 둔다)
+// 요소의 글 — data-testid · className을 제거하고, fold가 있으면 깊이 fold-1 요소의 자식을 「<>{/* … */}</>」 하나로 접는다
+//  (빈 주석 「{/* … */}」만 두면 자식이 없는 것이 되어 children이 필수인 컴포넌트가 컴파일되지 않는다 — 조각 요소로 둔다)
 function elementText(node, sf, fold) {
   const edits = []
   const visit = (n, depth, inAttr) => {
@@ -243,7 +243,7 @@ function elementText(node, sf, fold) {
         return
       }
     }
-    // depth = 가장 가까운 요소의 깊이(뿌리 0) — 자식 요소는 하나 더
+    // depth = 가장 가까운 요소의 깊이(루트 0) — 자식 요소는 하나 더
     ts.forEachChild(n, (c) =>
       visit(
         c,
@@ -271,10 +271,10 @@ async function format(code) {
   })
   return out.replace(/^;</gm, "<").replace(/\n+$/, "")
 }
-/** 조각 → 토막(import 줄 + JSX). 견본 앱 안쪽 부품(패키지 밖 대문자 태그)이 든 조각은 null */
+/** 조각 → 코드 예(import 줄 + JSX). 데모 앱 안쪽 컴포넌트(패키지 밖 대문자 태그)가 든 조각은 null */
 async function fragment(file, el) {
   const { sf, imports } = parsed(file)
-  // 접지 않음 → 깊은 자식부터 접음: 30줄 안 · 대문자 태그가 모두 패키지 모듈에서 온 것(견본 앱 안쪽 부품은 접혀야 남는다)
+  // 접지 않음 → 깊은 자식부터 접음: 30줄 안 · 대문자 태그가 모두 패키지 모듈에서 온 것(데모 앱 안쪽 컴포넌트는 접혀야 남는다)
   const pkgTags = (b) =>
     [...b.matchAll(/<([A-Z][\w$]*)/g)].every((m) => {
       const i = imports.get(m[1])
@@ -326,8 +326,8 @@ const rowNames = (p) => p.name.split(" · ").map((s) => s.trim())
 const rowOfName = new Map()
 for (const p of P)
   for (const n of rowNames(p)) if (!rowOfName.has(n)) rowOfName.set(n, p)
-/** 대장 줄 — ① 이름이 대장 줄에 있음 ② 「Cell*」 꼴 ③ 대장 이름으로 시작하는 하위 부품(가장 긴 이름 — AlertActions → Alert · Toaster → Toast)
- *  ④ 같은 원본 파일의 부품이 ①-③으로 얻은 줄. 그래도 없으면 null(층 없음 — 공급자 · 라우터처럼 그리지 않는 기반 부품) */
+/** 레지스트리 줄 — ① 이름이 레지스트리 줄에 있음 ② 「Cell*」 꼴 ③ 레지스트리 이름으로 시작하는 하위 컴포넌트(가장 긴 이름 — AlertActions → Alert · Toaster → Toast)
+ *  ④ 같은 원본 파일의 컴포넌트가 ①-③으로 얻은 줄. 그래도 없으면 null(층 없음 — 공급자 · 라우터처럼 그리지 않는 기반 컴포넌트) */
 const ROW_CACHE = new Map()
 function rowOf(name, seen = new Set()) {
   if (ROW_CACHE.has(name)) return ROW_CACHE.get(name)
@@ -365,7 +365,7 @@ function rowOf(name, seen = new Set()) {
 }
 const layerEn = (ko) => LAYERS.find((l) => l.name === ko)?.en
 
-// ── 무리 · 조립 필드 ──
+// ── 그룹 · 컴포지션 필드 ──
 const SURFACES = new Set(Object.keys(KUI.surfaces))
 const FRAMES = Object.keys(ASSEMBLY_FIELDS).filter(
   (n) => ASSEMBLY_FIELDS[n].template === "frame"
@@ -384,30 +384,30 @@ const GROUP_MEMBERS = {
 }
 const SKELETON_HTML = new Set(["main"])
 
-// 겹침 허용 짝 — 두 이름 모두 계약의 표면 부품
+// 겹침 허용 짝 — 두 이름 모두 계약의 서피스 컴포넌트
 for (const [outer, inner] of NESTING_ALLOWED_PAIRS)
   for (const n of [outer, inner])
     if (!SURFACES.has(n))
       fail(
-        `겹침 허용 짝 ${outer} › ${inner} — 「${n}」가 계약의 표면 부품이 아니다(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS)`
+        `겹침 허용 짝 ${outer} › ${inner} — 「${n}」가 계약의 서피스 컴포넌트가 아니다(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS)`
       )
-// 조립 필드 대조 — 이름이 계약 부품 · 무리 · 뼈대 요소에 있는가
+// 컴포지션 필드 대조 — 이름이 계약 컴포넌트 · 그룹 · 뼈대 요소에 있는가
 for (const [name, f] of Object.entries(ASSEMBLY_FIELDS)) {
   if (!C[name])
     fail(
-      `조립 필드 ${name} — 계약 부품에 없는 이름(components/lint/assembly-fields.ts)`
+      `컴포지션 필드 ${name} — 계약 컴포넌트에 없는 이름(components/lint/assembly-fields.ts)`
     )
   for (const key of ["allowedIn", "mustNotContain"])
     for (const v of f[key] ?? [])
       if (v.startsWith("@") ? !(v in GROUPS) : !C[v])
         fail(
-          `조립 필드 ${name}.${key} — 「${v}」가 계약 부품 · 무리(${Object.keys(GROUPS).join(" · ")})에 없다`
+          `컴포지션 필드 ${name}.${key} — 「${v}」가 계약 컴포넌트 · 그룹(${Object.keys(GROUPS).join(" · ")})에 없다`
         )
   for (const v of f.replaces?.skeleton ?? []) {
     const [base] = v.split(".")
     if (!SKELETON_HTML.has(v) && !C[base])
       fail(
-        `조립 필드 ${name}.replaces.skeleton — 「${v}」가 계약 부품 · 뼈대 요소(main)에 없다`
+        `컴포지션 필드 ${name}.replaces.skeleton — 「${v}」가 계약 컴포넌트 · 뼈대 요소(main)에 없다`
       )
     if (
       v.includes(".") &&
@@ -416,16 +416,16 @@ for (const [name, f] of Object.entries(ASSEMBLY_FIELDS)) {
       )
     )
       fail(
-        `조립 필드 ${name}.replaces.skeleton — 점 이름 「${v}」를 원본에서 찾지 못했다`
+        `컴포지션 필드 ${name}.replaces.skeleton — 점 이름 「${v}」를 원본에서 찾지 못했다`
       )
   }
 }
 for (const g of Object.keys(GROUPS))
   if (!(g in GROUP_MEMBERS))
     fail(
-      `무리 ${g} — 매니페스트가 펴는 법을 모른다(scripts/manifest.mjs GROUP_MEMBERS)`
+      `그룹 ${g} — 매니페스트가 펴는 법을 모른다(scripts/manifest.mjs GROUP_MEMBERS)`
     )
-// 「@templates」를 쓰는 부품 = 틀의 skeleton에 적힌 계약 부품(점 이름은 앞)
+// 「@templates」를 쓰는 컴포넌트 = 템플릿의 skeleton에 적힌 계약 컴포넌트(점 이름은 앞)
 const skeletonParts = new Set(
   Object.values(ASSEMBLY_FIELDS)
     .flatMap((f) => f.replaces?.skeleton ?? [])
@@ -435,35 +435,35 @@ const skeletonParts = new Set(
 for (const n of TEMPLATES_ONLY)
   if (!skeletonParts.has(n))
     fail(
-      `조립 필드 ${n} — allowedIn @templates인데 어느 틀의 replaces.skeleton에도 없다`
+      `컴포지션 필드 ${n} — allowedIn @templates인데 어느 템플릿의 replaces.skeleton에도 없다`
     )
 for (const n of skeletonParts)
   if (!TEMPLATES_ONLY.includes(n))
     fail(
-      `조립 필드 ${n} — 틀의 replaces.skeleton에 있는데 allowedIn @templates가 없다`
+      `컴포지션 필드 ${n} — 템플릿의 replaces.skeleton에 있는데 allowedIn @templates가 없다`
     )
 
-// ── 황금 페이지 대조 — 대장 ↔ 파일 ↔ 견본 화면 대장 ↔ 경로 지도 ──
+// ── 예제 페이지 대조 — 레지스트리 ↔ 파일 ↔ 샘플 화면 레지스트리 ↔ 경로 지도 ──
 const goldenSlugs = [
   ...GOLD.pages.map((p) => p.slug),
   ...GOLD.frames.map((f) => f.slug),
-  // 오류 화면 셋(결정 198 ④ E2) — 앱 뿌리의 Next 파일 · file이 app/<slug>.tsx
+  // 오류 화면 셋(결정 198 ④ E2) — 앱 루트의 Next 파일 · file이 app/<slug>.tsx
   ...(GOLD.errors ?? []).map((e) => e.slug),
   // 페이지 옆 도우미(결정 198 ④ E5) — 그 페이지(beside)와 같은 폴더 · 페이지가 ./<slug>로 부름
   ...(GOLD.helpers ?? []).map((h) => h.slug),
 ]
 for (const h of GOLD.helpers ?? []) {
   if (!GOLD.pages.some((p) => p.slug === h.beside))
-    fail(`황금 도우미 ${h.slug} — beside ${h.beside}가 대장 pages에 없다`)
+    fail(`예제 도우미 ${h.slug} — beside ${h.beside}가 레지스트리 pages에 없다`)
   else if (!read(`golden/${h.beside}.tsx`).includes(`from "./${h.slug}"`))
     fail(
-      `황금 도우미 ${h.slug} — golden/${h.beside}.tsx가 ./${h.slug}를 부르지 않는다`
+      `예제 도우미 ${h.slug} — golden/${h.beside}.tsx가 ./${h.slug}를 부르지 않는다`
     )
 }
 for (const e of GOLD.errors ?? [])
   if (e.file !== `app/${e.slug}.tsx`)
     fail(
-      `황금 오류 화면 ${e.slug} — file이 app/${e.slug}.tsx가 아니다(${e.file})`
+      `예제 오류 화면 ${e.slug} — file이 app/${e.slug}.tsx가 아니다(${e.file})`
     )
 const goldenFiles = readdirSync(path.join(root, "golden"))
   .filter((f) => f.endsWith(".tsx"))
@@ -471,16 +471,18 @@ const goldenFiles = readdirSync(path.join(root, "golden"))
   .sort()
 for (const s of goldenSlugs)
   if (!goldenFiles.includes(s))
-    fail(`황금 페이지 대장 ${s} — golden/${s}.tsx가 없다`)
+    fail(`예제 페이지 레지스트리 ${s} — golden/${s}.tsx가 없다`)
 for (const f of goldenFiles)
   if (!goldenSlugs.includes(f))
     fail(
-      `황금 페이지 파일 golden/${f}.tsx — 대장(golden/golden.json)에 줄이 없다`
+      `예제 페이지 파일 golden/${f}.tsx — 레지스트리(golden/golden.json)에 줄이 없다`
     )
 for (const t of [...FRAMES, ...PAGES]) {
   const hits = [...GOLD.pages, ...GOLD.frames].filter((x) => x.template === t)
   if (hits.length !== 1)
-    fail(`황금 페이지 — 틀 ${t}의 대장 줄이 ${hits.length}개(하나여야)`)
+    fail(
+      `예제 페이지 — 템플릿 ${t}의 레지스트리 줄이 ${hits.length}개(하나여야)`
+    )
 }
 const ROUTE = read("app/golden/[slug]/page.tsx")
 for (const p of GOLD.pages) {
@@ -490,24 +492,24 @@ for (const p of GOLD.pages) {
     )
   )
     fail(
-      `황금 페이지 ${p.slug} — 견본 화면 대장에 golden-${p.slug}(/golden/${p.slug}) 줄이 없다`
+      `예제 페이지 ${p.slug} — 샘플 화면 레지스트리에 golden-${p.slug}(/golden/${p.slug}) 줄이 없다`
     )
   if (!new RegExp(`"${p.slug}":\\s*\\[\\s*\\w+,\\s*\\w+\\s*\\]`).test(ROUTE))
     fail(
-      `황금 페이지 ${p.slug} — 경로 지도(app/golden/[slug]/page.tsx PAGES)에 줄이 없다`
+      `예제 페이지 ${p.slug} — 경로 지도(app/golden/[slug]/page.tsx PAGES)에 줄이 없다`
     )
   if (!FRAMES.includes(p.frame))
-    fail(`황금 페이지 ${p.slug} — frame ${p.frame}이 셸 틀이 아니다`)
+    fail(`예제 페이지 ${p.slug} — frame ${p.frame}이 셸 템플릿이 아니다`)
   const src = read(`golden/${p.slug}.tsx`)
   if (!new RegExp(`<${p.template}\\b`).test(src))
     fail(
-      `황금 페이지 ${p.slug} — golden/${p.slug}.tsx가 ${p.template}을 그리지 않는다`
+      `예제 페이지 ${p.slug} — golden/${p.slug}.tsx가 ${p.template}을 그리지 않는다`
     )
 }
 for (const f of GOLD.frames)
   if (!new RegExp(`<${f.template}\\b`).test(read(`golden/${f.slug}.tsx`)))
     fail(
-      `황금 페이지 ${f.slug} — golden/${f.slug}.tsx가 ${f.template}을 그리지 않는다`
+      `예제 페이지 ${f.slug} — golden/${f.slug}.tsx가 ${f.template}을 그리지 않는다`
     )
 const goldenOf = (name) => {
   const page = GOLD.pages.find((p) => p.template === name)
@@ -527,10 +529,10 @@ const goldenOf = (name) => {
   return undefined
 }
 
-// ── 토막 후보 ──
+// ── 코드 예 후보 ──
 const readmeFences = DOC_FILES.flatMap((f) =>
   [...read(f).matchAll(/```(tsx|ts)\n([\s\S]*?)\n```/g)].map((m, i) => ({
-    name: `${f} 토막 ${i + 1}`,
+    name: `${f} 코드 예 ${i + 1}`,
     code: m[2],
   }))
 )
@@ -565,7 +567,7 @@ const FRAG_FILES = [
 ].map((f) => relPath(root, f))
 const fragLabel = (f) =>
   f.startsWith("golden/")
-    ? `황금 페이지 ${path.basename(f, ".tsx")}`
+    ? `예제 페이지 ${path.basename(f, ".tsx")}`
     : f.includes("_demos/")
       ? `데모 앱 /parts/${path.basename(f, ".tsx").replace(/^_/, "")}`
       : f.includes("/_sample/")
@@ -575,10 +577,10 @@ const fragLabel = (f) =>
           : /^app\/[\w-]+\.tsx$/.test(f)
             ? `데모 앱 루트 ${path.basename(f, ".tsx")}`
             : `샘플 화면 ${path.dirname(f).replace("app/(sample)/screens/", "")}`
-/** 그 부품의 후보 — 앞이 먼저 */
+/** 그 컴포넌트의 후보 — 앞이 먼저 */
 async function candidates(name, row, own) {
   const out = []
-  // 틀 안에서만 그리는 뼈대(allowedIn @templates) — 앱 코드는 그 뼈대를 대신하는 틀을 쓴다: 토막도 그 틀의 것
+  // 템플릿 안에서만 그리는 뼈대(allowedIn @templates) — 앱 코드는 그 뼈대를 대신하는 템플릿을 쓴다: 코드 예도 그 템플릿의 것
   if ((ASSEMBLY_FIELDS[name]?.allowedIn ?? []).includes("@templates")) {
     for (const t of Object.keys(ASSEMBLY_FIELDS).filter((t) =>
       (ASSEMBLY_FIELDS[t].replaces?.skeleton ?? []).some(
@@ -586,14 +588,14 @@ async function candidates(name, row, own) {
       )
     ))
       for (const c of await candidates(t, rowOf(t).row, true))
-        out.push({ name: `대신 쓰는 틀 ${t} — ${c.name}`, code: c.code })
+        out.push({ name: `대신 쓰는 템플릿 ${t} — ${c.name}`, code: c.code })
     return out
   }
   const u = row ? USAGE[row.slug] : undefined
   if (u?.code && usesName(u.code, name))
-    out.push({ name: "쓰는 법", code: u.code })
+    out.push({ name: "사용법", code: u.code })
   for (const r of readmeFences) if (usesName(r.code, name)) out.push(r)
-  // 조각 — 대장 줄이 없는 하위 부품은 감싼 kui 요소 하나 위까지(맥락)
+  // 조각 — 레지스트리 줄이 없는 하위 컴포넌트는 감싼 kui 요소 하나 위까지(맥락)
   const ownDemo = row ? `app/(kui)/parts/_demos/${row.slug}.tsx` : null
   const files = [
     ...FRAG_FILES.filter((f) => f.startsWith("golden/")),
@@ -615,7 +617,7 @@ async function candidates(name, row, own) {
     if (out.length >= 10) break
   }
   for (const [k, code] of (EXAMPLES[name] ?? []).entries())
-    out.push({ name: `쓰는 법 덧토막 ${k + 1}`, code })
+    out.push({ name: `사용법 추가 코드 예 ${k + 1}`, code })
   // 같은 글은 하나
   const seen = new Set()
   return out.filter((c) => {
@@ -636,7 +638,7 @@ for (const name of comps) {
   const doc0 = jsDocOf(c.source, name)
   if (!row && !doc0.description)
     fail(
-      `${name} — 부품 목차 대장 줄이 없고(층 없음) 원본 JSDoc 설명도 없다 — 매니페스트 summary가 빈다`
+      `${name} — 컴포넌트 목록 레지스트리 줄이 없고(층 없음) 원본 JSDoc 설명도 없다 — 매니페스트 summary가 빈다`
     )
   const u = row ? USAGE[row.slug] : undefined
   const doc = jsDocOf(c.source, name)
@@ -687,7 +689,7 @@ for (const name of comps) {
       : null,
     props,
     passthrough: c.passthrough,
-    // 겹침 허용 짝(NESTING_ALLOWED_PAIRS — 렌더 검사 · 측정기와 같은 목록)의 바깥을 안쪽 부품의 놓일 자리에
+    // 겹침 허용 짝(NESTING_ALLOWED_PAIRS — 렌더 검사 · 측정기와 같은 목록)의 바깥을 안쪽 컴포넌트의 놓일 자리에
     allowedIn: [
       ...(f.allowedIn ?? []),
       ...NESTING_ALLOWED_PAIRS.filter(([, inner]) => inner === name).map(
@@ -714,7 +716,7 @@ for (const name of comps) {
 const all = pending.flatMap((p) =>
   p.cands.map((c, k) => ({ where: `${p.name}#${k}`, code: c.code }))
 )
-// TS7006 — 견본에서 잘라 낸 조각의 정의 안 한 이름(setRows …)에 넘긴 되부름 인자는 형을 받지 못한다(정의 안 한 이름과 같은 갈래)
+// TS7006 — 데모에서 잘라 낸 조각의 정의 안 한 이름(setRows …)에 넘긴 되부름 인자는 형을 받지 못한다(정의 안 한 이름과 같은 갈래)
 const compiled = compileSnippets(all, { ignore: [7006] })
 const bad = new Set(compiled.errors.map((e) => e.where))
 if (process.env.MANIFEST_DEBUG)
@@ -724,9 +726,9 @@ if (process.env.MANIFEST_DEBUG)
     console.error(`${e.where} ${c.name}:${e.line} TS${e.code} ${e.text}`)
   }
 // 앱 린트 — 컴파일한 후보를 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고가 있으면 버린다
-// (토막이 린트가 막는 조립 · next 린트가 경고하는 꼴을 가르치지 않게 — 에이전트가 옮겨 쓰는 글). 토막이라 생기는 것만 뺌 — check:usage ⑭와 같은 lintSnippet
+// (코드 예가 린트가 막는 컴포지션 · next 린트가 경고하는 꼴을 가르치지 않게 — 에이전트가 옮겨 쓰는 글). 코드 예이라 생기는 것만 뺌 — check:usage ⑭와 같은 lintSnippet
 const linted = new Set()
-const skeletonHit = new Map() // 부품 → 후보가 틀 밖에서 그린 뼈대 이름(no-page-skeleton)
+const skeletonHit = new Map() // 컴포넌트 → 후보가 템플릿 밖에서 그린 뼈대 이름(no-page-skeleton)
 for (const p of pending)
   for (const [k, c] of p.cands.entries()) {
     const where = `${p.name}#${k}`
@@ -758,8 +760,8 @@ const goodOf = new Map(
   ])
 )
 for (const p of pending) {
-  // 후보가 틀 밖 뼈대(no-page-skeleton)에 걸려 모자라거나 주인 부품(하위 부품의 대장 이름)이 틀 안에서만 그리는 뼈대면
-  // 그 뼈대를 대신하는 틀의 토막으로 채운다(앱 코드는 그 틀을 쓴다)
+  // 후보가 템플릿 밖 뼈대(no-page-skeleton)에 걸려 모자라거나 주인 컴포넌트(하위 컴포넌트의 레지스트리 이름)가 템플릿 안에서만 그리는 뼈대면
+  // 그 뼈대를 대신하는 템플릿의 코드 예로 채운다(앱 코드는 그 템플릿을 쓴다)
   const good = [...goodOf.get(p.name)]
   const owner = rowOf(p.name).parent
   const skeletons = new Set([
@@ -775,7 +777,10 @@ for (const p of pending) {
       ))
         for (const c of goodOf.get(t) ?? [])
           if (!good.some((g) => g.code === c.code))
-            good.push({ name: `대신 쓰는 틀 ${t} — ${c.name}`, code: c.code })
+            good.push({
+              name: `대신 쓰는 템플릿 ${t} — ${c.name}`,
+              code: c.code,
+            })
   const ok = good.slice(0, STORIES)
   manifests[p.name].stories = ok.map((c, k) => ({
     id: `${manifests[p.name].id}--${k + 1}`,
@@ -786,14 +791,14 @@ for (const p of pending) {
     const nb = p.cands.filter((c, k) => bad.has(`${p.name}#${k}`)).length
     const nl = p.cands.filter((c, k) => linted.has(`${p.name}#${k}`)).length
     fail(
-      `${p.name} — 컴파일 · 린트를 통과한 코드 토막 ${ok.length}/${STORIES}(후보 ${p.cands.length} · 컴파일 실패 ${nb} · 조립 린트 위반 ${nl}) — 쓰는 법 덧토막(app/(kui)/parts/_usage/examples.ts)에 적는다`
+      `${p.name} — 컴파일 · 린트를 통과한 코드 예 ${ok.length}/${STORIES}(후보 ${p.cands.length} · 컴파일 실패 ${nb} · 컴포지션 린트 위반 ${nl}) — 사용법 추가-코드-예(app/(kui)/parts/_usage/examples.ts)에 적는다`
     )
   }
 }
 
 const index = {
   $comment:
-    "만들어진 파일 — pnpm manifest(scripts/manifest.mjs). 손으로 고치지 않는다. 꼴: Storybook 컴포넌트 매니페스트 + 조립 필드(layer · allowedIn · mustNotContain · replaces). 부품마다 components/<이름>.json",
+    "만들어진 파일 — pnpm manifest(scripts/manifest.mjs). 손으로 고치지 않는다. 꼴: Storybook 컴포넌트 매니페스트 + 컴포지션 필드(layer · allowedIn · mustNotContain · replaces). 컴포넌트마다 components/<이름>.json",
   v: 0,
   package: "kriedombu-ui",
   groups: Object.fromEntries(
@@ -844,7 +849,7 @@ if (CHECK) {
   ))
     if (!files.has(f))
       fail(
-        `계약에 없는 부품의 매니페스트 — ${relPath(root, path.join(OUT, f))}`
+        `계약에 없는 컴포넌트의 매니페스트 — ${relPath(root, path.join(OUT, f))}`
       )
 } else {
   rmSync(path.join(OUT, "components"), { recursive: true, force: true })
@@ -915,5 +920,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `매니페스트 ${CHECK ? "검사 통과" : "만듦"} — 부품 ${comps.length}(계약 부품 모두 · 틀 ${FRAMES.length + PAGES.length}) · 코드 토막 ${stories}(후보 ${all.length} — 컴파일 실패 ${bad.size} · 조립 린트 위반 ${linted.size}) · 조립 필드 ${Object.keys(ASSEMBLY_FIELDS).length} · 무리 ${Object.keys(GROUPS).length} · 황금 페이지 ${goldenSlugs.length} · ${relPath(root, OUT)}`
+  `매니페스트 ${CHECK ? "검사 통과" : "만듦"} — 컴포넌트 ${comps.length}(계약 컴포넌트 모두 · 템플릿 ${FRAMES.length + PAGES.length}) · 코드 예 ${stories}(후보 ${all.length} — 컴파일 실패 ${bad.size} · 컴포지션 린트 위반 ${linted.size}) · 컴포지션 필드 ${Object.keys(ASSEMBLY_FIELDS).length} · 그룹 ${Object.keys(GROUPS).length} · 예제 페이지 ${goldenSlugs.length} · ${relPath(root, OUT)}`
 )

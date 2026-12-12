@@ -1,11 +1,11 @@
-// 조립 지표 측정기(액션플랜 D10 ⑥ 「효과 재기」의 기준선) — 앱 폴더의 TSX · TS · CSS를 정적으로 읽어
-// 에이전트 · 사람이 화면을 「시스템 부품으로 조립했는가」를 수로 낸다. react-scanner 꼴(JSX 요소를 import 출처별로 센다)에
+// 컴포지션 지표 측정기(액션플랜 D10 ⑥ 「효과 재기」의 기준선) — 앱 폴더의 TSX · TS · CSS를 정적으로 읽어
+// 에이전트 · 사람이 화면을 「시스템 컴포넌트로 구성했는가」를 수로 낸다. react-scanner 꼴(JSX 요소를 import 출처별로 센다)에
 // React Doctor no-nested-card-surface(rounded + border + p 조합 = 손으로 만든 카드) · no-raw-colors · no-arbitrary-values(출처 docs/권고-기록.md D10 ②) ·
-// eslint-plugin-react forbid-component-props(className · style)를 한 번에 센다 — 근거: reports/에이전트 화면 조립 안정화.md 「지키게 하는 장치」 · 「6단계」
+// eslint-plugin-react forbid-component-props(className · style)를 한 번에 센다 — 근거: reports/에이전트 화면 컴포지션 안정화.md 「지키게 하는 장치」 · 「6단계」
 //
 //   node scripts/measure-assembly.mjs <앱 폴더> [--only <하위 폴더>]… [--contract <openapi.yaml>] [--json] [--evidence <n>]
 //     --only     잴 하위 폴더(여러 번). 없으면 app · components · lib · hooks · src 가운데 있는 것. `@/` 별칭은 언제나 <앱 폴더> 기준
-//     --contract kriedombu-ui 계약(x-kui 부품 이름 · x-kui-tokens 색 역할). 없으면 KUI_CONTRACT → 이 레포의 contract/openapi.yaml
+//     --contract kriedombu-ui 계약(x-kui 컴포넌트 이름 · x-kui-tokens 색 역할). 없으면 KUI_CONTRACT → 이 레포의 contract/openapi.yaml
 //     --json     결과 전체(근거 목록 포함)를 JSON으로. 없으면 표 + 지표마다 근거 n개(기본 5)
 //
 // 지표 정의는 METRICS(아래)가 글로 들고 있고, 기준선 문서도 그 글을 그대로 쓴다. 모두 정적 근사다 — 렌더 뒤 DOM 측정은 D10 ②의 몫
@@ -14,7 +14,7 @@ import path from "node:path"
 import ts from "typescript"
 
 // ── 판정 자료 — 린트(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin check와 같은 곳(components/lint/assembly.ts · D10 ②) ──
-// 계약 읽기는 scripts/lib/contract-read.mjs(경로를 받아 앞 판 · 시험 계약도 읽는다)
+// 계약 읽기는 scripts/lib/contract-read.mjs(경로를 받아 이전 버전 · 테스트 계약도 읽는다)
 import {
   CONTROL_TAGS as CONTROL_LIST,
   HEROUI_COUNTERPART as COUNTERPART_LIST,
@@ -54,7 +54,7 @@ const HEROUI_SURFACE = new Set(HEROUI_SURFACE_LIST)
 export const HEROUI_COUNTERPART = new Set(COUNTERPART_LIST)
 const SVG_COLOR_ATTRS = new Set(SVG_COLOR_LIST)
 
-/** 계약 파일 → { components: Set(진입점이 내보내는 부품 이름), roles: Set(색 역할 이름), surfaces: Set(표면 부품), shadows: Set(테마 그림자 이름 — 계약 밖 · kui-names.json) } */
+/** 계약 파일 → { components: Set(진입점이 내보내는 컴포넌트 이름), roles: Set(색 역할 이름), surfaces: Set(서피스 컴포넌트), shadows: Set(테마 그림자 이름 — 계약 밖 · kui-names.json) } */
 export function readContract(file) {
   const kinds = new Map()
   entries(kinds, file)
@@ -202,7 +202,7 @@ function literalAttrs(el) {
 const kuiSurface = (name, el, KUI_SURF) =>
   isSurfacePart(name, KUI_SURF, literalAttrs(el))
 
-/** class를 받는 속성 — 린트 CLASS_ATTR과 같음(className · classNames · 앱 부품의 *ClassName — 결함 F8) */
+/** class를 받는 속성 — 린트 CLASS_ATTR과 같음(className · classNames · 앱 컴포넌트의 *ClassName — 결함 F8) */
 const CLASS_ATTR = /^(?:className|classNames|[a-z][A-Za-z0-9]*ClassName)$/
 function classesOfElement(el, vars) {
   const out = []
@@ -268,7 +268,7 @@ const hasJsx = (n) => {
   return found
 }
 
-/** 1단계 — 파일 하나의 구조(import · 부품 정의 · 상수) */
+/** 1단계 — 파일 하나의 구조(import · 컴포넌트 정의 · 상수) */
 function parseFile(rel, text) {
   const kind =
     rel.endsWith(".tsx") || rel.endsWith(".jsx")
@@ -419,23 +419,23 @@ function resolveImport(fromRel, spec, files) {
 // ── 지표 정의(문서에도 그대로 쓴다) ──
 export const METRICS = {
   handSurface:
-    "손으로 만든 표면 — 날 HTML 요소(소문자 태그) · 디자인 시스템 밖 패키지 요소(next/link Link 등) · HeroUI · 앱 부품(className을 제 요소로 넘김 — 결함 F8) — 결국 날 요소를 그리는 받는 쪽의 className · *ClassName(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 폭(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 단추 · 입력(button · select · input · textarea)은 빼고 「손 컨트롤」로 따로 센다. 「알약」= 모서리가 rounded-full뿐인 것(손 칩). 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…)) + 여백인 「손 판」도 센다(카드 갈래 · 빈틈 F13). 참고 줄: 같은 조합이 kui 부품에 붙은 수(덧칠한 표면 — 앱 부품 · HeroUI는 결함 F8 고침부터 손 표면으로 셈), 테두리 · 그림자 없이 rounded + 그 밖의 바탕색(역할 · 팔레트 · 임의 값) + 여백인 「채움 표면」 수",
+    "손으로 만든 서피스 — 날 HTML 요소(소문자 태그) · 디자인 시스템 밖 패키지 요소(next/link Link 등) · HeroUI · 앱 컴포넌트(className을 제 요소로 넘김 — 결함 F8) — 결국 날 요소를 그리는 받는 쪽의 className · *ClassName(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 너비(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 버튼 · 입력(button · select · input · textarea)은 빼고 「손 컨트롤」로 따로 센다. 「필」= radius가 rounded-full뿐인 것(직접 만든 칩). 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…)) + 여백인 「직접 만든 판」도 센다(카드 갈래 · 누락 기능 F13). 참고 줄: 같은 조합이 kui 컴포넌트에 붙은 수(덧칠한 서피스 — 앱 컴포넌트 · HeroUI는 결함 F8 고침부터 직접 만든 서피스로 셈), 테두리 · 그림자 없이 rounded + 그 밖의 배경색(역할 · 팔레트 · 임의 값) + 여백인 「채움 서피스」 수",
   heroImports:
     "날 HeroUI import — `@heroui/*`를 부르는 import · re-export 문 수(타입만 부르는 문은 따로), 부른 이름별 수, HeroUI 출처 JSX 요소 사용 수",
   handParts:
-    "직접 만든 부품 비율 — 앱이 정의한 React 부품(대문자 이름의 function · 화살표 · memo/forwardRef 감싼 것 가운데 몸에 JSX가 있는 것) 가운데 kui에 대응 부품이 있는 것 ÷ kui 부품 JSX 사용 수. 대응 판정: ① 이름 끝말이 갈래 꼴(카드 Card·Tile / 표면 Panel·Surface·Box / 칩 Chip·Badge·Tag·Pill / 통계 칸 Stat·Metric·Kpi / 안내 Alert·Notice·Banner·Callout·Empty·Hint·Note·Message) 또는 ② 반환하는 바깥 요소가 손 표면이거나 HeroUI Card · Alert · Surface · Chip · Badge · Tag · EmptyState. 단 바깥 요소가 모두 kui 부품이면 「kui 감싸기」로 빼고 따로 센다. 참고 줄: 그 부품들의 JSX 사용 수 ÷ kui 사용 수(사용 가중). JSX 요소는 출처별로 센다(react-scanner 꼴 — kui · HeroUI · 앱(상대 · @/ import 또는 같은 파일 정의) · 날 HTML · 다른 패키지 · 모름(동적 태그))",
+    "직접 만든 컴포넌트 비율 — 앱이 정의한 React 컴포넌트(대문자 이름의 function · 화살표 · memo/forwardRef 감싼 것 가운데 몸에 JSX가 있는 것) 가운데 kui에 대응 컴포넌트가 있는 것 ÷ kui 컴포넌트 JSX 사용 수. 대응 판정: ① 이름 끝말이 갈래 꼴(카드 Card·Tile / 서피스 Panel·Surface·Box / 칩 Chip·Badge·Tag·Pill / 통계 칸 Stat·Metric·Kpi / 안내 Alert·Notice·Banner·Callout·Empty·Hint·Note·Message) 또는 ② 반환하는 바깥 요소가 직접 만든 서피스이거나 HeroUI Card · Alert · Surface · Chip · Badge · Tag · EmptyState. 단 바깥 요소가 모두 kui 컴포넌트이면 「kui 감싸기」로 빼고 따로 센다. 참고 줄: 그 컴포넌트들의 JSX 사용 수 ÷ kui 사용 수(사용 가중). JSX 요소는 출처별로 센다(react-scanner 꼴 — kui · HeroUI · 앱(상대 · @/ import 또는 같은 파일 정의) · 날 HTML · 다른 패키지 · 모름(동적 태그))",
   offTheme:
     "테마 밖 색 — ① Tailwind 날 팔레트 class(bg/text/border/ring/fill/stroke/from/via/to…-{팔레트}-{50~950} · -white · -black, /투명도 포함) ② 임의 값 색 class(`text-[#…]` · `bg-[rgb(…)]` 등 괄호 안에 hex · rgb · hsl · oklch · lab) ③ 인라인 style 객체의 색 속성에 날 색 값(hex · rgb() · oklch() · 이름 색) ④ SVG 색 속성(fill · stroke · stopColor…)의 날 색 ⑤ CSS 파일 선언 값의 날 hex · rgb · hsl · oklch · lab — 단 색 역할 이름(계약 x-kui-tokens.roles) · --kui-* · --color-{역할} 사용자 정의 속성에 값을 넣는 줄은 「테마 정의」로 따로 센다. 역할 이름 class(bg-surface · text-muted · bg-accent/10)와 var(--…)는 세지 않는다. class는 className만이 아니라 파일의 모든 글 조각에서 찾는다(변형 표 · 상수 포함)",
   nestedSurface:
-    "중첩 표면(정적 근사) — 표면 요소가 같은 파일 JSX 안에서 다른 표면 요소의 자손(자식 · 속성으로 넘긴 JSX 포함)인 수. 표면 = kui 표면 부품(계약 이름이 Panel·Card·Alert·Banner·EmptyState·ErrorState·ErrorSummary·StatTiles·LinkTiles·EditableSection으로 끝남) — 단 CSS로 표면이 아님을 확인한 AsidePanel(세로 쌓기 칸) · ErrorState variant=page · EmptyState variant=line은 뺌 — · HeroUI Card · Alert · Surface · className 표면 조합(카드 꼴 — 알약 · 단추 · 입력 뺌)이 붙은 모든 요소 · 앱 부품 가운데 3의 카드 · 표면 · 안내 · 통계 칸 갈래이거나 바깥 요소가 표면인 것(import를 따라 정의 파일을 찾음). 「앱 부품 경계」= 그 가운데 안쪽이나 바깥이 앱 부품인 것. 짝(바깥 > 안쪽)별 수를 함께 낸다. 겹침 허용 짝(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS — 렌더 검사 checkRender와 같은 목록 하나 · 지금 0)에 든 kui 짝은 count에서 빼고 allowed로 따로 센다(판 안 빈 화면은 짝이 아니라 EmptyState variant=line — 표면 아님). 부품 안에서 그리는 표면을 다시 감싸는 경우(kui Panel을 그리는 앱 부품 ← 다른 파일 Card)는 정의 파일 한 단만 본다 — 렌더한 DOM의 [data-slot] 중첩은 D10 ② DOM 도우미 몫",
+    "중첩 서피스(정적 근사) — 서피스 요소가 같은 파일 JSX 안에서 다른 서피스 요소의 자손(자식 · 속성으로 넘긴 JSX 포함)인 수. 서피스 = kui 서피스 컴포넌트(계약 이름이 Panel·Card·Alert·Banner·EmptyState·ErrorState·ErrorSummary·StatTiles·LinkTiles·EditableSection으로 끝남) — 단 CSS로 서피스가 아님을 확인한 AsidePanel(세로 쌓기 칸) · ErrorState variant=page · EmptyState variant=line은 뺌 — · HeroUI Card · Alert · Surface · className 서피스 조합(카드 꼴 — 필 · 버튼 · 입력 뺌)이 붙은 모든 요소 · 앱 컴포넌트 가운데 3의 카드 · 서피스 · 안내 · 통계 칸 갈래이거나 바깥 요소가 서피스인 것(import를 따라 정의 파일을 찾음). 「앱 컴포넌트 경계」= 그 가운데 안쪽이나 바깥이 앱 컴포넌트인 것. 짝(바깥 > 안쪽)별 수를 함께 낸다. 겹침 허용 짝(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS — 렌더 검사 checkRender와 같은 목록 하나 · 지금 0)에 든 kui 짝은 count에서 빼고 allowed로 따로 센다(판 안 빈 화면은 짝이 아니라 EmptyState variant=line — 서피스 아님). 컴포넌트 안에서 그리는 서피스를 다시 감싸는 경우(kui Panel을 그리는 앱 컴포넌트 ← 다른 파일 Card)는 정의 파일 한 단만 본다 — 렌더한 DOM의 [data-slot] 중첩은 D10 ② DOM 도우미 몫",
   mixedRadius:
-    "섞인 모서리 — 파일의 모든 글 조각에서 rounded* 토막을 모아 값(방향 · 변형 접두 뗌 · none 뺌)의 종류를 센다. 파일마다, 화면마다. 화면 = app 아래 page 파일 하나(라우트) + 그 page에서 import를 따라간 앱 파일 전부. 위쪽 layout · template(껍데기)은 넣지 않고 「껍데기 더하면」 줄로 따로 낸다(껍데기가 모든 변형을 import하면 화면 사이 차이가 사라지므로). 「섞인 화면」= 종류 둘 이상. 참고 줄: rounded-full(알약 · 원)을 뺀 종류",
+    "섞인 radius — 파일의 모든 글 조각에서 rounded* 코드 예를 모아 값(방향 · 변형 접두 뗌 · none 뺌)의 종류를 센다. 파일마다, 화면마다. 화면 = app 아래 page 파일 하나(라우트) + 그 page에서 import를 따라간 앱 파일 전부. 위쪽 layout · template(껍데기)은 넣지 않고 「껍데기 더하면」 줄로 따로 낸다(껍데기가 모든 변형을 import하면 화면 사이 차이가 사라지므로). 「섞인 화면」= 종류 둘 이상. 참고 줄: rounded-full(필 · 원)을 뺀 종류",
   kuiOverride:
-    "kui 부품 덧칠 — kui 출처 JSX 요소에 넘긴 className · classNames · style 속성 수(eslint-plugin-react forbid-component-props의 기본 금지 꼴)",
+    "kui 컴포넌트 덧칠 — kui 출처 JSX 요소에 넘긴 className · classNames · style 속성 수(eslint-plugin-react forbid-component-props의 기본 금지 꼴)",
   suppressions:
     "억제 주석 — 주석 안의 eslint-disable(…-line · -next-line 포함) · @ts-ignore · @ts-expect-error · @ts-nocheck · stylelint-disable 수(글 조각 안의 같은 글자는 세지 않음)",
   arbitraryWidth:
-    "임의 폭 값 — w · min-w · max-w · size-[…] class 수(모든 글 조각에서). 괄호 안이 var(…) · --로 시작하면 「토큰」으로 따로",
+    "임의 너비 값 — w · min-w · max-w · size-[…] class 수(모든 글 조각에서). 괄호 안이 var(…) · --로 시작하면 「토큰」으로 따로",
 }
 
 /** 파일 묶음 → 지표. files: { 상대경로: 글 } · contract: readContract 결과 */
@@ -519,7 +519,7 @@ export function measureFiles(files, contract) {
     else parsed[rel] = parseFile(rel, text)
   }
 
-  // 앱 부품 정의 판정(1차) — 이름 · 바깥 요소
+  // 앱 컴포넌트 정의 판정(1차) — 이름 · 바깥 요소
   const defs = new Map() // "파일#이름" → { category, surface }
   const classify = (p, c) => {
     const roots = returnsOf(c.fn)
@@ -549,11 +549,11 @@ export function measureFiles(files, contract) {
       )
         markup = `HeroUI ${tag.text}`
       else if (
-        ["카드", "알약", "판"].includes(
+        ["카드", "필", "판"].includes(
           surfaceOf(classesOfElement(el, p.vars), roles, shadows)?.kind
         )
       )
-        markup = markup ?? "손 표면"
+        markup = markup ?? "직접 만든 서피스"
     }
     const surfaceRoot = roots.some((el) => {
       const tag = tagOf(el)
@@ -626,7 +626,7 @@ export function measureFiles(files, contract) {
         `${d.reexport ? "re-export " : ""}${d.names.map((n) => n.name).join(", ")}`
       )
     }
-    // JSX 걷기
+    // JSX 제거
     const walk = (n, outer, appOuter) => {
       if (ts.isJsxElement(n) || ts.isJsxSelfClosingElement(n)) {
         const tag = tagOf(n)
@@ -661,17 +661,17 @@ export function measureFiles(files, contract) {
             `<${tag.getText()}> ${surf.kind}`
           )
         } else if (surf && surf.kind !== "채움") {
-          // 린트 reachesElement와 같은 받는 쪽 — kui 부품 말고 모두(앱 부품 · HeroUI에 넘긴 class도 날 요소에 닿음 · 결함 F8). kui 부품은 1′ 덧칠
+          // 린트 reachesElement와 같은 받는 쪽 — kui 컴포넌트 말고 모두(앱 컴포넌트 · HeroUI에 넘긴 class도 날 요소에 닿음 · 결함 F8). kui 컴포넌트는 1′ 덧칠
           if (src !== "kui") {
             m.handSurface.count++
-            if (surf.kind === "알약") m.handSurface.pill++
+            if (surf.kind === "필") m.handSurface.pill++
             else m.handSurface.card++
             add(
               "handSurface",
               rel,
               text,
               line,
-              `<${tag.getText()}>${src === "other" || src === "heroui" ? `(${p.imports.get(root)?.spec})` : src === "app" || src === "unknown" ? "(앱 부품)" : ""} ${surf.kind} · ${classes.filter((c) => /rounded|border|shadow|^p[xytrblse]?-/.test(utilityOf(c))).join(" ")}`
+              `<${tag.getText()}>${src === "other" || src === "heroui" ? `(${p.imports.get(root)?.spec})` : src === "app" || src === "unknown" ? "(앱 컴포넌트)" : ""} ${surf.kind} · ${classes.filter((c) => /rounded|border|shadow|^p[xytrblse]?-/.test(utilityOf(c))).join(" ")}`
             )
           } else {
             m.handSurface.onComponents++
@@ -763,7 +763,7 @@ export function measureFiles(files, contract) {
             }
           }
         }
-        // 표면 판정 · 중첩
+        // 서피스 판정 · 중첩
         let isSurface = false
         let viaApp = false
         const appDef =
@@ -789,7 +789,7 @@ export function measureFiles(files, contract) {
         else if (
           appDef &&
           (appDef.surfaceRoot ||
-            ["카드", "표면", "안내", "통계 칸"].includes(appDef.category))
+            ["카드", "서피스", "안내", "통계 칸"].includes(appDef.category))
         ) {
           isSurface = true
           viaApp = true
@@ -814,7 +814,7 @@ export function measureFiles(files, contract) {
             rel,
             text,
             line,
-            `${pair}${viaApp || appOuter ? " (앱 부품 경계)" : ""}`
+            `${pair}${viaApp || appOuter ? " (앱 컴포넌트 경계)" : ""}`
           )
         }
         const nextOuter = isSurface ? label : outer
@@ -826,7 +826,7 @@ export function measureFiles(files, contract) {
     }
     walk(sf, null, false)
 
-    // 글 조각 — 색 · 임의 폭 · 모서리
+    // 글 조각 — 색 · 임의 너비 · radius
     const radii = new Map()
     const strings = (n) => {
       if (ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) return
@@ -965,7 +965,7 @@ export function measureFiles(files, contract) {
     }
   }
 
-  // 직접 만든 부품
+  // 직접 만든 컴포넌트
   for (const [k, d] of defs) {
     m.handParts.appComponents++
     if (d.kuiWrapper) m.handParts.kuiWrappers++
@@ -999,7 +999,7 @@ export function measureFiles(files, contract) {
     ? round(m.handParts.usages / m.jsxBySource.kui)
     : null
 
-  // 섞인 모서리 — 파일 · 화면
+  // 섞인 radius — 파일 · 화면
   for (const radii of Object.values(fileRadii)) {
     if (!radii.size) continue
     m.mixedRadius.files++
@@ -1144,16 +1144,16 @@ export function summaryRows(m) {
   const pct = (x) => (x == null ? "—" : x.toFixed(3))
   return [
     [
-      "1 손 표면(날 요소)",
-      `${m.handSurface.count} (카드 ${m.handSurface.card} · 알약 ${m.handSurface.pill})`,
+      "1 직접 만든 서피스(날 요소)",
+      `${m.handSurface.count} (카드 ${m.handSurface.card} · 필 ${m.handSurface.pill})`,
     ],
     [
-      "1′ 덧칠한 표면(kui 부품에 표면 조합)",
+      "1′ 덧칠한 서피스(kui 컴포넌트에 서피스 조합)",
       String(m.handSurface.onComponents),
     ],
-    ["1″ 채움 표면(참고)", String(m.handSurface.fill)],
+    ["1″ 채움 서피스(참고)", String(m.handSurface.fill)],
     [
-      "1‴ 손 컨트롤(참고 — 단추 · 입력에 표면 조합)",
+      "1‴ 손 컨트롤(참고 — 버튼 · 입력에 서피스 조합)",
       String(m.handSurface.controls),
     ],
     [
@@ -1161,11 +1161,11 @@ export function summaryRows(m) {
       `${m.heroImports.statements} (타입만 ${m.heroImports.typeOnlyStatements}) · JSX ${m.heroImports.jsx}`,
     ],
     [
-      "3 직접 만든 대응 부품 ÷ kui 사용",
+      "3 직접 만든 대응 컴포넌트 ÷ kui 사용",
       `${m.handParts.count} ÷ ${m.handParts.kuiUses} = ${pct(m.handParts.ratio)}`,
     ],
     [
-      "3′ 사용 가중(그 부품 사용 ÷ kui 사용)",
+      "3′ 사용 가중(그 컴포넌트 사용 ÷ kui 사용)",
       `${m.handParts.usages} ÷ ${m.handParts.kuiUses} = ${pct(m.handParts.usageRatio)}`,
     ],
     [
@@ -1178,19 +1178,19 @@ export function summaryRows(m) {
     ],
     ["4′ CSS 테마 정의 값(참고)", String(m.offTheme.cssThemeDefs)],
     [
-      "5 중첩 표면(정적)",
-      `${m.nestedSurface.count} (같은 파일 ${m.nestedSurface.sameFile} · 앱 부품 경계 ${m.nestedSurface.acrossAppComponent} · 허용 짝 ${m.nestedSurface.allowed})`,
+      "5 중첩 서피스(정적)",
+      `${m.nestedSurface.count} (같은 파일 ${m.nestedSurface.sameFile} · 앱 컴포넌트 경계 ${m.nestedSurface.acrossAppComponent} · 허용 짝 ${m.nestedSurface.allowed})`,
     ],
     [
-      "6 섞인 모서리 — 화면",
+      "6 섞인 radius — 화면",
       `${m.mixedRadius.routesMixed} / ${m.mixedRadius.routes} (full 빼면 ${m.mixedRadius.routesMixedNoFull} · 껍데기 더하면 ${m.mixedRadius.routesMixedWithShell})`,
     ],
     [
-      "6′ 섞인 모서리 — 파일",
+      "6′ 섞인 radius — 파일",
       `${m.mixedRadius.filesMixed} / ${m.mixedRadius.files}`,
     ],
     [
-      "6″ 모서리 값 종류(파일 수)",
+      "6″ radius 값 종류(파일 수)",
       Object.entries(m.mixedRadius.kinds)
         .sort((a, b) => b[1] - a[1])
         .map(([k, v]) => `${k} ${v}`)
@@ -1211,7 +1211,7 @@ export function summaryRows(m) {
       }`,
     ],
     [
-      "+ 임의 폭 값",
+      "+ 임의 너비 값",
       `${m.arbitraryWidth.count} (토큰 var ${m.arbitraryWidth.tokenBacked} 따로)`,
     ],
   ]
@@ -1230,7 +1230,7 @@ function main(argv) {
   }
   if (!args.root) {
     console.error(
-      "쓰는 법: node measure-assembly.mjs <앱 폴더> [--only <하위>]… [--contract <openapi.yaml>] [--json] [--evidence <n>]"
+      "사용법: node measure-assembly.mjs <앱 폴더> [--only <하위>]… [--contract <openapi.yaml>] [--json] [--evidence <n>]"
     )
     process.exit(2)
   }
@@ -1240,7 +1240,7 @@ function main(argv) {
     return
   }
   console.log(
-    `# 조립 지표 — ${r.root}${r.only.length ? ` (${r.only.join(" · ")})` : ""}\n파일 tsx ${r.files.tsx} · ts ${r.files.ts} · css ${r.files.css}\n`
+    `# 컴포지션 지표 — ${r.root}${r.only.length ? ` (${r.only.join(" · ")})` : ""}\n파일 tsx ${r.files.tsx} · ts ${r.files.ts} · css ${r.files.css}\n`
   )
   for (const [k, v] of summaryRows(r.metrics)) console.log(`${k}: ${v}`)
   for (const k of Object.keys(METRICS)) {

@@ -1,4 +1,4 @@
-// 77 Tabs — 명세 60의 시험 줄 · UC-77 · 05 60-2 · 60·70-36
+// 77 Tabs — 명세 60의 테스트 줄 · UC-77 · 05 60-2 · 60·70-36
 import { axe } from "../axe.mjs"
 
 const tabs = (t, id) => t.page.locator(`[data-testid="${id}"] [role="tab"]`)
@@ -10,7 +10,7 @@ const sel = (t, id) =>
 export default {
   slug: "tabs",
   tests: {
-    "상자 — 고른 탭에 흰 칸(segment) · 바탕 --default · 높이 --c-h · 모서리 --c-r / --c-r - 2":
+    "상자 — 고른 탭에 흰 칸(segment) · 바탕 --default · 높이 --c-h · radius --c-r / --c-r - 2":
       async (t) => {
         for (const [d, h, r] of [
           ["compact", 32, 4],
@@ -29,7 +29,7 @@ export default {
           t.eq(
             await t.css(list, "border-top-left-radius"),
             `${r}px`,
-            "바깥 모서리"
+            "바깥 radius"
           )
           t.eq(await t.css(list, "padding-top"), "2px", "안 여백")
           const ind = '[data-testid="box"] [data-slot="tabs-indicator"]'
@@ -41,7 +41,7 @@ export default {
           t.eq(
             await t.css(ind, "border-top-left-radius"),
             `${r - 2}px`,
-            "표시 모서리"
+            "표시 radius"
           )
           t.eq(
             await t.css(
@@ -70,7 +70,7 @@ export default {
       t.ok(sh.includes(fg) && /-2px/.test(sh), `고른 줄 ${sh}`)
       t.ok(!sh.includes(await t.token("@underline", "accent")), "강조색 아님")
     },
-    "올림 — 글 --muted → --foreground(흐려지지 않음) · 굵기 500 · 폭 변화 0":
+    "올림 — 글 --muted → --foreground(흐려지지 않음) · 굵기 500 · 너비 변화 0":
       async (t) => {
         await t.open()
         const b = tabs(t, "box").nth(1)
@@ -104,7 +104,7 @@ export default {
           "고른 뒤 굵기"
         )
         const after = await b.boundingBox()
-        t.eq([after.width, after.height], [before.width, before.height], "폭")
+        t.eq([after.width, after.height], [before.width, before.height], "너비")
       },
     "키보드 — Tab 한 번 · ← → 바로 열림 · Home End · Tab은 내용으로": async (
       t
@@ -143,7 +143,7 @@ export default {
         "내용 고리"
       )
     },
-    "읽기 — tablist 이름 · tab aria-selected · tabpanel · 영어 화살표 단추 없음":
+    "읽기 — tablist 이름 · tab aria-selected · tabpanel · 영어 화살표 버튼 없음":
       async (t) => {
         await t.open()
         t.eq(
@@ -154,17 +154,17 @@ export default {
           "이름"
         )
         const snap = await t.page.locator("main").ariaSnapshot()
-        t.ok(!/Scroll tabs/.test(snap), "영어 단추 없음")
+        t.ok(!/Scroll tabs/.test(snap), "영어 버튼 없음")
         t.eq(
           await t.page.locator('[data-testid="box"] button').count(),
           0,
-          "탭 줄에 단추 없음"
+          "탭 줄에 버튼 없음"
         )
       },
-    "첫 그림에서 둘째 탭 — 표시가 둘째 칸에 바로(옮겨 오지 않음)": async (
+    "첫 렌더에서 둘째 탭 — 표시가 둘째 칸에 바로(옮겨 오지 않음)": async (
       t
     ) => {
-      // 붙기 전 HTML에서도 고른 칸이 칠해져 있다
+      // 하이드레이션 전 HTML에서도 고른 칸이 칠해져 있다
       const res = await t.page.request.get(`${t.base}/parts/tabs`)
       t.ok((await res.text()).includes("kui-tab"), "서버 HTML")
       await t.page.addInitScript(() => {
@@ -196,7 +196,7 @@ export default {
         )
         const tab = await tabs(t, id).nth(1).boundingBox()
         t.near(ind.x, tab.x, 0.5, `${id} 표시 자리`)
-        t.near(ind.w, tab.width, 0.5, `${id} 표시 폭`)
+        t.near(ind.w, tab.width, 0.5, `${id} 표시 너비`)
         const off = (await t.page.evaluate(() => window.__moves))
           .filter(([k]) => k === id)
           .map(([, v]) => v)
@@ -232,7 +232,7 @@ export default {
         t.eq(await sel(t, "first-off"), ["배송"], "첫 탭 막힘")
         t.eq(await sel(t, "missing"), ["상품 정보"], "없는 키")
       },
-    "모두 막힘은 내용 없음(초점도 서지 않음 — 결정 189) · 빈 탭은 그리지 않음":
+    "모두 막힘은 내용 없음(포커스도 서지 않음 — 결정 189) · 빈 탭은 그리지 않음":
       async (t) => {
         await t.open()
         t.eq(
@@ -255,7 +255,7 @@ export default {
             }
           }),
           { inert: true, focused: false, controls: true },
-          "빈 칸 — 초점 없음 · aria-controls가 가리킬 곳은 있음"
+          "빈 칸 — 포커스 없음 · aria-controls가 가리킬 곳은 있음"
         )
         t.eq(await t.$("@empty-box").innerHTML(), "", "빈 탭")
       },
@@ -263,13 +263,13 @@ export default {
       await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()
       t.eq(await t.overflow(), 0, "넘침")
-      // 탭 줄은 넘김 칸(.kui-scroll — 스크롤에 매인 바램 움직임이 늘 걸려 t.still(":focus")은 끝나지 않음)이라 그 칸의 스크롤 값으로 본다
+      // 탭 줄은 넘김 칸(.kui-scroll — 스크롤에 매인 바램 모션이 늘 걸려 t.still(":focus")은 끝나지 않음)이라 그 칸의 스크롤 값으로 본다
       const scroller = '[data-testid="many"] .kui-scroll'
       await tabs(t, "many").nth(0).focus()
-      // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+      // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
       await t.settledScroll(scroller, { frames: 3 })
       await t.page.keyboard.press("End")
-      // 끝 탭으로 옮긴 초점이 건 가로 스크롤이 멈출 때까지(예전에는 0.4초 쉼)
+      // 끝 탭으로 옮긴 포커스가 건 가로 스크롤이 멈출 때까지(예전에는 0.4초 쉼)
       await t.settledScroll(scroller, { frames: 3 })
       const last = await tabs(t, "many").nth(11).boundingBox()
       const box = await t.rect("@many-box")
@@ -278,7 +278,7 @@ export default {
         `보임 ${last.x} ${box.right}`
       )
     },
-    "움직임 줄이기 — 표시가 미끄러지지 않음": Object.assign(
+    "동작 줄이기 — 표시가 미끄러지지 않음": Object.assign(
       async (t) => {
         await t.open()
         const d = await t.css(
@@ -292,7 +292,7 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "강제 색 — 고른 탭이 테두리로 갈림": Object.assign(
+    "강제 색상 — 고른 탭이 테두리로 갈림": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

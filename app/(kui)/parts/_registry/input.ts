@@ -15,7 +15,7 @@ export const INPUT: Part[] = [
     no: "13",
     slug: "form-frame",
     name: "FormFrame",
-    title: "폼 틀 · 그룹",
+    title: "폼 템플릿 · 그룹",
     group,
     layer: "유기체",
     load: () => import("../_demos/form-frame"),

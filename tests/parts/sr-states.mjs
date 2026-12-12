@@ -1,12 +1,12 @@
-// 낭독기 상태 · 이름(결정 174 B · E2) — NVDA 2차 기록에서 상태가 빠지거나 틀리게 들린 자리를 접근성 트리 · DOM으로 막는다.
-// 부품마다 시험 파일이 따로 있지만 한 원인 꼴(상태를 말로 알림)을 한곳에서 보이려고 모았다
+// 스크린 리더 상태 · 이름(결정 174 B · E2) — NVDA 2차 기록에서 상태가 빠지거나 틀리게 들린 자리를 접근성 트리 · DOM으로 막는다.
+// 컴포넌트마다 테스트 파일이 따로 있지만 한 원인 꼴(상태를 말로 알림)을 한곳에서 보이려고 모았다
 const snap = (t, sel) => t.page.locator(sel).first().ariaSnapshot()
 
 export default [
   {
     slug: "select",
     tests: {
-      "B1 오류인 고르기는 이름에 「입력 오류」 — 단추 역할이라 aria-invalid 대신(결정 174 B1)":
+      "B1 오류인 고르기는 이름에 「입력 오류」 — 버튼 역할이라 aria-invalid 대신(결정 174 B1)":
         async (t) => {
           await t.open()
           const a = await snap(t, '[data-invalid="true"] .kui-select-trigger')
@@ -34,12 +34,12 @@ export default [
   {
     slug: "save-toggle",
     tests: {
-      "B3 처리 중인 찜 단추는 「처리 중」을 말한다(결정 174 B3)": async (t) => {
+      "B3 처리 중인 찜 버튼은 「처리 중」을 말한다(결정 174 B3)": async (t) => {
         await t.open()
         const a = await snap(t, '[data-testid="pending"] button')
         t.ok(/처리 중/.test(a), `이름 ${a.slice(0, 80)}`)
         const off = await snap(t, '[data-testid="off"] button')
-        t.ok(!/처리 중/.test(off), `쉬는 단추 ${off.slice(0, 80)}`)
+        t.ok(!/처리 중/.test(off), `쉬는 버튼 ${off.slice(0, 80)}`)
       },
     },
   },
@@ -88,7 +88,7 @@ export default [
   {
     slug: "combo-box",
     tests: {
-      "B6 읽기 전용 콤보는 입력 칸 대신 글 — 콤보상자 역할 없음 · 이름표 뒤 「읽기 전용」 · 값 글(결정 182 B6)":
+      "B6 읽기 전용 콤보는 입력 칸 대신 글 — 콤보상자 역할 없음 · 라벨 뒤 「읽기 전용」 · 값 텍스트(결정 182 B6)":
         async (t) => {
           await t.open()
           for (const id of ["ro", "ro-bad"]) {
@@ -103,12 +103,12 @@ export default [
             t.eq(
               await root.locator(".kui-field-label .kui-sr-only").textContent(),
               id === "ro" ? "읽기 전용" : "읽기 전용 입력 오류",
-              `${id} 이름표 뒤 읽는 글(오류는 「입력 오류」도)`
+              `${id} 라벨 뒤 읽는 글(오류는 「입력 오류」도)`
             )
             t.eq(
               await root.locator(".kui-combo-value").innerText(),
               "가온물류 남동센터",
-              `${id} 값 글`
+              `${id} 값 텍스트`
             )
           }
         },
@@ -161,7 +161,7 @@ export default [
   {
     slug: "file-button",
     tests: {
-      "C1 실패한 파일의 다시 시도 단추는 파일 이름을 담는다(결정 174 C1)":
+      "C1 실패한 파일의 다시 시도 버튼은 파일 이름을 담는다(결정 174 C1)":
         async (t) => {
           await t.open()
           const names = await t.page
@@ -171,7 +171,7 @@ export default [
             )
           t.ok(
             names.includes("계획서.pdf 다시 시도"),
-            `단추 이름 ${JSON.stringify(names.filter((n) => /다시/.test(n)))}`
+            `버튼 이름 ${JSON.stringify(names.filter((n) => /다시/.test(n)))}`
           )
         },
     },
@@ -179,15 +179,14 @@ export default [
   {
     slug: "product-card",
     tests: {
-      "C2 머리말(eyebrow)이 링크 앞 감춘 글로도 읽힌다(결정 174 C2)": async (
-        t
-      ) => {
-        await t.open()
-        const said = await t.page
-          .locator(".kui-sr-only", { hasText: "포장재" })
-          .count()
-        t.ok(said > 0, "감춘 머리말 있음")
-      },
+      "C2 머리말(eyebrow)이 링크 앞 시각적으로 숨긴 텍스트로도 읽힌다(결정 174 C2)":
+        async (t) => {
+          await t.open()
+          const said = await t.page
+            .locator(".kui-sr-only", { hasText: "포장재" })
+            .count()
+          t.ok(said > 0, "감춘 머리말 있음")
+        },
     },
   },
   {
@@ -288,18 +287,21 @@ export default [
   {
     slug: "count-badge",
     tests: {
-      "C14 줄 안 배지는 개수를 감춘 글로 말한다(결정 174 C14)": async (t) => {
-        await t.open()
-        const said = await t.page
-          .locator('[data-testid="max-10"] .kui-sr-only')
-          .textContent()
-        t.eq(said, "10개", "개수 말")
-        t.eq(
-          await t.page.locator('[data-testid="h-filter"] .kui-sr-only').count(),
-          0,
-          "겹친 배지는 감싼 것의 이름이 말함"
-        )
-      },
+      "C14 줄 안 배지는 개수를 시각적으로 숨긴 텍스트로 말한다(결정 174 C14)":
+        async (t) => {
+          await t.open()
+          const said = await t.page
+            .locator('[data-testid="max-10"] .kui-sr-only')
+            .textContent()
+          t.eq(said, "10개", "개수 말")
+          t.eq(
+            await t.page
+              .locator('[data-testid="h-filter"] .kui-sr-only')
+              .count(),
+            0,
+            "겹친 배지는 감싼 것의 이름이 말함"
+          )
+        },
     },
   },
   {
@@ -335,7 +337,7 @@ export default [
   {
     slug: "list-panel",
     tests: {
-      "D3 목록 판 도구 줄 안 검색 칸은 같은 이름 구역을 또 만들지 않는다(결정 174 D3)":
+      "D3 목록 판 툴바 안 검색 칸은 같은 이름 구역을 또 만들지 않는다(결정 174 D3)":
         async (t) => {
           await t.open()
           const tools = t.page.locator(

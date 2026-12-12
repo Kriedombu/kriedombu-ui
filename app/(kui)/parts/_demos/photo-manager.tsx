@@ -21,7 +21,7 @@ const OFFLINE = {
   detail: "잠시 뒤 다시 시도해 주십시오.",
 }
 
-/** 견본의 서버 — 앱이 가진 목록 · 대표와 요청 수 */
+/** 데모의 서버 — 앱이 가진 목록 · 대표와 요청 수 */
 function Manager({
   id,
   initial,

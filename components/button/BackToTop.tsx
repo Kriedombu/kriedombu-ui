@@ -1,6 +1,6 @@
 "use client"
 
-// 맨 위로 — 원본 대런 웹 components/site/back-to-top.tsx를 옮겼다. 틀이 화면에 한 번 둔다
+// 맨 위로 — 원본 대런 웹 components/site/back-to-top.tsx를 옮겼다. 템플릿이 화면에 한 번 둔다
 // 한 화면 넘게 내렸을 때만 문서에 있고, 같은 세로 줄에 떠 있는 것(토스트 · 아래 막대) 위로 비키고, 창이 열린 동안 감춘다
 import { ArrowUp } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
@@ -12,7 +12,7 @@ import { useScopeAttrs } from "../core/scope.tsx"
 import { IconButton } from "./IconButton.tsx"
 
 export type BackToTopProps = DomProps & {
-  /** 눌렀을 때 초점이 갈 본문(tabIndex -1) */
+  /** 눌렀을 때 포커스가 갈 본문(tabIndex -1) */
   mainId?: string
   /** 아래 · 오른쪽 여백 */
   offset?: number
@@ -73,7 +73,7 @@ export function BackToTop({
       }
       update()
     }
-    // 사람이 스크롤을 넘겨받으면 그 자리에서 그만둔다(Enter · Space는 이 단추를 누르는 글쇠)
+    // 사람이 스크롤을 넘겨받으면 그 자리에서 그만둔다(Enter · Space는 이 버튼을 누르는 키)
     const takeOver = (e: Event) => {
       if (!going.current) return
       if (e instanceof KeyboardEvent && !SCROLL_KEYS.has(e.key)) return
@@ -152,7 +152,7 @@ export function BackToTop({
     }
   }, [shown, offset])
 
-  // 단추가 아래에서 차지하는 높이 — scroll-padding-bottom(base.css)이 Tab 초점을 단추 위에 둔다(SC 2.4.11)
+  // 버튼이 아래에서 차지하는 높이 — scroll-padding-bottom(base.css)이 Tab 포커스를 버튼 위에 둔다(SC 2.4.11)
   useEffect(() => {
     const el = ref.current
     if (!shown || !el) return

@@ -1,4 +1,4 @@
-// 115 EditableTable — 명세 30의 115 시험 줄 · 05 30-24 - 30-30 · UC-115
+// 115 EditableTable — 명세 30의 115 테스트 줄 · 05 30-24 - 30-30 · UC-115
 import { hydrated } from "../overlay-lib.mjs"
 
 const cell = (id, row, col) =>
@@ -15,7 +15,7 @@ export default [
   {
     slug: "editable-table",
     tests: {
-      "늘 입력 칸 · 크기 · 메시지 글 시작 = 칸 안 글 시작(세 밀도 · 05 30-27 · 명세 시험)":
+      "늘 입력 칸 · 크기 · 메시지 글 시작 = 칸 안 글 시작(세 밀도 · 05 30-27 · 명세 테스트)":
         async (t) => {
           for (const [d, h, fs] of [
             ["compact", 32, "14px"],
@@ -159,10 +159,10 @@ export default [
             "× 아이콘"
           )
         },
-      "주의 — 테두리 warning 옅은 글 + 바탕 옅은 칸 · 메시지가 생겨도 열 폭 그대로 · 다른 칸은 위 정렬(UC-115-06)":
+      "주의 — 테두리 warning 옅은 글 + 바탕 옅은 칸 · 메시지가 생겨도 열 너비 그대로 · 다른 칸은 위 정렬(UC-115-06)":
         async (t) => {
           await t.open({ theme: "web" })
-          // r3은 주의가 걸린 채 시작 — 5.00 → 3.00이면 메시지가 사라진다(합계 60 → 36은 같은 폭이라 열 폭은 메시지만 본다)
+          // r3은 주의가 걸린 채 시작 — 5.00 → 3.00이면 메시지가 사라진다(합계 60 → 36은 같은 너비이라 열 너비는 메시지만 본다)
           const p = cell("live", "r3", "단가")
           const msg =
             '[data-testid="live"] tr[data-row-id="r3"] .kui-etable-msg[data-tone="warning"]'
@@ -171,10 +171,10 @@ export default [
           const otherY = (await t.rect(cell("live", "r3", "품목"))).y
           await t.page.locator(p).fill("3.00")
           await t.page.locator(msg).waitFor({ state: "detached" })
-          t.eq((await t.rect(p)).w, w, "메시지가 없어도 열 폭 그대로")
+          t.eq((await t.rect(p)).w, w, "메시지가 없어도 열 너비 그대로")
           await t.page.locator(p).fill("5.00")
           await t.page.locator(msg).waitFor()
-          t.eq((await t.rect(p)).w, w, "메시지가 생겨도 열 폭 그대로")
+          t.eq((await t.rect(p)).w, w, "메시지가 생겨도 열 너비 그대로")
           t.eq(
             (await t.rect(cell("live", "r3", "품목"))).y,
             otherY,
@@ -302,7 +302,7 @@ export default [
         })
         t.eq(count(await log(t, "live"), "commit r7"), 0, "조합 중")
       },
-      "선택 칸 — 고르면 확정 · 줄 끝 단추와 마지막 칸 Enter가 onSubmitRow(05 30-25 · 30-29)":
+      "선택 칸 — 고르면 확정 · 줄 끝 버튼과 마지막 칸 Enter가 onSubmitRow(05 30-25 · 30-29)":
         async (t) => {
           await t.open()
           const trig =
@@ -323,7 +323,7 @@ export default [
             .locator('[data-testid="row"] tr[data-row-id="r3"]')
             .getByRole("button", { name: "Label roll 저장" })
             .click()
-          t.ok((await log(t, "row")).includes("submit r3"), "줄 끝 단추")
+          t.ok((await log(t, "row")).includes("submit r3"), "줄 끝 버튼")
           await t.page.locator(cell("row", "r2", "품목")).click()
           await t.page.keyboard.press("Enter")
           t.eq(

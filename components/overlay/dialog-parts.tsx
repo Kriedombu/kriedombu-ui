@@ -18,7 +18,7 @@ import { Alert, AlertActions } from "../notice/Alert.tsx"
 import { useOverlayMark } from "./use-overlay.ts"
 import { observeSize } from "../core/observe-size.ts"
 
-/** 거절 이유 — 본문 아래 65 danger. action은 「새로고침」 같은 단추 */
+/** 거절 이유 — 본문 아래 65 danger. action은 「새로고침」 같은 버튼 */
 export type DialogError = {
   title: ReactNode
   detail?: ReactNode
@@ -41,7 +41,7 @@ export function DialogAlert({ error }: { error: DialogError | null }) {
 
 /**
  * 창이 떠 있는 동안 — <html data-kui-overlay>와 창 요소.
- * 사라질 때 react-aria 알림 영역을 비운다: 닫힌 창의 단추를 가리키던 「진행 중」 알림(이름 없는 role=img)이 남지 않게(50 공통 나)
+ * 사라질 때 react-aria 알림 영역을 비운다: 닫힌 창의 버튼을 가리키던 「진행 중」 알림(이름 없는 role=img)이 남지 않게(50 공통 나)
  */
 export function DialogLife({
   onElement,
@@ -61,7 +61,7 @@ export function DialogLife({
   return <span ref={ref} hidden />
 }
 
-/** × — 28 정사각. 닫는 것은 창의 문맥(slot="close")이 한다 */
+/** × — 28 정사각. 닫는 것은 창의 컨텍스트(slot="close")가 한다 */
 export function DialogX({
   label,
   isDisabled,
@@ -82,7 +82,7 @@ export function DialogX({
   )
 }
 
-/** 여는 단추가 있으면 react-aria 트리거 문맥으로, 없으면 창만 */
+/** 여는 버튼이 있으면 react-aria 트리거 컨텍스트로, 없으면 창만 */
 export function OverlayTrigger({
   trigger,
   anchor,
@@ -110,7 +110,7 @@ export function OverlayTrigger({
 const FOCUSABLE =
   'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex="0"]:not([data-dialog-scroll])'
 
-/** 스크롤되는데 안에 초점 받을 것이 없으면 Tab이 닿게 — 글쇠로 읽을 수 있게 */
+/** 스크롤되는데 안에 포커스 받을 것이 없으면 Tab이 닿게 — 키로 읽을 수 있게 */
 export function DialogBody({
   className,
   children,
@@ -119,7 +119,7 @@ export function DialogBody({
 }: {
   className: string
   children: ReactNode
-  /** 서랍은 drawer-body — HeroUI의 끌어 닫기가 이 이름을 보고 본문을 뺀다 */
+  /** 드로어는 drawer-body — HeroUI의 끌어 닫기가 이 이름을 보고 본문을 뺀다 */
   slot?: "dialog-body" | "drawer-body"
   bodyRef?: RefObject<HTMLDivElement | null>
 }) {
@@ -148,7 +148,7 @@ export function DialogBody({
   )
 }
 
-/** 처리 중에는 잠긴 글 칸과 누름 — 모양은 그대로, 초점도 그대로(05 50-5 · 20-3) */
+/** 처리 중에는 잠긴 글 칸과 누름 — 모양은 그대로, 포커스도 그대로(05 50-5 · 20-3) */
 export function useFieldLock(
   ref: RefObject<HTMLElement | null>,
   isLocked: boolean
@@ -167,7 +167,7 @@ export function useFieldLock(
       e.stopPropagation()
     }
     const onKey = (e: KeyboardEvent) => {
-      // 옮겨 다니는 글쇠와 글 칸의 좌우만 둔다(수 칸의 위아래는 값을 바꾼다)
+      // 옮겨 다니는 키와 글 칸의 좌우만 둔다(수 칸의 위아래는 값을 바꾼다)
       const text = (e.target as Element).matches("input, textarea")
       const keys = ["Tab", "Escape", "Shift"]
       if (text) keys.push("ArrowLeft", "ArrowRight")

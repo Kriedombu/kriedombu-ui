@@ -1,7 +1,7 @@
 "use client"
 
-// 40 RowMenu — 줄 메뉴(⋯). 62 Menu를 감싼다 — 항목은 메뉴가 다 닫힌 뒤 onAction(id, 연 단추)으로(afterMenusClose · 대런 kit/confirm.tsx:135-143)
-// 원본: 대런 어드민 kit/data-table.tsx:346-402 · 견본 되살림-D.jsx:31-33 · 95 · 148 · 부품.css:400-403
+// 40 RowMenu — 행 메뉴(⋯). 62 Menu를 감싼다 — 항목은 메뉴가 다 닫힌 뒤 onAction(id, 연 버튼)으로(afterMenusClose · 대런 kit/confirm.tsx:135-143)
+// 원본: 대런 어드민 kit/data-table.tsx:346-402 · 데모 복원-D.jsx:31-33 · 95 · 148 · 컴포넌트.css:400-403
 import { Ellipsis } from "lucide-react"
 
 import { useReady } from "../behavior/use-ready.ts"
@@ -16,15 +16,15 @@ export type RowMenuItem = {
   /** 있으면 링크로 간다 */
   href?: string
   isDanger?: boolean
-  /** 꺼진 항목 — 까닭은 글에 적는다(화살표가 건너뛸 수 있다) */
+  /** 꺼진 항목 — 이유는 글에 적는다(화살표가 건너뛸 수 있다) */
   isDisabled?: boolean
 }
 
 export type RowMenuProps = DomProps & {
-  /** 항목 이름 — 단추와 메뉴의 이름은 「『{label}』 줄 메뉴」(05 명세끼리 어긋난 것) */
+  /** 항목 이름 — 버튼과 메뉴의 이름은 「『{label}』 행 메뉴」(05 명세끼리 어긋난 것) */
   label: string
   items: readonly RowMenuItem[]
-  /** opener는 ⋯ 단추 — 확인 창이 닫힌 뒤 초점을 돌려줄 자리 */
+  /** opener는 ⋯ 버튼 — 확인 창이 닫힌 뒤 포커스를 돌려줄 자리 */
   onAction?: (id: string, opener: HTMLElement | null) => void
   isDisabled?: boolean
   isOpen?: boolean
@@ -43,7 +43,7 @@ export function RowMenu({
   ...rest
 }: RowMenuProps) {
   const copy = useCopy()
-  // 붙기 전에는 누를 수 없다(05 30-7)
+  // 하이드레이션 전에는 누를 수 없다(05 30-7)
   const ready = useReady()
   const name = copy.rowMenu.label(label)
   return (

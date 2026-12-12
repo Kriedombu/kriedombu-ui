@@ -1,4 +1,4 @@
-// 크기 토큰의 원본 — 값은 S0에서 승인(research/s0/토큰.json)과 견본(토큰.css · 부품.css:104)에서. 여기만 고치고 `pnpm tokens:build`
+// 크기 토큰의 원본 — 값은 S0에서 승인(research/s0/토큰.json)과 데모(토큰.css · 컴포넌트.css:104)에서. 여기만 고치고 `pnpm tokens:build`
 // 역할: [촘촘, 보통, 넉넉](px)
 export const DENSITIES = ["compact", "regular", "roomy"]
 export const SIZE = {
@@ -54,10 +54,10 @@ export const RADIUS = {
   },
 }
 // 간격 단계 — 밀도와 상관없는 고정 단계. 값은 Radix Themes 3.2.1 `--space-1..9`(배율 100%) = S0에서 승인한 「간격」(research/s0/토큰.json)
-//   부품 CSS의 단계 안 숫자는 이 토큰으로 쓴다(05 「사람이 정한 것」 간격 토큰 2026-11-27). 단계 밖 값은 check:token-values 허용 목록(자리마다 견본 근거)
+//   컴포넌트 CSS의 단계 안 숫자는 이 토큰으로 쓴다(05 「사람이 정한 것」 간격 토큰 2026-11-27). 단계 밖 값은 check:token-values 허용 목록(자리마다 데모 근거)
 export const SPACE = [4, 8, 12, 16, 24, 32, 40, 48, 64]
-// 표시 단계(결정 161 · 빈틈 G5) — --kui-t(Radix 5 · 6 · 7 — 밀도별)보다 큰 글. 밀도와 상관없는 고정 값(G5-6)
-//   값은 Radix Themes 3.2.1 글 단계 n의 --font-size-n · --heading-line-height-n · --letter-spacing-n 그대로(G5-2 · G5-7 · G5-9):
+// 디스플레이 스케일(결정 161 · 누락 기능 G5) — --kui-t(Radix 5 · 6 · 7 — 밀도별)보다 큰 글. 밀도와 상관없는 고정 값(G5-6)
+//   값은 Radix Themes 3.2.1 타이포그래피 스케일 n의 --font-size-n · --heading-line-height-n · --letter-spacing-n 그대로(G5-2 · G5-7 · G5-9):
 //   단계 → [크기 px, 줄 높이 px, 자간 em]. 자간은 「크기 × em」을 px로 적는다(DTCG 2025.10 dimension은 px · rem뿐 — 크기가 고정이라 같은 값)
 //   7은 표시 머리(PageHead size="display")가 kui 칸 1024 아래에서 내려 쓰는 단계(G5-8). 쓰는 곳은 닫혀 있다(G5-1) — text.css .kui-display-*만 부르고
 //   앱은 부르지 않는다(린트 no-raw-font-size · kriedombu-ui check 「사」)
@@ -66,7 +66,7 @@ export const DISPLAY = {
   8: [35, 40, -0.01],
   9: [60, 60, -0.025],
 }
-// 밀도와 상관없는 것 — 층은 기초-나머지 2, 폭은 기초 9, 움직임은 명세의 값
+// 밀도와 상관없는 것 — 층은 기초-나머지 2, 너비는 기초 9, 모션은 명세의 값
 export const FIXED = {
   "z-sticky": [30, "number"],
   "z-header": [40, "number"],
@@ -76,7 +76,7 @@ export const FIXED = {
   "text-max": [688, "px"],
   "form-max": [448, "px"],
   "prose-max": [640, "px"],
-  // 틀(D10 ④)의 한 열 폭 — 70의 판정 값: 가운데 한 장 400(화면6 「최대 400」) · 폰 폭 칸 480(2A) · 폼 한 열 560(화면4 · 등록r) · 목록 옆 상세 칸 400(3A)
+  // 템플릿(D10 ④)의 한 열 너비 — 70의 판정 값: 가운데 한 장 400(화면6 「최대 400」) · 폰 너비 칸 480(2A) · 폼 한 열 560(화면4 · 등록r) · 목록 옆 상세 칸 400(3A)
   "focus-max": [400, "px"],
   "phone-max": [480, "px"],
   "column-max": [560, "px"],
@@ -85,15 +85,15 @@ export const FIXED = {
   "weight-strong": [600, "number"],
   "weight-control": [500, "number"],
 }
-// 움직임 — 값은 부품에 숫자로 박혀 있던 값 그대로(W2 D2 51 · 2026-11-30). 이름 짓는 법은 Carbon motion 토큰(duration fast-01 · fast-02 ·
-//   moderate-01 · moderate-02 · slow-01 · slow-02 / easing) — 값은 Carbon과 다르다(HeroUI · 견본 · 대런에서 온 값. 150 = Carbon moderate-01과 같음).
-//   반복 주기(도는 표시 · 뼈대 · 흐르는 막대)는 토큰이 아니라 부품 값(docs/권고-기록.md D2)
+// 모션 — 값은 컴포넌트에 숫자로 박혀 있던 값 그대로(W2 D2 51 · 2026-11-30). 이름 짓는 법은 Carbon motion 토큰(duration fast-01 · fast-02 ·
+//   moderate-01 · moderate-02 · slow-01 · slow-02 / easing) — 값은 Carbon과 다르다(HeroUI · 데모 · 대런에서 온 값. 150 = Carbon moderate-01과 같음).
+//   반복 주기(스피너 · 뼈대 · 흐르는 막대)는 토큰이 아니라 컴포넌트 값(docs/권고-기록.md D2)
 // 시간(ms) — DTCG duration
 export const MOTION = {
-  "fast-01": 100, // 단추 바탕 · 그림자(HeroUI button 100ms) · 툴팁 따라감
+  "fast-01": 100, // 버튼 바탕 · 그림자(HeroUI button 100ms) · 툴팁 따라감
   "fast-02": 120, // 링크 카드 올림 선(40:98 0.12초)
   "moderate-01": 150, // 펼침 높이 · 투명도 · 꺾쇠(HeroUI Accordion · Carbon moderate-01) · 막대 흐림 · 스위치
-  "moderate-02": 200, // 머리글 얇아짐 · 옆 메뉴 폭 · 붙은 막대 접기 · 레일 점
+  "moderate-02": 200, // 헤더 얇아짐 · 사이드 내비게이션 너비 · sticky 바 접기 · 레일 점
   "slow-01": 300, // 게이지 차오름(HeroUI meter 300ms) · 단계 게이지 · 갤러리 넘김
   "slow-02": 420, // 차트 들어옴(대런 svg.tsx 121-136)
 }
@@ -101,6 +101,6 @@ export const MOTION = {
 export const EASE = {
   out: [0, 0, 0.2, 1], // HeroUI --ease-out
   "out-quad": [0.25, 0.46, 0.45, 0.94], // HeroUI --ease-out-quad(펼침 높이)
-  "out-css": [0, 0, 0.58, 1], // CSS 낱말 ease-out과 같은 값(머리글 · 붙은 막대 · 갤러리)
+  "out-css": [0, 0, 0.58, 1], // CSS 낱말 ease-out과 같은 값(헤더 · sticky 바 · 갤러리)
   enter: [0.2, 0.8, 0.2, 1], // 차트 들어옴(대런)
 }

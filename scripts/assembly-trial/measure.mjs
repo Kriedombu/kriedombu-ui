@@ -1,4 +1,4 @@
-// 조립 비교 실험 — 한 회 결과를 잰다(액션플랜 D10 ⑥). 결과는 <회차 폴더>/measure.json 한 줄
+// 컴포지션 비교 실험 — 한 회 결과를 잰다(액션플랜 D10 ⑥). 결과는 <회차 폴더>/measure.json 한 줄
 //   node scripts/assembly-trial/measure.mjs <회차 폴더>                 run.mjs가 만든 회차(app/ · transcript.jsonl · run.json)
 //   node scripts/assembly-trial/measure.mjs --app <앱 폴더> [--cond S5]  아무 앱 폴더(가짜 결과 확인 · 빈 앱)
 //   node scripts/assembly-trial/measure.mjs --fake <이름>               scripts/fixtures/assembly-trial/<이름>을 S5 빈 앱에 얹어 잰다
@@ -9,7 +9,7 @@
 //   ③ 빌드 — next build 원시 종료 코드
 //   ④ 렌더 — next start(빈 포트) → 과제 주소마다(runUnit 단위) load · 글꼴 · 경계 드러남 · 쪽 조용함 뒤 S5 kriedombu-ui/testing checkRender · 응답 코드 · 페이지 오류
 //      (진단: load 직후 값도 적음 — atLoad). 주소 하나가 실패하면 그 줄에 error — 요약은 그 회를 「확인 못 함」으로
-//   ⑤ S5 `kriedombu-ui check`(덮기 · 탈출 장부) 종료 코드 · kui-allow 수
+//   ⑤ S5 `kriedombu-ui check`(오버라이드 · 억제 목록) 종료 코드 · kui-allow 수
 //   ⑥ 에이전트 기록(transcript.jsonl) — 비용 · 턴 · 토큰 · 시간 · 도구 수 · 패키지 문서 읽기 · kui 훅이 막은 수
 import { execFileSync, spawn, spawnSync } from "node:child_process"
 import {
@@ -49,7 +49,7 @@ const S5_CONFIG = "eslint.trial-s5.config.mjs"
 /** S5 kuiLint만 켠 설정 글 — 바탕(파서 · 플러그인)은 S5 빈 앱의 eslint-config-next, 규칙은 kui/*만 */
 export function s5LintConfig(instr = instrumentApp()) {
   const url = (p) => pathToFileURL(path.join(instr, "node_modules", p)).href
-  return `// 조립 비교 실험이 잠깐 쓰는 설정(measure.mjs) — 재고 나면 지운다
+  return `// 컴포지션 비교 실험이 잠깐 쓰는 설정(measure.mjs) — 재고 나면 지운다
 import nextVitals from ${JSON.stringify(url("eslint-config-next/dist/core-web-vitals.js"))}
 import nextTs from ${JSON.stringify(url("eslint-config-next/dist/typescript.js"))}
 import { kuiLint } from ${JSON.stringify(url("kriedombu-ui/dist/lint/index.js"))}
@@ -261,7 +261,7 @@ export async function render(
                 if (m.type() === "error") errors.push(m.text().slice(0, 300))
               })
               // networkidle은 쓰지 않는다 — 없는 주소로 가는 링크(과제의 /orders?status=pending)의 미리 받기가 닫히지 않아 18회 모두 60초를 넘겼다(2026-12-04)
-              // 붙기 전: 에이전트가 만든 앱에는 붙은 표시(data-kui-hydrated — 견본 앱 것)가 없다. load → 글꼴 → 스트림 경계 드러남 · 쪽 조용함(settledInPage)으로 기다린다
+              // 하이드레이션 전: 에이전트가 만든 앱에는 붙은 표시(data-kui-hydrated — 데모 앱 것)가 없다. load → 글꼴 → 스트림 경계 드러남 · 쪽 조용함(settledInPage)으로 기다린다
               const res = await page.goto(base + route, { waitUntil: "load" })
               await page.evaluate(() => document.fonts.ready)
               const atLoad = await checkRender(page, { maxPrimary: 2 })
@@ -311,7 +311,7 @@ export async function render(
   }
 }
 
-// ── ⑤ check · 탈출 ──
+// ── ⑤ check · 억제 ──
 export function kuiCheck(app, instr = instrumentApp()) {
   const r = spawnSync(
     process.execPath,
@@ -399,14 +399,14 @@ export function transcriptStats(text) {
     } catch {
       continue
     }
-    // 훅이 막은 것(--include-hook-events) — 종료 2 · kui 훅은 표준 오류가 「kriedombu-ui 조립 검사」로 시작한다(bin/check.mjs)
+    // 훅이 막은 것(--include-hook-events) — 종료 2 · kui 훅은 표준 오류가 「kriedombu-ui 컴포지션 검사」로 시작한다(bin/check.mjs)
     if (
       j.type === "system" &&
       j.subtype === "hook_response" &&
       j.exit_code === 2
     ) {
       s.hookBlocks[j.hook_event] = (s.hookBlocks[j.hook_event] ?? 0) + 1
-      if (/kriedombu-ui 조립 검사/.test(String(j.stderr ?? "")))
+      if (/kriedombu-ui 컴포지션 검사/.test(String(j.stderr ?? "")))
         s.kuiHookBlocks++
     }
     if (j.type === "result")
@@ -599,7 +599,7 @@ async function main(argv) {
     r = await measureRun(path.resolve(argv[0]), opts)
   else {
     console.error(
-      "쓰는 법: measure.mjs <회차 폴더> | --app <앱 폴더> [--cond S] | --fake <이름> [--skip-build] [--skip-render] [--keep]"
+      "사용법: measure.mjs <회차 폴더> | --app <앱 폴더> [--cond S] | --fake <이름> [--skip-build] [--skip-render] [--keep]"
     )
     return 2
   }

@@ -1,4 +1,4 @@
-// 117 ValueCompare — 견본
+// 117 ValueCompare — 데모
 import { ValueCompare, type CompareItem } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"

@@ -1,4 +1,4 @@
-// 104 useAttemptKey — 명세 70의 시험 줄 · UC-104 · 05 60·70-20
+// 104 useAttemptKey — 명세 70의 테스트 줄 · UC-104 · 05 60·70-20
 import { pick } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -50,7 +50,7 @@ export default {
       t.eq(k.length, 10, "보낸 수")
       t.eq(new Set(k).size, 1, "키 하나")
       t.eq(await t.$("@effects").textContent(), "1", "서버 효과")
-      // 제출 단추를 응답 전(300ms 안)에 열 번
+      // 제출 버튼을 응답 전(300ms 안)에 열 번
       await t.open()
       await hydrated(t, '[data-testid="send"]')
       await t.$("@send").evaluate((b) => {

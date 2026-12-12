@@ -1,9 +1,9 @@
 "use client"
 
-// 120 앞뒤 항목 이동(명세 60의 120 · 05 60·70-11) — 이전 · 몇 번째 · 다음(7A). 단추는 테두리 Button, 화살표는 그림 속 빈자리만큼 당긴다(B)
-// prevHref · nextHref 가운데 하나라도 주면 링크 꼴 — 없는(null) 쪽은 자리만 남기고 감춘다. 아니면 onChange 단추 꼴 — 끝에서 그 단추가 꺼지고
-// 초점이 사라지지 않게 가운데 글(tabIndex -1)로 옮긴다. 전체 0이면 그리지 않고, 값은 1-전체로 자른다
-// 원본: 대런에 같은 것 없음 · 견본 견본.jsx:57 · 180 · 부품.css:149 · 162 · 비교10.jsx · 비교10.css B
+// 120 앞뒤 항목 이동(명세 60의 120 · 05 60·70-11) — 이전 · 몇 번째 · 다음(7A). 버튼은 테두리 Button, 화살표는 그림 속 빈자리만큼 당긴다(B)
+// prevHref · nextHref 가운데 하나라도 주면 링크 꼴 — 없는(null) 쪽은 자리만 남기고 감춘다. 아니면 onChange 버튼 꼴 — 끝에서 그 버튼이 꺼지고
+// 포커스가 사라지지 않게 가운데 글(tabIndex -1)로 옮긴다. 전체 0이면 그리지 않고, 값은 1-전체로 자른다
+// 원본: 대런에 같은 것 없음 · 데모 데모.jsx:57 · 180 · 컴포넌트.css:149 · 162 · 비교10.jsx · 비교10.css B
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
@@ -42,7 +42,7 @@ export function PrevNext({
   const total = Math.max(0, whole(rawTotal))
   const clamp = (n: number) => Math.min(Math.max(1, whole(n)), total)
   const now = clamp(value ?? own)
-  // 같은 틀에서 두 번 눌러도 끝을 넘지 않게 — 그린 값이 아니라 마지막으로 보낸 값으로 센다
+  // 같은 템플릿에서 두 번 눌러도 끝을 넘지 않게 — 그린 값이 아니라 마지막으로 보낸 값으로 센다
   const sent = useRef(now)
   useEffect(() => {
     sent.current = now
@@ -55,7 +55,7 @@ export function PrevNext({
     sent.current = next
     if (value === undefined) setOwn(next)
     onChange?.(next)
-    // 끝에 닿아 누른 단추가 꺼지면 초점이 body로 빠진다 — 가운데 글로
+    // 끝에 닿아 누른 버튼이 꺼지면 포커스가 body로 빠진다 — 가운데 글로
     if (next === 1 || next === total)
       requestAnimationFrame(() => {
         const a = document.activeElement

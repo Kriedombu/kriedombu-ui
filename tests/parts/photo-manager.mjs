@@ -1,4 +1,4 @@
-// 92 PhotoManager — 명세 40의 시험 줄 · 유즈케이스 UC-92 · 05 40-22 · 23 · 24
+// 92 PhotoManager — 명세 40의 테스트 줄 · 유즈케이스 UC-92 · 05 40-22 · 23 · 24
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -73,7 +73,7 @@ export default {
           "이미지가 없습니다. 거래처 화면에는 분류 아이콘이 보입니다.",
           "빈 글(앱)"
         )
-        // 늦은 응답(3초) — 올리는 중 모양을 시각에 매이지 않고 본다
+        // 늦은 응답(3초) — 업로드 중 모양을 시각에 매이지 않고 본다
         await t.$("@pm0-slow").click()
         await add(t, "pm0", [png()])
         const row = t.$(q("pm0", '[data-photo-pending="uploading"]'))
@@ -246,7 +246,7 @@ export default {
             document.activeElement?.getAttribute("aria-label") ===
             "이미지 1 변경"
         )
-        t.eq(await focused(t), "이미지 1 변경", "초점은 그 변경 단추")
+        t.eq(await focused(t), "이미지 1 변경", "포커스는 그 변경 버튼")
       },
     "UC-92-04 대표 지정 — 순서 그대로 · 배지만 셋째로": async (t) => {
       await t.open()
@@ -283,7 +283,7 @@ export default {
       )
       t.eq(await out(t, "pm", "arrange"), "1", "요청 1")
     },
-    "UC-92-06 둘째의 위로 → Enter — 첫째로 · 초점은 같은 사진의 아래로 · 상태 글":
+    "UC-92-06 둘째의 위로 → Enter — 첫째로 · 포커스는 같은 사진의 아래로 · 상태 글":
       async (t) => {
         await t.open()
         const before = await keys(t, "pm")
@@ -309,7 +309,7 @@ export default {
             "이미지 2 아래로"
         )
       },
-    "UC-92-07 삭제 뒤 초점 — 다음 줄의 삭제 · 그냥 닫으면 연 삭제 · 마지막 한 장은 올리기":
+    "UC-92-07 삭제 뒤 포커스 — 다음 줄의 삭제 · 그냥 닫으면 연 삭제 · 마지막 한 장은 올리기":
       async (t) => {
         await t.open()
         await btn(t, "pm", 2, "삭제").click()
@@ -321,7 +321,7 @@ export default {
             .filter({ hasText: "닫기" })
             .count(),
           1,
-          "닫기 단추"
+          "닫기 버튼"
         )
         await t.page.keyboard.press("Escape")
         t.eq(await dlg.isVisible(), true, "Esc로 닫히지 않음")
@@ -356,7 +356,7 @@ export default {
       },
     "UC-92-08 대표를 삭제 — 확인 창에 한 줄 · 남은 첫 장이 대표 · 연 창 · 실패 줄 · 알림 axe":
       async (t) => {
-        /** 움직임이 끝난 뒤 */
+        /** 모션이 끝난 뒤 */
         const still = () =>
           t.page.waitForFunction(
             () =>
@@ -386,7 +386,7 @@ export default {
           await add(t, "pm", [heic])
           await t.$(q("pm", '[data-photo-pending="failed"]')).waitFor()
           await still()
-          // 문서 끝의 react-aria 알림 자리(role="log" 안 빈 img)는 이 부품 것이 아니라 구역만 본다
+          // 문서 끝의 react-aria 알림 자리(role="log" 안 빈 img)는 이 컴포넌트 것이 아니라 구역만 본다
           t.eq(
             await axe(t.page, '[data-testid="pm"]'),
             "",
@@ -394,7 +394,7 @@ export default {
           )
         }
       },
-    "UC-92-09 충돌 — 구역 알림 + 새로고침 · 목록은 새로 받은 것 · 끝나면 초점은 제목":
+    "UC-92-09 충돌 — 구역 알림 + 새로고침 · 목록은 새로 받은 것 · 끝나면 포커스는 제목":
       async (t) => {
         await t.open()
         const before = await keys(t, "pm")
@@ -416,7 +416,7 @@ export default {
           document.activeElement?.classList.contains("kui-panel-title")
         )
       },
-    "UC-92-10 끊김 — 이미 붙은 줄을 걷고 「… 이미 저장되었습니다」 · 저장 안 된 것은 다시 업로드":
+    "UC-92-10 끊김 — 이미 붙은 줄을 제거하고 「… 이미 저장되었습니다」 · 저장 안 된 것은 다시 업로드":
       async (t) => {
         await t.open()
         await t.$("@pm2-unsure-landed").click()
@@ -475,7 +475,7 @@ export default {
       await offline(false)
       await row.locator('[data-action="retry"]').waitFor({ timeout: WAIT_MS })
     },
-    "UC-92-12 이름 — 단추에 순번 · 사진 글 · 상태 글은 한 곳": async (t) => {
+    "UC-92-12 이름 — 버튼에 순번 · 사진 글 · 상태 글은 한 곳": async (t) => {
       await t.open()
       t.eq(await btn(t, "pm", 3, "위로").count(), 1, "「이미지 3 위로」")
       t.eq(
@@ -501,7 +501,7 @@ export default {
         "구역 이름"
       )
     },
-    "UC-92-13 상태 글이 떠도 목록 y 같음(1280 · 부모 480 이하) · 단추 x 같음 · 깨진 사진은 깨진 그림 24":
+    "UC-92-13 상태 글이 떠도 목록 y 같음(1280 · 부모 480 이하) · 버튼 x 같음 · 깨진 사진은 깨진 그림 24":
       async (t) => {
         for (const w of [1280, 400]) {
           await t.page.setViewportSize({ width: w, height: 900 })
@@ -535,9 +535,9 @@ export default {
         )
         const b = await broken.boundingBox()
         t.eq([b.width, b.height], [24, 24], "24")
-        t.eq(await btn(t, "pm", 3, "위로").isEnabled(), true, "단추는 눌림")
+        t.eq(await btn(t, "pm", 3, "위로").isEnabled(), true, "버튼은 눌림")
       },
-    "UC-92-14 · 05 40-24 올리는 중 떠나면 브라우저 경고": async (t) => {
+    "UC-92-14 · 05 40-24 업로드 중 떠나면 브라우저 경고": async (t) => {
       await t.open()
       await t.$("@pm0-slow").click()
       await add(t, "pm0", [png()])
@@ -552,7 +552,7 @@ export default {
       await t.page.reload()
       t.eq(seen, ["beforeunload"], "경고")
     },
-    "UC-92-14 움직임 줄이기 — 도는 그림이 멈춰 보임": Object.assign(
+    "UC-92-14 동작 줄이기 — 도는 그림이 멈춰 보임": Object.assign(
       async (t) => {
         await t.open()
         await t.$("@pm0-slow").click()
@@ -602,7 +602,7 @@ export default {
         "줄 대신 알림"
       )
     },
-    "크기 — 사진 칸 64 · 줄 위아래 12 · 줄 단추 c-h · 좌우 c-px-sm · 글 --c-fs · 아이콘 글 크기 · 아이콘↔글 4 · 단추 사이 8 · 빈자리 같은 폭 · 대표 배지 알약 accent-soft 600(W2 판정 6)":
+    "크기 — 사진 칸 64 · 줄 위아래 12 · 줄 버튼 c-h · 좌우 c-px-sm · 글 --c-fs · 아이콘 글 크기 · 아이콘↔글 4 · 버튼 사이 8 · 빈자리 같은 너비 · 대표 배지 필 accent-soft 600(W2 판정 6)":
       async (t) => {
         for (const d of ["compact", "regular", "roomy"]) {
           await t.open({ density: d })
@@ -621,7 +621,7 @@ export default {
           t.eq(
             `${(await t.rect(b)).h}px`,
             await v("--kui-c-h"),
-            `${d} 단추 높이`
+            `${d} 버튼 높이`
           )
           t.eq(
             await t.css(b, "padding-left"),
@@ -634,7 +634,7 @@ export default {
             await v("--kui-c-lh"),
             `${d} 줄 높이`
           )
-          // 아이콘 = 글 크기 · 아이콘 그림 끝 → 글 4 · 단추 사이 8
+          // 아이콘 = 글 크기 · 아이콘 그림 끝 → 글 4 · 버튼 사이 8
           const [ic, lab, next] = await t.$(b).evaluate((el) => {
             const r = (x) => x.getBoundingClientRect().toJSON()
             const range = document.createRange()
@@ -649,7 +649,7 @@ export default {
           t.eq([ic.width, ic.height], [fs, fs], `${d} 아이콘 크기`)
           t.near(lab.left - ic.right, 4, 0.5, `${d} 아이콘↔글`)
           const br = await t.rect(b)
-          t.near(next.left - br.right, 8, 0.5, `${d} 단추 사이`)
+          t.near(next.left - br.right, 8, 0.5, `${d} 버튼 사이`)
           const row = await t
             .$(q("pm", '[data-photo-key="mb"]'))
             .evaluate((el) => [
@@ -665,7 +665,7 @@ export default {
           const up = await t.rect(
             q("pm", '[data-photo-key="mb"] [data-action="up"]')
           )
-          t.eq(gap.w, up.w, `${d} 빈자리 폭`)
+          t.eq(gap.w, up.w, `${d} 빈자리 너비`)
           const cover = q("pm", '[data-slot="photo-cover"]')
           t.eq(
             await t.css(cover, "background-color"),
@@ -683,7 +683,7 @@ export default {
               await t.css(cover, "font-weight"),
             ],
             ["9999px", "600"],
-            "배지 알약 · 600"
+            "배지 필 · 600"
           )
           t.eq(
             await t.css(

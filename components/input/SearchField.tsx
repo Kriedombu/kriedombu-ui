@@ -16,7 +16,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type SearchFieldProps = DomProps & {
   layout?: "leading" | "inside"
-  /** 검색 구역과 칸의 접근 이름(보이지 않음) */
+  /** 검색 구역과 칸의 접근 가능한 이름(보이지 않음) */
   label: string
   /** 걸린 검색어 */
   value?: string
@@ -27,7 +27,7 @@ export type SearchFieldProps = DomProps & {
   /** 고른 종류(id) — 없으면 안에서 들고 첫 보기로 시작 */
   field?: string
   onFieldChange?: (field: string) => void
-  /** 적는 대로(0.3초) — false면 Enter · 단추로만(삭제는 바로) */
+  /** 적는 대로(0.3초) — false면 Enter · 버튼으로만(삭제는 바로) */
   isInstant?: boolean
   placeholder?: string
   /** 개수 글 — aria-live 자리에 */
@@ -46,7 +46,7 @@ export type SearchKind = { id: string; label: string }
 /** 자바스크립트 없이 GET으로 갈 때 종류가 실리는 이름(첫 보기면 싣지 않음 — 대런 웹 fieldName) */
 const FIELD_NAME = "field"
 
-/** 기다림 없이 Enter · 단추로만 알릴 때 — setTimeout이 셀 수 있는 가장 긴 시간 */
+/** 기다림 없이 Enter · 버튼으로만 알릴 때 — setTimeout이 셀 수 있는 가장 긴 시간 */
 const NEVER = 2 ** 31 - 1
 
 export function SearchField({
@@ -109,12 +109,12 @@ export function SearchField({
     if (next === kind) return
     setOwn(next)
     onFieldChange?.(next)
-    // 단추로만(isInstant=false)이면 종류만 — 다음 Enter · 단추가 새 종류로 알린다
+    // 버튼으로만(isInstant=false)이면 종류만 — 다음 Enter · 버튼이 새 종류로 알린다
     if (!onSearch || !isInstant) return
     if (text.trim() === "" && told.current === "") cancel("")
     else changeField(next)
   }
-  // 상자의 고리는 글 칸에 초점이 있을 때 하나 — 종류 · 돋보기는 제 고리(안쪽 -2)
+  // 상자의 고리는 글 칸에 포커스가 있을 때 하나 — 종류 · 돋보기는 제 고리(안쪽 -2)
   const [inner, setInner] = useState(false)
   const go = (
     <button

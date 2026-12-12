@@ -1,8 +1,8 @@
-// 열린 판 · 창의 axe(WCAG 2.2 AA) — 공통 시험(check-common)은 닫힌 채로만 잰다
+// 열린 판 · 창의 axe(WCAG 2.2 AA) — 공통 테스트(check-common)는 닫힌 채로만 잰다
 import { axeViolations } from "./axe.mjs"
 import { setLook } from "./lib.mjs"
 
-/** 네 테마에서 열어 보고(openIt) axe 0인지. except는 라이브러리 탓에 거르는 규칙 — 쓰는 쪽에 까닭을 적는다 */
+/** 네 테마에서 열어 보고(openIt) axe 0인지. except는 라이브러리 탓에 거르는 규칙 — 쓰는 쪽에 이유를 적는다 */
 export const openAxe =
   (openIt, except = []) =>
   async (t) => {

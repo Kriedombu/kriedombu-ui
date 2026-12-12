@@ -1,11 +1,11 @@
-// 3 IconButton — 명세 10의 시험 줄 · UC-3
+// 3 IconButton — 명세 10의 테스트 줄 · UC-3
 import { WAIT_MS } from "../lib.mjs"
 const tip = (t) => t.page.locator('[data-slot="tooltip"]')
 
 export default {
   slug: "icon-button",
   tests: {
-    "밀도마다 정사각(폭 = 높이) · 그림 16 · 작은 크기 28 이상": async (t) => {
+    "밀도마다 정사각(너비 = 높이) · 그림 16 · 작은 크기 28 이상": async (t) => {
       for (const [d, h, sm] of [
         ["compact", 32, 28],
         ["regular", 40, 32],
@@ -58,10 +58,10 @@ export default {
           )
         }
     },
-    "마우스 — 200 앞에는 없고 뒤에 풍선이 이름을 보임 · 자리를 가리지 않음":
+    "마우스 — 200 앞에는 없고 뒤에 툴팁이 이름을 보임 · 자리를 가리지 않음":
       async (t) => {
         await t.open()
-        // 나타난 때를 화면 안에서 잰다(시험 도구의 늦음을 빼고)
+        // 나타난 때를 화면 안에서 잰다(테스트 도구의 늦음을 빼고)
         await t.page.evaluate(() => {
           document.addEventListener(
             "pointerover",
@@ -78,7 +78,7 @@ export default {
         })
         await t.$("@outline").hover()
         await tip(t).waitFor()
-        t.eq((await tip(t).innerText()).trim(), "수정", "풍선 글")
+        t.eq((await tip(t).innerText()).trim(), "수정", "툴팁 글")
         const ms = await t.page.evaluate(() => window.__t1 - window.__t0)
         t.ok(ms >= 195, `기다림 ${ms}`)
         await t.still('[data-slot="tooltip"]')
@@ -89,7 +89,7 @@ export default {
             r.y >= b.bottom - 0.5 ||
             r.right <= b.x + 0.5 ||
             r.x >= b.right - 0.5,
-          "풍선이 단추를 가림"
+          "툴팁이 버튼을 가림"
         )
       },
     "누르면 한 번 · 올림과 누름에서 크기 그대로": async (t) => {
@@ -103,26 +103,26 @@ export default {
       await t.page.mouse.up()
       t.eq(await t.$("@count").textContent(), "1", "누른 수")
     },
-    "키보드 — Tab에 풍선 · Esc에 풍선만 닫힘 · Enter와 Space 한 번씩": async (
+    "키보드 — Tab에 툴팁 · Esc에 툴팁만 닫힘 · Enter와 Space 한 번씩": async (
       t
     ) => {
       await t.open()
       await t.$("@ghost").focus()
       await t.page.keyboard.press("Shift+Tab")
       await t.page.keyboard.press("Shift+Tab")
-      t.eq(await t.focused(), "outline", "초점")
+      t.eq(await t.focused(), "outline", "포커스")
       await tip(t).waitFor()
       t.eq(await t.css("@outline", "outline-width"), "2px", "고리")
       t.eq(await t.css("@outline", "outline-offset"), "2px", "띄움")
       await t.page.keyboard.press("Escape")
       await tip(t).waitFor({ state: "detached" })
-      t.eq(await t.focused(), "outline", "초점 그대로")
+      t.eq(await t.focused(), "outline", "포커스 그대로")
       await t.page.keyboard.press("Enter")
       await t.page.keyboard.press("Space")
       await t.wait(50)
       t.eq(await t.$("@count").textContent(), "2", "실행")
     },
-    "역할 button · 이름은 label · 그림은 읽히지 않음 · 풍선으로 또 읽지 않음":
+    "역할 button · 이름은 label · 그림은 읽히지 않음 · 툴팁으로 또 읽지 않음":
       async (t) => {
         await t.open()
         t.eq((await t.aria("@outline")).trim(), '- button "수정"', "나무")
@@ -141,9 +141,9 @@ export default {
           "설명"
         )
       },
-    "처리 중 — 다시 눌러도 한 번 · 이름에 처리 중 · 크기와 흐림 그대로 · 도는 표시 16":
+    "처리 중 — 다시 눌러도 한 번 · 이름에 처리 중 · 크기와 흐림 그대로 · 스피너 16":
       async (t) => {
-        // 견본의 처리 흉내 1.5초(setTimeout) — 쥔 시계로(실제 1.9초 뒤에 「끝난 이름」을 읽으면 부하에서 타이머가 늦어 아직 처리 중이었다)
+        // 데모의 처리 흉내 1.5초(setTimeout) — 쥔 시계로(실제 1.9초 뒤에 「끝난 이름」을 읽으면 부하에서 타이머가 늦어 아직 처리 중이었다)
         await t.openHeld()
         const a = await t.rect("@pend")
         await t.$("@pend").click()
@@ -158,7 +158,7 @@ export default {
         t.ok(!/Loading/.test(await t.aria("@pend")), "Loading")
         const dot = await t.rect('[data-testid="pend"] .kui-busy-dot')
         const box = await t.rect("@pend")
-        t.eq([dot.w, dot.h], [16, 16], "도는 표시")
+        t.eq([dot.w, dot.h], [16, 16], "스피너")
         t.near(dot.x + 8, box.x + box.w / 2, 0.6, "가운데")
         t.eq(
           await t.css('[data-testid="pend"] .kui-button-icon', "opacity"),
@@ -172,16 +172,18 @@ export default {
           .catch(() => {})
         t.eq((await t.aria("@pend")).trim(), '- button "삭제"', "끝난 이름")
       },
-    "비활성 — 풍선 없음 · 실행 0 · 0.5": async (t) => {
+    "비활성 — 툴팁 없음 · 실행 0 · 0.5": async (t) => {
       await t.open()
       await t.$("@disabled").hover({ force: true })
       await t.wait(500)
-      t.eq(await tip(t).count(), 0, "풍선")
+      t.eq(await tip(t).count(), 0, "툴팁")
       await t.$("@disabled").click({ force: true })
       t.eq(await t.$("@count").textContent(), "0", "실행")
       t.eq(await t.css("@disabled", "opacity"), "0.5", "흐림")
     },
-    "tooltip={false} — 올려도 초점이 와도 풍선 0 · 이름 그대로": async (t) => {
+    "tooltip={false} — 올려도 포커스가 와도 툴팁 0 · 이름 그대로": async (
+      t
+    ) => {
       await t.open()
       await t.$("@no-tip").hover()
       await t.wait(400)
@@ -190,13 +192,13 @@ export default {
       await t.$("@no-tip").focus()
       await t.page.keyboard.press("Tab")
       await t.page.keyboard.press("Shift+Tab")
-      t.eq(await t.focused(), "no-tip", "초점")
+      t.eq(await t.focused(), "no-tip", "포커스")
       await t.page.mouse.move(0, 0)
       await t.wait(400)
-      t.eq(await tip(t).count(), 0, "초점의 풍선")
+      t.eq(await tip(t).count(), 0, "포커스의 툴팁")
       t.ok(/더보기/.test(await t.aria("@no-tip")), "이름")
     },
-    "긴 이름 — 360 · 320 오른쪽 끝에서 단추 크기 그대로 · 넘침 0": async (
+    "긴 이름 — 360 · 320 오른쪽 끝에서 버튼 크기 그대로 · 넘침 0": async (
       t
     ) => {
       for (const w of [360, 320]) {
@@ -210,17 +212,17 @@ export default {
         t.eq([b.w, b.h], [a.w, a.h], `${w} 크기`)
         t.eq(await t.overflow(), 0, `${w} 넘침`)
         const r = await t.rect('[data-slot="tooltip"]')
-        t.ok(r.x >= -0.5 && r.right <= w + 0.5, `${w} 풍선이 화면 밖`)
+        t.ok(r.x >= -0.5 && r.right <= w + 0.5, `${w} 툴팁이 화면 밖`)
       }
     },
-    "구역에서 연 풍선은 구역의 밀도": async (t) => {
+    "구역에서 연 툴팁은 구역의 밀도": async (t) => {
       await t.open({ density: "roomy" })
       await t.$("@outline").hover()
       await tip(t).waitFor()
       t.eq(await tip(t).getAttribute("data-density"), "roomy", "밀도")
       t.eq(await t.css('[data-slot="tooltip"]', "font-size"), "14px", "글")
     },
-    "움직임 줄이기 — 풍선이 움직임 없이": Object.assign(
+    "동작 줄이기 — 툴팁이 모션 없이": Object.assign(
       async (t) => {
         await t.open()
         await t.$("@outline").hover()
@@ -230,11 +232,11 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "강제 색 — 테두리가 보임": Object.assign(
+    "강제 색상 — 테두리가 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()
-        t.eq(await t.css("@ghost", "border-top-width"), "1px", "폭")
+        t.eq(await t.css("@ghost", "border-top-width"), "1px", "너비")
         t.ok(
           (await t.css("@ghost", "border-top-color")) !==
             (await t.css("@ghost", "background-color")),

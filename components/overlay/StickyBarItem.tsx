@@ -1,6 +1,6 @@
 "use client"
 
-// 60 막대 목록의 한 줄 — 되살림-A 60r. 이름은 한 줄 말줄임(잘렸을 때만 풍선 — 05 30-1)
+// 60 막대 목록의 한 줄 — 복원-A 60r. 이름은 한 줄 말줄임(잘렸을 때만 툴팁 — 05 30-1)
 import { Minus, Plus } from "lucide-react"
 import { createContext, useContext, useRef, type ReactNode } from "react"
 
@@ -13,7 +13,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
 import { Tooltip } from "./Tooltip.tsx"
 
-/** 제거하기 전 — 막대가 다음 초점을 기억한다. 두 번 누름이면 false */
+/** 제거하기 전 — 막대가 다음 포커스를 기억한다. 두 번 누름이면 false */
 export const WillRemove = createContext<(li: HTMLElement | null) => boolean>(
   () => true
 )
@@ -22,7 +22,7 @@ export type StickyBarItemProps = DomProps & {
   name: string
   /** 이름을 누르면 가는 곳 */
   href?: string
-  /** 재고 적음 같은 흐린 글 */
+  /** 재고 적음 같은 보조 텍스트 */
   note?: ReactNode
   /** 금액 */
   amount?: ReactNode
@@ -30,7 +30,7 @@ export type StickyBarItemProps = DomProps & {
   quantity?: ReactNode
   onLess?: () => void
   onMore?: () => void
-  /** 더 줄일 수 없는 까닭 — 있으면 눌러도 나가지 않고 이름에 붙는다 */
+  /** 더 줄일 수 없는 이유 — 있으면 눌러도 나가지 않고 이름에 붙는다 */
   lessLock?: string
   moreLock?: string
   onRemove?: () => void
@@ -68,7 +68,7 @@ function ItemName({ name, href }: { name: string; href?: string }) {
   )
 }
 
-/** −/+ — 막힌 것도 초점을 받아 까닭이 읽힌다 */
+/** −/+ — 막힌 것도 포커스를 받아 이유가 읽힌다 */
 function Nudge({
   slot,
   label,

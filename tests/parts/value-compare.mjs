@@ -1,4 +1,4 @@
-// 117 ValueCompare — 명세 30의 117 시험 줄 · 05 30-14 · 30-30 · 30-31 · UC-117
+// 117 ValueCompare — 명세 30의 117 테스트 줄 · 05 30-14 · 30-30 · 30-31 · UC-117
 const css = (t, s, p) =>
   t.page
     .locator(s)
@@ -193,7 +193,7 @@ export default [
             "빈 글"
           )
         },
-      "비교 열 폭 — 같음만과 다름만이 같음 · 60자 줄바꿈 · 50줄(UC-117-06)":
+      "비교 열 너비 — 같음만과 다름만이 같음 · 60자 줄바꿈 · 50줄(UC-117-06)":
         async (t) => {
           await t.open()
           const a = (
@@ -202,8 +202,8 @@ export default [
           const b = (
             await t.rect('[data-testid="diff-only"] thead th:last-child')
           ).w
-          t.eq(a, b, "비교 열 폭")
-          // 가장 긴 배지(한쪽에 없음)가 들어갈 폭을 늘 잡아 둔다
+          t.eq(a, b, "비교 열 너비")
+          // 가장 긴 배지(한쪽에 없음)가 들어갈 너비를 늘 잡아 둔다
           const longest = (
             await t.rect(`${row("conflict", 2)} [data-slot="status-badge"]`)
           ).w
@@ -222,7 +222,7 @@ export default [
             )
           t.ok(cell > 2, "줄바꿈")
         },
-      "360 — 표 안에서 넘김 + 바램 · 틀이 Tab을 받음 · 1280은 Tab 멈춤 없음(UC-117-07 · 08)":
+      "360 — 표 안에서 넘김 + 바램 · 템플릿이 Tab을 받음 · 1280은 Tab 멈춤 없음(UC-117-07 · 08)":
         async (t) => {
           await t.open()
           const s = '[data-testid="narrow"] [data-slot="scroll-shadow"]'
@@ -257,7 +257,7 @@ export default [
         t.eq(
           await css(t, '[data-testid="narrow"]', "overflowX"),
           "visible",
-          "뿌리"
+          "루트"
         )
         t.eq(
           await css(

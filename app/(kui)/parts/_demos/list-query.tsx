@@ -59,7 +59,7 @@ const match = (r: Row, q: string, field?: string) =>
       ? r.name.includes(q)
       : r.name.includes(q) || r.id.includes(q)
 
-/** 순수 함수의 값(UC-101-04 · 05 · 11) — 시험이 읽는다 */
+/** 순수 함수의 값(UC-101-04 · 05 · 11) — 테스트가 읽는다 */
 const PURE: [string, string][] = [
   ["href-empty", hrefWith("/l", { page: "3", status: "wait" }, { q: "" })],
   [
@@ -124,7 +124,7 @@ const PURE: [string, string][] = [
 
 function List() {
   const [log, setLog] = useState<string[]>([])
-  /** 필터 · 정렬의 기록 — 견본은 ?history=push로 어드민 꼴을 본다(앱이 훅에 고른 기록을 준다) */
+  /** 필터 · 정렬의 기록 — 데모는 ?history=push로 어드민 꼴을 본다(앱이 훅에 고른 기록을 준다) */
   const { params } = useListQuery()
   const history = params.get("history") === "push" ? "push" : "replace"
   const query = useListQuery({ sortDefault: "new", history })

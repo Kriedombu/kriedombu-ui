@@ -1,4 +1,4 @@
-// 매출r — 매출 칸(새 부품이 아니라 48 Panel + 큰 값 + 44 DetailList lined로 앱이 짠다 · 05 40-11 · 30-36)
+// 매출r — 매출 칸(새 컴포넌트가 아니라 48 Panel + 큰 값 + 44 DetailList lined로 앱이 짠다 · 05 40-11 · 30-36)
 // 구역 id는 글이 아니라 고정 이름(대런 page.tsx:23 — 빈칸이 든 id를 둘로 읽던 것)
 import type { ReactNode } from "react"
 import {
@@ -54,7 +54,7 @@ function Block({
         <p
           className="m-0 text-[length:var(--kui-t)] leading-[var(--kui-t-lh)] font-semibold tabular-nums"
           data-testid={`${id}-net`}
-          // 매출r 큰 값은 명세대로 600 — 앱이 조립한 글(05-사람 13)
+          // 매출r 큰 값은 명세대로 600 — 앱이 구성한 글(05-사람 13)
           data-slot="demo-sales-figure"
         >
           {sale!.net}
@@ -68,7 +68,7 @@ function Block({
           items={[
             {
               label: "결제 합계",
-              // 값이 부품(EmptyValue)일 수 있어 글 틀로 잇지 않는다
+              // 값이 컴포넌트(EmptyValue)일 수 있어 글 템플릿으로 잇지 않는다
               value: (
                 <>
                   {sale!.paid} · {sale!.count}
@@ -147,7 +147,7 @@ export default function SalesDemo() {
           today={{
             sale: { net: "0원", paid: "0원", count: "0건", back: "0원" },
           }}
-          // 모르는 값은 EmptyValue — 「—」만 두면 낭독기가 홀로 선 줄표로 읽는다(결정 183 · NVDA 3차 sales 27 · 29)
+          // 모르는 값은 EmptyValue — 「—」만 두면 스크린 리더가 홀로 선 줄표로 읽는다(결정 183 · NVDA 3차 sales 27 · 29)
           month={{
             sale: {
               net: <EmptyValue />,
@@ -175,7 +175,7 @@ export default function SalesDemo() {
           />
         </div>
       </Section>
-      {/* 판 안쪽 폭 640 = 판 666(촘촘 여백 12 × 2 + 선 1 × 2) */}
+      {/* 판 안쪽 너비 640 = 판 666(촘촘 여백 12 × 2 + 선 1 × 2) */}
       <Section id="narrow" title="패널 안쪽 640 · 639 · 360">
         <div
           className="demo-scroll"

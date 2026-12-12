@@ -1,6 +1,6 @@
 import { EN60, KO60 } from "./_section"
 
-/** 표와 목록 견본의 주문 — 대런 어드민 주문 · 입금 목록의 꼴(견본 되살림-D ORD) */
+/** 표와 목록 데모의 주문 — 대런 어드민 주문 · 입금 목록의 꼴(데모 복원-D ORD) */
 export type Order = {
   id: string
   co: string
@@ -95,7 +95,7 @@ export const ORDERS: Order[] = [
   },
 ]
 
-/** 많은 줄(50) — 서버 스트리밍 시험 */
+/** 많은 줄(50) — 서버 스트리밍 테스트 */
 export const MANY: Order[] = Array.from({ length: 50 }, (_, i) => {
   const o = ORDERS[i % ORDERS.length]
   return {

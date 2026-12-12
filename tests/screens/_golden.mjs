@@ -1,9 +1,9 @@
-// 황금 페이지 시험(D10 ⑤) — golden/<slug>.tsx를 그 셸 틀 안에 그린 /golden/<slug>. 시험 몸은 여기, 이름은 golden-<slug>.mjs에 글자 그대로
-// (점검 표 check:checklist가 시험 파일에서 이름으로 줄을 찾는다)
-//  frameCheck  틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사(kriedombu-ui/testing checkRender) 위반 0 — 앱이 같은 파일을 옮겨 쓴 모습에서 헛경보 · 조립 위반이 없다
-//  widthCheck  폭 넷(320 · 360 · 768 · 1280) 넘침 0
-//  jsOffCheck  자바스크립트 끔 — 서버 그림에 틀 · h1 · 링크가 있다(황금 페이지는 서버 컴포넌트 · 링크 · 폼 — 붙기 전에도 읽히고 옮겨 간다)
-//  postCheck   자바스크립트 끔 — 폼을 채워 내면 POST로 가고 친 값이 주소에 없다(결함 F18 — 황금 로그인이 GET으로 비밀번호를 주소에 실었음 · 결정 198 ③)
+// 예제 페이지 테스트(D10 ⑤) — golden/<slug>.tsx를 그 셸 템플릿 안에 그린 /golden/<slug>. 테스트 몸은 여기, 이름은 golden-<slug>.mjs에 글자 그대로
+// (점검 표 check:checklist가 테스트 파일에서 이름으로 줄을 찾는다)
+//  frameCheck  템플릿 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사(kriedombu-ui/testing checkRender) 위반 0 — 앱이 같은 파일을 옮겨 쓴 모습에서 오탐 · 컴포지션 위반이 없다
+//  widthCheck  너비 넷(320 · 360 · 768 · 1280) 넘침 0
+//  jsOffCheck  자바스크립트 끔 — 서버 그림에 템플릿 · h1 · 링크가 있다(예제 페이지는 서버 컴포넌트 · 링크 · 폼 — 하이드레이션 전에도 읽히고 옮겨 간다)
+//  postCheck   자바스크립트 끔 — 폼을 채워 내면 POST로 가고 친 값이 주소에 없다(결함 F18 — 예제 로그인이 GET으로 비밀번호를 주소에 실었음 · 결정 198 ③)
 import { checkRender } from "../../components/testing/index.ts"
 import { WAIT_MS } from "../lib.mjs"
 import { WIDTHS, layoutFaults } from "./_lib.mjs"
@@ -11,7 +11,11 @@ import { WIDTHS, layoutFaults } from "./_lib.mjs"
 export const frameCheck = (slug) => async (t) => {
   await t.page.setViewportSize({ width: 1280, height: 900 })
   await t.open()
-  t.eq(await t.page.locator(`[data-slot="${slug}"]`).count(), 1, `틀 ${slug}`)
+  t.eq(
+    await t.page.locator(`[data-slot="${slug}"]`).count(),
+    1,
+    `템플릿 ${slug}`
+  )
   t.eq(await t.page.locator("main").count(), 1, "main 하나")
   t.eq(await t.page.locator("h1").count(), 1, "h1 하나")
   const r = await checkRender(t.page)
@@ -37,9 +41,13 @@ export const jsOffCheck =
     })
     try {
       const page = await off.newPage()
-      // 붙기 전: 자바스크립트 끔 — 붙지 않는 쪽의 서버 그림만 읽는다
+      // 하이드레이션 전: 자바스크립트 끔 — 붙지 않는 쪽의 서버 그림만 읽는다
       await page.goto(`${t.base}/golden/${slug}`, { waitUntil: "load" })
-      t.eq(await page.locator(`[data-slot="${slug}"]`).count(), 1, `틀 ${slug}`)
+      t.eq(
+        await page.locator(`[data-slot="${slug}"]`).count(),
+        1,
+        `템플릿 ${slug}`
+      )
       t.eq(await page.locator("h1").count(), 1, "h1 하나")
       t.ok((await page.locator("a[href]").count()) > 0, "링크")
     } finally {
@@ -56,9 +64,9 @@ export const postCheck =
     })
     try {
       const page = await off.newPage()
-      // 붙기 전: 자바스크립트 끔 — 붙지 않는 쪽의 브라우저 기본 제출을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 붙지 않는 쪽의 브라우저 기본 제출을 잰다
       await page.goto(`${t.base}/golden/${slug}`, { waitUntil: "load" })
-      // 보내는 폼 하나(셸의 검색 폼 등 GET 폼은 뺌 — 황금 폼은 method="post"를 적는다)
+      // 보내는 폼 하나(셸의 검색 폼 등 GET 폼은 뺌 — 예제 폼은 method="post"를 적는다)
       const form = page.locator('form[method="post"]')
       t.eq(await form.count(), 1, "보내는 폼 하나")
       // 글 칸은 모두 알아볼 값으로(필수 칸 · 비밀번호 포함) · 필수 확인란은 켬 — 브라우저 검사에 막히지 않게

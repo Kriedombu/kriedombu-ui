@@ -1,6 +1,6 @@
-// 쓰는 규칙 문서 검사(W1-첫일 3절 10 「docs/규칙.md · 견본 앱의 부품 쪽 — 규칙 35와 판정이 모두 실림」)
-// 보는 것 — docs/규칙.md(RULES_DOC로 바꿀 수 있음 · 위반 주입 시험용)
-//   ① 견본 경로: 문서의 /parts/<slug>가 모두 등록표(app/(kui)/parts/_registry/*.ts)에 있고, 등록표의 slug가 모두 문서에 한 번 이상 나온다
+// 쓰는 규칙 문서 검사(W1-첫일 3절 10 「docs/규칙.md · 데모 앱의 컴포넌트 쪽 — 규칙 35와 판정이 모두 실림」)
+// 보는 것 — docs/규칙.md(RULES_DOC로 바꿀 수 있음 · 위반 주입 테스트용)
+//   ① 데모 경로: 문서의 /parts/<slug>가 모두 등록표(app/(kui)/parts/_registry/*.ts)에 있고, 등록표의 slug가 모두 문서에 한 번 이상 나온다
 //   ② 규칙 35: 「## 3.」 절의 표에 1-35가 한 줄씩(docs/업계-대조.md 갈래 2의 번호와 같다 — 그 표의 줄 수도 센다)
 //   ③ 판정 대조: 「05-사람 n」 = 05-정한-것.md 「사람이 정한 것」 표의 줄 1..N · 「결정 n」 = docs/decisions.md 표의 줄 1..N ·
 //      「모음 <절>.n」 = 판정-모음.md 절마다의 줄 1..N(1-A-1-F 표 · 2-6 목록). 빠진 번호 · 남는 번호 · 두 번 나온 번호를 적는다
@@ -18,7 +18,7 @@ const lines = doc.split("\n")
 const failures = []
 const notes = []
 
-// ① 견본 경로
+// ① 데모 경로
 const regDir = path.join(root, "app/(kui)/parts/_registry")
 const slugs = new Set()
 for (const f of readdirSync(regDir).filter((n) => n.endsWith(".ts")))
@@ -33,10 +33,10 @@ lines.forEach((l, i) => {
 })
 for (const [s, at] of used)
   if (!slugs.has(s))
-    failures.push(`:${at} 견본 경로 /parts/${s} — 등록표에 없음`)
+    failures.push(`:${at} 데모 경로 /parts/${s} — 등록표에 없음`)
 for (const s of slugs)
   if (!used.has(s))
-    failures.push(`견본 경로 /parts/${s} — 등록표에 있으나 문서에 없음`)
+    failures.push(`데모 경로 /parts/${s} — 등록표에 있으나 문서에 없음`)
 
 // 표 줄의 첫 칸
 const firstCells = (from, to) =>
@@ -195,5 +195,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `쓰는 규칙 문서 검사 통과 — ${rel} · 견본 경로 ${used.size}/${slugs.size} · 규칙 35 · 05-사람 ${fiveRows} · 결정 ${decRows} · ${notes.join(" · ")}`
+  `쓰는 규칙 문서 검사 통과 — ${rel} · 데모 경로 ${used.size}/${slugs.size} · 규칙 35 · 05-사람 ${fiveRows} · 결정 ${decRows} · ${notes.join(" · ")}`
 )

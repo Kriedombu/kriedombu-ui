@@ -1,7 +1,7 @@
 "use client"
 
 // 시간 선택(명세 26) — 구획(오전/오후 · 시 · 분). 바깥 상자는 17의 달력 없는 꼴과 같이 평범한 div(중복 id)
-// 칸 옆에 「오전 | 오후」 나눔 단추(결정 104 ① · SAP Fiori TimePicker · Material 3 time picker의 period selector) — APG Radio Group:
+// 칸 옆에 「오전 | 오후」 나눔 버튼(결정 104 ① · SAP Fiori TimePicker · Material 3 time picker의 period selector) — APG Radio Group:
 // Tab은 고른 칸(없으면 첫 칸)에 한 번 · 방향키는 옮기며 고름(끝에서 돌아감) · Space는 고름. 구획의 방향키 · 글자 입력도 그대로.
 // 24시간제(구획에 오전/오후가 없음)에는 그리지 않는다
 import type { Time } from "@internationalized/date"
@@ -35,12 +35,12 @@ export type TimeFieldProps = DomProps &
     /** 선택할 수 있는 시각 — 밖이면 떠날 때 오류 */
     minValue?: string
     maxValue?: string
-    /** 12 = 오전/오후 구획 + 칸 옆 「오전 | 오후」(기본 · 견본) · 24 = 24시간제(나눔 단추 없음) */
+    /** 12 = 오전/오후 구획 + 칸 옆 「오전 | 오후」(기본 · 데모) · 24 = 24시간제(나눔 버튼 없음) */
     hourCycle?: 12 | 24
   }
 
 /**
- * 칸 옆 「오전 | 오후」 — TimeField 문맥의 구획 상태를 그대로 바꾼다(setSegment — 일부만 친 때도 오전/오후 구획이 채워짐).
+ * 칸 옆 「오전 | 오후」 — TimeField 컨텍스트의 구획 상태를 그대로 바꾼다(setSegment — 일부만 친 때도 오전/오후 구획이 채워짐).
  * 폼에 따로 나가지 않게 input이 아닌 button[role=radio]로 그린다(값은 TimeField의 숨은 칸 하나)
  */
 function PeriodToggle({
@@ -215,7 +215,7 @@ export function TimeField({
         isReadOnly,
         isDisabled,
         isRequired,
-        // 붙기 전에는 구획을 잠근다(05 20-5) — 모양은 그대로
+        // 하이드레이션 전에는 구획을 잠근다(05 20-5) — 모양은 그대로
         isPending: isPending || !ready,
       })}
       ref={rootRef}

@@ -1,4 +1,4 @@
-// 39 DataTable — 표(폰 폭이면 줄 목록 · 반 화면 폭은 표 그대로 가로 넘김 — W2 판정 3-5). "use client"가 없다: 칸 내용만 여기서 만들고 줄 · 칸 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
+// 39 DataTable — 표(폰 너비이면 리스트 · 반 화면 너비는 표 그대로 가로 스크롤 — W2 판정 3-5). "use client"가 없다: 칸 내용만 여기서 만들고 줄 · 칸 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
 // 서버가 줄 · 칸 요소를 만들면 스트림 중에 줄이 빠진다(React #418 — 대런 웹 kit/table-view.tsx:3-9)
 // 원본: 대런 어드민 kit/data-table.tsx:37-344 · 웹 kit/responsive-table.tsx:27-125
 import type { ReactNode } from "react"
@@ -13,7 +13,7 @@ import {
 } from "./table-types.ts"
 
 export type DataTableProps<T extends { id: string }> = DomProps & {
-  /** 표와 줄 목록의 접근 이름 */
+  /** 표와 리스트의 접근 가능한 이름 */
   label: string
   columns: Column<T>[]
   rows: readonly T[]
@@ -25,16 +25,16 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   sortHref?: (sort: TableSort) => string
   /** 끝 열에 40 RowMenu */
   rowMenu?: (row: T) => ReactNode
-  /** 줄 이름 — 선택 · 줄 메뉴가 있으면 필수(05 30-5) */
+  /** 줄 이름 — 선택 · 행 메뉴가 있으면 필수(05 30-5) */
   rowName?: (row: T) => string
   /** 줄이 없을 때 — 기본 67 */
   empty?: ReactNode
   isLoading?: boolean
   /** 뼈대 줄 수 — 페이지 크기를 넘긴다(대런 10) */
   skeletonRows?: number
-  /** 좁을 때 — list: 부모 400 아래(폰) 줄 목록 · 400-639는 표 그대로 가로 넘김(W2 판정 3-5) / scroll: 늘 가로 넘김 */
+  /** 좁을 때 — list: 부모 400 아래(폰) 리스트 · 400-639는 표 그대로 가로 스크롤(W2 판정 3-5) / scroll: 늘 가로 스크롤 */
   narrow?: "list" | "scroll"
-  /** 줄 목록 한 칸 — 없으면 열에서 만든다 */
+  /** 리스트 한 칸 — 없으면 열에서 만든다 */
   listItem?: (row: T) => ReactNode
   /** 이보다 좁으면 표 안에서 넘김 */
   minWidth?: number
@@ -44,7 +44,7 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   selectedKeys?: readonly string[]
   defaultSelectedKeys?: readonly string[]
   onSelectionChange?: (keys: string[]) => void
-  /** card = 바깥 테두리 + 모서리 · flush = 판 안 */
+  /** card = 바깥 테두리 + radius · flush = 판 안 */
   variant?: "card" | "flush"
 }
 
@@ -66,7 +66,7 @@ export function DataTable<T extends { id: string }>({
     (selectionMode !== "none" || rowMenu) &&
     !rowName
   )
-    throw new Error("DataTable: 선택이나 줄 메뉴가 있으면 rowName이 필요합니다")
+    throw new Error("DataTable: 선택이나 행 메뉴가 있으면 rowName이 필요합니다")
   // 함수(cell)는 클라이언트로 넘기지 않는다
   const cols = columns.map(
     (c) =>
@@ -75,7 +75,7 @@ export function DataTable<T extends { id: string }>({
       ) as ViewColumn
   )
   const now = sort ?? defaultSort
-  // 열마다 머리를 누르면 갈 곳(next)과 줄 목록의 정렬 메뉴가 갈 두 방향
+  // 열마다 머리를 누르면 갈 곳(next)과 리스트의 정렬 메뉴가 갈 두 방향
   const sortHrefs = sortHref
     ? Object.fromEntries(
         columns

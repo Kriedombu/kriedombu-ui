@@ -14,7 +14,7 @@ const FIELDS = [
 ] as const
 type Key = (typeof FIELDS)[number][0]
 
-/** 많은 칸의 폼 — 칸 부품(13-20)이 닫히기 전이라 같은 표지(data-slot · data-invalid · data-focus-target)를 단 칸으로 */
+/** 많은 칸의 폼 — 칸 컴포넌트(13-20)가 닫히기 전이라 같은 표지(data-slot · data-invalid · data-focus-target)를 단 칸으로 */
 function Form() {
   const summary = useRef<HTMLDivElement>(null)
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({})
@@ -156,7 +156,7 @@ export default function ErrorSummaryDemo() {
           data-testid="toggle-header"
           onPress={() => setHeader((v) => !v)}
         >
-          고정 머리글
+          고정 헤더
         </Button>
       </Section>
       <Section id="go" title="onGo · 앱의 글">

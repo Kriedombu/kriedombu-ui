@@ -1,11 +1,11 @@
-// 쓰는 법 — 창과 시트(56-63) · 원문 docs/명세/50-창-알림-상태.md
+// 사용법 — 창과 시트(56-63) · 원문 docs/명세/50-창-알림-상태.md
 import type { Usage } from "../usage.ts"
 
 export const OVERLAY: Record<string, Usage> = {
   "confirm-dialog": {
     when: "되돌릴 수 없거나 크게 바꾸는 일 전에 물을 때 — 삭제 · 취소 · 입금 확인",
     avoid:
-      "되살릴 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
+      "복원할 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
     props: [
       { name: "trigger", of: "ConfirmDialog", note: "다이얼로그를 여는 버튼" },
       {
@@ -100,7 +100,7 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
 </BottomSheet>`,
   },
   "sticky-bar": {
-    when: "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+    when: "화면 아래에 붙어 합계와 주요 액션을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
     avoid: "칸 몇 개인 폼의 저장은 ButtonGroup",
     props: [
       { name: "summaryLabel", of: "StickyBar", note: "합계 이름(「합계」)" },
@@ -137,14 +137,14 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
     ],
     code: `import { LeaveGuard, useLeaveGuard } from "kriedombu-ui"
 
-// 앱 뿌리 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(docs/getting-started.md 5절)
+// 앱 루트 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(docs/getting-started.md 5절)
 <LeaveGuard />
 
 // 폼마다
 const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
   },
   menu: {
-    when: "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
+    when: "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)",
     avoid: "값 선택은 Select · 긴 안내는 FormDialog(info)",
     props: [
       { name: "trigger", of: "Menu", note: "여는 버튼" },
@@ -154,7 +154,7 @@ const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
         note: "그룹 목록 — { id, items: [{ id, label, href? }] }",
       },
       { name: "onAction", of: "Menu", note: "항목을 누를 때(id)" },
-      { name: "title", of: "Popover", note: "풀이 제목" },
+      { name: "title", of: "Popover", note: "설명 제목" },
     ],
     code: `import { Button, Menu } from "kriedombu-ui"
 
@@ -167,7 +167,7 @@ const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
   },
   tooltip: {
     when: "짧은 설명이나 잘린 글의 전체 — 아이콘 버튼 이름 · 접힌 메뉴",
-    avoid: "꼭 읽어야 하는 글은 도움말 글로 · 눌리는 것이 든 풀이는 Popover",
+    avoid: "꼭 읽어야 하는 글은 도움말 글로 · 눌리는 것이 든 설명은 Popover",
     props: [
       { name: "content", of: "Tooltip", note: "보일 글" },
       {

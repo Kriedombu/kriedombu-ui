@@ -1,6 +1,6 @@
 "use client"
 
-// 화면 모드 — 넘기면 조절됨, 안 넘기면 useTheme(106)의 값
+// 화면 모드 — 넘기면 제어됨, 안 넘기면 useTheme(106)의 값
 import { useSyncExternalStore } from "react"
 
 import {

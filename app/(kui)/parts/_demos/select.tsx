@@ -114,7 +114,7 @@ export default function SelectDemo() {
         <Select data-testid="star" label="국가" isRequired options={CITY} />
         <Select
           data-testid="aria"
-          aria-label="이름표 없는 칸"
+          aria-label="라벨 없는 칸"
           isRequired
           options={CITY}
         />

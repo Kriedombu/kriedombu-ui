@@ -1,4 +1,4 @@
-// 58 Drawer — 명세 50의 시험 줄 · UC-58
+// 58 Drawer — 명세 50의 테스트 줄 · UC-58
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -15,11 +15,11 @@ import {
 } from "../overlay-lib.mjs"
 
 const S = "drawer"
-/** 창(role=dialog) — 이 부품의 이름(data-slot)은 안쪽 판에 있다 */
+/** 창(role=dialog) — 이 컴포넌트의 이름(data-slot)은 안쪽 판에 있다 */
 const DLG = '[data-slot="drawer-dialog"]'
 const X = '[data-slot="dialog-close"]'
 const open = (t, id) => openBy(t, id, S)
-/** 서랍 반대쪽 빈 자리 */
+/** 드로어 반대쪽 빈 자리 */
 const beside = async (t) => {
   const d = await t.rect(DLG)
   const w = await t.page.evaluate(() => innerWidth)
@@ -33,7 +33,7 @@ const drag = async (t, dx, steps, isSlow = false) => {
     await t.page.mouse.move(h.x + 10 + (dx * i) / steps, h.y + 10)
     await t.wait(40)
   }
-  // 멈췄다가 놓음 — 엔진이 움직임을 몰아 보내도 빠른 튕김으로 세지 않게
+  // 멈췄다가 놓음 — 엔진이 모션을 몰아 보내도 빠른 튕김으로 세지 않게
   if (isSlow) {
     await t.wait(300)
     await t.page.mouse.move(h.x + 9 + dx, h.y + 10)
@@ -44,18 +44,18 @@ const suites = [
   {
     slug: "drawer",
     tests: {
-      "필터 서랍 — 역할 · 이름 · 처음 초점 창 · 오른쪽 · 높이 전체 · 모서리 0 · 아래 단추(UC-58-01)":
+      "필터 드로어 — 역할 · 이름 · 처음 포커스 창 · 오른쪽 · 높이 전체 · radius 0 · 아래 버튼(UC-58-01)":
         async (t) => {
           await t.open({ theme: "web" })
           await open(t, "filter")
           const n = await named(t, DLG)
           t.eq([n.role, n.name], ["dialog", "필터"], "역할 · 이름")
           t.eq(await t.$(DLG).getAttribute("aria-label"), "필터", "aria-label")
-          t.eq(await focus(t), "drawer-dialog", "초점 창")
+          t.eq(await focus(t), "drawer-dialog", "포커스 창")
           const d = await t.rect(DLG)
           t.near(d.right, 1280, 0.5, "오른쪽")
           t.near(d.h, 900, 0.5, "높이 전체")
-          t.eq(await t.css(DLG, "border-top-left-radius"), "0px", "모서리")
+          t.eq(await t.css(DLG, "border-top-left-radius"), "0px", "radius")
           t.near(d.w, 384, 0.5, "panel 384")
           t.eq(
             await t.css(DLG, "background-color"),
@@ -64,7 +64,7 @@ const suites = [
           )
           t.ok((await t.css(DLG, "box-shadow")) !== "none", "그림자")
           const b = t.page.locator(`${DLG} .kui-dialog-footer button`)
-          t.eq(await b.allInnerTexts(), ["초기화", "20개 보기"], "아래 단추")
+          t.eq(await b.allInnerTexts(), ["초기화", "20개 보기"], "아래 버튼")
           const [p, q] = [
             await b.nth(0).boundingBox(),
             await b.nth(1).boundingBox(),
@@ -107,7 +107,7 @@ const suites = [
           t.eq(await count(t, S), 1, "열린 채")
           t.eq(await num(t, "stay-sent"), "1", "제출은 됨")
         },
-      "움직임 줄이기에서도 링크와 주소 폼이 나감 — 먼저 걷지 않음": async (
+      "동작 줄이기에서도 링크와 주소 폼이 나감 — 먼저 제거하지 않음": async (
         t
       ) => {
         await t.page.emulateMedia({ reducedMotion: "reduce" })
@@ -123,7 +123,7 @@ const suites = [
         await t.$("@menu-get").click()
         await t.page.waitForURL("**/parts/drawer?q=box")
       },
-      "모드 줄은 연 채 바뀌고 서랍 바탕도 새 값(UC-58-04)": async (t) => {
+      "모드 줄은 연 채 바뀌고 드로어 바탕도 새 값(UC-58-04)": async (t) => {
         await t.page.emulateMedia({ colorScheme: "light" })
         await t.open()
         await open(t, "menu")
@@ -191,7 +191,7 @@ const suites = [
         await gone(t, S)
         await focusIs(t, "count-99")
       },
-      "Tab은 서랍 안에서만(UC-58-07)": async (t) => {
+      "Tab은 드로어 안에서만(UC-58-07)": async (t) => {
         await t.open()
         await open(t, "filter")
         for (let i = 0; i < 9; i++) {
@@ -205,7 +205,7 @@ const suites = [
           )
         }
       },
-      "폭과 여백 — menu 288 · panel 320/384 · 좁으면 85% · 본문만 스크롤 · 아래 단추 보임(UC-58-08)":
+      "너비와 여백 — menu 288 · panel 320/384 · 좁으면 85% · 본문만 스크롤 · 아래 버튼 보임(UC-58-08)":
         async (t) => {
           for (const [w, menu, panel] of [
             [1280, 288, 384],
@@ -235,7 +235,7 @@ const suites = [
                 `${w} ${size} 본문`
               )
               const f = await t.rect(`${DLG} .kui-dialog-footer`)
-              t.ok(f.bottom <= 700 && f.h > 0, `${w} ${size} 아래 단추`)
+              t.ok(f.bottom <= 700 && f.h > 0, `${w} ${size} 아래 버튼`)
               const pad = await t.css(`[data-slot="${S}"]`, "padding-left")
               t.eq(pad, "16px", "여백")
             }
@@ -264,21 +264,20 @@ const suites = [
         await t.wait(400)
         t.eq(await count(t, S), 1, "그대로")
       },
-      "폭마다 다른 서랍 — defaultOpen은 트리거가 보이는 쪽만(UC-58-10)": async (
-        t
-      ) => {
-        for (const [w, title] of [
-          [1280, "넓은 폭 서랍"],
-          [600, "좁은 폭 서랍"],
-        ]) {
-          await t.page.setViewportSize({ width: w, height: 800 })
-          await t.open({ first: 1 })
-          await shown(t, S)
-          await t.wait(200)
-          t.eq(await count(t, S), 1, `${w} 하나`)
-          t.eq((await named(t, DLG)).name, title, `${w}`)
-        }
-      },
+      "너비마다 다른 드로어 — defaultOpen은 트리거가 보이는 쪽만(UC-58-10)":
+        async (t) => {
+          for (const [w, title] of [
+            [1280, "넓은 너비 드로어"],
+            [600, "좁은 너비 드로어"],
+          ]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open({ first: 1 })
+            await shown(t, S)
+            await t.wait(200)
+            t.eq(await count(t, S), 1, `${w} 하나`)
+            t.eq((await named(t, DLG)).name, title, `${w}`)
+          }
+        },
       "연 채 넓어져 트리거가 사라지면 닫히고 첫 메뉴 링크로(05 50-7)": async (
         t
       ) => {
@@ -290,7 +289,7 @@ const suites = [
         await focusIs(t, "wide-link")
         t.eq(await isCovered(t), false, "표지")
       },
-      "바깥에서 연 서랍 — 닫으면 연 단추": async (t) => {
+      "바깥에서 연 드로어 — 닫으면 연 버튼": async (t) => {
         await t.open()
         await open(t, "outside")
         await t.$(X).click()
@@ -305,7 +304,7 @@ const suites = [
         await gone(t, S)
         t.eq(await isCovered(t), false, "표지")
       },
-      "움직임 — 열림 250 · 닫힘 200 · 줄이기면 0(UC-58-11)": async (t) => {
+      "모션 — 열림 250 · 닫힘 200 · 줄이기면 0(UC-58-11)": async (t) => {
         await t.open()
         await open(t, "filter")
         t.ok(/0\.25s/.test(await t.css(DLG, "transition-duration")), "열림 250")
@@ -342,14 +341,14 @@ const suites = [
           t.eq(
             await t.page.locator(".kui-backdrop").getAttribute("data-density"),
             "roomy",
-            "뿌리"
+            "루트"
           )
           t.eq(await t.css(`[data-slot="${S}"]`, "padding-left"), pad, id)
           await t.page.keyboard.press("Escape")
           await gone(t, S)
         }
       },
-      "D9-58-01 위 서랍(placement top) — 역할 · 이름 · 위에 붙음 · 너비 100% · 높이 내용만큼 · 아래 모서리 --dlg-r · 여백 --gut · 처음 초점 검색 칸":
+      "D9-58-01 위 드로어(placement top) — 역할 · 이름 · 위에 붙음 · 너비 100% · 높이 내용만큼 · 아래 radius --dlg-r · 여백 --gut · 처음 포커스 검색 칸":
         async (t) => {
           for (const w of [1280, 360]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -364,7 +363,7 @@ const suites = [
                 )
               ),
               true,
-              `${w} 처음 초점 = 검색 칸`
+              `${w} 처음 포커스 = 검색 칸`
             )
             const d = await t.rect(DLG)
             t.near(d.y, 0, 0.5, `${w} 위에 붙음`)
@@ -378,7 +377,7 @@ const suites = [
                 getComputedStyle(el).borderBottomRightRadius,
                 getComputedStyle(el).getPropertyValue("--kui-dlg-r").trim(),
               ])
-            t.eq(r.slice(0, 3), ["0px", r[3], r[3]], `${w} 아래 모서리만`)
+            t.eq(r.slice(0, 3), ["0px", r[3], r[3]], `${w} 아래 radius만`)
             t.eq(
               await t.css(`[data-slot="${S}"]`, "padding-left"),
               await t
@@ -402,7 +401,7 @@ const suites = [
             t.eq(await isCovered(t), true, "표지")
           }
         },
-      "D9-58-02 위 서랍 — × · 아래 바깥 · 빈 칸의 Esc로 닫히고 연 단추로 · 글이 있으면 Esc는 글을 먼저 지움":
+      "D9-58-02 위 드로어 — × · 아래 바깥 · 빈 칸의 Esc로 닫히고 연 버튼으로 · 글이 있으면 Esc는 글을 먼저 지움":
         async (t) => {
           await t.open()
           for (const [k, go] of [
@@ -440,7 +439,7 @@ const suites = [
           await gone(t, S)
           await focusIs(t, "top", "두 번째 Esc")
         },
-      "D9-58-03 위 서랍 — 검색을 보내면 닫히고 연 단추로(앱이 받음) · 주소로 보내면 닫히고 이동":
+      "D9-58-03 위 드로어 — 검색을 보내면 닫히고 연 버튼으로(앱이 받음) · 주소로 보내면 닫히고 이동":
         async (t) => {
           await t.open()
           await open(t, "top")
@@ -455,7 +454,7 @@ const suites = [
           await t.page.waitForURL("**/parts/drawer?q=box")
           await gone(t, S)
         },
-      "D9-58-04 위 서랍 — Tab은 서랍 안에서만 · 움직임은 위에서(열림 250) · 줄이기면 움직임 없음":
+      "D9-58-04 위 드로어 — Tab은 드로어 안에서만 · 모션은 위에서(열림 250) · 줄이기면 모션 없음":
         async (t) => {
           await t.open()
           await open(t, "top-get")
@@ -486,15 +485,15 @@ const suites = [
                 ].flatMap((e) => e.getAnimations()).length
             ),
             0,
-            "열기 — 움직임 없음"
+            "열기 — 모션 없음"
           )
           await t.page.keyboard.press("Escape")
           await gone(t, S)
         },
-      "D9-58-05 위 서랍 — 위로 끌어 닫기(아래 단추 줄의 빈 자리에서 · 화면 안에서만 움직임)":
+      "D9-58-05 위 드로어 — 위로 끌어 닫기(아래 버튼 그룹의 빈 자리에서 · 화면 안에서만 모션)":
         async (t) => {
-          // 화면 밖(y < 0)으로 끌면 파이어폭스는 움직임을 보내지 않는다(잼 2026-12-02 — 머리에서 서랍 높이만큼 위로 끌면 파이어폭스만 닫히지 않음).
-          // 그래서 서랍 아래쪽 단추 줄의 빈 자리에서 시작해 화면 안에서 높이의 60%를 올린다
+          // 화면 밖(y < 0)으로 끌면 파이어폭스는 모션을 보내지 않는다(잼 2026-12-02 — 머리에서 드로어 높이만큼 위로 끌면 파이어폭스만 닫히지 않음).
+          // 그래서 드로어 아래쪽 버튼 그룹의 빈 자리에서 시작해 화면 안에서 높이의 60%를 올린다
           await t.open()
           await open(t, "top-get")
           const f = await t.rect(`${DLG} .kui-dialog-footer`)
@@ -507,7 +506,7 @@ const suites = [
           await gone(t, S)
           await focusIs(t, "top-get")
         },
-      "열린 채 axe — 위 서랍": openAxe((t) => open(t, "top")),
+      "열린 채 axe — 위 드로어": openAxe((t) => open(t, "top")),
       "열린 채 axe — 필터": openAxe((t) => open(t, "filter")),
       "열린 채 axe — 메뉴": openAxe((t) => open(t, "menu")),
       "열린 채 axe — 긴 본문": openAxe((t) => open(t, "long-panel")),
@@ -526,7 +525,7 @@ const suites = [
   },
 ]
 
-// 끌기 시험은 혼자 돈다(overlay-lib alone)
+// 끌기 테스트는 혼자 돈다(overlay-lib alone)
 for (const [k, f] of Object.entries(suites[0].tests))
   if (
     ["끌어 닫기", "본문에서 시작한 끌기", "D9-58-05"].some((x) =>

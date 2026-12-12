@@ -203,7 +203,7 @@ export default function QuantityFieldDemo() {
       <Section id="early" title="하이드레이션 전에 친 글">
         <QuantityField
           data-testid="early"
-          itemName="붙기 전"
+          itemName="하이드레이션 전"
           value={early}
           minValue={5}
           step={5}
@@ -218,7 +218,7 @@ export default function QuantityFieldDemo() {
         <div data-testid="edge-row">
           <Case id="edge" init={5} />
         </div>
-        <Button variant="outline">아래 단추</Button>
+        <Button variant="outline">아래 버튼</Button>
         <div style={{ height: 900 }} />
       </Section>
     </>

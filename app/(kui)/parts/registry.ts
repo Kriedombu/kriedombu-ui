@@ -1,4 +1,4 @@
-// 부품 견본의 등록표 — 부품을 더하는 쪽은 자기 묶음의 파일 하나만 고친다(_registry/<묶음>.ts)
+// 컴포넌트 데모의 등록표 — 컴포넌트를 더하는 쪽은 자기 묶음의 파일 하나만 고친다(_registry/<묶음>.ts)
 import type { ComponentType } from "react"
 
 import type { LayerName } from "./layers"
@@ -19,7 +19,7 @@ import { FRAME } from "./_registry/frame"
 import { BEHAVIOR } from "./_registry/behavior"
 
 export type Part = {
-  /** 부품 목록 번호 */
+  /** 컴포넌트 목록 번호 */
   no: string
   slug: string
   name: string

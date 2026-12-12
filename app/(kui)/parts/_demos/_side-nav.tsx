@@ -1,6 +1,6 @@
 "use client"
 
-// 81 SideNav 견본의 클라이언트 쪽 — 점 붙은 이름(SideNav.Root · Trigger · RailToggle)으로. 서버 쪽은 side-nav.tsx(이름으로 — D6)
+// 81 SideNav 데모의 클라이언트 쪽 — 점 붙은 이름(SideNav.Root · Trigger · RailToggle)으로. 서버 쪽은 side-nav.tsx(이름으로 — D6)
 import { useState } from "react"
 import {
   BarChart3,
@@ -117,7 +117,7 @@ export default function SideNavClient() {
           >
             <SideNav data-testid="side" />
             <div style={{ flex: 1, minWidth: 0 }}>
-              {/* 상단바 — 어드민 셸과 같은 식 --c-h + --gut + --k(촘촘 60 · 아래 선 포함) — 로고 줄과 높이 · 아래 선이 한 줄(W2 판정 3-2 · W2 D2 81 — 앞은 56 고정이라 4 · 12 · 24 어긋남) */}
+              {/* 상단 바 — 어드민 셸과 같은 식 --c-h + --gut + --k(촘촘 60 · 아래 선 포함) — 로고 줄과 높이 · 아래 선이 한 줄(W2 판정 3-2 · W2 D2 81 — 앞은 56 고정이라 4 · 12 · 24 어긋남) */}
               <div
                 data-testid="topbar"
                 style={{
@@ -150,7 +150,7 @@ export default function SideNavClient() {
           </div>
         </SideNav.Root>
       </Shell>
-      <Section id="controlled" title="조절됨 — 앱이 값을 바꾸지 않음">
+      <Section id="controlled" title="제어됨 — 앱이 값을 바꾸지 않음">
         <Shell>
           <SideNav.Root
             items={ITEMS}

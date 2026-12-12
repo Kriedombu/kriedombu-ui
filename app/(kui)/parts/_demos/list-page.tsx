@@ -15,8 +15,8 @@ export default function ListPageDemo() {
     <>
       <Section
         id="basic"
-        title="머리 · 주 행동 · 본문(폭 page 1200)"
-        note="여러 객체면 목록 틀(Fiori List Report) — 주 행동은 링크 버튼 하나(자료)"
+        title="머리 · 주요 액션 · 본문(너비 page 1200)"
+        note="여러 객체면 목록 템플릿(Fiori List Report) — 주요 액션은 링크 버튼 하나(자료)"
       >
         <ListPage
           data-testid="lp-basic"
@@ -36,7 +36,7 @@ export default function ListPageDemo() {
       </Section>
       <Section
         id="filter"
-        title="왼쪽 필터 칸(filter) — 목록 틀 760부터 두 칸 · 아래는 드로어 버튼"
+        title="왼쪽 필터 칸(filter) — 목록 템플릿 760부터 두 칸 · 아래는 드로어 버튼"
       >
         <ListPage
           data-testid="lp-filter"
@@ -59,7 +59,7 @@ export default function ListPageDemo() {
       </Section>
       <Section
         id="band"
-        title="띠 머리(header.band) · 필터 칸 — 띠 아래에서 필터 칸 · 결과가 나뉨(결정 161 G4)"
+        title="밴드 머리(header.band) · 필터 칸 — 밴드 아래에서 필터 칸 · 결과가 나뉨(결정 161 G4)"
       >
         <ListPage
           data-testid="lp-band"
@@ -86,7 +86,7 @@ export default function ListPageDemo() {
       </Section>
       <Section
         id="loading"
-        title="불러오는 중(loading) — 틀이 뼈대 묶음을 그림"
+        title="불러오는 중(loading) — 템플릿이 뼈대 묶음을 그림"
       >
         <ListPage
           data-testid="lp-loading"
@@ -99,7 +99,7 @@ export default function ListPageDemo() {
       <Section
         id="parent"
         title="상위 링크(parentLink) — 제목 위 자기 줄 · 제목은 본문 시작선 그대로"
-        note="브레드크럼이 없는 셸(SiteFrame)에서 상위 화면으로 — 어드민(AdminFrame)은 상단바 현재 위치가 맡아 넘기지 않음"
+        note="브레드크럼이 없는 셸(SiteFrame)에서 상위 화면으로 — 어드민(AdminFrame)은 상단 바 현재 위치가 맡아 넘기지 않음"
       >
         <ListPage
           data-testid="lp-parent"

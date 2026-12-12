@@ -45,7 +45,7 @@
   "stories": [
     {
       "id": "kbd--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Code, Kbd } from \"kriedombu-ui\"\n\n<Code>ORD-20261201-0042</Code>\n<Kbd>Enter</Kbd>"
     },
     {

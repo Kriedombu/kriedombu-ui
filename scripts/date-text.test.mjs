@@ -1,9 +1,9 @@
-// 날짜 · 시각 글 함수 시험(빈틈 G9 · 결정 161) — components/input/date-text.ts를 Node가 바로 읽는다(형 지우기 · 서버 없이)
+// 날짜 · 시각 글 함수 테스트(누락 기능 G9 · 결정 161) — components/input/date-text.ts를 Node가 바로 읽는다(형 지우기 · 서버 없이)
 //   ① 받는 값: 글 함수(dateText · dateRangeText · dateTimeText · timeText)가 앱이 가진 ISO 꼴을 모두 읽는다 —
 //      시각이 든 ISO를 빈 글로 내던 결함(G9 결함 1 · 원인 꼴 「글 함수가 칸 값 읽기(parseDate · parseTime)를 빌려 입력 꼴을 좁게 가정」)이 다시 생기지 않게
-//   ② 꼴: 판정 G9-1 … G9-8(docs/빈틈-G-판정.md) 그대로
+//   ② 꼴: 판정 G9-1 … G9-8(docs/누락-기능-G-판정.md) 그대로
 //   ③ 요일: 셈이 맞는지 따로 만든 셈(첼러 공식)과 1900-2100년 매달 1 · 15 · 끝날을 맞댄다(런타임 ICU를 기준으로 쓰지 않음 — 결정 121)
-//   시간대: 함수는 UTC 셈만 한다 — 이 시험은 TZ와 상관없이 같아야 한다(TZ=America/New_York · Asia/Seoul로도 돌려 봄)
+//   시간대: 함수는 UTC 셈만 한다 — 이 테스트는 TZ와 상관없이 같아야 한다(TZ=America/New_York · Asia/Seoul로도 돌려 봄)
 import assert from "node:assert/strict"
 import { test } from "node:test"
 

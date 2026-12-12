@@ -1,4 +1,4 @@
-// 1 Button · 2 ButtonLink · 12 BusyMark — 명세 10의 시험 줄
+// 1 Button · 2 ButtonLink · 12 BusyMark — 명세 10의 테스트 줄
 import { WAIT_MS, busyBeside } from "../lib.mjs"
 
 const VARIANTS = ["primary", "secondary", "outline", "ghost", "danger", "text"]
@@ -83,9 +83,9 @@ export default [
           await t.page.mouse.up()
         }
       },
-      "처리 중 — 폭 그대로 · 다시 눌러도 한 번 · 흐리지 않음 · 이름에 글과 처리 중":
+      "처리 중 — 너비 그대로 · 다시 눌러도 한 번 · 흐리지 않음 · 이름에 글과 처리 중":
         async (t) => {
-          // 견본의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+          // 데모의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
           await t.openHeld()
           const a = await t.rect("@pend")
           await t.$("@pend").click()
@@ -101,7 +101,7 @@ export default [
             "aria-disabled"
           )
           t.ok(/변경 사항 저장/.test(await t.aria("@pend")), "이름에 글이 남음")
-          // 처리 중 말은 기본 「처리 중」 — 단추 글 「저장」을 되풀이하지 않음(결정 174 C4)
+          // 처리 중 말은 기본 「처리 중」 — 버튼 글 「저장」을 되풀이하지 않음(결정 174 C4)
           t.ok(
             /변경 사항 저장 처리 중/.test(await t.aria("@pend")),
             "읽는 글 「변경 사항 저장 처리 중」"
@@ -113,24 +113,24 @@ export default [
           )
           t.eq(await t.rect("@pend"), a, "끝난 뒤 상자")
         },
-      "처리 중 글 — 도는 표시가 글 앞에 나란히 · 겹침 0 · 세로 가운데(세 밀도 · W2 D2 1)":
+      "처리 중 글 — 스피너가 글 앞에 나란히 · 겹침 0 · 세로 가운데(세 밀도 · W2 D2 1)":
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
             await t.open({ density: d })
             await busyBeside(t, "@pend-label", d)
           }
         },
-      "처리 중 글 — spinnerPlacement end면 도는 표시가 글 뒤 · 겹침 0 · 폭 = start(세 밀도 · W2 D2 1)":
+      "처리 중 글 — spinnerPlacement end면 스피너가 글 뒤 · 겹침 0 · 너비 = start(세 밀도 · W2 D2 1)":
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
             await t.open({ density: d })
             await busyBeside(t, "@pend-label-end", `${d} end`, "end")
-            // 글자 폭의 소수 끝자리(파이어폭스 1/60000)만 다를 수 있다
+            // 글자 너비의 소수 끝자리(파이어폭스 1/60000)만 다를 수 있다
             t.near(
               (await t.rect("@pend-label-end")).w,
               (await t.rect("@pend-label")).w,
               0.01,
-              `${d} 폭 = start`
+              `${d} 너비 = start`
             )
             t.eq(
               await t.aria("@pend-label-end"),
@@ -140,7 +140,7 @@ export default [
           }
         },
       "처리 중인 폼 — Enter로도 두 번째 제출 0": async (t) => {
-        // 견본의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누른 Enter가 처리 중이 끝난 뒤에 와 다시 제출됐다(SLOWMO=1500 옛 꼴)
+        // 데모의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누른 Enter가 처리 중이 끝난 뒤에 와 다시 제출됐다(SLOWMO=1500 옛 꼴)
         await t.openHeld()
         const input = t.page.locator('[data-testid="pend-form"] input')
         await input.focus()
@@ -153,11 +153,11 @@ export default [
         await t.page.keyboard.press("Enter")
         t.eq(await t.$("@submits").textContent(), "1", "제출 수")
       },
-      "글이 바뀌어도 폭 그대로": async (t) => {
+      "글이 바뀌어도 너비 그대로": async (t) => {
         await t.open()
         const a = await t.rect("@stable")
         await t.$("@stable").click()
-        t.eq((await t.rect("@stable")).w, a.w, "폭")
+        t.eq((await t.rect("@stable")).w, a.w, "너비")
         t.ok(/담았습니다/.test(await t.$("@stable").innerText()), "글")
       },
       "꽉 채움 narrow — 480은 꽉, 481은 글 길이": async (t) => {
@@ -172,12 +172,12 @@ export default [
           t.eq(await t.overflow(), 0, `${w} 넘침`)
         }
       },
-      "값이 다른 제출 단추 둘": async (t) => {
+      "값이 다른 제출 버튼 둘": async (t) => {
         await t.open()
         await t.page.getByRole("button", { name: "보내기" }).click()
         t.eq(await t.$("@posted").textContent(), "act=send", "보낸 값")
       },
-      "키보드 — Enter · Space로 누름, 초점 고리 2px 사이 2": async (t) => {
+      "키보드 — Enter · Space로 누름, 포커스 링 2px 사이 2": async (t) => {
         await t.open()
         await t.$("@pend").focus()
         await t.page.keyboard.press("Shift+Tab")
@@ -239,7 +239,7 @@ export default [
           "안내"
         )
       },
-      "단추와 같은 높이": async (t) => {
+      "버튼과 같은 높이": async (t) => {
         for (const [d, h] of [
           ["compact", 32],
           ["regular", 40],
@@ -254,7 +254,7 @@ export default [
   {
     slug: "busy-mark",
     tests: {
-      "밖에서는 role status로 글 한 번 · 단추 안에서는 아무것도 안 읽음":
+      "밖에서는 role status로 글 한 번 · 버튼 안에서는 아무것도 안 읽음":
         async (t) => {
           await t.open()
           t.eq(await t.$("@alone").getAttribute("role"), "status", "역할")
@@ -263,7 +263,7 @@ export default [
               .locator('[data-testid="inside"] [role="status"]')
               .count(),
             0,
-            "단추 안 status"
+            "버튼 안 status"
           )
           t.ok(
             !/Loading/.test(await t.page.locator("main").ariaSnapshot()),
@@ -274,7 +274,7 @@ export default [
             .boundingBox()
           t.eq([b.width, b.height], [16, 16], "크기 16")
         },
-      "움직임 줄이기에서 돌지 않음": Object.assign(
+      "동작 줄이기에서 돌지 않음": Object.assign(
         async (t) => {
           await t.open()
           const d = await t.page

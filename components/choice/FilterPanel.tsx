@@ -1,7 +1,7 @@
 // 36 왼쪽 필터 칸(FilterPanel) — 묶음마다 제목 + 줄. 링크라 자바스크립트 없이도 · 새 탭에서 됨(대런 웹 filter-panel.tsx:18-98)
 // kind="link"는 하나 고르기(주소), kind="check"는 여럿 고르기 — 주소가 있으면 켜고 끄는 링크, 묶음에 onChange가 있으면 체크박스 28(05 10-25)
 // 지금 것은 본문색 + 600(대런의 강조색 글은 11A로 뺌 — 05 10-28). 굵어져도 줄의 글 자리는 그대로(굵은 글을 숨겨 겹침)
-// 서랍(FilterDrawer) 안에서도 같은 칸을 쓴다 — 제목 id가 겹치지 않게 useId
+// 드로어(FilterDrawer) 안에서도 같은 칸을 쓴다 — 제목 id가 겹치지 않게 useId
 import { Check } from "lucide-react"
 import { useId } from "react"
 

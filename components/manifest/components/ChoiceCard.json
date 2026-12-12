@@ -121,7 +121,7 @@
       "tsType": {
         "name": "readonly ChoiceCardOption[]"
       },
-      "description": "보기 목록 — 제목 · 설명 · 아이콘"
+      "description": "옵션 목록 — 제목 · 설명 · 아이콘"
     },
     "columns": {
       "required": false,
@@ -142,7 +142,7 @@
       "tsType": {
         "name": "string | null | readonly string[]"
       },
-      "description": "선택한 값(조절됨)"
+      "description": "선택한 값(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -177,7 +177,7 @@
   "stories": [
     {
       "id": "choice-card--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ChoiceCard } from \"kriedombu-ui\"\n\n<ChoiceCard label=\"결제 방법\" name=\"pay\" options={PAY_OPTIONS} />"
     },
     {

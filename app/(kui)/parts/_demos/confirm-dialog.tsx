@@ -41,7 +41,7 @@ function Basic() {
         }
         title="주문을 취소하시겠습니까?"
         notes={[
-          "한 번 하면 되돌릴 수 없습니다.",
+          "이 작업은 되돌릴 수 없습니다.",
           "그사이 다른 사람이 먼저 할 수 있습니다.",
         ]}
         action="주문 취소"
@@ -72,7 +72,7 @@ function Basic() {
       <ConfirmDialog
         trigger={
           <Button variant="outline" data-testid="slow-end">
-            오래 걸리는 삭제 — 도는 표시 뒤
+            오래 걸리는 삭제 — 스피너 뒤
           </Button>
         }
         title="분류를 삭제하시겠습니까?"
@@ -185,7 +185,7 @@ function Abort() {
         onAbort={() => setAborted((x) => x + 1)}
         onConfirm={async (s) => {
           setNote("주문 CSV를 만드는 중입니다.")
-          const t = setTimeout(() => setNote("2단계 가운데 2단계"), 300)
+          const t = setTimeout(() => setNote("2단계 중 2단계"), 300)
           await wait(ms, s)
           clearTimeout(t)
           setSignal(s.aborted ? "aborted" : "done")
@@ -280,10 +280,10 @@ function Outside() {
       <Menu
         trigger={
           <Button variant="outline" data-testid="menu">
-            줄 메뉴
+            행 메뉴
           </Button>
         }
-        label="『택배박스』 줄 메뉴"
+        label="『택배박스』 행 메뉴"
         sections={[
           {
             id: "a",
@@ -516,7 +516,7 @@ export default function ConfirmDialogDemo() {
             action="확인"
             onConfirm={() => {}}
           >
-            밀도 · 모서리 · 모드
+            밀도 · radius · 모드
           </ConfirmDialog>
         </Scope>
       </Section>

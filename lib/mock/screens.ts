@@ -1,6 +1,6 @@
-// 견본 화면의 목 처리 — 조회는 강제 상태(빈 · 많음 · 긴 문자열 · 거절 · 성공 · 성공 + 경고)를 여기서 낸다.
+// 샘플 화면의 목 처리 — 조회는 강제 상태(빈 · 많음 · 긴 문자열 · 거절 · 성공 · 성공 + 경고)를 여기서 낸다.
 // 명령은 강제 거절이면 그 화면의 거절 · 강제 경고면 성공 + 경고 · 칸 오류면 422. 모두 복사본으로 내보낸다(C-026 ①)
-// 판(version) 409 · 같은 키 재생은 걷었다(D1 ① — 앱의 서버 몫). 판 번호는 화면이 다시 그릴 때 쓰는 값으로만 남는다
+// 판(version) 409 · 같은 키 재생은 제거했다(D1 ① — 앱의 서버 몫). 버전 번호는 화면이 다시 그릴 때 쓰는 값으로만 남는다
 import { copy, won } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type {
@@ -75,8 +75,8 @@ export function getMe({ user }: Ctx<undefined>) {
   return user ? ok(user) : unauthorized()
 }
 type LoginBody = { email?: string; password?: string; keep?: boolean }
-/** 로그인(화면6) — 견본 계정(LOGIN_ACCOUNTS · 비밀번호 password1)만 받는다. 틀리면 401 + 남은 시도, 다 쓰면 423 잠김.
- *  성공하면 갈 곳만 돌려준다 — 실제 로그인(쿠키)은 범위 밖(W1 첫 일 7 · 결정 97). 화면 틀과 거절 흐름을 보이려는 목이다 */
+/** 로그인(화면6) — 데모 계정(LOGIN_ACCOUNTS · 비밀번호 password1)만 받는다. 틀리면 401 + 남은 시도, 다 쓰면 423 잠김.
+ *  성공하면 갈 곳만 돌려준다 — 실제 로그인(쿠키)은 범위 밖(W1 첫 일 7 · 결정 97). 화면 템플릿과 거절 흐름을 보이려는 목이다 */
 export function login({ body, state }: Ctx<LoginBody>) {
   if (state === "forbidden") return fail(403, "BLOCKED", sc.login.blocked)
   const errors: Record<string, string> = {}

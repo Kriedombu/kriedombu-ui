@@ -1,15 +1,15 @@
 "use client"
 
-// 114 쪽 변수 — 떠 있는 것의 높이를 <html>에 적는다(명세 40의 114 · 05 40-37). 초점 · 앵커 · 따라오는 판이 가리지 않게
-//  - --kui-header-h: 머리글(80)이 잰 높이. 적는 이가 둘이면 큰 것
-//  - --kui-float-h: 아래 막대(60) · SplitPane의 이동 단추 줄 — 막대 윗변이 화면 아래에서 얼마나 떨어졌나(글쇠판 올림 포함).
+// 114 쪽 변수 — 떠 있는 것의 높이를 <html>에 적는다(명세 40의 114 · 05 40-37). 포커스 · 앵커 · 따라오는 판이 가리지 않게
+//  - --kui-header-h: 헤더(80)가 잰 높이. 적는 이가 둘이면 큰 것
+//  - --kui-float-h: 아래 막대(60) · SplitPane의 이동 버튼 그룹 — 막대 윗변이 화면 아래에서 얼마나 떨어졌나(키버전 올림 포함).
 //    scroll-padding · 토스트가 읽는다. 쌓인 막대는 맨 위 것의 윗변이라 합이 아니라 큰 것, 둘이면 개발 때 경고
-//  - --kui-top-h: 셸 밖 최소 높이에서 빼는 위 띠(55 strip) + 앱의 검토 막대 — 둘 다 쌓이므로 합
-//  - --kui-bottom-h: 화면 아래에 고정한 막대의 쉬는 높이(막대 + 띄움 · 글쇠판 올림 뺌 — 결정 161 G14). 쌓이므로 합.
+//  - --kui-top-h: 셸 밖 최소 높이에서 빼는 위 밴드(55 strip) + 앱의 검토 막대 — 둘 다 쌓이므로 합
+//  - --kui-bottom-h: 화면 아래에 고정한 막대의 쉬는 높이(막대 + 띄움 · 키버전 올림 뺌 — 결정 161 G14). 쌓이므로 합.
 //    --kui-screen-h가 이만큼 줄고(tokens.css) 문서 끝 여백은 html padding-bottom 한 곳(base.css — WCAG C43 · EUI EuiBottomBar 꼴).
 //    쌓는 차례: 앱 막대(usePageVar)가 아래부터 적은 차례로, 패키지 막대(StickyBar)는 그 위 — 패키지 막대는 아래 몫을 --_below로 받는다
 // 지우면(막대가 사라지면) 기본값(CSS의 4rem · 0px)으로 돌아간다
-// 머리글 · 아래 막대가 있는 동안 키보드 초점이 그 뒤에 가리면 문서를 민다(108 — 웹킷 보정)
+// 헤더 · 아래 막대가 있는 동안 키보드 포커스가 그 뒤에 가리면 문서를 민다(108 — 웹킷 보정)
 import { useEffect, type RefObject } from "react"
 import { observeSize } from "../core/observe-size.ts"
 
@@ -119,8 +119,8 @@ function isPinned(el: HTMLElement) {
   return false
 }
 
-/** 108 — Tab 초점이 붙은 머리글 · 아래 막대에 가리면 문서를 민다(WCAG 2.4.11).
- *  html의 scroll-padding(108 CSS)이 하는 일인데 웹킷은 Tab 초점의 스크롤에 그 값을 쓰지 않는다(잼 2026-11-27 — 2A 점수 칸).
+/** 108 — Tab 포커스가 붙은 헤더 · 아래 막대에 가리면 문서를 민다(WCAG 2.4.11).
+ *  html의 scroll-padding(108 CSS)이 하는 일인데 웹킷은 Tab 포커스의 스크롤에 그 값을 쓰지 않는다(잼 2026-11-27 — 2A 점수 칸).
  *  다른 엔진은 이미 보이는 자리라 아무 일도 하지 않는다. 화면보다 큰 칸은 위쪽이 보이게 */
 function reveal(el: HTMLElement) {
   if (document.activeElement !== el) return
@@ -134,7 +134,7 @@ function reveal(el: HTMLElement) {
   else if (r.top < top) d = r.top - top
   if (Math.abs(d) >= 1) window.scrollBy({ top: d, behavior: "instant" })
 }
-/** 마지막 Tab 누름 — Tab으로 온 초점만 민다(코드 초점 · preventScroll은 앱이 고른 자리) */
+/** 마지막 Tab 누름 — Tab으로 온 포커스만 민다(코드 포커스 · preventScroll은 앱이 고른 자리) */
 let tabAt = -Infinity
 const onKeyDown = (e: KeyboardEvent) => {
   if (e.key === "Tab") tabAt = performance.now()
@@ -142,10 +142,10 @@ const onKeyDown = (e: KeyboardEvent) => {
 const onFocusIn = (e: FocusEvent) => {
   const el = e.target
   if (!(el instanceof HTMLElement) || performance.now() - tabAt > 500) return
-  // 엔진이 초점 스크롤을 마친 다음 프레임에 본다
+  // 엔진이 포커스 스크롤을 마친 다음 프레임에 본다
   requestAnimationFrame(() => reveal(el))
 }
-/** 머리글 · 아래 막대를 적는 이가 있는 동안만 본다 */
+/** 헤더 · 아래 막대를 적는 이가 있는 동안만 본다 */
 let watching = 0
 function watchFocus() {
   if (!watching++) {
@@ -159,8 +159,8 @@ function watchFocus() {
   }
 }
 
-/** 요소의 높이(테두리까지)를 쪽 변수에 적는다 — `isActive`가 거짓이거나 요소가 사라지면 걷는다.
- *  화면 아래에 고정한 앱 막대는 `--kui-bottom-h`에 — 패키지가 화면 높이 · 문서 끝 여백 · 초점 여백을 맞춘다 */
+/** 요소의 높이(테두리까지)를 쪽 변수에 적는다 — `isActive`가 거짓이거나 요소가 사라지면 제거한다.
+ *  화면 아래에 고정한 앱 막대는 `--kui-bottom-h`에 — 패키지가 화면 높이 · 문서 끝 여백 · 포커스 여백을 맞춘다 */
 export function usePageVar(
   name: PageVar,
   ref: RefObject<HTMLElement | null>,
@@ -184,7 +184,7 @@ export function usePageVar(
   }, [name, ref, isActive])
 }
 
-/** 붙은 머리글 안에 초점이 있는 동안 <html data-focus-in-header> — 위 여백을 0으로(글자마다 화면이 밀리지 않게) */
+/** 붙은 헤더 안에 포커스가 있는 동안 <html data-focus-in-header> — 위 여백을 0으로(글자마다 화면이 밀리지 않게) */
 export function useFocusInHeader(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current

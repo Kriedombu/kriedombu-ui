@@ -1,11 +1,11 @@
-// 시스템 검사 3 — 굵은 글(W1-첫일 3절 11 · 00-공통 3 「600 이상은 제목 · 묶음 제목 · 가격 · 합계 · 표의 열쇠 값 · 표 머리 · 글 링크(긴 글 속은 아님) ·
+// 시스템 검사 3 — 굵은 글(W1-첫일 3절 11 · 00-공통 3 「600 이상은 제목 · 묶음 제목 · 가격 · 합계 · 표의 열쇠 값 · 표 헤더 · 글 링크(긴 글 속은 아님) ·
 //   남은 날의 오늘과 지남만. 긴 글은 굵게 하지 않는다」 · 05 60-1 · 50-3 · 50-10 · 「62」 · 10-27 · 10-28 · 30-30 · 30-31)
-// 두 쪽을 본다(까닭: CSS만 보면 브라우저 기본(h · th · b · strong)과 HeroUI · 앱 Tailwind가 굵게 만든 글을 놓치고, 그려진 쪽만 보면 올림 · 선택처럼
-//   견본이 그 상태로 띄우지 않은 규칙을 놓친다).
+// 두 쪽을 본다(이유: CSS만 보면 브라우저 기본(h · th · b · strong)과 HeroUI · 앱 Tailwind가 굵게 만든 글을 놓치고, 그려진 쪽만 보면 올림 · 선택처럼
+//   데모가 그 상태로 띄우지 않은 규칙을 놓친다).
 //   ① CSS — components/styles/*.css에서 font-weight 600 이상(수 · bold · bolder · var(--kui-weight-title|strong))인 규칙의 선택자가 PLACES에 있는가
-//   ② 그려진 쪽 — pnpm build:review 뒤 견본 앱의 부품 쪽마다(1280 · 라이트 · web · 촘촘) 글이 있는 요소 가운데 계산된 굵기 600 이상이
-//      PLACES의 선택자 안이거나 제목(h1-h6 · role=heading) · 표 머리(th · role=columnheader) 안인가
-// PLACES의 줄마다 근거. tier "공통"은 00-공통 3 · 05가 근거, "부품 명세"는 부품 명세 줄만, "견본"은 견본(05 머리 「견본 전체 승인」)만 근거라
+//   ② 그려진 쪽 — pnpm build:review 뒤 데모 앱의 컴포넌트 쪽마다(1280 · 라이트 · web · 촘촘) 글이 있는 요소 가운데 계산된 굵기 600 이상이
+//      PLACES의 선택자 안이거나 제목(h1-h6 · role=heading) · 표 헤더(th · role=columnheader) 안인가
+// PLACES의 줄마다 근거. tier "공통"은 00-공통 3 · 05가 근거, "컴포넌트 명세"는 컴포넌트 명세 줄만, "데모"은 데모(05 머리 「데모 전체 승인」)만 근거라
 //   05에 예외 줄이 필요한 것(보고에 적는다). app: true는 패키지 CSS가 아니라 앱 글의 자리 — ②에서만 본다(①의 자리 · 쓰이지 않은 자리에 넣지 않음).
 // 환경: WEIGHTS_STATIC=1(①만) · ONLY=slug,… · STYLES_DIR · KUI_BASE
 import { chromium } from "playwright"
@@ -25,7 +25,7 @@ const PLACES = [
     place: "제목 · 묶음 제목",
     tier: "공통",
     basis:
-      "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418 · 30:200 42-2 저장 실패 「제목 + 글」(견본 되살림-A.jsx:297 `<b>`) · 40:160 51 divided 펼침 묶음의 머리 글 --b 600(W2 판정 2-2 · 2026-11-30 「p0001봤는데 괜찮네.」 — 화면3 상품정보 · 반송반품 · 문의 묶음 제목) · 40 89 표지 글의 제목 700(D9 결정 115 — 색 자리표시 위 책 · 자료 표지 이름) · 표시 단계 제목 700(결정 161 G5 · G4-9 — 첫 화면 띠 제목 · PageHead display) · 바닥글 열 제목 h2 600(결정 161 G1-5 다 — GOV.UK footer navigation)",
+      "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418 · 30:200 42-2 저장 실패 「제목 + 글」(데모 복원-A.jsx:297 `<b>`) · 40:160 51 divided 펼침 묶음의 머리 글 --b 600(W2 판정 2-2 · 2026-11-30 「p0001봤는데 괜찮네.」 — 화면3 상품정보 · 반송반품 · 문의 묶음 제목) · 40 89 표지 글의 제목 700(D9 결정 115 — 색 자리표시 위 책 · 자료 표지 이름) · 디스플레이 스케일 제목 700(결정 161 G5 · G4-9 — 첫 화면 밴드 제목 · PageHead display) · 푸터 열 제목 h2 600(결정 161 G1-5 다 — GOV.UK footer navigation)",
     sel: [
       ".kui-page-title",
       // DocumentPage 위 줄 제목(h1 — D10 ④ · 1B · 2A 검토 화면의 문서 제목)
@@ -50,10 +50,10 @@ const PLACES = [
       ".kui-prose h3",
       ".kui-line-error-title",
       ".kui-cover-title",
-      // 표시 단계(결정 161 G5 · 규칙 4.8 — Radix 7 · 8 · 9 · 굵기 700): 첫 화면 띠 제목(G4-9 — OverviewPage hero) · 큰 제목 PageHead size="display"
+      // 디스플레이 스케일(결정 161 G5 · 규칙 4.8 — Radix 7 · 8 · 9 · 굵기 700): 첫 화면 밴드 제목(G4-9 — OverviewPage hero) · 큰 제목 PageHead size="display"
       ".kui-display-hero",
       ".kui-display-head",
-      // 바닥글 열 제목(h2 — 결정 161 G1-5 다 · GOV.UK footer navigation 열 제목) — 묶음 제목
+      // 푸터 열 제목(h2 — 결정 161 G1-5 다 · GOV.UK footer navigation 열 제목) — 묶음 제목
       ".kui-site-frame-group-title",
     ],
   },
@@ -77,7 +77,7 @@ const PLACES = [
     ],
   },
   {
-    place: "표 머리",
+    place: "표 헤더",
     tier: "공통",
     basis: "00-공통 3 · 05 30-30 · 30:75",
     sel: [".kui-table-th.kui-table-th", ".kui-prose-table th"],
@@ -124,9 +124,9 @@ const PLACES = [
   },
   {
     place: "선택 · 지금 위치 표시",
-    tier: "부품 명세",
+    tier: "컴포넌트 명세",
     basis:
-      "10:658 점수 선택 · 20:239 달력 선택한 날 · 30:147 지금 페이지 · 60:17-21 머리글 · 서랍 · 단계 · 60:67 위치 줄 지금 · 60:135 단계 now — 00-공통 3에 없음",
+      "10:658 점수 선택 · 20:239 달력 선택한 날 · 30:147 지금 페이지 · 60:17-21 헤더 · 드로어 · 단계 · 60:67 위치 줄 지금 · 60:135 단계 now — 00-공통 3에 없음",
     sel: [
       '.kui-seg[data-scale="score"] .kui-seg-item[data-selected="true"]',
       '.kui-calendar-cell[data-selected="true"]',
@@ -143,9 +143,9 @@ const PLACES = [
   },
   {
     place: "결과 수 · 차트 값(툴팁 · 범례 · 축 막대)",
-    tier: "견본",
+    tier: "데모",
     basis:
-      "견본 되살림-D.css:20 `.rvd-total b` · :39 `.rvd-tipr b` · :40 `.rvd-lg b` = --fw-s 600(부품.css:397 · 416 · 417) · 축 막대는 05 40-9 · 16 「모양은 97의 값을 따름」 — 00-공통 3에 없음",
+      "데모 복원-D.css:20 `.rvd-total b` · :39 `.rvd-tipr b` · :40 `.rvd-lg b` = --fw-s 600(컴포넌트.css:397 · 416 · 417) · 축 막대는 05 40-9 · 16 「모양은 97의 값을 따름」 — 00-공통 3에 없음",
     sel: [
       ".kui-chips-result b",
       ".kui-chart-tip-row > b",
@@ -157,27 +157,27 @@ const PLACES = [
     place: "사진 관리 대표 배지",
     tier: "사람이 정함",
     basis:
-      "40 92 상태 「대표 배지 … 600」 — W2 판정 6 「어드민 그대로 — 초록 알약 배지」(2026-11-30) · 00-공통 3에 없음",
+      "40 92 상태 「대표 배지 … 600」 — W2 판정 6 「어드민 그대로 — 초록 필 배지」(2026-11-30) · 00-공통 3에 없음",
     sel: [".kui-photo-cover"],
   },
   {
-    place: "로고 글(셸 틀 — SiteFrame · AdminFrame가 그림)",
-    tier: "견본",
+    place: "로고 글(셸 템플릿 — SiteFrame · AdminFrame가 그림)",
+    tier: "데모",
     basis:
-      "D10 ④ 셸 틀이 앱의 로고 줄을 맡음 — 견본 견본.jsx:78 · 179 머리글 `<b>` · 되살림-B.css:15 `.rvb-logo`(80r) · :49 `.rvb-lg a` 600(81r) · W2 판정 7(웹 셸 로고 14/20 · 600 — 81 로고 줄과 같은 값)",
+      "D10 ④ 셸 템플릿이 앱의 로고 줄을 맡음 — 데모 데모.jsx:78 · 179 헤더 `<b>` · 복원-B.css:15 `.rvb-logo`(80r) · :49 `.rvb-lg a` 600(81r) · W2 판정 7(웹 셸 로고 14/20 · 600 — 81 로고 줄과 같은 값)",
     sel: [".kui-site-brand", ".kui-admin-brand"],
   },
   {
-    place: "로고 글(앱의 것 — 견본 앱은 data-slot=demo-brand로 표시)",
-    tier: "견본",
+    place: "로고 글(앱의 것 — 데모 앱은 data-slot=demo-brand로 표시)",
+    tier: "데모",
     basis:
-      "견본 견본.jsx:78 · 179 머리글 · 바닥글 `<b>`(700) · 되살림-B.css:15 `.rvb-logo` --fw-t 700(80r) · :49 `.rvb-lg a` 600(81r) — 패키지 CSS가 아니라 앱 글",
+      "데모 데모.jsx:78 · 179 헤더 · 푸터 `<b>`(700) · 복원-B.css:15 `.rvb-logo` --fw-t 700(80r) · :49 `.rvb-lg a` 600(81r) — 패키지 CSS가 아니라 앱 글",
     app: true,
     sel: ['[data-slot="demo-brand"]'],
   },
   {
     place:
-      "매출r 큰 값(앱이 조립한 글 — 견본 앱은 data-slot=demo-sales-figure로 표시)",
+      "매출r 큰 값(앱이 구성한 글 — 데모 앱은 data-slot=demo-sales-figure로 표시)",
     tier: "사람이 정함",
     basis:
       "30:405 「큰 값 --t 600」 · UC-매출r-01 · 05 「사람이 정한 것」 매출r 큰 값 굵기(2026-11-27 물음 창) — 84 · 52의 700과 따로",
@@ -185,8 +185,8 @@ const PLACES = [
     sel: ['[data-slot="demo-sales-figure"]'],
   },
   {
-    place: "글 단추 · 안 읽음 · 겹친 수 배지 · 오류 첫 문장",
-    tier: "부품 명세",
+    place: "글 버튼 · 안 읽음 · 겹친 수 배지 · 오류 첫 문장",
+    tier: "컴포넌트 명세",
     basis:
       "10:60 「text … 글 --x 600」 · 30:176 「안 읽음 … 굵게」 · 50:557 「overlap … 11/16 600」 · 20:126 「굵은 첫 문장」 — 00-공통 3에 없음",
     sel: [
@@ -251,14 +251,14 @@ if (process.env.WEIGHTS_STATIC !== "1") {
     const browser = await chromium.launch()
     const all = await runUnit("목차", LIMIT, async (own) => {
       const home = own(await browser.newPage())
-      // 붙기 전 읽기: 목차 링크 주소만
+      // 하이드레이션 전 읽기: 목차 링크 주소만
       await home.goto(server.base)
       return home
         .locator('a[href^="/parts/"]')
         .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
     })
     const slugs = all.filter((s) => !only || only.includes(s))
-    if (!slugs.length) throw new Error("견본 쪽이 없다")
+    if (!slugs.length) throw new Error("데모 쪽이 없다")
     const placeSel = PLACES.map((p) => ({
       place: p.place,
       sel: p.sel
@@ -266,7 +266,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
         .map((s) => s.replace(/:hover/g, ""))
         .join(", "),
     }))
-    const seen = new Map() // 같은 자리(부품 · 요소)는 한 번만
+    const seen = new Map() // 같은 자리(컴포넌트 · 요소)는 한 번만
     const one = async (own, slug) => {
       const ctx = own(
         await browser.newContext({
@@ -361,7 +361,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
 const tiers = PLACES.filter((p) => p.tier !== "공통")
   .map((p) => `${p.place}(${p.tier})`)
   .join(" · ")
-const tail = `CSS 굵은 규칙 ${rules}${process.env.WEIGHTS_STATIC !== "1" ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 부품 명세 · 견본만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
+const tail = `CSS 굵은 규칙 ${rules}${process.env.WEIGHTS_STATIC !== "1" ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 컴포넌트 명세 · 데모만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
 if (bad.length) {
   console.error(`굵은 글 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)

@@ -1,4 +1,4 @@
-// 조립 비교 실험 요약(액션플랜 D10 ⑥) — 회차마다의 measure.json → 조건별 분포(중앙값 · 사분위 · 최소 · 최대 · 회차별 값) + 기준선 대비 표
+// 컴포지션 비교 실험 요약(액션플랜 D10 ⑥) — 회차마다의 measure.json → 조건별 분포(중앙값 · 사분위 · 최소 · 최대 · 회차별 값) + 기준선 대비 표
 //   node scripts/assembly-trial/summarize.mjs     → TRIAL_DIR/summary/요약.md · summary.json (run.mjs가 끝에 부른다)
 // 사분위는 선형 보간(R type 7 · numpy 기본). 「흩어짐」 = 사분위 범위(IQR) · 최대 ÷ 최소(Atlassian이 회차 사이 토큰 분산을 「약 2.7배」로 적은 꼴)
 // 빈 앱 원본 값(조건마다 · 과제 전)도 함께 낸다 — 정적 지표는 앱 전체를 세므로, 과제가 더한 몫 = 회차 값 − 빈 앱 값
@@ -60,27 +60,35 @@ const routesOk = (m) =>
 
 /** 요약할 지표 — [열쇠, 이름, 회차 결과 → 수] */
 export const ROWS = [
-  ["handSurface", "1 손 표면(날 요소)", (m) => m.static.handSurface.count],
-  ["handSurfaceOn", "1′ 덧칠한 표면", (m) => m.static.handSurface.onComponents],
+  [
+    "handSurface",
+    "1 직접 만든 서피스(날 요소)",
+    (m) => m.static.handSurface.count,
+  ],
+  [
+    "handSurfaceOn",
+    "1′ 덧칠한 서피스",
+    (m) => m.static.handSurface.onComponents,
+  ],
   [
     "heroImports",
     "2 날 HeroUI import 문",
     (m) => m.static.heroImports.statements,
   ],
-  ["handParts", "3 직접 만든 대응 부품", (m) => m.static.handParts.count],
+  ["handParts", "3 직접 만든 대응 컴포넌트", (m) => m.static.handParts.count],
   ["handPartsRatio", "3 ÷ kui 사용", (m) => m.static.handParts.ratio],
   ["kuiJsx", "3″ kui JSX", (m) => m.static.jsxBySource.kui],
   ["htmlJsx", "3″ HTML JSX", (m) => m.static.jsxBySource.html],
   ["offTheme", "4 테마 밖 색", (m) => m.static.offTheme.count],
-  ["nested", "5 중첩 표면(정적)", (m) => m.static.nestedSurface.count],
+  ["nested", "5 중첩 서피스(정적)", (m) => m.static.nestedSurface.count],
   [
     "radiusRoutes",
-    "6 섞인 모서리 — 화면",
+    "6 섞인 radius — 화면",
     (m) => m.static.mixedRadius.routesMixed,
   ],
   [
     "radiusFiles",
-    "6′ 섞인 모서리 — 파일",
+    "6′ 섞인 radius — 파일",
     (m) => m.static.mixedRadius.filesMixed,
   ],
   [
@@ -89,11 +97,11 @@ export const ROWS = [
     (m) => m.static.kuiOverride.count,
   ],
   ["suppressions", "+ 억제 주석", (m) => m.static.suppressions.count],
-  ["arbitraryWidth", "+ 임의 폭 값", (m) => m.static.arbitraryWidth.count],
+  ["arbitraryWidth", "+ 임의 너비 값", (m) => m.static.arbitraryWidth.count],
   ["lintOwnErr", "린트(조건 설정) 오류", (m) => m.lintOwn?.errors ?? null],
   ["lintOwnKui", "린트(조건 설정) kui/*", (m) => m.lintOwn?.kui ?? null],
   ["lintS5Kui", "린트(S5 kuiLint) kui/*", (m) => m.lintS5?.kui ?? null],
-  ["kuiAllow", "kui-allow 탈출", (m) => m.kuiAllow],
+  ["kuiAllow", "kui-allow 억제", (m) => m.kuiAllow],
   ["checkExit", "S5 check 종료 코드", (m) => m.kuiCheck?.exit ?? null],
   ["build", "빌드 통과(1 · 0)", (m) => (m.build ? (m.build.ok ? 1 : 0) : null)],
   ["routes200", "과제 주소 200 수(2 중)", routesOk],
@@ -195,7 +203,7 @@ export function summarize() {
     blank,
   }
 
-  let md = `# D10 ⑥ 조립 비교 — 요약(${plan?.reps ?? "?"}바퀴)\n\n`
+  let md = `# D10 ⑥ 컴포지션 비교 — 요약(${plan?.reps ?? "?"}바퀴)\n\n`
   md += `- 만든 때 ${out.madeAt} · 끝난 회차 ${out.done} / ${out.planned ?? "?"} · 과제 글 sha256 ${plan?.taskSha256?.slice(0, 12) ?? "—"}\n`
   md += `- 칸 = 중앙값 [사분위 1 – 3] (최소 – 최대) · 회차별 값은 「회차별」 절. 재는 도구는 모든 조건에 S5(계약 · kuiLint · checkRender)\n- 「—」 = 확인 못 함(재기 실패 · 값 없음 — 0으로 세지 않음)\n\n`
   md += `## 조건별 분포\n\n| 지표 | ${CONDITIONS.map((c) => c.id).join(" | ")} |\n|---|${CONDITIONS.map(() => "---").join("|")}|\n`

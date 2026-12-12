@@ -15,7 +15,7 @@ const said = (dir, f) => {
   return Array.isArray(d.said) ? d.said.filter(Boolean) : null
 }
 const N = 8
-/** 앞줄의 끝 · 뒷줄의 머리(역할 말이 앞에 붙은 줄은 마지막 토막도) */
+/** 앞줄의 끝 · 뒷줄의 머리(역할 말이 앞에 붙은 줄은 마지막 코드 예도) */
 const tail = (s) => s.slice(-N)
 const heads = (s) => [
   ...new Set([s.slice(0, N), (s.split(", ").at(-1) ?? s).slice(0, N)]),

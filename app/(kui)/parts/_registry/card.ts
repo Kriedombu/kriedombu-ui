@@ -69,7 +69,7 @@ export const CARD: Part[] = [
     no: "55",
     slug: "banner",
     name: "Banner",
-    title: "배너 띠 · 얇은 안내 띠",
+    title: "배너 밴드 · 얇은 안내 밴드",
     group,
     layer: "분자",
     load: () => import("../_demos/banner"),

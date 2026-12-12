@@ -3,8 +3,8 @@
   "name": "StableLabel",
   "path": "dist/button/StableLabel.d.ts",
   "import": "import { StableLabel } from \"kriedombu-ui\"",
-  "summary": "나올 수 있는 글을 한 칸에 겹쳐 폭을 가장 긴 글로 잡는다",
-  "description": "나올 수 있는 글을 한 칸에 겹쳐 폭을 가장 긴 글로 잡는다 — 글이 바뀌어도 폭이 그대로(명세 10 가-4)",
+  "summary": "나올 수 있는 글을 한 칸에 겹쳐 너비를 가장 긴 글로 잡는다",
+  "description": "나올 수 있는 글을 한 칸에 겹쳐 너비를 가장 긴 글로 잡는다 — 글이 바뀌어도 너비가 그대로(명세 10 가-4)",
   "jsDocTags": {},
   "layer": null,
   "layerEn": null,
@@ -38,17 +38,17 @@
   "stories": [
     {
       "id": "stable-label--1",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { StableLabel } from \"kriedombu-ui\"\n\n<button type=\"submit\">\n  <StableLabel labels={[\"저장\", \"저장하는 중\"]}>{isPending ? \"저장하는 중\" : \"저장\"}</StableLabel>\n</button>"
     },
     {
       "id": "stable-label--2",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { StableLabel } from \"kriedombu-ui\"\n\n<StableLabel labels={[\"모두 펼치기\", \"모두 접기\"]}>{allOpen ? \"모두 접기\" : \"모두 펼치기\"}</StableLabel>"
     },
     {
       "id": "stable-label--3",
-      "name": "쓰는 법 덧토막 3",
+      "name": "사용법 추가 코드 예 3",
       "snippet": "import { StableLabel } from \"kriedombu-ui\"\n\n<a href=\"/cart\">\n  <StableLabel labels={[\"장바구니\", \"장바구니(99+)\"]}>{`장바구니(${count})`}</StableLabel>\n</a>"
     }
   ]

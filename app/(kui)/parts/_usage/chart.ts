@@ -1,4 +1,4 @@
-// 쓰는 법 — 차트(97-99) · 원문 docs/명세/40-카드-사진-배치-차트.md
+// 사용법 — 차트(97-99) · 원문 docs/명세/40-카드-사진-배치-차트.md
 import type { Usage } from "../usage.ts"
 
 export const CHART: Record<string, Usage> = {

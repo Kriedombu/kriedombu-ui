@@ -1,12 +1,12 @@
 // 시스템 검사 8 — 선명한 색의 면적과 자리(W1-첫일 3절 11 · 00-공통 4 · 05 60-6 · 05 50-1 · 2 · 01-테마 열린 것 「화면 사진으로 면적(선명한 색의 비율)을
 //   재는 것은 W1」 · docs/팔레트.md 「근거 없음: 면적 비」)
 // 선명한 역할 = 강조 · 뜻 채움: action · action-hover · accent · accent-hover · danger · danger-fill · danger-fill-hover · success · warning
-//   (옅은 칸 *-soft · 글 · 선 · 초점 고리는 바탕이 아니라 뺌. 다크의 action은 채도가 낮아도 역할로 셈)
-// 견본 앱의 쪽마다 —
-//   가. 자리 — 웹 테마 · 라이트 · 1280 · 촘촘에서, 바탕색(::before · ::after 포함)이나 SVG 채움이 그 요소 문맥의 선명한 역할 값과 같은 요소가
-//       PLACES(00-공통 4 · 05의 자리)의 부품 자리(data-slot) 안인가. 아니면 위반
+//   (옅은 칸 *-soft · 글 · 선 · 포커스 링은 바탕이 아니라 뺌. 다크의 action은 채도가 낮아도 역할로 셈)
+// 데모 앱의 쪽마다 —
+//   가. 자리 — 웹 테마 · 라이트 · 1280 · 촘촘에서, 배경색(::before · ::after 포함)이나 SVG 채움이 그 요소 컨텍스트의 선명한 역할 값과 같은 요소가
+//       PLACES(00-공통 4 · 05의 자리)의 컴포넌트 자리(data-slot) 안인가. 아니면 위반
 //   나. 면적 — 네 테마(웹 · 어드민 × 라이트 · 다크) · 1280에서 글을 투명하게 한 전체 쪽 사진의 화소 가운데 선명한 역할 색(±2)의 비율.
-//       문턱 AREA_MAX(기본 아래 값)를 넘으면 위반. **문턱은 명세에 근거가 없어 만든 쪽이 잰 값으로 제안한 것 — 사람이 정할 것**
+//       임계값 AREA_MAX(기본 아래 값)를 넘으면 위반. **임계값은 명세에 근거가 없어 만든 쪽이 잰 값으로 제안한 것 — 사람이 정할 것**
 // 환경: ONLY=slug,… · AREA_MAX(%) · KUI_BASE · ACCENT_DUMP=1(자리 밖 요소를 모두 보임)
 import { chromium } from "playwright"
 
@@ -31,14 +31,14 @@ const VIVID = [
   "warning",
 ]
 // 자리 — 요소가 slots 가운데 하나의 안이고(cls가 있으면 요소 클래스도 맞고, roles가 있으면 그 역할만) tier "공통"은 00-공통 4 · 05가 근거,
-//   "부품 명세"는 부품 명세 줄만 근거라 05(00-공통 4의 목록)에 더할 줄이 필요한 것
+//   "컴포넌트 명세"는 컴포넌트 명세 줄만 근거라 05(00-공통 4의 목록)에 더할 줄이 필요한 것
 const ACCENT = ["action", "action-hover", "accent", "accent-hover"]
 const PLACES = [
   {
-    place: "주 단추 · 위험 단추",
+    place: "primary 버튼 · 위험 버튼",
     tier: "공통",
-    basis: "00-공통 4 「주 단추」 · 01-테마 2 `danger-fill`(삭제 단추)",
-    // 어느 부품 안이든 채움 단추 꼴 — HeroUI 꼴 클래스(부품이 직접 감싼 HeroUI Button) 또는 1 · 2의 data-variant="primary"(ButtonLink 포함)
+    basis: "00-공통 4 「primary 버튼」 · 01-테마 2 `danger-fill`(삭제 버튼)",
+    // 어느 컴포넌트 안이든 solid 버튼 꼴 — HeroUI 꼴 클래스(컴포넌트가 직접 감싼 HeroUI Button) 또는 1 · 2의 data-variant="primary"(ButtonLink 포함)
     slots: null,
     test: (f) =>
       /\bbutton--(primary|danger)\b/.test(f.cls) ||
@@ -59,7 +59,7 @@ const PLACES = [
   },
   {
     place: "체크 · 라디오 오류 네모",
-    tier: "부품 명세",
+    tier: "컴포넌트 명세",
     basis: "10:436 「오류 선과 네모 danger」",
     slots: ["checkbox", "checkbox-group", "radio-group"],
     roles: ["danger", "danger-fill"],
@@ -71,15 +71,15 @@ const PLACES = [
     slots: ["count-badge"],
   },
   {
-    place: "진행 막대 · 정도 막대",
+    place: "진행 막대 · 미터",
     tier: "공통",
-    basis: "00-공통 4 · 05 50-1 · 2 「72 · 73 채움」(73 tone은 뜻 색)",
+    basis: "00-공통 4 · 05 50-1 · 2 「72 · 73 채움」(73 tone은 시맨틱 색)",
     slots: ["progress-bar", "meter", "busy-note"],
   },
   {
-    place: "미끄럼 막대",
+    place: "슬라이더",
     tier: "공통",
-    basis: "00-공통 4 · 05 20-9 「미끄럼 막대 채움 강조」",
+    basis: "00-공통 4 · 05 20-9 「슬라이더 채움 강조」",
     slots: ["slider"],
   },
   {
@@ -123,14 +123,14 @@ const PLACES = [
   },
   {
     place: "단계 오류 막대",
-    tier: "부품 명세",
+    tier: "컴포넌트 명세",
     basis: "60:135 「error 막대 --danger」",
     slots: ["stepper"],
     roles: ["danger", "danger-fill"],
   },
   {
     place: "페이지 번호 지금 페이지 채움",
-    tier: "부품 명세",
+    tier: "컴포넌트 명세",
     basis:
       "30 41 상태 「지금 페이지 = 강조색 채움 바탕 accent」 — 11A 「강조색 채움 금지」의 예외(W2 판정 10 · 사용자가 짚어 고름)",
     slots: ["pagination"],
@@ -138,14 +138,14 @@ const PLACES = [
     roles: ACCENT,
   },
   {
-    place: "옆 메뉴 지금 위치 띠",
-    tier: "부품 명세",
-    basis: "60 81 상태 「판 왼쪽 끝 2px --accent 띠」",
+    place: "사이드 내비게이션 지금 위치 밴드",
+    tier: "컴포넌트 명세",
+    basis: "60 81 상태 「판 왼쪽 끝 2px --accent 밴드」",
     slots: ["side-nav"],
     cls: /\bkui-side-item\b/,
   },
 ]
-// 면적 문턱 — 명세에 근거 없음. docs/팔레트.md W0 실측(1280 라이트 · 데모 띠 뺌) 웹 4.4% · 어드민 0.9%와 이 검사의 부품 쪽 최대(배너 8.04%)를 보고
+// 면적 임계값 — 명세에 근거 없음. docs/팔레트.md W0 실측(1280 라이트 · 데모 밴드 뺌) 웹 4.4% · 어드민 0.9%와 이 검사의 컴포넌트 쪽 최대(배너 8.04%)를 보고
 //   만든 쪽이 제안하는 값 [사람이 정할 것]
 const AREA_MAX = Number(process.env.AREA_MAX ?? 10)
 
@@ -163,7 +163,7 @@ try {
   const browser = await chromium.launch()
   const all = await runUnit("목차", LIMIT, async (own) => {
     const home = own(await browser.newPage())
-    // 붙기 전 읽기: 목차 링크 주소만
+    // 하이드레이션 전 읽기: 목차 링크 주소만
     await home.goto(server.base)
     return home
       .locator('a[href^="/parts/"]')
@@ -181,7 +181,7 @@ try {
     const page = await ctx.newPage()
     await openReady(page, `${server.base}/parts/${slug}`)
     await page.waitForTimeout(300)
-    // 테마 · 밀도 · 모서리 · 라이트/다크를 바꾸고 크기가 멈출 때까지(setLook — check:test-waits ㉙)
+    // 테마 · 밀도 · radius · 라이트/다크를 바꾸고 크기가 멈출 때까지(setLook — check:test-waits ㉙)
     const set = async (theme, mode) => {
       await page.evaluate((m) => {
         const html = document.documentElement
@@ -406,15 +406,15 @@ const unusedPlaces = PLACES.filter((p) => !usedPlaces.has(p.place)).map(
   (p) => p.place
 )
 const tail = [
-  `면적(쪽 ${perSlug.size} × 테마 4 = ${areas.length}): 최대 ${pct(0)}% · 상위 10% ${pct(0.1)}% · 중앙 ${pct(0.5)}% · 문턱 ${AREA_MAX}%(만든 쪽 제안 — 사람이 정할 것)`,
+  `면적(쪽 ${perSlug.size} × 테마 4 = ${areas.length}): 최대 ${pct(0)}% · 상위 10% ${pct(0.1)}% · 중앙 ${pct(0.5)}% · 임계값 ${AREA_MAX}%(만든 쪽 제안 — 사람이 정할 것)`,
   `0보다 큰 쪽(네 테마 가운데 큰 값): ${top.map((a) => `${a.slug} ${a.pct.toFixed(2)}%(${a.theme}-${a.mode})`).join(" · ")}`,
-  `부품 명세만이 근거인 자리(05에 더할 줄): ${PLACES.filter(
-    (p) => p.tier === "부품 명세"
+  `컴포넌트 명세만이 근거인 자리(05에 더할 줄): ${PLACES.filter(
+    (p) => p.tier === "컴포넌트 명세"
   )
     .map((p) => p.place)
     .join(" · ")}`,
   unusedPlaces.length
-    ? `견본이 처음 그린 모습에서 만나지 않은 자리(누른 뒤 · 켠 뒤에 나타남 — 확인 못 함): ${unusedPlaces.join(" · ")}`
+    ? `데모가 처음 그린 모습에서 만나지 않은 자리(누른 뒤 · 켠 뒤에 나타남 — 확인 못 함): ${unusedPlaces.join(" · ")}`
     : "",
 ]
   .filter(Boolean)

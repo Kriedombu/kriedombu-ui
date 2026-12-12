@@ -14,7 +14,7 @@ import { WAIT_MS } from "../lib.mjs"
 const WRAP = '[data-testid="filter-wrap"]'
 const CARDS = '[data-slot="product-card"]'
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
-/** 도구 줄 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 폭(W2 판정 2-6) */
+/** 툴바 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 너비(W2 판정 2-6) */
 const lineOf = (t, tools, pager) =>
   t.page.evaluate(
     ([ts, ps]) => {
@@ -46,7 +46,7 @@ export default {
   path: "/screens/products",
   tests: {
     ...stateTests(),
-    "W2 판정 7 — 웹 머리글 로고: 고리 24 + 14/20 600 · 고리↔글 12(어드민 옆 막대 로고와 같은 값)":
+    "W2 판정 7 — 웹 헤더 로고: 고리 24 + 14/20 600 · 고리↔글 12(어드민 사이드바 로고와 같은 값)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -74,10 +74,10 @@ export default {
         t.near(m[2], 12, 0.5, "고리↔글 12")
         t.eq(m[3], "true", "고리는 읽지 않음")
       },
-    "W2 판정 3-3 — 머리글 아래 선은 내리기 전에도 1px separator · 왼쪽 필터 칸 오른쪽 1px separator 세로선이 위로 머리글 선 · 아래로 바닥글 선과 만남 · 위쪽 필터는 세로선 없음":
+    "W2 판정 3-3 — 헤더 아래 선은 내리기 전에도 1px separator · 왼쪽 필터 칸 오른쪽 1px separator 세로선이 위로 헤더 선 · 아래로 푸터 선과 만남 · 위쪽 필터는 세로선 없음":
       async (t) => {
         await begin(t)
-        // 창 1280(시험 기본) — 부모 1168
+        // 창 1280(테스트 기본) — 부모 1168
         await t.open({ cat: "box" })
         const header = '[data-slot="site-header"]'
         const sep = await t.token(header, "separator")
@@ -108,10 +108,10 @@ export default {
           }, header)
         const m = await read()
         t.eq(m.scrolled, false, "내리기 전")
-        t.eq(m.head.slice(0, 2), ["1px", sep], "머리글 아래 선 1px separator")
-        t.eq(m.line, ['""', "1px", sep], "세로선 1px · 머리글 선과 같은 색")
-        t.near(m.cell.top, m.head[2], 0.5, "위로 머리글 선과 만남")
-        t.near(m.cell.bottom, m.foot, 0.5, "아래로 바닥글 선과 만남")
+        t.eq(m.head.slice(0, 2), ["1px", sep], "헤더 아래 선 1px separator")
+        t.eq(m.line, ['""', "1px", sep], "세로선 1px · 헤더 선과 같은 색")
+        t.near(m.cell.top, m.head[2], 0.5, "위로 헤더 선과 만남")
+        t.near(m.cell.bottom, m.foot, 0.5, "아래로 푸터 선과 만남")
         t.ok(
           m.cell.right >= m.aside.right - 0.5,
           "선은 필터 칸 오른쪽(칸 안 글을 가르지 않음)"
@@ -125,26 +125,26 @@ export default {
         t.eq(
           await t.css(header, "border-bottom-color"),
           sep,
-          "위쪽 필터도 머리글 선"
+          "위쪽 필터도 헤더 선"
         )
       },
-    "UC-화면1-01 왼쪽 필터 — 부모 760부터 칸 208 + 사이 32, 759는 필터 단추가 오른쪽 서랍(초기화 · n개 보기)":
+    "UC-화면1-01 왼쪽 필터 — 부모 760부터 칸 208 + 사이 32, 759는 필터 버튼이 오른쪽 드로어(초기화 · n개 보기)":
       async (t) => {
         await begin(t)
         await t.open()
         await atParent(t, WRAP, 760)
         const left = await box(t, '[data-testid="filter-left"]')
-        t.near(left.width, 208, 1, "왼쪽 칸 208")
+        t.near(left.width, 208, 1, "왼쪽 패널 208")
         const list = await box(t, CARDS)
         t.near(list.x - (left.x + left.width), 32, 1, "사이 32")
         t.ok(
           !(await t.$('[data-testid="filter-drawer-box"]').isVisible()),
-          "760에서 서랍 단추 없음"
+          "760에서 드로어 버튼 없음"
         )
         await atParent(t, WRAP, 759)
         t.ok(
           !(await t.$('[data-testid="filter-left"]').isVisible()),
-          "759에서 왼쪽 칸 없음"
+          "759에서 왼쪽 패널 없음"
         )
         await hydrated(t, '[data-testid="filter-drawer-box"] button')
         await t.$('[data-testid="filter-drawer-box"] button').click()
@@ -156,9 +156,9 @@ export default {
           d.x + d.width,
           (await t.page.viewportSize()).width,
           1,
-          "오른쪽 서랍"
+          "오른쪽 드로어"
         )
-        t.ok((await dlg.textContent()).includes("24개 보기"), "결과 단추 글")
+        t.ok((await dlg.textContent()).includes("24개 보기"), "결과 버튼 글")
         t.ok((await dlg.textContent()).includes("초기화"), "초기화")
       },
     "W2 판정 2-6 — 창 720 · 800 · 864 · 960 · 1280에서 검색 줄(왼쪽 필터) · 필터 줄(위쪽 필터) 한 줄 · 검색 224-320 · 41 한 줄":
@@ -173,7 +173,7 @@ export default {
             await t.open(q)
             const m = await lineOf(t, bar, '[data-slot="pagination-nav"]')
             const tag = `${q.filter ?? "left"} ${vw}`
-            // 왼쪽 필터는 부모 760 아래만 서랍 단추가 보인다(720) — 검색 · 서랍 단추 · 정렬, 그 위는 검색 · 정렬
+            // 왼쪽 필터는 부모 760 아래만 드로어 버튼이 보인다(720) — 검색 · 드로어 버튼 · 정렬, 그 위는 검색 · 정렬
             t.eq(m.tools.length, vw === 720 ? n[0] : n[1], `${tag} 조각 수`)
             t.ok(spread(m.tools) < 1, `${tag} 한 줄 ${m.tools}`)
             t.ok(spread(m.hs) < 1, `${tag} 조각 높이 같음 ${m.hs}`)
@@ -186,7 +186,7 @@ export default {
             t.eq(await t.overflow(), 0, `${tag} 넘침`)
           }
       },
-    "UC-화면1-02 위쪽 필터 — 제목 아래 가로 줄(검색 · 필터 단추 · 정렬)":
+    "UC-화면1-02 위쪽 필터 — 제목 아래 가로 줄(검색 · 필터 버튼 · 정렬)":
       async (t) => {
         await begin(t)
         await t.open({ filter: "top" })
@@ -197,12 +197,12 @@ export default {
           (await t.page
             .locator('[data-testid="filter-bar"] [data-slot="filter-pick"]')
             .count()) === 2,
-          "필터 단추 둘"
+          "필터 버튼 둘"
         )
         t.eq(
           await t.page.locator('[data-testid="filter-left"]').count(),
           0,
-          "왼쪽 칸 없음"
+          "왼쪽 패널 없음"
         )
       },
     "UC-화면1-03 빈 — 점선 빈 화면 · 조건을 줄이라는 글 + 「필터 초기화」":
@@ -237,7 +237,7 @@ export default {
         t.ok((await t.page.locator(CARDS).count()) > 0, "앞 카드가 남음")
         await t.page.waitForURL(/cat=box/)
       },
-    "UC-화면1-05 성공 — 카드 격자 · 상품 카드는 옅은 테두리(꼴은 기본 flush — 화면이 고르지 않음 · W2 판정 4-3) · 페이지 번호":
+    "UC-화면1-05 성공 — 카드 그리드 · 상품 카드는 옅은 테두리(꼴은 기본 flush — 화면이 고르지 않음 · W2 판정 4-3) · 페이지 번호":
       async (t) => {
         await begin(t)
         await t.open()
@@ -293,9 +293,9 @@ export default {
         "건수"
       )
       await hydrated(t, '[data-slot="pagination"] a')
-      // 글꼴이 늦게 와 머리글 높이(scroll-padding-top)가 바뀌지 않게
+      // 글꼴이 늦게 와 헤더 높이(scroll-padding-top)가 바뀌지 않게
       await t.page.evaluate(() => document.fonts.ready)
-      // 끝까지 내리고 머리글이 다 줄어든 뒤에 누른다 — 줄어드는 0.2초 동안 누르면 번호의 자리가 16 옮겨 간다
+      // 끝까지 내리고 헤더가 다 줄어든 뒤에 누른다 — 줄어드는 0.2초 동안 누르면 번호의 자리가 16 옮겨 간다
       await t.scrolledTo(
         await t.page.evaluate(() => document.body.scrollHeight),
         { scrolled: true }
@@ -314,7 +314,7 @@ export default {
           parseFloat(
             getComputedStyle(document.documentElement).scrollPaddingTop
           ) || 0
-        // 머리글 밑으로 들어가지 않고(−2) 위 줄에 붙음(새 페이지의 위쪽 글이 몇 px 바뀌는 것은 둠 — +24)
+        // 헤더 밑으로 들어가지 않고(−2) 위 줄에 붙음(새 페이지의 위쪽 글이 몇 px 바뀌는 것은 둠 — +24)
         return top >= pad - 2 && top <= pad + 24
       })
       await t.wait(400)
@@ -398,7 +398,9 @@ export default {
       await t.wait(500)
       t.eq(await historyLength(t), before + 1, "기록 하나")
     },
-    "UC-화면1-12 키보드 — 서랍은 Esc로 닫히고 초점은 필터 단추": async (t) => {
+    "UC-화면1-12 키보드 — 드로어는 Esc로 닫히고 포커스는 필터 버튼": async (
+      t
+    ) => {
       await begin(t)
       await t.open()
       await atParent(t, WRAP, 600)
@@ -409,7 +411,7 @@ export default {
       await t.page.getByRole("dialog").waitFor()
       await t.page.keyboard.press("Escape")
       await t.page.getByRole("dialog").waitFor({ state: "detached" })
-      // 초점 되돌림은 창이 떨어진 뒤의 정리(효과)에서 온다 — 될 때까지 다시 읽고(5초) 끝까지 아니면 아래에서 빨강(잼 2026-11-29: chromium 6번째 바퀴에서 떨어진 직후 읽어 빨강)
+      // 포커스 되돌림은 창이 떨어진 뒤의 정리(효과)에서 온다 — 될 때까지 다시 읽고(5초) 끝까지 아니면 아래에서 빨강(잼 2026-11-29: chromium 6번째 바퀴에서 떨어진 직후 읽어 빨강)
       await t.page
         .waitForFunction(
           () =>
@@ -421,7 +423,7 @@ export default {
         .catch(() => {})
       t.ok(
         await btn.evaluate((b) => b === document.activeElement),
-        "초점이 필터 단추"
+        "포커스가 필터 버튼"
       )
     },
     "UC-화면1-13 자바스크립트 없이 검색 — GET 폼으로 같은 결과": async (
@@ -431,7 +433,7 @@ export default {
       const off = await ctx.browser().newContext({ javaScriptEnabled: false })
       const page = await off.newPage()
       try {
-        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await page.goto(`${t.base}/screens/products`)
         await page.locator('input[name="q"]').fill("테이프")
         await page.keyboard.press("Enter")

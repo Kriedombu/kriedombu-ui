@@ -1,6 +1,6 @@
 "use client"
 
-// 60 아래 고정 막대 — 대런 웹 product/cart-picker.tsx:277-862 · 되살림-A 60r. 담기 · 거절 · 서버 확인은 앱
+// 60 아래 고정 막대 — 대런 웹 product/cart-picker.tsx:277-862 · 복원-A 60r. 담기 · 거절 · 서버 확인은 앱
 import { ChevronDown, ChevronUp } from "lucide-react"
 import {
   Children,
@@ -27,19 +27,19 @@ import { observeSize } from "../core/observe-size.ts"
 import { dropPageVar, onBottomTotal, setPageVar } from "../layout/page-vars.ts"
 
 export type StickyBarProps = DomProps & {
-  /** 틀 안이면 sticky */
+  /** 템플릿 안이면 sticky */
   position?: "fixed" | "sticky"
   /** 「합계」 */
   summaryLabel?: ReactNode
   /** 금액 */
   summaryValue?: ReactNode
-  /** 풀이(부가세 별도 …) */
+  /** 설명(부가세 별도 …) */
   summaryNote?: ReactNode
-  /** 단추 한둘 — 보조 왼쪽 · 주 오른쪽 */
+  /** 버튼 한둘 — 보조 왼쪽 · 주 오른쪽 */
   children: ReactNode
   /** 펼칠 목록 — StickyBarItem들 */
   detail?: ReactNode
-  /** 머리 줄 글 */
+  /** 헤더 행 글 */
   detailLabel?: ReactNode
   isExpanded?: boolean
   defaultExpanded?: boolean
@@ -53,7 +53,7 @@ export type StickyBarProps = DomProps & {
   changed?: number
   /** 막대가 사라진 뒤 */
   onHidden?: () => void
-  /** 막대가 사라질 때 초점 — 없으면 막대 밖 마지막 칸, 그것도 없으면 본문 */
+  /** 막대가 사라질 때 포커스 — 없으면 막대 밖 마지막 칸, 그것도 없으면 본문 */
   returnFocus?: RefObject<HTMLElement | null>
 }
 
@@ -69,7 +69,7 @@ const flat = (node: ReactNode): ReactNode[] =>
   )
 const isButton = (c: ReactNode): c is ReactElement<ButtonLike> =>
   isValidElement(c) && typeof c.type !== "string"
-/** 처리 중인 단추가 있으면 다른 단추는 비활성 */
+/** 처리 중인 버튼이 있으면 다른 버튼은 비활성 */
 function lockOthers(children: ReactNode) {
   const items = flat(children)
   if (!items.some((c) => isButton(c) && c.props.isPending)) return items
@@ -80,7 +80,7 @@ function lockOthers(children: ReactNode) {
   )
 }
 
-/** 스크롤되는 틀 — 없으면 null(문서) */
+/** 스크롤되는 템플릿 — 없으면 null(문서) */
 function frameOf(el: HTMLElement): HTMLElement | null {
   for (let p = el.parentElement; p && p !== document.body; p = p.parentElement)
     if (/(auto|scroll)/.test(getComputedStyle(p).overflowY)) return p
@@ -120,9 +120,9 @@ function Bar({
   const open = isExpanded ?? own
   const hasDetail = flat(detail).length > 0
 
-  // 막대 높이를 적는다 — 틀 안 sticky는 그 틀에, 아니면 쪽 변수 장부(114 usePageVar와 같은 장부)에.
-  //  --kui-float-h(막대 윗변 · 글쇠판 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 초점과 앵커를 막대 위에 둔다.
-  //  고정(fixed)이면 쉬는 높이(막대 + 띄움 — 글쇠판 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
+  // 막대 높이를 적는다 — 템플릿 안 sticky는 그 템플릿에, 아니면 쪽 변수 장부(114 usePageVar와 같은 장부)에.
+  //  --kui-float-h(막대 윗변 · 키버전 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 포커스와 앵커를 막대 위에 둔다.
+  //  고정(fixed)이면 쉬는 높이(막대 + 띄움 — 키버전 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
   //  문서 끝 여백은 html padding-bottom 한 곳(결정 161 G14 · WCAG C43). 앱 막대가 아래에 있으면 그 위로 쌓인다(--_below)
   useEffect(() => {
     const el = bar.current
@@ -132,7 +132,7 @@ function Bar({
     let below = 0
     let lifted = 0
     const write = () => {
-      // 계산된 bottom = 아래 몫(--_below) + 띄움(--_gap) + 글쇠판 올림(--_lift)
+      // 계산된 bottom = 아래 몫(--_below) + 띄움(--_gap) + 키버전 올림(--_lift)
       const bottom = parseFloat(getComputedStyle(el).bottom) || 0
       const h = el.offsetHeight
       const top = Math.ceil(h + bottom)
@@ -168,7 +168,7 @@ function Bar({
             write()
           })
         : null
-    // 화면 글쇠판이 올라오면 그 위로(핀치 확대는 세지 않는다)
+    // 화면 키판이 올라오면 그 위로(핀치 확대는 세지 않는다)
     const vv = window.visualViewport
     const lift = () => {
       const up =
@@ -198,7 +198,7 @@ function Bar({
     }
   }, [position])
 
-  // 키보드 초점이 막대에 가리면 올린다. 마우스 · 터치로 누르는 도중 화면을 옮기면 손을 뗄 때 다른 곳이 눌린다
+  // 키보드 포커스가 막대에 가리면 올린다. 마우스 · 터치로 누르는 도중 화면을 옮기면 손을 뗄 때 다른 곳이 눌린다
   useEffect(() => {
     let byPointer = false
     const onPointer = () => {
@@ -236,7 +236,7 @@ function Bar({
     }
   }, [])
 
-  // 막대가 사라지면 그 안의 초점이 갈 곳을 잃는다 — 열린 창이 다 닫힌 뒤 막대 밖 마지막 칸으로
+  // 막대가 사라지면 그 안의 포커스가 갈 곳을 잃는다 — 열린 창이 다 닫힌 뒤 막대 밖 마지막 칸으로
   const hidden = useEffectEvent((el: HTMLElement | null) => {
     const wasInside = isInside.current
     const to = last.current
@@ -268,7 +268,7 @@ function Bar({
     return () => hidden(el)
   }, [])
 
-  // 줄을 제거하면 다음(없으면 앞) 줄의 같은 단추로
+  // 줄을 제거하면 다음(없으면 앞) 줄의 같은 버튼으로
   useEffect(() => {
     const g = gone.current
     if (!g || g.li.isConnected) return
@@ -385,7 +385,7 @@ function Bar({
   )
 }
 
-/** 아래 고정 막대 — 합계와 주 동작을 늘 보인다. changed를 주면 저장 막대(60+) */
+/** 아래 고정 막대 — 합계와 주요 액션을 늘 보인다. changed를 주면 저장 막대(60+) */
 export function StickyBar(props: StickyBarProps) {
   const copy = useCopy()
   const { changed } = props

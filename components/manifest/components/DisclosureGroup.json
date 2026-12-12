@@ -98,7 +98,7 @@
   "stories": [
     {
       "id": "disclosure-group--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { DisclosureGroup, DisclosureItem } from \"kriedombu-ui\"\n\n<DisclosureGroup variant=\"card\" aria-label=\"자주 묻는 질문\">\n  <DisclosureItem id=\"ship\" title=\"배송은 언제 됩니까?\">오후 2시 전 주문은 당일 출고합니다.</DisclosureItem>\n</DisclosureGroup>"
     },
     {

@@ -1,6 +1,6 @@
 "use client"
 
-// 80 견본의 클라이언트 쪽 — 서랍 아래 줄 하나는 점 붙은 NavDrawer.Row로, 하나는 서버 쪽(top-nav.tsx)이 이름(NavDrawerRow)으로 만들어 넘긴다(D6)
+// 80 데모의 클라이언트 쪽 — 드로어 아래 줄 하나는 점 붙은 NavDrawer.Row로, 하나는 서버 쪽(top-nav.tsx)이 이름(NavDrawerRow)으로 만들어 넘긴다(D6)
 import { Heart, ReceiptText, ShoppingCart } from "lucide-react"
 import type { ReactNode } from "react"
 import { usePathname, useSearchParams } from "next/navigation"
@@ -141,7 +141,7 @@ export default function TopNavClient({ serverRow }: { serverRow: ReactNode }) {
           {Array.from({ length: 14 }, (_, i) => (
             <div key={i} style={{ minHeight: 120 }}>
               <Button variant="outline" data-testid={`b-${i}`}>
-                본문 단추 {i + 1}
+                본문 버튼 {i + 1}
               </Button>
             </div>
           ))}

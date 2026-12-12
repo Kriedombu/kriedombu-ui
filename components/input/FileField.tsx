@@ -2,8 +2,8 @@
 
 // 파일 칸(명세 20) — 고르고 검사해 앱에 넘긴다. 저장하거나 올리지 않는다(C-029). 대런 웹 file-field.tsx
 //  - 진짜 <input type="file" name>을 칸(label) 안에 감춘다 — 폼과 함께 파일이 간다. 칸 어디를 눌러도 파일 창
-//  - ×는 label 밖 — label 안의 단추는 누르면 파일 창이 열린다
-//  - HeroUI에 파일 부품이 없고 react-aria FileTrigger는 name을 넘기지 않아 폼에 싣지 못한다
+//  - ×는 label 밖 — label 안의 버튼은 누르면 파일 창이 열린다
+//  - HeroUI에 파일 컴포넌트가 없고 react-aria FileTrigger는 name을 넘기지 않아 폼에 싣지 못한다
 import { Paperclip, X } from "lucide-react"
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 
@@ -34,7 +34,7 @@ export type FileFieldProps = DomProps &
   Omit<FieldCommonProps, "autoComplete" | "isReadOnly"> &
   FileRules & {
     multiple?: boolean
-    /** 이미 올린 파일 — 있으면 필수를 채운 것 */
+    /** 이미 업로드한 파일 — 있으면 필수를 채운 것 */
     current?: CurrentFile
     /** 받은 파일(지우면 빈 배열) */
     onFilesChange?: (files: File[]) => void
@@ -90,7 +90,7 @@ export function FileField({
   const depth = useRef(0)
   const took = useRef(false)
   const isLocked = isDisabled || isPending
-  // 파일을 고른 뒤의 글은 초점과 상관없이 한 번 읽는다(0-6). 앱의 오류는 다른 칸과 같다
+  // 파일을 고른 뒤의 글은 포커스와 상관없이 한 번 읽는다(0-6). 앱의 오류는 다른 칸과 같다
   const { live, say } = useFieldLive(
     rootRef,
     ids.note,
@@ -128,7 +128,7 @@ export function FileField({
     say(bad.join(" "))
   }
 
-  // 붙기 전에 고른 파일(05 20-5)
+  // 하이드레이션 전에 고른 파일(05 20-5)
   useLayoutEffect(() => {
     if (took.current) return
     took.current = true
@@ -180,8 +180,8 @@ export function FileField({
   const star = isRequired && !hideRequiredMark && mark === "asterisk"
   const optional = isOptional && mark === "optional"
   const chosen = files.length > 0
-  // 고른 파일도 올린 파일도 없을 때 상태 글은 브라우저가 파일 칸 이름에 붙이는 「선택된 파일 없음」과 같은 뜻 —
-  // 그때만 낭독에서 감춘다(결정 174 C12 · 같은 것을 다른 말로 두 번). 올린 파일 · 고른 파일 · 끌어 놓기 글은 그대로 읽는다
+  // 고른 파일도 업로드한 파일도 없을 때 상태 글은 브라우저가 파일 칸 이름에 붙이는 「선택된 파일 없음」과 같은 뜻 —
+  // 그때만 낭독에서 감춘다(결정 174 C12 · 같은 것을 다른 말로 두 번). 업로드한 파일 · 고른 파일 · 끌어 놓기 글은 그대로 읽는다
   const blank = !chosen && !current
   const status = chosen
     ? files.map((f) => `${f.name} (${formatBytes(f.size)})`).join(", ")
@@ -209,7 +209,7 @@ export function FileField({
       })}
     >
       {label && (
-        // 이름표가 글 조각이라 별표는 aria-hidden(0-4)
+        // 라벨이 글 조각이라 별표는 aria-hidden(0-4)
         <span id={ids.label} className="kui-field-label">
           {label}
           {star && (
@@ -297,7 +297,7 @@ export function FileField({
             }}
             onChange={(e) => take([...(e.currentTarget.files ?? [])])}
             onInvalid={(e) => {
-              // 브라우저 말풍선 대신 칸 아래 글 + 초점
+              // 브라우저 popover 대신 칸 아래 글 + 포커스
               e.preventDefault()
               const v = e.currentTarget.validity
               if (!v.customError)

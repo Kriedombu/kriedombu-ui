@@ -1,11 +1,11 @@
-// 83 PageHead · SectionHead — 명세 60의 시험 줄 · UC-83 · 05 60·70-1
+// 83 PageHead · SectionHead — 명세 60의 테스트 줄 · UC-83 · 05 60·70-1
 import { K } from "../lib.mjs"
 import { axe } from "../axe.mjs"
 
 export default {
   slug: "page-head",
   tests: {
-    "다 있는 머리 — 상위 링크는 제목 위 자기 줄 · 제목 + 배지 · 행동 한 줄 · 제목 --t 700 · 배지 사이 12 · 보조 --x · 링크 아래 = 8 + (12 − 제목 반 여백)":
+    "다 있는 머리 — 상위 링크는 제목 위 자기 줄 · 제목 + 배지 · 액션 한 줄 · 제목 --t 700 · 배지 사이 12 · 보조 --x · 링크 아래 = 8 + (12 − 제목 반 여백)":
       async (t) => {
         for (const [d, fs] of [
           ["compact", "20px"],
@@ -42,7 +42,7 @@ export default {
           t.near(link.x, head.x, 0.5, `${d} 링크 상자 = 시작선`)
           t.near(text.x, head.x, 0.5, `${d} 제목 자리 = 시작선`)
           t.ok(row.bottom <= text.y, `${d} 링크 줄이 제목 위`)
-          t.ok(title.right <= act.x, `${d} 제목 · 행동 한 줄 차례`)
+          t.ok(title.right <= act.x, `${d} 제목 · 액션 한 줄 차례`)
           // 제목 줄 높이의 반 여백(compact 4 · regular 3 · roomy 4)을 빼 밀도가 바뀌어도 잉크 사이가 같다(결정 147 — 잉크 22–24)
           const half = { compact: 4, regular: 3, roomy: 4 }[d]
           t.near(text.y - link.bottom, 8 + 12 - half, 0.5, `${d} 링크 아래`)
@@ -74,7 +74,7 @@ export default {
             "font-variant-numeric"
           ),
           "tabular-nums",
-          "보조 줄 숫자 폭"
+          "보조 줄 숫자 너비"
         )
       },
     "level={2} — h2 요소 · 크기는 --t 그대로": async (t) => {
@@ -86,7 +86,7 @@ export default {
         "크기"
       )
     },
-    "size display — 표시 단계(결정 161 G5): kui 칸 1024 위 35/40 · 자간 −0.35 · 아래 상자(칸 568) 28/36 · −0.21 · 굵기 700 · 밀도와 상관없음 · 링크 아래 = 8 + (12 − 반 여백)":
+    "size display — 디스플레이 스케일(결정 161 G5): kui 칸 1024 위 35/40 · 자간 −0.35 · 아래 상자(칸 568) 28/36 · −0.21 · 굵기 700 · 밀도와 상관없음 · 링크 아래 = 8 + (12 − 반 여백)":
       async (t) => {
         for (const d of ["roomy", "regular", "compact"]) {
           await t.open({ density: d })
@@ -99,14 +99,14 @@ export default {
           t.eq(await t.css(n, "font-size"), "28px", `${d} 좁은 칸 크기`)
           t.eq(await t.css(n, "line-height"), "36px", `${d} 좁은 칸 줄`)
           t.eq(await t.css(n, "letter-spacing"), "-0.21px", `${d} 좁은 칸 자간`)
-          // 머리 줄 사이 8 + (12 − 제목 줄 반 여백 (40 − 35) / 2) — 위 「다 있는 머리」와 같은 셈
+          // 헤더 행 사이 8 + (12 − 제목 줄 반 여백 (40 − 35) / 2) — 위 「다 있는 머리」와 같은 셈
           const link = await t.rect(
             '[data-testid="display"] [data-slot="page-parent"] a'
           )
           const text = await t.rect('[data-testid="display"] .kui-page-text')
           t.near(text.y - link.bottom, 8 + 12 - 2.5, 0.5, `${d} 링크 아래`)
         }
-        // 기본 크기(page)는 그대로 --t — 표시 단계는 size="display"에서만
+        // 기본 크기(page)는 그대로 --t — 디스플레이 스케일은 size="display"에서만
         t.eq(
           await t.css('[data-testid="min"] h2', "font-size"),
           "20px",
@@ -123,9 +123,9 @@ export default {
       )
       t.eq(await t.overflow(), 0, "넘침")
     },
-    "size display — 확대(WCAG 1.4.4): 1280에서 확대 200 · 300 · 400% 가운데 처음 크기의 두 배에 닿는 배율이 있음(문턱 내림이 확대를 막지 않음)":
+    "size display — 확대(WCAG 1.4.4): 1280에서 확대 200 · 300 · 400% 가운데 처음 크기의 두 배에 닿는 배율이 있음(임계값 내림이 확대를 막지 않음)":
       async (t) => {
-        // 확대는 CSS 뷰포트를 줄인다(1280 ÷ 배율) — 그린 크기 = 잰 font-size × 배율(Roselli 「Responsive Type and Zoom」 · F94 시험 꼴)
+        // 확대는 CSS 뷰포트를 줄인다(1280 ÷ 배율) — 그린 크기 = 잰 font-size × 배율(Roselli 「Responsive Type and Zoom」 · F94 테스트 꼴)
         await t.open()
         const base = parseFloat(
           await t.css('[data-testid="display"] h1', "font-size")
@@ -147,30 +147,31 @@ export default {
           `처음 ${base} · ${seen.join(" · ")}`
         )
       },
-    "부모 479 · 480은 단추 셋이 한 줄 같은 폭 칸에 꽉 · 481은 글 길이": async (
-      t
-    ) => {
-      await t.open()
-      for (const w of [479, 480, 481]) {
-        const bs = await t.page
-          .locator(`[data-testid="w-${w}"] .kui-page-actions .kui-button`)
-          .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().toJSON()))
-        const box = await t.rect(`[data-testid="w-${w}"] .kui-page-actions`)
-        if (w <= 480) {
-          t.near(box.w, w, 0.5, `${w} 줄 꽉`)
-          t.ok(
-            Math.max(...bs.map((b) => b.width)) -
-              Math.min(...bs.map((b) => b.width)) <
-              1,
-            `${w} 같은 폭`
-          )
-          t.ok(
-            new Set(bs.map((b) => Math.round(b.top))).size === 1,
-            `${w} 한 줄`
-          )
-        } else t.ok(box.w < 300, `${w} 글 길이 ${box.w}`)
-      }
-    },
+    "부모 479 · 480은 버튼 셋이 한 줄 같은 너비 칸에 꽉 · 481은 글 길이":
+      async (t) => {
+        await t.open()
+        for (const w of [479, 480, 481]) {
+          const bs = await t.page
+            .locator(`[data-testid="w-${w}"] .kui-page-actions .kui-button`)
+            .evaluateAll((a) =>
+              a.map((x) => x.getBoundingClientRect().toJSON())
+            )
+          const box = await t.rect(`[data-testid="w-${w}"] .kui-page-actions`)
+          if (w <= 480) {
+            t.near(box.w, w, 0.5, `${w} 줄 꽉`)
+            t.ok(
+              Math.max(...bs.map((b) => b.width)) -
+                Math.min(...bs.map((b) => b.width)) <
+                1,
+              `${w} 같은 너비`
+            )
+            t.ok(
+              new Set(bs.map((b) => Math.round(b.top))).size === 1,
+              `${w} 한 줄`
+            )
+          } else t.ok(box.w < 300, `${w} 글 길이 ${box.w}`)
+        }
+      },
     "빈 것 없음 — badge · meta · actions가 없으면 빈 칸 · 여분 사이 없음 · 상위 링크 없으면 그 줄도 없고 제목이 왼쪽 끝":
       async (t) => {
         await t.open()
@@ -188,7 +189,7 @@ export default {
         t.near(h.x, box.x, 0.5, "왼쪽 끝")
         t.near(box.h, h.h, 0.5, "여분 없음")
       },
-    "긴 제목 — 한글 60자 · 영문 한 낱말 60자 · 320에서 넘침 0 · 행동은 다음 줄(세로 8)":
+    "긴 제목 — 한글 60자 · 영문 한 낱말 60자 · 320에서 넘침 0 · 액션은 다음 줄(세로 8)":
       async (t) => {
         await t.page.setViewportSize({ width: 320, height: 800 })
         await t.open()
@@ -204,17 +205,17 @@ export default {
           "어절"
         )
       },
-    "키보드 — 상위 링크 → 행동 순서(보이는 순서)": async (t) => {
+    "키보드 — 상위 링크 → 액션 순서(보이는 순서)": async (t) => {
       await t.open()
       await t.$('[data-testid="full"] [data-slot="page-parent"] a').focus()
       await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
       t.eq(
         await t.page.evaluate(() => document.activeElement?.textContent),
         "취소",
-        "행동"
+        "액션"
       )
     },
-    "SectionHead — --s 600 · 사이 --k · 기본 h2 · 오른쪽에 링크나 작은 단추":
+    "SectionHead — --s 600 · 사이 --k · 기본 h2 · 오른쪽에 링크나 작은 버튼":
       async (t) => {
         for (const [d, fs, k] of [
           ["compact", "16px", `${K.compact}px`],
@@ -242,7 +243,7 @@ export default {
           )
         }
       },
-    "인쇄 — 상위 링크와 행동이 사라지고 제목 · 배지 · 보조 줄은 남음": async (
+    "인쇄 — 상위 링크와 액션이 사라지고 제목 · 배지 · 보조 줄은 남음": async (
       t
     ) => {
       await t.open()
@@ -258,7 +259,7 @@ export default {
       t.eq(
         await t.css('[data-testid="full"] .kui-page-actions', "display"),
         "none",
-        "행동"
+        "액션"
       )
       t.ok(await t.$('[data-testid="full"] h1').isVisible(), "제목")
       t.ok(await t.$("@badge").isVisible(), "배지")

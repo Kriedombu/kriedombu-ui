@@ -1,9 +1,9 @@
-// 견본 화면 · 틀 시험이 함께 쓰는 도구 — 시험 파일은 { slug, path, tests }를 내보낸다(check-parts가 path로 연다)
-//  - 견본 데이터는 정적 값이다(HTTP 목 API는 뺐다 — 결정 97). 고치는 명령은 브라우저 탭의 사본에서만 돌아 시험끼리 섞이지 않는다
+// 샘플 화면 · 템플릿 테스트가 함께 쓰는 도구 — 테스트 파일은 { slug, path, tests }를 내보낸다(check-parts가 path로 연다)
+//  - 데모 데이터는 정적 값이다(HTTP 목 API는 뺐다 — 결정 97). 고치는 명령은 브라우저 탭의 사본에서만 돌아 테스트끼리 섞이지 않는다
 //  - 사용자는 쿠키 kui-user(검토 막대가 쓰는 것과 같다 — 검토 모드에서만 읽는다)
-//  - 상태 행렬: ?state=마다 폭 320 · 360 · 768 · 1280 가로 넘침 0 · 한 줄 꺾임 · 세로 가운데 1px(C-027) + 네 테마(웹 · 어드민 × 라이트 · 다크) axe 0
+//  - 상태 행렬: ?state=마다 너비 320 · 360 · 768 · 1280 가로 넘침 0 · 한 줄 꺾임 · 세로 가운데 1px(C-027) + 네 테마(웹 · 어드민 × 라이트 · 다크) axe 0
 //  - 주소 대조(실행): 화면의 안쪽 링크가 모두 열린다(400 미만)
-//  - 같은 목적지 표(C-027): 같은 주소로 가는 링크 · 단추를 모양별로 모은다(링크마다 이름이 있는지 — 표를 쓰던 scripts/same-destination.mjs는 D1 ②로 뺐다)
+//  - 같은 목적지 표(C-027): 같은 주소로 가는 링크 · 버튼을 모양별로 모은다(링크마다 이름이 있는지 — 표를 쓰던 scripts/same-destination.mjs는 D1 ②로 뺐다)
 import { axe } from "../axe.mjs"
 import { WAIT_MS, hydratedEl, setLook } from "../lib.mjs"
 
@@ -52,7 +52,7 @@ export const setTheme = async (page, theme, mode) => {
   await setLook(page, { theme: mode })
 }
 
-/** 지금 폭의 넘침 · 한 줄 꺾임 · 세로 가운데(C-027) — 넘친 것의 이름까지 */
+/** 지금 너비의 넘침 · 한 줄 꺾임 · 세로 가운데(C-027) — 넘친 것의 이름까지 */
 export const layoutFaults = (page) =>
   page.evaluate(() => {
     const doc = document.documentElement
@@ -89,7 +89,7 @@ export const layoutFaults = (page) =>
     return { over, who, two, row }
   })
 
-/** 상태 하나 — 그 상태로 열고 폭 넷 · 테마 넷 */
+/** 상태 하나 — 그 상태로 열고 너비 넷 · 테마 넷 */
 export async function stateCheck(t, state, { query = {}, ready } = {}) {
   await begin(t)
   await t.open({ ...query, state })
@@ -104,7 +104,7 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
     if (m.row) bad.push(`${w}px 세로 가운데 1px 넘음 ${m.row}`)
   }
   await t.page.setViewportSize({ width: 1280, height: 900 })
-  // 들어오는 움직임(토스트 · 알림 — 1초 안의 것)이 끝난 뒤에 색을 잰다. 토스트 남은 시간 막대 같은 긴 것은 기다리지 않는다
+  // 들어오는 모션(토스트 · 알림 — 1초 안의 것)이 끝난 뒤에 색을 잰다. 토스트 남은 시간 막대 같은 긴 것은 기다리지 않는다
   const settle = () =>
     t.page.evaluate(() =>
       Promise.race([
@@ -113,7 +113,7 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
             .getAnimations()
             .filter((a) => {
               const tm = a.effect?.getTiming()
-              // 도는 표시처럼 끝없는 것은 기다리지 않는다
+              // 스피너처럼 끝없는 것은 기다리지 않는다
               return (
                 Number(tm?.duration ?? 0) < 1000 && tm?.iterations !== Infinity
               )
@@ -124,7 +124,7 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
       ])
     )
   await settle()
-  // 상태의 토스트(성공 · 경고)는 64의 시험이 잰다 — 나가는 움직임이 색 재기와 겹치지 않게 닫힌 뒤에
+  // 상태의 토스트(성공 · 경고)는 64의 테스트가 잰다 — 나가는 모션이 색 재기와 겹치지 않게 닫힌 뒤에
   await t.page
     .waitForFunction(
       () => !document.querySelector('[data-slot="toast"]'),
@@ -143,11 +143,11 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
   t.ok(!bad.length, `${state}: ${bad.join(" / ")}`)
 }
 
-/** 상태 행렬을 시험 목록으로 — 상태마다 하나 */
+/** 상태 행렬을 테스트 목록으로 — 상태마다 하나 */
 export function stateTests(states = STATES, opts = {}) {
   return Object.fromEntries(
     states.map((s) => [
-      `상태 ${s} — 폭 320 · 360 · 768 · 1280 넘침 0 · C-027 · 네 테마 axe 0`,
+      `상태 ${s} — 너비 320 · 360 · 768 · 1280 넘침 0 · C-027 · 네 테마 axe 0`,
       (t) => stateCheck(t, s, opts),
     ])
   )
@@ -218,9 +218,9 @@ export const until = (t, fn, arg, timeout = WAIT_MS) =>
   t.page.waitForFunction(fn, arg, { timeout })
 
 /**
- * 검토 막대를 걷고 --kui-top-h가 0이 될 때까지 — 막대는 화면이 아니라 검토 도구라 화면 높이 시험(폰 세로 스크롤 0)에서 뺀다.
- * 막대는 견본 화면 링크가 늘면 좁은 폭에서 줄이 늘어 높아진다(화면 하나를 더하자 320에서 264 → 300 — 4A 긴 제목 세로 스크롤 5 · 결정 198 E3).
- * 앞 판 topBarWritten(막대 높이가 적힐 때까지)은 막대를 둔 채 재어 견본 화면 수에 매였다
+ * 검토 막대를 제거하고 --kui-top-h가 0이 될 때까지 — 막대는 화면이 아니라 검토 도구라 화면 높이 테스트(폰 세로 스크롤 0)에서 뺀다.
+ * 막대는 샘플 화면 링크가 늘면 좁은 너비에서 줄이 늘어 높아진다(화면 하나를 더하자 320에서 264 → 300 — 4A 긴 제목 세로 스크롤 5 · 결정 198 E3).
+ * 이전 버전 topBarWritten(막대 높이가 적힐 때까지)은 막대를 둔 채 재어 샘플 화면 수에 매였다
  */
 export async function withoutReviewBar(t) {
   await t.page.addStyleTag({
@@ -235,7 +235,7 @@ export async function withoutReviewBar(t) {
   )
 }
 
-/** 요소(sel)의 폭이 target이 되도록 화면 폭을 맞춘다 — 옆 막대 · 여백을 빼고 잰 부모 폭(컨테이너 쿼리 기준) */
+/** 요소(sel)의 너비가 target이 되도록 화면 너비를 맞춘다 — 사이드바 · 여백을 빼고 잰 부모 너비(컨테이너 쿼리 기준) */
 export async function atParent(t, sel, target, height = 900) {
   const widthAt = async (vw) => {
     await t.page.setViewportSize({ width: vw, height })
@@ -245,7 +245,7 @@ export async function atParent(t, sel, target, height = 900) {
       .first()
       .evaluate((el) => el.getBoundingClientRect().width)
   }
-  // 화면 폭에 따라 늘기만 하므로 두 갈래로 찾는다
+  // 화면 너비에 따라 늘기만 하므로 두 갈래로 찾는다
   let lo = 320
   let hi = 2400
   for (let i = 0; i < 14 && lo <= hi; i++) {
@@ -255,7 +255,7 @@ export async function atParent(t, sel, target, height = 900) {
     if (w < target) lo = mid + 1
     else hi = mid - 1
   }
-  throw new Error(`${sel}의 폭을 ${target}로 맞추지 못했다`)
+  throw new Error(`${sel}의 너비를 ${target}로 맞추지 못했다`)
 }
 
 /** 뒤로 가기 기록 수 */
@@ -268,7 +268,7 @@ export const columnsOf = (t, sel) =>
     return tops.filter((v) => v === tops[0]).length
   })
 
-/** 이름표가 label인 칸의 폭과 그 칸이 놓인 자리(부모 안쪽 폭) · 칸 폭 속성 · 틈 --k — 칸 폭 1/1 · 1/2 · 1/4(20 0-1 · W2 판정 5-1) 시험 */
+/** 라벨이 label인 칸의 너비와 그 칸이 놓인 자리(부모 안쪽 너비) · 칸 너비 속성 · 틈 --k — 칸 너비 1/1 · 1/2 · 1/4(20 0-1 · W2 판정 5-1) 테스트 */
 export const fieldWidth = (t, scope, label) =>
   t.page
     .locator(scope)
@@ -295,7 +295,7 @@ export const fieldWidth = (t, scope, label) =>
         width: f.getAttribute("data-width") ?? "full",
         k: parseFloat(getComputedStyle(f).getPropertyValue("--kui-k")),
         tag: f.querySelector("textarea, input:not([type=hidden])")?.tagName,
-        // 한 줄 칸의 값이 칸 안에 다 보이는지(넘치면 글이 칸 안에서 밀림) — 칸 폭을 고른 까닭이 값 길이라서
+        // 한 줄 칸의 값이 칸 안에 다 보이는지(넘치면 글이 칸 안에서 밀림) — 칸 너비를 고른 이유가 값 길이라서
         over: (() => {
           const i = f.querySelector("input:not([type=hidden])")
           return i ? i.scrollWidth - i.clientWidth : 0
@@ -303,10 +303,10 @@ export const fieldWidth = (t, scope, label) =>
       }
     }, label)
 
-/** 칸 폭이 부모(자리) 안쪽 폭의 1/1 · 1/2 · 1/4인지 — 틈 --k를 넣고 셈 · 자리가 400 아래면 1/1(20 0-1 · W2 판정 5-1) */
+/** 칸 너비가 부모(자리) 안쪽 너비의 1/1 · 1/2 · 1/4인지 — 틈 --k를 넣고 셈 · 자리가 400 아래면 1/1(20 0-1 · W2 판정 5-1) */
 export function checkWidth(t, f, want, at) {
   t.ok(f, `${at} 칸이 있음`)
-  t.eq(f.width, want, `${at} 칸 폭 속성`)
+  t.eq(f.width, want, `${at} 칸 너비 속성`)
   const w =
     f.slot < 400
       ? f.slot
@@ -315,6 +315,6 @@ export function checkWidth(t, f, want, at) {
         : want === "quarter"
           ? (f.slot - 3 * f.k) / 4
           : f.slot
-  t.near(f.w, w, 0.5, `${at} 폭(자리 ${f.slot} · ${want})`)
+  t.near(f.w, w, 0.5, `${at} 너비(자리 ${f.slot} · ${want})`)
   t.ok(f.over <= 0, `${at} 값이 칸 안(넘침 ${f.over})`)
 }

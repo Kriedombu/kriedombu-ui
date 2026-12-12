@@ -1,9 +1,9 @@
-// 구역(Scope) 공용 — 05 60-33 · 00-공통 3. 견본 쪽 하나를 빌려 쪽의 밀도 · 모서리 위에 구역을 얹어 잰다
-// 빈틈 G12 — 구역 모드가 그 앱 테마(themeToCss root · 이름 테마)의 다크 · 라이트 값을 따르는가 · 반전 판 역할이 모드마다 뒤집히는가(셈이 아니라 계산된 값으로)
+// 구역(Scope) 공용 — 05 60-33 · 00-공통 3. 데모 쪽 하나를 빌려 쪽의 밀도 · radius 위에 구역을 얹어 잰다
+// 누락 기능 G12 — 구역 모드가 그 앱 테마(themeToCss root · 이름 테마)의 다크 · 라이트 값을 따르는가 · 반전 판 역할이 모드마다 뒤집히는가(셈이 아니라 계산된 값으로)
 import { createTheme, themeToCss } from "../../components/theme/create-theme.ts"
 import { darrenWeb } from "../../components/theme/darren.ts"
 
-// 재는 역할 — 조사 G12 1-3 표의 짝(판 · 글 · 고른 칸 · 올린 칸 · 주 단추 · 링크 · 초점 · 강조)과 반전 판
+// 재는 역할 — 조사 G12 1-3 표의 짝(판 · 글 · 고른 칸 · 올린 칸 · primary 버튼 · 링크 · 포커스 · 강조)과 반전 판
 const ROLES = [
   "surface",
   "foreground",
@@ -16,11 +16,11 @@ const ROLES = [
   "inverse",
   "inverse-foreground",
 ]
-// 가짜 앱 프리셋(웹 d-l1 씨앗 #dc284c — 패키지 기본 대런 녹색과 값이 다름) · 뿌리 선택자는 <html>의 시험 속성
+// 가짜 앱 프리셋(웹 d-l1 시드 #dc284c — 패키지 기본 대런 녹색과 값이 다름) · 루트 선택자는 <html>의 테스트 속성
 const PRESET = createTheme({ seed: "#dc284c" })
 const ROOT = ':root[data-kui-test-preset="d-l1"]'
 const PRESET_CSS = themeToCss(PRESET, { root: ROOT })
-/** 겹친 상자(바깥 → 안 속성 목록)의 맨 안에서 역할 값들 — 상자는 견본 쪽 구역 안에 붙였다 뗌 */
+/** 겹친 상자(바깥 → 안 속성 목록)의 맨 안에서 역할 값들 — 상자는 데모 쪽 구역 안에 붙였다 뗌 */
 const rolesIn = (t, chain) =>
   t.page
     .evaluate(
@@ -48,7 +48,7 @@ const rolesIn = (t, chain) =>
     .then((out) =>
       Object.fromEntries(Object.entries(out).map(([k, v]) => [k, hex(v)]))
     )
-/** 같은 색의 표기 차(#fff ↔ #ffffff · 대소문자)를 걷음 — 테마 CSS는 짧은 hex로 쓰고 테마 자료는 긴 hex를 들고 있다 */
+/** 같은 색의 표기 차(#fff ↔ #ffffff · 대소문자)를 제거 — 테마 CSS는 짧은 hex로 쓰고 테마 자료는 긴 hex를 들고 있다 */
 const hex = (v) =>
   typeof v === "string" && /^#[0-9a-f]{3}$/i.test(v)
     ? `#${[...v.slice(1)].map((c) => c + c).join("")}`.toLowerCase()
@@ -56,7 +56,7 @@ const hex = (v) =>
       ? v.toLowerCase()
       : v
 const pick = (roles) => Object.fromEntries(ROLES.map((n) => [n, hex(roles[n])]))
-/** 앱 프리셋 CSS를 붙이고 <html>에 뿌리 속성 — 견본 테마(대런)와 같은 kriedombu.theme 층에 들어감 */
+/** 앱 프리셋 CSS를 붙이고 <html>에 루트 속성 — 데모 테마(대런)와 같은 kriedombu.theme 층에 들어감 */
 const attachPreset = (t) =>
   t.page.evaluate(
     ([css]) => {
@@ -89,7 +89,7 @@ const read = (t, attrs, name) =>
 export default {
   slug: "button",
   tests: {
-    "모서리만 바꾼 구역 — 밀도는 쪽에서 물려받고 모서리 값만 바뀜": async (
+    "radius만 바꾼 구역 — 밀도는 쪽에서 물려받고 radius 값만 바뀜": async (
       t
     ) => {
       for (const [d, up, base] of [
@@ -130,7 +130,7 @@ export default {
       })
       t.eq(dark, want, "구역의 foreground")
     },
-    "빈틈 G12-1 · 2 — 프리셋 앱(themeToCss root)에서 구역 다크 · 라이트가 그 프리셋의 값(쪽 라이트 · 쪽 다크 · 겹침)":
+    "누락 기능 G12-1 · 2 — 프리셋 앱(themeToCss root)에서 구역 다크 · 라이트가 그 프리셋의 값(쪽 라이트 · 쪽 다크 · 겹침)":
       async (t) => {
         await t.open({ mode: "light" })
         await attachPreset(t)
@@ -161,7 +161,7 @@ export default {
           "쪽 다크 · 구역 라이트 = 프리셋 라이트(기본 테마 라이트가 아님)"
         )
       },
-    "빈틈 G12-3 — 이름 테마: 다크 쪽 안 라이트 구역은 라이트 · 라이트 쪽 안 다크 구역은 다크":
+    "누락 기능 G12-3 — 이름 테마: 다크 쪽 안 라이트 구역은 라이트 · 라이트 쪽 안 다크 구역은 다크":
       async (t) => {
         await t.open({ mode: "dark" })
         t.eq(

@@ -1,9 +1,9 @@
 // 패키지 빌드(첫 일 3절 1) — components/ → dist/. 들이는 도구 없이 tsc(이미 있음)로 ESM · 타입을 내고 CSS · 테마 · 토큰은 그대로 옮긴다
 //   - tsconfig.pkg.json: 상대 경로의 .ts · .tsx를 .js로 바꿔 적고(rewriteRelativeImportExtensions) 파일 머리의 "use client"는 그대로 남는다
-//   - CSS: styles.css · styles/*.css → dist 같은 자리 · 굳힌 테마 components/themes/*.css → dist/themes(내보내기 ./theme/*.css)
+//   - CSS: styles.css · styles/*.css → dist 같은 자리 · 프리셋 테마 components/themes/*.css → dist/themes(내보내기 ./theme/*.css)
 //   - 토큰: tokens/tokens.json(DTCG) 등 JSON은 원본 글자 그대로. 원본 tokens/source.mjs는 빌드 도구의 것이라 넣지 않는다
-//   - 에이전트 지식(D10 ⑤): 부품 매니페스트 components/manifest/**/*.json(위 JSON과 같은 길) · 앱 AGENTS.md 샘플 components/manifest/AGENTS.md →
-//     dist/manifest/ · 황금 페이지 golden/*.tsx → dist/golden/(앱이 옮겨 쓰는 원본 글 — 컴파일하지 않는다)
+//   - 에이전트 지식(D10 ⑤): 컴포넌트 매니페스트 components/manifest/**/*.json(위 JSON과 같은 길) · 앱 AGENTS.md 샘플 components/manifest/AGENTS.md →
+//     dist/manifest/ · 예제 페이지 golden/*.tsx → dist/golden/(앱이 옮겨 쓰는 원본 글 — 컴파일하지 않는다)
 // 검사는 `pnpm check:pkg`(scripts/check-pkg.mjs)
 import { execFileSync } from "node:child_process"
 import { cpSync, mkdirSync, readdirSync, rmSync } from "node:fs"

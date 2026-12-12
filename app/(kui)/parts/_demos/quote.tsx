@@ -42,7 +42,7 @@ export default function QuoteDemo() {
         <Quote
           data-testid="gone-own"
           isGone
-          goneText="계약서가 새 판으로 바뀌어 원문이 없습니다."
+          goneText="계약서가 새 버전으로 바뀌어 원문이 없습니다."
         >
           계약 기간은 1년입니다.
         </Quote>

@@ -15,7 +15,7 @@ import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
 const slow = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
-/** 아무것도 그리지 않는 덧붙임(화면의 「들어오면 제목에 초점」 같은 것) — 빈 칸 · 사이가 생기지 않는지 */
+/** 아무것도 그리지 않는 덧붙임(화면의 「들어오면 제목에 포커스」 같은 것) — 빈 칸 · 사이가 생기지 않는지 */
 function Nothing() {
   return null
 }

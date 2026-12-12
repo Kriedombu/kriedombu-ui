@@ -1,4 +1,4 @@
-// 46 Timeline — 서버 컴포넌트 견본
+// 46 Timeline — 서버 컴포넌트 데모
 import { Timeline, type TimelineItem } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"

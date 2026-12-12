@@ -1,9 +1,9 @@
-// 78 AnchorNav — 명세 60의 시험 줄 · UC-78
+// 78 AnchorNav — 명세 60의 테스트 줄 · UC-78
 import { axe } from "../axe.mjs"
 
 const link = (t, id, name) =>
   t.page.locator(`[data-testid="${id}"] a`, { hasText: name })
-/** 스크롤이 멈출 때까지 — 공용 t.settledScroll(문서 · 그림 틀 일곱 동안 같을 때 · 5초 넘으면 빨강). 약속을 돌려주는 판정을 waitForFunction에 넘기던 것을 바꿈 */
+/** 스크롤이 멈출 때까지 — 공용 t.settledScroll(문서 · 그림 템플릿 일곱 동안 같을 때 · 5초 넘으면 빨강). 약속을 돌려주는 판정을 waitForFunction에 넘기던 것을 바꿈 */
 const settle = (t) => t.settledScroll(null, { frames: 7 })
 const gap = (t, id) =>
   t.page.evaluate((h) => {
@@ -16,15 +16,15 @@ const gap = (t, id) =>
 export default {
   slug: "anchor-nav",
   tests: {
-    "누르면 그 구역으로 — 제목이 머리글 아래 12 이상(머리글 두 높이) · 초점이 제목으로":
+    "누르면 그 구역으로 — 제목이 헤더 아래 12 이상(헤더 두 높이) · 포커스가 제목으로":
       async (t) => {
         await t.open()
-        // 머리글이 두꺼운 때(처음) — 맨 위에서 누름
+        // 헤더가 두꺼운 때(처음) — 맨 위에서 누름
         await link(t, "nav", "담당자").click()
         await settle(t)
         let g = await gap(t, "person")
         t.ok(g >= 11, `처음 높이 ${g}`)
-        t.eq(await t.focused(), "h-person", "초점")
+        t.eq(await t.focused(), "h-person", "포커스")
         t.eq(
           await t.$("@h-person").getAttribute("tabindex"),
           "-1",
@@ -36,9 +36,9 @@ export default {
         t.eq(
           await t.$("@header").getAttribute("data-scrolled"),
           "",
-          "얇아진 머리글"
+          "얇아진 헤더"
         )
-        // 링크로 스크롤해 가면 머리글이 다시 두꺼워진다 — 그 자리에서 누름 사건만
+        // 링크로 스크롤해 가면 헤더가 다시 두꺼워진다 — 그 자리에서 누름 사건만
         await link(t, "nav", "배송").evaluate((el) => el.click())
         await settle(t)
         t.eq(
@@ -50,7 +50,7 @@ export default {
         t.ok(g >= 11, `얇은 높이 ${g}`)
         t.ok(t.page.url().endsWith("#delivery"), "주소 해시")
       },
-    "키보드 — Enter 뒤 초점이 구역 제목, 다음 Tab은 구역 안 첫 누르는 것":
+    "키보드 — Enter 뒤 포커스가 구역 제목, 다음 Tab은 구역 안 첫 누르는 것":
       async (t) => {
         await t.open()
         await link(t, "nav", "비밀번호").focus()
@@ -58,7 +58,7 @@ export default {
         await settle(t)
         t.eq(await t.focused(), "h-password", "제목")
         await t.page.keyboard.press("Tab")
-        t.eq(await t.focused(), "btn-password", "구역 안 첫 단추")
+        t.eq(await t.focused(), "btn-password", "구역 안 첫 버튼")
       },
     "읽기 — nav 이름 = label + 목록 · 지금 구역 표시가 생기지 않음": async (
       t
@@ -94,11 +94,11 @@ export default {
       t.eq(await t.css('[data-testid="eight"] ul', "column-gap"), "8px", "사이")
       t.ok((await t.rect("@eight")).h > 30, "줄바꿈")
     },
-    "움직임 줄이기 — 바로 감(부드러운 스크롤 없음)": Object.assign(
+    "동작 줄이기 — 바로 감(부드러운 스크롤 없음)": Object.assign(
       async (t) => {
         await t.open()
         await link(t, "nav", "배송").click()
-        // 다음 그림 틀에 이미 도착
+        // 다음 그림 템플릿에 이미 도착
         await t.page.evaluate(
           () => new Promise((r) => requestAnimationFrame(r))
         )
@@ -107,9 +107,9 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "새로고침 — 해시 구역이 머리글에 가리지 않음 · 뒤로는 누르기 전 자리(서버 부름 없음)":
+    "새로고침 — 해시 구역이 헤더에 가리지 않음 · 뒤로는 누르기 전 자리(서버 부름 없음)":
       async (t) => {
-        // 붙기 전 읽기: 새로고침 직후 브라우저가 해시로 내린 자리 — 붙기와 상관없이 가리지 않아야 한다
+        // 하이드레이션 전 읽기: 새로고침 직후 브라우저가 해시로 내린 자리 — 붙기와 상관없이 가리지 않아야 한다
         await t.page.goto(`${t.base}/parts/anchor-nav#password`, {
           waitUntil: "load",
         })
@@ -130,7 +130,7 @@ export default {
         t.near(await t.page.evaluate(() => scrollY), y0, 2, "뒤로 자리")
         t.eq(requests, 0, "서버 부름")
       },
-    "붙기 전에도 앵커 링크(href=#id) · 인쇄에서 사라짐": async (t) => {
+    "하이드레이션 전에도 앵커 링크(href=#id) · 인쇄에서 사라짐": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/anchor-nav`)
       t.ok((await res.text()).includes('href="#person"'), "서버 HTML")
       await t.open()

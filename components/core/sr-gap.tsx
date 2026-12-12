@@ -2,7 +2,7 @@ import { Children, Fragment, isValidElement, type ReactNode } from "react"
 
 /**
  * 낭독 경계(결정 174 A) — 보이는 칸 사이에 두는 감춘 빈 요소. 내용은 없고 .kui-sr-only의 ::before · ::after 줄바꿈 없는 공백뿐이다.
- * NVDA + Chromium은 이름을 내용에서 만드는 자리(링크 · 단추 · 제목 · label)와 글 줄에서 블록 · flex · grid 칸의 경계를 띄우지 않고
+ * NVDA + Chromium은 이름을 내용에서 만드는 자리(링크 · 버튼 · 제목 · label)와 글 줄에서 블록 · flex · grid 칸의 경계를 띄우지 않고
  * (「주문 내역 보기최근 주문 12건」), 칸 사이 공백 마디({" "})와 서버 그림의 주석 사이 공백 마디도 버린다(「1Button」).
  * 스팀덱 NVDA 2026.3.2 탐침(tests/sr/gap-probe.spec.mjs) 9 · 19 · 22 · 25 · 26번이 띄워 읽힘 · 7 · 15 · 17 · 24번(지금 꼴)은 붙음.
  * 자리를 차지하지 않는다(position: absolute — 보이는 공백이 필요한 인라인 자리는 {" "}를 그대로 두고 이것을 더한다).

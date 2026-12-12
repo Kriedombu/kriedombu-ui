@@ -1,6 +1,6 @@
-// 목 데이터 점검 — 견본 목 데이터(lib/mock/seed.ts)가 견본 화면의 상태를 모두 내는지, 서버 없이 생성 함수를 불러 센다 (backlog 13 · B40)
+// 목 데이터 점검 — 데모 목 데이터(lib/mock/seed.ts)가 샘플 화면의 상태를 모두 내는지, 서버 없이 생성 함수를 불러 센다 (backlog 13 · B40)
 //   보일러플레이트의 목(lib/sample/fixtures — 생성기 build.mjs → sample.json · 판정 규칙 lib/mock/service.ts · 계약 enum)은 템플릿 전용이라 지웠다.
-//   이 레포의 견본 데이터는 정적 값을 만드는 생성 함수(seed.ts)이고, 모양은 lib/screens/types.ts가 정한다(결정 97 — HTTP 목 API · 목 서버 상태는 뺐다)
+//   이 레포의 데모 데이터는 정적 값을 만드는 생성 함수(seed.ts)이고, 모양은 lib/screens/types.ts가 정한다(결정 97 — HTTP 목 API · 목 서버 상태는 뺐다)
 //   1. 정해진 식인가 — seed.ts는 돌릴 때마다 같다(파일 머리의 약속): 무작위 · 지금 시각을 쓰지 않고, 같은 생성 함수를 두 번 불러 같은 값
 //   2. 무결성 — id 겹침 · 상품 코드 겹침 · 주문 줄의 상품 · 금액 = 줄의 합 · 날짜 글 = 날짜 · 파일 주소 = 주문 번호 · 보고서 칸
 //      (결정 97로 뺌: 등록r 제출의 「겹친 코드」 거절에 쓰던 store.ts codes가 실제 상품 코드인가 — 제출 흐름)
@@ -11,7 +11,7 @@
 //   5. 복사본(이월 C-026 ① 「목 · 연결층은 상태 참조를 내보내지 않는다」) — 상태를 가진 조회(getOrder · store.ts)의 결과를 받은 쪽이 고쳐도
 //      다음 조회가 같고, 명령(runCommand)의 결과가 처리기가 쥔 값과 따로다(run.ts structuredClone · store.ts clone).
 //   (D1 ①로 뺌: 6절 같은 키 · 먼저 바뀜 — 판정 표 attempt-key/동4 · 동5 · 동6. 같은 키 재생 · 422 KEY_REUSED · 처리 중 같은 키 · 409 CHANGED는
-//    앱의 서버 몫이라 견본 데이터(run.ts · screens.ts)에서 걷었다 — 부품 쪽 같은 키는 판정 표 attempt-key/동1-3 · 시1)
+//    앱의 서버 몫이라 데모 데이터(run.ts · screens.ts)에서 제거했다 — 컴포넌트 쪽 같은 키는 판정 표 attempt-key/동1-3 · 시1)
 // 사용: pnpm check:fixtures (서버 없이 돈다 — gate에 들어 있다). 데이터를 바꾸려면 lib/mock/seed.ts의 생성 함수를 고친다
 import { readFileSync } from "node:fs"
 import { register } from "node:module"
@@ -35,13 +35,13 @@ for (const [re, what] of [
 ])
   if (re.test(seedSrc))
     fail(
-      `${SEED}가 ${what}를 쓴다 — 목 데이터는 돌릴 때마다 같아야 한다(목 리셋 · 시험이 그 값을 믿는다)`
+      `${SEED}가 ${what}를 쓴다 — 목 데이터는 돌릴 때마다 같아야 한다(목 리셋 · 테스트가 그 값을 믿는다)`
     )
 
 const A = await load()
 const B = await load()
 // 의견 · 사진은 생성 함수가 번호마다 만든다 — 화면이 쓰는 앞 몇 개(의견 다섯 · 사진 셋)를 잰다
-// 목 서버의 처음 상태(store.ts)와 등록r의 「겹친 코드」 거절(제출 흐름)은 결정 97로 뺐다 — HTTP 목 API · 목 리셋을 견본 앱에서 뺐다
+// 목 서버의 처음 상태(store.ts)와 등록r의 「겹친 코드」 거절(제출 흐름)은 결정 97로 뺐다 — HTTP 목 API · 목 리셋을 데모 앱에서 뺐다
 const COMMENTS = 5
 const PHOTOS = 3
 const data = (m) => ({
@@ -110,7 +110,7 @@ for (const t of D.reports) {
   const cols = new Set(t.columns.map((c) => c.id))
   for (const r of t.rows)
     for (const k of Object.keys(r))
-      if (!cols.has(k)) fail(`보고서 ${t.id}: 줄의 칸 ${k}가 머리글에 없다`)
+      if (!cols.has(k)) fail(`보고서 ${t.id}: 줄의 칸 ${k}가 헤더에 없다`)
 }
 
 // ── 3. 모양 값이 모두 나오는가(types.ts의 합 타입) ───────────────

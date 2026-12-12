@@ -1,10 +1,10 @@
-// 조립 비교 실험을 돌린다(액션플랜 D10 ⑥) — 사람이 터미널에서 부른다(세션 안에서는 돌리지 않는다 · .command 실행기는 XProtect가 막아 지움 — 결정 166)
+// 컴포지션 비교 실험을 돌린다(액션플랜 D10 ⑥) — 사람이 터미널에서 부른다(세션 안에서는 돌리지 않는다 · .command 실행기는 XProtect가 막아 지움 — 결정 166)
 //   node scripts/assembly-trial/run.mjs            빠진 준비를 하고 → 계획(plan.json)에서 끝나지 않은 회차를 차례로
 //   node scripts/assembly-trial/run.mjs --plan     계획만 만들고 보임(돌리지 않음)
 //   node scripts/assembly-trial/run.mjs --only 03  그 회차 하나만(이미 끝났으면 건너뜀)
 // 한 회 = 그 조건의 빈 앱 원본을 runs/<회차>/app으로 복사 · 오프라인 설치 · git 첫 커밋 → 그 폴더에서 claude -p "<과제 글>"
-//   → 기록(transcript.jsonl · stderr.txt · run.json) · 끝 상태를 git 커밋 → 재기(measure.json) → .next · node_modules 걷기(잠금 파일로 다시 설치 가능)
-// 회차 순서: 3바퀴(블록) × 6조건을 블록마다 씨앗 고정 무작위로 섞음(시간에 따른 흔들림이 한 조건에 몰리지 않게). done.json이 있는 회차는 건너뛴다 —
+//   → 기록(transcript.jsonl · stderr.txt · run.json) · 끝 상태를 git 커밋 → 재기(measure.json) → .next · node_modules 제거(잠금 파일로 다시 설치 가능)
+// 회차 순서: 3바퀴(블록) × 6조건을 블록마다 시드 고정 무작위로 섞음(시간에 따른 불안정이 한 조건에 몰리지 않게). done.json이 있는 회차는 건너뛴다 —
 // 중간에 끊긴 회차(done.json 없음)는 <회차>.aborted-<시각>으로 옮기고 처음부터 다시
 import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -49,7 +49,7 @@ function say(msg) {
   appendFileSync(LOG, line + "\n")
 }
 
-/** 씨앗 고정 난수(mulberry32) */
+/** 시드 고정 난수(mulberry32) */
 export function rng(seed) {
   let a = seed >>> 0
   return () => {
@@ -94,7 +94,7 @@ function loadPlan() {
         `과제 글(task.txt)이 계획을 만든 뒤 바뀌었다 — 조건 사이 과제가 달라진다. 계획 ${PATHS.plan}을 옮기고 새로 시작하거나 과제 글을 되돌린다`
       )
     if (p.reps < ROUND.reps) {
-      // 바퀴 늘림 — 같은 씨앗이면 앞 바퀴 순서가 그대로여야 한다(다르면 이미 돈 회차의 조건이 바뀜)
+      // 바퀴 늘림 — 같은 시드이면 앞 바퀴 순서가 그대로여야 한다(다르면 이미 돈 회차의 조건이 바뀜)
       const runs = makeOrder(
         p.conditions.map((c) => c.id),
         ROUND.reps,
@@ -103,7 +103,7 @@ function loadPlan() {
       p.runs.forEach((r, i) => {
         if (runs[i]?.id !== r.id || runs[i]?.cond !== r.cond)
           throw new Error(
-            `바퀴 늘림 — ${i + 1}번째 회차가 ${r.id} ≠ ${runs[i]?.id}. 씨앗 · 조건 목록이 계획과 다르다`
+            `바퀴 늘림 — ${i + 1}번째 회차가 ${r.id} ≠ ${runs[i]?.id}. 시드 · 조건 목록이 계획과 다르다`
           )
       })
       p.extended = [
@@ -259,13 +259,13 @@ async function runOne(run, plan) {
     `${run.id}: 끝 — 종료 ${exit}${timedOut ? " · 시간 상한" : ""} · ${meta.minutes}분`
   )
 
-  // ③ 끝 상태 커밋 · 재기 · 걷기
+  // ③ 끝 상태 커밋 · 재기 · 제거
   git(app, ["add", "-A"])
   git(app, ["commit", "-q", "--allow-empty", "-m", "회차 끝 상태(run.mjs)"])
   say(`${run.id}: 재는 중(정적 · 린트 · 빌드 · 렌더)`)
   const m = await measureRun(runDir)
   say(
-    `${run.id}: 잼 — 손 표면 ${m.static.handSurface.count} · 테마 밖 색 ${m.static.offTheme.count} · 날 HeroUI ${m.static.heroImports.statements} · S5 린트 kui ${m.lintS5.kui ?? "?"} · 빌드 ${m.build?.exit} · 렌더 ${
+    `${run.id}: 잼 — 직접 만든 서피스 ${m.static.handSurface.count} · 테마 밖 색 ${m.static.offTheme.count} · 날 HeroUI ${m.static.heroImports.statements} · S5 린트 kui ${m.lintS5.kui ?? "?"} · 빌드 ${m.build?.exit} · 렌더 ${
       renderMeasured(m)
         ? `위반 ${m.render.routes.reduce((s, r) => s + r.violations.length, 0)}`
         : `재기 실패(${String(
@@ -287,7 +287,7 @@ async function runOne(run, plan) {
 }
 
 /**
- * 연기 시험 — 플래그 · 권한 · 출력 꼴 · 훅이 도는지만 본다(과제 아님). S5 빈 앱 복사 → 작은 일 하나 → 결과 줄 요약
+ * 연기 테스트 — 플래그 · 권한 · 출력 꼴 · 훅이 도는지만 본다(과제 아님). S5 빈 앱 복사 → 작은 일 하나 → 결과 줄 요약
  *   node scripts/assembly-trial/run.mjs --smoke   (2분 안 · 최대 턴 3 · 1달러 상한)
  */
 async function smoke() {
@@ -364,7 +364,7 @@ async function main(argv) {
     console.table(p.runs)
     return 0
   }
-  say(`조립 비교 실험 — 자리 ${TRIAL_DIR}`)
+  say(`컴포지션 비교 실험 — 자리 ${TRIAL_DIR}`)
   say("준비 확인(묶음 · 빈 앱 · 확인) — 빠진 것만 만든다")
   prepareAll()
   const plan = loadPlan()

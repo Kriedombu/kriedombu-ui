@@ -1,6 +1,6 @@
-// 부품 목차 첫 화면(/) — 액션플랜-디자인시스템 D2 「부품 목차를 층(원자 · 분자 · 유기체 · 템플릿 · 페이지)으로 묶어 부품 한 쪽씩 「좋음 / 다시」」
-//  층 다섯이 다 있음 · 모든 쪽이 한 층에만(빠진 것 0 · 두 층 0) · 층 머리(이름 · 뜻 · 수) · W2 판정 표시 = docs/W2-부품판정.json · 링크가 다 열림 · 쓰는 법 세 줄
-//  기대값은 대장 글에서 읽는다(scripts/lib/paths.mjs — check:layers와 같은 길). 정적 검사는 check:layers
+// 컴포넌트 목록 첫 화면(/) — 액션플랜-디자인시스템 D2 「컴포넌트 목록을 층(원자 · 분자 · 유기체 · 템플릿 · 페이지)으로 묶어 컴포넌트 한 쪽씩 「좋음 / 다시」」
+//  층 다섯이 다 있음 · 모든 쪽이 한 층에만(빠진 것 0 · 두 층 0) · 층 머리(이름 · 뜻 · 수) · W2 판정 표시 = docs/W2-컴포넌트판정.json · 링크가 다 열림 · 사용법 세 줄
+//  기대값은 레지스트리 글에서 읽는다(scripts/lib/paths.mjs — check:layers와 같은 길). 정적 검사는 check:layers
 import { judgements, layers, parts, screens } from "../../scripts/lib/paths.mjs"
 
 const LAYERS = layers()
@@ -49,7 +49,7 @@ export default {
   slug: "parts-index",
   path: "/",
   tests: {
-    "결정 104 ② 앱 공용 표시 — 대장 entry가 있는 줄(101 · 103 · 104 · 105)만 「앱 공용 · 진입점」 꼬리표 · 그 부품 쪽 머리에 진입점 한 줄":
+    "결정 104 ② 앱 공용 표시 — 레지스트리 entry가 있는 줄(101 · 103 · 104 · 105)만 「앱 공용 · 진입점」 태그 · 그 컴포넌트 쪽 머리에 진입점 한 줄":
       async (t) => {
         const want = Object.fromEntries(
           parts()
@@ -59,7 +59,7 @@ export default {
         t.eq(
           Object.keys(want).sort(),
           ["attempt-key", "back-forward-refresh", "list-query", "save-form"],
-          "대장 — 넷"
+          "레지스트리 — 넷"
         )
         await t.open()
         t.eq(
@@ -76,17 +76,17 @@ export default {
           Object.fromEntries(
             Object.entries(want).map(([k, v]) => [k, [v, `앱 공용 · ${v}`]])
           ),
-          "꼬리표"
+          "태그"
         )
         for (const [slug, entry] of Object.entries(want)) {
-          // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+          // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
           await t.page.goto(`${t.base}/parts/${slug}`)
           t.ok(
             (await t.$("@part-entry").textContent()).includes(entry),
             `${slug} 쪽 머리`
           )
         }
-        // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+        // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
         await t.page.goto(`${t.base}/parts/button`)
         t.eq(
           await t.page.locator('[data-testid="part-entry"]').count(),
@@ -118,67 +118,73 @@ export default {
         t.ok(mine.length > 0, `${l.name}에 쪽이 없다`)
       }
     },
-    "D2 모든 쪽이 한 층에만 — 빠진 것 0 · 두 층 0 · 대장의 층과 같음": async (
-      t
-    ) => {
-      await t.open()
-      const secs = await read(t)
-      const seen = new Map()
-      for (const s of secs)
-        for (const r of s.rows)
-          seen.set(r.slug, [...(seen.get(r.slug) ?? []), s.layer])
-      const missing = ROWS.filter((r) => !seen.has(r.slug)).map((r) => r.slug)
-      const twice = [...seen].filter(([, ls]) => ls.length > 1).map(([s]) => s)
-      const extra = [...seen.keys()].filter(
-        (s) => !ROWS.some((r) => r.slug === s)
-      )
-      t.eq(missing, [], "빠진 쪽")
-      t.eq(twice, [], "두 번 나온 쪽")
-      t.eq(extra, [], "대장에 없는 쪽")
-      const wrong = ROWS.filter((r) => seen.get(r.slug)?.[0] !== r.layer).map(
-        (r) => `${r.slug}: ${seen.get(r.slug)?.[0]} ≠ ${r.layer}`
-      )
-      t.eq(wrong, [], "층이 대장과 다름")
-      // 공통 시험 · 굵은 글 · 카드 폭 · 강조색 검사가 모으는 링크 — 부품은 /parts/<slug> 하나씩 · 화면은 data-screen
-      const all = secs.flatMap((s) => s.rows)
-      t.eq(
-        all.filter((r) => r.links !== 1).map((r) => r.slug),
-        [],
-        "줄마다 링크 하나"
-      )
-      for (const r of ROWS) {
-        const got = all.find((x) => x.slug === r.slug)
-        t.eq(got.href, r.href, `${r.slug} 주소`)
-        t.eq(got.screen, r.screen ? r.slug : null, `${r.slug} data-screen`)
-      }
-      const partLinks = await t.page
-        .locator('a[href^="/parts/"]')
-        .evaluateAll((a) => a.map((x) => x.getAttribute("href")))
-      t.eq(partLinks.length, new Set(partLinks).size, "부품 링크가 두 번 나옴")
-    },
-    "D2 W2 판정 표시 = docs/W2-부품판정.json — 줄마다 상태 · 전체 수": async (
-      t
-    ) => {
-      await t.open()
-      const secs = await read(t)
-      const all = secs.flatMap((s) => s.rows)
-      const diff = all
-        .filter(
-          (r) => r.status !== statusOf(r.slug) || r.label !== statusOf(r.slug)
+    "D2 모든 쪽이 한 층에만 — 빠진 것 0 · 두 층 0 · 레지스트리의 층과 같음":
+      async (t) => {
+        await t.open()
+        const secs = await read(t)
+        const seen = new Map()
+        for (const s of secs)
+          for (const r of s.rows)
+            seen.set(r.slug, [...(seen.get(r.slug) ?? []), s.layer])
+        const missing = ROWS.filter((r) => !seen.has(r.slug)).map((r) => r.slug)
+        const twice = [...seen]
+          .filter(([, ls]) => ls.length > 1)
+          .map(([s]) => s)
+        const extra = [...seen.keys()].filter(
+          (s) => !ROWS.some((r) => r.slug === s)
         )
-        .map((r) => `${r.slug}: ${r.status}/${r.label} ≠ ${statusOf(r.slug)}`)
-      t.eq(diff, [], "판정 표시")
-      const good = Object.entries(J).filter(([, j]) => j.status === "좋음")
-      t.ok(good.length > 0, "좋음이 하나도 없다 — 데이터 파일을 읽었나")
-      for (const [slug] of good)
-        t.eq(all.find((r) => r.slug === slug)?.status, "좋음", `${slug} 좋음`)
-      const open = ROWS.filter((r) => statusOf(r.slug) === "판정 안 됨").length
-      t.eq(
-        (await t.$("@total").textContent()).trim(),
-        `모두 ${ROWS.length}개 · 판정 안 됨 ${open}개`,
-        "전체 수"
-      )
-    },
+        t.eq(missing, [], "빠진 쪽")
+        t.eq(twice, [], "두 번 나온 쪽")
+        t.eq(extra, [], "레지스트리에 없는 쪽")
+        const wrong = ROWS.filter((r) => seen.get(r.slug)?.[0] !== r.layer).map(
+          (r) => `${r.slug}: ${seen.get(r.slug)?.[0]} ≠ ${r.layer}`
+        )
+        t.eq(wrong, [], "층이 레지스트리와 다름")
+        // 공통 테스트 · 굵은 글 · 카드 너비 · 강조색 검사가 모으는 링크 — 컴포넌트는 /parts/<slug> 하나씩 · 화면은 data-screen
+        const all = secs.flatMap((s) => s.rows)
+        t.eq(
+          all.filter((r) => r.links !== 1).map((r) => r.slug),
+          [],
+          "줄마다 링크 하나"
+        )
+        for (const r of ROWS) {
+          const got = all.find((x) => x.slug === r.slug)
+          t.eq(got.href, r.href, `${r.slug} 주소`)
+          t.eq(got.screen, r.screen ? r.slug : null, `${r.slug} data-screen`)
+        }
+        const partLinks = await t.page
+          .locator('a[href^="/parts/"]')
+          .evaluateAll((a) => a.map((x) => x.getAttribute("href")))
+        t.eq(
+          partLinks.length,
+          new Set(partLinks).size,
+          "컴포넌트 링크가 두 번 나옴"
+        )
+      },
+    "D2 W2 판정 표시 = docs/W2-컴포넌트판정.json — 줄마다 상태 · 전체 수":
+      async (t) => {
+        await t.open()
+        const secs = await read(t)
+        const all = secs.flatMap((s) => s.rows)
+        const diff = all
+          .filter(
+            (r) => r.status !== statusOf(r.slug) || r.label !== statusOf(r.slug)
+          )
+          .map((r) => `${r.slug}: ${r.status}/${r.label} ≠ ${statusOf(r.slug)}`)
+        t.eq(diff, [], "판정 표시")
+        const good = Object.entries(J).filter(([, j]) => j.status === "좋음")
+        t.ok(good.length > 0, "좋음이 하나도 없다 — 데이터 파일을 읽었나")
+        for (const [slug] of good)
+          t.eq(all.find((r) => r.slug === slug)?.status, "좋음", `${slug} 좋음`)
+        const open = ROWS.filter(
+          (r) => statusOf(r.slug) === "판정 안 됨"
+        ).length
+        t.eq(
+          (await t.$("@total").textContent()).trim(),
+          `모두 ${ROWS.length}개 · 판정 안 됨 ${open}개`,
+          "전체 수"
+        )
+      },
     "D2 링크가 다 열림 — 줄의 주소마다 400 미만": async (t) => {
       await t.open()
       const hrefs = await t.page
@@ -191,7 +197,7 @@ export default {
         if (r.status() >= 400) bad.push(`${h} → ${r.status()}`)
       }
       t.eq(bad, [], "열리지 않는 링크")
-      // 눌러서도 열린다 — 첫 줄(원자의 첫 부품)
+      // 눌러서도 열린다 — 첫 줄(원자의 첫 컴포넌트)
       const first = t.page.locator("li[data-slug] a[href]").first()
       const to = await first.getAttribute("href")
       await first.click()
@@ -201,20 +207,20 @@ export default {
         "연 쪽에 제목이 없다"
       )
     },
-    "D2 쓰는 법 세 줄 — 층 순서 · 「부품이름 좋음」 · 「부품이름 다시 — 까닭」":
+    "D2 사용법 세 줄 — 층 순서 · 「컴포넌트이름 좋음」 · 「컴포넌트이름 다시 — 이유」":
       async (t) => {
         await t.open()
         const lines = await t.page
           .locator('[data-testid="how-to"] > li')
           .allTextContents()
-        t.eq(lines.length, 3, "쓰는 법 줄 수")
+        t.eq(lines.length, 3, "사용법 줄 수")
         t.ok(
           lines[0].includes(LAYERS.map((l) => l.name).join(" → ")),
           `층 순서: ${lines[0]}`
         )
         t.ok(lines[1].includes("「컴포넌트 이름 좋음」"), `좋음: ${lines[1]}`)
         t.ok(
-          lines[2].includes("「컴포넌트 이름 다시 — 까닭」"),
+          lines[2].includes("「컴포넌트 이름 다시 — 이유」"),
           `다시: ${lines[2]}`
         )
         // 첫 화면 맨 위 — h1 바로 다음
@@ -224,7 +230,7 @@ export default {
               document.querySelector("h1").nextElementSibling?.dataset.testid
           ),
           "how-to",
-          "쓰는 법 자리"
+          "사용법 자리"
         )
       },
   },

@@ -1,4 +1,4 @@
-// 89 Photo · 110 AspectRatio — 명세 40의 시험 줄 · 유즈케이스 UC-89 · UC-110 · 05 40-19
+// 89 Photo · 110 AspectRatio — 명세 40의 테스트 줄 · 유즈케이스 UC-89 · UC-110 · 05 40-19
 import { placeholderRoles } from "../../components/theme/placeholder.ts"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -27,7 +27,7 @@ const fb = (id) => `[data-testid="${id}"] .kui-photo-fallback`
 
 const state = (t, id) => t.$(`@${id}`).getAttribute("data-photo")
 /** 사진 상태를 기다린다 — 먼저 칸을 화면 안으로: loading="lazy" 그림은 화면 가까이 와야 받기 시작해(HTML 「lazy loading」)
- *  화면 밖 칸은 받는 중 · 받음 · 실패로 넘어가지 않는다(D9에서 견본 절이 늘어 아래 칸이 화면 밖으로 밀리며 UC-89-10이 세 엔진에서 30초 넘김) */
+ *  화면 밖 칸은 받는 중 · 받음 · 실패로 넘어가지 않는다(D9에서 데모 절이 늘어 아래 칸이 화면 밖으로 밀리며 UC-89-10이 세 엔진에서 30초 넘김) */
 const waitState = async (t, id, v) => {
   await t.$(`@${id}`).scrollIntoViewIfNeeded()
   return t.page.waitForFunction(
@@ -51,7 +51,7 @@ export default [
   {
     slug: "photo",
     tests: {
-      "UC-89-01 1:1 병 사진은 contain · 빈 곳 surface-secondary · 모서리 card-r × 0.75":
+      "UC-89-01 1:1 병 사진은 contain · 빈 곳 surface-secondary · radius card-r × 0.75":
         async (t) => {
           for (const density of ["compact", "roomy"]) {
             await t.open({ density })
@@ -72,7 +72,7 @@ export default [
               )
               return [parseFloat(getComputedStyle(el).borderTopLeftRadius), v]
             })
-            t.near(r[0], r[1] * 0.75, 0.01, `${density} 모서리`)
+            t.near(r[0], r[1] * 0.75, 0.01, `${density} radius`)
             const b = await t.rect("@bottle")
             t.near(b.h, b.w, 0.5, "1:1")
             t.eq(
@@ -123,7 +123,7 @@ export default [
           await t.open()
           const a = await t.rect("@fail")
           await waitState(t, "fail", "failed")
-          t.eq(await t.rect("@fail"), a, "틀 크기")
+          t.eq(await t.rect("@fail"), a, "템플릿 크기")
           t.eq(
             await t.page.locator('[data-testid="fail"] img').count(),
             0,
@@ -142,7 +142,7 @@ export default [
             "장식은 실패도 숨김"
           )
         },
-      "UC-89-04 붙기 전에 깨진 주소 — 붙은 뒤 자리표시": async (t) => {
+      "UC-89-04 하이드레이션 전에 깨진 주소 — 붙은 뒤 자리표시": async (t) => {
         await t.open()
         await waitState(t, "early", "failed")
         t.eq(
@@ -166,7 +166,7 @@ export default [
         )
         t.eq(await t.$("@swap").getAttribute("role"), null, "역할 없음")
       },
-      "UC-89-09 64 폭의 「이미지 준비 중」이 칸 안": async (t) => {
+      "UC-89-09 64 너비의 「이미지 준비 중」이 칸 안": async (t) => {
         for (const density of ["compact", "regular", "roomy"]) {
           await t.open({ density })
           const box = await t.rect("@text64")
@@ -248,7 +248,7 @@ export default [
           ["r-16-9", 9 / 16],
         ]) {
           const r = await t.rect(`@${id}`)
-          t.eq(r.w, 160, `${id} 폭`)
+          t.eq(r.w, 160, `${id} 너비`)
           t.near(r.h, r.w * h, 0.5, `${id} 높이`)
         }
       },
@@ -469,11 +469,11 @@ export default [
             )
           }
         },
-      "D10 ① ratio fill — 부모 칸을 폭 · 높이 모두 채움 · radius none 모서리 0 · 기본 radius는 그대로 · 바깥 배치만(색 · 자리표시 그대로)":
+      "D10 ① ratio fill — 부모 칸을 너비 · 높이 모두 채움 · radius none radius 0 · 기본 radius는 그대로 · 바깥 배치만(색 · 자리표시 그대로)":
         async (t) => {
           for (const density of ["compact", "roomy"]) {
             await t.open({ density })
-            // 격자 칸(높이 160 · 오른쪽 42%)을 그대로 채움
+            // 그리드 칸(높이 160 · 오른쪽 42%)을 그대로 채움
             const cell = await t.$("@fill-none").evaluate((el) => {
               const p = el.parentElement.getBoundingClientRect()
               const b = el.getBoundingClientRect()
@@ -487,7 +487,7 @@ export default [
                 ratio: el.dataset.ratio,
               }
             })
-            t.near(cell.h, cell.ph, 0.5, `${density} 격자 칸 높이`)
+            t.near(cell.h, cell.ph, 0.5, `${density} 그리드 칸 높이`)
             t.near(cell.right, cell.pr, 0.5, `${density} 칸 오른쪽 끝까지`)
             t.eq(cell.radius, "0px", `${density} radius none`)
             t.eq(cell.ratio, "fill", `${density} data-ratio`)
@@ -497,13 +497,13 @@ export default [
               ["fill-tone", 160, 96],
             ]) {
               const r = await t.rect(`@${id}`)
-              t.near(r.w, w, 0.5, `${density} ${id} 폭`)
+              t.near(r.w, w, 0.5, `${density} ${id} 너비`)
               t.near(r.h, h, 0.5, `${density} ${id} 높이`)
             }
             await waitState(t, "fill-photo", "image")
             const img = await t.rect('[data-testid="fill-photo"] img')
             t.near(img.h, 120, 0.5, `${density} 사진도 칸 높이`)
-            // 기본 radius = photo(카드 모서리 × 0.75) — fill이어도 모양은 그대로
+            // 기본 radius = photo(카드 radius × 0.75) — fill이어도 모양은 그대로
             const r = await t
               .$("@fill-photo")
               .evaluate((el) => [
@@ -512,7 +512,7 @@ export default [
                   getComputedStyle(el).getPropertyValue("--kui-card-r")
                 ),
               ])
-            t.near(r[0], r[1] * 0.75, 0.01, `${density} 기본 모서리`)
+            t.near(r[0], r[1] * 0.75, 0.01, `${density} 기본 radius`)
             t.eq(
               await t.css("@fill-tone", "border-top-left-radius"),
               "0px",
@@ -527,7 +527,7 @@ export default [
         },
       "05 40-19 자바스크립트가 꺼지면 alt 글과 자리 바탕": Object.assign(
         async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/photo`, { waitUntil: "load" })
           const img = t.page.locator('[data-testid="fail"] img')
           t.eq(await img.count(), 1, "img 남음")
@@ -552,7 +552,7 @@ export default [
   {
     slug: "aspect-ratio",
     tests: {
-      "UC-110-01 폭 200에 높이 200 · 250": async (t) => {
+      "UC-110-01 너비 200에 높이 200 · 250": async (t) => {
         await t.open()
         t.eq(
           [(await t.rect("@r11")).w, (await t.rect("@r11")).h],
@@ -572,7 +572,7 @@ export default [
         t.eq(await t.css("@long", "overflow"), "hidden", "잘림")
         t.eq(await t.overflow(), 0, "문서 넘침")
       },
-      "UC-110-03 · 07 모서리 card · photo · none — 밀도마다": async (t) => {
+      "UC-110-03 · 07 radius card · photo · none — 밀도마다": async (t) => {
         for (const [density, card] of [
           ["compact", 8],
           ["roomy", 12],
@@ -585,12 +585,12 @@ export default [
           t.eq(
             await t.css("@rad-card", "background-color"),
             await t.token("@rad-card", "surface-secondary"),
-            "빈 틀 바탕"
+            "빈 템플릿 바탕"
           )
           t.eq((await t.rect("@rad-card")).h, 120, "비율 그대로")
         }
       },
-      "UC-110-04 부모 360 · 320 — 틀이 부모를 넘지 않음 · 넘침 0": async (
+      "UC-110-04 부모 360 · 320 — 템플릿이 부모를 넘지 않음 · 넘침 0": async (
         t
       ) => {
         for (const w of [360, 320]) {
@@ -600,30 +600,29 @@ export default [
           const p = await t
             .$("@full")
             .evaluate((el) => el.parentElement.getBoundingClientRect().width)
-          t.eq(f.w, p, `${w} 폭`)
+          t.eq(f.w, p, `${w} 너비`)
           t.near(f.h, f.w * 1.25, 0.5, `${w} 4:5`)
           t.eq(await t.overflow(), 0, `${w} 넘침`)
         }
       },
-      "UC-110-08 비율 넷 — 폭 200에 높이 300 · 266.7 · 150 · 112.5(D9)": async (
-        t
-      ) => {
-        await t.open()
-        for (const [id, h] of [
-          ["a-2-3", 300],
-          ["a-3-4", 800 / 3],
-          ["a-4-3", 150],
-          ["a-16-9", 112.5],
-        ]) {
-          const r = await t.rect(`@${id}`)
-          t.eq(r.w, 200, `${id} 폭`)
-          t.near(r.h, h, 0.5, `${id} 높이`)
-        }
-      },
-      "UC-110-05 · 06 역할 · 이름 · 초점 없음": async (t) => {
+      "UC-110-08 비율 넷 — 너비 200에 높이 300 · 266.7 · 150 · 112.5(D9)":
+        async (t) => {
+          await t.open()
+          for (const [id, h] of [
+            ["a-2-3", 300],
+            ["a-3-4", 800 / 3],
+            ["a-4-3", 150],
+            ["a-16-9", 112.5],
+          ]) {
+            const r = await t.rect(`@${id}`)
+            t.eq(r.w, 200, `${id} 너비`)
+            t.near(r.h, h, 0.5, `${id} 높이`)
+          }
+        },
+      "UC-110-05 · 06 역할 · 이름 · 포커스 없음": async (t) => {
         await t.open()
         t.eq(await t.$("@r11").getAttribute("role"), null, "역할")
-        t.eq(await t.$("@r11").getAttribute("tabindex"), null, "초점")
+        t.eq(await t.$("@r11").getAttribute("tabindex"), null, "포커스")
         t.eq(await t.$("@r11").getAttribute("aria-label"), null, "이름")
       },
     },

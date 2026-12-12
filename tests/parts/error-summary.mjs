@@ -1,4 +1,4 @@
-// 116 ErrorSummary — 명세 50의 시험 줄 · UC-116 · UC-라-03
+// 116 ErrorSummary — 명세 50의 테스트 줄 · UC-116 · UC-라-03
 import { axe } from "../axe.mjs"
 
 const SUM = '[data-testid="summary"]'
@@ -21,12 +21,12 @@ export default [
   {
     slug: "error-summary",
     tests: {
-      "제출 → 요약에 초점 · 제목 (4) · 도움말 · 네 줄 · 앞 표시 없음 · 고리":
+      "제출 → 요약에 포커스 · 제목 (4) · 도움말 · 네 줄 · 앞 표시 없음 · 고리":
         async (t) => {
           await t.open()
           t.eq(await t.page.locator(SUM).count(), 0, "처음에는 없음")
           await submit(t)
-          t.eq(await active(t), "summary", "초점")
+          t.eq(await active(t), "summary", "포커스")
           t.eq(
             await t.$(`${SUM} .kui-alert-title-text`).textContent(),
             "입력을 확인해 주십시오 (4)",
@@ -34,7 +34,7 @@ export default [
           )
           t.eq(
             await t.$(`${SUM} .kui-alert-description`).textContent(),
-            "항목을 누르면 그 칸으로 갑니다.",
+            "항목을 누르면 해당 입력란으로 이동합니다.",
             "도움말"
           )
           t.eq(
@@ -55,7 +55,7 @@ export default [
           t.eq(await t.css(`${SUM} ul`, "row-gap"), "4px", "줄 사이 4")
           t.eq(await t.css(SUM, "outline-width"), "2px", "고리 2")
           t.eq(await t.css(SUM, "outline-offset"), "2px", "사이 2")
-          t.eq(await t.css(SUM, "border-radius"), "12px", "모서리 --card-r")
+          t.eq(await t.css(SUM, "border-radius"), "12px", "radius --card-r")
         },
       "한 번만 읽힘 — group + 제목 이름 · alert · live 없음": async (t) => {
         await t.open()
@@ -64,7 +64,7 @@ export default [
         t.eq(await t.$(SUM).getAttribute("tabindex"), "-1", "tabindex")
         t.eq(
           await t.$(SUM).evaluate((el) => {
-            // 이름 = 제목 — 맨 앞 감춘 종류 말 + 보이는 제목(결정 182 N3 · 띄움은 감춘 글 앞뒤 공백)
+            // 이름 = 제목 — 맨 앞 감춘 종류 말 + 보이는 제목(결정 182 N3 · 띄움은 시각적으로 숨긴 텍스트 앞뒤 공백)
             const h = document.getElementById(
               el.getAttribute("aria-labelledby")
             )
@@ -153,7 +153,7 @@ export default [
         t.eq(await active(t), "kind-button", "선택 칸의 눌리는 요소")
         t.ok(!t.page.url().includes("#"), "주소 그대로")
       },
-      "고정 머리글에 초점이 가리지 않음 — 아래로도 위로도": async (t) => {
+      "고정 헤더에 포커스가 가리지 않음 — 아래로도 위로도": async (t) => {
         for (const from of ["top", "bottom"]) {
           await t.open()
           await t.$("@toggle-header").click()
@@ -172,7 +172,7 @@ export default [
           t.ok(r.y >= 64 && r.bottom <= 900, `${from} 보임 ${r.y}`)
         }
       },
-      "고치면 줄이 줄고 초점은 칸에 · 다 고치면 요약이 사라짐": async (t) => {
+      "고치면 줄이 줄고 포커스는 칸에 · 다 고치면 요약이 사라짐": async (t) => {
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).first().click()
@@ -183,7 +183,7 @@ export default [
           "입력을 확인해 주십시오 (3)",
           "제목 (3)"
         )
-        t.eq(await active(t), "f-name", "초점 그대로")
+        t.eq(await active(t), "f-name", "포커스 그대로")
         await t.page.locator(`${SUM} a`).first().click()
         await t.page.keyboard.press("Enter")
         await t.page.locator(`${SUM} a`).first().click()
@@ -199,16 +199,16 @@ export default [
           buffer: Buffer.from("x"),
         })
         t.eq(await t.page.locator(SUM).count(), 0, "요약이 사라짐")
-        t.eq(await active(t), "date-year", "초점이 body로 빠지지 않음")
+        t.eq(await active(t), "date-year", "포커스가 body로 빠지지 않음")
       },
-      "다시 제출 · 두 번 누름 — 다시 초점 · 요약은 하나": async (t) => {
+      "다시 제출 · 두 번 누름 — 다시 포커스 · 요약은 하나": async (t) => {
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).first().click()
-        // 시계무관: 제출마다 요약을 다시 그리고 초점을 준다(타이머 없음) — 둘째 제출이 언제 와도 요약 하나 · 초점 요약
+        // 시계무관: 제출마다 요약을 다시 그리고 포커스를 준다(타이머 없음) — 둘째 제출이 언제 와도 요약 하나 · 포커스 요약
         await t.dbl(t.$("@submit"))
         await t.wait(150)
-        t.eq(await active(t), "summary", "다시 초점")
+        t.eq(await active(t), "summary", "다시 포커스")
         t.eq(await t.page.locator(SUM).count(), 1, "하나")
       },
       "0 · 1 · 99 · 100": async (t) => {
@@ -253,7 +253,7 @@ export default [
       },
       "자바스크립트를 꺼도 href로 칸에 감": Object.assign(
         async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/error-summary`)
           await t.$('[data-testid="static"] a').click()
           await t.page.waitForURL("**#static-name")

@@ -1,13 +1,13 @@
 // 시스템 검사 1 — 토큰 밖 값(W1-첫일 3절 11 · 00-공통 3 「크기는 역할 토큰만 쓴다. 숫자를 적지 않는다」 · 4 「색은 역할 이름만」 ·
-//   부품-쓰는법 규칙 「숫자는 토큰(--kui-*)만(명세가 「고정」이라 적은 값은 예외) · 색은 역할 변수만」)
+//   컴포넌트-사용법 규칙 「숫자는 토큰(--kui-*)만(명세가 「고정」이라 적은 값은 예외) · 색은 역할 변수만」)
 // 보는 것: components/styles/*.css의 선언 값 안 길이(px · rem · em · % · vw · vh …)와 색(#hex · rgb() · oklch() · 이름 색).
 //   var(--…)는 토큰이라 통과하고, var의 기본값(쉼표 뒤)은 값이라 본다. tokens.css는 토큰을 정하는 자리라 보지 않는다.
-//   @media · @container · @supports의 머리(폭 기준)는 선언이 아니라 보지 않는다 — 폭 기준은 00-공통 8 · 각 명세의 부모 폭이고 CSS가 var를 받지 않는다.
+//   @media · @container · @supports의 머리(너비 기준)는 선언이 아니라 보지 않는다 — 너비 기준은 00-공통 8 · 각 명세의 부모 너비이고 CSS가 var를 받지 않는다.
 //   길이가 아닌 수(opacity · flex · z-index · line-height 배수 · 시간 · 각도 · fr)는 보지 않는다(굵기는 검사 3).
-// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거) · SITES(토큰과 같지 않은 값 — 자리마다 견본 · HeroUI 기본값 · 명세 근거, scripts/lib/token-value-sites.mjs).
-//   간격 · 크기의 단계 값(4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64)은 --kui-space-1..9로 쓴다(05 「사람이 정한 것」 간격 토큰 · 다른 척도의 숫자). 그 밖은 모두 위반으로 적는다.
+// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거) · SITES(토큰과 같지 않은 값 — 자리마다 데모 · HeroUI 기본값 · 명세 근거, scripts/lib/token-value-sites.mjs).
+//   간격 · 크기의 단계 값(4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64)은 --kui-space-1..9로 쓴다(05 「사람이 정한 것」 간격 토큰 · 다른 스케일의 숫자). 그 밖은 모두 위반으로 적는다.
 //   SITES는 근거 줄에 근거 조각이 그대로 있고 조각에 값의 수가 있어야 하며(대조는 scripts/lib/token-evidence.mjs), 쓰이지 않는 자리가 있으면 실패한다(묵은 허용을 남기지 않는다).
-// 환경: STYLES_DIR(위반 주입 시험용 — 기본 components/styles) · SAMPLE_DIR(근거 줄 주입 시험용 — 기본 레포 뿌리)
+// 환경: STYLES_DIR(위반 주입 테스트용 — 기본 components/styles) · SAMPLE_DIR(근거 줄 주입 테스트용 — 기본 레포 루트)
 import path from "node:path"
 
 import { declarations, read, walk } from "./lib/css-walk.mjs"
@@ -20,7 +20,7 @@ const SKIP_FILES = new Set(["tokens.css"]) // 토큰을 정하는 자리(만들�
 // 허용 — [이름, 선택자(정규식 · 없으면 모두), 속성(정규식), 값 조각(정규식), 근거]
 const ALLOW = [
   [
-    "초점 고리 2 · 띄움 2 · -1 · -2",
+    "포커스 링 2 · 띄움 2 · -1 · -2",
     null,
     /^outline(-width|-offset)?$/,
     /^-?[12]px$/,
@@ -34,18 +34,18 @@ const ALLOW = [
     "00-공통 3 · 9 「눌리는 자리 24」(WCAG 2.2 2.5.8)",
   ],
   [
-    "카드 격자 열 16 · 최소 폭",
+    "카드 그리드 열 16 · 최소 너비",
     /\.kui-card-grid\b/,
     /^(gap|column-gap|--_min)$/,
     /^(16|136|150|200|212|240|256)px$/,
     "40 다 「열 16 고정」 표(140 · 150 · 200 · 240 · 270) · 05 40-1(212) · 05 「40」 26(136 · 240) · 줄 카드 최소 칸 256(결정 162 G21-2 — Split aside 256)",
   ],
   [
-    "칸 폭 1/2 · 1/4 — 부모 400 아래는 1/1",
+    "칸 너비 1/2 · 1/4 — 부모 400 아래는 1/1",
     /\.kui-(field|select)\[data-width="(half|quarter)"\]/,
     /^width$/,
     /^400px$/,
-    "20 0-1 「부모가 400 아래(폰)면 1/1」(W2 판정 5-1 · GOV.UK 폭 클래스는 좁은 화면에서 100%) — 부모 폭 기준 전환의 문턱(@container 머리처럼 폭 기준)",
+    "20 0-1 「부모가 400 아래(폰)면 1/1」(W2 판정 5-1 · GOV.UK 너비 클래스는 좁은 화면에서 100%) — 부모 너비 기준 전환의 임계값(@container 머리처럼 너비 기준)",
   ],
   [
     "LinkTiles 사이 8",
@@ -66,7 +66,7 @@ const ALLOW = [
     /\.kui-(rail-item|photo-box)\b/,
     /^(width|height)$/,
     /^(160|200|240|64)px$/,
-    "40:390 「칸 폭 sm 160(견본) · md 200 · lg 240(94 CardGrid 640 이상 최소 폭 — D9 · 결정 115)」 · 40:424 「사진 칸 64 고정」",
+    "40:390 「칸 너비 sm 160(데모) · md 200 · lg 240(94 CardGrid 640 이상 최소 너비 — D9 · 결정 115)」 · 40:424 「사진 칸 64 고정」",
   ],
   [
     "창 · 시트 · 담기 목록 높이(dvh)",
@@ -80,45 +80,45 @@ const ALLOW = [
     /\.kui-split/,
     /^(grid-template-columns|--_left|left|width|max-inline-size)$/,
     /^(320|256|208|8|4)px$|^50%$/,
-    "40 94 크기 「본문 + 320 · 256」 · 「막대 폭 8」 · 05 40-14 「최소 칸 320」 · 05 70-3 · 4 「왼쪽 필터 208」(Split filter — W2 판정 3-3) · 시작 쪽 옆칸이 쌓여도 320 · 256(결정 162 G24-4)",
+    "40 94 크기 「본문 + 320 · 256」 · 「막대 너비 8」 · 05 40-14 「최소 칸 320」 · 05 70-3 · 4 「왼쪽 필터 208」(Split filter — W2 판정 3-3) · 시작 쪽 사이드 영역이 쌓여도 320 · 256(결정 162 G24-4)",
   ],
   [
-    "옆 메뉴(81) 고정 크기",
+    "사이드 내비게이션(81) 고정 크기",
     /\.kui-side-/,
     /.*/,
     /^(256|56|40|8|12|14|20|2|24|16|32|288|200|-16|-8|-48)px$|^50%$/,
-    "60 81 「크기가 토큰이 아닌 고정 값」 — 256 · 접힘 56(판 안 8 — W2 판정 2-4 · 3-2) · 40 · 8 · 12 · 14/20 · 20 · 2 · 24(16) · 12/24 · 32 · 288 · 띠 -16 · -8 · -48 · 접힘 하위 판 폭 200 · 접힘 사람 글 숨김 clip-path inset(50%)(W2 판정 11)",
+    "60 81 「크기가 토큰이 아닌 고정 값」 — 256 · 접힘 56(판 안 8 — W2 판정 2-4 · 3-2) · 40 · 8 · 12 · 14/20 · 20 · 2 · 24(16) · 12/24 · 32 · 288 · 밴드 -16 · -8 · -48 · 접힘 하위 판 너비 200 · 접힘 사람 글 숨김 clip-path inset(50%)(W2 판정 11)",
   ],
   [
-    "웹 셸 틀(SiteFrame) 로고 글 14/20",
+    "웹 셸 템플릿(SiteFrame) 로고 글 14/20",
     /^\.kui-site-brand$/,
     /^(font-size|line-height)$/,
     /^(14|20)px$/,
-    "W2 판정 7 「81 로고 줄과 같은 값」 — 81 옆 메뉴 고정 크기 14/20(위 줄)과 같은 값. 결정 127 탈출(견본 셸 상표 글 14px)을 D10 ④ 틀 SiteFrame으로 옮김",
+    "W2 판정 7 「81 로고 줄과 같은 값」 — 81 사이드 내비게이션 고정 크기 14/20(위 줄)과 같은 값. 결정 127 억제(데모 셸 상표 글 14px)를 D10 ④ 템플릿 SiteFrame으로 옮김",
   ],
   [
-    "웹 셸 틀(SiteFrame) 머리글 검색 칸 256 · 바닥글 열 최소 160",
+    "웹 셸 템플릿(SiteFrame) 헤더 검색 칸 256 · 푸터 열 최소 160",
     /^\.kui-site-(search|frame-groups)$/,
     /^(flex|grid-template-columns)$/,
     /^(256|160)px$/,
-    "결정 161 G1-2 · G1-5 판정 그림(/gap/g1 — 검색 칸 16rem = 잎 기본 프리셋 header-search w-64 · 바닥글 여러 열 minmax(10rem, 1fr) = GOV.UK footer navigation 열)",
+    "결정 161 G1-2 · G1-5 판정 그림(/gap/g1 — 검색 칸 16rem = 사용하는 앱 기본 프리셋 header-search w-64 · 푸터 여러 열 minmax(10rem, 1fr) = GOV.UK footer navigation 열)",
   ],
   [
-    "바로가기 세로(78 목차) 지금 띠 2",
+    "바로가기 세로(78 목차) 지금 밴드 2",
     /\.kui-anchor-nav\[data-orientation="vertical"\]/,
     /^(box-shadow|border-inline-start)$/,
     /^2px$/,
-    "81 옆 메뉴 지금 위치의 왼쪽 띠 2(위 줄 · 강제 색은 2px Highlight — 05 20-6)와 같은 띠 — 78 세로(한 페이지 설명 D4-1 목차 · 권고-기록)",
+    "81 사이드 내비게이션 지금 위치의 왼쪽 밴드 2(위 줄 · 강제 색상은 2px Highlight — 05 20-6)와 같은 밴드 — 78 세로(가이드 D4-1 목차 · 권고-기록)",
   ],
   [
-    "서랍 메뉴 줄(80) 지금 띠 2",
+    "드로어 메뉴 줄(80) 지금 밴드 2",
     /\.kui-nav-row\[aria-current="page"\]::before/,
     /^width$/,
     /^2px$/,
-    "81 옆 메뉴 지금 위치의 왼쪽 띠 2(위 줄)와 같은 띠 — 80 서랍 지금 줄을 81과 같은 꼴로(D10 ① · 결정 122 · 명세 60 공통 약속 3)",
+    "81 사이드 내비게이션 지금 위치의 왼쪽 밴드 2(위 줄)와 같은 밴드 — 80 드로어 지금 줄을 81과 같은 꼴로(D10 ① · 결정 122 · 명세 60 공통 약속 3)",
   ],
   [
-    "머리글 아래 띄움 12",
+    "헤더 아래 띄움 12",
     null,
     /^scroll-(padding|margin)(-top|-bottom|-block)?(-start|-end)?$/,
     /^12px$/,
@@ -129,28 +129,28 @@ const ALLOW = [
     null,
     /^(box-shadow|--[\w-]+)$/,
     /^20%$/,
-    "05 「부품 코드를 쓰며 정한 것 · 테마」 「color-mix(in srgb, var(--foreground) 20%, transparent)」",
+    "05 「컴포넌트 코드를 쓰며 정한 것 · 테마」 「color-mix(in srgb, var(--foreground) 20%, transparent)」",
   ],
   [
-    "강제 색 시스템 색",
+    "강제 색상 시스템 색",
     null,
     /.*/,
     /^(CanvasText|Canvas|Highlight|HighlightText|ButtonText|ButtonFace|ButtonBorder|LinkText|GrayText|Field|FieldText|Mark|MarkText|AccentColor|AccentColorText|SelectedItem|SelectedItemText|VisitedText|ActiveText)$/,
-    "05 20-6 · 50-21 · 30-8 「강제 색: 1px CanvasText · 2px Highlight」 · 00-공통 10-5",
+    "05 20-6 · 50-21 · 30-8 「강제 색상: 1px CanvasText · 2px Highlight」 · 00-공통 10-5",
   ],
   [
-    "겹친 수 배지의 바탕색 고리 2",
+    "겹친 수 배지의 배경색 고리 2",
     /\.kui-count\[data-placement="overlap"\]/,
     /^box-shadow$/,
     /^2px$/,
-    "명세 50 70 상태 「겹친 꼴은 바탕색(--background) 2px 고리」(W2 D2 70)",
+    "명세 50 70 상태 「겹친 꼴은 배경색(--background) 2px 고리」(W2 D2 70)",
   ],
   [
     "바램 마스크(투명도)",
     null,
     /^(--scroll-linear-gradient|mask|mask-image|-webkit-mask-image)$/,
     /^#000$/,
-    "05 「30」 2 · 3 「붙지 않은 폭에서는 양쪽을 바랜다」 — 마스크의 #000은 그려지는 색이 아니라 불투명도",
+    "05 「30」 2 · 3 「붙지 않은 너비에서는 양쪽을 바랜다」 — 마스크의 #000은 그려지는 색이 아니라 불투명도",
   ],
   [
     "89 표지 글 — 칸의 짧은 변에 비례(cqmin)",
@@ -179,8 +179,8 @@ const NAMED =
   "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split(
     " "
   )
-const SYSTEM = ALLOW.find((a) => a[0] === "강제 색 시스템 색")[3]
-// 글꼴 · 움직임 이름 · 격자 영역 이름에는 색 이름 낱말이 올 수 있다 — 색을 받지 않는 속성은 색을 보지 않는다
+const SYSTEM = ALLOW.find((a) => a[0] === "강제 색상 시스템 색")[3]
+// 글꼴 · 모션 이름 · 그리드 영역 이름에는 색 이름 낱말이 올 수 있다 — 색을 받지 않는 속성은 색을 보지 않는다
 const NO_COLOR =
   /^(font-family|font|transition|transition-property|animation|animation-name|grid-template-areas|grid-area|will-change|content|counter-reset|counter-increment|container|container-name|list-style|quotes)$/
 
@@ -194,7 +194,7 @@ const COLOR_FN = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi
 const HEX = /#[0-9a-f]{3,8}\b/gi
 const WORD = /(?<![\w-])[a-z]+(?![\w(-])/gi
 
-/** var(--이름 …) 에서 이름만 걷고 기본값은 남긴다 */
+/** var(--이름 …) 에서 이름만 제거하고 기본값은 남긴다 */
 const stripVarNames = (v) => v.replace(/var\(\s*--[\w-]+\s*,?/g, "var(")
 
 const isBaseOk = (tok) =>
@@ -266,9 +266,9 @@ for (const file of files)
     }
   }
 
-// 움직임(W2 D2 51) — 전환 · 들어옴의 시간과 곡선은 움직임 토큰(--kui-motion-* · --kui-ease-* — components/tokens/source.mjs)만 쓴다.
-//   숫자 시간(150ms · 0.3s) · cubic-bezier() · steps() · 곡선 낱말(ease-out …)을 적으면 위반. 0 · 0.01ms(움직임 줄이기의 끄는 값)는 통과.
-//   반복 움직임(infinite — 도는 표시 · 뼈대 · 흐르는 막대)과 MOTION_ALLOW는 부품 값(docs/권고-기록.md D2 「반복 주기」).
+// 모션(W2 D2 51) — 전환 · 들어옴의 시간과 곡선은 모션 토큰(--kui-motion-* · --kui-ease-* — components/tokens/source.mjs)만 쓴다.
+//   숫자 시간(150ms · 0.3s) · cubic-bezier() · steps() · 곡선 낱말(ease-out …)을 적으면 위반. 0 · 0.01ms(동작 줄이기의 끄는 값)는 통과.
+//   반복 모션(infinite — 스피너 · 뼈대 · 흐르는 막대)과 MOTION_ALLOW는 컴포넌트 값(docs/권고-기록.md D2 「반복 주기」).
 //   자바스크립트(components/**/*.ts(x))의 Web Animations도 본다 — 숫자 duration · 곡선 글은 core/motion.ts로 토큰을 읽는다(TS_DIR — 위반 주입용)
 const MOTION_PROP =
   /^(transition|transition-duration|transition-timing-function|transition-delay|animation|animation-duration|animation-timing-function|animation-delay)$/
@@ -278,7 +278,7 @@ const CURVE =
 const MOTION_ALLOW = [
   [
     /\.kui-retry-icon\b/,
-    "다시 시도 아이콘이 한 바퀴 도는 주기 0.6초(명세 10 9 RetryButton · 견본) — 처리 중 동안 되풀이(W2 D2 71)",
+    "다시 시도 아이콘이 한 바퀴 도는 주기 0.6초(명세 10 9 RetryButton · 데모) — 처리 중 동안 되풀이(W2 D2 71)",
   ],
 ]
 const motionBad = []
@@ -317,7 +317,7 @@ for (const file of walk(TS_DIR, /\.tsx?$/)) {
 }
 if (motionBad.length) {
   console.error(
-    `움직임 값 검사 실패 ${motionBad.length}건 — 시간 · 곡선은 --kui-motion-* · --kui-ease-*(components/tokens/source.mjs)로`
+    `모션 값 검사 실패 ${motionBad.length}건 — 시간 · 곡선은 --kui-motion-* · --kui-ease-*(components/tokens/source.mjs)로`
   )
   for (const b of motionBad)
     console.error(
@@ -338,7 +338,7 @@ if (siteBad.length) {
   )
   if (!bad.length) process.exit(1)
 }
-const siteLine = `자리 허용 ${siteUsed.size}/${SITES.length}(${["견본", "heroui", "명세", "관계"].map((k) => `${k} ${byKind.get(k) ?? 0}`).join(" · ")})`
+const siteLine = `자리 허용 ${siteUsed.size}/${SITES.length}(${["데모", "heroui", "명세", "관계"].map((k) => `${k} ${byKind.get(k) ?? 0}`).join(" · ")})`
 if (bad.length) {
   const byFile = new Map()
   for (const b of bad) byFile.set(b.file, (byFile.get(b.file) ?? 0) + 1)
@@ -355,5 +355,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `토큰 밖 값 검사 통과 — 파일 ${files.length} · 값 ${seen} · 움직임 값 ${motionSeen}(모두 토큰) · 허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""} · ${siteLine}`
+  `토큰 밖 값 검사 통과 — 파일 ${files.length} · 값 ${seen} · 모션 값 ${motionSeen}(모두 토큰) · 허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""} · ${siteLine}`
 )

@@ -30,7 +30,7 @@ export default function DocumentPageDemo() {
     <>
       <Section
         id="full"
-        title="full — 부모 768부터 화면 높이 틀(위 줄 + 남은 높이)"
+        title="full — 부모 768부터 화면 높이 템플릿(위 줄 + 남은 높이)"
         note="위 줄: 뒤로 · 제목 한 줄(말줄임) · 앞뒤 이동(PrevNext). 본문은 남은 높이를 채움(94 SplitPane)"
       >
         <DocumentPage
@@ -52,7 +52,7 @@ export default function DocumentPageDemo() {
           <Panes />
         </DocumentPage>
       </Section>
-      <Section id="phone" title="phone — 폰 폭 한 열(최대 480 · 가운데)">
+      <Section id="phone" title="phone — 폰 너비 한 열(최대 480 · 가운데)">
         <DocumentPage
           data-testid="doc-phone"
           width="phone"

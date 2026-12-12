@@ -3,8 +3,8 @@
   "name": "Scope",
   "path": "dist/core/scope.d.ts",
   "import": "import { Scope } from \"kriedombu-ui\"",
-  "summary": "구역 — 안의 부품과 거기서 연 창이 이 값을 쓴다.",
-  "description": "구역 — 안의 부품과 거기서 연 창이 이 값을 쓴다. 자리를 차지하지 않는다",
+  "summary": "구역 — 안의 컴포넌트와 거기서 연 창이 이 값을 쓴다.",
+  "description": "구역 — 안의 컴포넌트와 거기서 연 창이 이 값을 쓴다. 자리를 차지하지 않는다",
   "jsDocTags": {},
   "layer": null,
   "layerEn": null,
@@ -53,7 +53,7 @@
   "stories": [
     {
       "id": "scope--1",
-      "name": "docs/theming.md 토막 2",
+      "name": "docs/theming.md 코드 예 2",
       "snippet": "import { Panel, Scope, useScope } from \"kriedombu-ui\"\n\n<Scope density=\"roomy\">\n  <Panel title=\"안내\">{children}</Panel>\n</Scope>\nconst { density } = useScope()"
     },
     {

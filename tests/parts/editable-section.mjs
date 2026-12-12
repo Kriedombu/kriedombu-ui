@@ -1,4 +1,4 @@
-// 53 EditableSection · EditableSections — 명세 40의 시험 줄과 유즈케이스
+// 53 EditableSection · EditableSections — 명세 40의 테스트 줄과 유즈케이스
 const DENS = [
   ["compact", 0],
   ["regular", 1],
@@ -119,18 +119,18 @@ export default [
             "Esc로 닫지 않음"
           )
         },
-      "UC-53-04 이름 — 「배송지 수정」 단추 · form 「배송지 수정」 · 구역 「배송지」":
+      "UC-53-04 이름 — 「배송지 수정」 버튼 · form 「배송지 수정」 · 구역 「배송지」":
         async (t) => {
           await t.open()
           t.ok(/region "배송지"/.test(await t.aria("@ship")), "구역")
-          t.ok(/button "배송지 수정"/.test(await t.aria("@ship")), "단추")
+          t.ok(/button "배송지 수정"/.test(await t.aria("@ship")), "버튼")
           await edit(t, "ship", "배송지").click()
           await editing(t, "ship")
           t.ok(/form "배송지 수정"/.test(await t.aria("@ship")), "폼")
         },
-      "UC-53-05 · 104 저장 두 번 → 요청 1 · 도는 표시 + 「저장 중」 · 흐리지 않음 · 폭 0 · 취소 잠김":
+      "UC-53-05 · 104 저장 두 번 → 요청 1 · 스피너 + 「저장 중」 · 흐리지 않음 · 너비 0 · 취소 잠김":
         async (t) => {
-          // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로. 두 번 누름 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝난다
+          // 데모의 저장 흉내 0.6초(setTimeout) — 쥔 시계로. 두 번 누름 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝난다
           await t.openHeld()
           await edit(t, "ship", "배송지").click()
           await editing(t, "ship")
@@ -150,12 +150,12 @@ export default [
             "1",
             "흐림"
           )
-          t.eq((await s.boundingBox()).width, w, "폭")
+          t.eq((await s.boundingBox()).width, w, "너비")
           t.eq(await btn(t, "ship", "취소").isDisabled(), true, "취소 잠김")
           await t.tick(600)
           await viewing(t, "ship")
         },
-      "UC-53-06 성공 — 보기로 · 토스트(폼을 밀지 않음) · 초점은 「수정」":
+      "UC-53-06 성공 — 보기로 · 토스트(폼을 밀지 않음) · 포커스는 「수정」":
         async (t) => {
           await t.open()
           await edit(t, "ship", "배송지").click()
@@ -200,7 +200,9 @@ export default [
             "두 번 읽지 않음(알림 자리 밖)"
           )
         },
-      "UC-53-08 칸 오류 — 첫 오류 칸 초점 · 오류 글이 설명으로": async (t) => {
+      "UC-53-08 칸 오류 — 첫 오류 칸 포커스 · 오류 글이 설명으로": async (
+        t
+      ) => {
         await t.open()
         await kind(t, "칸 오류")
         await edit(t, "ship", "배송지").click()
@@ -276,7 +278,7 @@ export default [
         t.eq(await n.getAttribute("data-tone"), "warning", "주의")
         t.ok(/메일은 보내지 못했습니다/.test(await n.innerText()), "글")
         await edit(t, "ship", "배송지").click()
-        t.eq(await n.count(), 0, "다시 열면 걷음")
+        t.eq(await n.count(), 0, "다시 열면 제거")
       },
       "UC-53-10 한 구역을 열면 나머지 「수정」 비활성(0.5) · 취소하면 다시":
         async (t) => {
@@ -324,7 +326,7 @@ export default [
           const len = await t.page.evaluate(() => history.length)
           await t.page.locator('[data-testid="addr"] input').fill("바꾼 주소")
           await t.wait(100)
-          t.eq(await leave(), true, "바꾸면 떠날 때 안내")
+          t.eq(await leave(), true, "바꾸면 이탈 확인")
           t.eq(
             await t.page.evaluate(() => history.length),
             len + 1,
@@ -372,7 +374,7 @@ export default [
             "칸 둘"
           )
         },
-      "UC-53-14 375 · 1280 × 세 밀도 — 긴 제목 · 긴 값 · 머리와 단추가 겹치지 않음 · 넘침 0":
+      "UC-53-14 375 · 1280 × 세 밀도 — 긴 제목 · 긴 값 · 머리와 버튼이 겹치지 않음 · 넘침 0":
         async (t) => {
           for (const vw of [375, 1280])
             for (const [d] of DENS) {
@@ -385,7 +387,7 @@ export default [
               await edit(
                 t,
                 "long",
-                "온누리농산물영농조합법인경기남부지점온라인구매담당자전용이중골택배박스대형묶음상품이름이아주길게이어지는경우를시험하는글자"
+                "온누리농산물영농조합법인경기남부지점온라인구매담당자전용이중골택배박스대형묶음상품이름이아주길게이어지는경우를테스트하는글자"
               ).click()
               await editing(t, "long")
               t.eq(await t.overflow(), 0, `${vw} ${d} 수정 중 넘침`)

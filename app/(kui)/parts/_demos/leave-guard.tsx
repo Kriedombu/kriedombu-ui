@@ -175,7 +175,7 @@ function Moves() {
           })
         }
       >
-        단추로 옮김
+        버튼으로 옮김
       </Button>
       <TestOut data-testid="moved">{moved}</TestOut>
       <Menu

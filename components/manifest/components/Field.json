@@ -239,17 +239,17 @@
   "stories": [
     {
       "id": "field--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Field } from \"kriedombu-ui\"\n\n<Field label=\"상호\" name=\"company\" isRequired errorMessage={errors.company} />\n<Field label=\"담당자\" name=\"manager\" width=\"half\" />"
     },
     {
       "id": "field--2",
-      "name": "README.md 토막 1",
+      "name": "README.md 코드 예 1",
       "snippet": "import { Button, Field, FormFrame } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"거래처\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <Field label=\"상호\" name=\"company\" isRequired />\n</FormFrame>"
     },
     {
       "id": "field--3",
-      "name": "황금 페이지 focus-page",
+      "name": "예제 페이지 focus-page",
       "snippet": "import { Field } from \"kriedombu-ui\"\n\n<Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />"
     }
   ]

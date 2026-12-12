@@ -1,6 +1,6 @@
 "use client"
 
-// 칸의 이름표 줄과 아래 글(명세 20의 0-1 · 0-2 · 0-4) — 글 칸 · 선택 칸 · 묶음이 함께 쓴다
+// 칸의 라벨 줄과 아래 글(명세 20의 0-1 · 0-2 · 0-4) — 글 칸 · 선택 칸 · 묶음이 함께 쓴다
 import { Description, FieldError, Label } from "@heroui/react"
 import { createContext, useContext, type ReactNode } from "react"
 
@@ -13,10 +13,10 @@ const MarkContext = createContext<RequiredMark>("asterisk")
 export const RequiredMarkProvider = MarkContext.Provider
 export const useRequiredMark = () => useContext(MarkContext)
 
-/** 칸 폭 — 부모의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1). 칸 사이 틈(--kui-k)을 넣고 셈해 1/2 둘 · 1/4 넷이 한 줄에 맞는다 */
+/** 칸 너비 — 부모의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1). 칸 사이 틈(--kui-k)을 넣고 셈해 1/2 둘 · 1/4 넷이 한 줄에 맞는다 */
 export type FieldWidth = "full" | "half" | "quarter"
 export type FieldWidthProps = {
-  /** full 1/1(기본) · half 1/2 · quarter 1/4 — 부모 안쪽 폭 기준. 부모가 400 아래면 1/1. 폼 칸 묶음(FormFrame · FormSection · EditableSection 칸 자리) 안에서는 이어진 칸이 한 줄에 나란히 */
+  /** full 1/1(기본) · half 1/2 · quarter 1/4 — 부모 안쪽 너비 기준. 부모가 400 아래면 1/1. 폼 칸 묶음(FormFrame · FormSection · EditableSection 칸 자리) 안에서는 이어진 칸이 한 줄에 나란히 */
   width?: FieldWidth
 }
 
@@ -32,7 +32,7 @@ export type FieldCommonProps = {
   isInvalid?: boolean
   isDisabled?: boolean
   isReadOnly?: boolean
-  /** 저장 중 — 겉모습은 그대로, 글쇠만 막는다(05 20-3) */
+  /** 저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3) */
   isPending?: boolean
   name?: string
   form?: string
@@ -53,7 +53,7 @@ export const isFieldInvalid = (
   p: Pick<FieldCommonProps, "isInvalid" | "errorMessage">
 ) => Boolean(p.isInvalid || p.errorMessage)
 
-/** 뿌리에 적는 상태 — 시험과 CSS가 본다. 저장 중(data-pending-field)은 읽기 전용 모양으로 그리지 않는다 */
+/** 루트에 적는 상태 — 테스트와 CSS가 본다. 저장 중(data-pending-field)은 읽기 전용 모양으로 그리지 않는다 */
 export const fieldState = (p: FieldCommonProps) => {
   const invalid = isFieldInvalid(p)
   return {
@@ -66,8 +66,8 @@ export const fieldState = (p: FieldCommonProps) => {
   }
 }
 
-/** 이름표 뒤에 읽기만 하는 글 — 단추 · 묶음 역할처럼 aria-required · aria-readonly를 못 쓰거나 낭독기가 말하지 않는 자리.
- *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 묶음 · 날짜 · 시각 조각 · 단추)의 읽기 전용을 말하지 않는다(결정 184) */
+/** 라벨 뒤에 읽기만 하는 글 — 버튼 · 묶음 역할처럼 aria-required · aria-readonly를 못 쓰거나 스크린 리더가 말하지 않는 자리.
+ *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 묶음 · 날짜 · 시각 조각 · 버튼)의 읽기 전용을 말하지 않는다(결정 184) */
 export function SaidLabel({
   children,
   said,
@@ -83,11 +83,11 @@ export function SaidLabel({
   )
 }
 
-/** 이름표 없이 aria-label만 준 칸 — SaidLabel과 같은 말을 이름 끝에(결정 184 · 05 정-18) */
+/** 라벨 없이 aria-label만 준 칸 — SaidLabel과 같은 말을 이름 끝에(결정 184 · 05 정-18) */
 export const saidName = (aria: unknown, said?: string | false | null) =>
   aria && said ? { "aria-label": `${String(aria)} ${said}` } : {}
 
-/** 이름표 — 별표는 보이기만 하고 읽지 않는다 */
+/** 라벨 — 별표는 보이기만 하고 읽지 않는다 */
 export function FieldLabel({
   label,
   said,
@@ -102,9 +102,9 @@ export function FieldLabel({
   "label" | "isRequired" | "isOptional" | "hideRequiredMark"
 > & {
   isHidden?: boolean
-  /** 이름 뒤에 읽기만 하는 글(SaidLabel) — 읽기 전용 · 필수 · 오류를 낭독기가 말하지 않는 역할 */
+  /** 이름 뒤에 읽기만 하는 글(SaidLabel) — 읽기 전용 · 필수 · 오류를 스크린 리더가 말하지 않는 역할 */
   said?: string | false | null
-  /** 문맥이 잇지 않는 칸(인증번호) */
+  /** 컨텍스트가 잇지 않는 칸(인증번호) */
   htmlFor?: string
   id?: string
 }) {
@@ -130,7 +130,7 @@ export function FieldLabel({
 
 /** 아래 글 한 자리 — 오류 → 주의 → 도움말. 오른쪽에 글자 수.
  *  id를 주면 그 id의 글로 그린다(칸이 aria-describedby에 직접 잇는 꼴 — react-aria는 글이 나중에 생기면 설명에 잇지 않는다).
- *  id가 없으면 HeroUI의 Description · FieldError(문맥이 잇는다) */
+ *  id가 없으면 HeroUI의 Description · FieldError(컨텍스트가 잇는다) */
 export function FieldNote({
   id,
   description,
@@ -149,7 +149,7 @@ export function FieldNote({
   count?: ReactNode
   /** 자리만 지킨다(글자 수 넘침 — 도움말을 감추되 높이는 그대로) */
   isHidden?: boolean
-  /** 칸 안 글자와 시작을 맞춘다 — 체크 · 라디오 · 파일 단추는 false */
+  /** 칸 안 글자와 시작을 맞춘다 — 체크 · 라디오 · 파일 버튼은 false */
   inset?: boolean
 }) {
   const kind = errorMessage
@@ -189,7 +189,7 @@ export function FieldNote({
   )
   if (!note && !count) return null
   return (
-    // 비활성 칸의 아래 글은 칸과 함께 흐리다 — 쓸 수 없는 부품의 글임을 알린다(WCAG 1.4.3의 비활성 예외)
+    // 비활성 칸의 아래 글은 칸과 함께 흐리다 — 쓸 수 없는 컴포넌트의 글임을 알린다(WCAG 1.4.3의 비활성 예외)
     <div
       className="kui-field-notes"
       data-inset={inset ? "" : undefined}

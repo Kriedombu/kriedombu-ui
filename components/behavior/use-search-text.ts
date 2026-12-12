@@ -2,7 +2,7 @@
 
 // 검색 칸 글 훅(명세 101 · 19) — 동작은 대런 웹 lib/use-search-text.ts 그대로.
 //  - 멈추고 0.3초 뒤 한 번 · 같은 값(글 + 종류)은 한 번만 · 한글 조합 중에도 칸에 보이는 글로 · 조합 끝에도 예약
-//  - 초점이 있으면 밖 값으로 덮지 않음 · 하이드레이션 전에 친 글을 붙은 직후 받음(0.3초 뒤 알림 — 05 20-22)
+//  - 포커스가 있으면 밖 값으로 덮지 않음 · 하이드레이션 전에 친 글을 붙은 직후 받음(0.3초 뒤 알림 — 05 20-22)
 //  - flush(Enter) · changeField(종류) · clear(비우고 바로) · cancel(기다리던 것을 버림)
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
@@ -50,7 +50,7 @@ export function useSearchText({
 
   useEffect(() => clearTimer, [])
 
-  // 하이드레이션 전에 친 글 — 붙은 직후 칸 글이 처음 값과 다르면 받는다(제어 값이 덮기 전)
+  // 하이드레이션 전에 친 글 — 붙은 직후 칸 글이 처음 값과 다르면 받는다(제어 값이 오버라이드 전)
   useLayoutEffect(() => {
     const dom = inputRef.current?.value
     if (dom === undefined || dom === (value ?? "")) return
@@ -59,7 +59,7 @@ export function useSearchText({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // 밖 값이 바뀌면 맞춘다 — 초점이 있으면(치는 중) 덮지 않는다 · 처음 한 번은 건너뜀(위 하이드레이션 받기)
+  // 밖 값이 바뀌면 맞춘다 — 포커스가 있으면(치는 중) 덮지 않는다 · 처음 한 번은 건너뜀(위 하이드레이션 받기)
   const seen = useRef(value)
   useEffect(() => {
     if (seen.current === value) return

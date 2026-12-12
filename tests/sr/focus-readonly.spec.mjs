@@ -1,7 +1,7 @@
-// 읽기 전용 초점 탐침(결정 184 뒤) — 날짜 · 시간 칸의 읽기 전용이 Tab으로 들어갔을 때(초점 모드)도 들리는지 남긴다.
-// 열람 모드(↓)에서는 바로 앞 이름표 줄 「… 읽기 전용」으로 들렸고(NVDA 4차), Tab으로 바로 들어가면 그 줄을 지나치므로
+// 읽기 전용 포커스 탐침(결정 184 뒤) — 날짜 · 시간 칸의 읽기 전용이 Tab으로 들어갔을 때(포커스 모드)도 들리는지 남긴다.
+// 브라우즈 모드(↓)에서는 바로 앞 라벨 줄 「… 읽기 전용」으로 들렸고(NVDA 4차), Tab으로 바로 들어가면 그 줄을 지나치므로
 // 구획을 읽을 때 묶음 이름에서 들려야 한다. 대조로 쪽마다 읽기 전용이 아닌 첫 칸도 함께 잰다
-// 돌리기: `pnpm sr:record focus-readonly.spec` → .sr-out/<낭독기>-probe/focus-readonly-<slug>.json
+// 돌리기: `pnpm sr:record focus-readonly.spec` → .sr-out/<스크린 리더>-probe/focus-readonly-<slug>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -35,10 +35,10 @@ if (WIN)
   })
 
 for (const slug of SLUGS)
-  test(`읽기 전용 초점 — ${slug}`, async ({ page, sr, browserName }) => {
+  test(`읽기 전용 포커스 — ${slug}`, async ({ page, sr, browserName }) => {
     await openReady(page, `/parts/${slug}`)
     await enterWebContent(page, sr, browserName)
-    // 잴 칸마다 앞에 초점 자리(단추)를 두고 표시한다 — 거기서 Tab을 누르면 그 칸의 첫 구획이다
+    // 잴 칸마다 앞에 포커스 자리(버튼)를 두고 표시한다 — 거기서 Tab을 누르면 그 칸의 첫 구획이다
     const groups = await page.evaluate(() => {
       const nameOf = (g) =>
         g.getAttribute("aria-label") ??

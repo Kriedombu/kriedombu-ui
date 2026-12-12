@@ -1,4 +1,4 @@
-// 45 TotalsList — 서버 컴포넌트 견본
+// 45 TotalsList — 서버 컴포넌트 데모
 import { BusyMark, TotalsList } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"

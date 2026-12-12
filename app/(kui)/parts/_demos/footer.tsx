@@ -20,7 +20,7 @@ export default function FooterDemo() {
         </Footer>
       </Section>
       <div style={{ minHeight: 2000 }} data-testid="filler">
-        <p>본문 — 바닥글이 맨 아래에 옵니다.</p>
+        <p>본문 — 푸터가 맨 아래에 옵니다.</p>
       </div>
       <Footer data-testid="footer" links={LINKS}>
         <strong data-slot="demo-brand">나란상사</strong>

@@ -1,4 +1,4 @@
-// 121 CodeBlock — 명세 60의 121 시험 줄 · D4 사용자 말 2026-12-01(복사 단추 오른쪽 위 · 언어 왼쪽 위 작은 글)
+// 121 CodeBlock — 명세 60의 121 테스트 줄 · D4 사용자 말 2026-12-01(복사 버튼 오른쪽 위 · 언어 왼쪽 위 작은 글)
 import { axe } from "../axe.mjs"
 import { SZ, WAIT_MS } from "../lib.mjs"
 
@@ -21,7 +21,7 @@ const clip = (t) =>
   })
 const got = (t) => t.page.evaluate(() => window.__got)
 const btn = (id) => `[data-testid="${id}"] [data-slot="copy-button"]`
-/** 단추에 보이는 글(StableLabel의 지금 글) */
+/** 버튼에 보이는 글(StableLabel의 지금 글) */
 const shown = (t, id) =>
   t.page
     .locator(`${btn(id)} .kui-stable > :first-child`)
@@ -37,13 +37,13 @@ const until = async (t, id, want) => {
     [btn(id), want],
     { timeout: WAIT_MS }
   )
-  t.eq(await shown(t, id), want, `${id} 단추 글`)
+  t.eq(await shown(t, id), want, `${id} 버튼 글`)
 }
 
 export default {
   slug: "code-block",
   tests: {
-    "자리 — 언어 글은 왼쪽 위 · 복사 단추는 오른쪽 위 · 코드는 그 아래 · 글 그대로":
+    "자리 — 언어 글은 왼쪽 위 · 복사 버튼은 오른쪽 위 · 코드는 그 아래 · 글 그대로":
       async (t) => {
         await t.open()
         const m = await t.page.evaluate(() => {
@@ -68,18 +68,18 @@ export default {
         t.eq(m.data, "tsx", "data-lang")
         t.eq(m.tag, "PRE", "pre 안 code")
         t.eq(m.codeText, TSX, "코드 글 그대로")
-        // 왼쪽 위: 판 왼쪽 안쪽 · 판 위에서 단추 높이 안
+        // 왼쪽 위: 판 왼쪽 안쪽 · 판 위에서 버튼 높이 안
         t.ok(m.lang[0] - m.box[0] < 20, `언어 왼쪽 ${m.lang[0] - m.box[0]}`)
         t.ok(m.lang[1] - m.box[1] < 20, `언어 위 ${m.lang[1] - m.box[1]}`)
         // 오른쪽 위: 판 오른쪽 안쪽 · 판 위
-        t.ok(m.box[2] - m.copy[2] < 12, `단추 오른쪽 ${m.box[2] - m.copy[2]}`)
-        t.ok(m.copy[1] - m.box[1] < 12, `단추 위 ${m.copy[1] - m.box[1]}`)
-        t.ok(m.copy[0] > m.lang[0], "단추가 언어 오른쪽")
-        // 코드는 머리 줄 아래
-        t.ok(m.code[0] >= m.copy[3] - 0.5, "코드가 머리 줄 아래")
+        t.ok(m.box[2] - m.copy[2] < 12, `버튼 오른쪽 ${m.box[2] - m.copy[2]}`)
+        t.ok(m.copy[1] - m.box[1] < 12, `버튼 위 ${m.copy[1] - m.box[1]}`)
+        t.ok(m.copy[0] > m.lang[0], "버튼이 언어 오른쪽")
+        // 코드는 헤더 행 아래
+        t.ok(m.code[0] >= m.copy[3] - 0.5, "코드가 헤더 행 아래")
         t.ok(m.code[0] >= m.lang[2] - 0.5, "코드가 언어 아래")
       },
-    "언어 글 — 작은 글(x 토큰) · 흐린 색(muted) · 고정폭 · 본문은 b 토큰":
+    "언어 글 — 작은 글(x 토큰) · 보조 텍스트 색(muted) · 고정폭 · 본문은 b 토큰":
       async (t) => {
         for (const d of ["compact", "regular", "roomy"]) {
           await t.open({ density: d })
@@ -91,7 +91,7 @@ export default {
           t.eq(
             await t.css(lang, "color"),
             await t.token(lang, "muted"),
-            "흐린 색"
+            "보조 텍스트 색"
           )
           for (const s of [lang, code])
             t.ok(
@@ -144,7 +144,7 @@ export default {
         "넣은 글"
       )
     },
-    "키보드 — 블록 안 초점은 복사 단추 하나 · Tab · Enter · Space": async (
+    "키보드 — 블록 안 포커스는 복사 버튼 하나 · Tab · Enter · Space": async (
       t
     ) => {
       await clip(t)
@@ -159,7 +159,7 @@ export default {
               ).length
         ),
         1,
-        "초점 가는 것"
+        "포커스 가는 것"
       )
       // 앞 블록이 없는 첫 블록 — 문서 처음에서 Tab으로 닿을 때까지
       for (let i = 0; i < 60; i++) {
@@ -181,7 +181,7 @@ export default {
             )
           )
         ),
-        "Tab으로 복사 단추"
+        "Tab으로 복사 버튼"
       )
       await t.page.keyboard.press("Enter")
       await until(t, "tsx", "복사했습니다")
@@ -197,7 +197,7 @@ export default {
             )
           )
         ),
-        "초점이 남음"
+        "포커스가 남음"
       )
     },
     "이름 — 기본 「<언어> 코드 복사」 · 앱의 글 · 보이는 글 「복사」를 담음":
@@ -219,7 +219,7 @@ export default {
         t.near(r.h, SZ[d]["c-h-sm"], 0.5, `${d} 높이 = c-h-sm 토큰`)
       }
     },
-    "긴 줄 — 폭 360 · 320에서 블록 · 코드 넘침 0 · 판 안에서 끊음":
+    "긴 줄 — 너비 360 · 320에서 블록 · 코드 넘침 0 · 판 안에서 끊음":
       Object.assign(
         async (t) => {
           for (const w of [360, 320]) {
@@ -241,7 +241,7 @@ export default {
         },
         { context: { viewport: { width: 360, height: 800 } } }
       ),
-    "강제 색 — 판 테두리가 보임": Object.assign(
+    "강제 색상 — 판 테두리가 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()
@@ -258,7 +258,7 @@ export default {
       await clip(t)
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
-          // 쪽 전체를 그 모드로(견본 절 머리도 같은 바탕 위) — 112 code-kbd 시험과 같은 꼴
+          // 쪽 전체를 그 모드로(데모 섹션 제목도 같은 바탕 위) — 112 code-kbd 테스트와 같은 꼴
           await t.page.emulateMedia({ colorScheme: mode })
           await t.open({ theme, mode })
           t.eq(await axe(t.page, "main"), "", `${theme}-${mode} axe`)

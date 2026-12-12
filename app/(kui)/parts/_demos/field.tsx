@@ -18,7 +18,7 @@ import { COLS, PANEL, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 칸 폭 견본의 선택 칸 보기 */
+/** 칸 너비 데모의 선택 칸 보기 */
 const OPTS = [
   { value: "box", label: "박스" },
   { value: "bag", label: "봉투" },
@@ -211,7 +211,7 @@ export default function FieldDemo() {
           />
           <Field data-testid="kb-3" label="비활성" isDisabled />
           <Button data-testid="kb-end" variant="outline">
-            다음 단추
+            다음 버튼
           </Button>
           <button type="submit" hidden />
           <TestOut data-testid="sent">{sent}</TestOut>
@@ -391,7 +391,7 @@ export default function FieldDemo() {
           className="demo-scroll"
           data-scroll-x=""
           role="region"
-          aria-label="부모 399 · 400 문턱"
+          aria-label="부모 399 · 400 임계값"
           tabIndex={0}
         >
           {[399, 400].map((w) => (

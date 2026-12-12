@@ -53,7 +53,7 @@
     },
     {
       "id": "wrap--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { Wrap } from \"kriedombu-ui\"\n\n<p>\n  받는 사람 이메일: <Wrap>{order.email}</Wrap>\n</p>"
     }
   ]

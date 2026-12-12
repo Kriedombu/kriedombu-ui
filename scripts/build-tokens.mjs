@@ -13,7 +13,7 @@ import {
 } from "../components/tokens/source.mjs"
 
 const px = (v) => `${v}px`
-// 표시 단계의 자간 px — 크기 × em(소수 넷째 자리에서 반올림 · 떠도는 소수 자릿수를 지움)
+// 디스플레이 스케일의 자간 px — 크기 × em(소수 넷째 자리에서 반올림 · 떠도는 소수 자릿수를 지움)
 const trackPx = ([size, , em]) => Math.round(size * em * 1e4) / 1e4
 const displayDecl = Object.entries(DISPLAY)
   .map(
@@ -55,7 +55,7 @@ ${Object.entries(EASE)
 DENSITIES.forEach((d, i) => {
   css += `  ${i === 0 ? ":root,\n  " : ""}[data-density="${d}"] {\n${decl(SIZE, i)}\n${decl(RADIUS.base, i)}\n  }\n`
 })
-// 모서리 한 단계 — 같은 요소에 밀도가 있을 때와, 밀도는 위에서 물려받고 모서리만 바꿀 때 모두
+// radius 한 단계 — 같은 요소에 밀도가 있을 때와, 밀도는 위에서 물려받고 radius만 바꿀 때 모두
 DENSITIES.forEach((d, i) => {
   const pre = i === 0 ? `  [data-radius="up"],\n` : ""
   css += `${pre}  [data-density="${d}"][data-radius="up"],\n  [data-density="${d}"] [data-radius="up"],\n  [data-radius="up"] [data-density="${d}"] {\n${decl(RADIUS.up, i)}\n  }\n`
@@ -68,12 +68,12 @@ css += "}\n"
 const dim = (v) => ({ $type: "dimension", $value: { value: v, unit: "px" } })
 const json = {
   $description:
-    "kriedombu-ui 크기 · 움직임 토큰 — DTCG 2025.10. 색은 테마(components/theme)가 만든다",
+    "kriedombu-ui 크기 · 모션 토큰 — DTCG 2025.10. 색은 테마(components/theme)가 만든다",
   density: {},
   radius: {},
   fixed: {},
   space: Object.fromEntries(SPACE.map((v, i) => [`space-${i + 1}`, dim(v)])),
-  // 표시 단계 — 밀도와 상관없는 고정 값(Radix 7 · 8 · 9). 쓰는 곳은 패키지의 히어로 자리 · 배너 표지 글 · PageHead size="display"뿐
+  // 디스플레이 스케일 — 밀도와 상관없는 고정 값(Radix 7 · 8 · 9). 쓰는 곳은 패키지의 히어로 자리 · 배너 표지 글 · PageHead size="display"뿐
   display: Object.fromEntries(
     Object.entries(DISPLAY).flatMap(([n, v]) => [
       [`display-${n}`, dim(v[0])],
@@ -115,10 +115,10 @@ if (process.argv.includes("--check")) {
   const bad = out.filter(
     ([f, s]) => !existsSync(f) || readFileSync(f, "utf8") !== s
   )
-  // S0에서 승인한 크기 단계 안의 값인가 — 글자 · 간격 · 모서리
+  // S0에서 승인한 크기 단계 안의 값인가 — 글자 · 간격 · radius
   const s0 = JSON.parse(readFileSync("research/s0/토큰.json", "utf8"))
   const steps = new Set(
-    ["글자크기", "줄높이", "간격", "모서리"].flatMap((g) =>
+    ["글자크기", "줄높이", "간격", "radius"].flatMap((g) =>
       Object.values(s0[g] ?? {}).map((x) => x.$value?.value)
     )
   )

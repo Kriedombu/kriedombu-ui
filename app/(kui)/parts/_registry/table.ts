@@ -95,7 +95,7 @@ export const TABLE: Part[] = [
   {
     no: "매출r",
     slug: "sales",
-    name: "매출 칸(조립)",
+    name: "매출 칸(컴포지션)",
     title: "48 + 큰 값 + 44 lined",
     group,
     layer: "유기체",
@@ -104,7 +104,7 @@ export const TABLE: Part[] = [
   {
     no: "통계r",
     slug: "stats-toolbar",
-    name: "통계 도구 줄(조립)",
+    name: "통계 툴바(컴포지션)",
     title: "단위 링크 · 기간 직접 지정",
     group,
     layer: "유기체",

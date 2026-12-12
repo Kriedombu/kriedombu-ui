@@ -82,7 +82,7 @@ export default function IconButtonDemo() {
           />
         </div>
       </Section>
-      <Section id="disabled" title="비활성 · 까닭은 옆 글">
+      <Section id="disabled" title="비활성 · 이유는 옆 글">
         <div className="demo-row">
           <IconButton
             label="삭제"

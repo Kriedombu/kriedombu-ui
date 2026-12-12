@@ -4,10 +4,10 @@ import { KO60, Section } from "./_section"
 import { SHOTS } from "./_photos"
 
 const W = (w: number) => ({ width: w, maxWidth: "100%" })
-/** 틀이 자식 하나를 꽉 채운다(110) — 맞춤은 앱의 img가 고른다 */
+/** 템플릿이 자식 하나를 꽉 채운다(110) — 맞춤은 앱의 img가 고른다 */
 const IMG = { display: "block", objectFit: "contain" } as const
 
-/** 110 비율 틀 — 서버 컴포넌트로 그린다 */
+/** 110 비율 템플릿 — 서버 컴포넌트로 그린다 */
 export default function AspectRatioDemo() {
   return (
     <>

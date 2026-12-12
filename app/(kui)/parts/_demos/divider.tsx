@@ -23,7 +23,7 @@ export default function DividerDemo() {
           <div>합계 123,000원</div>
         </div>
       </Section>
-      <Section id="vertical" title="세로 — 도구 줄의 그룹 사이">
+      <Section id="vertical" title="세로 — 툴바의 그룹 사이">
         <Row data-testid="toolbar">
           <Button variant="outline" size="sm">
             일

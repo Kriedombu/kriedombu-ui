@@ -3,7 +3,7 @@
   "name": "AlertList",
   "path": "dist/notice/Alert.d.ts",
   "import": "import { AlertList } from \"kriedombu-ui\"",
-  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 이유가 있는 거절",
   "avoid": "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
   "description": "알림 안 목록 — 앞 점 없음. 없으면 그리지 않는다",
   "jsDocTags": {},

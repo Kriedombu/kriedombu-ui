@@ -10,11 +10,11 @@ import { INVERSE_ROLES, inverseRoles } from "./inverse.ts"
 
 export type Override = string | { light?: string; dark?: string }
 export type CreateThemeOptions = {
-  /** 씨앗 색 #rrggbb */
+  /** 시드 색 #rrggbb */
   seed: string
   /** 파랑 대신 진행 · 안내에 쓸 글 색 */
   info?: string
-  /** overrides.action의 짧은 이름 — 채움 단추를 먹색으로 바꾸는 앱 */
+  /** overrides.action의 짧은 이름 — solid 버튼을 잉크 색으로 바꾸는 앱 */
   ink?: string
   /** 역할마다 덮을 값 */
   overrides?: Record<string, Override>
@@ -32,7 +32,7 @@ export type Theme = {
 
 const HEX = /^#[0-9a-f]{6}$/i
 
-/** 씨앗 색 하나로 라이트 · 다크 한 벌을 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
+/** 시드 색 하나로 라이트 · 다크 한 벌을 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
 export function createTheme(options: CreateThemeOptions): Theme {
   const { seed, info, ink, allow = {} } = options
   if (!HEX.test(seed))
@@ -106,8 +106,8 @@ export type CssOptions = {
   /** 한 앱에 테마를 여럿 둘 때의 이름 — data-kui-theme="이름" 안에만 건다 */
   name?: string
   /**
-   * 앱이 고른 뿌리 선택자(<html>에 맞는 겹이 하나 — `:root` · `html`로 시작, 예: `:root[data-preset="sale"]`). 주면 라이트 · 다크 값을
-   * 뿌리와 그 아래 구역(`Scope mode` · 포털) 두 꼴로 낸다 — 프리셋 테마를 쪽마다 고르는 앱도 구역 모드가 그 테마의 값을 따른다(빈틈 G12-2). name과 함께 쓰지 않는다
+   * 앱이 고른 루트 선택자(<html>에 맞는 겹이 하나 — `:root` · `html`로 시작, 예: `:root[data-preset="sale"]`). 주면 라이트 · 다크 값을
+   * 루트와 그 아래 구역(`Scope mode` · 포털) 두 꼴로 낸다 — 프리셋 테마를 쪽마다 고르는 앱도 구역 모드가 그 테마의 값을 따른다(누락 기능 G12-2). name과 함께 쓰지 않는다
    */
   root?: string
   /** 역할 밖 앱 값(--이름) — 같은 블록에 모드마다 함께 낸다. 글 하나면 두 모드 같은 값 */
@@ -115,7 +115,7 @@ export type CssOptions = {
 }
 
 const NAME = /^[a-z][a-z0-9-]*$/
-/** 뿌리 선택자 — 괄호 안을 빼면 겹 하나(사이 띄움 · 결합자 · 쉼표 없음)이고 :root · html로 시작 */
+/** 루트 선택자 — 괄호 안을 빼면 겹 하나(사이 띄움 · 결합자 · 쉼표 없음)이고 :root · html로 시작 */
 function checkRoot(root: string) {
   let flat = ""
   let depth = 0
@@ -167,7 +167,7 @@ export function themeToCss(
     }
   }
   const head = [
-    theme.seed && `씨앗 ${theme.seed}`,
+    theme.seed && `시드 ${theme.seed}`,
     ...(theme.notes
       ? [
           ...theme.notes.light.map((n) => `라이트 ${n}`),
@@ -177,7 +177,7 @@ export function themeToCss(
     ...Object.entries(theme.allowed ?? {}).map(([k, v]) => `통과 ${k} — ${v}`),
   ].filter(Boolean)
   // 이름 없는 테마: 라이트 :root · [data-theme="light"], 다크 [data-theme="dark"] — 모드 표시가 붙은 요소 자신에 거는 꼴이라 겹친 구역도 가장 가까운 표시를 따른다.
-  // 뿌리(root): 같은 값을 뿌리와 그 아래 구역 두 꼴로(Atlassian html + subtree 꼴) — 뿌리에만 묶으면 Scope mode · 포털이 받지 못한다(빈틈 G12).
+  // 루트(root): 같은 값을 루트와 그 아래 구역 두 꼴로(Atlassian html + subtree 꼴) — 루트에만 묶으면 Scope mode · 포털이 받지 못한다(누락 기능 G12).
   // 이름 테마: 조상의 다크 표시를 읽는 꼴은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 구역(G12-3 · MDN @scope 「scoping proximity」의 결함 꼴)
   const light = rooted
     ? `${root},\n${root}[data-theme="light"],\n${root} [data-theme="light"]`

@@ -21,7 +21,7 @@ const LONG = [
   { value: "en", label: EN60, help: EN60 },
 ]
 
-/** 붙기 전에 친 글(05 20-5) — 값과 onChange 수를 보인다 */
+/** 하이드레이션 전에 친 글(05 20-5) — 값과 onChange 수를 보인다 */
 function Early({ id, label }: { id: string; label: string }) {
   const [x, setX] = useState({ v: "hanbit", n: 0 })
   return (
@@ -179,7 +179,7 @@ export default function ComboBoxDemo() {
           />
           <ComboBox
             data-testid="hidden"
-            label="감춘 이름표"
+            label="감춘 라벨"
             isLabelHidden
             placeholder="이름으로 검색"
             options={ACC}

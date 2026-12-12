@@ -1,4 +1,4 @@
-// 쓰는 법 — 배치(93-96 · 114) · 원문 docs/명세/40-카드-사진-배치-차트.md
+// 사용법 — 배치(93-96 · 114) · 원문 docs/명세/40-카드-사진-배치-차트.md
 import type { Usage } from "../usage.ts"
 
 export const LAYOUT: Record<string, Usage> = {
@@ -33,7 +33,7 @@ export const LAYOUT: Record<string, Usage> = {
   grid: {
     when: "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
     avoid:
-      "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 폭에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
+      "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
     props: [
       {
         name: "size",
@@ -43,12 +43,12 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "orientation",
         of: "CardGrid",
-        note: "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 칸 256으로 채움) — 격자 하나에 방향 하나(카드에는 적지 않음)",
+        note: "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 칸 256으로 채움) — 그리드 하나에 방향 하나(카드에는 적지 않음)",
       },
       {
         name: "cardVariant",
         of: "CardGrid",
-        note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함. 그림 틀 비율은 photoRatio(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 — 격자 하나에 하나)",
+        note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함. 그림 템플릿 비율은 photoRatio(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 — 그리드 하나에 하나)",
       },
       {
         name: "count",
@@ -58,7 +58,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "layout",
         of: "Split",
-        note: "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 폭의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)",
+        note: "aside 본문 + 사이드 영역 320 · 256(주 + 보조 — 2 : 1 자리도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 너비의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)",
       },
     ],
     code: `import { CardGrid, FilterDrawer, FilterToggle, Split, Stack } from "kriedombu-ui"
@@ -88,7 +88,7 @@ export const LAYOUT: Record<string, Usage> = {
     ],
     code: `import { SplitPane } from "kriedombu-ui"
 
-<SplitPane label="문서와 입력 칸 폭" defaultRatio={50}>
+<SplitPane label="문서와 입력 칸 너비" defaultRatio={50}>
   {doc}
   {form}
 </SplitPane>`,
@@ -139,7 +139,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "name",
         of: "usePageVar",
-        note: "적을 변수 — 헤더 높이 · 아래 막대 높이(포커스 여백) · 위 띠 높이 · 화면 아래 고정 막대 높이(--kui-bottom-h — 화면 높이 · 문서 끝 여백을 패키지가 맞춤)",
+        note: "적을 변수 — 헤더 높이 · 아래 막대 높이(포커스 여백) · 위 밴드 높이 · 화면 아래 고정 막대 높이(--kui-bottom-h — 화면 높이 · 문서 끝 여백을 패키지가 맞춤)",
       },
       { name: "ref", of: "usePageVar", note: "높이를 잴 요소" },
       { name: "isActive", of: "usePageVar", note: "보일 때만 적음" },
@@ -152,7 +152,7 @@ export const LAYOUT: Record<string, Usage> = {
     lang: "ts",
     code: `import { usePageVar } from "kriedombu-ui"
 
-// 화면 아래에 고정한 앱 막대 — 높이를 적기만 하면 화면 높이 틀 · 문서 끝 여백이 맞춰짐
+// 화면 아래에 고정한 앱 막대 — 높이를 적기만 하면 화면 높이 템플릿 · 문서 끝 여백이 맞춰짐
 usePageVar("--kui-bottom-h", barRef)`,
   },
 }

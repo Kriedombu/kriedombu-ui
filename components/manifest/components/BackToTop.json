@@ -3,7 +3,7 @@
   "name": "BackToTop",
   "path": "dist/button/BackToTop.d.ts",
   "import": "import { BackToTop } from \"kriedombu-ui\"",
-  "summary": "긴 목록이 있는 화면에서 맨 위로 — 화면 틀에 한 번",
+  "summary": "긴 목록이 있는 화면에서 맨 위로 — 화면 템플릿에 한 번",
   "avoid": "페이지 안의 특정 자리로 가면 AnchorNav",
   "description": "",
   "jsDocTags": {},
@@ -63,7 +63,7 @@
   "stories": [
     {
       "id": "back-to-top--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { BackToTop } from \"kriedombu-ui\"\n\n<BackToTop mainId=\"main\" />"
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "id": "back-to-top--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { BackToTop } from \"kriedombu-ui\"\n\n<BackToTop mainId=\"main\" offset={800} label=\"맨 위로\" />"
     }
   ]

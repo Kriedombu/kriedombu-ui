@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // GitHub 릴리스 = CHANGELOG.md의 판 절(결정 196 후속 — 사용자 「릴리즈 정보는 왜 업데이트 안해?」).
-// `pnpm release --push`가 태그를 올린 뒤 이것을 부른다. 앞 판을 채우거나 글을 고칠 때는 손으로:
+// `pnpm release --push`가 태그를 올린 뒤 이것을 부른다. 이전 버전을 채우거나 글을 고칠 때는 손으로:
 //   pnpm release:notes v0.7.0            — 그 태그의 릴리스를 만들거나(없으면) 본문을 CHANGELOG 절로 바꿈(있으면)
 //   pnpm release:notes --all             — CHANGELOG의 모든 판 절
-// 본문 = 「## [<판>](…) — 날짜」 머리 줄을 뺀 절 그대로(미리보기 레포 릴리스와 같은 꼴). 「Latest」는 가장 높은 판 하나.
+// 본문 = 「## [<판>](…) — 날짜」 헤더 행을 뺀 절 그대로(미리보기 레포 릴리스와 같은 꼴). 「Latest」는 가장 높은 판 하나.
 // 태그가 원격에 없으면 만들지 않는다(--verify-tag) · gh는 이 컴퓨터의 활성 계정(레포 쓰기 권한)으로
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
@@ -15,7 +15,7 @@ const root = path.resolve(import.meta.dirname, "..")
 const REPO = "Kriedombu/kriedombu-ui"
 
 const BLOB = `https://github.com/${REPO}/blob/master/`
-// 상대 링크(./ · 맨 이름)를 절대 주소로(../는 CHANGELOG가 레포 뿌리라 틀린 링크 — 멈춤) · #앵커 · http(s) · mailto는 그대로 · 바꾼 뒤 남은 상대 링크는 멈춤
+// 상대 링크(./ · 맨 이름)를 절대 주소로(../는 CHANGELOG가 레포 루트라 틀린 링크 — 멈춤) · #앵커 · http(s) · mailto는 그대로 · 바꾼 뒤 남은 상대 링크는 멈춤
 const releaseBody = (body) => {
   const out = body.replace(
     /\]\((?!https?:|mailto:|#|\.\.\/)(?:\.\/)?([^)\s]+)\)/g,
@@ -46,7 +46,7 @@ const cmp = (a, b) => {
     ? sections.map((s) => s.version)
     : args.map((a) => a.replace(/^v/, ""))
   if (!want.length) {
-    console.error("쓰는 법: pnpm release:notes v<판>… | --all")
+    console.error("사용법: pnpm release:notes v<판>… | --all")
     process.exit(1)
   }
   const top = sections

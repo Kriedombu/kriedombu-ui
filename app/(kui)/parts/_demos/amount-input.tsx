@@ -27,7 +27,7 @@ const STATES = [
 const text = (v: number | null) =>
   v === null ? "null" : Number.isNaN(v) ? "NaN" : String(v)
 
-/** 견본 앱의 규칙 — 공급 단가는 100원 이상(부품 밖의 검사: 앱이 errorMessage로 넘긴다) */
+/** 데모 앱의 규칙 — 공급 단가는 100원 이상(컴포넌트 밖의 검사: 앱이 errorMessage로 넘긴다) */
 const MIN_PRICE = 100
 const PRICE_ERROR = "공급 단가는 100원 이상이어야 합니다."
 const belowMin = (v: number | null) =>

@@ -36,7 +36,7 @@ const BLOCKED = [
   {
     value: "point",
     title: "적립금",
-    description: "까닭을 적지 않은 비활성입니다.",
+    description: "이유를 적지 않은 비활성입니다.",
     isDisabled: true,
   },
 ]
@@ -62,7 +62,7 @@ const EVENTS = [
 ]
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
-/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개(적립금) · 막힌 보기(외상 — 까닭) */
+/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개(적립금) · 막힌 보기(외상 — 이유) */
 const LOCKED: [string, string, Lock][] = [
   ["ro", "읽기 전용", { isReadOnly: true }],
   ["pend", "저장 중", { isPending: true }],
@@ -130,7 +130,7 @@ export default function ChoiceCardDemo() {
         <div className="demo-col">
           <ChoiceCard
             data-testid="early"
-            label="결제 방법(조절됨)"
+            label="결제 방법(제어됨)"
             name="early"
             options={PAY}
             value={early.v}
@@ -146,7 +146,7 @@ export default function ChoiceCardDemo() {
           <ChoiceCard
             type="multiple"
             data-testid="early-m"
-            label="결제 방법 여럿(조절됨)"
+            label="결제 방법 여럿(제어됨)"
             name="early-m"
             options={PAY}
             value={earlyM.v}
@@ -162,7 +162,7 @@ export default function ChoiceCardDemo() {
           />
         </div>
       </Section>
-      <Section id="one" title="하나 — 막힌 칸의 까닭">
+      <Section id="one" title="하나 — 막힌 칸의 이유">
         <ChoiceCard
           data-testid="one"
           label="결제 방법"

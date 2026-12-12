@@ -5,7 +5,7 @@
 //   members(): { 이름 → { kind: "components" | "hooks" | "functions", entry, source, attributes: Set, signature: string } }
 //   tokenNames(): Set(--kui-* · 색 역할 이름)
 //   roles(): Set(색 역할 이름만 — x-kui-tokens.roles.names)
-// 함수마다 마지막 인자로 계약 파일 경로를 줄 수 있다(없으면 이 레포의 contract/openapi.yaml) — 조립 측정기가 앞 판 계약 · 시험 계약을 읽는다(D10 ⑥)
+// 함수마다 마지막 인자로 계약 파일 경로를 줄 수 있다(없으면 이 레포의 contract/openapi.yaml) — 컴포지션 측정 스크립트가 이전 버전 계약 · 테스트 계약을 읽는다(D10 ⑥)
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -61,7 +61,7 @@ export function entries(kinds, file) {
   return out
 }
 
-/** 부품 · 훅 · 함수 이름 → { kind, entry, attributes, signature } */
+/** 컴포넌트 · 훅 · 함수 이름 → { kind, entry, attributes, signature } */
 export function members(file) {
   const L = lines(file)
   const out = {}
@@ -104,7 +104,9 @@ export function members(file) {
     if (field === "signature" && /^ {8}- /.test(l)) out[name].signature += l
   }
   if (Object.keys(out).length < 10)
-    throw new Error("계약에서 부품 · 훅 · 함수를 읽지 못했다 — 꼴이 바뀌었는가")
+    throw new Error(
+      "계약에서 컴포넌트 · 훅 · 함수를 읽지 못했다 — 꼴이 바뀌었는가"
+    )
   return out
 }
 

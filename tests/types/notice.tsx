@@ -19,7 +19,7 @@ export const bad = [
   <Mark key="2" isOn icon={null} />,
   // @ts-expect-error 모양을 덮는 길을 열지 않는다
   <Alert key="3" title="알림" className="x" />,
-  // @ts-expect-error 닫기 단추가 없다(규칙 18)
+  // @ts-expect-error 닫기 버튼이 없다(규칙 18)
   <Alert key="4" title="알림" onClose={() => {}} />,
 ]
 

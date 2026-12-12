@@ -1,14 +1,14 @@
-// 시스템 검사 1(check:token-values)의 자리 허용 근거 대조 — 근거 세 갈래(05 「사람이 정한 것」 2026-11-28 「다른 척도의 숫자」 · 「견본 근거 없는 값」)
-//   견본  research/견본/<파일>:<줄>
+// 시스템 검사 1(check:token-values)의 자리 허용 근거 대조 — 근거 세 갈래(05 「사람이 정한 것」 2026-11-28 「다른 스케일의 숫자」 · 「데모 근거 없는 값」)
+//   데모  research/데모/<파일>:<줄>
 //   명세  docs/명세/<파일>:<줄>
 //   HeroUI @heroui/styles@<판>/<패키지 안 경로>:<줄> — 설치된 판이 적힌 판과 같아야 한다(판이 바뀌면 기본값이 바뀔 수 있다)
 // 대조: ① 근거 줄에 조각이 글자 그대로 있다 ② 조각에 값의 수가 있다 —
 //   수는 앞의 0을 뺀 꼴(-.02em)도, 백분율은 소수 꼴(20% ↔ .2)도 받는다. 색 값은 같은 색 함수 이름이 조각에 있어야 한다.
 //   HeroUI 조각은 Tailwind로 적혀 수가 다를 수 있다 — 그때는 Tailwind(node_modules/tailwindcss/theme.css)와
 //   HeroUI 테마(dist/themes)의 값으로 px을 셈해 같은지 본다(간격 n × --spacing · rem × 16 · text-* · leading-* · max-w-* · rounded-*).
-//   관계 값(05 「사람이 정한 것」 토큰 밖 값의 남은 26) — 어느 크기의 몇 분의 몇 · 화면/칸 폭 · 줄 높이 · 글자 폭에 대한 값.
+//   관계 값(05 「사람이 정한 것」 토큰 밖 값의 남은 26) — 어느 크기의 몇 분의 몇 · 화면/칸 너비 · 줄 높이 · 글자 너비에 대한 값.
 //   근거 자리에 「관계 값」, 조각 자리에 그 자리가 무엇과의 관계인지를 적고, 검사는 단위가 % · vw · cqw · lh · em · ch인지 본다.
-//   숫자 px(rem)로 적힌 큰 폭은 이 꼴로 둘 수 없다 — 근거 줄이 있어야 한다.
+//   숫자 px(rem)로 적힌 큰 너비는 이 꼴로 둘 수 없다 — 근거 줄이 있어야 한다.
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -108,11 +108,11 @@ function resolve(ev, root) {
   const at = ev.lastIndexOf(":")
   const f = ev.slice(0, at)
   const n = Number(ev.slice(at + 1))
-  if (f.startsWith("research/견본/") || f.startsWith("docs/명세/"))
+  if (f.startsWith("research/데모/") || f.startsWith("docs/명세/"))
     return {
       file: path.join(root, f),
       n,
-      kind: f.startsWith("docs") ? "명세" : "견본",
+      kind: f.startsWith("docs") ? "명세" : "데모",
     }
   const h = f.match(/^@heroui\/(styles|react)@([\d.]+)\/(.+)$/)
   if (h) {
@@ -131,7 +131,7 @@ function resolve(ev, root) {
       }
     return { file: path.join(pkgDir, h[3]), n, kind: "heroui" }
   }
-  return { err: `근거 자리가 견본 · 명세 · HeroUI가 아니다 — ${ev}` }
+  return { err: `근거 자리가 데모 · 명세 · HeroUI가 아니다 — ${ev}` }
 }
 
 /** 자리 하나의 근거를 본다 — 어긋나면 글, 맞으면 null. kind는 결과 셈에 쓴다 */

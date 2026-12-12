@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 단추 묶음(1-12) — 모양은 이 규칙 하나. HeroUI의 화면 폭 크기 · 누를 때 줄어듦을 모두 덮는다 */
+  /* 버튼 그룹(1-12) — 모양은 이 규칙 하나. HeroUI의 화면 너비 크기 · 누를 때 줄어듦을 모두 덮는다 */
   .kui-button {
     --_bg: transparent;
     --_bg-hover: var(--_bg);
@@ -35,7 +35,7 @@
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
-  /* 붙기 전 제출을 막는 폼 안의 제출 단추 — 모양 그대로(05 「105」 · HeroUI는 aria-disabled를 --disabled-opacity로 흐림 · 결정 198 ③) */
+  /* 하이드레이션 전 제출을 막는 폼 안의 제출 버튼 — 모양 그대로(05 「105」 · HeroUI는 aria-disabled를 --disabled-opacity로 흐림 · 결정 198 ③) */
   .kui-button[data-gate] {
     --disabled-opacity: 1;
   }
@@ -116,8 +116,8 @@
     --_fg: var(--muted);
     text-decoration-color: transparent;
   }
-  /* 선 없는 꼴은 테두리 자리도 없다 — 견본(HeroUI 채움 · 바탕 없음 · 위험 · 65r 글 단추 border 0)과 폭이 같다.
-     선 있는 꼴(테두리 · 보조 · 토글 · 찜)은 1px 그대로. 강제 색에서는 아래 규칙이 1px을 되살린다 */
+  /* 선 없는 꼴은 테두리 자리도 없다 — 데모(HeroUI 채움 · 바탕 없음 · 위험 · 65r 글 버튼 border 0)와 너비가 같다.
+     선 있는 꼴(테두리 · 보조 · 토글 · 찜)은 1px 그대로. 강제 색상에서는 아래 규칙이 1px을 복원한다 */
   .kui-button:is(
       [data-variant="primary"],
       [data-variant="ghost"],
@@ -188,7 +188,7 @@
   .kui-label {
     min-width: 0;
   }
-  /* 나올 글을 한 칸에 겹쳐 가장 긴 글로 폭을 잡는다 */
+  /* 나올 글을 한 칸에 겹쳐 가장 긴 글로 너비를 잡는다 */
   .kui-stable {
     display: inline-grid;
     justify-items: center;
@@ -200,7 +200,7 @@
   .kui-stable-ghost {
     visibility: hidden;
   }
-  /* 처리 중 — 글 자리에 도는 표시. 글은 자리를 지킨다 */
+  /* 처리 중 — 글 자리에 스피너. 글은 자리를 지킨다 */
   .kui-busy-dot {
     display: inline-flex;
     width: var(--kui-space-4);
@@ -225,7 +225,7 @@
     > .kui-button-icon {
     opacity: 0;
   }
-  /* 처리 중 글을 보이는 단추 — 도는 표시는 글 앞에 나란히(Button이 글 자리에 그림 · W2 D2 1). 폭을 잡는 겹친 글의 빈 자리 */
+  /* 처리 중 글을 보이는 버튼 — 스피너는 글 앞에 나란히(Button이 글 자리에 그림 · W2 D2 1). 너비를 잡는 겹친 글의 빈 자리 */
   .kui-busy-slot {
     display: inline-block;
     width: var(--kui-space-4);
@@ -251,7 +251,7 @@
     }
   }
 
-  /* 그림 + 글 한 덩이(글이 바뀌는 단추) */
+  /* 그림 + 글 한 덩이(글이 바뀌는 버튼) */
   .kui-icon-label {
     display: inline-flex;
     align-items: center;
@@ -260,7 +260,7 @@
     min-width: 0;
   }
 
-  /* 4 단추 줄 — 사이 8은 세 밀도 같음 */
+  /* 4 버튼 그룹 — 사이 8은 세 밀도 같음 */
   .kui-button-group {
     display: flex;
     flex-wrap: wrap;
@@ -290,14 +290,14 @@
       width: 100%;
     }
   }
-  /* 글 길이를 재는 동안 — 한 줄로 편 폭 */
+  /* 글 길이를 재는 동안 — 한 줄로 편 너비 */
   .kui-button-group[data-measure] .kui-button {
     width: max-content !important;
     max-width: none !important;
     white-space: nowrap !important;
   }
 
-  /* 5 토글 단추 — 선택은 중립. 선은 늘 있는 1px 테두리의 색이라 켜져도 크기가 같다 */
+  /* 5 토글 버튼 — 선택은 중립. 선은 늘 있는 1px 테두리의 색이라 켜져도 크기가 같다 */
   .kui-toggle {
     --_bg: var(--default);
     --_bg-hover: var(--hover);
@@ -388,7 +388,7 @@
     > .kui-button-icon {
     opacity: 1;
   }
-  /* 다시 시도 — 처리 중 내내 글과 화살표가 그대로 있고 화살표만 바퀴를 되풀이한다(가운데 도는 표시 없음 · W2 D2 71) */
+  /* 다시 시도 — 처리 중 내내 글과 화살표가 그대로 있고 화살표만 바퀴를 되풀이한다(가운데 스피너 없음 · W2 D2 71) */
   .kui-button[data-turning] .kui-retry-icon {
     animation: kui-turn 0.6s ease-in-out infinite;
   }
@@ -398,7 +398,7 @@
     }
   }
 
-  /* 10 맨 위로 — 그림자는 견본 값 */
+  /* 10 맨 위로 — 그림자는 데모 값 */
   .kui-back-to-top {
     position: fixed;
     z-index: var(--kui-z-sticky);
@@ -408,7 +408,7 @@
     box-shadow: 0 2px var(--kui-space-2) rgb(0 0 0 / 0.12);
   }
 
-  /* 11 화면 모드 — 그림을 다 그리고 <html>의 표시로 하나만 보인다(첫 그림부터) */
+  /* 11 화면 모드 — 그림을 다 그리고 <html>의 표시로 하나만 보인다(첫 렌더부터) */
   .kui-mode-icon {
     display: inline-flex;
   }
@@ -429,7 +429,7 @@
     > :not([data-when="system"]) {
     display: none;
   }
-  /* 서랍 · 메뉴의 한 줄 — 높이는 부르는 판의 줄(--kui-list-row-h), 기본은 서랍 줄(되살림-B 80r-2) */
+  /* 드로어 · 메뉴의 한 줄 — 높이는 부르는 판의 줄(--kui-list-row-h), 기본은 드로어 줄(복원-B 80r-2) */
   .kui-button[data-row] {
     justify-content: flex-start;
     min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + var(--kui-space-1)));
@@ -446,8 +446,8 @@
     outline-offset: -2px;
   }
 
-  /* 8 인쇄 — 틀과 누르는 것을 감추고, 링크는 글로, 넘침과 바램을 풀고, 나란한 칸은 한 열로(05 60-35).
-     그 밖에 감출 것은 부품 · 앱이 data-print-hide, 펼칠 스크롤 칸은 data-print-open을 단다 */
+  /* 8 인쇄 — 템플릿과 누르는 것을 감추고, 링크는 글로, 넘침과 바램을 풀고, 나란한 칸은 한 열로(05 60-35).
+     그 밖에 감출 것은 컴포넌트 · 앱이 data-print-hide, 펼칠 스크롤 칸은 data-print-open을 단다 */
   @media print {
     [data-print-hide],
     body > header,

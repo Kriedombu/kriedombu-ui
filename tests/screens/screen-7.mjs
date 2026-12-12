@@ -1,4 +1,4 @@
-// 화면7 대시보드 + 어드민 셸(틀 공통) — 명세 70 화면7 · 틀 공통 · UC-화면7-01-12 · UC-틀공통 · 05 「이동 · 글」 80(NavLocation)
+// 화면7 대시보드 + 어드민 셸(템플릿 공통) — 명세 70 화면7 · 템플릿 공통 · UC-화면7-01-12 · UC-템플릿공통 · 05 「이동 · 글」 80(NavLocation)
 import { pressWhilePending } from "../behavior-lib.mjs"
 import { headerH, setLook } from "../lib.mjs"
 import {
@@ -38,7 +38,7 @@ export default {
       async (t) => {
         await begin(t)
         await t.open()
-        // 매출 두 칸은 배치 부품 Columns(결정 161 ④ — 손 격자를 걷음): 접힘 문턱은 Columns 칸(columns — 컨테이너 kui) 폭
+        // 매출 두 칸은 배치 컴포넌트 Columns(결정 161 ④ — 직접 만든 그리드를 제거): 접힘 임계값은 Columns 칸(columns — 컨테이너 kui) 너비
         const sale = '[data-testid="sales"] .kui-columns'
         for (const [w, n] of [
           [639, 1],
@@ -56,7 +56,7 @@ export default {
             .locator('[data-slot="split"] .kui-split-cell')
             .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()))
           if (two) {
-            t.near(b.width, 320, 1, "옆칸 320")
+            t.near(b.width, 320, 1, "사이드 영역 320")
             t.near(a.top, b.top, 1, "위 맞춤")
           } else t.ok(b.top > a.bottom - 1, `${w} 한 열 — 할 일이 차트 밑`)
         }
@@ -142,7 +142,7 @@ export default {
         t.eq(
           await t.css(".kui-stat-value", "font-variant-numeric"),
           "tabular-nums",
-          "숫자 폭"
+          "숫자 너비"
         )
       }
     },
@@ -160,11 +160,11 @@ export default {
             document.activeElement.getAttribute("href")
           ),
         ]
-        // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다(Option+Tab) — 웹킷은 그 글쇠로 잰다
+        // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다(Option+Tab) — 웹킷은 그 키로 잰다
         const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
         for (let i = 1; i < links.length; i++) {
           await t.page.keyboard.press(tab)
-          // 차트의 초점 자리를 건너뛴다(차트는 99와 같이 초점 없음 — 있으면 다음)
+          // 차트의 포커스 자리를 건너뛴다(차트는 99와 같이 포커스 없음 — 있으면 다음)
           let h = await t.page.evaluate(() =>
             document.activeElement.getAttribute("href")
           )
@@ -191,7 +191,7 @@ export default {
       // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
       t.eq(await pressWhilePending(t, btn), 1, "받기 한 번")
     },
-    "UC-화면7-12 시계를 자정 앞뒤로 — 그림이 같다(틀은 시계를 읽지 않음)":
+    "UC-화면7-12 시계를 자정 앞뒤로 — 그림이 같다(템플릿은 시계를 읽지 않음)":
       async (t) => {
         await begin(t)
         const text = async (iso) => {
@@ -203,17 +203,16 @@ export default {
         const b = await text("2026-11-28T00:00:02+09:00")
         t.eq(a, b, "같은 글")
       },
-    "틀공통-02 두 열 799 · 800 — 어드민은 옆 막대 256을 뺀 부모로 잰다": async (
-      t
-    ) => {
-      await begin(t)
-      await t.open()
-      const vw = await atParent(t, '[data-slot="split"]', 800)
-      const side = await t.$('[data-slot="side-nav"]').boundingBox()
-      t.near(side.width, 256, 1, "옆 막대 256")
-      t.ok(vw >= 800 + 256, `화면 ${vw}에서 두 열`)
-    },
-    "틀공통-05 · 12 랜드마크 — main#main 하나 · h1 하나 · 판 이름이 서로 다름 · 상단바 층 40 · 높이 머리글과 같은 식(촘촘)":
+    "템플릿공통-02 두 열 799 · 800 — 어드민은 사이드바 256을 뺀 부모로 잰다":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const vw = await atParent(t, '[data-slot="split"]', 800)
+        const side = await t.$('[data-slot="side-nav"]').boundingBox()
+        t.near(side.width, 256, 1, "사이드바 256")
+        t.ok(vw >= 800 + 256, `화면 ${vw}에서 두 열`)
+      },
+    "템플릿공통-05 · 12 랜드마크 — main#main 하나 · h1 하나 · 판 이름이 서로 다름 · 상단 바 층 40 · 높이 헤더와 같은 식(촘촘)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -247,15 +246,17 @@ export default {
         await setLook(t.page, { density: "roomy" })
         t.eq(await t.css(bar, "height"), "80px", "넉넉")
       },
-    "틀공통-09 인쇄 — 옆 막대 · 상단바가 사라지고 본문이 남음": async (t) => {
+    "템플릿공통-09 인쇄 — 사이드바 · 상단 바가 사라지고 본문이 남음": async (
+      t
+    ) => {
       await begin(t)
       await t.open()
       await t.page.emulateMedia({ media: "print" })
-      t.eq(await t.css('[data-slot="side-nav"]', "display"), "none", "옆 막대")
-      t.eq(await t.css('[data-slot="top-bar"]', "display"), "none", "상단바")
+      t.eq(await t.css('[data-slot="side-nav"]', "display"), "none", "사이드바")
+      t.eq(await t.css('[data-slot="top-bar"]', "display"), "none", "상단 바")
       t.ok(await t.$("h1").isVisible(), "본문")
     },
-    "05 80 NextNavLocation — 화면을 옮기면 옆 막대의 지금 위치가 따라감(새로 읽지 않음)":
+    "05 80 NextNavLocation — 화면을 옮기면 사이드바의 지금 위치가 따라감(새로 읽지 않음)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -282,7 +283,7 @@ export default {
           "같은 문서(Next 이동)"
         )
       },
-    "W2 판정 7 · 11 · 3-2 — 옆 막대 로고 줄 60(상단바와 같음) · 고리 24 + 14/20 600 · 접으면 고리만 · 접힌 채 하위 판으로 다른 화면 이동":
+    "W2 판정 7 · 11 · 3-2 — 사이드바 로고 줄 60(상단 바와 같음) · 고리 24 + 14/20 600 · 접으면 고리만 · 접힌 채 하위 판으로 다른 화면 이동":
       async (t) => {
         await begin(t)
         await t.open()

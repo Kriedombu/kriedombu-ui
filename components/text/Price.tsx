@@ -1,5 +1,5 @@
 // 84 금액 · 묶음 글(명세 60의 84) — 금액 글은 앱이 만든다(price.won). 취소선으로 값을 나타내지 않는다
-// 원본: 웹 components/product/product-card.tsx:64-99 · format.ts:5-13 · 견본 견본.jsx:183 · 되살림-A 50r
+// 원본: 웹 components/product/product-card.tsx:64-99 · format.ts:5-13 · 데모 데모.jsx:183 · 복원-A 50r
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -8,7 +8,7 @@ import { SrGap } from "../core/sr-gap.tsx"
 export type PriceProps = DomProps & {
   /** 금액 글(「14,500원」) — 품절 · 손님 글도 앱이 여기에 */
   value: ReactNode
-  /** 금액 위 이름표(흐린 글 — 강조색 아님, 11A) */
+  /** 금액 위 라벨(보조 텍스트 — 강조색 아님, 11A) */
   label?: ReactNode
   /** 묶음 · 부가세 글 */
   note?: ReactNode

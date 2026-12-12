@@ -84,12 +84,12 @@ export function AlertFrame({
   )
 }
 
-/** 화면 안에 남는 알림 — 닫기 단추가 없다(규칙 18) */
+/** 화면 안에 남는 알림 — 닫기 버튼이 없다(규칙 18) */
 export function Alert(props: AlertProps) {
   return <AlertFrame {...props} titleId={useId()} />
 }
 
-/** 알림 안 단추 줄 */
+/** 알림 안 버튼 그룹 */
 export function AlertActions({
   children,
   ...rest
@@ -118,12 +118,12 @@ export function AlertList({
 
 export type AlertReject = {
   id: string
-  /** 「이름 — 까닭」 */
+  /** 「이름 — 이유」 */
   text: ReactNode
   onRemove: () => void
 } & (
   | {
-      /** 단추의 읽는 이름 — 보이는 글 「제거」를 품는다 */
+      /** 버튼의 읽는 이름 — 보이는 글 「제거」를 품는다 */
       removeLabel: string
       name?: string
     }
@@ -149,7 +149,7 @@ function isAgain(last: RefObject<number>) {
   return false
 }
 
-/** 줄마다 까닭과 「제거」 — 누른 줄이 사라지면 다음(없으면 앞) 줄의 단추로, 줄이 없으면 묶음으로 초점 */
+/** 줄마다 이유와 「제거」 — 누른 줄이 사라지면 다음(없으면 앞) 줄의 버튼으로, 줄이 없으면 묶음으로 포커스 */
 export function AlertRejects({
   items,
   onRemoveAll,

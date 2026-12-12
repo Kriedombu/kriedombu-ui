@@ -1,4 +1,4 @@
-// 23 CharacterCount — 명세 23의 시험 줄과 유즈케이스 UC-23
+// 23 CharacterCount — 명세 23의 테스트 줄과 유즈케이스 UC-23
 import { control, described, liveLog, spyLive } from "../input-tools.mjs"
 
 const count = (t, id) =>
@@ -7,7 +7,7 @@ const count = (t, id) =>
 export default {
   slug: "character-count",
   tests: {
-    "UC-23-01 빈 값 0 · 치는 대로 · 흐린 글 · 오른쪽 끝 · 설명에 이어짐":
+    "UC-23-01 빈 값 0 · 치는 대로 · 보조 텍스트 · 오른쪽 끝 · 설명에 이어짐":
       async (t) => {
         await t.open({ theme: "web" })
         t.eq(await count(t, "block"), "0 / 100", "빈 값")
@@ -23,7 +23,7 @@ export default {
         t.eq(await t.css(c, "color"), await t.token("@block", "muted"), "색")
         t.ok(
           (await t.css(c, "font-variant-numeric")).includes("tabular-nums"),
-          "같은 폭"
+          "같은 너비"
         )
         t.eq(
           (await t.rect("@block")).right - (await t.rect(c)).right,
@@ -135,7 +135,7 @@ export default {
         t.eq(
           await described(control(t, "app-error")),
           "이미 등록된 상호입니다. / 4 / 30",
-          "넘치지 않으면 앱의 오류(견본 앱의 규칙 — W2 D2 15)"
+          "넘치지 않으면 앱의 오류(데모 앱의 규칙 — W2 D2 15)"
         )
       },
     "UC-23-06 countBy — 보이는 수와 막음이 따름 · 기본은 v.length": async (

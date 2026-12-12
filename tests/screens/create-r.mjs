@@ -26,7 +26,7 @@ export default {
   path: "/screens/admin/products/new",
   tests: {
     ...stateTests(),
-    "W2 판정 5-1 칸 폭 — 상품 이름 1/2 · 상품 코드 1/4 · 분류 1/4(한 줄) · 설명 1/1 · 판매가 1/4(옆칸이 400 아래면 1/1) · 20 0-1":
+    "W2 판정 5-1 칸 너비 — 상품 이름 1/2 · 상품 코드 1/4 · 분류 1/4(한 줄) · 설명 1/1 · 판매가 1/4(사이드-영역이 400 아래면 1/1) · 20 0-1":
       async (t) => {
         await begin(t)
         for (const [w, layout] of [
@@ -53,7 +53,7 @@ export default {
               Math.abs(got[label].top - got["상품 이름"].top) < 0.5,
               one,
               // 틀리면 잰 값을 함께 — 스팀덱 chromium에서 한 번 틀렸고(2026-12-03) 맥 · 리눅스 Docker(arm64 · amd64 · 부하)에서는 재현 못 함
-              `${at} ${label} ${one ? "이름과 한 줄" : "아래 줄(묶음 400 아래)"} (위 ${got[label].top} · 이름 위 ${got["상품 이름"].top} · 묶음 ${got["상품 이름"].slot} · 폭 ${got[label].w} · 쪽 폭 ${await t.page.evaluate(() => document.documentElement.clientWidth)})`
+              `${at} ${label} ${one ? "이름과 한 줄" : "아래 줄(묶음 400 아래)"} (위 ${got[label].top} · 이름 위 ${got["상품 이름"].top} · 묶음 ${got["상품 이름"].slot} · 너비 ${got[label].w} · 쪽 너비 ${await t.page.evaluate(() => document.documentElement.clientWidth)})`
             )
           checkWidth(
             t,
@@ -63,7 +63,7 @@ export default {
           )
         }
       },
-    "UC-등록r-01 두 열(기본) — 머리 오른쪽 [취소][저장] · 본문 + 옆칸(부모 800) · 칸은 묶음 400부터 한 줄(이름 1/2 · 코드 1/4 · 분류 1/4)":
+    "UC-등록r-01 두 열(기본) — 머리 오른쪽 [취소][저장] · 본문 + 사이드 영역(부모 800) · 칸은 묶음 400부터 한 줄(이름 1/2 · 코드 1/4 · 분류 1/4)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -76,7 +76,12 @@ export default {
           "보조 왼쪽 · 주 오른쪽"
         )
         await atParent(t, `${FORM} [data-slot="split"]`, 800)
-        t.near((await box(t, '[data-testid="sale"]')).width, 320, 1, "옆칸 320")
+        t.near(
+          (await box(t, '[data-testid="sale"]')).width,
+          320,
+          1,
+          "사이드 영역 320"
+        )
         // 칸 묶음(FormSection) 400부터 이름 · 코드 · 분류가 한 줄, 399는 한 칸씩(W2 판정 5-1)
         const GROUP = '[data-testid="basic"] [data-slot="form-section"]'
         await atParent(t, GROUP, 400)
@@ -92,11 +97,11 @@ export default {
           "399 한 칸씩"
         )
       },
-    "UC-등록r-02 · 05 70-5 한 열 560 — 단추가 맨 아래 왼쪽, 보조 왼쪽 · 주 오른쪽":
+    "UC-등록r-02 · 05 70-5 한 열 560 — 버튼이 맨 아래 왼쪽, 보조 왼쪽 · 주 오른쪽":
       async (t) => {
         await begin(t)
         await t.open({ layout: "one" })
-        // 한 열은 폼 틀 FormPage one의 열(D10 ④ — 폼 요소는 틀 밖을 감쌈)
+        // 한 열은 폼 템플릿 FormPage one의 열(D10 ④ — 폼 요소는 템플릿 밖을 래퍼)
         const COL = `${FORM} .kui-form-column`
         t.near((await box(t, COL)).width, 560, 1, "560")
         const g = await box(t, `${COL} > [data-slot="button-group"]`)
@@ -111,25 +116,24 @@ export default {
           "차례"
         )
       },
-    "UC-등록r-03 오류(칸 둘) — 요약(116)에 초점 · 항목을 누르면 그 칸": async (
-      t
-    ) => {
-      await begin(t)
-      await t.open()
-      await hydrated(t, SAVE)
-      await t.page.getByLabel("판매가").fill("1000")
-      await t.$(SAVE).click()
-      await until(t, () =>
-        document.activeElement?.closest('[data-slot="error-summary"]')
-      )
-      const items = t.page.locator('[data-slot="error-summary"] a')
-      t.eq(await items.count(), 2, "항목 둘")
-      await items.nth(1).click()
-      await until(
-        t,
-        () => document.activeElement?.getAttribute("name") === "code"
-      )
-    },
+    "UC-등록r-03 오류(칸 둘) — 요약(116)에 포커스 · 항목을 누르면 그 칸":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, SAVE)
+        await t.page.getByLabel("판매가").fill("1000")
+        await t.$(SAVE).click()
+        await until(t, () =>
+          document.activeElement?.closest('[data-slot="error-summary"]')
+        )
+        const items = t.page.locator('[data-slot="error-summary"] a')
+        t.eq(await items.count(), 2, "항목 둘")
+        await items.nth(1).click()
+        await until(
+          t,
+          () => document.activeElement?.getAttribute("name") === "code"
+        )
+      },
     "UC-등록r-04 거절(이미 쓰는 코드) — 요약 자리 아래 65 알림 · 값 그대로 · 두 번 읽지 않음":
       async (t) => {
         await begin(t)
@@ -154,7 +158,7 @@ export default {
           "값 그대로"
         )
       },
-    "UC-등록r-05 처리 중 — 취소 잠김 · 저장 폭 그대로": async (t) => {
+    "UC-등록r-05 처리 중 — 취소 잠김 · 저장 너비 그대로": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, SAVE)
@@ -171,7 +175,7 @@ export default {
         "true",
         "취소 잠김"
       )
-      t.near((await box(t, SAVE)).width, w, 0.5, "폭 그대로")
+      t.near((await box(t, SAVE)).width, w, 0.5, "너비 그대로")
     },
     "UC-등록r-07 빈 — 첫 모습: 요약 없음 · 필수 별표(읽지 않음) · 저장 켜짐":
       async (t) => {
@@ -198,7 +202,7 @@ export default {
         t.ok(mark.includes("*"), `별표 ${mark}`)
         t.ok(await t.$(SAVE).isEnabled(), "저장 켜짐")
       },
-    "UC-등록r-09 많음(오류 12) · 긴 문자열 320 — 요약 줄바꿈 · 넘침 0 · 머리 단추 꽉 참":
+    "UC-등록r-09 많음(오류 12) · 긴 문자열 320 — 요약 줄바꿈 · 넘침 0 · 머리 버튼 꽉 참":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize({ width: 320, height: 800 })
@@ -212,7 +216,7 @@ export default {
           .evaluateAll((e) => e.map((x) => x.getBoundingClientRect()))
         t.near(a.width, b.width, 1, "꽉 참")
       },
-    "UC-등록r-10 적다가 메뉴 · 브라우저 뒤로 — 떠날 때 안내 · 머무르면 값 그대로":
+    "UC-등록r-10 적다가 메뉴 · 브라우저 뒤로 — 이탈 확인 · 머무르면 값 그대로":
       async (t) => {
         await begin(t)
         await t.page.goto(`${t.base}/screens/admin`)
@@ -256,16 +260,16 @@ export default {
           4
       )
     },
-    "UC-등록r-13 붙기 전에 적고 저장 — 적은 글 남음": async (t) => {
+    "UC-등록r-13 하이드레이션 전에 적고 저장 — 적은 글 남음": async (t) => {
       await begin(t)
       const release = await holdScripts(t, "/screens/admin/products/new", SAVE)
-      await t.page.locator('input[name="name"]').fill("붙기 전")
+      await t.page.locator('input[name="name"]').fill("하이드레이션 전")
       await t.$(SAVE).click()
       await t.wait(300)
       await release()
       t.eq(
         await t.page.locator('input[name="name"]').inputValue(),
-        "붙기 전",
+        "하이드레이션 전",
         "글 남음"
       )
     },

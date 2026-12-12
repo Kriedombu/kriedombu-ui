@@ -5,7 +5,7 @@
   "import": "import { ButtonLink } from \"kriedombu-ui\"",
   "summary": "버튼 모양으로 다른 화면 · 새 탭 · 파일 받기로 갈 때",
   "avoid": "그 자리에서 일을 하면 Button · 글 속 링크는 TextLink",
-  "description": "단추 모양의 링크 — 서버 컴포넌트에서도 그린다",
+  "description": "버튼 모양의 링크 — 서버 컴포넌트에서도 그린다",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -136,17 +136,17 @@
   "stories": [
     {
       "id": "button-link--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ButtonLink } from \"kriedombu-ui\"\n\n<ButtonLink href=\"/orders/new\" variant=\"secondary\">\n  주문서 작성\n</ButtonLink>"
     },
     {
       "id": "button-link--2",
-      "name": "황금 페이지 error",
+      "name": "예제 페이지 error",
       "snippet": "import { ButtonLink } from \"kriedombu-ui\"\n\n<ButtonLink href=\"/\" variant=\"outline\">\n  {copy.home}\n</ButtonLink>"
     },
     {
       "id": "button-link--3",
-      "name": "황금 페이지 list-detail-page",
+      "name": "예제 페이지 list-detail-page",
       "snippet": "import { ButtonLink } from \"kriedombu-ui\"\n\n<ButtonLink href={PATH} variant=\"outline\">\n  목록으로\n</ButtonLink>"
     }
   ]

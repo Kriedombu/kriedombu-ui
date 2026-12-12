@@ -1,6 +1,6 @@
 "use client"
 
-// 풍선(명세 63) — react-aria Tooltip에 상태 문맥을 직접 준다(대런 어드민 shell/side-panel.tsx useRailTip). 감싼 요소에 겹을 더하지 않는다
+// 툴팁(명세 63) — react-aria Tooltip에 상태 컨텍스트를 직접 준다(대런 어드민 shell/side-panel.tsx useRailTip). 감싼 요소에 겹을 더하지 않는다
 // 하나가 열릴 때 앞의 것은 애니메이션 없이 바로 치운다
 import {
   cloneElement,
@@ -21,14 +21,14 @@ import {
 import { useScopeAttrs } from "../core/scope.tsx"
 
 let active: (() => void) | null = null
-/** 풍선으로 옮겨 가는 사이(위아래 틈) 닫지 않고 기다리는 때(ms) — WCAG 1.4.13 */
+/** 툴팁으로 옮겨 가는 사이(위아래 틈) 닫지 않고 기다리는 때(ms) — WCAG 1.4.13 */
 const GRACE_MS = 100
 
 export type TooltipPlacement = "top" | "bottom" | "start" | "end"
 export type TooltipProps = {
-  /** 풍선 글(한두 줄) */
+  /** 툴팁 글(한두 줄) */
   content: ReactNode
-  /** 초점을 받는 요소 하나 */
+  /** 포커스를 받는 요소 하나 */
   children: ReactElement<{ "aria-describedby"?: string }>
   placement?: TooltipPlacement
   offset?: number
@@ -56,7 +56,7 @@ export function Tooltip({
   const anchor = useRef<HTMLSpanElement>(null)
   const trigger = useRef<Element | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  /** 초점으로 미뤄 둔 열기(그림 틀 둘) — 닫힘(초점 떠남 · Esc · 누름)이 지운다. 안 지우면 Esc로 닫은 뒤 앞 초점의 열기가 다시 연다(D10 ⑤ 79 stepper · 부하 40벌에 1) */
+  /** 포커스로 미뤄 둔 열기(그림 템플릿 둘) — 닫힘(포커스 떠남 · Esc · 누름)이 지운다. 안 지우면 Esc로 닫은 뒤 앞 포커스의 열기가 다시 연다(D10 ⑤ 79 stepper · 부하 40벌에 1) */
   const frame = useRef(0)
   const [isOpen, setOpen] = useState(false)
   const [skip, setSkip] = useState(false)
@@ -86,8 +86,8 @@ export function Tooltip({
     timer.current = setTimeout(close, GRACE_MS)
   }, [stop, close])
   /**
-   * 키보드 초점으로 열기 — 초점이 건 스크롤이 지난 뒤(두 번째 그림 틀)에 연다. 그 사이의 닫힘은 이 열기를 지운다(stop).
-   * 「두 틀이면 스크롤이 끝난다」는 가정이 아니다 — 연 뒤에 온 스크롤로 닫히면 scrolled가 다시 부른다(UC-63-06 「닫혀 버리지 않음」)
+   * 키보드 포커스로 열기 — 포커스가 건 스크롤이 지난 뒤(두 번째 그림 템플릿)에 연다. 그 사이의 닫힘은 이 열기를 지운다(stop).
+   * 「두 템플릿이면 스크롤이 끝난다」는 가정이 아니다 — 연 뒤에 온 스크롤로 닫히면 scrolled가 다시 부른다(UC-63-06 「닫혀 버리지 않음」)
    */
   const openByFocus = useCallback(
     (el: Element, { inView = false } = {}) => {
@@ -115,9 +115,9 @@ export function Tooltip({
   )
   /**
    * 열린 동안 트리거 둘레의 스크롤 — react-aria useCloseOnScroll이 부른다(트리거의 조상이면 어떤 스크롤이든 · 연 뒤부터 들음).
-   * 키보드 초점이 아직 트리거에 있으면 닫았다가 스크롤이 지난 뒤 그 자리에 다시 연다 — 부하 걸린 리눅스 webkit에서 초점이 건
-   * 문서 스크롤이 두 틀 뒤에 와 열린 풍선이 닫힌 채 남았다(스팀덱 게이트 9fd15b84e36d tooltip UC-63-10 · 결정 143).
-   * 마우스로 연 것 · 초점이 떠난 것 · 트리거가 화면 밖으로 간 것은 그대로 닫는다
+   * 키보드 포커스가 아직 트리거에 있으면 닫았다가 스크롤이 지난 뒤 그 자리에 다시 연다 — 부하 걸린 리눅스 webkit에서 포커스가 건
+   * 문서 스크롤이 두 템플릿 뒤에 와 열린 툴팁이 닫힌 채 남았다(스팀덱 게이트 9fd15b84e36d tooltip UC-63-10 · 결정 143).
+   * 마우스로 연 것 · 포커스가 떠난 것 · 트리거가 화면 밖으로 간 것은 그대로 닫는다
    */
   const scrolled = useCallback(() => {
     const el = trigger.current
@@ -141,8 +141,8 @@ export function Tooltip({
   }, [stop])
 
   const shown = isOpen && !isDisabled
-  // Esc는 풍선만 닫는다 — 아래 창으로 넘기지 않는다. 마우스로 열려 초점이 다른 곳에 있어도 닫힌다(WCAG 1.4.13).
-  // 그리기 전에 건다(useLayoutEffect) — 풍선이 보인 그때 누른 Esc도 닫는다(useEffect는 그린 뒤라 그 사이의 Esc를 놓친다)
+  // Esc는 툴팁만 닫는다 — 아래 창으로 넘기지 않는다. 마우스로 열려 포커스가 다른 곳에 있어도 닫힌다(WCAG 1.4.13).
+  // 그리기 전에 건다(useLayoutEffect) — 툴팁이 보인 그때 누른 Esc도 닫는다(useEffect는 그린 뒤라 그 사이의 Esc를 놓친다)
   useLayoutEffect(() => {
     if (!shown) return
     const onKey = (e: KeyboardEvent) => {
@@ -180,7 +180,7 @@ export function Tooltip({
             e.currentTarget.contains(e.relatedTarget)
           )
             return
-          // 풍선 위로 옮기면 닫지 않는다 — 풍선의 올림이 기다림을 멈춘다
+          // 툴팁 위로 옮기면 닫지 않는다 — 툴팁의 올림이 기다림을 멈춘다
           leave()
         }}
         onPointerDown={(e) => {
@@ -193,7 +193,7 @@ export function Tooltip({
           openByFocus(e.target as Element)
         }}
         onKeyDown={(e) => {
-          // 뜨기 전에 누른 Esc — 미뤄 둔 열기를 지운다(넘기지는 않는다 — 풍선이 없으니 아래 창의 Esc다)
+          // 뜨기 전에 누른 Esc — 미뤄 둔 열기를 지운다(넘기지는 않는다 — 툴팁이 없으니 아래 창의 Esc다)
           if (e.key === "Escape") stop()
         }}
         onBlur={close}
@@ -205,14 +205,14 @@ export function Tooltip({
           value={{
             isOpen: shown,
             open,
-            // 스크롤(true)은 바로(초점으로 연 것은 스크롤이 지난 뒤 다시 엶 — scrolled), 풍선에서 나간 것은 잠깐 기다린다
+            // 스크롤(true)은 바로(포커스로 연 것은 스크롤이 지난 뒤 다시 엶 — scrolled), 툴팁에서 나간 것은 잠깐 기다린다
             close: (now) => (now ? scrolled() : leave()),
             shouldSkipAnimation: skip,
           }}
         >
           <AriaTooltip
             {...scope}
-            // 타입에는 없지만 뿌리에 적힌다(filterDOMProps)
+            // 타입에는 없지만 루트에 적힌다(filterDOMProps)
             {...{ id }}
             data-slot="tooltip"
             className="tooltip kui-tooltip"

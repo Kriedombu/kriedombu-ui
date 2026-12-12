@@ -1,5 +1,5 @@
-// 45 TotalsList — 합계 표(명세 30의 45 · 05 30-14). 값은 오른쪽 · 고른 폭 숫자 · 줄바꿈 없음. 폭은 감싸는 쪽이 준다
-// 원본: 대런 웹 cart-view.tsx:401-424 · checkout-form.tsx:514-533 · my/orders/[id]/page.tsx:318-337 · my/quotes/[id]/page.tsx:218-244 · 견본.jsx:34
+// 45 TotalsList — 합계 표(명세 30의 45 · 05 30-14). 값은 오른쪽 · 고른 너비 숫자 · 줄바꿈 없음. 너비는 감싸는 쪽이 준다
+// 원본: 대런 웹 cart-view.tsx:401-424 · checkout-form.tsx:514-533 · my/orders/[id]/page.tsx:318-337 · my/quotes/[id]/page.tsx:218-244 · 데모.jsx:34
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"

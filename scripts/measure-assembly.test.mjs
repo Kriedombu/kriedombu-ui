@@ -1,4 +1,4 @@
-// 조립 지표 측정기의 시험 — 고정 입력(fixtures/measure-assembly)에서 기대 수가 나오는지, 지표마다 위반을 하나 넣으면 1 오르고
+// 컴포지션 지표 측정기의 테스트 — 고정 입력(fixtures/measure-assembly)에서 기대 수가 나오는지, 지표마다 위반을 하나 넣으면 1 오르고
 // 빼면(원래 입력) 돌아오는지(위반 주입) 본다. 주입은 메모리 안 사본에만 한다(디스크의 고정 입력은 그대로)
 //   node --test scripts/measure-assembly.test.mjs(pnpm check:kit)
 import assert from "node:assert/strict"
@@ -49,7 +49,7 @@ function injected(pick, change, delta = 1) {
   assert.equal(back, before, `뺀 뒤 ${back} — 기대 ${before}`)
 }
 
-test("계약 읽기 — 시험 계약 · 이 레포 계약", () => {
+test("계약 읽기 — 테스트 계약 · 이 레포 계약", () => {
   assert.deepEqual([...contract.components].sort(), [
     "Alert",
     "AsidePanel",
@@ -69,7 +69,7 @@ test("계약 읽기 — 시험 계약 · 이 레포 계약", () => {
     "separator",
     "surface",
   ])
-  // AsidePanel은 늘 표면이 아니라(assembly.ts NOT_SURFACE) 표면 목록에서 빠진다 — 판정은 앞 판과 같다(측정기 kuiSurface)
+  // AsidePanel은 늘 서피스가 아니라(assembly.ts NOT_SURFACE) 서피스 목록에서 빠진다 — 판정은 이전 버전과 같다(측정기 kuiSurface)
   assert.deepEqual([...contract.surfaces].sort(), [
     "Alert",
     "EmptyState",
@@ -88,7 +88,7 @@ test("계약 읽기 — 시험 계약 · 이 레포 계약", () => {
     assert.ok(!real.surfaces.has(n), n)
 })
 
-test("토막 풀기 — 변형 접두 · 괄호 안 콜론 · 모서리 값", () => {
+test("코드 예 풀기 — 변형 접두 · 괄호 안 콜론 · radius 값", () => {
   assert.equal(utilityOf("md:hover:p-4"), "p-4")
   assert.equal(
     utilityOf("lg:top-[calc(var(--x)+2rem)]"),
@@ -100,9 +100,9 @@ test("토막 풀기 — 변형 접두 · 괄호 안 콜론 · 모서리 값", ()
   assert.equal(radiusOf("rounded-(--card-radius)"), "(--card-radius)")
   assert.equal(radiusOf("rounded-b"), "DEFAULT")
   assert.equal(surfaceOf(["rounded-lg", "border", "p-4"]).kind, "카드")
-  assert.equal(surfaceOf(["rounded-lg", "border-separator", "p-4"]), null) // 색만 있고 폭이 없는 테두리
+  assert.equal(surfaceOf(["rounded-lg", "border-separator", "p-4"]), null) // 색만 있고 너비가 없는 테두리
   assert.equal(surfaceOf(["rounded-none", "border", "p-4"]), null)
-  // D10 F1 — 테마 그림자 이름 · ring 폭(웹 손 카드 6곳을 놓친 꼴)
+  // D10 F1 — 테마 그림자 이름 · ring 너비(웹 직접 만든 카드 6곳을 놓친 꼴)
   const R = new Set(["surface", "separator"])
   const S = new Set(["surface", "field", "overlay"])
   const card = (c) => surfaceOf(c, R, S)?.kind ?? null
@@ -115,8 +115,8 @@ test("토막 풀기 — 변형 접두 · 괄호 안 콜론 · 모서리 값", ()
   assert.equal(card(["rounded-lg", "p-4", "ring-1", "ring-separator"]), "카드")
   assert.equal(card(["rounded-lg", "p-4", "ring"]), "카드")
   assert.equal(card(["rounded-lg", "p-4", "inset-ring"]), "카드")
-  assert.equal(card(["rounded-full", "px-2", "ring-1"]), "알약")
-  assert.equal(card(["rounded-lg", "p-4", "ring-0"]), null) // 폭 0
+  assert.equal(card(["rounded-full", "px-2", "ring-1"]), "필")
+  assert.equal(card(["rounded-lg", "p-4", "ring-0"]), null) // 너비 0
   assert.equal(card(["rounded-lg", "p-4", "border-0"]), null)
   assert.equal(card(["rounded-lg", "p-4", "shadow-none"]), null)
   assert.equal(card(["rounded-lg", "p-4", "ring-separator"]), null) // 색만
@@ -124,7 +124,7 @@ test("토막 풀기 — 변형 접두 · 괄호 안 콜론 · 모서리 값", ()
   assert.equal(card(["rounded-lg", "p-4", "shadow-red-500/20"]), null) // 그림자 색(팔레트)
   assert.equal(card(["rounded-lg", "p-4", "shadow-[#000]"]), null)
   assert.equal(card(["rounded-lg", "p-4", "shadow-(color:--x)"]), null)
-  // 빈틈 F13 — 테두리 · 그림자 없이 둥근 모서리 + 판 바탕 + 여백은 손 판(웹 d-l3 · 채움으로 넘어가던 꼴). 다른 바탕 · rounded-full뿐 · 여백 없음은 그대로
+  // 누락 기능 F13 — 테두리 · 그림자 없이 둥근 radius + 판 바탕 + 여백은 직접 만든 판(웹 d-l3 · 채움으로 넘어가던 꼴). 다른 바탕 · rounded-full뿐 · 여백 없음은 그대로
   const F = new Set(["surface", "panel", "accent-soft"])
   const fill = (c) => surfaceOf(c, F, S)?.kind ?? null
   assert.equal(fill(["rounded-(--card-radius)", "bg-surface", "p-4"]), "판")
@@ -173,7 +173,7 @@ test("고정 입력의 기준 수", () => {
     { n: m.offTheme.count, defs: m.offTheme.cssThemeDefs },
     { n: 0, defs: 1 }
   )
-  assert.equal(m.nestedSurface.count, 0) // AsidePanel 안 Panel · Panel 안 알약 · Panel 안 ErrorState page는 중첩이 아니다
+  assert.equal(m.nestedSurface.count, 0) // AsidePanel 안 Panel · Panel 안 필 · Panel 안 ErrorState page는 중첩이 아니다
   assert.deepEqual(
     {
       routes: m.mixedRadius.routes,
@@ -191,7 +191,7 @@ test("고정 입력의 기준 수", () => {
   )
 })
 
-test("1 손 표면 — 주입", () => {
+test("1 직접 만든 서피스 — 주입", () => {
   injected((m) => m.handSurface.count, {
     jsx: `<div className="rounded-lg border p-4">손</div>`,
   })
@@ -201,23 +201,23 @@ test("1 손 표면 — 주입", () => {
   injected((m) => m.handSurface.count, {
     jsx: `<div className="md:rounded-2xl border-2 px-3">변형 접두</div>`,
   })
-  // 단추는 손 표면이 아니라 손 컨트롤
+  // 버튼은 직접 만든 서피스가 아니라 손 컨트롤
   injected(
     (m) => m.handSurface.count,
-    { jsx: `<button className="rounded border px-2">단추</button>` },
+    { jsx: `<button className="rounded border px-2">버튼</button>` },
     0
   )
   injected((m) => m.handSurface.controls, {
-    jsx: `<button className="rounded border px-2">단추</button>`,
+    jsx: `<button className="rounded border px-2">버튼</button>`,
   })
-  // kui 부품에 붙은 조합은 덧칠
+  // kui 컴포넌트에 붙은 조합은 덧칠
   injected((m) => m.handSurface.onComponents, {
     jsx: `<Button className="rounded-lg border p-4">덧칠</Button>`,
   })
   injected((m) => m.handSurface.fill, {
     jsx: `<div className="rounded-lg bg-accent p-4">채움</div>`,
   })
-  // 빈틈 F13 — 판 바탕은 채움이 아니라 손 판(린트 no-hand-surface와 같은 수)
+  // 누락 기능 F13 — 판 바탕은 채움이 아니라 직접 만든 판(린트 no-hand-surface와 같은 수)
   injected((m) => m.handSurface.count, {
     jsx: `<div className="rounded-(--card-radius) bg-surface p-4">판</div>`,
   })
@@ -246,12 +246,12 @@ test("2 날 HeroUI import — 주입", () => {
   })
 })
 
-test("3 직접 만든 부품 — 주입(이름 · 마크업 · kui 감싸기)", () => {
+test("3 직접 만든 컴포넌트 — 주입(이름 · 마크업 · kui 감싸기)", () => {
   const stat = `export function OrderStats() {\n  return <div><b>1</b></div>\n}\n`
   injected((m) => m.handParts.count, {
     extra: { "components/stats.tsx": stat },
   })
-  const promo = `export function Promo() {\n  return <div className="rounded-lg border p-4">손 카드</div>\n}\n`
+  const promo = `export function Promo() {\n  return <div className="rounded-lg border p-4">직접 만든 카드</div>\n}\n`
   injected((m) => m.handParts.count, {
     extra: { "components/promo.tsx": promo },
   })
@@ -343,7 +343,7 @@ test("5′ 겹침 허용 짝 — 측정기와 렌더 검사가 같은 목록", (
   injected((m) => m.nestedSurface.allowed, outside, listed ? 1 : 0)
 })
 
-test("5 중첩 표면 — 주입", () => {
+test("5 중첩 서피스 — 주입", () => {
   injected((m) => m.nestedSurface.count, {
     jsx: `<Panel title="밖"><Alert>안</Alert></Panel>`,
     head: `import { Alert } from "kriedombu-ui"\n`,
@@ -354,8 +354,8 @@ test("5 중첩 표면 — 주입", () => {
   injected((m) => m.nestedSurface.count, {
     jsx: `<Panel title="밖" footer={<div className="rounded border p-2">속성으로</div>} />`,
   })
-  // 앱 부품 경계 — 다른 파일의 부품이 손 표면을 돌려준다
-  const promo = `export function Promo() {\n  return <div className="rounded-lg border p-4">손 카드</div>\n}\n`
+  // 앱 컴포넌트 경계 — 다른 파일의 컴포넌트가 직접 만든 서피스를 돌려준다
+  const promo = `export function Promo() {\n  return <div className="rounded-lg border p-4">직접 만든 카드</div>\n}\n`
   const across = {
     head: `import { Promo } from "@/components/promo"\n`,
     jsx: `<Panel title="밖"><Promo /></Panel>`,
@@ -363,7 +363,7 @@ test("5 중첩 표면 — 주입", () => {
   }
   injected((m) => m.nestedSurface.count, across)
   injected((m) => m.nestedSurface.acrossAppComponent, across)
-  // 표면이 아닌 것 — AsidePanel · EmptyState line · 알약
+  // 서피스가 아닌 것 — AsidePanel · EmptyState line · 필
   injected(
     (m) => m.nestedSurface.count,
     { jsx: `<AsidePanel><Panel title="안" /></AsidePanel>` },
@@ -383,7 +383,7 @@ test("5 중첩 표면 — 주입", () => {
   })
 })
 
-test("6 섞인 모서리 — 주입(섞이지 않은 /b 화면에)", () => {
+test("6 섞인 radius — 주입(섞이지 않은 /b 화면에)", () => {
   const B = "app/b/page.tsx"
   const onB = (cls, extra = {}) => {
     const f = { ...base(), ...extra }
@@ -424,7 +424,7 @@ test("6 섞인 모서리 — 주입(섞이지 않은 /b 화면에)", () => {
   assert.deepEqual(pick(base()), before)
 })
 
-test("+ kui 덧칠 · 억제 주석 · 임의 폭 — 주입", () => {
+test("+ kui 덧칠 · 억제 주석 · 임의 너비 — 주입", () => {
   injected((m) => m.kuiOverride.className, {
     jsx: `<Button className="mt-2">x</Button>`,
   })
@@ -439,7 +439,9 @@ test("+ kui 덧칠 · 억제 주석 · 임의 폭 — 주입", () => {
   injected((m) => m.suppressions.count, {
     head: `// eslint-disable-next-line no-console\n`,
   })
-  injected((m) => m.suppressions.count, { head: `// @ts-expect-error 시험\n` })
+  injected((m) => m.suppressions.count, {
+    head: `// @ts-expect-error 테스트\n`,
+  })
   injected((m) => m.suppressions.count, { jsx: `{/* @ts-ignore */}` })
   injected((m) => m.suppressions.count, { css: `/* stylelint-disable */\n` })
   injected((m) => m.arbitraryWidth.count, {

@@ -1,5 +1,5 @@
 // 등록r 어드민 등록(명세 70 등록r · 판정 「6번도 둘다 가능한데 A를 기본으로」 · 3A 오류 요약) — 서버가 사진 묶음을 받아 넘긴다
-// 배치 선택 ?layout=one(한 열 560 + 단추는 맨 아래 — 보조 왼쪽 · 주 오른쪽 · 05 70-5)
+// 배치 선택 ?layout=one(한 열 560 + 버튼은 맨 아래 — 보조 왼쪽 · 주 오른쪽 · 05 70-5)
 import type { Metadata } from "next"
 import { FormPage, Skeleton } from "kriedombu-ui"
 

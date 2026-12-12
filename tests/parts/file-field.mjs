@@ -1,4 +1,4 @@
-// 20 FileField — 명세 20의 시험 줄과 유즈케이스 UC-20(칸) · 05 20-24 · 25
+// 20 FileField — 명세 20의 테스트 줄과 유즈케이스 UC-20(칸) · 05 20-24 · 25
 import {
   DENSITIES,
   THEMES,
@@ -12,7 +12,7 @@ import { setLook } from "../lib.mjs"
 const input = (t, id) =>
   t.page.locator(`[data-testid="${id}"] input[type="file"]`)
 /**
- * 파일 창 — 시험 내내 가로채기를 켜 둔다. waitForEvent마다 켜고 끄면 끄는 일과 켜는 일이 다음 누름과 엇갈려
+ * 파일 창 — 테스트 내내 가로채기를 켜 둔다. waitForEvent마다 켜고 끄면 끄는 일과 켜는 일이 다음 누름과 엇갈려
  * 창을 놓친다(부하에서 30초 기다림). by(act)는 act 뒤 창이 하나 오고 0.15초 동안 더 오지 않는지 본다
  */
 const choosers = (t) => {
@@ -72,7 +72,7 @@ const PDF = { name: "끌어온.pdf", size: 2048, type: "application/pdf" }
 export default {
   slug: "file-field",
   tests: {
-    "UC-20-01 칸 어디를 눌러도 파일 창 하나 · 고른 앞뒤 칸 폭 · 최소 높이 58 · 66 · 74 · 단추 폭 그대로":
+    "UC-20-01 칸 어디를 눌러도 파일 창 하나 · 고른 앞뒤 칸 너비 · 최소 높이 58 · 66 · 74 · 버튼 너비 그대로":
       async (t) => {
         const files = choosers(t)
         for (const [d, h] of [
@@ -87,7 +87,7 @@ export default {
           t.eq(
             await t.css('[data-testid="a"] .kui-file-status', "color"),
             await t.token("@a", "muted"),
-            `${d} 흐린 글`
+            `${d} 보조 텍스트`
           )
           const b = await t.rect('[data-testid="a"] .kui-file-button')
           for (const [x, y] of [
@@ -107,7 +107,7 @@ export default {
             `${d} 칸 그대로`
           )
           const b2 = await t.rect('[data-testid="a"] .kui-file-button')
-          t.eq(b2.w, b.w, `${d} 단추 폭`)
+          t.eq(b2.w, b.w, `${d} 버튼 너비`)
           t.ok(
             (
               await t.$('[data-testid="a"] .kui-file-button').innerText()
@@ -121,10 +121,10 @@ export default {
           )
           const r = await remove(t, "a").boundingBox()
           t.eq([r.width, r.height], [24, 24], `${d} × 24`)
-          t.ok(r.x >= b2.right, `${d} ×가 단추를 덮지 않음`)
+          t.ok(r.x >= b2.right, `${d} ×가 버튼을 덮지 않음`)
         }
       },
-    "UC-20-02 × — 창이 열리지 않고 값과 오류를 지우고 초점은 파일 입력(고리는 칸)":
+    "UC-20-02 × — 창이 열리지 않고 값과 오류를 지우고 포커스는 파일 입력(고리는 칸)":
       async (t) => {
         await t.open()
         await input(t, "a").setInputFiles(pdf())
@@ -136,7 +136,7 @@ export default {
         t.eq(await status(t, "a"), "선택한 파일 없음", "비움")
         t.eq(await names(t, "a"), [], "입력 값")
         t.ok((await t.$("@log").textContent()).endsWith("[]"), "알림")
-        t.ok(await active(input(t, "a")), "초점")
+        t.ok(await active(input(t, "a")), "포커스")
         // 키보드로 지우면 고리가 칸에 보인다
         await input(t, "a").setInputFiles(pdf())
         await remove(t, "a").focus()
@@ -221,7 +221,7 @@ export default {
       await t.wait(60)
       t.eq(await status(t, "a"), "선택한 파일 없음", "초기화")
     },
-    "UC-20-04 필수 — 두 폼 다 말풍선 없이 글과 초점 · current면 오류 없이 나감 · 앱의 오류보다 안쪽 오류":
+    "UC-20-04 필수 — 두 폼 다 popover 없이 글과 포커스 · current면 오류 없이 나감 · 앱의 오류보다 안쪽 오류":
       async (t) => {
         await t.open()
         await t.$("@save").click()
@@ -231,7 +231,7 @@ export default {
           ["파일을 선택해 주십시오"],
           "브라우저 검증 폼"
         )
-        t.ok(await active(input(t, "a")), "초점")
+        t.ok(await active(input(t, "a")), "포커스")
         t.eq(await t.$("@sent").textContent(), "", "안 나감")
         await t.$("@many-save").click()
         await t.wait(80)
@@ -240,7 +240,7 @@ export default {
           ["파일을 선택해 주십시오"],
           "noValidate 폼"
         )
-        t.ok(await active(input(t, "many")), "noValidate 초점")
+        t.ok(await active(input(t, "many")), "noValidate 포커스")
         await input(t, "many").setInputFiles({
           name: "글.txt",
           mimeType: "text/plain",
@@ -259,12 +259,12 @@ export default {
         )
         t.eq(
           await status(t, "s-current"),
-          "올린 파일: 사업자등록증_나란상사_2026.pdf (1.2MB)",
+          "업로드한 파일: 사업자등록증_나란상사_2026.pdf (1.2MB)",
           "current 글"
         )
         t.eq(await remove(t, "s-current").count(), 0, "current에는 × 없음")
       },
-    "UC-20-05 · 06 Tab → 입력 → × · Space와 Enter로 창 · 이름은 이름표만 · 설명":
+    "UC-20-05 · 06 Tab → 입력 → × · Space와 Enter로 창 · 이름은 라벨만 · 설명":
       async (t) => {
         await t.open()
         await input(t, "a").setInputFiles(pdf())
@@ -308,7 +308,7 @@ export default {
         )
         t.eq(
           await input(t, "aria").getAttribute("aria-label"),
-          "이름표 없는 파일",
+          "라벨 없는 파일",
           "aria-label"
         )
       },
@@ -475,7 +475,7 @@ export default {
         )
         t.eq(await t.css("@s-pending", "opacity"), "1", "저장 중 모양")
       },
-    "UC-20-13 밀도 · 다크를 바꿔도 고른 파일 · 아래 글의 왼쪽 = 칸 안 글의 왼쪽(아이콘) · 강제 색":
+    "UC-20-13 밀도 · 다크를 바꿔도 고른 파일 · 아래 글의 왼쪽 = 칸 안 글의 왼쪽(아이콘) · 강제 색상":
       async (t) => {
         for (const density of DENSITIES) {
           await t.open({ density })
@@ -500,7 +500,7 @@ export default {
           "점선"
         )
       },
-    "05 20-5 붙기 전에 고른 파일의 이름을 읽어 보임": async (t) => {
+    "05 20-5 하이드레이션 전에 고른 파일의 이름을 읽어 보임": async (t) => {
       await beforeHydration(t, "file-field", async () => {
         await input(t, "early").setInputFiles(pdf("먼저.pdf", 2048))
       })

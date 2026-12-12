@@ -1,8 +1,8 @@
 [
  {
   "name": "BTN_H",
-  "ko": "단추 높이 상수 36",
-  "group": "단추",
+  "ko": "버튼 높이 상수 36",
+  "group": "버튼",
   "files": [
    "components/kit/button-link.tsx:13"
   ],
@@ -46,7 +46,7 @@
    "500(app/global-error)"
   ],
   "heroui": "Button(className으로 얹음)",
-  "sizes": "h-9 md:h-9 = 36(모든 폭)",
+  "sizes": "h-9 md:h-9 = 36(모든 너비)",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -66,12 +66,12 @@
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)"
   ],
   "zero_use": false,
-  "notes": "값은 문자열 상수. HeroUI Button md는 좁은 폭 40 / md 36이라 이 상수를 얹은 곳만 36으로 고정 — 얹지 않은 md 단추와 높이가 갈림(좁은 폭) · 셈: 이름 참조 수(태그 · 호출 · 값 · AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "값은 문자열 상수. HeroUI Button md는 좁은 너비 40 / md 36이라 이 상수를 얹은 곳만 36으로 고정 — 얹지 않은 md 버튼과 높이가 갈림(좁은 너비) · 셈: 이름 참조 수(태그 · 호출 · 값 · AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "buttonLinkClass",
-  "ko": "단추 꼴 링크 클래스",
-  "group": "단추",
+  "ko": "버튼 꼴 링크 클래스",
+  "group": "버튼",
   "files": [
    "components/kit/button-link.tsx:19"
   ],
@@ -103,7 +103,7 @@
    "500(app/global-error)"
   ],
   "heroui": "buttonVariants",
-  "sizes": "md 36 고정(BTN_H) · sm 36/32(HeroUI) · 14/500 · px md 16 · sm 12 · 모서리 8(globals.css:292)",
+  "sizes": "md 36 고정(BTN_H) · sm 36/32(HeroUI) · 14/500 · px md 16 · sm 12 · radius 8(globals.css:292)",
   "variants": "tone primary · outline × size sm · md",
   "states": {
    "빈": "해당 없음",
@@ -116,21 +116,21 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "hover · 초점 · 누름은 HeroUI .button CSS",
+  "behavior": "hover · 포커스 · 누름은 HeroUI .button CSS",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — ButtonLink 감싸개(백엔드 docs/W8-컴포넌트-교차점검.md:21 · 백엔드 docs/decisions.md:449)",
-   "[메모] 6차 #27 단추 꼴 링크 = 단추와 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
-   "[권고] 「모두 권고대로」 — 단추 모서리 = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — ButtonLink 래퍼(백엔드 docs/W8-컴포넌트-교차점검.md:21 · 백엔드 docs/decisions.md:449)",
+   "[메모] 6차 #27 버튼 꼴 링크 = 버튼과 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
+   "[권고] 「모두 권고대로」 — 버튼 radius = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
   "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ButtonLink",
-  "ko": "단추 꼴 링크(앱 안 이동)",
-  "group": "단추",
+  "ko": "버튼 꼴 링크(앱 안 이동)",
+  "group": "버튼",
   "files": [
    "components/kit/button-link.tsx:30"
   ],
@@ -173,21 +173,21 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "Next Link(Enter) · 누르면 NavPending이 셸 막대를 켬",
+  "behavior": "Next Link(Enter) · 누르면 NavPending이 셸 바를 켬",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — ButtonLink 감싸개(백엔드 docs/W8-컴포넌트-교차점검.md:21 · 백엔드 docs/decisions.md:449)",
-   "[메모] 6차 #27 단추 꼴 링크 = 단추와 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
-   "[권고] 「모두 권고대로」 — 단추 모서리 = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — ButtonLink 래퍼(백엔드 docs/W8-컴포넌트-교차점검.md:21 · 백엔드 docs/decisions.md:449)",
+   "[메모] 6차 #27 버튼 꼴 링크 = 버튼과 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
+   "[권고] 「모두 권고대로」 — 버튼 radius = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "웹 ButtonLink에 있는 lg · fullWidth 없음 · 긴 글은 HeroUI whitespace-nowrap · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "웹 ButtonLink에 있는 lg · fullWidth 없음 · 긴 글은 HeroUI whitespace-nowrap · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DownloadLink",
   "ko": "파일 다운로드 링크",
-  "group": "단추",
+  "group": "버튼",
   "files": [
    "components/kit/button-link.tsx:60"
   ],
@@ -216,16 +216,16 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 6차 #27 단추 꼴 링크 = 단추와 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
+   "[메모] 6차 #27 버튼 꼴 링크 = 버튼과 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
    "[메모] 6차 #25 · 7차 #11 서버 거절은 창 안 알림 · 다운로드 시작 토스트(백엔드 docs/W8-6차-결과-고침.md:30 · 백엔드 docs/W8-7차-결과-고침.md:22 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: tone · className. 진행 · 실패 표시는 없음(브라우저 몫). fileName 함수는 누를 때 download 속성을 바꿈 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: tone · className. 진행 · 실패 표시는 없음(브라우저 몫). fileName 함수는 누를 때 download 속성을 바꿈 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "NewTabLink",
-  "ko": "새 탭 링크 단추",
-  "group": "단추",
+  "ko": "새 탭 링크 버튼",
+  "group": "버튼",
   "files": [
    "components/kit/button-link.tsx:104"
   ],
@@ -253,16 +253,16 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 6차 #27 단추 꼴 링크 = 단추와 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
-   "[메모] 7차 #8 사업자등록증 줄 — 첫 줄 파일 이름 · 다음 줄 단추(백엔드 docs/W8-7차-결과-고침.md:19 · 원문 확인 못 함)"
+   "[메모] 6차 #27 버튼 꼴 링크 = 버튼과 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)",
+   "[메모] 7차 #8 사업자등록증 줄 — 첫 줄 파일 이름 · 다음 줄 버튼(백엔드 docs/W8-7차-결과-고침.md:19 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: tone · className · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: tone · className · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "BackButton",
-  "ko": "「뒤로」 단추",
-  "group": "단추",
+  "ko": "「뒤로」 버튼",
+  "group": "버튼",
   "files": [
    "components/kit/nav-buttons.tsx:14"
   ],
@@ -291,12 +291,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: home. 문구 고정(common.action.back) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: home. 문구 고정(common.action.back) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "RetryButton",
-  "ko": "「다시 시도」 단추",
-  "group": "단추",
+  "ko": "「다시 시도」 버튼",
+  "group": "버튼",
   "files": [
    "components/kit/nav-buttons.tsx:29"
   ],
@@ -350,11 +350,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "action=\"reload\" 기본 길은 쓰는 곳 0(refresh 2 · onRetry 2) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "action=\"reload\" 기본 길은 쓰는 곳 0(refresh 2 · onRetry 2) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "BusyMark",
-  "ko": "처리 중 표시(단추 안)",
+  "ko": "처리 중 표시(버튼 안)",
   "group": "동작 전용",
   "files": [
    "components/kit/busy-mark.tsx:6"
@@ -415,15 +415,15 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「권고대로」 — 처리 중 단추 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)"
+   "[권고] 「권고대로」 — 처리 중 버튼 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)"
   ],
   "zero_use": false,
-  "notes": "CSS 안전망(globals.css:414)이 BusyMark 없는 pending 단추를 받침 · 같은 뜻의 LoaderCircle 회전(product-photos PendingRow)과 갈림 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "CSS 안전망(globals.css:414)이 BusyMark 없는 pending 버튼을 받침 · 같은 뜻의 LoaderCircle 회전(product-photos PendingRow)과 갈림 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "RailToggle",
-  "ko": "사이드바 접기 단추",
-  "group": "단추",
+  "ko": "사이드바 접기 버튼",
+  "group": "버튼",
   "files": [
    "components/shell/topbar.tsx:21"
   ],
@@ -450,15 +450,15 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「w2마무리해 권고사항대로.」 — 접기 단추 첫 클릭 그대로(어드민 docs/decisions.md:328 · 어드민 docs/decisions.md:329)"
+   "[권고] 「w2마무리해 권고사항대로.」 — 접기 버튼 첫 클릭 그대로(어드민 docs/decisions.md:328 · 어드민 docs/decisions.md:329)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "BackToTop",
-  "ko": "맨 위로 단추",
-  "group": "단추",
+  "ko": "맨 위로 버튼",
+  "group": "버튼",
   "files": [
    "components/shell/back-to-top.tsx:19"
   ],
@@ -481,16 +481,16 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "누르면 맨 위 + #main 초점 · 움직임 줄이기면 바로 · 같은 세로 줄의 .toast · [data-float-avoid] 위로 비킴 · 열린 창 있으면 CSS로 감춤(globals.css:340)",
+  "behavior": "누르면 맨 위 + #main 포커스 · 동작 줄이기면 바로 · 같은 세로 줄의 .toast · [data-float-avoid] 위로 비킴 · 열린 창 있으면 CSS로 감춤(globals.css:340)",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "document 질의 · MutationObserver(body). 웹의 --btt-reach 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "document 질의 · MutationObserver(body). 웹의 --btt-reach 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Ko",
-  "ko": "한국어 로캘 감싸개",
+  "ko": "한국어 로캘 래퍼",
   "group": "동작 전용",
   "files": [
    "components/kit/form-fields.tsx:31"
@@ -519,16 +519,16 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "로캘 ko-KR 고정 — 수화 불일치 막음",
+  "behavior": "로캘 ko-KR 고정 — 하이드레이션 불일치 막음",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "AmountInput은 지금 TextField라 로캘이 필요 없는데 18곳 중 다수가 감싼다(form-fields.tsx:7 주석은 「날짜 · 금액」) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "AmountInput은 지금 TextField라 로캘이 필요 없는데 18곳 중 다수가 감싼다(form-fields.tsx:7 주석은 「날짜 · 금액」) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Name",
-  "ko": "칸 이름표(필수 * · 선택)",
+  "ko": "칸 라벨(필수 * · 선택)",
   "group": "입력",
   "files": [
    "components/kit/form-fields.tsx:61"
@@ -560,7 +560,7 @@
   ],
   "heroui": "Label",
   "sizes": "14/500 --nav-foreground · * 14/500 danger ms-0.5",
-  "variants": "필수(빨간 * · 이름표 밖 aria-hidden) · 선택(「(선택)」 400 muted)",
+  "variants": "필수(빨간 * · 라벨 밖 aria-hidden) · 선택(「(선택)」 400 muted)",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -576,12 +576,12 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 손 시험 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
+   "[메모] 손 테스트 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)",
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
    "[권고] 필수 * 방식 통일은 W8 역반영(실측 뒤)으로 미룸(백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Optional",
@@ -634,7 +634,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "TextInput",
@@ -666,7 +666,7 @@
    "/signups/[id]"
   ],
   "heroui": "TextField · Input · Label · Description · FieldError",
-  "sizes": "칸 32 · px-3 · 모서리 8 · 폰 16 / 640+ 14 · 도움말 12 · 오류 14 · 간격 4",
+  "sizes": "칸 32 · px-3 · radius 8 · 폰 16 / 640+ 14 · 도움말 12 · 오류 14 · 간격 4",
   "variants": "type text · password · email / optional / help / error / placeholder / autoComplete / register",
   "states": {
    "빈": "있음",
@@ -679,16 +679,16 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "제어형 · aria-required · aria-invalid · 오류는 aria-describedby · register로 첫 오류 초점",
+  "behavior": "제어형 · aria-required · aria-invalid · 오류는 aria-describedby · register로 첫 오류 포커스",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
-   "[메모] 손 시험 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)",
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
+   "[메모] 손 테스트 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)",
    "[직접] 「… 동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아. …」(웹 docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "빈 = 자리글. maxLength · inputMode · readOnly · disabled 없음 · 하이드레이션 전에 친 글은 안 받음(ADM:600 — 로그인 카드만 따로 받음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "빈 = 자리글. maxLength · inputMode · readOnly · disabled 없음 · 하이드레이션 전에 친 글은 안 받음(ADM:600 — 로그인 카드만 따로 받음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "TextAreaInput",
@@ -729,11 +729,11 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
-   "[메모] 손 시험 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
+   "[메모] 손 테스트 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)"
   ],
   "zero_use": false,
-  "notes": "글자 수 표시 없음(쓰는 쪽이 slice 또는 오류 글) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "글자 수 표시 없음(쓰는 쪽이 slice 또는 오류 글) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AmountInput",
@@ -769,10 +769,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: optional(직접 지정 0). 파싱 parseAmount(form-fields.tsx:237 — 자기 파일 4회만). 단위 표시(원) 없음 · react-aria NumberField를 일부러 안 씀(W8 R10) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: optional(직접 지정 0). 파싱 parseAmount(form-fields.tsx:237 — 자기 파일 4회만). 단위 표시(원) 없음 · react-aria NumberField를 일부러 안 씀(W8 R10) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DateInput",
@@ -805,11 +805,11 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "달력 판 없음 · 안 쓰는 프롭: optional · autoFocus · 웹은 기본 input type=date · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "달력 판 없음 · 안 쓰는 프롭: optional · autoFocus · 웹은 기본 input type=date · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SelectInput",
@@ -848,10 +848,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: optional · register(직접 지정 0 — spread 2곳은 register 넘김). 보기 많음 처리 따로 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: optional · register(직접 지정 0 — spread 2곳은 register 넘김). 보기 많음 처리 따로 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SearchSelectInput",
@@ -866,7 +866,7 @@
    "/excel"
   ],
   "heroui": "ComboBox · ListBox",
-  "sizes": "32 · 지우기 24 · 열기 단추 오른쪽 끝",
+  "sizes": "32 · 지우기 24 · 열기 버튼 오른쪽 끝",
   "variants": "options(보조 글 help) / emptyText / emptyValue",
   "states": {
    "빈": "있음",
@@ -884,10 +884,10 @@
   "generic": "",
   "rulings": [
    "[직접] 「양식 거래처도 검색기능 있어야하지 않을까?」(백엔드 docs/decisions.md:423) · [메모] 6차 #31 누르면 빈 칸 + 지우기(백엔드 docs/W8-6차-결과-고침.md:35 · 어드민 docs/decisions.md:885)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: help · error. 초점 고리 shadow 방식 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: help · error. 포커스 링 shadow 방식 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ChoiceInput",
@@ -921,10 +921,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: help · error(묶음). 원 모양은 globals.css:317 보정 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: help · error(묶음). 원 모양은 globals.css:317 보정 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ChecksInput",
@@ -962,10 +962,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: optional · help — 선택 칸에도 필수 *가 붙음(8곳 모두). 켬/끔 하나짜리로 쓴 곳 있음(배너 노출 · 공지 고정 · 판매 중지) — 스위치 부품 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: optional · help — 선택 칸에도 필수 *가 붙음(8곳 모두). 켬/끔 하나짜리로 쓴 곳 있음(배너 노출 · 공지 고정 · 판매 중지) — 스위치 컴포넌트 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ChoiceLabel",
@@ -1004,7 +1004,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "ErrorSummary",
@@ -1035,12 +1035,12 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "저장 실패 때 초점(tabIndex -1 · ref) · 항목 누르면 칸 초점(preventDefault) · #칸 앵커",
+  "behavior": "저장 실패 때 포커스(tabIndex -1 · ref) · 항목 누르면 칸 포커스(preventDefault) · #칸 앵커",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "초점 고리는 ring-2 · outline-2 두 방식 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "포커스 링은 ring-2 · outline-2 두 방식 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "LoginCard",
@@ -1055,7 +1055,7 @@
    "/login"
   ],
   "heroui": "Card · TextField · InputGroup · Checkbox · Button · Alert",
-  "sizes": "폭 384 · p-6 · 칸 36 모서리 8 · 제목 18/600 · 단추 36 · 비밀번호 보기 28 모서리 6 · 알림 모서리 10",
+  "sizes": "너비 384 · p-6 · 칸 36 radius 8 · 제목 18/600 · 버튼 36 · 비밀번호 보기 28 radius 6 · 알림 radius 10",
   "variants": "검토 상태 invalid · loading",
   "states": {
    "빈": "해당 없음",
@@ -1068,19 +1068,19 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "첫 오류 칸 초점 · 하이드레이션 전 글 받기(useLayoutEffect) · method=dialog · 비밀번호 보기 aria-pressed",
+  "behavior": "첫 오류 칸 포커스 · 하이드레이션 전 글 받기(useLayoutEffect) · method=dialog · 비밀번호 보기 aria-pressed",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "비밀번호 보기 칸 · 로그인 유지 체크 · 카드 안 오류 알림 · 카드 폼 틀(384)",
+  "generic": "비밀번호 보기 칸 · 로그인 유지 체크 · 카드 안 오류 알림 · 카드 폼 템플릿(384)",
   "rulings": [
    "[메모] 로그인 칸 * 불필요 + 「괜찮네 진행해」(백엔드 docs/decisions.md:390)",
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)"
   ],
   "zero_use": false,
-  "notes": "계약 login · 거절 문구에 묶임 · 칸은 kit TextInput이 아니라 HeroUI를 직접 씀(칸 36 vs 32로 갈림) · 필수 * 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "계약 login · 거절 문구에 묶임 · 칸은 kit TextInput이 아니라 HeroUI를 직접 씀(칸 36 vs 32로 갈림) · 필수 * 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Toolbar",
-  "ko": "목록 도구 줄",
+  "ko": "목록 툴바",
   "group": "고르기",
   "files": [
    "components/kit/toolbar.tsx:36"
@@ -1122,7 +1122,7 @@
    "[권고] 「모두 권고대로」 — 지우기 24px · 공백 자르기 · 지우면 바로 적용(백엔드 docs/W8-컴포넌트-교차점검.md:17 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ToolbarSearch",
@@ -1147,7 +1147,7 @@
    "/stats"
   ],
   "heroui": "SearchField · Button · Dropdown",
-  "sizes": "칸 32 · 640+ 폭 250 · 지우기 24 · 검색 단추 32(h-8) · 폰 글자는 HeroUI 기본(따로 안 정함)",
+  "sizes": "칸 32 · 640+ 너비 250 · 지우기 24 · 검색 버튼 32(h-8) · 폰 글자는 HeroUI 기본(따로 안 정함)",
   "variants": "fields(검색 칸 고르기) · instant(입력마다)",
   "states": {
    "빈": "있음",
@@ -1160,18 +1160,18 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "Enter · 검색 단추 · 지우면 바로 적용 · 0.3초 디바운스 · 한글 조합 중에도 · 초점 있으면 밖 값이 안 덮음 · 하이드레이션 전 글 받기(useSearchText)",
+  "behavior": "Enter · 검색 버튼 · 지우면 바로 적용 · 0.3초 디바운스 · 한글 조합 중에도 · 포커스 있으면 밖 값이 안 덮음 · 하이드레이션 전 글 받기(useSearchText)",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[권고] 「모두 권고대로」 — 지우기 24px · 공백 자르기 · 지우면 바로 적용(백엔드 docs/W8-컴포넌트-교차점검.md:17 · 백엔드 docs/decisions.md:449)",
-   "[직접] 「검색창과 검색 버튼의 높이가 달라. 검색 필터는 검색창 안에 들어가 있어야해. 검색창 안의 돋보기는 필터가 있을땐 안넣어도 될거같아. 검색 버튼을 전체 삭제 버튼 오른쪽에 내장시키는건 어떻게 생각해?」 · 「돋보기 아이콘 단추」(백엔드 docs/decisions.md:454) — 코드에 아직 없음",
+   "[직접] 「검색창과 검색 버튼의 높이가 달라. 검색 필터는 검색창 안에 들어가 있어야해. 검색창 안의 돋보기는 필터가 있을땐 안넣어도 될거같아. 검색 버튼을 전체 삭제 버튼 오른쪽에 내장시키는건 어떻게 생각해?」 · 「돋보기 아이콘 버튼」(백엔드 docs/decisions.md:454) — 코드에 아직 없음",
    "[직접] 「검색창 드랍다운 필터 기본값은 전체 아니야? 한단계가 더 생기는게 아니라 편의성 아닌가 싶다?」(백엔드 docs/decisions.md:418)",
    "[직접] 「입력할 때마다 걸러지는 검색 한번 만들어봤으면 좋겠어. …」 · 「검색 버튼은 만들어 두는게 좋을거같아. …」(백엔드 docs/decisions.md:417 · 백엔드 docs/decisions.md:422)",
    "[메모] 6차 #29 검색어가 비었으면 칸만 바꿈(백엔드 docs/W8-6차-결과-고침.md:34 · 어드민 docs/decisions.md:884)"
   ],
   "zero_use": false,
-  "notes": "결정(BE:454 칸 안 내장형)과 지금 코드가 다름. 로딩은 셸 막대 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "결정(BE:454 칸 안 내장형)과 지금 코드가 다름. 로딩은 셸 바 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "FieldMenu",
@@ -1216,11 +1216,11 @@
    "[직접] 「검색창 드랍다운 필터 기본값은 전체 아니야? 한단계가 더 생기는게 아니라 편의성 아닌가 싶다?」(백엔드 docs/decisions.md:418)"
   ],
   "zero_use": false,
-  "notes": "칸 밖 왼쪽(결정은 칸 안) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "칸 밖 왼쪽(결정은 칸 안) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "FilterPick",
-  "ko": "거르기 단추(점선 팝오버)",
+  "ko": "거르기 버튼(점선 팝오버)",
   "group": "고르기",
   "files": [
    "components/kit/toolbar.tsx:203"
@@ -1241,7 +1241,7 @@
    "/stats"
   ],
   "heroui": "Popover · ListBox · Button",
-  "sizes": "단추 32 · 점선 1px --control-line · 판 폭 192 · 항목 32 모서리 4 · 고른 값 칩 12 모서리 4",
+  "sizes": "버튼 32 · 점선 1px --control-line · 판 너비 192 · 항목 32 radius 4 · 고른 값 칩 12 radius 4",
   "variants": "값 있음 · 없음",
   "states": {
    "빈": "해당 없음",
@@ -1259,7 +1259,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "긴 보기 글 처리는 따로 없음(판 폭 192 고정). 「기간」처럼 하나만 고르는 값에도 씀(통계) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "긴 보기 글 처리는 따로 없음(판 너비 192 고정). 「기간」처럼 하나만 고르는 값에도 씀(통계) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SortMenu",
@@ -1298,10 +1298,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "FilterChips",
@@ -1346,7 +1346,7 @@
    "[권고] 「모두 권고대로」 — 지우기 24px · 공백 자르기 · 지우면 바로 적용(백엔드 docs/W8-컴포넌트-교차점검.md:17 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "로딩이면 「불러오는 중…」. 칩 둘 이상이 아니어도 초기화 단추가 보임(웹은 둘 이상) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "로딩이면 「불러오는 중…」. 칩 둘 이상이 아니어도 초기화 버튼이 보임(웹은 둘 이상) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ro",
@@ -1491,7 +1491,7 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "디바운스 300ms · 같은 값 한 번 · 조합 끝 · 초점 있으면 안 덮음 · 하이드레이션 전 글",
+  "behavior": "디바운스 300ms · 같은 값 한 번 · 조합 끝 · 포커스 있으면 안 덮음 · 하이드레이션 전 글",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -1502,7 +1502,7 @@
  },
  {
   "name": "useListNav",
-  "ko": "목록 조건 ↔ 주소 훅",
+  "ko": "목록 쿼리 ↔ 주소 훅",
   "group": "동작 전용",
   "files": [
    "components/kit/list-nav.ts:18"
@@ -1537,18 +1537,18 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "push(scroll false) · replace 선택 · 조건 바꾸면 page 지움 · transition 대기를 셸 막대로 · LIST_ALL(list-nav.ts:16)",
+  "behavior": "push(scroll false) · replace 선택 · 조건 바꾸면 page 지움 · transition 대기를 셸 바로 · LIST_ALL(list-nav.ts:16)",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
   "notes": "next/navigation 결합 · 셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "withFrom",
-  "ko": "목록 조건 from 싣기",
+  "ko": "목록 쿼리 from 싣기",
   "group": "동작 전용",
   "files": [
    "lib/list-back.ts:26"
@@ -1619,7 +1619,7 @@
    "/stats"
   ],
   "heroui": "Table · ScrollShadow · Skeleton",
-  "sizes": "머리 13/600 --band · 행 경계 1px · 최소 폭 760 · 행 hover 띠 · 셀 높이 · 여백은 HeroUI 기본",
+  "sizes": "머리 13/600 --band · 행 경계 1px · 최소 너비 760 · 행 hover 밴드 · 셀 높이 · 여백은 HeroUI 기본",
   "variants": "정렬 · 숫자 열 · 행 머리 · pin(끝 열 붙듦) · 로딩 · 빈 자리",
   "states": {
    "빈": "있음",
@@ -1637,17 +1637,17 @@
   "generic": "",
   "rulings": [
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「권고대로」 ⑨ — 어드민 폰 표는 금액 · 처리 단추 열 앞으로 · 고정(백엔드 docs/decisions.md:399)",
+   "[권고] 「권고대로」 ⑨ — 어드민 폰 표는 금액 · 처리 버튼 열 앞으로 · 고정(백엔드 docs/decisions.md:399)",
    "[권고] 「권고대로」 — 결제 두 열(백엔드 docs/decisions.md:442) · 감사 링크는 셀 오른쪽 끝(백엔드 docs/decisions.md:438)",
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: rowMenu · skeletonRows(행 메뉴는 5곳 모두 열로 넣음). loading=true를 넘길 수 있는 곳 · 늘 false인 곳이 섞임. 많음 = 가로 스크롤(바램) · 쪽 넘김은 따로. 오류 · 권한은 쓰는 쪽 CardProblem · ForbiddenBody. 긴 문자열은 CellLink · Truncate로. 머리 hover 띠 값은 추정 표시. 머리 칸 빈 이름은 c.id(영문 id)를 화면 읽기에 읽힘(data-table.tsx:149). 웹은 줄 목록으로 바뀌는 ResponsiveTable · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: rowMenu · skeletonRows(행 메뉴는 5곳 모두 열로 넣음). loading=true를 넘길 수 있는 곳 · 늘 false인 곳이 섞임. 많음 = 가로 스크롤(바램) · 쪽 넘김은 따로. 오류 · 권한은 쓰는 쪽 CardProblem · ForbiddenBody. 긴 문자열은 CellLink · Truncate로. 머리 hover 밴드 값은 추정 표시. 머리 칸 빈 이름은 c.id(영문 id)를 화면 읽기에 읽힘(data-table.tsx:149). 웹은 리스트로 바뀌는 ResponsiveTable · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Frame",
-  "ko": "표 틀(가로 스크롤 · 줄 키)",
+  "ko": "표 템플릿(가로 스크롤 · 줄 키)",
   "group": "표와 목록",
   "files": [
    "components/kit/data-table.tsx:63"
@@ -1693,11 +1693,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Header",
-  "ko": "표 머리(정렬 표시)",
+  "ko": "표 헤더(정렬 표시)",
   "group": "표와 목록",
   "files": [
    "components/kit/data-table.tsx:97"
@@ -1743,7 +1743,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "CellLink",
@@ -1768,7 +1768,7 @@
    "/stats"
   ],
   "heroui": "없음(next/link)",
-  "sizes": "최대 폭 18rem · 14/500 · 초점 고리 2px 모서리 2",
+  "sizes": "최대 너비 18rem · 14/500 · 포커스 링 2px radius 2",
   "variants": "underline(기본 · 끄는 곳 0) · label",
   "states": {
    "빈": "해당 없음",
@@ -1786,7 +1786,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: underline. 긴 글 말줄임 + title · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: underline. 긴 글 말줄임 + title · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Truncate",
@@ -1810,7 +1810,7 @@
    "/signups"
   ],
   "heroui": "없음",
-  "sizes": "최대 폭 기본 8rem(쓰는 곳 8 - 16rem)",
+  "sizes": "최대 너비 기본 8rem(쓰는 곳 8 - 16rem)",
   "variants": "className",
   "states": {
    "빈": "해당 없음",
@@ -1828,7 +1828,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "title은 폰 · 키보드로 못 봄(사실) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "title은 폰 · 키보드로 못 봄(사실) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "RowMenu",
@@ -1860,12 +1860,12 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "화살표 · Esc · 연 단추를 onAction에 넘김",
+  "behavior": "화살표 · Esc · 연 버튼을 onAction에 넘김",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "확인 창은 afterMenusClose로 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "확인 창은 afterMenusClose로 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "EmptyBlock",
@@ -1911,10 +1911,10 @@
   "generic": "",
   "rulings": [
    "[권고] 「모두 권고대로」 — 빈 상태 이름 · API 하나(백엔드 docs/W8-컴포넌트-교차점검.md:22 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
-  "notes": "직접 지정 0인 프롭: text · className · children(text는 spread 11곳 안에 들 수 있음). 모양은 웹(왼쪽 · 점선 틀)과 다름 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "직접 지정 0인 프롭: text · className · children(text는 spread 11곳 안에 들 수 있음). 모양은 웹(왼쪽 · 점선 템플릿)과 다름 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ListPagination",
@@ -1940,7 +1940,7 @@
   ],
   "heroui": "Pagination · paginationVariants",
   "sizes": "칸 36/32 · 14 · 지금 쪽 강조 채움 600",
-  "variants": "좁은 폭(아이콘 · 번호 없음 siblings 0) · 넓은 폭(앞뒤 1)",
+  "variants": "좁은 너비(아이콘 · 번호 없음 siblings 0) · 넓은 너비(앞뒤 1)",
   "states": {
    "빈": "있음",
    "로딩": "해당 없음",
@@ -1957,14 +1957,14 @@
   "generic": "",
   "rulings": [
    "[권고] 「모두 권고대로」 — 웹 링크 꼴(지금 쪽 강조 채움) + 어드민 요약(백엔드 docs/W8-컴포넌트-교차점검.md:19 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
-  "notes": "없는 쪽이면 「없는 페이지 · 전체 n」. 1쪽뿐이어도 그림. 표 요소를 document에서 찾음(표가 아니면 안 움직임) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "없는 쪽이면 「없는 페이지 · 전체 n」. 1쪽뿐이어도 그림. 표 요소를 document에서 찾음(표가 아니면 안 모션) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Panel",
-  "ko": "머리 띠 카드",
+  "ko": "헤더 밴드 카드",
   "group": "카드와 판",
   "files": [
    "components/kit/panel.tsx:10"
@@ -1994,7 +1994,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: actions · flush · className · 제목은 h2 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: actions · flush · className · 제목은 h2 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DetailSection",
@@ -2013,7 +2013,7 @@
    "/products/[id]"
   ],
   "heroui": "Card · Button · Alert",
-  "sizes": "카드 p-20 · 단추 sm 36/32 · 칸 간격 16",
+  "sizes": "카드 p-20 · 버튼 sm 36/32 · 칸 간격 16",
   "variants": "보기 · 고치기 · 잠김(다른 구역) · 보내는 중 · 구역 알림",
   "states": {
    "빈": "있음",
@@ -2026,7 +2026,7 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "끝나면 「수정」 단추로 초점 · 한 번에 한 구역(쓰는 쪽) · 첫 칸 autoFocus는 쓰는 쪽",
+  "behavior": "끝나면 「수정」 버튼으로 포커스 · 한 번에 한 구역(쓰는 쪽) · 첫 칸 autoFocus는 쓰는 쪽",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -2035,7 +2035,7 @@
    "[직접] 「… 동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아. …」(웹 docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "빈 = 쓰는 쪽 view. 성공은 쓰는 쪽 토스트. 보기 · 입력 높이는 맞추지 않음(웹 DetailValues min-h-10과 다름 — 화면 확인 못 함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "빈 = 쓰는 쪽 view. 성공은 쓰는 쪽 토스트. 보기 · 입력 높이는 맞추지 않음(웹 DetailValues min-h-10과 다름 — 화면 확인 못 함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DetailList",
@@ -2074,16 +2074,16 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 공용 DetailList(이름 칸 폭 옵션)(백엔드 docs/W8-컴포넌트-교차점검.md:20 · 백엔드 docs/decisions.md:449)",
+   "[권고] 「모두 권고대로」 — 공용 DetailList(이름 칸 너비 옵션)(백엔드 docs/W8-컴포넌트-교차점검.md:20 · 백엔드 docs/decisions.md:449)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)",
    "[직접] 「대시보드 화면 매출 칸에서 결과 합계와 환불이 텍스트 우측정렬 되어있는데, 좌측정렬이 보기 더 편할거같아.」(어드민 docs/decisions.md:320)"
   ],
   "zero_use": false,
-  "notes": "nameWidth 옵션 없음(웹은 있음). 웹은 사이 12 · 줄 8 · break-keep · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "nameWidth 옵션 없음(웹은 있음). 웹은 사이 12 · 줄 8 · break-keep · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AsidePanel",
-  "ko": "옆칸(오른쪽 열)",
+  "ko": "사이드 영역(오른쪽 열)",
   "group": "배치",
   "files": [
    "components/kit/side-panel.tsx:12"
@@ -2100,7 +2100,7 @@
    "/signups/[id]"
   ],
   "heroui": "없음",
-  "sizes": "폭은 쓰는 쪽 320 · 간격 16",
+  "sizes": "너비는 쓰는 쪽 320 · 간격 16",
   "variants": "label",
   "states": {
    "빈": "해당 없음",
@@ -2117,10 +2117,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[직접] 「진행해」 — 상세 옆칸의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
+   "[직접] 「진행해」 — 상세 사이드 영역의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
   ],
   "zero_use": false,
-  "notes": "7곳 중 6곳 SummaryCard · 관리자 상세 1곳은 ActivityCard · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "7곳 중 6곳 SummaryCard · 관리자 상세 1곳은 ActivityCard · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SummaryCard",
@@ -2157,12 +2157,12 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 공용 DetailList(이름 칸 폭 옵션)(백엔드 docs/W8-컴포넌트-교차점검.md:20 · 백엔드 docs/decisions.md:449)",
+   "[권고] 「모두 권고대로」 — 공용 DetailList(이름 칸 너비 옵션)(백엔드 docs/W8-컴포넌트-교차점검.md:20 · 백엔드 docs/decisions.md:449)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)",
-   "[직접] 「진행해」 — 상세 옆칸의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
+   "[직접] 「진행해」 — 상세 사이드 영역의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: meta. dl은 DetailList와 거의 같은 사본(줄 8 vs 12) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: meta. dl은 DetailList와 거의 같은 사본(줄 8 vs 12) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ActivityCard",
@@ -2194,10 +2194,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[직접] 「진행해」 — 상세 옆칸의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
+   "[직접] 「진행해」 — 상세 사이드 영역의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Person",
@@ -2227,10 +2227,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[직접] 「진행해」 — 상세 옆칸의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
+   "[직접] 「진행해」 — 상세 사이드 영역의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
   ],
   "zero_use": true,
-  "notes": "항목 아바타를 빼며 안 쓰게 됨(추정 — BP:19) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "항목 아바타를 빼며 안 쓰게 됨(추정 — BP:19) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "StatTiles",
@@ -2245,7 +2245,7 @@
    "/"
   ],
   "heroui": "Card",
-  "sizes": "칸 최소 102 · px-4 py-3 · 값 30/38 700 · 배지 22 알약 12/600 · 1열/2열/4열",
+  "sizes": "칸 최소 102 · px-4 py-3 · 값 30/38 700 · 배지 22 필 12/600 · 1열/2열/4열",
   "variants": "tone 5 · total(몫 %)",
   "states": {
    "빈": "없음",
@@ -2258,14 +2258,14 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "칸 전체 링크 · NavPending · ring-2 초점",
+  "behavior": "칸 전체 링크 · NavPending · ring-2 포커스",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: total · unit — 「전체의 n%」 줄이 지금 안 그려짐. 배지는 StatusBadge가 아니라 손으로 쓴 알약(아이콘 없음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: total · unit — 「전체의 n%」 줄이 지금 안 그려짐. 배지는 StatusBadge가 아니라 손으로 쓴 필(아이콘 없음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "InlineResult",
@@ -2303,11 +2303,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ErrorFrame",
-  "ko": "오류 쪽 틀(셸 밖)",
+  "ko": "오류 쪽 템플릿(셸 밖)",
   "group": "알림",
   "files": [
    "components/kit/error-frame.tsx:15"
@@ -2320,7 +2320,7 @@
    "500(app/global-error)"
   ],
   "heroui": "없음",
-  "sizes": "숫자 112/700 · 제목 16/500 · 글 16 · 폭 400",
+  "sizes": "숫자 112/700 · 제목 16/500 · 글 16 · 너비 400",
   "variants": "404 · 403 · 500",
   "states": {
    "빈": "해당 없음",
@@ -2340,7 +2340,7 @@
    "[메모] 6차 #19 100vh → 100dvh(백엔드 docs/W8-6차-결과-고침.md:25 · 어드민 docs/decisions.md:880)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: title · body. 문구 ERROR_COPY(error-frame.tsx:8)는 셸 안 404 · 403도 씀(값 참조 4 — 파일 밖). 403 코드는 이 틀로 쓰는 곳 0(InlineResult만) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: title · body. 문구 ERROR_COPY(error-frame.tsx:8)는 셸 안 404 · 403도 씀(값 참조 4 — 파일 밖). 403 코드는 이 템플릿으로 쓰는 곳 0(InlineResult만) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "CardProblem",
@@ -2390,7 +2390,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: id — 한 쪽에 둘이면 제목 id가 겹칠 수 있음(기본 card-problem-title). 타입 Problem은 계약 생성물 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: id — 한 쪽에 둘이면 제목 id가 겹칠 수 있음(기본 card-problem-title). 타입 Problem은 계약 생성물 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ForbiddenBody",
@@ -2426,7 +2426,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "타입 Problem은 계약 생성물 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "타입 Problem은 계약 생성물 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ErrorBody",
@@ -2448,7 +2448,7 @@
    "/signups/[id]"
   ],
   "heroui": "Alert danger",
-  "sizes": "Alert 폭 최대 2xl(672) · 안 다시 시도 36",
+  "sizes": "Alert 너비 최대 2xl(672) · 안 다시 시도 36",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -2466,7 +2466,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "Alert 안에 단추(div) — CardProblem · InlineResult와 다른 세 번째 실패 꼴 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "Alert 안에 버튼(div) — CardProblem · InlineResult와 다른 세 번째 실패 꼴 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DetailSkeleton",
@@ -2488,7 +2488,7 @@
    "/signups/[id]"
   ],
   "heroui": "Skeleton",
-  "sizes": "카드 모서리 12 · p-5 · 두 열 320 · 줄 모서리 4",
+  "sizes": "카드 radius 12 · p-5 · 두 열 320 · 줄 radius 4",
   "variants": "what(읽는 글)",
   "states": {
    "빈": "해당 없음",
@@ -2506,7 +2506,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "lib/b2b eul(조사)을 부름(page-states.tsx:7) · 이름 열 7rem은 옛 고정 값(지금 DetailList는 fit-content). 대시보드 · 통계는 뼈대 없이 animate-pulse 덩어리(page.tsx:79 220px · stats/page.tsx:46 360px)로 갈림 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "lib/b2b eul(조사)을 부름(page-states.tsx:7) · 이름 열 7rem은 옛 고정 값(지금 DetailList는 fit-content). 대시보드 · 통계는 뼈대 없이 animate-pulse 덩어리(page.tsx:79 220px · stats/page.tsx:46 360px)로 갈림 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Line",
@@ -2528,7 +2528,7 @@
    "/signups/[id]"
   ],
   "heroui": "Skeleton",
-  "sizes": "높이 16 · 모서리 4",
+  "sizes": "높이 16 · radius 4",
   "variants": "w · h",
   "states": {
    "빈": "해당 없음",
@@ -2546,7 +2546,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Box",
@@ -2568,7 +2568,7 @@
    "/signups/[id]"
   ],
   "heroui": "Skeleton",
-  "sizes": "p-5 · 모서리 12 · 줄 grid 7rem",
+  "sizes": "p-5 · radius 12 · 줄 grid 7rem",
   "variants": "lines",
   "states": {
    "빈": "해당 없음",
@@ -2586,7 +2586,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "HeroUI Card가 아니라 손으로 쓴 카드(shadow-surface) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "HeroUI Card가 아니라 손으로 쓴 카드(shadow-surface) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "ConfirmDanger",
@@ -2619,7 +2619,7 @@
    "/signups/[id]"
   ],
   "heroui": "AlertDialog · Button",
-  "sizes": "폭 400 · 모서리 8 · px-6 py-5 · 제목 16/600 · 본문 14/24 · 단추 sm 36/32 · × 32 모서리 4",
+  "sizes": "너비 400 · radius 8 · px-6 py-5 · 제목 16/600 · 본문 14/24 · 버튼 sm 36/32 · × 32 radius 4",
   "variants": "tone danger(기본) · primary / busyNote / onAbort",
   "states": {
    "빈": "해당 없음",
@@ -2632,15 +2632,15 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "Esc 닫힘 · 바깥 누르기 안 닫힘 · 끝나면 스스로 닫힘(던지면 열린 채) · 처리 중 닫기 단추만 잠금(× · Esc는 열림) · 알림 영역 비움(비공개 경로 react-aria/private/live-announcer)",
+  "behavior": "Esc 닫힘 · 바깥 누르기 안 닫힘 · 끝나면 스스로 닫힘(던지면 열린 채) · 처리 중 닫기 버튼만 잠금(× · Esc는 열림) · 알림 영역 비움(비공개 경로 react-aria/private/live-announcer)",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
-   "[권고] 「권고대로」 — 카드 「환불 완료」 단추 빨강(어드민 docs/decisions.md:732)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「권고대로」 — 카드 「환불 완료」 버튼 빨강(어드민 docs/decisions.md:732)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: trigger(32곳 모두 isOpen). 오류 자리는 부품에 없음(쓰는 쪽 body — 「인라인: 거절 문단」). 본문이 길 때 스크롤은 따로 없음(확인 못 함). 이름은 Danger인데 22곳이 tone을 줌(primary 포함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: trigger(32곳 모두 isOpen). 오류 자리는 컴포넌트에 없음(쓰는 쪽 body — 「인라인: 거절 문단」). 본문이 길 때 스크롤은 따로 없음(확인 못 함). 이름은 Danger인데 22곳이 tone을 줌(primary 포함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ClearAnnouncer",
@@ -2691,7 +2691,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "afterMenusClose",
@@ -2733,7 +2733,7 @@
  },
  {
   "name": "refocusAfterDialog",
-  "ko": "창 닫힌 뒤 초점",
+  "ko": "창 닫힌 뒤 포커스",
   "group": "동작 전용",
   "files": [
    "components/kit/confirm.tsx:147"
@@ -2769,11 +2769,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "웹은 부품이 자동으로 함(OW 118-131) · 셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "웹은 컴포넌트가 자동으로 함(OW 118-131) · 셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "useLeaveGuard",
-  "ko": "떠날 때 안내",
+  "ko": "이탈 확인",
   "group": "동작 전용",
   "files": [
    "components/kit/leave-guard.tsx:22"
@@ -2808,7 +2808,7 @@
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」(백엔드 docs/W8-6차-결과-고침.md:4 · 백엔드 docs/W8-6차-결과-고침.md:40 · 어드민 docs/decisions.md:888)"
   ],
   "zero_use": false,
-  "notes": "next/navigation 결합. 메뉴 항목(react-aria RouterProvider) 이동이 창을 거치는지 확인 못 함(실물확인-부품짝 2-14와 같음) · 셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "next/navigation 결합. 메뉴 항목(react-aria RouterProvider) 이동이 창을 거치는지 확인 못 함(실물확인-컴포넌트짝 2-14와 같음) · 셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "CsvImport",
@@ -2823,7 +2823,7 @@
    "/excel"
   ],
   "heroui": "Card · Button(ConfirmDanger · input file)",
-  "sizes": "단추 36 · 안내 14 · 막는 글 상자 px-3 py-2 모서리 8",
+  "sizes": "버튼 36 · 안내 14 · 막는 글 상자 px-3 py-2 radius 8",
   "variants": "steps · actions · maxBytes · tooBig",
   "states": {
    "빈": "있음",
@@ -2838,13 +2838,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "파일 고르기 → 미리 보기 → 확인 창 → 반영 · 400 · 403 · 409면 미리 보기 비움",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "숨은 파일 input + 한국어 단추 · 파일 이름/형식 안내 · 미리 보기 카드(머리 단추 둘) · 막는 이유 상자 · 순서 목록",
+  "generic": "숨은 파일 input + 한국어 버튼 · 파일 이름/형식 안내 · 미리 보기 카드(머리 버튼 둘) · 막는 이유 상자 · 순서 목록",
   "rulings": [
    "[메모] 6차 #32 「CSV 파일 선택」 → 「CSV 파일 업로드」(백엔드 docs/W8-6차-결과-고침.md:36 · 어드민 docs/decisions.md:879)",
    "[메모] 6차 #25 · 7차 #11 서버 거절은 창 안 알림 · 다운로드 시작 토스트(백엔드 docs/W8-6차-결과-고침.md:30 · 백엔드 docs/W8-7차-결과-고침.md:22 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "거절 글이 Alert가 아니라 p(제목 — 이유) · 미리 보기 표가 길어도 쪽 넘김 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "거절 글이 Alert가 아니라 p(제목 — 이유) · 미리 보기 표가 길어도 쪽 넘김 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Toaster",
@@ -2859,7 +2859,7 @@
    "모든 쪽"
   ],
   "heroui": "Toast · ToastQueue",
-  "sizes": "위 가운데 · 폭 360 · 최소 40 · 모서리 8 · 14 · 아이콘 16 채움 · × 28 모서리 4 · 간격 8",
+  "sizes": "위 가운데 · 너비 360 · 최소 40 · radius 8 · 14 · 아이콘 16 채움 · × 28 radius 4 · 간격 8",
   "variants": "성공 · 위험",
   "states": {
    "빈": "해당 없음",
@@ -2872,7 +2872,7 @@
    "긴 문자열": "있음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "성공 3초 막대(hover · 초점 · 창 숨음에 멈춤) · 오류는 닫을 때까지 · 마우스로 누른 초점 풀기 · 최대 2개",
+  "behavior": "성공 3초 막대(hover · 포커스 · 창 숨음에 멈춤) · 오류는 닫을 때까지 · 마우스로 누른 포커스 풀기 · 최대 2개",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -2882,7 +2882,7 @@
    "[직접] 「회사 연락처 저장했어요 메시지 … 굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」(백엔드 docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "모듈 전역 큐(toaster.tsx:23) · 로딩 · 정보 · 링크 없음(웹은 있음) · .toast-region · .toast-timer* 클래스 의존 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "모듈 전역 큐(toaster.tsx:23) · 로딩 · 정보 · 링크 없음(웹은 있음) · .toast-region · .toast-timer* 클래스 의존 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "toast",
@@ -2940,11 +2940,11 @@
    "[직접] 「회사 연락처 저장했어요 메시지 … 굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」(백엔드 docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "실물확인-부품짝 2-2와 같은 값(success 44/27 · error 7/6) · 셈: 이름 참조 수(태그 · 호출 · 값 · AST) · 검사 스크립트 · 목 · 주석 뺌 · toaster.tsx 자신의 바인딩 1은 뺌"
+  "notes": "실물확인-컴포넌트짝 2-2와 같은 값(success 44/27 · error 7/6) · 셈: 이름 참조 수(태그 · 호출 · 값 · AST) · 검사 스크립트 · 목 · 주석 뺌 · toaster.tsx 자신의 바인딩 1은 뺌"
  },
  {
   "name": "NavProgress",
-  "ko": "이동 막대",
+  "ko": "내비게이션 진행 바",
   "group": "알림",
   "files": [
    "components/kit/nav-pending.tsx:44"
@@ -2955,7 +2955,7 @@
    "셸 안 모든 쪽"
   ],
   "heroui": "없음",
-  "sizes": "높이 3 · 1/3 폭 · z-70 · 100ms 뒤",
+  "sizes": "높이 3 · 1/3 너비 · z-70 · 100ms 뒤",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -2968,14 +2968,14 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "role=status(글만 바뀜) · 움직임 줄이기면 멈춤",
+  "behavior": "role=status(글만 바뀜) · 동작 줄이기면 멈춤",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「권고대로」 — 처리 중 단추 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)"
+   "[권고] 「권고대로」 — 처리 중 버튼 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "NavPending",
@@ -3042,7 +3042,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "useNavBusy",
@@ -3138,7 +3138,7 @@
    "/signups/[id]"
   ],
   "heroui": "Chip soft sm",
-  "sizes": "알약 · 12/600 · 아이콘 14 · 줄바꿈 없음",
+  "sizes": "필 · 12/600 · 아이콘 14 · 줄바꿈 없음",
   "variants": "색 5(accent · warning · success · danger · default)",
   "states": {
    "빈": "해당 없음",
@@ -3161,7 +3161,7 @@
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)"
   ],
   "zero_use": false,
-  "notes": "15곳 모두 map을 줌 → 기본 대응표 STATUS_TONES(status-badge.tsx:24 · 한글 키 5)는 실제로 안 쓰임. toneOf(:34)는 자기 파일 1. 키가 글(code가 아니라 한글 이름) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "15곳 모두 map을 줌 → 기본 대응표 STATUS_TONES(status-badge.tsx:24 · 한글 키 5)는 실제로 안 쓰임. toneOf(:34)는 자기 파일 1. 키가 글(code가 아니라 한글 이름) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "PageHead",
@@ -3222,14 +3222,14 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 6차 #27 단추 꼴 링크 = 단추와 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)"
+   "[메모] 6차 #27 버튼 꼴 링크 = 버튼과 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ChartFrame",
-  "ko": "차트 틀",
+  "ko": "차트 템플릿",
   "group": "기타",
   "files": [
    "components/kit/charts/frame.tsx:22"
@@ -3260,7 +3260,7 @@
    "[직접] 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」(어드민 보일러플레이트 docs/decisions.md:16)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Legend",
@@ -3273,7 +3273,7 @@
   "use_files": 1,
   "screens": [],
   "heroui": "없음",
-  "sizes": "13/20 · 색 점 10 모서리 3 · 2-3열",
+  "sizes": "13/20 · 색 점 10 radius 3 · 2-3열",
   "variants": "active · onHover",
   "states": {
    "빈": "해당 없음",
@@ -3293,7 +3293,7 @@
    "[직접] 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」(어드민 보일러플레이트 docs/decisions.md:16)"
   ],
   "zero_use": false,
-  "notes": "쓰는 곳은 SvgDonut 하나(그 SvgDonut은 쓰는 곳 0) → 화면에 안 나옴 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "쓰는 곳은 SvgDonut 하나(그 SvgDonut은 쓰는 곳 0) → 화면에 안 나옴 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "TipBox",
@@ -3308,7 +3308,7 @@
    "/stats"
   ],
   "heroui": "없음",
-  "sizes": "12/20 · px-3 py-2 · 점 8 모서리 2 · 줄바꿈 없음",
+  "sizes": "12/20 · px-3 py-2 · 점 8 radius 2 · 줄바꿈 없음",
   "variants": "rows",
   "states": {
    "빈": "해당 없음",
@@ -3328,7 +3328,7 @@
    "[직접] 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」(어드민 보일러플레이트 docs/decisions.md:16)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "TONE_FILL",
@@ -3363,7 +3363,7 @@
  },
  {
   "name": "useWidth",
-  "ko": "폭 재기 훅",
+  "ko": "너비 재기 훅",
   "group": "동작 전용",
   "files": [
    "components/kit/charts/hooks.ts:12"
@@ -3396,7 +3396,7 @@
  },
  {
   "name": "useReducedMotion",
-  "ko": "움직임 줄이기 훅",
+  "ko": "동작 줄이기 훅",
   "group": "동작 전용",
   "files": [
    "components/kit/charts/hooks.ts:27"
@@ -3440,7 +3440,7 @@
    "/stats"
   ],
   "heroui": "없음",
-  "sizes": "높이 224 · 막대 최대 28 모서리 5 · 축 11",
+  "sizes": "높이 224 · 막대 최대 28 radius 5 · 축 11",
   "variants": "format · axis · color · integer",
   "states": {
    "빈": "없음",
@@ -3452,7 +3452,7 @@
    "많음": "있음",
    "긴 문자열": "해당 없음"
   },
-  "dark": "--chart-* 토큰은 다크 값이 있음(이 부품은 --accent)",
+  "dark": "--chart-* 토큰은 다크 값이 있음(이 컴포넌트는 --accent)",
   "behavior": "tabIndex 0 · 화살표 · Home · End · Esc · aria-live 값",
   "domain": "일반",
   "generic": "",
@@ -3460,7 +3460,7 @@
    "[직접] 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」(어드민 보일러플레이트 docs/decisions.md:16)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: color. 많음 = 칸 40 미만이면 축 글 하나 걸러 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: color. 많음 = 칸 40 미만이면 축 글 하나 걸러 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SvgArea",
@@ -3493,7 +3493,7 @@
    "[직접] 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」(어드민 보일러플레이트 docs/decisions.md:16)"
   ],
   "zero_use": true,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SvgDonut",
@@ -3526,7 +3526,7 @@
    "[직접] 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」(어드민 보일러플레이트 docs/decisions.md:16)"
   ],
   "zero_use": true,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Tip",
@@ -3541,7 +3541,7 @@
    "/stats"
   ],
   "heroui": "없음",
-  "sizes": "기준 폭 168",
+  "sizes": "기준 너비 168",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -3554,16 +3554,16 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "그린 뒤 폭을 재어 판 안에 붙듦",
+  "behavior": "그린 뒤 너비를 재어 판 안에 붙듦",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Wrap",
-  "ko": "차트 감싸개",
+  "ko": "차트 래퍼",
   "group": "배치",
   "files": [
    "components/kit/charts/svg.tsx:138"
@@ -3592,7 +3592,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "useActive",
@@ -3625,11 +3625,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "useEnter",
-  "ko": "처음 들어오는 움직임 훅",
+  "ko": "처음 들어오는 모션 훅",
   "group": "동작 전용",
   "files": [
    "components/kit/charts/svg.tsx:121"
@@ -3658,7 +3658,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "niceTicks",
@@ -3695,7 +3695,7 @@
  },
  {
   "name": "AriaRouter",
-  "ko": "링크 부품 이동 잇기",
+  "ko": "링크 컴포넌트 이동 잇기",
   "group": "동작 전용",
   "files": [
    "components/kit/aria-router.tsx:9"
@@ -3719,12 +3719,12 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "router.push만(웹은 떠날 때 안내 연결)",
+  "behavior": "router.push만(웹은 이탈 확인 연결)",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AdminShell",
@@ -3754,13 +3754,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "접힘 쿠키 adminnav 1년 · main tabIndex -1",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "사이드바 + 상단바 + 본문 틀 · 접힘 기억",
+  "generic": "사이드바 + 상단 바 + 본문 템플릿 · 접힘 기억",
   "rulings": [
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)",
    "[메모] 6차 #19 100vh → 100dvh(백엔드 docs/W8-6차-결과-고침.md:25 · 어드민 docs/decisions.md:880)"
   ],
   "zero_use": false,
-  "notes": "도메인 결합은 lib/admin NAV_COOKIE · 타입 Me · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "도메인 결합은 lib/admin NAV_COOKIE · 타입 Me · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SidePanel",
@@ -3776,7 +3776,7 @@
   ],
   "heroui": "Disclosure · tooltipVariants",
   "sizes": "항목 40 · 14/500 · 아이콘 20 · 로고 줄 64 · 묶음 제목 12/24 500",
-  "variants": "펼침 · 접힘 · 서랍(fill)",
+  "variants": "펼침 · 접힘 · 드로어(fill)",
   "states": {
    "빈": "없음",
    "로딩": "해당 없음",
@@ -3796,7 +3796,7 @@
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)"
   ],
   "zero_use": false,
-  "notes": "아이콘 18개 대응표 · lib/nav · lib/admin에 묶임 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "아이콘 18개 대응표 · lib/nav · lib/admin에 묶임 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "NavLink",
@@ -3811,7 +3811,7 @@
    "셸 안 모든 쪽"
   ],
   "heroui": "Tooltip(react-aria-components)",
-  "sizes": "40 · px-3 · 지금 위치 왼쪽 띠 2px",
+  "sizes": "40 · px-3 · 지금 위치 왼쪽 밴드 2px",
   "variants": "지금 · 접힘 · 묶음",
   "states": {
    "빈": "해당 없음",
@@ -3831,7 +3831,7 @@
    "[메모] 「어드민 툴팁이 한 박자 늦음」 + 「권고대로」(백엔드 docs/decisions.md:390 · 백엔드 docs/decisions.md:391)"
   ],
   "zero_use": false,
-  "notes": "TooltipTriggerStateContext 직접 주입(모듈 갈라짐 피함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "TooltipTriggerStateContext 직접 주입(모듈 갈라짐 피함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "NavBranch",
@@ -3864,7 +3864,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "지금 메뉴 자료에 하위가 있는지는 lib/admin 몫 — 확인 안 함(자료 확인 못 함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "지금 메뉴 자료에 하위가 있는지는 lib/admin 몫 — 확인 안 함(자료 확인 못 함) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "useRailTip",
@@ -3899,11 +3899,11 @@
    "[메모] 「어드민 툴팁이 한 박자 늦음」 + 「권고대로」(백엔드 docs/decisions.md:390 · 백엔드 docs/decisions.md:391)"
   ],
   "zero_use": false,
-  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "MobileMenu",
-  "ko": "서랍 메뉴(폰)",
+  "ko": "드로어 메뉴(폰)",
   "group": "창과 시트",
   "files": [
    "components/shell/mobile-menu.tsx:12"
@@ -3914,7 +3914,7 @@
    "셸 안 모든 쪽"
   ],
   "heroui": "Drawer · Button ghost",
-  "sizes": "단추 40/36 아이콘 20 · 서랍 288 왼쪽",
+  "sizes": "버튼 40/36 아이콘 20 · 드로어 288 왼쪽",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -3932,11 +3932,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Topbar",
-  "ko": "상단바",
+  "ko": "상단 바",
   "group": "이동",
   "files": [
    "components/shell/topbar.tsx:46"
@@ -3967,7 +3967,7 @@
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "--topbar-h(4rem)가 있는데 h-16을 씀(실물확인-어드민 1절과 같음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "--topbar-h(4rem)가 있는데 h-16을 씀(실물확인-어드민 1절과 같음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SetCrumb",
@@ -4011,7 +4011,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "useCrumbLast",
@@ -4077,10 +4077,10 @@
   "generic": "",
   "rulings": [
    "[직접] 「ddd-b2b-order-admin 어드민에 화면 모드(시스템 · 라이트 · 다크)를 넣는다 …」(어드민 docs/decisions.md:567)",
-   "판정 없음 — 다크 강조 #9ac059는 「값은 추정 — 사람 판정 전」(어드민 docs/decisions.md:569) · 다크 채움 단추는 백엔드 docs/W8-컴포넌트-교차점검.md:58 권고뿐"
+   "판정 없음 — 다크 강조 #9ac059는 「값은 추정 — 사람 판정 전」(어드민 docs/decisions.md:569) · 다크 solid 버튼은 백엔드 docs/W8-컴포넌트-교차점검.md:58 권고뿐"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "UserMenu",
@@ -4095,7 +4095,7 @@
    "셸 안 모든 쪽"
   ],
   "heroui": "Dropdown · Avatar",
-  "sizes": "아바타 32 모서리 8 · 이름 14/20 500 · 보조 12/16 · 판 최소 224",
+  "sizes": "아바타 32 radius 8 · 이름 14/20 500 · 보조 12/16 · 판 최소 224",
   "variants": "접힘(아바타만)",
   "states": {
    "빈": "해당 없음",
@@ -4113,11 +4113,11 @@
   "generic": "아바타 + 두 줄 글 트리거 + 메뉴",
   "rulings": [],
   "zero_use": false,
-  "notes": "계약 logout · lib/admin USER_MENU · lib/platform ROLE_LABEL. 항목 긴 이메일은 말줄임 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "계약 logout · lib/admin USER_MENU · lib/platform ROLE_LABEL. 항목 긴 이메일은 말줄임 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "RailContext",
-  "ko": "접힘 상태 문맥",
+  "ko": "접힘 상태 컨텍스트",
   "group": "동작 전용",
   "files": [
    "components/shell/rail.ts:6"
@@ -4150,7 +4150,7 @@
  },
  {
   "name": "useUser",
-  "ko": "로그인한 사람 문맥",
+  "ko": "로그인한 사람 컨텍스트",
   "group": "동작 전용",
   "files": [
    "components/shell/user.ts:15"
@@ -4214,10 +4214,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ThemeScript",
@@ -4253,7 +4253,7 @@
    "[직접] 「ddd-b2b-order-admin 어드민에 화면 모드(시스템 · 라이트 · 다크)를 넣는다 …」(어드민 docs/decisions.md:567)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "setMode",
@@ -4305,7 +4305,7 @@
    "셸 안 모든 쪽"
   ],
   "heroui": "없음",
-  "sizes": "40 고정 아래 · 칩 28 모서리 4 · 12",
+  "sizes": "40 고정 아래 · 칩 28 radius 4 · 12",
   "variants": "상태 링크 · 리셋 · note",
   "states": {
    "빈": "해당 없음",
@@ -4323,11 +4323,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "제품 화면이 아닌 검토 도구(일반 빌드에 없음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "제품 화면이 아닌 검토 도구(일반 빌드에 없음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ReviewBar",
-  "ko": "검토 막대 감싸개",
+  "ko": "검토 막대 래퍼",
   "group": "기타",
   "files": [
    "components/review/review-bar.tsx:11"
@@ -4358,7 +4358,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "reviewState",
@@ -4422,11 +4422,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "REVIEW_MODE(mode.ts:6) · 머리글 · 쿠키 상수(:31 · :35) · 셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "REVIEW_MODE(mode.ts:6) · 헤더 · 쿠키 상수(:31 · :35) · 셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DemoBand",
-  "ko": "데모 띠",
+  "ko": "데모 밴드",
   "group": "상태 표시",
   "files": [
    "components/demo/demo-band.tsx:17"
@@ -4438,7 +4438,7 @@
    "모든 쪽"
   ],
   "heroui": "없음",
-  "sizes": "36 / md 32 · 12/500 · 링크 24 모서리 4(rounded-sm) · 아이콘 12",
+  "sizes": "36 / md 32 · 12/500 · 링크 24 radius 4(rounded-sm) · 아이콘 12",
   "variants": "짧은 글(768 아래) · 긴 글",
   "states": {
    "빈": "해당 없음",
@@ -4451,18 +4451,18 @@
    "긴 문자열": "있음"
   },
   "dark": "--demo-band 라이트 #5d811e · 다크 #3b4d23(전용 토큰)",
-  "behavior": "분 경계에 다시 셈 · role=note · 초점 outline-2",
+  "behavior": "분 경계에 다시 셈 · role=note · 포커스 outline-2",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "한 줄 알림 띠 + 바깥 링크",
+  "generic": "한 줄 알림 밴드 + 바깥 링크",
   "rulings": [
    "[직접] 「어드민 데모 라벨하고 웹 데모 라벨크기 차이가 너무 많이나. 어드민 쪽으로 맞춰줘. 색상은 웹쪽으로 맞추고.」(어드민 docs/decisions.md:918 · 웹 docs/decisions.md:731)",
-   "[권고] 「권고대로」 — 좁은 폭 36px 한 줄(어드민 docs/decisions.md:917)",
+   "[권고] 「권고대로」 — 좁은 너비 36px 한 줄(어드민 docs/decisions.md:917)",
    "[직접] 「쇼핑몰 화면 보기, 관리자 화면 보기 버튼에 사용된 아이콘이 달라. 관리자 화면 보기에 사용된 아이콘으로 통일해줘.」(어드민 docs/decisions.md:918)",
    "[직접] 「한쪽은 4분남음, 한쪽은 04분 남음이야. 04분 남음으로 형식 통일해줘」(웹 docs/decisions.md:733)",
    "[직접] 「… 버튼 텍스트가 너무 길어. 관리자 화면보기랑 아이콘정도면 돼. 괄호와 포함된 텍스트는 모드 지워버려.」(웹 docs/decisions.md:732)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DemoLogin",
@@ -4492,12 +4492,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "이름-값 dl · 카드 안 알림 · 처리 중 단추",
+  "generic": "이름-값 dl · 카드 안 알림 · 처리 중 버튼",
   "rulings": [
    "[직접] 「어드민 데모 라벨하고 웹 데모 라벨크기 차이가 너무 많이나. 어드민 쪽으로 맞춰줘. 색상은 웹쪽으로 맞추고.」(어드민 docs/decisions.md:918 · 웹 docs/decisions.md:731)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AdminStatusBadge",
@@ -4531,7 +4531,7 @@
   "generic": "StatusBadge(대응표만 도메인)",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "InviteCard",
@@ -4546,7 +4546,7 @@
    "/invite"
   ],
   "heroui": "Card · Alert · Button(TextInput)",
-  "sizes": "384 · p-6 · 제목 18/600 · 단추 36 · 알림 모서리 10",
+  "sizes": "384 · p-6 · 제목 18/600 · 버튼 36 · 알림 radius 10",
   "variants": "읽는 중 · 폼 · 끝남 · 닫힘 / noscript",
   "states": {
    "빈": "있음",
@@ -4559,12 +4559,12 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "주소 #token 읽고 지움 · 끝나면 제목 초점 · 첫 오류 칸 초점",
+  "behavior": "주소 #token 읽고 지움 · 끝나면 제목 포커스 · 첫 오류 칸 포커스",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "로그인 카드 꼴 틀 · 카드 안 알림 · 끝남 표시(아이콘 + 제목 + 글)",
+  "generic": "로그인 카드 꼴 템플릿 · 카드 안 알림 · 끝남 표시(아이콘 + 제목 + 글)",
   "rulings": [],
   "zero_use": false,
-  "notes": "로그인 카드와 칸 높이가 다름(여기 32 · 로그인 36) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "로그인 카드와 칸 높이가 다름(여기 32 · 로그인 36) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "useReauth",
@@ -4637,7 +4637,7 @@
    "[권고] 「모두 권고대로」 — 「환불 대기」 두 앱 warning · 「견적 요청」 · 「기한 만료」는 일부러 다름(백엔드 docs/W8-컴포넌트-교차점검.md:30 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "PaymentBadge",
@@ -4675,7 +4675,7 @@
    "[권고] 「모두 권고대로」 — 「환불 대기」 두 앱 warning · 「견적 요청」 · 「기한 만료」는 일부러 다름(백엔드 docs/W8-컴포넌트-교차점검.md:30 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "QuoteBadge",
@@ -4712,7 +4712,7 @@
    "[권고] 「모두 권고대로」 — 「환불 대기」 두 앱 warning · 「견적 요청」 · 「기한 만료」는 일부러 다름(백엔드 docs/W8-컴포넌트-교차점검.md:30 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "DueText",
@@ -4746,7 +4746,7 @@
   "generic": "아이콘 + 색 글(톤 3)",
   "rulings": [],
   "zero_use": false,
-  "notes": "배지가 아니라 글. 글 만들기는 lib/b2b dueOf · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "배지가 아니라 글. 글 만들기는 lib/b2b dueOf · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "BankField",
@@ -4780,10 +4780,10 @@
   "generic": "목록 + 직접 입력 두 칸 짝(값은 고르기 · 이름 쌍)",
   "rulings": [
    "[권고] 「모두 권고대로」 — 어드민도 목록 + 「기타(직접 입력)」(백엔드 docs/W8-컴포넌트-교차점검.md:18 · 백엔드 docs/decisions.md:400 결정 ⑭)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "안 쓰는 프롭: label · otherLabel · 헬퍼 bankDraftOf(:17 호출 1/1) · bankValueOf(:32 호출 3/3 — 자기 파일 1 포함) · bankErrors(:36 호출 2/2) · BANK_OTHER(:11 파일 안만) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "안 쓰는 프롭: label · otherLabel · 헬퍼 bankDraftOf(:17 호출 1/1) · bankValueOf(:32 호출 3/3 — 자기 파일 1 포함) · bankErrors(:36 호출 2/2) · BANK_OTHER(:11 파일 안만) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "RefundAccountText",
@@ -4816,7 +4816,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "MASKED_NOTE(refund-account.tsx:6) 파일 안만 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "MASKED_NOTE(refund-account.tsx:6) 파일 안만 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "TransferCheck",
@@ -4832,7 +4832,7 @@
    "/payments"
   ],
   "heroui": "없음",
-  "sizes": "모서리 8 · px-4 py-3 · 값 20/600",
+  "sizes": "radius 8 · px-4 py-3 · 값 20/600",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -4850,7 +4850,7 @@
   "generic": "강조 이름-값 상자(큰 값)",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "OrdersList",
@@ -4865,7 +4865,7 @@
    "/orders"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 · 거르기 3 · 정렬",
   "states": {
    "빈": "있음",
@@ -4880,14 +4880,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · OrderBadge · PaymentBadge · SortMenu · Toolbar · ToolbarSearch · Truncate · useListNav",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · OrderBadge · PaymentBadge · SortMenu · Toolbar · ToolbarSearch · Truncate · useListNav",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)",
    "[권고] 「권고대로」 — 결제 두 열(백엔드 docs/decisions.md:442) · 감사 링크는 셀 오른쪽 끝(백엔드 docs/decisions.md:438)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "QuotesList",
@@ -4902,7 +4902,7 @@
    "/quotes"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 · 거르기 · 정렬",
   "states": {
    "빈": "있음",
@@ -4917,14 +4917,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · QuoteBadge · SortMenu · Toolbar · ToolbarSearch · Truncate · useListNav",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · QuoteBadge · SortMenu · Toolbar · ToolbarSearch · Truncate · useListNav",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)",
    "[권고] 「모두 권고대로」 — 「환불 대기」 두 앱 warning · 「견적 요청」 · 「기한 만료」는 일부러 다름(백엔드 docs/W8-컴포넌트-교차점검.md:30 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "PaymentsList",
@@ -4939,8 +4939,8 @@
    "/payments"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
-  "variants": "검색 · 거르기 2 · 정렬 · 줄 처리 단추(pin)",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
+  "variants": "검색 · 거르기 2 · 정렬 · 줄 처리 버튼(pin)",
   "states": {
    "빈": "있음",
    "로딩": "있음",
@@ -4952,16 +4952,16 @@
    "긴 문자열": "있음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "입금 확인 뒤 다음 줄로 초점(최대 180프레임)",
+  "behavior": "입금 확인 뒤 다음 줄로 포커스(최대 180프레임)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · DueText · EmptyBlock · FilterChips · FilterPick · ListPagination · PaymentBadge · SortMenu · Toolbar · ToolbarSearch · Truncate · refocusAfterDialog · useListNav",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · DueText · EmptyBlock · FilterChips · FilterPick · ListPagination · PaymentBadge · SortMenu · Toolbar · ToolbarSearch · Truncate · refocusAfterDialog · useListNav",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「권고대로」 ⑨ — 어드민 폰 표는 금액 · 처리 단추 열 앞으로 · 고정(백엔드 docs/decisions.md:399)"
+   "[권고] 「권고대로」 ⑨ — 어드민 폰 표는 금액 · 처리 버튼 열 앞으로 · 고정(백엔드 docs/decisions.md:399)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SignupsList",
@@ -4976,7 +4976,7 @@
    "/signups"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 칸 고르기 · 입력마다 · 거르기 · 정렬",
   "states": {
    "빈": "있음",
@@ -4991,13 +4991,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · StatusBadge · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · StatusBadge · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AccountsList",
@@ -5012,7 +5012,7 @@
    "/accounts"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 칸 고르기 · 입력마다 · 거르기 · 정렬",
   "states": {
    "빈": "있음",
@@ -5027,13 +5027,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · StatusBadge · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · StatusBadge · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "PricesTable",
@@ -5048,7 +5048,7 @@
    "/accounts/[id]"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 칸 고르기 · 입력마다 · 보기 거르기 · 행 메뉴 · 쪽이 하나면 쪽 넘김 안 그림",
   "states": {
    "빈": "있음",
@@ -5063,13 +5063,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · RowMenu · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · RowMenu · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ProductsList",
@@ -5084,7 +5084,7 @@
    "/products"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 칸 고르기 · 입력마다 · 거르기 · 정렬",
   "states": {
    "빈": "있음",
@@ -5099,13 +5099,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · Toolbar · ToolbarSearch · Truncate · useInstantSearch · useListNav · useSearchField",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "InquiriesList",
@@ -5120,7 +5120,7 @@
    "/inquiries"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 · 거르기 · 정렬",
   "states": {
    "빈": "있음",
@@ -5135,13 +5135,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · StatusBadge · Toolbar · ToolbarSearch · Truncate · useListNav",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · StatusBadge · Toolbar · ToolbarSearch · Truncate · useListNav",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "NoticesList",
@@ -5156,7 +5156,7 @@
    "/notices"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색",
   "states": {
    "빈": "있음",
@@ -5171,13 +5171,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · ListPagination · Toolbar · ToolbarSearch · useListNav",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · ListPagination · Toolbar · ToolbarSearch · useListNav",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AdminsList",
@@ -5192,7 +5192,7 @@
    "/admins"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "검색 · 거르기 · 정렬",
   "states": {
    "빈": "있음",
@@ -5207,13 +5207,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: AdminStatusBadge · CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · Toolbar · ToolbarSearch · Truncate · useListNav",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: AdminStatusBadge · CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · SortMenu · Toolbar · ToolbarSearch · Truncate · useListNav",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AuditList",
@@ -5228,7 +5228,7 @@
    "/audit"
   ],
   "heroui": "없음",
-  "sizes": "카드 gap 16 안 세로 16 — 도구 줄 · 칩 · 표 · 쪽 넘김",
+  "sizes": "카드 gap 16 안 세로 16 — 툴바 · 칩 · 표 · 쪽 넘김",
   "variants": "거르기 3 · 내보내기 창",
   "states": {
    "빈": "있음",
@@ -5243,14 +5243,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "조건은 주소 쿼리",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "목록 판 구성(도구 줄 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 부품: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · Toolbar · Truncate · useListNav",
+  "generic": "목록 판 구성(툴바 + 칩 + 표 + 쪽 넘김 — 「인라인: 목록 판 구성」) · 빈 상태 세 갈래 · 직접 쓰는 공용 컴포넌트: CellLink · DataTable · EmptyBlock · FilterChips · FilterPick · ListPagination · Toolbar · Truncate · useListNav",
   "rulings": [
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)",
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)",
    "[권고] 「권고대로」 — 결제 두 열(백엔드 docs/decisions.md:442) · 감사 링크는 셀 오른쪽 끝(백엔드 docs/decisions.md:438)"
   ],
   "zero_use": false,
-  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "불러오기 실패 · 권한은 쪽(page.tsx)의 CardProblem · ForbiddenBody · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "BannersView",
@@ -5265,7 +5265,7 @@
    "/banners"
   ],
   "heroui": "없음",
-  "sizes": "쪽 머리 36 단추 + 카드 gap 16 + 표",
+  "sizes": "쪽 머리 36 버튼 + 카드 gap 16 + 표",
   "variants": "추가 · 수정 · 삭제 창 · 순서 ▲▼(행 메뉴)",
   "states": {
    "빈": "있음",
@@ -5278,12 +5278,12 @@
    "긴 문자열": "있음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 단추로 초점",
+  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 버튼으로 포커스",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "표 + 행 메뉴 + 창 CRUD 틀(네 판이 같은 짜임) · 직접 쓰는 공용 부품: DataTable · EmptyBlock · PageHead · RowMenu · StatusBadge · afterMenusClose · refocusAfterDialog · toast",
+  "generic": "표 + 행 메뉴 + 창 CRUD 템플릿(네 판이 같은 짜임) · 직접 쓰는 공용 컴포넌트: DataTable · EmptyBlock · PageHead · RowMenu · StatusBadge · afterMenusClose · refocusAfterDialog · toast",
   "rulings": [],
   "zero_use": false,
-  "notes": "쪽 넘김 없음 · 순서 옮기기 실패는 토스트 오류 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "쪽 넘김 없음 · 순서 옮기기 실패는 토스트 오류 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "CategoriesView",
@@ -5298,7 +5298,7 @@
    "/categories"
   ],
   "heroui": "없음",
-  "sizes": "쪽 머리 36 단추 + 카드 gap 16 + 표",
+  "sizes": "쪽 머리 36 버튼 + 카드 gap 16 + 표",
   "variants": "추가 · 수정 · 삭제 창 · 순서 ▲▼(행 메뉴)",
   "states": {
    "빈": "없음",
@@ -5311,12 +5311,12 @@
    "긴 문자열": "있음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 단추로 초점",
+  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 버튼으로 포커스",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "표 + 행 메뉴 + 창 CRUD 틀(네 판이 같은 짜임) · 직접 쓰는 공용 부품: DataTable · PageHead · RowMenu · afterMenusClose · refocusAfterDialog · toast",
+  "generic": "표 + 행 메뉴 + 창 CRUD 템플릿(네 판이 같은 짜임) · 직접 쓰는 공용 컴포넌트: DataTable · PageHead · RowMenu · afterMenusClose · refocusAfterDialog · toast",
   "rulings": [],
   "zero_use": false,
-  "notes": "쪽 넘김 없음 · 빈 상태 없음(empty 미지정) · 순서 옮기기 실패는 토스트 오류 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "쪽 넘김 없음 · 빈 상태 없음(empty 미지정) · 순서 옮기기 실패는 토스트 오류 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "FaqsView",
@@ -5331,7 +5331,7 @@
    "/faqs"
   ],
   "heroui": "없음",
-  "sizes": "쪽 머리 36 단추 + 카드 gap 16 + 표",
+  "sizes": "쪽 머리 36 버튼 + 카드 gap 16 + 표",
   "variants": "추가 · 수정 · 삭제 창 · 순서 ▲▼(행 메뉴)",
   "states": {
    "빈": "있음",
@@ -5344,12 +5344,12 @@
    "긴 문자열": "있음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 단추로 초점",
+  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 버튼으로 포커스",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "표 + 행 메뉴 + 창 CRUD 틀(네 판이 같은 짜임) · 직접 쓰는 공용 부품: DataTable · EmptyBlock · PageHead · RowMenu · afterMenusClose · refocusAfterDialog · toast",
+  "generic": "표 + 행 메뉴 + 창 CRUD 템플릿(네 판이 같은 짜임) · 직접 쓰는 공용 컴포넌트: DataTable · EmptyBlock · PageHead · RowMenu · afterMenusClose · refocusAfterDialog · toast",
   "rulings": [],
   "zero_use": false,
-  "notes": "쪽 넘김 없음 · 순서 옮기기 실패는 토스트 오류 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "쪽 넘김 없음 · 순서 옮기기 실패는 토스트 오류 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "GradesView",
@@ -5364,7 +5364,7 @@
    "/grades"
   ],
   "heroui": "없음",
-  "sizes": "쪽 머리 36 단추 + 카드 gap 16 + 표",
+  "sizes": "쪽 머리 36 버튼 + 카드 gap 16 + 표",
   "variants": "추가 · 수정 · 삭제 창",
   "states": {
    "빈": "없음",
@@ -5377,12 +5377,12 @@
    "긴 문자열": "있음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 단추로 초점",
+  "behavior": "행 메뉴로 연 창만 refocusAfterDialog · 순서 옮긴 뒤 메뉴 버튼으로 포커스",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "표 + 행 메뉴 + 창 CRUD 틀(네 판이 같은 짜임) · 직접 쓰는 공용 부품: DataTable · PageHead · RowMenu · afterMenusClose · refocusAfterDialog",
+  "generic": "표 + 행 메뉴 + 창 CRUD 템플릿(네 판이 같은 짜임) · 직접 쓰는 공용 컴포넌트: DataTable · PageHead · RowMenu · afterMenusClose · refocusAfterDialog",
   "rulings": [],
   "zero_use": false,
-  "notes": "쪽 넘김 없음 · 빈 상태 없음(empty 미지정) · 순서 옮기기 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "쪽 넘김 없음 · 빈 상태 없음(empty 미지정) · 순서 옮기기 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "OrderDetailView",
@@ -5398,7 +5398,7 @@
   ],
   "heroui": "없음",
   "sizes": "gap 24 · 두 열 1fr/320(1024 이상) · 카드 간격 16",
-  "variants": "행동 단추 묶음 · 메모 구역",
+  "variants": "액션 버튼 그룹 · 메모 구역",
   "states": {
    "빈": "있음",
    "로딩": "해당 없음",
@@ -5412,14 +5412,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "이름표 붙은 배지 짝 · 합계 dl · 시간 이력 목록 · 바깥 링크(글 + ExternalLink 14) · 직접 쓰는 공용 부품: AsidePanel · DataTable · DetailList · DetailSection · DueText · NavPending · OrderBadge · PageHead · PaymentBadge · RefundAccountText · SummaryCard · TextAreaInput · refocusAfterDialog · toast",
+  "generic": "라벨 붙은 배지 짝 · 합계 dl · 시간 이력 목록 · 바깥 링크(글 + ExternalLink 14) · 직접 쓰는 공용 컴포넌트: AsidePanel · DataTable · DetailList · DetailSection · DueText · NavPending · OrderBadge · PageHead · PaymentBadge · RefundAccountText · SummaryCard · TextAreaInput · refocusAfterDialog · toast",
   "rulings": [
    "[직접] 「disabled로 되어있다가, 정보 수정 버튼을 누르면 각 필드가 수정 가능하도록 … 텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록. 어드민도 … 상품 재고 상세페이지 같은 느낌」(백엔드 docs/decisions.md:429)",
-   "[권고] 「권고대로」 — 카드 「환불 완료」 단추 빨강(어드민 docs/decisions.md:732)",
+   "[권고] 「권고대로」 — 카드 「환불 완료」 버튼 빨강(어드민 docs/decisions.md:732)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "QuoteDetailView",
@@ -5449,13 +5449,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "경고 상자 · 품목 줄 입력 격자 · 합계 dl · 본문 글(줄바꿈 유지) · 직접 쓰는 공용 부품: AmountInput · AsidePanel · DateInput · DetailList · Ko · NavPending · OrderBadge · PageHead · QuoteBadge · SummaryCard · TextAreaInput · useLeaveGuard",
+  "generic": "경고 상자 · 품목 줄 입력 그리드 · 합계 dl · 본문 글(줄바꿈 유지) · 직접 쓰는 공용 컴포넌트: AmountInput · AsidePanel · DateInput · DetailList · Ko · NavPending · OrderBadge · PageHead · QuoteBadge · SummaryCard · TextAreaInput · useLeaveGuard",
   "rulings": [
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」(백엔드 docs/W8-6차-결과-고침.md:4 · 백엔드 docs/W8-6차-결과-고침.md:40 · 어드민 docs/decisions.md:888)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "합계 dl이 주문 상세와 같은 클래스 사본(2곳) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "합계 dl이 주문 상세와 같은 클래스 사본(2곳) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AccountDetailView",
@@ -5485,13 +5485,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "파일 줄(아이콘 + 이름 + 단추 일렬) · 머리 행동 있는 카드 · 최근 목록 · 직접 쓰는 공용 부품: AsidePanel · CardProblem · ConfirmDanger · DetailList · NavPending · NewTabLink · PageHead · SelectInput · StatusBadge · SummaryCard · TextInput · afterMenusClose · refocusAfterDialog · toast",
+  "generic": "파일 줄(아이콘 + 이름 + 버튼 일렬) · 머리 액션 있는 카드 · 최근 목록 · 직접 쓰는 공용 컴포넌트: AsidePanel · CardProblem · ConfirmDanger · DetailList · NavPending · NewTabLink · PageHead · SelectInput · StatusBadge · SummaryCard · TextInput · afterMenusClose · refocusAfterDialog · toast",
   "rulings": [
-   "[메모] 7차 #8 사업자등록증 줄 — 첫 줄 파일 이름 · 다음 줄 단추(백엔드 docs/W8-7차-결과-고침.md:19 · 원문 확인 못 함)",
+   "[메모] 7차 #8 사업자등록증 줄 — 첫 줄 파일 이름 · 다음 줄 버튼(백엔드 docs/W8-7차-결과-고침.md:19 · 원문 확인 못 함)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "등급 알약은 Chip이 아니라 손으로 쓴 span(account-detail.tsx:246) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "등급 필은 Chip이 아니라 손으로 쓴 span(account-detail.tsx:246) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ProductDetailView",
@@ -5521,14 +5521,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 두 열 격자 · 직접 쓰는 공용 부품: AmountInput · AsidePanel · ChecksInput · DetailList · DetailSection · Ko · PageHead · SelectInput · SummaryCard · TextAreaInput · TextInput · toast",
+  "generic": "폼 두 열 그리드 · 직접 쓰는 공용 컴포넌트: AmountInput · AsidePanel · ChecksInput · DetailList · DetailSection · Ko · PageHead · SelectInput · SummaryCard · TextAreaInput · TextInput · toast",
   "rulings": [
    "[직접] 「disabled로 되어있다가, 정보 수정 버튼을 누르면 각 필드가 수정 가능하도록 … 텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록. 어드민도 … 상품 재고 상세페이지 같은 느낌」(백엔드 docs/decisions.md:429)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)",
    "[직접] 「… 동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아. …」(웹 docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SignupDetailView",
@@ -5558,12 +5558,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "파일 줄 · 상태 Alert · 직접 쓰는 공용 부품: AsidePanel · ButtonLink · ConfirmDanger · DetailList · NewTabLink · PageHead · SelectInput · StatusBadge · SummaryCard · TextAreaInput · TextInput · toast",
+  "generic": "파일 줄 · 상태 Alert · 직접 쓰는 공용 컴포넌트: AsidePanel · ButtonLink · ConfirmDanger · DetailList · NewTabLink · PageHead · SelectInput · StatusBadge · SummaryCard · TextAreaInput · TextInput · toast",
   "rulings": [
-   "[메모] 7차 #8 사업자등록증 줄 — 첫 줄 파일 이름 · 다음 줄 단추(백엔드 docs/W8-7차-결과-고침.md:19 · 원문 확인 못 함)"
+   "[메모] 7차 #8 사업자등록증 줄 — 첫 줄 파일 이름 · 다음 줄 버튼(백엔드 docs/W8-7차-결과-고침.md:19 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "InquiryDetailView",
@@ -5593,12 +5593,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "본문 글(줄바꿈 유지) · 제자리 고치기 · 직접 쓰는 공용 부품: AsidePanel · DetailSection · NavPending · PageHead · StatusBadge · SummaryCard · TextAreaInput · toast",
+  "generic": "본문 글(줄바꿈 유지) · 제자리 고치기 · 직접 쓰는 공용 컴포넌트: AsidePanel · DetailSection · NavPending · PageHead · StatusBadge · SummaryCard · TextAreaInput · toast",
   "rulings": [
    "[직접] 「disabled로 되어있다가, 정보 수정 버튼을 누르면 각 필드가 수정 가능하도록 … 텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록. 어드민도 … 상품 재고 상세페이지 같은 느낌」(백엔드 docs/decisions.md:429)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AdminDetailView",
@@ -5628,12 +5628,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "역할 드롭다운 단추(손으로 쓴 트리거) · 직접 쓰는 공용 부품: ActivityCard · AdminStatusBadge · AsidePanel · ConfirmDanger · DetailList · NavPending · PageHead · afterMenusClose · toast",
+  "generic": "역할 드롭다운 버튼(손으로 쓴 트리거) · 직접 쓰는 공용 컴포넌트: ActivityCard · AdminStatusBadge · AsidePanel · ConfirmDanger · DetailList · NavPending · PageHead · afterMenusClose · toast",
   "rulings": [
-   "[직접] 「진행해」 — 상세 옆칸의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
+   "[직접] 「진행해」 — 상세 사이드 영역의 항목 아바타 뺌 · 날짜 표기 하나(어드민 보일러플레이트 docs/decisions.md:19)"
   ],
   "zero_use": false,
-  "notes": "드롭다운 트리거가 toolbar CONTROL과 다른 손 클래스(36 · --border) · 점선 안내 상자 모서리 10 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "드롭다운 트리거가 toolbar CONTROL과 다른 손 클래스(36 · --border) · 점선 안내 상자 radius 10 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ConfigView",
@@ -5663,13 +5663,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "구역 카드 2열 · 바뀌는 것 목록 · 직접 쓰는 공용 부품: AmountInput · BankField · ConfirmDanger · DetailList · DetailSection · Ko · PageHead · TextInput · toast",
+  "generic": "구역 카드 2열 · 바뀌는 것 목록 · 직접 쓰는 공용 컴포넌트: AmountInput · BankField · ConfirmDanger · DetailList · DetailSection · Ko · PageHead · TextInput · toast",
   "rulings": [
    "[직접] 「disabled로 되어있다가, 정보 수정 버튼을 누르면 각 필드가 수정 가능하도록 … 텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록. 어드민도 … 상품 재고 상세페이지 같은 느낌」(백엔드 docs/decisions.md:429)",
    "[권고] 「모두 권고대로」 — 어드민도 목록 + 「기타(직접 입력)」(백엔드 docs/W8-컴포넌트-교차점검.md:18 · 백엔드 docs/decisions.md:400 결정 ⑭)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "MeView",
@@ -5699,13 +5699,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "안내 점 목록 카드 · 직접 쓰는 공용 부품: DetailList · DetailSection · PageHead · TextInput · toast",
+  "generic": "안내 점 목록 카드 · 직접 쓰는 공용 컴포넌트: DetailList · DetailSection · PageHead · TextInput · toast",
   "rulings": [
    "[메모] 6차 #9 내 계정 비밀번호 — 처음엔 접힘(백엔드 docs/W8-6차-결과-고침.md:17 · 어드민 docs/decisions.md:874)",
    "[직접] 「disabled로 되어있다가, 정보 수정 버튼을 누르면 각 필드가 수정 가능하도록 … 텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록. 어드민도 … 상품 재고 상세페이지 같은 느낌」(백엔드 docs/decisions.md:429)"
   ],
   "zero_use": false,
-  "notes": "보내기 실패는 구역 알림 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "보내기 실패는 구역 알림 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "StatsView",
@@ -5735,13 +5735,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "단위 고르기 줄(32 링크 — 손으로 쓴 segment) · 요약 숫자 네 칸(dl · 값 20/700) · 차트 두 판 · 직접 쓰는 공용 부품: CellLink · ChartFrame · DataTable · DateInput · DownloadLink · EmptyBlock · FilterPick · Ko · NavPending · Panel · SvgBars · Toolbar · ToolbarSearch · useListNav",
+  "generic": "단위 고르기 줄(32 링크 — 손으로 쓴 segment) · 요약 숫자 네 칸(dl · 값 20/700) · 차트 두 판 · 직접 쓰는 공용 컴포넌트: CellLink · ChartFrame · DataTable · DateInput · DownloadLink · EmptyBlock · FilterPick · Ko · NavPending · Panel · SvgBars · Toolbar · ToolbarSearch · useListNav",
   "rulings": [
    "[직접] 「이정도 차트 디자인이면 라이브러리 없이 진행해도 되겠다」(어드민 보일러플레이트 docs/decisions.md:16)",
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
-  "notes": "단위 고르기는 Tabs · ToggleButton이 아니라 링크 + 손 클래스(stats-view.tsx:164) · 표에 쪽 넘김 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "단위 고르기는 Tabs · ToggleButton이 아니라 링크 + 손 클래스(stats-view.tsx:164) · 표에 쪽 넘김 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ExcelView",
@@ -5771,13 +5771,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "탭 · 파일 고르기 · 미리 보기 · 막는 이유 상자(CsvImport와 같은 짜임을 손으로 다시 씀) · 직접 쓰는 공용 부품: ConfirmDanger · DataTable · DownloadLink · PageHead · StatusBadge · toast",
+  "generic": "탭 · 파일 고르기 · 미리 보기 · 막는 이유 상자(CsvImport와 같은 짜임을 손으로 다시 씀) · 직접 쓰는 공용 컴포넌트: ConfirmDanger · DataTable · DownloadLink · PageHead · StatusBadge · toast",
   "rulings": [
    "[메모] 6차 #32 「CSV 파일 선택」 → 「CSV 파일 업로드」(백엔드 docs/W8-6차-결과-고침.md:36 · 어드민 docs/decisions.md:879)",
    "[메모] 6차 #25 · 7차 #11 서버 거절은 창 안 알림 · 다운로드 시작 토스트(백엔드 docs/W8-6차-결과-고침.md:30 · 백엔드 docs/W8-7차-결과-고침.md:22 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "상품 탭은 CsvImport를 안 쓰고 같은 화면을 따로 짬 · Tabs 표시를 붙은 뒤에만 그림(SharedElement 실측) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "상품 탭은 CsvImport를 안 쓰고 같은 화면을 따로 짬 · Tabs 표시를 붙은 뒤에만 그림(SharedElement 실측) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ProductForm",
@@ -5807,14 +5807,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 틀(머리 취소/저장 + 오류 요약 + 두 열) · 직접 쓰는 공용 부품: AmountInput · BusyMark · ChecksInput · ErrorSummary · Ko · PageHead · SelectInput · TextAreaInput · TextInput · toast · useLeaveGuard",
+  "generic": "폼 템플릿(머리 취소/저장 + 오류 요약 + 두 열) · 직접 쓰는 공용 컴포넌트: AmountInput · BusyMark · ChecksInput · ErrorSummary · Ko · PageHead · SelectInput · TextAreaInput · TextInput · toast · useLeaveGuard",
   "rulings": [
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」(백엔드 docs/W8-6차-결과-고침.md:4 · 백엔드 docs/W8-6차-결과-고침.md:40 · 어드민 docs/decisions.md:888)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
-   "[메모] 손 시험 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)",
+   "[메모] 손 테스트 — 「모든 입력 화면 필수 칸에 빨간 *」 + 「권고대로 진행해. …」(백엔드 docs/decisions.md:383 — 문장은 요약)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "NoticeForm",
@@ -5845,13 +5845,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 틀 · 직접 쓰는 공용 부품: BusyMark · ChecksInput · ConfirmDanger · ErrorSummary · PageHead · TextAreaInput · TextInput · toast · useLeaveGuard",
+  "generic": "폼 템플릿 · 직접 쓰는 공용 컴포넌트: BusyMark · ChecksInput · ConfirmDanger · ErrorSummary · PageHead · TextAreaInput · TextInput · toast · useLeaveGuard",
   "rulings": [
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」(백엔드 docs/W8-6차-결과-고침.md:4 · 백엔드 docs/W8-6차-결과-고침.md:40 · 어드민 docs/decisions.md:888)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "InviteForm",
@@ -5881,17 +5881,17 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 틀 · 직접 쓰는 공용 부품: BusyMark · ErrorSummary · PageHead · SelectInput · TextInput · toast · useLeaveGuard",
+  "generic": "폼 템플릿 · 직접 쓰는 공용 컴포넌트: BusyMark · ErrorSummary · PageHead · SelectInput · TextInput · toast · useLeaveGuard",
   "rulings": [
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」(백엔드 docs/W8-6차-결과-고침.md:4 · 백엔드 docs/W8-6차-결과-고침.md:40 · 어드민 docs/decisions.md:888)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "OrderActionDialog",
-  "ko": "주문 행동 창",
+  "ko": "주문 액션 창",
   "group": "창과 시트",
   "files": [
    "app/(admin)/orders/_components/order-actions.tsx:112"
@@ -5903,7 +5903,7 @@
   ],
   "heroui": "없음",
   "sizes": "확인 창(400)",
-  "variants": "행동 12",
+  "variants": "액션 12",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -5917,14 +5917,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 창(칸 + 거절 문단 + 지금 상태 줄) · 직접 쓰는 공용 부품: BankField · ConfirmDanger · DueText · RefundAccountText · SelectInput · TextAreaInput · TextInput · TransferCheck · toast",
+  "generic": "폼 창(칸 + 거절 문단 + 지금 상태 줄) · 직접 쓰는 공용 컴포넌트: BankField · ConfirmDanger · DueText · RefundAccountText · SelectInput · TextAreaInput · TextInput · TransferCheck · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
-   "[권고] 「권고대로」 — 카드 「환불 완료」 단추 빨강(어드민 docs/decisions.md:732)",
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「권고대로」 — 카드 「환불 완료」 버튼 빨강(어드민 docs/decisions.md:732)",
    "[권고] 「모두 권고대로」 — 어드민도 목록 + 「기타(직접 입력)」(백엔드 docs/W8-컴포넌트-교차점검.md:18 · 백엔드 docs/decisions.md:400 결정 ⑭)"
   ],
   "zero_use": false,
-  "notes": "성공은 토스트 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "성공은 토스트 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Refusal",
@@ -5957,7 +5957,7 @@
   "generic": "거절 문단(제목 굵게 — 이유)",
   "rulings": [],
   "zero_use": false,
-  "notes": "같은 이름 부품이 accounts/suspend-dialogs.tsx:25에도 있음(내용 다름) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "같은 이름 컴포넌트가 accounts/suspend-dialogs.tsx:25에도 있음(내용 다름) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Refusal",
@@ -5987,10 +5987,10 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "거절 문단 + 다시 불러오기 단추",
+  "generic": "거절 문단 + 다시 불러오기 버튼",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "SuspendDialog",
@@ -6020,12 +6020,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "사유 폼 창 · 점 목록 · 직접 쓰는 공용 부품: ConfirmDanger · TextAreaInput · toast",
+  "generic": "사유 폼 창 · 점 목록 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · TextAreaInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ResumeDialog",
@@ -6055,12 +6055,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "거절 문단 · 직접 쓰는 공용 부품: ConfirmDanger · toast",
+  "generic": "거절 문단 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "BizCertDialog",
@@ -6090,12 +6090,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "숨은 파일 input + 단추 + 파일 이름 · 직접 쓰는 공용 부품: ConfirmDanger · TextAreaInput · toast",
+  "generic": "숨은 파일 input + 버튼 + 파일 이름 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · TextAreaInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "파일 칸을 손으로 짬(CsvImport · 사진과 셋 다 다름) · 단추 높이는 HeroUI md(40/36 — BTN_H 없음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "파일 칸을 손으로 짬(CsvImport · 사진과 셋 다 다름) · 버튼 높이는 HeroUI md(40/36 — BTN_H 없음) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "CompanyDialog",
@@ -6125,12 +6125,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 넷 + 사유 + 바뀌는 것 목록 · 직접 쓰는 공용 부품: ConfirmDanger · TextAreaInput · TextInput · toast",
+  "generic": "칸 넷 + 사유 + 바뀌는 것 목록 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · TextAreaInput · TextInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "PricingRefusal",
@@ -6163,7 +6163,7 @@
   "generic": "거절 문단 + 다시 불러오기",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ImpactNote",
@@ -6196,7 +6196,7 @@
   "generic": "상태 한 줄(role=status)",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "ProductPriceDialog",
@@ -6226,12 +6226,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "금액 폼 창 · 전 → 뒤 글 · 직접 쓰는 공용 부품: AmountInput · ConfirmDanger · Ko · toast",
+  "generic": "금액 폼 창 · 전 → 뒤 글 · 직접 쓰는 공용 컴포넌트: AmountInput · ConfirmDanger · Ko · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "OfferDialog",
@@ -6261,12 +6261,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "라디오 + 체크 폼 창 · 직접 쓰는 공용 부품: ChecksInput · ChoiceInput · ConfirmDanger · toast",
+  "generic": "라디오 + 체크 폼 창 · 직접 쓰는 공용 컴포넌트: ChecksInput · ChoiceInput · ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "quotes의 OfferDialog와 이름만 같음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "quotes의 OfferDialog와 이름만 같음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "OfferDialog",
@@ -6296,13 +6296,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "창 안 이름-값 dl · 경고 상자(줄 목록) · 직접 쓰는 공용 부품: ConfirmDanger · toast",
+  "generic": "창 안 이름-값 dl · 경고 상자(리스트) · 직접 쓰는 공용 컴포넌트: ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "RejectDialog",
@@ -6332,12 +6332,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "사유 폼 창 · 직접 쓰는 공용 부품: ConfirmDanger · TextAreaInput · toast",
+  "generic": "사유 폼 창 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · TextAreaInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "ConfirmTransferDialog",
@@ -6367,13 +6367,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "대조 상자 · 창 안 이름-값 dl · 경고 줄 · 직접 쓰는 공용 부품: ConfirmDanger · DueText · TransferCheck · toast",
+  "generic": "대조 상자 · 창 안 이름-값 dl · 경고 줄 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · DueText · TransferCheck · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "PriceDialog",
@@ -6403,12 +6403,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "금액 폼 창 · 직접 쓰는 공용 부품: AmountInput · ConfirmDanger · Ko · toast",
+  "generic": "금액 폼 창 · 직접 쓰는 공용 컴포넌트: AmountInput · ConfirmDanger · Ko · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "SaleDialog",
@@ -6438,12 +6438,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "거절 문단 · 직접 쓰는 공용 부품: ConfirmDanger · toast",
+  "generic": "거절 문단 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "BannerDialog",
@@ -6473,13 +6473,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 부품: ChecksInput · ConfirmDanger · TextInput · toast",
+  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 컴포넌트: ChecksInput · ConfirmDanger · TextInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "CategoryDialog",
@@ -6509,13 +6509,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 부품: ConfirmDanger · SelectInput · TextInput · toast",
+  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · SelectInput · TextInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "FaqDialog",
@@ -6545,13 +6545,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 부품: ConfirmDanger · TextAreaInput · TextInput · toast",
+  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · TextAreaInput · TextInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "GradeDialog",
@@ -6581,13 +6581,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 부품: ChecksInput · ConfirmDanger · TextInput · toast",
+  "generic": "칸 묶음 폼 창 · 직접 쓰는 공용 컴포넌트: ChecksInput · ConfirmDanger · TextInput · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
-   "[권고] 「모두 권고대로」 — 폰 폭 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 폰 너비 16px · 오류 14px · 필수 *(백엔드 docs/W8-컴포넌트-교차점검.md:15 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "DeleteDialog",
@@ -6617,12 +6617,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 부품: ConfirmDanger · toast",
+  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 컴포넌트: ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "DeleteDialog",
@@ -6652,12 +6652,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 부품: ConfirmDanger · toast",
+  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 컴포넌트: ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "DeleteDialog",
@@ -6687,12 +6687,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 부품: ConfirmDanger · toast",
+  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 컴포넌트: ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "DeleteDialog",
@@ -6722,12 +6722,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 부품: ConfirmDanger · toast",
+  "generic": "삭제 확인 창(같은 짜임 4벌) · 직접 쓰는 공용 컴포넌트: ConfirmDanger · toast",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "OrderExportDialog",
@@ -6758,13 +6758,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "비밀번호 재확인 + 중단 창 · 직접 쓰는 공용 부품: ConfirmDanger · TextInput · toast · useReauth",
+  "generic": "비밀번호 재확인 + 중단 창 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · TextInput · toast · useReauth",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
    "[메모] 6차 #25 · 7차 #11 서버 거절은 창 안 알림 · 다운로드 시작 토스트(백엔드 docs/W8-6차-결과-고침.md:30 · 백엔드 docs/W8-7차-결과-고침.md:22 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "감사 창과 거의 같은 사본(중단만 다름) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "감사 창과 거의 같은 사본(중단만 다름) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "AuditExportDialog",
@@ -6794,13 +6794,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "닫힐 때 거절을 봤으면 router.refresh(일부)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "비밀번호 재확인 창 · 직접 쓰는 공용 부품: ConfirmDanger · TextInput · toast · useReauth",
+  "generic": "비밀번호 재확인 창 · 직접 쓰는 공용 컴포넌트: ConfirmDanger · TextInput · toast · useReauth",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 초점 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
+   "[권고] 「모두 권고대로」 — 어드민 ConfirmDanger 바탕 · × · 포커스 되돌림(백엔드 docs/W8-컴포넌트-교차점검.md:13 · 백엔드 docs/decisions.md:449 「웹 확인 창 바깥 누르기로 닫히지 않음 그대로」)",
    "[메모] 6차 #25 · 7차 #11 서버 거절은 창 안 알림 · 다운로드 시작 토스트(백엔드 docs/W8-6차-결과-고침.md:30 · 백엔드 docs/W8-7차-결과-고침.md:22 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "주문 창과 거의 같은 사본 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "주문 창과 거의 같은 사본 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "useImpact",
@@ -6833,7 +6833,7 @@
   "generic": "지연 200ms 조회 + 늦은 답 버리기",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: 함수 호출 수(AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "TargetOnly",
@@ -6848,7 +6848,7 @@
    "/audit"
   ],
   "heroui": "없음",
-  "sizes": "12 · 밑줄 · 초점 고리 2px",
+  "sizes": "12 · 밑줄 · 포커스 링 2px",
   "variants": "걸린 대상이면 안 그림",
   "states": {
    "빈": "해당 없음",
@@ -6863,16 +6863,16 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 안 작은 거르기 링크 · 직접 쓰는 공용 부품: useListNav",
+  "generic": "칸 안 작은 거르기 링크 · 직접 쓰는 공용 컴포넌트: useListNav",
   "rulings": [
    "[권고] 「권고대로」 — 결제 두 열(백엔드 docs/decisions.md:442) · 감사 링크는 셀 오른쪽 끝(백엔드 docs/decisions.md:438)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Errors",
-  "ko": "오류 줄 목록",
+  "ko": "오류 리스트",
   "group": "알림",
   "files": [
    "app/(admin)/excel/_components/order-import.tsx:24"
@@ -6901,7 +6901,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "같은 ul이 excel-view.tsx:74 · price-import.tsx:80에 손으로 또 있음(「인라인: 오류 줄 목록」) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "같은 ul이 excel-view.tsx:74 · price-import.tsx:80에 손으로 또 있음(「인라인: 오류 리스트」) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Example",
@@ -6916,7 +6916,7 @@
    "/excel"
   ],
   "heroui": "없음",
-  "sizes": "12 · 칸 px-2 py-1.5 · 모서리 8",
+  "sizes": "12 · 칸 px-2 py-1.5 · radius 8",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -6934,7 +6934,7 @@
   "generic": "맨 table(가로 스크롤)",
   "rulings": [],
   "zero_use": false,
-  "notes": "DataTable을 안 쓰는 유일한 표 · caption · th scope · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "DataTable을 안 쓰는 유일한 표 · caption · th scope · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "OrderImport",
@@ -6964,12 +6964,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "직접 쓰는 공용 부품: CsvImport · DataTable · DownloadLink · StatusBadge",
+  "generic": "직접 쓰는 공용 컴포넌트: CsvImport · DataTable · DownloadLink · StatusBadge",
   "rulings": [
    "[메모] 6차 #32 「CSV 파일 선택」 → 「CSV 파일 업로드」(백엔드 docs/W8-6차-결과-고침.md:36 · 어드민 docs/decisions.md:879)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "PriceImport",
@@ -6984,7 +6984,7 @@
    "/excel"
   ],
   "heroui": "없음",
-  "sizes": "CsvImport · 거래처 칸 폭 240",
+  "sizes": "CsvImport · 거래처 칸 너비 240",
   "variants": "없음",
   "states": {
    "빈": "있음",
@@ -6999,13 +6999,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "두 줄 칸 · 직접 쓰는 공용 부품: CsvImport · DataTable · DownloadLink · SearchSelectInput · StatusBadge",
+  "generic": "두 줄 칸 · 직접 쓰는 공용 컴포넌트: CsvImport · DataTable · DownloadLink · SearchSelectInput · StatusBadge",
   "rulings": [
    "[직접] 「양식 거래처도 검색기능 있어야하지 않을까?」(백엔드 docs/decisions.md:423) · [메모] 6차 #31 누르면 빈 칸 + 지우기(백엔드 docs/W8-6차-결과-고침.md:35 · 어드민 docs/decisions.md:885)",
    "[메모] 6차 #32 「CSV 파일 선택」 → 「CSV 파일 업로드」(백엔드 docs/W8-6차-결과-고침.md:36 · 어드민 docs/decisions.md:879)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Mark",
@@ -7038,12 +7038,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "OrderExportButton",
-  "ko": "주문 내보내기 단추",
-  "group": "단추",
+  "ko": "주문 내보내기 버튼",
+  "group": "버튼",
   "files": [
    "app/(admin)/orders/_components/export-button.tsx:14"
   ],
@@ -7068,10 +7068,10 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "단추 + 창 열기",
+  "generic": "버튼 + 창 열기",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Sales",
@@ -7107,7 +7107,7 @@
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "큰 숫자 30/38이 StatTiles와 같은 값(사본 2) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "큰 숫자 30/38이 StatTiles와 같은 값(사본 2) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "AudienceField",
@@ -7123,7 +7123,7 @@
    "/products/new"
   ],
   "heroui": "없음",
-  "sizes": "안 상자 모서리 8 · p-3",
+  "sizes": "안 상자 radius 8 · p-3",
   "variants": "전체 · 고른 거래처만",
   "states": {
    "빈": "있음",
@@ -7138,10 +7138,10 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "라디오 + 찾기 + 체크 목록(여럿 고르기) · 직접 쓰는 공용 부품: ChecksInput · ChoiceInput · TextInput",
+  "generic": "라디오 + 찾기 + 체크 목록(여럿 고르기) · 직접 쓰는 공용 컴포넌트: ChecksInput · ChoiceInput · TextInput",
   "rulings": [],
   "zero_use": false,
-  "notes": "거래처 수가 많으면 다 그림(접기 · 쪽 넘김 없음) · 오류 12px(form-fields는 14) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "거래처 수가 많으면 다 그림(접기 · 쪽 넘김 없음) · 오류 12px(form-fields는 14) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "StockChip",
@@ -7157,7 +7157,7 @@
    "/products/[id]"
   ],
   "heroui": "Chip soft sm",
-  "sizes": "Chip sm · 알약 · 12/600",
+  "sizes": "Chip sm · 필 · 12/600",
   "variants": "재고 수준",
   "states": {
    "빈": "해당 없음",
@@ -7172,13 +7172,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "알약 칩(아이콘 없음)",
+  "generic": "필 칩(아이콘 없음)",
   "rulings": [
    "[권고] 「모두 권고대로」 — 아이콘 + 글 배지 · 대응표 한 곳(백엔드 docs/W8-컴포넌트-교차점검.md:16 · 백엔드 docs/decisions.md:449)",
    "[직접] 「절반짜리 해상도에서 결재대기, 취소요청같은 아이콘이 두줄로 줄바꿈돼서 뚱뚱해. 확인해봐.」(웹 docs/decisions.md:327 · 333)"
   ],
   "zero_use": false,
-  "notes": "StatusBadge를 거치지 않음 · 아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "StatusBadge를 거치지 않음 · 아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "SaleChip",
@@ -7194,7 +7194,7 @@
    "/products/[id]"
   ],
   "heroui": "Chip soft sm",
-  "sizes": "Chip sm · 알약 · 12/600",
+  "sizes": "Chip sm · 필 · 12/600",
   "variants": "판매 중 · 중지",
   "states": {
    "빈": "해당 없음",
@@ -7209,13 +7209,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "알약 칩(아이콘 없음)",
+  "generic": "필 칩(아이콘 없음)",
   "rulings": [
    "[권고] 「모두 권고대로」 — 아이콘 + 글 배지 · 대응표 한 곳(백엔드 docs/W8-컴포넌트-교차점검.md:16 · 백엔드 docs/decisions.md:449)",
    "[직접] 「절반짜리 해상도에서 결재대기, 취소요청같은 아이콘이 두줄로 줄바꿈돼서 뚱뚱해. 확인해봐.」(웹 docs/decisions.md:327 · 333)"
   ],
   "zero_use": false,
-  "notes": "StatusBadge를 거치지 않음 · 아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "StatusBadge를 거치지 않음 · 아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "FlagChips",
@@ -7231,7 +7231,7 @@
    "/products/[id]"
   ],
   "heroui": "Chip soft sm",
-  "sizes": "Chip sm · 알약 · 12/600",
+  "sizes": "Chip sm · 필 · 12/600",
   "variants": "새 상품 · 추천 · 반품 불가",
   "states": {
    "빈": "있음",
@@ -7246,13 +7246,13 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "알약 칩(아이콘 없음)",
+  "generic": "필 칩(아이콘 없음)",
   "rulings": [
    "[권고] 「모두 권고대로」 — 아이콘 + 글 배지 · 대응표 한 곳(백엔드 docs/W8-컴포넌트-교차점검.md:16 · 백엔드 docs/decisions.md:449)",
    "[직접] 「절반짜리 해상도에서 결재대기, 취소요청같은 아이콘이 두줄로 줄바꿈돼서 뚱뚱해. 확인해봐.」(웹 docs/decisions.md:327 · 333)"
   ],
   "zero_use": false,
-  "notes": "StatusBadge를 거치지 않음 · 아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "StatusBadge를 거치지 않음 · 아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "ProductPhotos",
@@ -7267,7 +7267,7 @@
    "/products/[id]"
   ],
   "heroui": "없음",
-  "sizes": "단추 sm · 순서 단추 32 13px · 상태 줄 최소 20",
+  "sizes": "버튼 sm · 순서 버튼 32 13px · 상태 줄 최소 20",
   "variants": "올리기 · 바꾸기 · 순서 · 대표 · 빼기 · 다시",
   "states": {
    "빈": "있음",
@@ -7280,15 +7280,15 @@
    "긴 문자열": "있음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "옮긴 뒤 초점 따라감 · role=status · beforeunload · 온라인 뒤 다시 받기",
+  "behavior": "옮긴 뒤 포커스 따라감 · role=status · beforeunload · 온라인 뒤 다시 받기",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "사진 목록 줄 · 순서 단추(키보드) · 올리는 중 줄 · 빈 점선 상자 · 구역 알림 + 다시 불러오기 · 직접 쓰는 공용 부품: BusyMark · ConfirmDanger · refocusAfterDialog",
+  "generic": "사진 목록 줄 · 순서 버튼(키보드) · 업로드 중 줄 · 빈 점선 상자 · 구역 알림 + 다시 불러오기 · 직접 쓰는 공용 컴포넌트: BusyMark · ConfirmDanger · refocusAfterDialog",
   "rulings": [
    "[직접] 「… 2. 대표 이미지가 가장 첫번째 올 이유는 없을거 같아. …」(백엔드 docs/decisions.md:199 · 백엔드 docs/decisions.md:201)",
    "[직접] 「회사 연락처 저장했어요 메시지 … 굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」(백엔드 docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "끌어 놓기 없음 · 많음 = 5장 상한 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "끌어 놓기 없음 · 많음 = 5장 상한 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "PhotoRow",
@@ -7303,7 +7303,7 @@
    "/products/[id]"
   ],
   "heroui": "없음",
-  "sizes": "64 칸 모서리 8 · 번호 14/500",
+  "sizes": "64 칸 radius 8 · 번호 14/500",
   "variants": "깨진 그림 자리표시",
   "states": {
    "빈": "해당 없음",
@@ -7318,14 +7318,14 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "섬네일 + 이름 + 행동 줄",
+  "generic": "섬네일 + 이름 + 액션 바",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "PendingRow",
-  "ko": "올리는 중 줄",
+  "ko": "업로드 중 줄",
   "group": "사진",
   "files": [
    "app/(admin)/products/_components/product-photos.tsx:779"
@@ -7337,7 +7337,7 @@
   ],
   "heroui": "없음",
   "sizes": "64 점선 칸 · 회전 24",
-  "variants": "올리는 중 · 실패",
+  "variants": "업로드 중 · 실패",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -7354,12 +7354,12 @@
   "generic": "올리는 파일 줄(진행 · 실패 · 다시 · 닫기)",
   "rulings": [],
   "zero_use": false,
-  "notes": "진행 표시가 Spinner가 아니라 LoaderCircle 회전 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "진행 표시가 Spinner가 아니라 LoaderCircle 회전 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "MoveButton",
-  "ko": "순서 단추",
-  "group": "단추",
+  "ko": "순서 버튼",
+  "group": "버튼",
   "files": [
    "app/(admin)/products/_components/product-photos.tsx:844"
   ],
@@ -7384,15 +7384,15 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "순서 옮기기 단추(키보드로 됨)",
+  "generic": "순서 옮기기 버튼(키보드로 됨)",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "ProductsCsvLink",
   "ko": "상품 CSV 링크",
-  "group": "단추",
+  "group": "버튼",
   "files": [
    "app/(admin)/products/_components/products-csv-link.tsx:14"
   ],
@@ -7417,12 +7417,12 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "다운로드 링크 + role=note 안내 · 직접 쓰는 공용 부품: DownloadLink · toast",
+  "generic": "다운로드 링크 + role=note 안내 · 직접 쓰는 공용 컴포넌트: DownloadLink · toast",
   "rulings": [
    "[메모] 6차 #25 · 7차 #11 서버 거절은 창 안 알림 · 다운로드 시작 토스트(백엔드 docs/W8-6차-결과-고침.md:30 · 백엔드 docs/W8-7차-결과-고침.md:22 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "OfferHistory",
@@ -7457,7 +7457,7 @@
    "[직접] 「8번, 웹이랑 어드민 둘다 받는게 좋지 않아? …」(백엔드 docs/decisions.md:411)"
   ],
   "zero_use": false,
-  "notes": "맨 details — HeroUI Disclosure/Accordion 아님 · 초점 고리 모서리 6 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "맨 details — HeroUI Disclosure/Accordion 아님 · 포커스 링 radius 6 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "RequoteLinks",
@@ -7487,10 +7487,10 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "이름-값 + 링크 + 배지 · 직접 쓰는 공용 부품: DetailList · NavPending · QuoteBadge",
+  "generic": "이름-값 + 링크 + 배지 · 직접 쓰는 공용 컴포넌트: DetailList · NavPending · QuoteBadge",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "ResubmittedChip",
@@ -7506,7 +7506,7 @@
    "/signups/[id]"
   ],
   "heroui": "Chip soft sm",
-  "sizes": "Chip sm 알약 12/600",
+  "sizes": "Chip sm 필 12/600",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -7521,17 +7521,17 @@
   "dark": "따로 정한 것 없음(토큰만)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "알약 칩",
+  "generic": "필 칩",
   "rulings": [
    "[권고] 「모두 권고대로」 — 아이콘 + 글 배지 · 대응표 한 곳(백엔드 docs/W8-컴포넌트-교차점검.md:16 · 백엔드 docs/decisions.md:449)",
    "[직접] 「절반짜리 해상도에서 결재대기, 취소요청같은 아이콘이 두줄로 줄바꿈돼서 뚱뚱해. 확인해봐.」(웹 docs/decisions.md:327 · 333)"
   ],
   "zero_use": false,
-  "notes": "아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
+  "notes": "아이콘 없음 · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌"
  },
  {
   "name": "Wrap",
-  "ko": "긴 글 줄바꿈 감싸개",
+  "ko": "긴 글 줄바꿈 래퍼",
   "group": "글과 값",
   "files": [
    "app/(admin)/accounts/_components/account-detail.tsx:79",
@@ -7568,12 +7568,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "같은 내용의 파일 안 사본 5벌(12 · 8 · 5 · 1 · 8) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 부품은 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 부품)"
+  "notes": "같은 내용의 파일 안 사본 5벌(12 · 8 · 5 · 1 · 8) · 셈: JSX 태그 수(import를 풀어 같은 이름의 다른 컴포넌트는 뺌 · TypeScript AST) · 검사 스크립트 · 목 · 주석 뺌 · 자기 파일 안에서만 씀 · 내보내지 않음(파일 안 컴포넌트)"
  },
  {
   "name": "Button(HeroUI 직접)",
-  "ko": "단추",
-  "group": "단추",
+  "ko": "버튼",
+  "group": "버튼",
   "files": [
    "app/globals.css:285",
    "app/globals.css:292",
@@ -7695,7 +7695,7 @@
    "셸 안 모든 쪽"
   ],
   "heroui": "Button",
-  "sizes": "sm 36/32 · md 40/36(BTN_H면 36) · lg 44/40 · 14/500 · px 16/12 · 모서리 8",
+  "sizes": "sm 36/32 · md 40/36(BTN_H면 36) · lg 44/40 · 14/500 · px 16/12 · radius 8",
   "variants": "primary · secondary · outline · ghost(danger는 확인 창 tone) · isIconOnly 5",
   "states": {
    "빈": "해당 없음",
@@ -7707,19 +7707,19 @@
    "많음": "해당 없음",
    "긴 문자열": "해당 없음"
   },
-  "dark": "채움 단추가 밝은 칸 #9ac059 + 어두운 글자(globals.css:172-174)",
-  "behavior": "HeroUI 기본(hover · 초점 · 누름 · 꺼짐)",
+  "dark": "solid 버튼이 밝은 칸 #9ac059 + 어두운 글자(globals.css:172-174)",
+  "behavior": "HeroUI 기본(hover · 포커스 · 누름 · 꺼짐)",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 단추 모서리 = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「모두 권고대로」 — HeroUI 덮기는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「권고대로」 — 처리 중 단추 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)",
-   "판정 없음 — 다크 강조 #9ac059는 「값은 추정 — 사람 판정 전」(어드민 docs/decisions.md:569) · 다크 채움 단추는 백엔드 docs/W8-컴포넌트-교차점검.md:58 권고뿐",
-   "[권고] 「권고대로」 — 카드 「환불 완료」 단추 빨강(어드민 docs/decisions.md:732)"
+   "[권고] 「모두 권고대로」 — 버튼 radius = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)",
+   "[권고] 「모두 권고대로」 — HeroUI 오버라이드는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)",
+   "[권고] 「권고대로」 — 처리 중 버튼 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)",
+   "판정 없음 — 다크 강조 #9ac059는 「값은 추정 — 사람 판정 전」(어드민 docs/decisions.md:569) · 다크 solid 버튼은 백엔드 docs/W8-컴포넌트-교차점검.md:58 권고뿐",
+   "[권고] 「권고대로」 — 카드 「환불 완료」 버튼 빨강(어드민 docs/decisions.md:732)"
   ],
   "zero_use": false,
-  "notes": "variant 글자 수: outline 38 · ghost 12 · primary 8 · secondary 2(JSX 문자열만) · 앱에 단추 감싸개 부품 없음(HeroUI를 바로 씀) · tertiary · danger-soft 쓰는 곳 0 · 셈: JSX 태그 수(AST · components 포함) · app만 50/22"
+  "notes": "variant 글자 수: outline 38 · ghost 12 · primary 8 · secondary 2(JSX 문자열만) · 앱에 버튼 래퍼 컴포넌트 없음(HeroUI를 바로 씀) · tertiary · danger-soft 쓰는 곳 0 · 셈: JSX 태그 수(AST · components 포함) · app만 50/22"
  },
  {
   "name": "Card(HeroUI 직접)",
@@ -7838,7 +7838,7 @@
    "/stats"
   ],
   "heroui": "Card",
-  "sizes": "모서리 12 · 안 여백 20 · 테두리 투명 · 그림자",
+  "sizes": "radius 12 · 안 여백 20 · 테두리 투명 · 그림자",
   "variants": "role=region 65(38파일 — aria-label 27 · aria-labelledby 38) · gap-4 23",
   "states": {
    "빈": "해당 없음",
@@ -7851,13 +7851,13 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "--surface-shadow 다크는 1px 선 + 그림자(globals.css:206)",
-  "behavior": "HeroUI 기본(hover · 초점 · 누름 · 꺼짐)",
+  "behavior": "HeroUI 기본(hover · 포커스 · 누름 · 꺼짐)",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 모서리 숫자 · 바탕 · 카드 꼴은 앱마다(백엔드 docs/W8-컴포넌트-교차점검.md:28 · 백엔드 docs/decisions.md:449)",
+   "[권고] 「모두 권고대로」 — radius 숫자 · 바탕 · 카드 꼴은 앱마다(백엔드 docs/W8-컴포넌트-교차점검.md:28 · 백엔드 docs/decisions.md:449)",
    "[직접] 「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」(어드민 보일러플레이트 docs/decisions.md:15)",
-   "[권고] 「모두 권고대로」 — HeroUI 덮기는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — HeroUI 오버라이드는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
   "notes": "Card.Header 44 · Title 44 · Description 35 · Content 35. 제목 16/24 600 · 셈: JSX 태그 수(AST · components 포함) · app만 62/35"
@@ -7903,7 +7903,7 @@
    "/signups/[id]"
   ],
   "heroui": "Alert",
-  "sizes": "HeroUI 기본(px-4 py-3 · 제목 14/24 500 · 글 14) · 로그인 · 초대 카드 셋만 모서리 10",
+  "sizes": "HeroUI 기본(px-4 py-3 · 제목 14/24 500 · 글 14) · 로그인 · 초대 카드 셋만 radius 10",
   "variants": "status danger 14 · accent 1",
   "states": {
    "빈": "해당 없음",
@@ -7921,11 +7921,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "모두 Indicator + Content + Title + Description 짝(15) · 행동 단추는 자리가 없어 Alert.Content 안 div(ErrorBody) 또는 밖(사진 구역)으로 갈림 · success · warning은 쓰는 곳 0(경고는 손으로 쓴 상자) · 셈: JSX 태그 수(AST · components 포함) · app만 8/7"
+  "notes": "모두 Indicator + Content + Title + Description 짝(15) · 액션 버튼은 자리가 없어 Alert.Content 안 div(ErrorBody) 또는 밖(사진 구역)으로 갈림 · success · warning은 쓰는 곳 0(경고는 손으로 쓴 상자) · 셈: JSX 태그 수(AST · components 포함) · app만 8/7"
  },
  {
   "name": "Chip(HeroUI 직접)",
-  "ko": "알약 칩",
+  "ko": "필 칩",
   "group": "상태 표시",
   "files": [
    "app/(admin)/accounts/_components/prices-table.tsx:102",
@@ -7962,7 +7962,7 @@
    "/signups/[id]"
   ],
   "heroui": "Chip",
-  "sizes": "sm · px-1 · 12/20 · 알약(className) · 600",
+  "sizes": "sm · px-1 · 12/20 · 필(className) · 600",
   "variants": "soft 10 · color accent · success · default · warning",
   "states": {
    "빈": "해당 없음",
@@ -7975,7 +7975,7 @@
    "긴 문자열": "없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "HeroUI 기본(hover · 초점 · 누름 · 꺼짐)",
+  "behavior": "HeroUI 기본(hover · 포커스 · 누름 · 꺼짐)",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -8102,7 +8102,7 @@
   ],
   "heroui": "없음",
   "sizes": "14(상속) · 대부분 500 · 링크색 · hover 밑줄",
-  "variants": "초점 고리 있음 3 · 없음(브라우저 기본) 9 / 밑줄 늘 1 / tabular · 말줄임",
+  "variants": "포커스 링 있음 3 · 없음(브라우저 기본) 9 / 밑줄 늘 1 / tabular · 말줄임",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -8119,10 +8119,10 @@
   "generic": "",
   "rulings": [
    "[메모] 6차 #3 글 링크(웹 TextLink 14px · semibold · underline — 어드민 적용 판정은 없음)(백엔드 docs/W8-6차-결과-고침.md:13)",
-   "[메모] 6차 #27 단추 꼴 링크 = 단추와 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)"
+   "[메모] 6차 #27 버튼 꼴 링크 = 버튼과 같은 크기(어드민 docs/decisions.md:882 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "공용 TextLink 부품이 없음(웹은 TextLink 71/38). 이 밖에 같은 일인데 색이 다른 것 3: admin-detail.tsx:240(밑줄만) · :254(text-accent 밑줄) · :344(text-accent). 문의 상세 3곳은 파일 안 상수 link(inquiry-detail.tsx:28) · 셈: className에 text-link(또는 상수 link)가 든 JSX 요소 수(AST) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 1곳"
+  "notes": "공용 TextLink 컴포넌트가 없음(웹은 TextLink 71/38). 이 밖에 같은 일인데 색이 다른 것 3: admin-detail.tsx:240(밑줄만) · :254(text-accent 밑줄) · :344(text-accent). 문의 상세 3곳은 파일 안 상수 link(inquiry-detail.tsx:28) · 셈: className에 text-link(또는 상수 link)가 든 JSX 요소 수(AST) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 1곳"
  },
  {
   "name": "인라인: 거절 문단",
@@ -8195,10 +8195,10 @@
    "[메모] 6차 #25 · 7차 #11 서버 거절은 창 안 알림 · 다운로드 시작 토스트(백엔드 docs/W8-6차-결과-고침.md:30 · 백엔드 docs/W8-7차-결과-고침.md:22 · 원문 확인 못 함)"
   ],
   "zero_use": false,
-  "notes": "같은 짜임인데 role=alert를 감싼 div에 둔 것 3(suspend-dialogs.tsx:30 · pricing-dialogs.tsx:66 · signup-detail.tsx:150)은 이 수에 없음. 부품으로 있는 사본 둘(orders Refusal · accounts Refusal) · 글 색이 danger(배경 없음)로 danger-soft-foreground와 갈림 · 셈: p + text-danger + role=\"alert\" JSX 요소 수(AST) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 2곳"
+  "notes": "같은 짜임인데 role=alert를 감싼 div에 둔 것 3(suspend-dialogs.tsx:30 · pricing-dialogs.tsx:66 · signup-detail.tsx:150)은 이 수에 없음. 컴포넌트로 있는 사본 둘(orders Refusal · accounts Refusal) · 글 색이 danger(배경 없음)로 danger-soft-foreground와 갈림 · 셈: p + text-danger + role=\"alert\" JSX 요소 수(AST) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 2곳"
  },
  {
-  "name": "인라인: 목록 쪽 틀",
+  "name": "인라인: 목록 쪽 템플릿",
   "ko": "목록 쪽 세로 쌓기",
   "group": "배치",
   "files": [
@@ -8271,7 +8271,7 @@
   "notes": "셈: 같은 클래스 묶음의 JSX 요소 수(AST · 문자열 className) · app/만 셈"
  },
  {
-  "name": "인라인: 상세 · 폼 쪽 틀",
+  "name": "인라인: 상세 · 폼 쪽 템플릿",
   "ko": "상세 · 폼 쪽 세로 쌓기",
   "group": "배치",
   "files": [
@@ -8333,7 +8333,7 @@
  },
  {
   "name": "인라인: 두 열 1fr/320",
-  "ko": "본문 + 옆칸 격자",
+  "ko": "본문 + 사이드 영역 그리드",
   "group": "배치",
   "files": [
    "app/(admin)/accounts/_components/account-detail.tsx:340",
@@ -8539,7 +8539,7 @@
    "/stats"
   ],
   "heroui": "Card",
-  "sizes": "카드 기본(p-20 · 모서리 12)",
+  "sizes": "카드 기본(p-20 · radius 12)",
   "variants": "aria-label · aria-labelledby(제목 id) / gap-4 붙임",
   "states": {
    "빈": "해당 없음",
@@ -8556,14 +8556,14 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 모서리 숫자 · 바탕 · 카드 꼴은 앱마다(백엔드 docs/W8-컴포넌트-교차점검.md:28 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — radius 숫자 · 바탕 · 카드 꼴은 앱마다(백엔드 docs/W8-컴포넌트-교차점검.md:28 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
   "notes": "제목 id를 쓰는 쪽이 손으로 지음 · gap-4를 붙인 카드가 app 20/19파일(카드 기본 gap과 갈림) · 셈: role=\"region\"인 Card JSX 수(AST) · 전체 65/38 · app/만 셈, components 안 같은 꼴은 files 뒤쪽 4곳"
  },
  {
-  "name": "인라인: 행동 있는 카드 머리",
-  "ko": "카드 제목 + 오른쪽 단추",
+  "name": "인라인: 액션 있는 카드 머리",
+  "ko": "카드 제목 + 오른쪽 버튼",
   "group": "카드와 판",
   "files": [
    "app/(admin)/accounts/_components/account-detail.tsx:309",
@@ -8581,7 +8581,7 @@
   ],
   "heroui": "Card.Header",
   "sizes": "gap 12(한 곳 8) · 제목 16/600",
-  "variants": "단추 sm · 글 링크 · 단추 둘",
+  "variants": "버튼 sm · 글 링크 · 버튼 둘",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -8601,7 +8601,7 @@
   "notes": "Panel.actions와 같은 일(Panel은 안 씀) · 셈: Card.Header + justify-between(AST) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 2곳"
  },
  {
-  "name": "인라인: 표 감싸개 min-w-0",
+  "name": "인라인: 표 래퍼 min-w-0",
   "ko": "표 · 머리 글 줄어들기",
   "group": "배치",
   "files": [
@@ -8676,7 +8676,7 @@
  },
  {
   "name": "인라인: 숫자 글(tabular-nums)",
-  "ko": "고른 폭 숫자",
+  "ko": "고른 너비 숫자",
   "group": "글과 값",
   "files": [
    "app/(admin)/accounts/_components/account-detail.tsx:252",
@@ -8953,7 +8953,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "빈 값 대시를 만드는 공용 부품 없음 · 셈: span + text-muted(AST) · 「—」은 grep · app/만 셈, components 안 같은 꼴은 files 뒤쪽 10곳"
+  "notes": "빈 값 대시를 만드는 공용 컴포넌트 없음 · 셈: span + text-muted(AST) · 「—」은 grep · app/만 셈, components 안 같은 꼴은 files 뒤쪽 10곳"
  },
  {
   "name": "인라인: 12px 보조 글",
@@ -9274,9 +9274,9 @@
   "notes": "둘째 줄이 말줄임인 것과 줄바꿈인 것이 섞임 · 셈: span flex flex-col 12곳 가운데 표 칸 8(눈으로 나눔) · 나머지 4는 값 칸 · 배지 쌓기 · app/만 셈"
  },
  {
-  "name": "인라인: 위험 글 단추",
-  "ko": "위험한 일의 글 단추(ghost + danger)",
-  "group": "단추",
+  "name": "인라인: 위험 글 버튼",
+  "ko": "위험한 일의 글 버튼(ghost + danger)",
+  "group": "버튼",
   "files": [
    "app/(admin)/accounts/_components/account-detail.tsx:268",
    "app/(admin)/admins/_components/admin-detail.tsx:220",
@@ -9313,15 +9313,15 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 단추 모서리 = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 버튼 radius = --radius(백엔드 docs/W8-컴포넌트-교차점검.md:11 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
   "notes": "HeroUI danger-soft 변형을 안 쓰고 손 클래스 · rounded-(--radius)를 또 적음(.button 보정과 겹침) · 셈: Button + hover:bg-danger-soft(AST) · app/만 셈"
  },
  {
-  "name": "인라인: 쪽 머리 「+ 추가」 단추",
-  "ko": "만들기 단추(Plus)",
-  "group": "단추",
+  "name": "인라인: 쪽 머리 「+ 추가」 버튼",
+  "ko": "만들기 버튼(Plus)",
+  "group": "버튼",
   "files": [
    "app/(admin)/grades/_components/grades-view.tsx:135",
    "app/(admin)/banners/_components/banners-view.tsx:191",
@@ -9359,12 +9359,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "상품 · 공지는 링크(새 쪽), 나머지는 창 · 셈: <Plus> 아이콘을 안은 단추(grep 6 · Plus 줄의 바로 앞 줄) · app/만 셈"
+  "notes": "상품 · 공지는 링크(새 쪽), 나머지는 창 · 셈: <Plus> 아이콘을 안은 버튼(grep 6 · Plus 줄의 바로 앞 줄) · app/만 셈"
  },
  {
   "name": "인라인: 폼 머리 취소/저장 짝",
-  "ko": "폼 쪽 머리 단추 둘",
-  "group": "단추",
+  "ko": "폼 쪽 머리 버튼 둘",
+  "group": "버튼",
   "files": [
    "app/(admin)/admins/_components/invite-form.tsx:131",
    "app/(admin)/notices/_components/notice-form.tsx:148",
@@ -9396,11 +9396,11 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「권고대로」 — 처리 중 단추 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)",
+   "[권고] 「권고대로」 — 처리 중 버튼 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)",
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」(백엔드 docs/W8-6차-결과-고침.md:4 · 백엔드 docs/W8-6차-결과-고침.md:40 · 어드민 docs/decisions.md:888)"
   ],
   "zero_use": false,
-  "notes": "form > div > PageHead + ErrorSummary + Alert + 두 열로 이어지는 폼 틀이 세 벌 · 셈: PageHead actions 안 취소(outline) + 제출(primary isPending + BusyMark) 짝(눈으로 셈) · app/만 셈"
+  "notes": "form > div > PageHead + ErrorSummary + Alert + 두 열로 이어지는 폼 템플릿이 세 벌 · 셈: PageHead actions 안 취소(outline) + 제출(primary isPending + BusyMark) 짝(눈으로 셈) · app/만 셈"
  },
  {
   "name": "인라인: 원문 글",
@@ -9629,7 +9629,7 @@
    "/quotes/[id]"
   ],
   "heroui": "없음",
-  "sizes": "모서리 8 · px-3 py-2(대시보드만 px-4 py-3) · 14",
+  "sizes": "radius 8 · px-3 py-2(대시보드만 px-4 py-3) · 14",
   "variants": "danger 2 · warning 2 · success 1",
   "states": {
    "빈": "해당 없음",
@@ -9849,7 +9849,7 @@
   "notes": "셈: 같은 클래스 묶음의 JSX 요소 수(AST · 문자열 className) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 1곳"
  },
  {
-  "name": "인라인: 폼 두 열 격자",
+  "name": "인라인: 폼 두 열 그리드",
   "ko": "칸 두 열(sm 이상)",
   "group": "배치",
   "files": [
@@ -9892,11 +9892,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "짝: 두 칸 차지 sm:col-span-2 5/4 · 셈: grid + sm:grid-cols-2(AST) · 대시보드 매출 격자 1 뺌 · app/만 셈, components 안 같은 꼴은 files 뒤쪽 2곳"
+  "notes": "짝: 두 칸 차지 sm:col-span-2 5/4 · 셈: grid + sm:grid-cols-2(AST) · 대시보드 매출 그리드 1 뺌 · app/만 셈, components 안 같은 꼴은 files 뒤쪽 2곳"
  },
  {
   "name": "인라인: 두 칸 차지",
-  "ko": "폼 격자 온폭 칸",
+  "ko": "폼 그리드 온폭 칸",
   "group": "배치",
   "files": [
    "app/(admin)/config/_components/config-view.tsx:265",
@@ -9977,7 +9977,7 @@
   "notes": "셈: span inline-flex flex-wrap items-center(AST) · app/만 셈"
  },
  {
-  "name": "인라인: 오류 줄 목록",
+  "name": "인라인: 오류 리스트",
   "ko": "미리 보기 표의 오류 목록",
   "group": "알림",
   "files": [
@@ -10009,10 +10009,10 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셋 가운데 하나는 부품 Errors(order-import.tsx:24) · 셈: 같은 클래스 묶음의 JSX 요소 수(AST · 문자열 className) · app/만 셈"
+  "notes": "셋 가운데 하나는 컴포넌트 Errors(order-import.tsx:24) · 셈: 같은 클래스 묶음의 JSX 요소 수(AST · 문자열 className) · app/만 셈"
  },
  {
-  "name": "인라인: 숨은 파일 칸 + 단추",
+  "name": "인라인: 숨은 파일 칸 + 버튼",
   "ko": "파일 고르기",
   "group": "입력",
   "files": [
@@ -10030,7 +10030,7 @@
    "/products/[id]"
   ],
   "heroui": "Button",
-  "sizes": "단추 36 · 사진 sm · 등록증 md(40/36)",
+  "sizes": "버튼 36 · 사진 sm · 등록증 md(40/36)",
   "variants": "CSV · 이미지 · 여러 장 · 바꾸기",
   "states": {
    "빈": "있음",
@@ -10051,7 +10051,7 @@
    "[메모] 6차 #32 「CSV 파일 선택」 → 「CSV 파일 업로드」(백엔드 docs/W8-6차-결과-고침.md:36 · 어드민 docs/decisions.md:879)"
   ],
   "zero_use": false,
-  "notes": "숨기는 법이 셋(class hidden+tabIndex -1+aria-hidden · hidden 속성+aria-label) · 파일 이름 표시 꼴이 갈림. 공용 파일 칸 부품 없음(웹 FileField) · 셈: type=\"file\" input(AST) app 4/3파일 + kit 1 · app/만 셈, components 안 같은 꼴은 files 뒤쪽 1곳"
+  "notes": "숨기는 법이 셋(class hidden+tabIndex -1+aria-hidden · hidden 속성+aria-label) · 파일 이름 표시 꼴이 갈림. 공용 파일 칸 컴포넌트 없음(웹 FileField) · 셈: type=\"file\" input(AST) app 4/3파일 + kit 1 · app/만 셈, components 안 같은 꼴은 files 뒤쪽 1곳"
  },
  {
   "name": "인라인: 손으로 쓴 이름-값 dl",
@@ -10089,7 +10089,7 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「모두 권고대로」 — 공용 DetailList(이름 칸 폭 옵션)(백엔드 docs/W8-컴포넌트-교차점검.md:20 · 백엔드 docs/decisions.md:449)",
+   "[권고] 「모두 권고대로」 — 공용 DetailList(이름 칸 너비 옵션)(백엔드 docs/W8-컴포넌트-교차점검.md:20 · 백엔드 docs/decisions.md:449)",
    "[직접] 「어드민 상품상세 기본정보도 라벨이랑 텍스트 간격이 너무 길어. 전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」(백엔드 docs/decisions.md:431)",
    "[직접] 「대시보드 화면 매출 칸에서 결과 합계와 환불이 텍스트 우측정렬 되어있는데, 좌측정렬이 보기 더 편할거같아.」(어드민 docs/decisions.md:320)"
   ],
@@ -10225,14 +10225,14 @@
   "generic": "",
   "rulings": [
    "[권고] 「모두 권고대로」 — 빈 상태 이름 · API 하나(백엔드 docs/W8-컴포넌트-교차점검.md:22 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
   "notes": "갈래 나누는 셈이 쪽(page.tsx)마다 되풀이 · EmptyKind 타입도 파일마다 · 셈: emptyKind === \"page\" 가지(grep) · app/만 셈"
  },
  {
   "name": "인라인: 목록 판 구성",
-  "ko": "도구 줄 → 칩 → 표 → 쪽 넘김",
+  "ko": "툴바 → 칩 → 표 → 쪽 넘김",
   "group": "표와 목록",
   "files": [
    "app/(admin)/orders/_components/orders-list.tsx:206",
@@ -10281,10 +10281,10 @@
   "generic": "",
   "rulings": [
    "[권고] 「모두 권고대로」 — 표 · 빵부스러기 · 파일 · 날짜는 쓰임새가 달라 그대로(백엔드 docs/W8-컴포넌트-교차점검.md:31 · 백엔드 docs/decisions.md:449)",
-   "[권고] 「권고대로」 — 목록 조건 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
+   "[권고] 「권고대로」 — 목록 쿼리 이동은 자리 유지 · 쪽 넘김만 표 맨 위(백엔드 docs/decisions.md:435 · 어드민 docs/decisions.md:854)"
   ],
   "zero_use": false,
-  "notes": "공용 조립 부품 없음(파일마다 손으로) · 셈: FilterChips와 ListPagination이 함께 있는 파일 11(grep · AST) · app/만 셈"
+  "notes": "공용 컴포지션 컴포넌트 없음(파일마다 손으로) · 셈: FilterChips와 ListPagination이 함께 있는 파일 11(grep · AST) · app/만 셈"
  },
  {
   "name": "인라인: 로고 고리",
@@ -10326,7 +10326,7 @@
  },
  {
   "name": "인라인: 셸 밖 최소 높이",
-  "ko": "화면 높이 − 막대 − 띠",
+  "ko": "화면 높이 − 막대 − 밴드",
   "group": "배치",
   "files": [
    "app/invite/page.tsx:21",
@@ -10361,11 +10361,11 @@
    "[메모] 6차 #19 100vh → 100dvh(백엔드 docs/W8-6차-결과-고침.md:25 · 어드민 docs/decisions.md:880)"
   ],
   "zero_use": false,
-  "notes": "셈: min-h-[calc(var(--screen-h)…)](AST) · 전체 4/4(로그인 · 초대 · 오류 틀 · 셸) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 2곳"
+  "notes": "셈: min-h-[calc(var(--screen-h)…)](AST) · 전체 4/4(로그인 · 초대 · 오류 템플릿 · 셸) · app/만 셈, components 안 같은 꼴은 files 뒤쪽 2곳"
  },
  {
-  "name": "인라인: 초점 고리(shadow 2px)",
-  "ko": "손으로 쓴 초점 고리",
+  "name": "인라인: 포커스 링(shadow 2px)",
+  "ko": "손으로 쓴 포커스 링",
   "group": "동작 전용",
   "files": [
    "app/(admin)/accounts/_components/account-detail.tsx:526",
@@ -10480,7 +10480,7 @@
  },
  {
   "name": "인라인: 카드 안 로그인 알림",
-  "ko": "모서리 10 테두리 Alert",
+  "ko": "radius 10 테두리 Alert",
   "group": "알림",
   "files": [
    "components/kit/login-card.tsx:137",
@@ -10494,7 +10494,7 @@
    "/login"
   ],
   "heroui": "Alert",
-  "sizes": "모서리 10 · px-4 py-3 · 아이콘 16 · 제목 14/20",
+  "sizes": "radius 10 · px-4 py-3 · 아이콘 16 · 제목 14/20",
   "variants": "danger만",
   "states": {
    "빈": "해당 없음",
@@ -10515,7 +10515,7 @@
   "notes": "kit 기본 Alert(HeroUI 모양)과 다른 세 번째 Alert 꼴 · 셈: Alert + rounded-[10px](AST · components 3/2) · app/만 셈"
  },
  {
-  "name": "인라인: 폼 쪽 form 틀",
+  "name": "인라인: 폼 쪽 form 템플릿",
   "ko": "form 세로 쌓기",
   "group": "배치",
   "files": [
@@ -10569,7 +10569,7 @@
    "/signups/[id]"
   ],
   "heroui": "Alert",
-  "sizes": "최대 폭 768",
+  "sizes": "최대 너비 768",
   "variants": "danger 2 · accent 1",
   "states": {
    "빈": "해당 없음",
@@ -10591,7 +10591,7 @@
  },
  {
   "name": "인라인: 머리 배치 sm:ms-auto",
-  "ko": "도구 줄 오른쪽으로 밀기",
+  "ko": "툴바 오른쪽으로 밀기",
   "group": "배치",
   "files": [
    "app/(admin)/accounts/_components/accounts-list.tsx:229",
@@ -10621,7 +10621,7 @@
   ],
   "heroui": "없음",
   "sizes": "없음",
-  "variants": "SortMenu 8 · 단추 1 · 글 1",
+  "variants": "SortMenu 8 · 버튼 1 · 글 1",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -10669,7 +10669,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "어드민 tsx에서 ToggleButton 쓰는 곳 0(보일러플레이트 견본에만 — 실물확인-어드민 4절) · 셈: HeroUI import 집계"
+  "notes": "어드민 tsx에서 ToggleButton 쓰는 곳 0(보일러플레이트 데모에만 — 실물확인-어드민 4절) · 셈: HeroUI import 집계"
  },
  {
   "name": "CSS 보정: .radio__control",
@@ -10686,7 +10686,7 @@
    "/products/new"
   ],
   "heroui": "Radio",
-  "sizes": "모서리 9999",
+  "sizes": "radius 9999",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -10708,7 +10708,7 @@
  },
  {
   "name": "CSS 보정: .button[data-pending]::before",
-  "ko": "처리 중 단추 안전망",
+  "ko": "처리 중 버튼 안전망",
   "group": "동작 전용",
   "files": [
    "app/globals.css:414",
@@ -10734,12 +10734,12 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "움직임 줄이기면 안 돔",
+  "behavior": "동작 줄이기면 안 돔",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[권고] 「권고대로」 — 처리 중 단추 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)",
-   "[권고] 「모두 권고대로」 — HeroUI 덮기는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「권고대로」 — 처리 중 버튼 안 진행 표시(백엔드 docs/decisions.md:400) · CSS 안전망(백엔드 docs/W8-컴포넌트-교차점검.md:23)",
+   "[권고] 「모두 권고대로」 — HeroUI 오버라이드는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
   "notes": "층 밖(@layer 아님) · BusyMark · Spinner 있으면 빠짐 · 대체 글 없음 · 셈: 걸릴 수 있는 Button JSX 72/35(실제로 이 표시가 나오는 수는 확인 못 함)"
@@ -10774,12 +10774,12 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "따로 정한 것 없음(토큰만)",
-  "behavior": "hover · 초점 · 창 숨음에 멈춤 · 움직임 줄이기면 줄지 않음",
+  "behavior": "hover · 포커스 · 창 숨음에 멈춤 · 동작 줄이기면 줄지 않음",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[메모] 2 · 3차 검토 메모(× 늘 보임 · 남은 시간 막대 · 3초 — 원문은 요약)(백엔드 docs/decisions.md:390 · 백엔드 docs/decisions.md:391)",
-   "[권고] 「모두 권고대로」 — HeroUI 덮기는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — HeroUI 오버라이드는 @layer components 안(백엔드 docs/W8-컴포넌트-교차점검.md:12 · 백엔드 docs/decisions.md:449)"
   ],
   "zero_use": false,
   "notes": "층 밖 · 웹 globals.css와 거의 같은 사본 · 셈: Toaster 1곳"
@@ -10819,7 +10819,7 @@
  },
  {
   "name": "CSS 보정: nav-show · nav-slide",
-  "ko": "이동 막대 움직임",
+  "ko": "내비게이션 진행 바 모션",
   "group": "동작 전용",
   "files": [
    "app/globals.css:347",
@@ -10869,7 +10869,7 @@
    "모든 쪽"
   ],
   "heroui": "",
-  "sizes": "상단바 64 · 검토 40 · 띠 36/32 · scroll-padding 76",
+  "sizes": "상단 바 64 · 검토 40 · 밴드 36/32 · scroll-padding 76",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -10889,6 +10889,6 @@
    "[메모] 6차 #19 100vh → 100dvh(백엔드 docs/W8-6차-결과-고침.md:25 · 어드민 docs/decisions.md:880)"
   ],
   "zero_use": false,
-  "notes": "--topbar-h는 scroll-padding만 씀(상단바는 h-16) · 셈: min-h calc JSX 4/4(로그인 · 초대 · 오류 틀 · 셸)"
+  "notes": "--topbar-h는 scroll-padding만 씀(상단 바는 h-16) · 셈: min-h calc JSX 4/4(로그인 · 초대 · 오류 템플릿 · 셸)"
  }
 ]

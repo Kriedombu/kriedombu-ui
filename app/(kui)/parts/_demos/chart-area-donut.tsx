@@ -15,7 +15,7 @@ import { KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
 const num = (v: number) => v.toLocaleString("ko-KR")
-/** 기준 날 — 그림이 날마다 바뀌지 않게 고정(부품은 시계를 보지 않는다) */
+/** 기준 날 — 그림이 날마다 바뀌지 않게 고정(컴포넌트는 시계를 보지 않는다) */
 const TODAY = "2026-12-07"
 /** 날짜 축 글은 패키지 짧은 꼴 「11.01」 · 툴팁은 숫자 꼴 「2026.11.01」(결정 162 G19) */
 const DAYS: AreaDatum[] = Array.from({ length: 30 }, (_, i) => {

@@ -2,7 +2,7 @@
 
 // 날짜 입력(명세 17) — 구획(년 · 월 · 일), withCalendar면 달력 판
 //  - 중복 id: react-aria DateField의 GroupContext를 HeroUI DateField.Group과 그 안 DateInput이 둘 다 읽는다 — 달력 없는 꼴의 바깥 상자는 평범한 div
-//  - 보이는 꼴 2026.11.25 · 값은 ISO 글. 일부만 채운 값 · 붙기 전 잠금 · 낼 때의 오류는 segment-field.tsx
+//  - 보이는 꼴 2026.11.25 · 값은 ISO 글. 일부만 채운 값 · 하이드레이션 전 잠금 · 낼 때의 오류는 segment-field.tsx
 import {
   endOfWeek,
   isSameDay,
@@ -258,7 +258,7 @@ export function DateField({
       isReadOnly,
       isDisabled,
       isRequired,
-      // 붙기 전에는 구획을 잠근다(05 20-5) — 모양은 그대로
+      // 하이드레이션 전에는 구획을 잠근다(05 20-5) — 모양은 그대로
       isPending: isPending || !ready,
     }),
     ref: rootRef,

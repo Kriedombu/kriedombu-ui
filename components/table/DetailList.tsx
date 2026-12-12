@@ -1,6 +1,6 @@
 // 44 DetailList — 이름 - 값 목록(명세 30의 44 · 05 30-14 · 30-21). 서버 컴포넌트에서도 그린다
-// auto는 React 문맥이 아니라 CSS로 — 판(48 · 51 · 53 · 54) 안이면 lined, 밖이면 boxed
-// 원본: 대런 웹 kit/detail-list.tsx:10-46 · 어드민 kit/detail-section.tsx:122-140 · 견본 부품.css:30 · 138 · 158 · 169 · 390 · 466
+// auto는 React 컨텍스트가 아니라 CSS로 — 판(48 · 51 · 53 · 54) 안이면 lined, 밖이면 boxed
+// 원본: 대런 웹 kit/detail-list.tsx:10-46 · 어드민 kit/detail-section.tsx:122-140 · 데모 컴포넌트.css:30 · 138 · 158 · 169 · 390 · 466
 import { Children, type CSSProperties, type ReactNode } from "react"
 
 import { EmptyValue } from "../text/Num.tsx"
@@ -14,9 +14,9 @@ export type DetailItem = {
   /** null · undefined · 빈 글이면 「—」 */
   value?: ReactNode
   key?: string
-  /** 값 아래 풀이 */
+  /** 값 아래 설명 */
   note?: ReactNode
-  /** 값 오른쪽 끝의 글 링크(75)나 작은 단추 */
+  /** 값 오른쪽 끝의 글 링크(75)나 작은 버튼 */
   action?: ReactNode
   /** 화면에서만(배송 메모) */
   isPrintHidden?: boolean

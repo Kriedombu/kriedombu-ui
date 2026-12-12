@@ -1,4 +1,4 @@
-// 패키지 부품의 한국어 기본 글 — 이 파일 한 곳. 앱은 CopyProvider로 통째로 바꾼다(합니다체 · 물결 없음 · 명세 00-공통 6)
+// 패키지 컴포넌트의 한국어 기본 글 — 이 파일 한 곳. 앱은 CopyProvider로 통째로 바꾼다(합니다체 · 물결 없음 · 명세 00-공통 6)
 const n = (v: number) => v.toLocaleString("ko-KR")
 /** 조사 — 받침이 있으면 a, 없으면 b. rieul이면 「으로/로」처럼 ㄹ 받침을 받침 없음으로 본다(숫자는 읽는 소리로) */
 const josa = (w: string, a: string, b: string, rieul = false) => {
@@ -30,7 +30,7 @@ export const ko = {
   back: { label: "뒤로" },
   retry: {
     label: "다시 시도",
-    /** 연달아 누른 뒤 쉬는 동안 보이는 글(W2 D2 71) — 「다시 시도」보다 짧아 폭이 그대로 */
+    /** 연달아 누른 뒤 쉬는 동안 보이는 글(W2 D2 71) — 「다시 시도」보다 짧아 너비가 그대로 */
     wait: (s: number) => `${s}초 뒤`,
     waitName: (name: string, s: number) =>
       `${name} — ${s}초 뒤에 누를 수 있습니다`,
@@ -45,11 +45,11 @@ export const ko = {
     label: "화면 모드",
     current: (v: string) => `화면 모드: ${v}`,
   },
-  // ── 10 단추 · 선택
+  // ── 10 버튼 · 선택
   select: {
     placeholder: "선택해 주십시오",
     empty: "항목이 없습니다",
-    /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 단추 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
+    /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 버튼 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
     required: "필수",
     readOnly: "읽기 전용",
     /** 오류 상태 — NVDA가 다른 칸에서 말하는 「입력 오류」와 같은 말 */
@@ -58,11 +58,11 @@ export const ko = {
   sort: { label: "정렬", change: "정렬 변경" },
   combo: {
     empty: "일치하는 항목이 없습니다",
-    open: (label: string) => `${label} 보기 열기`.trim(),
+    open: (label: string) => `${label} 옵션 열기`.trim(),
     clear: (label: string) => `${label} 선택 해제`.trim(),
   },
   multi: { separator: ", " },
-  /** 필터 단추(36 FilterPick) — 판 이름 · 판 아래 해제 줄 */
+  /** 필터 버튼(36 FilterPick) — 판 이름 · 판 아래 해제 줄 */
   filter: {
     pick: (label: string) => `${label} 필터`,
     clearOne: (label: string) => `${label} 필터 해제`,
@@ -70,14 +70,14 @@ export const ko = {
     on: "선택됨",
     off: "선택 안 됨",
   },
-  /** 필터 서랍(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
+  /** 필터 드로어(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
   filterDrawer: {
     label: "필터",
     result: "결과 보기",
     reset: "초기화",
     undo: "실행 취소",
     applied: (count: number) => `적용된 필터 ${n(count)}개`,
-    /** 걸린 것이 있을 때 서랍 단추의 이름 — 「필터, 적용된 필터 n개」(보이는 글 + 읽는 글) */
+    /** 걸린 것이 있을 때 드로어 버튼의 이름 — 「필터, 적용된 필터 n개」(보이는 글 + 읽는 글) */
     named: (label: string, count: number) =>
       `${label}, 적용된 필터 ${n(count)}개`,
     close: (label: string) => `${label} 닫기`,
@@ -152,7 +152,7 @@ export const ko = {
     incomplete: "날짜를 모두 입력해 주십시오",
     today: "오늘",
     /**
-     * 날짜 글 dateText의 낱말(빈틈 G9 · 결정 161) — 런타임 ICU에 맡기지 않고 이 글로 셈한다(결정 121).
+     * 날짜 글 dateText의 낱말(누락 기능 G9 · 결정 161) — 런타임 ICU에 맡기지 않고 이 글로 셈한다(결정 121).
      * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
      */
     weekdays: "일월화수목금토",
@@ -164,7 +164,7 @@ export const ko = {
     withWeekday: (day: string, weekday: string) => `${day}(${weekday})`,
   },
   time: {
-    /** 칸 옆 나눔 단추(26 · 결정 104 ①) */
+    /** 칸 옆 나눔 버튼(26 · 결정 104 ①) */
     period: "오전 · 오후",
     am: "오전",
     pm: "오후",
@@ -207,11 +207,11 @@ export const ko = {
     choose: "파일 선택",
     change: "변경",
     empty: "선택한 파일 없음",
-    current: (name: string) => `올린 파일: ${name}`,
+    current: (name: string) => `업로드한 파일: ${name}`,
     chosen: (name: string) => `선택한 파일: ${name}`,
     remove: (label: string) => `선택한 파일 삭제 — ${label}`,
     removeOne: (name: string) => `${name} 삭제`,
-    /** 파일 줄의 다시 시도 단추 이름 — 어느 파일인지(결정 174 C1 · 보이는 「다시 시도」를 담음 2.5.3) */
+    /** 파일 줄의 다시 시도 버튼 이름 — 어느 파일인지(결정 174 C1 · 보이는 「다시 시도」를 담음 2.5.3) */
     retryOne: (name: string) => `${name} 다시 시도`,
     wrongType: (kinds: string, name: string) =>
       `${kinds} 파일만 첨부할 수 있습니다 — 「${name}」`,
@@ -224,9 +224,9 @@ export const ko = {
     again: "파일을 다시 선택해 주십시오",
     drop: "여기에 놓으면 선택합니다",
     reading: (name: string) => `${name} 읽는 중…`,
-    uploading: (v: number) => `올리는 중 ${n(v)}%`,
-    uploadingAny: "올리는 중",
-    progress: (name: string) => `${name} 올리는 중`,
+    uploading: (v: number) => `업로드 중 ${n(v)}%`,
+    uploadingAny: "업로드 중",
+    progress: (name: string) => `${name} 업로드 중`,
     done: (name: string) => `${name} 업로드를 마쳤습니다`,
     failed: (name: string, why: string) => `${name} — ${why}`,
     list: "파일 목록",
@@ -270,7 +270,7 @@ export const ko = {
     /** 줄 고르기 열의 머리 이름 — 칸의 체크 상자 「전체 선택」이 줄마다 열 머리로 읽히지 않게(결정 174 B9) */
     selectColumn: "선택",
     selectRow: (name: string) => `${name} 선택`,
-    /** 좁은 줄 목록의 정렬 메뉴 한 줄 */
+    /** 좁은 리스트의 정렬 메뉴 한 줄 */
     sortBy: (label: string, ascending: boolean) =>
       `${label} ${ascending ? "오름차순" : "내림차순"}`,
   },
@@ -286,8 +286,8 @@ export const ko = {
       `없는 페이지 · 전체 ${n(total)}${unit}`,
     of: (count: number) => `전체 ${n(count)}페이지 중 `,
     unit: "건",
-    size: "페이지당 줄 수",
-    sizeOption: (v: number) => `${n(v)}줄씩`,
+    size: "페이지당 행 수",
+    sizeOption: (v: number) => `${n(v)}행씩`,
     firstPage: "첫 페이지로",
   },
   list: {
@@ -307,7 +307,7 @@ export const ko = {
     amount: "금액",
     removeFailed: "삭제하지 못했습니다",
     undoFailed: "실행 취소하지 못했습니다",
-    restored: "되살렸습니다",
+    restored: "복원했습니다",
   },
   undo: {
     remove: "삭제",
@@ -315,7 +315,7 @@ export const ko = {
     undo: "실행 취소",
     undoLabel: (label: string) => `『${label}』 실행 취소`,
     removed: (label: string) => `『${label}』 항목을 삭제했습니다.`,
-    restored: "되살렸습니다",
+    restored: "복원했습니다",
   },
   timeline: { empty: "아직 기록이 없습니다.", activity: "활동" },
   editTable: {
@@ -356,12 +356,12 @@ export const ko = {
   },
   activity: { title: "활동", empty: "아직 기록이 없습니다." },
   splitPane: {
-    label: "칸 너비 조절",
-    /** 끌기를 대신하는 단추 묶음 — 막대와 다른 이름 */
-    tools: (name: string) => `${name} 단추`,
-    /** 막대 값 글(aria-valuetext) — 앞 칸 이름 + 몫 */
+    label: "패널 너비 조절",
+    /** 끌기를 대신하는 버튼 그룹 — 막대와 다른 이름 */
+    tools: (name: string) => `${name} 버튼`,
+    /** 막대 값 텍스트(aria-valuetext) — 앞 칸 이름 + 몫 */
     value: (pane: string, v: number) => `${pane} ${v}%`,
-    startPane: "왼쪽 칸",
+    startPane: "왼쪽 패널",
     start: "왼쪽 넓게",
     even: "반반",
     end: "오른쪽 넓게",
@@ -373,7 +373,7 @@ export const ko = {
   },
   gallery: {
     label: (name: string) => `${name} 이미지`,
-    /** 뿌리의 역할 설명(aria-roledescription — 작성자가 현지화하는 글 · WAI-ARIA 1.2 6.4) */
+    /** 루트의 역할 설명(aria-roledescription — 작성자가 현지화하는 글 · WAI-ARIA 1.2 6.4) */
     carousel: "슬라이드",
     slide: "이미지",
     prev: "이전 이미지",
@@ -387,7 +387,7 @@ export const ko = {
   },
   rail: {
     fallback: "슬라이드",
-    /** 초점 받는 가로 스크롤 줄의 이름 */
+    /** 포커스 받는 가로 스크롤 줄의 이름 */
     list: (name: string) => `${name} 목록`,
     prev: (name: string) => `${name} 이전`,
     next: (name: string) => `${name} 다음`,
@@ -469,11 +469,12 @@ export const ko = {
     abort: "중단",
     aborting: "중단하는 중",
     pending: "처리 중",
-    irreversible: "한 번 하면 되돌릴 수 없습니다.",
+    irreversible: "이 작업은 되돌릴 수 없습니다.",
     race: "그사이 다른 사람이 먼저 할 수 있습니다.",
     typeLabel: (text: string) =>
       `확인을 위해 「${text}」을(를) 입력해 주십시오`,
-    typeMismatch: "입력한 글이 다릅니다. 같은 글을 입력해 주십시오.",
+    typeMismatch:
+      "입력한 내용이 일치하지 않습니다. 같은 내용을 입력해 주십시오.",
     /** 본문이 없는 확인 창의 설명(alertdialog의 aria-describedby — 화면에는 보이지 않음) */
     describe: (action: string) => `「${action}」을(를) 누르면 진행합니다.`,
   },
@@ -514,8 +515,8 @@ export const ko = {
     go: "떠나기",
   },
   menu: { label: "메뉴", empty: "항목이 없습니다" },
-  rowMenu: { label: (name: string) => `『${name}』 줄 메뉴` },
-  /** 페이지 틀 행동 줄 — 넘친 보조 행동을 담는 메뉴 단추(결정 161 G3-6) */
+  rowMenu: { label: (name: string) => `『${name}』 행 메뉴` },
+  /** 페이지 템플릿 액션 바 — 넘친 보조 액션을 담는 메뉴 버튼(결정 161 G3-6) */
   pageHead: { more: "더보기" },
   toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },
   alert: {
@@ -528,7 +529,7 @@ export const ko = {
   },
   errorSummary: {
     title: (count: number) => `입력을 확인해 주십시오 (${n(count)})`,
-    hint: "항목을 누르면 그 칸으로 갑니다.",
+    hint: "항목을 누르면 해당 입력란으로 이동합니다.",
     item: (label: string, message: string) => `${label} — ${message}`,
   },
   command: {
@@ -567,17 +568,17 @@ export const ko = {
   nav: {
     loading: "페이지를 불러오는 중입니다",
     main: "주 메뉴",
-    skip: "본문 바로 가기",
+    skip: "본문 건너뛰기 링크",
     open: "메뉴 열기",
     close: "메뉴 닫기",
     dialog: "메뉴",
     collapse: "메뉴 접기",
     expand: "메뉴 펼치기",
   },
-  progress: { uploading: (name: string) => `${name} 올리는 중` },
+  progress: { uploading: (name: string) => `${name} 업로드 중` },
   busyNote: {
-    steps: (a: number, b: number) => `${b}단계 가운데 ${a}단계`,
-    elapsed: (s: number) => `${s}초 지남`,
+    steps: (a: number, b: number) => `${b}단계 중 ${a}단계`,
+    elapsed: (s: number) => `${s}초 경과`,
     abort: "중단",
     aborting: "중단하는 중",
   },
@@ -600,16 +601,16 @@ export const ko = {
   },
   footer: { label: "하단 메뉴" },
   userMenu: "사용자 메뉴",
-  /** 계정 메뉴 단추의 접근 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 틀 계정 자리 결정 161 G1-4) */
+  /** 계정 메뉴 버튼의 접근 가능한 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 템플릿 계정 자리 결정 161 G1-4) */
   userMenuFor: (name: string) => `사용자 메뉴: ${name}`,
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },
   codeBlock: {
-    /** 복사 단추가 읽는 이름 — 보이는 글 「복사」를 담는다(WCAG 2.5.3) */
+    /** 복사 버튼이 읽는 이름 — 보이는 글 「복사」를 담는다(WCAG 2.5.3) */
     copyName: (lang: string) => `${lang} 코드 복사`,
   },
   // ── 60 끝
-  // ── 70 화면 틀
+  // ── 70 화면 템플릿
   // ── 70 끝
   format: { number: n },
 }

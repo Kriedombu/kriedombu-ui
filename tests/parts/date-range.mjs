@@ -1,4 +1,4 @@
-// 18 DateRange — 명세 18의 시험 줄과 유즈케이스 UC-18 · 05 20-19 · 20
+// 18 DateRange — 명세 18의 테스트 줄과 유즈케이스 UC-18 · 05 20-19 · 20
 import { DENSITIES, THEMES } from "../input-tools.mjs"
 
 const fields = (t, id) =>
@@ -29,7 +29,7 @@ export default {
             .locator('[data-testid="range"] .kui-field-label')
             .allTextContents(),
           ["시작일", "종료일"],
-          "이름표"
+          "라벨"
         )
         await type(t, "range", 0, "20261125")
         t.eq(
@@ -58,7 +58,7 @@ export default {
           "폼 값"
         )
       },
-    "UC-18-03 앞뒤가 바뀜 — 묶음 오류 한 자리 · 두 칸 aria-invalid와 같은 설명 · 첫 칸 초점 · alert 없음":
+    "UC-18-03 앞뒤가 바뀜 — 묶음 오류 한 자리 · 두 칸 aria-invalid와 같은 설명 · 첫 칸 포커스 · alert 없음":
       async (t) => {
         await t.open({ theme: "web" })
         await type(t, "range", 0, "20261130")
@@ -212,7 +212,7 @@ export default {
               off,
               `${i} ${d}일`
             )
-          // 열린 채 다른 칸의 단추를 눌러도 판은 하나
+          // 열린 채 다른 칸의 버튼을 눌러도 판은 하나
           const b = await trig.nth(1 - i).boundingBox()
           await t.page.mouse.click(b.x + 12, b.y + 12)
           await t.wait(400)
@@ -282,7 +282,7 @@ export default {
           )
           t.eq(a.y === b.y, same, `${w} 나란히`)
           t.eq(same ? b.x - a.right : b.y - a.bottom, 8, `${w} 사이`)
-          t.ok(a.w >= 140, `${w} 최소 폭`)
+          t.ok(a.w >= 140, `${w} 최소 너비`)
         }
         for (const w of [1280, 360, 320])
           for (const density of DENSITIES) {

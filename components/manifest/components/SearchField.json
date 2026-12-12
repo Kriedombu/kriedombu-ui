@@ -153,7 +153,7 @@
   "stories": [
     {
       "id": "search-field--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { SearchField } from \"kriedombu-ui\"\n\n<SearchField label=\"주문 검색\" placeholder=\"주문 번호 · 거래처\" onSearch={search} />"
     },
     {

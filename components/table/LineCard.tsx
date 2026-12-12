@@ -2,7 +2,7 @@
 
 // 42-2 LineCard — 담은 줄 카드(명세 30의 42-2 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · 30-20)
 // 사진 | 내용 | 오른쪽(수량 · 금액 · 삭제). 위에 43과 같은 알림 줄(05 30-3 — 담은 줄은 목록 위). 업무 값은 앱이 채운다
-// 원본: 대런 웹 components/cart/cart-view.tsx:93-246 · 258-395 · quotes/basket-view.tsx:187-293 · 견본 되살림-A.jsx:265-305 · 부품.css:245-248 · 259
+// 원본: 대런 웹 components/cart/cart-view.tsx:93-246 · 258-395 · quotes/basket-view.tsx:187-293 · 데모 복원-A.jsx:265-305 · 컴포넌트.css:245-248 · 259
 import { Trash2 } from "lucide-react"
 import {
   createContext,
@@ -30,7 +30,7 @@ export type LineCardListProps = DomProps & {
   renderLine: (line: LineCardLine) => ReactNode
   /** false(또는 던짐)면 줄을 남기고 실패 줄을 보인다 */
   onRemove: (id: string) => Promise<Result> | Result
-  /** false(또는 던짐)면 되살리지 않고 실패를 알림 줄에 보인다(05 30-17) */
+  /** false(또는 던짐)면 복원하지 않고 실패를 알림 줄에 보인다(05 30-17) */
   onUndo: (id: string) => Promise<Result> | Result
   /** 저장 중인 줄 — 모든 줄의 수량은 읽기 전용(앱이 useLineCard().isBusy로), 삭제는 aria-disabled(05 30-16) */
   busyId?: string | null
@@ -70,7 +70,7 @@ export function LineCardList({
   const focusTo = useRef<string | null>(null)
   const root = useRef<HTMLDivElement>(null)
 
-  // 그린 뒤 초점 — 줄이 빠지거나 돌아온 다음
+  // 그린 뒤 포커스 — 줄이 빠지거나 돌아온 다음
   useEffect(() => {
     const to = focusTo.current
     if (!to) return
@@ -137,7 +137,7 @@ export function LineCardList({
       ref={root}
       className="kui-lines-box"
     >
-      {/* 알림 글은 늘 있고 단추는 그 밖(살아 있는 영역에 누를 것을 넣지 않는다) */}
+      {/* 알림 글은 늘 있고 버튼은 그 밖(살아 있는 영역에 누를 것을 넣지 않는다) */}
       <div className="kui-lines-notice" data-shown={removed ? "" : undefined}>
         <p role="status" className="kui-lines-said">
           <span className={removed ? undefined : "kui-sr-only"}>{said}</span>
@@ -279,7 +279,7 @@ export function LineCard({
               aria-label={copy.removeLabel(c.line.name)}
               startIcon={<Trash2 />}
               isDisabled={!ready}
-              // 저장 중 — 초점을 지키고 흐리지 않는다(05 30-16)
+              // 저장 중 — 포커스를 지키고 흐리지 않는다(05 30-16)
               aria-disabled={c.isBusy ? "true" : undefined}
               onPress={() => {
                 if (!c.isBusy) c.remove()

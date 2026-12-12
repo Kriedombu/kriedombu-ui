@@ -28,7 +28,7 @@ export type CommandResult = {
   text?: ReactNode
   /** 성공 + 경고 — 일어났다. 경고는 한 줄로 덧붙인다 */
   warning?: ReactNode
-  /** 다음에 할 일 — 앱의 단추 · 링크(화면 새로고침은 reload) */
+  /** 다음에 할 일 — 앱의 버튼 · 링크(화면 새로고침은 reload) */
   action?: ReactNode
 } & (
   | {
@@ -48,7 +48,7 @@ export type CommandResult = {
 export type ShowResult = (
   result: CommandResult | null,
   options?: {
-    /** 명령한 단추가 사라질 때 — 자리로 초점. 그때는 초점으로만 읽힌다 */
+    /** 명령한 버튼이 사라질 때 — 자리로 포커스. 그때는 포커스로만 읽힌다 */
     focus?: boolean
     /** 자리가 둘일 때 — Slot의 id */
     slot?: string
@@ -102,12 +102,12 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
   const textId = useId()
   const n = entry?.n ?? 0
   const isFocused = entry?.isFocused ?? false
-  // 초점을 받을 때만 tabindex를 단다(결정 189 — GOV.UK Frontend setFocus). 늘 달면 빈 자리를 NVDA가 「빈줄」로 읽는다.
-  // 옮길 결과가 오면 달고, 초점이 떠나면 뗀다. 초점이 있는 동안은 다음 결과 · 비우기에도 떼지 않는다(초점이 본문으로 사라지지 않게)
+  // 포커스를 받을 때만 tabindex를 단다(결정 189 — GOV.UK Frontend setFocus). 늘 달면 빈 자리를 NVDA가 「빈줄」로 읽는다.
+  // 옮길 결과가 오면 달고, 포커스가 떠나면 뗀다. 포커스가 있는 동안은 다음 결과 · 비우기에도 떼지 않는다(포커스가 본문으로 사라지지 않게)
   const [isHere, setHere] = useState(false)
   const [left, setLeft] = useState(0)
   useEffect(() => {
-    // 확인 창이 닫히며 초점을 연 단추에 돌려준 뒤에 옮긴다
+    // 확인 창이 닫히며 포커스를 연 버튼에 돌려준 뒤에 옮긴다
     if (n && isFocused) refocusAfterOverlay(ref.current)
   }, [n, isFocused])
   const r = entry?.result
@@ -125,7 +125,7 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
         if (e.target === e.currentTarget) setHere(true)
       }}
       onBlur={(e) => {
-        // 브라우저 창을 옮긴 것이면(문서의 초점은 그대로) 두고 본다
+        // 브라우저 창을 옮긴 것이면(문서의 포커스는 그대로) 두고 본다
         if (
           e.target !== e.currentTarget ||
           document.activeElement === e.currentTarget

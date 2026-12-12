@@ -29,7 +29,7 @@ const TILES = [
   [Ribbon, "결속 밴드", 9],
   [Hand, KO60, 18],
 ] as const
-/** 그림 비교 짝(견본 49r)과 같은 아이콘 · 이름 · 개수 */
+/** 스크린샷 비교 짝(데모 49r)과 같은 아이콘 · 이름 · 개수 */
 const SAMPLE_TILES = [
   [Box, "골판지 박스", 128],
   [Mail, "봉투", 64],
@@ -58,7 +58,7 @@ function Tiles({
           layout="tile"
           href={`#cat-${i}`}
           title={name}
-          // 견본 짝은 견본처럼 수와 「개」가 다른 글 마디(마디 사이에는 글자 짝 간격이 없어 폭이 0.02px 다름)
+          // 데모 짝은 데모처럼 수와 「개」가 다른 글 마디(마디 사이에는 글자 짝 간격이 없어 너비가 0.02px 다름)
           description={tiles === SAMPLE_TILES ? <>{n}개</> : `${n}개`}
           icon={<I />}
           data-testid={`${id}-${i}`}
@@ -140,7 +140,7 @@ export default function LinkCardDemo() {
         ))}
       </Section>
       <Section id="tiles-sample" title="시안 49r과 같은 여덟 칸">
-        <Tiles id="tiles-s" tiles={SAMPLE_TILES} label="분류(견본과 같은 칸)" />
+        <Tiles id="tiles-s" tiles={SAMPLE_TILES} label="분류(데모와 같은 칸)" />
       </Section>
       <Section
         id="media"

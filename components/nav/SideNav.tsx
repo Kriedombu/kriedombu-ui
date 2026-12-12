@@ -1,20 +1,20 @@
 "use client"
 
-// 81 옆 이동 막대 — 뼈대(명세 60의 81 · 05 60-4 · 60-5 · 60·70-2 · 3 · 9). 대런 어드민 그대로라 크기가 토큰이 아닌 고정 값이다
-// - 펼침 256 · 접힘 56(판 안 좌우 8 + 메뉴 칸 40×40 정사각형 + 8 — W2 판정 2-4 · 3-2). 폭 전환 200ms는 바깥 aside만 움직이고 판은 고정 폭(글이 세로로 서지 않음). 움직임 줄이기면 전환 없음
-// - 접히면 이름은 숨은 글, 풍선은 기다림 0(앞 풍선은 바로 치움 · Esc와 초점 이탈에 닫힘 · 터치에는 안 뜸 · aria-describedby로 잇지 않음)
-// - 펼친 Branch는 지금 위치를 품으면 늘 열림(단추는 aria-disabled)
-// - 접힌 Branch는 옆에 뜨는 하위 판(W2 판정 11 — WAI-ARIA APG 디스클로저 내비게이션 꼴): 단추(aria-expanded · aria-controls)에 올리거나
-//   키보드 초점이 가거나 누르면 막대 오른쪽 8에 하위 판(묶음 이름 + 하위 링크). 판은 단추 바로 뒤 DOM(Tab 순서 그대로)이고 popover="manual"로
+// 81 사이드 내비게이션 — 뼈대(명세 60의 81 · 05 60-4 · 60-5 · 60·70-2 · 3 · 9). 대런 어드민 그대로라 크기가 토큰이 아닌 고정 값이다
+// - 펼침 256 · 접힘 56(판 안 좌우 8 + 메뉴 칸 40×40 정사각형 + 8 — W2 판정 2-4 · 3-2). 너비 전환 200ms는 바깥 aside만 움직이고 판은 고정 너비(글이 세로로 서지 않음). 동작 줄이기면 전환 없음
+// - 접히면 이름은 숨은 글, 툴팁은 기다림 0(앞 툴팁은 바로 치움 · Esc와 포커스 이탈에 닫힘 · 터치에는 안 뜸 · aria-describedby로 잇지 않음)
+// - 펼친 Branch는 지금 위치를 품으면 늘 열림(버튼은 aria-disabled)
+// - 접힌 Branch는 옆에 뜨는 하위 판(W2 판정 11 — WAI-ARIA APG 디스클로저 내비게이션 꼴): 버튼(aria-expanded · aria-controls)에 올리거나
+//   키보드 포커스가 가거나 누르면 막대 오른쪽 8에 하위 판(묶음 이름 + 하위 링크). 판은 버튼 바로 뒤 DOM(Tab 순서 그대로)이고 popover="manual"로
 //   맨 위 층에 그린다(막대의 overflow에 잘리지 않음). 마우스가 아이콘에서 판으로 옮겨 가는 길에 다른 아이콘을 지나도 바뀌지 않게 —
 //   판이 열린 동안 다른 묶음은 SWITCH_MS 머물러야 바뀌고, 아이콘 · 판을 떠나면 CLOSE_MS 뒤에 닫힌다(지연 — hover intent).
-//   Enter · Space · → · ↓는 열고 첫 링크로, ↑는 끝 링크로, 판 안 ↑ ↓ Home End는 링크 사이, Esc · ←는 닫고 단추로. 판 밖을 누르거나
-//   초점이 묶음 밖으로 나가면 닫힘. 하위 링크를 누르면 접힌 채 이동하고 판은 닫힌다(초점은 단추로)
-// - 로고 줄 = 머리글 · 상단바와 같은 식 --c-h + --gut + --k(촘촘 60 — W2 판정 3-2) · 로고 그림(logo)은 펼침 · 접힘 모두, 이름(brand)은 접히면 숨은 글. 아래 자리의 사람(88 Person)은 접히면 얼굴만(이름 · 역할은 숨은 글)
-// - 셸을 감싼 칸(Shell)이 wideFrom 아래면 막대 대신 메뉴 단추(SideNav.Trigger) + 왼쪽 서랍 288. 상단바 접기 단추는 SideNav.RailToggle
-// - 막대 · 단추 · 접기 단추가 한 상태를 보게 SideNav.Root가 감싼다(Root 없이 쓰면 SideNav가 스스로 Root가 된다 — [만든 쪽])
+//   Enter · Space · → · ↓는 열고 첫 링크로, ↑는 끝 링크로, 판 안 ↑ ↓ Home End는 링크 사이, Esc · ←는 닫고 버튼으로. 판 밖을 누르거나
+//   포커스가 묶음 밖으로 나가면 닫힘. 하위 링크를 누르면 접힌 채 이동하고 판은 닫힌다(포커스는 버튼으로)
+// - 로고 줄 = 헤더 · 상단 바와 같은 식 --c-h + --gut + --k(촘촘 60 — W2 판정 3-2) · 로고 그림(logo)은 펼침 · 접힘 모두, 이름(brand)은 접히면 숨은 글. 아래 자리의 사람(88 Person)은 접히면 얼굴만(이름 · 역할은 숨은 글)
+// - 셸을 감싼 칸(Shell)이 wideFrom 아래면 막대 대신 메뉴 버튼(SideNav.Trigger) + 왼쪽 드로어 288. 상단 바 접기 버튼은 SideNav.RailToggle
+// - 막대 · 버튼 · 접기 버튼이 한 상태를 보게 SideNav.Root가 감싼다(Root 없이 쓰면 SideNav가 스스로 Root가 된다 — [만든 쪽])
 // 원본: 어드민 shell/side-panel.tsx:71-341 · shell.tsx:32-68 · topbar.tsx:21-44 · mobile-menu.tsx:12-42 · rail.ts · user-menu.tsx:25-74,
-//       견본 견본.jsx:79 · 179 · 되살림-B.jsx:134-171 · 251 · 부품.css:118-119 · 311-321
+//       데모 데모.jsx:79 · 179 · 복원-B.jsx:134-171 · 251 · 컴포넌트.css:118-119 · 311-321
 import { Disclosure } from "@heroui/react"
 import {
   ChevronRight,
@@ -54,13 +54,13 @@ export type SideNavGroup = { title?: string; items: readonly SideNavItem[] }
 
 export type SideNavProps = DomProps & {
   items: readonly SideNavGroup[]
-  /** 56으로 접힘 — 앱이 쿠키에 적어 첫 그림부터 맞춘다 */
+  /** 56으로 접힘 — 앱이 쿠키에 적어 첫 렌더부터 맞춘다 */
   isRail?: boolean
   defaultIsRail?: boolean
   onRailChange?: (isRail: boolean) => void
   /** 지금 주소 — 안 주면 지금 주소로 고른다(가장 구체적인 하나) */
   current?: string | null
-  /** 셸을 감싼 칸이 이 폭 아래면 메뉴 단추 + 서랍 */
+  /** 셸을 감싼 칸이 이 너비 아래면 메뉴 버튼 + 드로어 */
   wideFrom?: 768 | 1024
   /** 로고 줄의 이름 — 접히면 숨은 글 */
   brand?: ReactNode
@@ -92,7 +92,7 @@ const hrefsOf = (groups: readonly SideNavGroup[]) =>
 
 export type SideNavRootProps = SideNavProps & { children: ReactNode }
 
-/** 뿌리 — 옆 막대 · 메뉴 단추 · 접기 단추가 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로 — D6) */
+/** 루트 — 사이드바 · 메뉴 버튼 · 접기 버튼이 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로 — D6) */
 export function SideNavRoot({ children, ...props }: SideNavRootProps) {
   const { isRail, defaultIsRail = false, onRailChange, current, items } = props
   const [own, setOwn] = useState(defaultIsRail)
@@ -124,7 +124,7 @@ export function SideNavRoot({ children, ...props }: SideNavRootProps) {
   )
 }
 
-/** 아래 자리(footer)가 놓인 판이 접혔는가 — 막대 판은 뿌리 상태, 서랍 판은 늘 펼침. 셸 틀 AdminFrame의 사용자 메뉴가 접힌 막대에서만 풍선을 단다(결정 161 G2-3) */
+/** 아래 자리(footer)가 놓인 판이 접혔는가 — 막대 판은 루트 상태, 드로어 판은 늘 펼침. 셸 템플릿 AdminFrame의 사용자 메뉴가 접힌 막대에서만 툴팁을 단다(결정 161 G2-3) */
 const FootRailContext = createContext(false)
 /** 아래 자리 안에서 — 그 판이 접혔는가(판 밖이면 false). 패키지 안쪽 전용(진입점에서 내보내지 않음) */
 export const useSideFootRail = () => useContext(FootRailContext)
@@ -151,7 +151,7 @@ function useSideNav(what: string) {
   return NO_ROOT
 }
 
-/** 한 줄 — 접히면 그림만 + 숨은 이름 + 기다림 0 풍선 */
+/** 한 줄 — 접히면 그림만 + 숨은 이름 + 기다림 0 툴팁 */
 function ItemLink({
   href,
   label,
@@ -204,7 +204,7 @@ const linksIn = (el: HTMLElement | null) => [
   ...(el?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []),
 ]
 
-/** 접힌 Branch — 묶음 아이콘 단추 + 옆에 뜨는 하위 판(W2 판정 11) */
+/** 접힌 Branch — 묶음 아이콘 버튼 + 옆에 뜨는 하위 판(W2 판정 11) */
 function RailBranch({ item, now }: { item: SideNavItem; now: string | null }) {
   const { fly, openFly, closeFly } = useSideNav("SideNav")
   const key = item.href + item.label
@@ -221,9 +221,9 @@ function RailBranch({ item, now }: { item: SideNavItem; now: string | null }) {
   const pinned = useRef(false)
   // 마우스가 아이콘이나 판 위에 있음
   const over = useRef(false)
-  // 판에서 단추로 초점을 돌려줄 때는 초점으로 다시 열지 않는다
+  // 판에서 버튼으로 포커스를 돌려줄 때는 포커스로 다시 열지 않는다
   const quiet = useRef(false)
-  // 연 뒤 초점을 옮길 링크(첫 · 끝)
+  // 연 뒤 포커스를 옮길 링크(첫 · 끝)
   const focusTo = useRef<"first" | "last" | null>(null)
 
   const stop = () => clearTimeout(timer.current)
@@ -248,7 +248,7 @@ function RailBranch({ item, now }: { item: SideNavItem; now: string | null }) {
     quiet.current = false
   }
 
-  // 판을 맨 위 층에 보이고 자리를 잡는다 — 막대 오른쪽 8 · 단추 위 4, 화면 아래를 넘지 않게
+  // 판을 맨 위 층에 보이고 자리를 잡는다 — 막대 오른쪽 8 · 버튼 위 4, 화면 아래를 넘지 않게
   useLayoutEffect(() => {
     const el = panel.current
     if (!el || typeof el.showPopover !== "function") return
@@ -358,7 +358,7 @@ function RailBranch({ item, now }: { item: SideNavItem; now: string | null }) {
       ref={box}
       className="kui-side-fly-box"
       onBlur={(e) => {
-        // 초점이 묶음(단추 · 판) 밖으로 나가면 닫힘 — 마우스가 위에 있거나 누름으로 고정했으면 그대로
+        // 포커스가 묶음(버튼 · 판) 밖으로 나가면 닫힘 — 마우스가 위에 있거나 누름으로 고정했으면 그대로
         if (!inBox(e.relatedTarget) && !over.current && !pinned.current) hide()
       }}
     >
@@ -414,7 +414,7 @@ function RailBranch({ item, now }: { item: SideNavItem; now: string | null }) {
                 className="kui-side-fly-item"
                 prefetch={false}
                 onClick={() => {
-                  // 접힌 채 이동 — 판을 닫고 초점은 단추로(사라지는 판에 초점을 두지 않음)
+                  // 접힌 채 이동 — 판을 닫고 포커스는 버튼으로(사라지는 판에 포커스를 두지 않음)
                   hide()
                   backToButton()
                 }}
@@ -485,7 +485,7 @@ function Branch({
   )
 }
 
-/** 판 — 로고 줄 · 주 메뉴 · 아래 자리. fill이면 서랍 폭을 채운다(늘 펼침) */
+/** 판 — 로고 줄 · 주 메뉴 · 아래 자리. fill이면 드로어 너비를 채운다(늘 펼침) */
 function Panel({ fill = false }: { fill?: boolean }) {
   const copy = useCopy()
   const { props, isRail: rail, now } = useSideNav("SideNav")
@@ -561,7 +561,7 @@ function Panel({ fill = false }: { fill?: boolean }) {
 
 function Aside(rest: DomProps) {
   const { props, isRail, panelId } = useSideNav("SideNav")
-  // 뿌리는 div — 안의 nav 「주 메뉴」가 랜드마크. aside(complementary)로 감싸면 이름 없는 보조 영역 안에 주 메뉴가 들어간다(결정 174 D2)
+  // 루트는 div — 안의 nav 「주 메뉴」가 랜드마크. aside(complementary)로 감싸면 이름 없는 보조 영역 안에 주 메뉴가 들어간다(결정 174 D2)
   return (
     <div
       {...domProps(rest, "side-nav")}
@@ -586,7 +586,7 @@ function SideNavBase(props: Partial<SideNavProps>) {
   )
 }
 
-/** 좁은 폭의 메뉴 단추 — 왼쪽 서랍 288에 늘 펼친 판. 링크를 누르면 닫힌다. SideNav.Trigger와 같다 */
+/** 좁은 너비의 메뉴 버튼 — 왼쪽 드로어 288에 늘 펼친 판. 링크를 누르면 닫힌다. SideNav.Trigger와 같다 */
 export function SideNavTrigger(rest: DomProps) {
   const copy = useCopy()
   const { props } = useSideNav("SideNav.Trigger(SideNavTrigger)")
@@ -616,7 +616,7 @@ export function SideNavTrigger(rest: DomProps) {
   )
 }
 
-/** 상단바 접기 · 펼치기 단추 — 넓은 폭에서만. SideNav.RailToggle과 같다 */
+/** 상단 바 접기 · 펼치기 버튼 — 넓은 너비에서만. SideNav.RailToggle과 같다 */
 export function SideNavRailToggle(rest: DomProps) {
   const copy = useCopy()
   const { props, isRail, setRail, panelId } = useSideNav(

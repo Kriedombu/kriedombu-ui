@@ -1,4 +1,4 @@
-// 10 BackToTop — 명세 10의 시험 줄 · UC-10
+// 10 BackToTop — 명세 10의 테스트 줄 · UC-10
 import { WAIT_MS } from "../lib.mjs"
 
 const BTT = '[data-slot="back-to-top"]'
@@ -58,7 +58,7 @@ export default {
       await to(t, 0)
       t.eq(await count(t), 0, "다시 맨 위")
     },
-    "모양 — 정사각 · 모서리 --c-r · 선 border · 바탕 surface · 층 30 · 그림자":
+    "모양 — 정사각 · radius --c-r · 선 border · 바탕 surface · 층 30 · 그림자":
       async (t) => {
         for (const [d, h, r] of [
           ["compact", 32, "6px"],
@@ -71,7 +71,7 @@ export default {
             await t.page.locator(BTN).waitFor()
             const b = await t.rect(BTN)
             t.eq([b.w, b.h], [h, h], `${d} 크기`)
-            t.eq(await t.css(BTN, "border-top-left-radius"), r, `${d} 모서리`)
+            t.eq(await t.css(BTN, "border-top-left-radius"), r, `${d} radius`)
             t.eq(
               await t.css(BTN, "border-top-color"),
               await t.token(BTN, "border"),
@@ -86,7 +86,7 @@ export default {
             t.ok(/0px 2px 8px/.test(await t.css(BTN, "box-shadow")), "그림자")
           }
       },
-    "누르면 맨 위 · 초점은 본문 · 가는 중 사라지지 않음 · 끝나면 사라짐":
+    "누르면 맨 위 · 포커스는 본문 · 가는 중 사라지지 않음 · 끝나면 사라짐":
       async (t) => {
         await down(t)
         await t.page.evaluate(() => {
@@ -99,7 +99,7 @@ export default {
           })
         })
         await t.$(BTN).click()
-        t.ok(await mainFocused(t), "초점")
+        t.ok(await mainFocused(t), "포커스")
         t.eq(await top(t), 0, "맨 위")
         await t.page.locator(BTT).waitFor({ state: "detached" })
         const seen = await t.page.evaluate(() => window.__seen)
@@ -161,7 +161,7 @@ export default {
         "최대 2번"
       )
     },
-    "휠 · 방향키 · 페이지 글쇠 · 터치 — 가는 중이면 그 자리에서 그만둠": async (
+    "휠 · 방향키 · 페이지 키 · 터치 — 가는 중이면 그 자리에서 그만둠": async (
       t
     ) => {
       for (const how of ["wheel", "ArrowDown", "PageDown", "touchstart"]) {
@@ -189,19 +189,19 @@ export default {
         t.ok(at > 30, `${how} 멈춘 자리 ${at}`)
       }
     },
-    "움직임 줄이기 — 바로": Object.assign(
+    "동작 줄이기 — 바로": Object.assign(
       async (t) => {
         await down(t)
         await t.$(BTN).click()
         t.eq(await y(t), 0, "바로 맨 위")
-        t.ok(await mainFocused(t), "초점")
+        t.ok(await mainFocused(t), "포커스")
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "두 번 빠르게 · 움직임 줄이기 — 단추가 바로 사라져도 둘째 누름은 아래 본문에 닿지 않음 · 초점은 본문(UC-10-14 · 결정 186)":
+    "두 번 빠르게 · 동작 줄이기 — 버튼이 바로 사라져도 둘째 누름은 아래 본문에 닿지 않음 · 포커스는 본문(UC-10-14 · 결정 186)":
       Object.assign(
         async (t) => {
-          // 움직임 줄이기면 첫 누름에 바로 맨 위 → 단추가 문서에서 빠진다 → 같은 자리 둘째 누름이 그 아래 본문에 떨어진다(고스트 클릭).
+          // 동작 줄이기면 첫 누름에 바로 맨 위 → 버튼이 문서에서 빠진다 → 같은 자리 둘째 누름이 그 아래 본문에 떨어진다(고스트 클릭).
           // 쥔 시계라 두 누름 사이 performance.now가 0 — 부하로 사이가 늘어도 같은 연속 클릭(components/behavior/ghost-click.ts)
           await t.openHeld()
           await to(t, 2200)
@@ -224,20 +224,20 @@ export default {
             0,
             "둘째 누름이 문서에 닿지 않음"
           )
-          t.ok(await mainFocused(t), "초점은 본문")
+          t.ok(await mainFocused(t), "포커스는 본문")
         },
         { context: { reducedMotion: "reduce" } }
       ),
-    "두 번 빠르게 — 맨 위 · 초점은 본문": async (t) => {
+    "두 번 빠르게 — 맨 위 · 포커스는 본문": async (t) => {
       await down(t)
-      // 첫 누름의 부드러운 스크롤이 맨 위에 닿으면 단추가 사라진다(BackToTop — 실제 시간의 스크롤 · 쥔 시계 밖). Playwright 두 누름 사이가
-      // 부하에서 늘면 둘째 누름이 사라진 단추 아래의 본문에 닿아 초점을 옮겼다(DOUBLE_GAP=1500 옛 꼴 「초점」 빨강) — 두 누름을 쪽 안 한 번에(사이 0)
+      // 첫 누름의 부드러운 스크롤이 맨 위에 닿으면 버튼이 사라진다(BackToTop — 실제 시간의 스크롤 · 쥔 시계 밖). Playwright 두 누름 사이가
+      // 부하에서 늘면 둘째 누름이 사라진 버튼 아래의 본문에 닿아 포커스를 옮겼다(DOUBLE_GAP=1500 옛 꼴 「포커스」 빨강) — 두 누름을 쪽 안 한 번에(사이 0)
       await t.$(BTN).evaluate((b) => {
         b.click()
         b.click()
       })
       t.eq(await top(t), 0, "맨 위")
-      t.ok(await mainFocused(t), "초점")
+      t.ok(await mainFocused(t), "포커스")
     },
     "토스트 · 아래 막대 위로 8 비킴 · 사라지면 내려옴 · 다른 세로 줄은 비키지 않음":
       async (t) => {
@@ -283,7 +283,7 @@ export default {
         }
       },
     "들어오며 움직인 것은 450 뒤 다시 잼": async (t) => {
-      // 다시 재는 AGAIN_MS 450(setTimeout) · 재기(requestAnimationFrame) · 토스트가 올라오는 0.2초 — 쥔 시계로(실제 시간 1초로 재면 부하에서 다시 재기가 늦어 단추가 토스트 밑에 남았다)
+      // 다시 재는 AGAIN_MS 450(setTimeout) · 재기(requestAnimationFrame) · 토스트가 올라오는 0.2초 — 쥔 시계로(실제 시간 1초로 재면 부하에서 다시 재기가 늦어 버튼이 토스트 밑에 남았다)
       await t.openHeld()
       await to(t, 2200)
       await t.page.locator(BTN).waitFor()
@@ -343,7 +343,7 @@ export default {
       await t.wait(600)
       t.eq(await count(t), 1, "토스트만")
     },
-    "Tab 초점이 단추 밑에 숨지 않음 · 문서 끝(본문 뒤)": async (t) => {
+    "Tab 포커스가 버튼 밑에 숨지 않음 · 문서 끝(본문 뒤)": async (t) => {
       await t.page.setViewportSize({ width: 360, height: 700 })
       await down(t)
       t.eq(
@@ -364,7 +364,7 @@ export default {
         ),
         "본문 뒤"
       )
-      // 단추가 놓인 줄보다 위의 링크부터 아래로 옮긴다
+      // 버튼이 놓인 줄보다 위의 링크부터 아래로 옮긴다
       await t.page.evaluate(() => {
         const links = [...document.querySelectorAll('[data-testid^="item-"]')]
         const last = links.findLast(
@@ -394,13 +394,13 @@ export default {
       }
       t.ok(seen > 5 || t.engine === "webkit", `본 링크 ${seen}`)
     },
-    "역할 · 이름 · 풍선": async (t) => {
+    "역할 · 이름 · 툴팁": async (t) => {
       await down(t)
       t.ok(/button "맨 위로"/.test(await t.aria(BTN)), "이름")
       await t.$(BTN).hover()
       const tip = t.page.locator('[data-slot="tooltip"]')
       await tip.waitFor()
-      t.eq((await tip.innerText()).trim(), "맨 위로", "풍선")
+      t.eq((await tip.innerText()).trim(), "맨 위로", "툴팁")
     },
     "내려온 채 새로고침 — 붙은 뒤 나타남 · 서버 글에는 없음": async (t) => {
       const body = await (
@@ -423,7 +423,7 @@ export default {
       await t.page.emulateMedia({ media: "print" })
       t.ok(!(await t.$(BTN).isVisible()), "인쇄")
     },
-    "강제 색 — 테두리가 보임": Object.assign(
+    "강제 색상 — 테두리가 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await down(t)

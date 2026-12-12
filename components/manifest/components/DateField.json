@@ -192,7 +192,7 @@
   "stories": [
     {
       "id": "date-field--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { DateField, dateText } from \"kriedombu-ui\"\n\n<DateField label=\"희망 납기\" name=\"due\" withCalendar />\n<p>{dateText(due, { style: \"monthDay\", weekday: true, today })}까지 받습니다.</p>"
     },
     {

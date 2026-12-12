@@ -1,6 +1,6 @@
-// 8 PrintButton — 명세 10의 시험 줄 · UC-8
+// 8 PrintButton — 명세 10의 테스트 줄 · UC-8
 const shown = (t, id) => t.$(id).isVisible()
-// 실물 부품 안쪽 — 39 DataTable의 넘김 칸(96) · 고정 열 · 94 Columns의 격자
+// 실물 컴포넌트 안쪽 — 39 DataTable의 넘김 칸(96) · 고정 열 · 94 Columns의 그리드
 const SCROLL = '[data-testid="p-table"] [data-slot="scroll-shadow"]'
 const PIN = '[data-testid="p-table"] td[data-pinned]:not(.kui-table-menu)'
 const COLS = '[data-testid="p-columns"] .kui-columns'
@@ -8,7 +8,7 @@ const COLS = '[data-testid="p-columns"] .kui-columns'
 export default {
   slug: "print-button",
   tests: {
-    "누르면 window.print 한 번 · Enter · Space도 · 초점 그대로 · 앱 함수면 그것만":
+    "누르면 window.print 한 번 · Enter · Space도 · 포커스 그대로 · 앱 함수면 그것만":
       async (t) => {
         await t.page.addInitScript(() => {
           window.__prints = 0
@@ -21,8 +21,8 @@ export default {
         await t.$("@print").focus()
         await t.page.keyboard.press("Enter")
         await t.page.keyboard.press("Space")
-        t.eq(await n(), 3, "글쇠")
-        t.eq(await t.focused(), "print", "초점")
+        t.eq(await n(), 3, "키")
+        t.eq(await t.focused(), "print", "포커스")
         await t.$("@wrapped").click()
         t.eq(await n(), 3, "앱 함수면 부르지 않음")
         t.eq(await t.$("@wrapped-count").textContent(), "1", "앱 함수")
@@ -43,7 +43,7 @@ export default {
         "선"
       )
     },
-    "인쇄 — 틀 · 감출 것 · 페이지 번호 · 줄 메뉴 · 단추가 빠지고 본문은 남음":
+    "인쇄 — 템플릿 · 감출 것 · 페이지 번호 · 행 메뉴 · 버튼이 빠지고 본문은 남음":
       async (t) => {
         await t.open()
         const gone = [
@@ -58,7 +58,7 @@ export default {
         for (const id of gone) t.ok(await shown(t, `@p-${id}`), `화면 ${id}`)
         await t.page.emulateMedia({ media: "print" })
         for (const id of gone) t.ok(!(await shown(t, `@p-${id}`)), `인쇄 ${id}`)
-        t.ok(!(await shown(t, "@print")), "인쇄 단추")
+        t.ok(!(await shown(t, "@print")), "인쇄 버튼")
         t.ok(await shown(t, "@p-body"), "본문")
       },
     "인쇄 — 글 링크가 둘레 글과 같음(라이트 · 다크)": async (t) => {
@@ -117,7 +117,7 @@ export default {
         t.eq(await t.overflow(), 0, `${w}`)
       }
     },
-    "강제 색 — 단추가 보임": Object.assign(
+    "강제 색상 — 버튼이 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

@@ -1,4 +1,4 @@
-// 화면6 · 6r 로그인 — 명세 70 화면6(시험: 붙기 전에 적고 제출해도 글이 남음 · 폰 세로 스크롤 0 · 오류 글이 떠도 판 위쪽이 화면 안) · UC-화면6-01-13 · 05 60·70-27
+// 화면6 · 6r 로그인 — 명세 70 화면6(테스트: 하이드레이션 전에 적고 제출해도 글이 남음 · 폰 세로 스크롤 0 · 오류 글이 떠도 판 위쪽이 화면 안) · UC-화면6-01-13 · 05 60·70-27
 import { K } from "../lib.mjs"
 import { holdScripts } from "../behavior-lib.mjs"
 import {
@@ -11,7 +11,7 @@ import {
   until,
 } from "./_lib.mjs"
 
-// 판은 틀이 그림(결정 162 G15 — FocusPage header) — 한 열의 판
+// 판은 템플릿이 그림(결정 162 G15 — FocusPage header) — 한 열의 판
 const PANEL = '[data-slot="focus-main"] > [data-slot="panel"]'
 const BTN = '[data-testid="login"]'
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
@@ -70,7 +70,7 @@ export default {
         const p = await box(t, PANEL)
         t.near(p.y - (n.y + n.height), 16, 0.5, "판과 사이 16")
       },
-    "UC-화면6-01 1280 · 375 — 가운데 판 하나 최대 400 · 바깥 --gut · 칸 사이 --k · 주 단추 꽉 참 · 별표 없음":
+    "UC-화면6-01 1280 · 375 — 가운데 판 하나 최대 400 · 바깥 --gut · 칸 사이 --k · primary 버튼 꽉 참 · 별표 없음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -91,7 +91,7 @@ export default {
         t.near(q.x, 16, 1, "바깥 16")
         const b = await box(t, BTN)
         const f = await box(t, `${PANEL} form`)
-        t.near(b.width, f.width, 1, "단추 꽉 참")
+        t.near(b.width, f.width, 1, "버튼 꽉 참")
         const gap = await t.page
           .locator(`${PANEL} form`)
           .evaluate((e) => getComputedStyle(e).rowGap)
@@ -112,7 +112,7 @@ export default {
         "위아래"
       )
     },
-    "UC-화면6-03 빈 칸으로 Enter — 제출할 때 검사 · 첫 오류 칸 초점 · 치는 동안은 오류 없음":
+    "UC-화면6-03 빈 칸으로 Enter — 제출할 때 검사 · 첫 오류 칸 포커스 · 치는 동안은 오류 없음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -134,7 +134,7 @@ export default {
           "두 칸 오류"
         )
       },
-    "UC-화면6-04 거절 — 폼 위 알림(남은 시도) 한 번 · 두 칸 오류 · 첫 칸 초점 · 적은 값 그대로":
+    "UC-화면6-04 거절 — 폼 위 알림(남은 시도) 한 번 · 두 칸 오류 · 첫 칸 포커스 · 적은 값 그대로":
       async (t) => {
         await begin(t)
         await t.open()
@@ -161,7 +161,7 @@ export default {
           "값 그대로"
         )
       },
-    "UC-화면6-05 처리 중 — 칸과 단추 잠김 · 폭 그대로": async (t) => {
+    "UC-화면6-05 처리 중 — 칸과 버튼 잠김 · 너비 그대로": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, BTN)
@@ -182,7 +182,7 @@ export default {
           ),
         "칸 잠김"
       )
-      t.near((await box(t, BTN)).width, w, 0.5, "폭 그대로")
+      t.near((await box(t, BTN)).width, w, 0.5, "너비 그대로")
     },
     "UC-화면6-07 오류(500) — 폼 위 알림 · 값 그대로 · 다시 누를 수 있음":
       async (t) => {
@@ -196,7 +196,7 @@ export default {
         )
         t.ok(await t.$(BTN).isEnabled(), "다시 누를 수 있음")
       },
-    "05 60·70-27 잠김 · 막힌 계정 — 단추를 막지 않고 누르면 알림": async (
+    "05 60·70-27 잠김 · 막힌 계정 — 버튼을 막지 않고 누르면 알림": async (
       t
     ) => {
       await begin(t)
@@ -220,7 +220,7 @@ export default {
       await t.page
         .locator('[role="alert"]', { hasText: "로그인이 잠겼습니다" })
         .waitFor()
-      t.ok(await t.$(BTN).isEnabled(), "단추 막지 않음")
+      t.ok(await t.$(BTN).isEnabled(), "버튼 막지 않음")
       await t.open({ state: "forbidden" })
       await t.page.locator('[role="alert"]', { hasText: "막힌 계정" }).waitFor()
     },
@@ -250,13 +250,13 @@ export default {
           .evaluate((e) => e.getBoundingClientRect().top + scrollY)
         t.ok(p >= 0, "판 위쪽이 화면 밖으로 나가지 않음")
       },
-    "UC-화면6-11 붙기 전에 자동 완성 + 유지 체크 + 로그인 — 아무 일 없음 · 붙은 뒤 글과 체크가 남음":
+    "UC-화면6-11 하이드레이션 전에 자동 완성 + 유지 체크 + 로그인 — 아무 일 없음 · 붙은 뒤 글과 체크가 남음":
       async (t) => {
         await begin(t)
         const release = await holdScripts(t, "/screens/login", BTN)
         await fill(t, "manager@example.com", "password1")
         await t.page.locator('input[name="keep"]').evaluate((i) => i.click())
-        // 웹킷은 붙기 전 누름의 기다림이 끝나지 않는다(잼) — 같은 누름 사건을 바로 보낸다
+        // 웹킷은 하이드레이션 전 누름의 기다림이 끝나지 않는다(잼) — 같은 누름 사건을 바로 보낸다
         await t.$(BTN).dispatchEvent("click")
         await t.wait(300)
         t.ok(t.page.url().endsWith("/screens/login"), "그대로")

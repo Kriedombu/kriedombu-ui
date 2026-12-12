@@ -121,14 +121,14 @@
       "tsType": {
         "name": "readonly SelectOption[]"
       },
-      "description": "보기 목록 — { value, label }"
+      "description": "옵션 목록 — { value, label }"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "string | null"
       },
-      "description": "선택한 값(조절됨)"
+      "description": "선택한 값(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -183,7 +183,7 @@
   "stories": [
     {
       "id": "select--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Select } from \"kriedombu-ui\"\n\n<Select label=\"거래처 등급\" name=\"grade\" options={GRADES} width=\"half\" />"
     },
     {

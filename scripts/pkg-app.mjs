@@ -1,7 +1,7 @@
-// 묶음 앱(첫 일 3절 7 · 8 — 기준 주소의 「묶음」 = `pnpm pack`을 설치한 앱) — 레포 밖 KUI_PACK_DIR에 견본 앱을 옮기고
-// components/ 대신 tgz를 설치해 빌드한다. 띄우기 · 시험은 스위치 하나: KUI_SOURCE=pack pnpm check:parts (scripts/lib/source.mjs)
-//   ① pnpm pack(prepack이 pnpm pkg:build) → tgz  ② 견본 앱 파일을 옮김 — components/는 옮기지 않는다
-//   ③ 견본 앱이 components/를 부르는 자리는 CSS 셋뿐(JS는 이미 kriedombu-ui · kriedombu-ui/next로 부른다 — 린트) → 패키지 이름으로.
+// 묶음 앱(첫 일 3절 7 · 8 — 기준 주소의 「묶음」 = `pnpm pack`을 설치한 앱) — 레포 밖 KUI_PACK_DIR에 데모 앱을 옮기고
+// components/ 대신 tgz를 설치해 빌드한다. 띄우기 · 테스트는 스위치 하나: KUI_SOURCE=pack pnpm check:parts (scripts/lib/source.mjs)
+//   ① pnpm pack(prepack이 pnpm pkg:build) → tgz  ② 데모 앱 파일을 옮김 — components/는 옮기지 않는다
+//   ③ 데모 앱이 components/를 부르는 자리는 CSS 셋뿐(JS는 이미 kriedombu-ui · kriedombu-ui/next로 부른다 — 린트) → 패키지 이름으로.
 //      그 밖에 components/를 부르는 곳이 있으면 멈춘다  ④ tsconfig의 kriedombu-ui paths를 뺀다(node_modules의 exports로 찾게)
 //   ⑤ package.json = 레포의 dependencies · devDependencies + kriedombu-ui(tgz). 잠금 파일도 레포 것을 옮겨 같은 판으로 푼다 —
 //      사본과 묶음의 차이가 패키지 경계 하나뿐이게(잠금 없이 새로 풀면 @adobe/react-spectrum 3.47.7이 react-aria-components 1.22.1을
@@ -47,7 +47,7 @@ run("pnpm", ["pack", "--pack-destination", PACK_DIR], { cwd: REPO })
 const tgz = readdirSync(PACK_DIR).find((f) => f.endsWith(".tgz"))
 if (!tgz) throw new Error("tgz가 없다")
 
-// ② 견본 앱 파일
+// ② 데모 앱 파일
 const COPY = [
   "app",
   "lib",
@@ -57,9 +57,9 @@ const COPY = [
   "postcss.config.mjs",
   "pnpm-workspace.yaml",
   "pnpm-lock.yaml",
-  // 부품 목차 첫 화면이 읽는 W2 판정(app/(kui)/page.tsx)
-  "docs/W2-부품판정.json",
-  // 황금 페이지(D10 ⑤ — app/golden/[slug]가 그림). 앱 꼴 파일이라 묶음 앱에서는 설치한 패키지로 빌드된다(앱이 dist/golden을 옮겨 쓴 모습)
+  // 컴포넌트 목록 첫 화면이 읽는 W2 판정(app/(kui)/page.tsx)
+  "docs/W2-컴포넌트판정.json",
+  // 예제 페이지(D10 ⑤ — app/golden/[slug]가 그림). 앱 꼴 파일이라 묶음 앱에서는 설치한 패키지로 빌드된다(앱이 dist/golden을 옮겨 쓴 모습)
   "golden",
 ]
 for (const f of COPY)
@@ -96,7 +96,7 @@ for (const f of walk(PACK_DIR).filter((x) => /\.(css|tsx?|mjs)$/.test(x))) {
 }
 if (left.length) {
   console.error(
-    `묶음 앱 실패 — 견본 앱이 패키지 이름이 아닌 길로 components/를 부른다\n- ${left.join("\n- ")}`
+    `묶음 앱 실패 — 데모 앱이 패키지 이름이 아닌 길로 components/를 부른다\n- ${left.join("\n- ")}`
   )
   process.exit(1)
 }
@@ -141,5 +141,5 @@ run("pnpm", ["exec", "next", "build"], {
   env: { ...process.env, NEXT_PUBLIC_REVIEW: review },
 })
 console.log(
-  `묶음 앱 — ${PACK_DIR} · ${tgz} · ${review === "1" ? "검토" : "일반"} 빌드. 시험: KUI_SOURCE=pack pnpm check:parts`
+  `묶음 앱 — ${PACK_DIR} · ${tgz} · ${review === "1" ? "검토" : "일반"} 빌드. 테스트: KUI_SOURCE=pack pnpm check:parts`
 )

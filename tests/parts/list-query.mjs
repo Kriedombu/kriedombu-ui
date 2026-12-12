@@ -1,4 +1,4 @@
-// 101 useListQuery 묶음 — 명세 70의 시험 줄 · UC-101 · 05 70-7 · 05 60·70-17
+// 101 useListQuery 묶음 — 명세 70의 테스트 줄 · UC-101 · 05 70-7 · 05 60·70-17
 import { countRsc, holdScripts, pick, press } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 import { CLOCK_T0, WAIT_MS } from "../lib.mjs"
@@ -9,7 +9,7 @@ const start = async (t, query = "") => {
   await t.page.goto(`${t.base}/parts/list-query${query}`, { waitUntil: "load" })
   await hydrated(t, '[data-testid="q"]')
 }
-/** 시계를 시험이 쥐고 연다(t.openHeld와 같은 차례 — 이 묶음은 start로 연다). 디바운스 300은 그 뒤 t.tick으로만 간다 */
+/** 시계를 테스트가 쥐고 연다(t.openHeld와 같은 차례 — 이 묶음은 start로 연다). 디바운스 300은 그 뒤 t.tick으로만 간다 */
 const startHeld = async (t, query = "") => {
   await t.page.clock.install({ time: new Date(CLOCK_T0) })
   await start(t, query)
@@ -36,9 +36,9 @@ const urlHas = (t, re) =>
   t.page.waitForURL((u) => re.test(decodeURIComponent(u.search)), {
     timeout: WAIT_MS,
   })
-/** 앞 화면(미리 받기 없는 파일)을 두고 견본으로 — 뒤로 갈 곳 */
+/** 앞 화면(미리 받기 없는 파일)을 두고 데모로 — 뒤로 갈 곳 */
 const fromBlank = async (t, query = "") => {
-  // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+  // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
   await t.page.goto(`${t.base}/icon.svg`)
   await start(t, query)
 }
@@ -199,7 +199,7 @@ export default {
         await t.wait(500)
         t.eq(await instant(t), ["커피"], "또 안 나감")
       },
-    "UC-101-08 칸에 초점이 있으면 밖 검색어가 덮지 않음 · 떠나 있으면 주소 값":
+    "UC-101-08 칸에 포커스가 있으면 밖 검색어가 덮지 않음 · 떠나 있으면 주소 값":
       async (t) => {
         await start(t)
         await t.$("@outside-q").click()
@@ -212,17 +212,17 @@ export default {
         await t.$("@outside-q").evaluate((b) => b.click())
         await urlHas(t, /q=박스/)
         await t.wait(300)
-        t.eq(await q(t).inputValue(), "", "초점 중 — 덮지 않음")
+        t.eq(await q(t).inputValue(), "", "포커스 중 — 덮지 않음")
         t.ok(
           await t.page.evaluate(
             () =>
               document.activeElement ===
               document.querySelector('[data-testid="q"]')
           ),
-          "초점 그대로"
+          "포커스 그대로"
         )
       },
-    "UC-101-09 붙기 전에 친 「원두」 — 붙은 직후 칸에 남고 그 값으로 검색":
+    "UC-101-09 하이드레이션 전에 친 「원두」 — 붙은 직후 칸에 남고 그 값으로 검색":
       async (t) => {
         const release = await holdScripts(
           t,
@@ -266,7 +266,7 @@ export default {
     "UC-101-13 자바스크립트 없이 검색 폼 — GET · keepFor가 다른 조건을 싣고 검색어 · 페이지는 뺌":
       Object.assign(
         async (t) => {
-          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(
             `${t.base}/parts/list-query?status=ship&sort=name&page=2&q=old`
           )
@@ -355,7 +355,7 @@ export default {
       await hydrated(t, '[data-testid="q"]')
       t.eq([await t.$("@count").textContent(), await rows(t)], a, "새로고침")
       const other = await t.page.context().newPage()
-      // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+      // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
       await other.goto(
         `${t.base}/parts/list-query?status=ship&sort=name&page=2`
       )

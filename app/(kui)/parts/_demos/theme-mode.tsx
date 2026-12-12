@@ -13,7 +13,7 @@ const MODES = [
   ["dark", "다크"],
 ] as const
 
-/** 같은 탭의 단추 묶음 — 둘을 두어 한쪽에서 바꾸면 다른 쪽도 따라오는지 본다 */
+/** 같은 탭의 버튼 그룹 — 둘을 두어 한쪽에서 바꾸면 다른 쪽도 따라오는지 본다 */
 function Modes({ id }: { id: string }) {
   const { mode, theme, setMode } = useTheme()
   return (

@@ -1,4 +1,4 @@
-// 81 옆 이동 막대 — 서버 컴포넌트 견본(D6 설치 시험): 하위 부품을 이름(SideNavRoot · SideNavTrigger · SideNavRailToggle)으로 부른다.
+// 81 사이드 내비게이션 — 서버 컴포넌트 데모(D6 설치 테스트): 하위 컴포넌트를 이름(SideNavRoot · SideNavTrigger · SideNavRailToggle)으로 부른다.
 // 점 붙은 SideNav.Root는 "use client" 파일 안에서만 — 서버에서는 클라이언트 참조라 undefined(check:exports). 클라이언트 쪽은 _side-nav.tsx
 import { Home, ShoppingCart } from "lucide-react"
 import {

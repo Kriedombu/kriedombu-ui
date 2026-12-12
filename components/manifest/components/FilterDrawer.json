@@ -3,7 +3,7 @@
   "name": "FilterDrawer",
   "path": "dist/choice/FilterDrawer.d.ts",
   "import": "import { FilterDrawer } from \"kriedombu-ui\"",
-  "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+  "summary": "목록을 조건으로 좁힐 때 — 목록 위 툴바(어드민) · 왼쪽 패널 또는 드로어(웹)",
   "avoid": "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
   "description": "",
   "jsDocTags": {},
@@ -145,7 +145,7 @@
   "stories": [
     {
       "id": "filter-drawer--1",
-      "name": "황금 페이지 list-page",
+      "name": "예제 페이지 list-page",
       "snippet": "import { FilterDrawer, FilterPanel } from \"kriedombu-ui\"\n\n<FilterDrawer label=\"필터\" resetHref={PATH}>\n  <FilterPanel groups={GROUPS} headingLevel={3} />\n</FilterDrawer>"
     },
     {

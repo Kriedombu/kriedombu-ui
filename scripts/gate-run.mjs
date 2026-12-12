@@ -4,8 +4,8 @@
 // 단계 목록은 package.json "gate"에서 읽는다 — 게이트를 고치면 실행기도 따라온다(따로 적은 목록 없음)
 // 몫(결정 133 — 맥 ↔ 스팀덱 동시):
 //   all   게이트 그대로(한 기계)
-//   mac   게이트 그대로 + 부품 시험 · 판정은 chromium만
-//   deck  검토 빌드 · 묶음 앱 + 부품 시험 · 판정의 firefox · webkit(그림 비교 없음 — 기준 그림이 맥 바이트)
+//   mac   게이트 그대로 + 컴포넌트 테스트 · 판정은 chromium만
+//   deck  검토 빌드 · 묶음 앱 + 컴포넌트 테스트 · 판정의 firefox · webkit(스크린샷 비교 없음 — 기준 이미지가 맥 바이트)
 //   mac ∪ deck = all(gate-run.test.mjs가 본다)
 // 동시 실행(명령 하나 안의 자식 프로세스 — 백그라운드 아님):
 //   정적 단계(build:review 앞)는 STATIC_CONCURRENCY(기본 4)개씩 함께 — 레포 dist를 다시 쓰는 check:pkg만 그 뒤에 홀로
@@ -46,7 +46,7 @@ const SPLIT = ["check:parts", "check:judgement"]
 const DECK_CHAIN = ["build:review", "pkg:app"]
 const CHAIN = new Set(["build:review", "pkg:app", "build"])
 /** 앞 단계가 실패하면 뜻이 없는 단계 — 그 단계가 기대는 앞 단계(사슬)
- *  검토 빌드(.next-review)를 띄워 재는 브라우저 단계 → build:review · 묶음 앱을 재는 단계(황금 페이지 앱 · 판정의 pack) → pkg:app ·
+ *  검토 빌드(.next-review)를 띄워 재는 브라우저 단계 → build:review · 묶음 앱을 재는 단계(예제 페이지 앱 · 판정의 pack) → pkg:app ·
  *  check:tokens → build. pkg:app은 묶음 안에서 스스로 검토 빌드를 한다(레포 build:review에 기대지 않음) */
 const NEEDS_PACK = new Set(["check:golden-app", "check:judgement"])
 const NO_REVIEW = new Set([

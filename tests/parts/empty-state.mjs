@@ -1,4 +1,4 @@
-// 67 EmptyState — 명세 50의 시험 줄 · UC-67
+// 67 EmptyState — 명세 50의 테스트 줄 · UC-67
 const focusables = (t, s) =>
   t
     .$(s)
@@ -31,7 +31,7 @@ export default [
               )
               t.eq(await t.css("@none", "padding-left"), "24px", "여백 24")
               t.eq(await t.css("@none", "row-gap"), "8px", "사이 8")
-              t.eq(await t.css("@none", "border-radius"), r, "모서리")
+              t.eq(await t.css("@none", "border-radius"), r, "radius")
               t.eq(await t.css("@none", "text-align"), "start", "왼쪽")
               t.eq(await t.css(".kui-empty-title", "font-size"), s, "제목 --s")
               t.eq(await t.css(".kui-empty-title", "font-weight"), "600", "600")
@@ -87,7 +87,7 @@ export default [
         t.eq(await t.$("@filtered").textContent(), "없음", "풀림")
         t.near(await at(t), y, 1, "자리")
       },
-      "접근성 — 역할 없음 · level이면 heading · 뿌리 속성 · 상자에 초점 없음":
+      "접근성 — 역할 없음 · level이면 heading · 루트 속성 · 상자에 포커스 없음":
         async (t) => {
           await t.open()
           for (const k of ["none", "filter", "page", "guest", "line"])
@@ -118,7 +118,7 @@ export default [
             "level 없음"
           )
         },
-      "키보드 — Tab은 동작 단추에만 · Enter": async (t) => {
+      "키보드 — Tab은 동작 버튼에만 · Enter": async (t) => {
         await t.open({ q: "a" })
         await t.$("@reset").focus()
         await t.page.keyboard.press("Enter")
@@ -159,13 +159,13 @@ export default [
           "굵지 않음"
         )
       },
-      "표 안 — 폭을 채우고 바깥 여백 없음 · 선이 두 줄로 보이지 않음": async (
+      "표 안 — 너비를 채우고 바깥 여백 없음 · 선이 두 줄로 보이지 않음": async (
         t
       ) => {
         await t.open()
         const td = await t.rect('[data-testid="table"] td')
         const box = await t.rect("@in-table")
-        t.near(box.w, td.w, 2, "폭")
+        t.near(box.w, td.w, 2, "너비")
         t.eq(await t.css("@in-table", "margin"), "0px", "바깥 여백")
         t.eq(
           await t.css("@in-table", "border-top-color"),
@@ -173,7 +173,7 @@ export default [
           "점선이 안 보임"
         )
       },
-      "단추 둘 — 360 · 320에서 줄바꿈 · 사이 8/12 · 넘침 0": async (t) => {
+      "버튼 둘 — 360 · 320에서 줄바꿈 · 사이 8/12 · 넘침 0": async (t) => {
         await t.open()
         t.eq(
           [
@@ -190,10 +190,10 @@ export default [
           const ys = await t.page
             .locator('[data-testid="long"] .kui-empty-actions > *')
             .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().y))
-          t.ok(ys[1] > ys[0], `${w} 긴 단추 줄바꿈`)
+          t.ok(ys[1] > ys[0], `${w} 긴 버튼 그룹바꿈`)
         }
       },
-      "강제 색 — 점선이 보임": Object.assign(
+      "강제 색상 — 점선이 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await t.open()

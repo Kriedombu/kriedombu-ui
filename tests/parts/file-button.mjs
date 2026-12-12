@@ -1,4 +1,4 @@
-// 20 FileButton · FileList — 명세 20의 시험 줄과 유즈케이스 UC-20(단추 · 목록) · 05 20-26
+// 20 FileButton · FileList — 명세 20의 테스트 줄과 유즈케이스 UC-20(버튼 · 목록) · 05 20-26
 import { WAIT_MS } from "../lib.mjs"
 
 const input = (t, id) =>
@@ -21,7 +21,7 @@ export default {
   tests: {
     "UC-20-08 고름 — 옆 글 · 읽는 중 status · 잠김(흐리지 않음 · 창 안 열림) · 같은 파일 다시":
       async (t) => {
-        // 견본의 읽기 흉내 2초(setTimeout) — 쥔 시계로(실제 2.4초로 기다리면 부하에서 타이머가 늦어 결과가 아직 없었다)
+        // 데모의 읽기 흉내 2초(setTimeout) — 쥔 시계로(실제 2.4초로 기다리면 부하에서 타이머가 늦어 결과가 아직 없었다)
         await t.openHeld()
         t.eq(await side(t, "csv"), "선택한 파일 없음 · CSV · 1MB까지", "빈 글")
         const c = t.page.waitForEvent("filechooser")
@@ -67,7 +67,7 @@ export default {
           "3줄을 읽었습니다",
           "결과"
         )
-        t.eq((await button(t, "csv").boundingBox()).width, w, "단추 폭")
+        t.eq((await button(t, "csv").boundingBox()).width, w, "버튼 너비")
         await input(t, "csv").setInputFiles(csv())
         await t.wait(60)
         // 값이 남으면 브라우저는 같은 파일에 change를 내지 않는다
@@ -115,7 +115,7 @@ export default {
       t.ok((await side(t, "many")).includes("하나.pdf"), "받은 것")
       t.ok((await alert(t, "many")).includes("글.txt"), "거절")
     },
-    "이름 = 이름표 + 단추 · 설명 = 옆 글 + 오류 · 비활성 · 처리 중 + 오류":
+    "이름 = 라벨 + 버튼 · 설명 = 옆 글 + 오류 · 비활성 · 처리 중 + 오류":
       async (t) => {
         await t.open()
         t.ok(
@@ -125,9 +125,7 @@ export default {
           "이름"
         )
         t.ok(
-          await t.page
-            .getByRole("button", { name: "이름표 없는 파일" })
-            .count(),
+          await t.page.getByRole("button", { name: "라벨 없는 파일" }).count(),
           "aria-label"
         )
         const d = await button(t, "error").evaluate((x) =>
@@ -152,12 +150,12 @@ export default {
           await t
             .$('[data-testid="pending-error"] [role="status"]')
             .textContent(),
-          "올리는 중",
+          "업로드 중",
           "처리 중 글"
         )
         t.eq(await t.css("@pending-error", "opacity"), "1", "흐리지 않음")
       },
-    "UC-20-09 목록 — 올리는 중 0 · 42 · 100 · 정해지지 않음 · 끝남 · 거절 · 실패":
+    "UC-20-09 목록 — 업로드 중 0 · 42 · 100 · 정해지지 않음 · 끝남 · 거절 · 실패":
       async (t) => {
         await t.open({ theme: "web" })
         for (const [name, v] of [
@@ -166,11 +164,11 @@ export default {
           ["원산지증명.pdf", 100],
         ]) {
           const r = row(t, name)
-          const b = r.getByRole("progressbar", { name: `${name} 올리는 중` })
+          const b = r.getByRole("progressbar", { name: `${name} 업로드 중` })
           t.eq(await b.getAttribute("aria-valuenow"), String(v), `${name} 값`)
           t.eq(
             (await r.locator(".kui-file-meta").textContent()).trim(),
-            `올리는 중 ${v}%`,
+            `업로드 중 ${v}%`,
             `${name} 글`
           )
           const box = await b.boundingBox()
@@ -215,7 +213,7 @@ export default {
             (x) => x.split("\n")[0]
           ),
           ["미리보기", "교체"],
-          "끝남 단추"
+          "끝남 버튼"
         )
         const rej = row(t, "사진.heic")
         t.ok(
@@ -237,15 +235,15 @@ export default {
         )
       },
     "UC-20-10 다시 시도 — 빠르게 두 번 눌러도 1회 · 크기 그대로": async (t) => {
-      // 견본의 다시 시도 0.9초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 · 셋째 누름이 일이 끝난 뒤에 와 다시 시도가 늘었다(SLOWMO=1500 옛 꼴)
+      // 데모의 다시 시도 0.9초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 · 셋째 누름이 일이 끝난 뒤에 와 다시 시도가 늘었다(SLOWMO=1500 옛 꼴)
       await t.openHeld()
       const b = row(t, "계획서").getByRole("button")
       const w = (await b.boundingBox()).width
       await t.dbl(b)
       await b.click({ force: true })
       t.eq(await t.$("@retries").textContent(), "1", "1회")
-      t.eq((await b.boundingBox()).width, w, "폭")
-      // 일을 끝내고 — 도는 화살표의 바퀴 끝(CSS 움직임 · 시계 밖)에 처리 중이 풀린다
+      t.eq((await b.boundingBox()).width, w, "너비")
+      // 일을 끝내고 — 도는 화살표의 바퀴 끝(CSS 모션 · 시계 밖)에 처리 중이 풀린다
       await t.tick(900)
       await b
         .and(t.page.locator(":not([data-pending])"))
@@ -253,32 +251,31 @@ export default {
       await b.click()
       t.eq(await t.$("@retries").textContent(), "2", "끝나면 다시")
     },
-    "05 20-26 삭제한 뒤 초점 — 다음 줄의 같은 단추, 없으면 올리기 단추": async (
-      t
-    ) => {
-      await t.open()
-      const del = (name) =>
-        t.page.getByRole("button", { name: `${name} 삭제`, exact: true })
-      const now = () =>
-        t.page.evaluate(
-          () =>
-            document.activeElement?.getAttribute("aria-label") ??
-            document.activeElement?.getAttribute("data-testid") ??
-            document.activeElement?.tagName
-        )
-      await del("하나.pdf").focus()
-      await t.page.keyboard.press("Enter")
-      await t.wait(150)
-      t.eq(await now(), "둘.pdf 삭제", "다음 줄")
-      await del("셋.pdf").focus()
-      await t.page.keyboard.press("Enter")
-      await t.wait(150)
-      t.eq(await now(), "upload", "다음 줄이 없으면 올리기 단추")
-      await del("둘.pdf").focus()
-      await t.page.keyboard.press("Enter")
-      await t.wait(150)
-      t.eq(await now(), "upload", "모두 지움")
-    },
+    "05 20-26 삭제한 뒤 포커스 — 다음 줄의 같은 버튼, 없으면 올리기 버튼":
+      async (t) => {
+        await t.open()
+        const del = (name) =>
+          t.page.getByRole("button", { name: `${name} 삭제`, exact: true })
+        const now = () =>
+          t.page.evaluate(
+            () =>
+              document.activeElement?.getAttribute("aria-label") ??
+              document.activeElement?.getAttribute("data-testid") ??
+              document.activeElement?.tagName
+          )
+        await del("하나.pdf").focus()
+        await t.page.keyboard.press("Enter")
+        await t.wait(150)
+        t.eq(await now(), "둘.pdf 삭제", "다음 줄")
+        await del("셋.pdf").focus()
+        await t.page.keyboard.press("Enter")
+        await t.wait(150)
+        t.eq(await now(), "upload", "다음 줄이 없으면 올리기 버튼")
+        await del("둘.pdf").focus()
+        await t.page.keyboard.press("Enter")
+        await t.wait(150)
+        t.eq(await now(), "upload", "모두 지움")
+      },
     "05 20-26 끝남 · 실패는 role status로 한 번": async (t) => {
       await t.open()
       const said = () =>
@@ -297,7 +294,7 @@ export default {
         "역할"
       )
     },
-    "UC-20-11 긴 이름 — 말줄임 + 풍선 · 360 · 320 넘침 0 · 단추가 밀리지 않음":
+    "UC-20-11 긴 이름 — 말줄임 + 툴팁 · 360 · 320 넘침 0 · 버튼이 밀리지 않음":
       async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -308,11 +305,11 @@ export default {
             .locator('[data-testid="long"] .kui-button')
             .all()) {
             const r = await b.boundingBox()
-            t.ok(r.x + r.width <= list.right + 0.5, `${w} 단추`)
+            t.ok(r.x + r.width <= list.right + 0.5, `${w} 버튼`)
           }
         }
         await t.page.setViewportSize({ width: 1280, height: 900 })
-        // 풍선 지연 200은 앱의 setTimeout — 쥔 시계로(실제 0.5초 뒤 한 번 보면 부하에서 지연 앞을 본다)
+        // 툴팁 지연 200은 앱의 setTimeout — 쥔 시계로(실제 0.5초 뒤 한 번 보면 부하에서 지연 앞을 본다)
         await t.openHeld()
         await t.page
           .locator('[data-testid="long"] .kui-truncate')
@@ -322,14 +319,14 @@ export default {
         await t.page
           .locator('[data-slot="tooltip"]')
           .waitFor({ timeout: WAIT_MS })
-        t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "풍선")
+        t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "툴팁")
         t.eq(
           await t.page.locator('[data-testid="none"] li').count(),
           0,
           "빈 목록"
         )
       },
-    "움직임 줄이기 — 정해지지 않은 막대가 움직이지 않음": Object.assign(
+    "동작 줄이기 — 정해지지 않은 막대가 움직이지 않음": Object.assign(
       async (t) => {
         await t.open()
         t.eq(
@@ -337,12 +334,12 @@ export default {
             .locator(".kui-file-bar > i")
             .evaluate((x) => getComputedStyle(x).animationName),
           "none",
-          "움직임"
+          "모션"
         )
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "강제 색 — 막대 채움이 테두리로 보임": Object.assign(
+    "강제 색상 — 막대 채움이 테두리로 보임": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()

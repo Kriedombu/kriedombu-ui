@@ -1,4 +1,4 @@
-// 26 TimeField — 명세 26의 시험 줄(17의 앞 넷 + 오전/오후)과 유즈케이스 UC-26
+// 26 TimeField — 명세 26의 테스트 줄(17의 앞 넷 + 오전/오후)과 유즈케이스 UC-26
 import { axe } from "../axe.mjs"
 import {
   beforeHydration,
@@ -129,7 +129,7 @@ export default {
         await t.page.keyboard.press("Backspace")
         await t.wait(60)
         await t.$("@reset").click()
-        t.eq(await shown(t, "b"), "오전 9:05", "밖에서 되살림")
+        t.eq(await shown(t, "b"), "오전 9:05", "밖에서 복원")
       },
     "W2 D2 26 칸 옆 「오전 | 오후」 — radiogroup 이름 · 고른 칸 = 구획 글 · 칸과 같은 높이 · 사이 8 · 칸 오른쪽 · 세 밀도":
       async (t) => {
@@ -261,7 +261,7 @@ export default {
               ?.textContent === "오전"
         )
         t.eq(await checked(t, "a"), ["오전"], "Space — 고름")
-        // 구획의 방향키도 그대로 — 나눔 단추가 따라옴
+        // 구획의 방향키도 그대로 — 나눔 버튼이 따라옴
         await segs(t, "b").first().focus()
         await t.page.keyboard.press("ArrowUp")
         await t.page.waitForFunction(
@@ -269,7 +269,7 @@ export default {
             document.querySelector('[data-testid="b-out"]').textContent ===
             "21:05"
         )
-        t.eq(await checked(t, "b"), ["오후"], "구획 방향키 → 나눔 단추도 오후")
+        t.eq(await checked(t, "b"), ["오후"], "구획 방향키 → 나눔 버튼도 오후")
       },
     "W2 D2 26 axe — 「오전 | 오후」가 붙은 쪽 네 테마(radiogroup · radio 이름 · 대비)":
       async (t) => {
@@ -285,7 +285,7 @@ export default {
       t
     ) => {
       await t.open()
-      t.eq(await period(t, "h24").count(), 0, "나눔 단추 없음")
+      t.eq(await period(t, "h24").count(), 0, "나눔 버튼 없음")
       t.eq(
         await segs(t, "h24").evaluateAll((x) => x.map((y) => y.dataset.type)),
         ["hour", "minute"],
@@ -317,7 +317,7 @@ export default {
         t.eq(
           await radio(t, "s-disabled", "오전").isDisabled(),
           true,
-          "비활성 단추"
+          "비활성 버튼"
         )
       },
     "UC-26-04 구획 셋이 spinbutton · 묶음 이름 · 중복 id 0 · group 하나 · 감춘 방향 글자 없음":
@@ -418,7 +418,7 @@ export default {
         t.eq(await shown(t, `s-${n}`), "오후 2:30", `${n} 값`)
       }
     },
-    "UC-26-07 필수를 비우고 냄 — 첫 구획 초점 · 오류 글 한 번": async (t) => {
+    "UC-26-07 필수를 비우고 냄 — 첫 구획 포커스 · 오류 글 한 번": async (t) => {
       await t.open()
       await spyLive(t, "need")
       await t.$("@need-go").click()
@@ -475,7 +475,7 @@ export default {
         },
         { context: { timezoneId: "America/New_York", locale: "en-US" } }
       ),
-    "UC-26-10 밀도 · 다크를 바꿔도 값 · 강제 색에서 지금 구획": async (t) => {
+    "UC-26-10 밀도 · 다크를 바꿔도 값 · 강제 색상에서 지금 구획": async (t) => {
       await t.open()
       await segs(t, "b").first().focus()
       await setLook(
@@ -494,7 +494,7 @@ export default {
         "지금 구획"
       )
     },
-    "05 20-5 붙기 전에는 구획이 편집되지 않음": async (t) => {
+    "05 20-5 하이드레이션 전에는 구획이 편집되지 않음": async (t) => {
       await beforeHydration(t, "time-field", async () => {
         t.eq(
           await segs(t, "early").evaluateAll((x) =>
@@ -507,7 +507,7 @@ export default {
       await put(t, "early", false, "905")
       t.eq(await shown(t, "early"), "오전 9:05", "붙은 뒤")
     },
-    "05 15 런타임 ICU 구분자와 상관없이 오전 9:05(브라우저에 「/」를 심음 — 서버 HTML과 첫 그림이 같음)":
+    "05 15 런타임 ICU 구분자와 상관없이 오전 9:05(브라우저에 「/」를 심음 — 서버 HTML과 첫 렌더가 같음)":
       async (t) => {
         await otherIcuLiterals(t)
         await t.open()

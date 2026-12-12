@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 64 토스트 — card(웹 · 아래 가운데) · pill(어드민 · 위 가운데 알약). 쌓임과 움직임은 HeroUI */
+  /* 64 토스트 — card(웹 · 아래 가운데) · pill(어드민 · 위 가운데 필). 쌓임과 모션은 HeroUI */
   .kui-toast-region {
     width: min(460px, 100vw - var(--kui-space-6));
     min-width: 0;
@@ -68,7 +68,7 @@
   .kui-toast[data-kind="info"] {
     --_kind: var(--info-foreground);
   }
-  /* 막대를 토스트 모양으로 자르는 틀 — 토스트 자체를 자르면 펼친 사이를 덮는 ::after가 잘린다(대런 웹 6차 검토 2) */
+  /* 막대를 토스트 모양으로 자르는 템플릿 — 토스트 자체를 자르면 펼친 사이를 덮는 ::after가 잘린다(대런 웹 6차 검토 2) */
   .kui-toast-track {
     position: absolute;
     inset: 0;
@@ -183,7 +183,7 @@
   }
 
   /* 65 본문 알림 */
-  /* 아이콘 칸 · 사이는 견본(HeroUI 기본 그대로 — 사이 16 · 아이콘 칸 안 여백 4 → 24 × 24) */
+  /* 아이콘 칸 · 사이는 데모(HeroUI 기본 그대로 — 사이 16 · 아이콘 칸 안 여백 4 → 24 × 24) */
   .kui-alert {
     box-sizing: border-box;
     min-width: 0;
@@ -245,7 +245,7 @@
     gap: var(--kui-space-2) var(--kui-space-3);
     max-width: 100%;
   }
-  /* 알림 안 단추 줄 · 목록의 위 사이 8은 알림(부모)이 쥔다 — 부품은 바깥 여백을 내지 않는다(check:outer-margin) */
+  /* 알림 안 버튼 그룹 · 목록의 위 사이 8은 알림(부모)이 쥔다 — 컴포넌트는 바깥 여백을 내지 않는다(check:outer-margin) */
   .kui-alert-content > .kui-alert-actions,
   .kui-alert-content > .kui-alert-list,
   .kui-alert-rejects > .kui-alert-list {
@@ -286,7 +286,7 @@
     min-width: 0;
   }
 
-  /* 116 오류 요약 — 마우스로 제출해도 고리가 보인다(초점이 그리로 간 것을 알린다) */
+  /* 116 오류 요약 — 마우스로 제출해도 고리가 보인다(포커스가 그리로 간 것을 알린다) */
   .kui-error-summary {
     border-radius: var(--kui-card-r);
   }
@@ -297,7 +297,7 @@
   .kui-error-summary .kui-alert-list {
     color: var(--muted);
   }
-  /* 항목은 75 TextLink(tone inherit · isStandalone) — 크기 · 굵기는 목록 글(--x 400), 밑줄 띄움 2, 위아래 2 + 최소 24(견본 .es a) */
+  /* 항목은 75 TextLink(tone inherit · isStandalone) — 크기 · 굵기는 목록 글(--x 400), 밑줄 띄움 2, 위아래 2 + 최소 24(데모 .es a) */
   .kui-error-summary .kui-alert-list .kui-text-link {
     padding-block: 2px;
     font-size: inherit;
@@ -385,7 +385,7 @@
     font-weight: var(--kui-weight-strong);
     color: var(--foreground);
   }
-  /* 제목에 초점(focusTitle — 05 정한 것 34 · 결정 198 ④ E4) — 마우스로 눌러 바뀌어도 고리가 보인다(초점이 그리로 간 것을 알린다 · 116 오류 요약과 같은 꼴) */
+  /* 제목에 포커스(focusTitle — 05 정한 것 34 · 결정 198 ④ E4) — 마우스로 눌러 바뀌어도 고리가 보인다(포커스가 그리로 간 것을 알린다 · 116 오류 요약과 같은 꼴) */
   .kui-error-title:focus {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -498,7 +498,7 @@
     }
   }
 
-  /* 강제 색 — 그림자와 바탕이 사라져도 경계와 막대가 보인다(05 20-6) */
+  /* 강제 색상 — 그림자와 바탕이 사라져도 경계와 막대가 보인다(05 20-6) */
   @media (forced-colors: active) {
     .kui-toast[data-look="card"],
     .kui-toast-pill {

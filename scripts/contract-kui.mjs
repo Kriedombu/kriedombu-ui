@@ -1,11 +1,11 @@
 // 계약의 x-kui · x-kui-tokens · x-planned 절(W1 첫 일 여쭐 것 9 · 원문 :94 · :101 · 액션플랜 120 「공개 API와 토큰 이름」) — 손으로 쓰지 않고 코드에서 만든다
-//   x-kui.entries    package.json exports의 진입점마다 내보낸 이름(부품 · 훅 · 함수 · 값 · 타입) — TypeScript 컴파일러 API
-//   x-kui.components 부품마다 공개 속성(이름 · 타입 · 기본값 · 필수) — *Props 타입 + 함수 인자의 기본값
+//   x-kui.entries    package.json exports의 진입점마다 내보낸 이름(컴포넌트 · 훅 · 함수 · 값 · 타입) — TypeScript 컴파일러 API
+//   x-kui.components 컴포넌트마다 공개 속성(이름 · 타입 · 기본값 · 필수) — *Props 타입 + 함수 인자의 기본값
 //   x-kui.hooks · functions  부르는 꼴(시그니처)
-//   x-kui-tokens     토큰 이름 — tokens.json(DTCG)의 --kui-*(밀도 · 모서리 · 고정 · 간격) + 토큰 층(styles/tokens.css)에만 있는 런타임 이름 +
-//                    부품 안 변수(부품 CSS가 읽는 --kui-* 가운데 토큰이 아닌 것 — 부품이 style로 넣거나 CSS가 기본값을 둠) +
-//                    색 역할 이름(01-테마 2 — 테마가 이름 그대로 CSS 변수로 쓴다. 뽑은 테마 · 굳힌 테마의 라이트 · 다크 · 굳힌 테마 CSS가 모두 같아야 한다)
-//   x-planned        만들지 않는 부품 — 자리만(부품 목록 「해당 없음」). 근거 줄은 명세 파일에서 찾아 적는다
+//   x-kui-tokens     토큰 이름 — tokens.json(DTCG)의 --kui-*(밀도 · radius · 고정 · 간격) + 토큰 층(styles/tokens.css)에만 있는 런타임 이름 +
+//                    컴포넌트 안 변수(컴포넌트 CSS가 읽는 --kui-* 가운데 토큰이 아닌 것 — 컴포넌트가 style로 넣거나 CSS가 기본값을 둠) +
+//                    색 역할 이름(01-테마 2 — 테마가 이름 그대로 CSS 변수로 쓴다. 뽑은 테마 · 프리셋 테마의 라이트 · 다크 · 프리셋 테마 CSS가 모두 같아야 한다)
+//   x-planned        만들지 않는 컴포넌트 — 자리만(컴포넌트 목록 「해당 없음」). 근거 줄은 명세 파일에서 찾아 적는다
 // 사용: pnpm contract:kui(다시 씀) · pnpm check:contract(어긋나면 1 — check:contract-kui와 같다)
 // 다시 쓰는 곳은 표시 줄 BEGIN ~ END 사이뿐이다. 그 밖(openapi · info · paths)은 바이트 그대로 둔다
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -21,7 +21,7 @@ const rel = (p) => relPath(root, p)
 const CONTRACT = path.join(root, "contract/openapi.yaml")
 const BEGIN =
   "# ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──"
-// 앞 판의 표시 줄 — 이 판으로 다시 쓸 때 찾는다(대조는 새 표시 줄만 받는다)
+// 이전 버전의 표시 줄 — 이 판으로 다시 쓸 때 찾는다(대조는 새 표시 줄만 받는다)
 const OLD_BEGIN =
   "# ── x-kui · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract-kui) ──"
 const END = "# ── 만들어진 절 끝 ──"
@@ -87,7 +87,7 @@ const inNodeModules = (d) =>
 const resolve = (s) =>
   s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s
 
-// 함수 꼴의 선언 찾기 — function · 화살표 · Object.assign(뿌리, {…}) · memo(뿌리)
+// 함수 꼴의 선언 찾기 — function · 화살표 · Object.assign(루트, {…}) · memo(루트)
 function fnOf(node, seen = new Set()) {
   if (!node || seen.has(node)) return undefined
   seen.add(node)
@@ -223,7 +223,7 @@ function propsOf(sym, decl) {
     attributes[name] = a
   }
   if (disc) out.variants = branches.map((_, i) => branchName(i)).join(" · ")
-  // id · data-* · aria-* 같은 이름 틀(DomProps) — 갈래마다의 합
+  // id · data-* · aria-* 같은 이름 템플릿(DomProps) — 갈래마다의 합
   const pass = [
     ...new Set(
       branches.flatMap((t) =>
@@ -235,7 +235,7 @@ function propsOf(sym, decl) {
     ),
   ]
   if (pass.length) out.passthrough = pass.sort()
-  // 붙은 부품(Object.assign) — Card.Header 같은 이름
+  // 컴파운드 컴포넌트(Object.assign) — Card.Header 같은 이름
   const parts = checker
     .getPropertiesOfType(type)
     .filter(
@@ -254,7 +254,7 @@ const signatures = (sym, decl) =>
     .getCallSignatures()
     .map((s) => flat(checker.signatureToString(s, decl, FMT)))
 
-// 부품 = 대문자로 시작하고 JSX(React 요소 · 노드 · 아무것도 안 그리면 null)를 돌려주는 것 — 이름 꼴만 보면 OTPField(대문자 둘)를 함수로 셌다(D5 찾은 것 4)
+// 컴포넌트 = 대문자로 시작하고 JSX(React 요소 · 노드 · 아무것도 안 그리면 null)를 돌려주는 것 — 이름 꼴만 보면 OTPField(대문자 둘)를 함수로 셌다(D5 찾은 것 4)
 const rendersJsx = (sym, decl) =>
   checker
     .getTypeOfSymbolAtLocation(sym, decl)
@@ -323,7 +323,7 @@ for (const { key, src } of jsEntries) {
 for (const a of assetEntries)
   entries[a.key] = { source: a.src, ...(a.files ? { files: a.files } : {}) }
 
-// 부품 목차 대장의 진입점 표시(결정 104 ②) — 대장 줄의 entry(앱 공용)와 이름이 실제로 나가는 진입점이 맞는가.
+// 컴포넌트 목록 레지스트리의 진입점 표시(결정 104 ②) — 레지스트리 줄의 entry(앱 공용)와 이름이 실제로 나가는 진입점이 맞는가.
 //   entry가 있으면 이름(name의 「 · 」 사이 첫 낱말)은 그 진입점에서만, 없으면 앱 공용(./app · ./app/next)에서 나가지 않는다
 const APP_KEYS = new Set(["./app", "./app/next"])
 for (const p of parts()) {
@@ -343,32 +343,32 @@ for (const p of parts()) {
         )
         return hit.length ? hit : [x]
       })
-  // 대장 이름이 공개 이름이 아니면(CharacterCount → TextArea showCount 꼴) 줄의 reach(닿는 이름)로 닿아야 한다 — 소리 없이 넘기지 않는다(D5 찾은 것 13)
+  // 레지스트리 이름이 공개 이름이 아니면(CharacterCount → TextArea showCount 꼴) 줄의 reach(닿는 이름)로 닿아야 한다 — 소리 없이 넘기지 않는다(D5 찾은 것 13)
   const names = idents(p.name)
   const hidden = names.filter((n) => !owner.has(n))
   if (hidden.length && !p.reach)
     fail.push(
-      `부품 목차 ${p.no} ${p.slug}의 ${hidden.join(" · ")}은 공개 이름이 아니다 — 내보내거나 대장 줄에 reach(닿는 공개 이름)를 적는다`
+      `컴포넌트 목록 ${p.no} ${p.slug}의 ${hidden.join(" · ")}은 공개 이름이 아니다 — 내보내거나 레지스트리 줄에 reach(닿는 공개 이름)를 적는다`
     )
   if (!hidden.length && p.reach)
     fail.push(
-      `부품 목차 ${p.no} ${p.slug} — 이름이 모두 공개 이름인데 reach(${p.reach})가 있다(지운다)`
+      `컴포넌트 목록 ${p.no} ${p.slug} — 이름이 모두 공개 이름인데 reach(${p.reach})가 있다(지운다)`
     )
   for (const n of idents(p.reach))
     if (!owner.has(n))
       fail.push(
-        `부품 목차 ${p.no} ${p.slug}의 reach ${n}이 공개 이름이 아니다(계약 entries)`
+        `컴포넌트 목록 ${p.no} ${p.slug}의 reach ${n}이 공개 이름이 아니다(계약 entries)`
       )
   for (const n of [...names, ...idents(p.reach)]) {
     const at = owner.get(n)
     if (!at) continue
     if (want && !want.includes(at))
       fail.push(
-        `부품 목차 ${p.no} ${p.slug}의 ${n}은 ${at}에서 나간다 — 대장 entry(${p.entry})와 다르다`
+        `컴포넌트 목록 ${p.no} ${p.slug}의 ${n}은 ${at}에서 나간다 — 레지스트리 entry(${p.entry})와 다르다`
       )
     if (!want && APP_KEYS.has(at))
       fail.push(
-        `부품 목차 ${p.no} ${p.slug}의 ${n}은 앱 공용(${at})에서 나가는데 대장 줄에 entry가 없다`
+        `컴포넌트 목록 ${p.no} ${p.slug}의 ${n}은 앱 공용(${at})에서 나가는데 레지스트리 줄에 entry가 없다`
       )
   }
 }
@@ -403,7 +403,7 @@ if (runtime.length) tokens.runtime = { source: TOKENS_CSS, names: runtime }
 for (const n of named)
   if (!css.includes(`${n}:`)) fail.push(`토큰 ${n}이 ${TOKENS_CSS}에 없다`)
 
-// 부품 안 변수 — 부품 CSS · 코드가 읽는 --kui-* 가운데 토큰(위 둘)이 아닌 것. 부품이 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다
+// 컴포넌트 안 변수 — 컴포넌트 CSS · 코드가 읽는 --kui-* 가운데 토큰(위 둘)이 아닌 것. 컴포넌트가 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다
 const walk = (dir) =>
   readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((d) =>
     d.isDirectory()
@@ -434,7 +434,7 @@ for (const f of SRC) {
     for (const m of text.matchAll(/(--kui-[a-z0-9-]+)\s*:/g))
       if (!tokenNames.has(m[1]) && !local.has(m[1]))
         fail.push(
-          `${f}가 토큰 층 밖에서 ${m[1]}을 정의한다 — 토큰이면 tokens.json, 부품 안 변수면 style로 넣는다`
+          `${f}가 토큰 층 밖에서 ${m[1]}을 정의한다 — 토큰이면 tokens.json, 컴포넌트 안 변수면 style로 넣는다`
         )
 }
 const localNames = Object.fromEntries(
@@ -465,7 +465,7 @@ const roleSets = [
 ].map((r) => Object.keys(r).sort().join(" "))
 if (new Set(roleSets).size !== 1)
   fail.push(
-    "색 역할 이름이 테마마다 다르다(굳힌 테마 · 뽑은 테마 · 라이트 · 다크)"
+    "색 역할 이름이 테마마다 다르다(프리셋 테마 · 뽑은 테마 · 라이트 · 다크)"
   )
 const roles = {
   source: "components/theme/generate.ts · components/theme/darren.ts",
@@ -473,7 +473,7 @@ const roles = {
   css: "테마가 이름 그대로 CSS 변수로 쓴다(--accent 꼴 · components/themes/*.css)",
   names: roleSets[0].split(" "),
 }
-// 굳힌 테마 CSS(pnpm themes:build가 만든 것)의 변수 이름 = 역할 이름
+// 프리셋 테마 CSS(pnpm themes:build가 만든 것)의 변수 이름 = 역할 이름
 const THEMES_DIR = "components/themes"
 for (const f of readdirSync(path.join(root, THEMES_DIR))
   .filter((x) => x.endsWith(".css"))
@@ -493,13 +493,13 @@ for (const f of readdirSync(path.join(root, THEMES_DIR))
     )
 }
 
-// ── 만들지 않는 부품 — 자리만 ────────────────────────────────────
+// ── 만들지 않는 컴포넌트 — 자리만 ────────────────────────────────────
 const PLANNED = [
   ["47", "Tree", "트리", "docs/명세/30-표와-목록.md"],
   ["111", "ContextMenu", "오른쪽 누름 메뉴", "docs/명세/60-이동-글.md"],
   ["113", "ProgressCircle", "진행 원", "docs/명세/50-창-알림-상태.md"],
 ]
-const LIST = "docs/부품-목록.md"
+const LIST = "docs/컴포넌트-목록.md"
 const lineOf = (file, pred) => {
   const lines = readFileSync(path.join(root, file), "utf8").split("\n")
   const i = lines.findIndex(pred)
@@ -532,19 +532,19 @@ for (const [no, name, ko, spec] of PLANNED) {
     name: ko,
     status: "만들지 않음 · 자리만",
     reason: why ? why.text.replace(/^만들지 않음 — /, "") : "?",
-    // 줄 번호는 적지 않는다(문서가 늘면 계약이 흔들린다) — 절 머리와 표 줄로 가리킨다
+    // 줄 번호는 적지 않는다(문서가 늘면 계약이 흔들린다) — 섹션 제목과 표 줄로 가리킨다
     evidence: [
       `${spec} 「${head?.text.replace(/^### /, "") ?? "?"}」`,
       `${LIST} 「${no} ${name}」 줄 — 해당 없음`,
-      "docs/W1-첫일.md 3절 「부품은 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인",
-      "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 부품 목록)",
+      "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인",
+      "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)",
     ],
   }
 }
 
 const xkui = {
   description:
-    "부품의 공개 API — 진입점마다 내보내는 이름 · 부품 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 부품이 정하는 값은 빈칸이고 쓰는 법의 「기본」 풀이가 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)",
+    "컴포넌트의 공개 API — 진입점마다 내보내는 이름 · 컴포넌트 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 컴포넌트가 정하는 값은 빈칸이고 사용법의 「기본」 설명이 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)",
   package: pkg.name,
   entries,
   components: sortKeys(components),
@@ -553,11 +553,11 @@ const xkui = {
 }
 const xtokens = {
   description:
-    "토큰 이름 — 화면 · 잎은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 층 · 테마 생성기이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
+    "토큰 이름 — 화면 · 사용하는 앱은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 층 · 테마 생성기이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
   ...tokens,
   local: {
     description:
-      "부품 안 변수 — 토큰이 아니다. 부품이 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다(readBy). 화면이 값을 정하지 않는다",
+      "컴포넌트 안 변수 — 토큰이 아니다. 컴포넌트가 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다(readBy). 화면이 값을 정하지 않는다",
     names: localNames,
   },
   roles,
@@ -609,7 +609,7 @@ function yaml(v, ind) {
 const section = `${BEGIN}\nx-kui:${yaml(xkui, 2)}\nx-kui-tokens:${yaml(xtokens, 2)}\nx-planned:${yaml(
   {
     description:
-      "만들지 않는 부품 — 자리만 둔다(내보내지 않음). 만들게 되면 여기서 빼고 x-kui에 나온다",
+      "만들지 않는 컴포넌트 — 자리만 둔다(내보내지 않음). 만들게 되면 여기서 빼고 x-kui에 나온다",
     components: planned,
   },
   2
@@ -644,12 +644,12 @@ const attrs = Object.values(components).reduce(
   (n, c) => n + Object.keys(c.attributes).length,
   0
 )
-const summary = `진입점 ${Object.keys(entries).length}(${size}) · 부품 ${Object.keys(components).length} · 속성 ${attrs} · 훅 ${Object.keys(hooks).length} · 함수 ${Object.keys(functions).length} · 토큰 ${named.size + runtime.length} · 부품 안 변수 ${local.size} · 역할 ${roles.names.length} · 만들지 않음 ${Object.keys(planned).length}`
+const summary = `진입점 ${Object.keys(entries).length}(${size}) · 컴포넌트 ${Object.keys(components).length} · 속성 ${attrs} · 훅 ${Object.keys(hooks).length} · 함수 ${Object.keys(functions).length} · 토큰 ${named.size + runtime.length} · 컴포넌트 안 변수 ${local.size} · 역할 ${roles.names.length} · 만들지 않음 ${Object.keys(planned).length}`
 
 if (process.argv.includes("--check")) {
   if (b < 0) fail.push("계약에 x-kui 절이 없다 — pnpm contract:kui")
   else if (now !== section) {
-    // 줄 차례 diff — 앞뒤 같은 줄을 떼고 가운데를 LCS로 견준다. 줄마다 머리(절 · 부품 이름)를 붙여 어느 부품인지 보인다(D5 찾은 것 17)
+    // 줄 차례 diff — 앞뒤 같은 줄을 떼고 가운데를 LCS로 견준다. 줄마다 머리(절 · 컴포넌트 이름)를 붙여 어느 컴포넌트인지 보인다(D5 찾은 것 17)
     const A = now.split("\n")
     const B = section.split("\n")
     let pre = 0
@@ -706,7 +706,7 @@ if (process.argv.includes("--check")) {
         `  (바뀐 곳이 넓다 — 계약 ${pre + 1}줄부터: [${head(A, pre)}] ${A[pre]?.trim()} ↔ ${B[pre]?.trim()})`
       )
     fail.push(
-      `계약의 x-kui · x-kui-tokens · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  (- 계약에만 · + 코드에만 · [절 > 부품])\n${out.slice(0, 30).join("\n")}${out.length > 30 ? `\n  … ${out.length - 30}줄 더` : ""}`
+      `계약의 x-kui · x-kui-tokens · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  (- 계약에만 · + 코드에만 · [절 > 컴포넌트])\n${out.slice(0, 30).join("\n")}${out.length > 30 ? `\n  … ${out.length - 30}줄 더` : ""}`
     )
   }
   if (fail.length) {

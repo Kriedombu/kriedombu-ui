@@ -1,6 +1,6 @@
 "use client"
 
-// 차트의 동작 — 폭 · 글 크기 재기 · 고른 칸(글쇠 · 포인터) · 처음 한 번 들어오는 움직임. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
+// 차트의 동작 — 너비 · 글 크기 재기 · 고른 칸(키 · 포인터) · 처음 한 번 들어오는 모션. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
 import {
   useEffect,
   useLayoutEffect,
@@ -15,7 +15,7 @@ import { motion } from "../core/motion.ts"
 import { forgetTextWidths } from "./chart-math.ts"
 import { observeSize } from "../core/observe-size.ts"
 
-/** 폭 · 글 크기 · 글꼴 — 첫 그림(서버)에서는 폭 0이라 그리지 않는다 */
+/** 너비 · 글 크기 · 글꼴 — 첫 렌더(서버)에서는 너비 0이라 그리지 않는다 */
 export function useBox(ref: RefObject<HTMLElement | null>) {
   const [box, setBox] = useState({
     w: 0,
@@ -46,7 +46,7 @@ export function useBox(ref: RefObject<HTMLElement | null>) {
       attributeFilter: ["data-density"],
     })
     read()
-    // 글꼴이 늦게 오면 폭이 바뀐다 — 다시 그리게 한다
+    // 글꼴이 늦게 오면 너비가 바뀐다 — 다시 그리게 한다
     const loaded = () => {
       forgetTextWidths()
       setBox((o) => ({ ...o, fonts: o.fonts + 1 }))
@@ -61,7 +61,7 @@ export function useBox(ref: RefObject<HTMLElement | null>) {
   return box
 }
 
-/** 고른 칸 — 조절됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 초점이 오면 마지막 칸 */
+/** 고른 칸 — 제어됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 포커스가 오면 마지막 칸 */
 export function useActive(
   n: number,
   activeIndex?: number | null,
@@ -71,7 +71,7 @@ export function useActive(
   const controlled = activeIndex !== undefined
   const active = controlled ? activeIndex : own
   const now = useRef(active)
-  // 지금 값 — 그린 뒤 맞춘다(그리는 중에 ref를 쓰지 않는다). 사이의 글쇠 · 포인터는 set이 바로 적는다
+  // 지금 값 — 그린 뒤 맞춘다(그리는 중에 ref를 쓰지 않는다). 사이의 키 · 포인터는 set이 바로 적는다
   useLayoutEffect(() => {
     now.current = active
   }, [active])
@@ -137,7 +137,7 @@ export function useActive(
   }
 }
 
-/** 처음 30%가 보일 때 한 번(움직임 줄이기면 없음 · 폭이 0이 됐다 돌아와도 다시 움직이지 않음) */
+/** 처음 30%가 보일 때 한 번(동작 줄이기면 없음 · 너비가 0이 됐다 돌아와도 다시 움직이지 않음) */
 export function useEnter(
   ref: RefObject<Element | null>,
   keyframes: Keyframe[],

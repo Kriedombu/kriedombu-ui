@@ -75,7 +75,11 @@ export default function PhotoDemo() {
             <Photo data-testid="fail-deco" src={MISSING} alt="" />
           </div>
           <div style={W(160)}>
-            <Photo data-testid="early" src={BROKEN} alt="붙기 전에 깨진 사진" />
+            <Photo
+              data-testid="early"
+              src={BROKEN}
+              alt="하이드레이션 전에 깨진 사진"
+            />
           </div>
           <div style={W(160)}>
             <Photo
@@ -292,8 +296,8 @@ export default function PhotoDemo() {
       </Section>
       <Section
         id="fill"
-        title="부모 채움 · 모서리 없음(D10 ①) — ratio fill · radius none"
-        note='ratio="fill"은 비율 대신 부모 칸(폭 · 높이)을 채운다 — 부모에 높이가 있어야 한다. radius="none"은 칸 끝까지 닿는 그림(첫 화면 오른쪽 그림 · 배너). 색 · 자리표시 모양은 그대로.'
+        title="부모 채움 · radius 없음(D10 ①) — ratio fill · radius none"
+        note='ratio="fill"은 비율 대신 부모 칸(너비 · 높이)을 채운다 — 부모에 높이가 있어야 한다. radius="none"은 칸 끝까지 닿는 그림(첫 화면 오른쪽 그림 · 배너). 색 · 자리표시 모양은 그대로.'
       >
         <div
           data-testid="fill-hero"
@@ -307,7 +311,7 @@ export default function PhotoDemo() {
             overflow: "hidden",
           }}
         >
-          <p style={{ margin: 0, padding: 16 }}>첫 화면 글 칸</p>
+          <p style={{ margin: 0, padding: 16 }}>첫 UI 문구 칸</p>
           <Photo
             data-testid="fill-none"
             src={null}
@@ -344,7 +348,7 @@ export default function PhotoDemo() {
       <Section
         id="stripes"
         title="줄무늬 자리"
-        note='placeholder="stripes" — 안내 · 배너 그림이 아직 없을 때. 줄은 surface-tertiary · 바탕은 틀의 surface-secondary.'
+        note='placeholder="stripes" — 안내 · 배너 그림이 아직 없을 때. 줄은 surface-tertiary · 바탕은 템플릿의 surface-secondary.'
       >
         <div className="demo-row">
           <div style={W(240)}>

@@ -23,7 +23,7 @@ export default function PrevNextDemo() {
       <Section id="sample" title="시안 120과 같은 값 — 버튼 방식 12 / 60">
         <PrevNext data-testid="sample-mid" total={60} defaultValue={12} />
       </Section>
-      <Section id="end" title="끝 가까이(조절됨)">
+      <Section id="end" title="끝 가까이(제어됨)">
         <PrevNext data-testid="end" total={12} value={ctl} onChange={setCtl} />
         <PrevNext data-testid="first" total={12} defaultValue={2} />
       </Section>

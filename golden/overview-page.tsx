@@ -1,4 +1,4 @@
-// 황금 페이지 · 개요 틀 OverviewPage(D10 ⑤) — 판 여럿을 한 페이지에 두는 화면(대시보드). 셸은 AdminFrame(admin-frame.tsx)
+// 예제 페이지 · 개요 템플릿 OverviewPage(D10 ⑤) — 판 여럿을 한 페이지에 두는 화면(대시보드). 셸은 AdminFrame(admin-frame.tsx)
 // 영역: 머리 → 알림 → 본문(위에서 아래로 --sec). 숫자 칸은 손으로 만들지 않고 StatTiles, 두 판을 나란히 둘 때는 Columns
 import {
   Columns,
@@ -67,7 +67,7 @@ export default function DashboardPage() {
             <DataTable label="최근 주문" columns={COLUMNS} rows={ORDERS} />
           </PanelBoundary>
         </Panel>
-        <Panel title="바로 가기" headingLevel={2}>
+        <Panel title="건너뛰기 링크" headingLevel={2}>
           <Stack gap="tight">
             <TextLink href="/golden/list-detail-page">신청서 검토</TextLink>
             <TextLink href="/golden/document-page">계약서 검토</TextLink>

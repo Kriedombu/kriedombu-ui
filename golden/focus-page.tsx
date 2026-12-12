@@ -1,6 +1,6 @@
-// 황금 페이지 · 가운데 한 장 틀 FocusPage(D10 ⑤) — 셸 밖에서 한 가지 일만 하는 화면(로그인 · split). 셸은 PlainFrame(plain-frame.tsx)
-// split: 부모 760부터 소개 칸과 반반, 아래는 위아래. 한 열은 최대 400(--kui-focus-max) — 폭을 손으로 정하지 않는다
-// 판 · 페이지 제목(h1 — 판 안 맨 위)은 틀이 그린다(header — 결정 162 G15). 앱은 판 안 폼만 · 로고 줄은 top · 실패 알림은 notice(판 밖 위)
+// 예제 페이지 · 가운데 한 장 템플릿 FocusPage(D10 ⑤) — 셸 밖에서 한 가지 일만 하는 화면(로그인 · split). 셸은 PlainFrame(plain-frame.tsx)
+// split: 부모 760부터 소개 칸과 반반, 아래는 위아래. 한 열은 최대 400(--kui-focus-max) — 너비를 손으로 정하지 않는다
+// 판 · 페이지 제목(h1 — 판 안 맨 위)은 템플릿이 그린다(header — 결정 162 G15). 앱은 판 안 폼만 · 로고 줄은 top · 실패 알림은 notice(판 밖 위)
 import {
   Button,
   Checkbox,
@@ -28,7 +28,7 @@ export default function LoginPage() {
         ),
       }}
     >
-      {/* 값을 보내는 폼은 POST — GET이면 비밀번호가 주소 · 기록 · 리퍼러에 남는다(결함 F18 · 조립 린트 no-implicit-get). action은 앱의 로그인 처리 주소 */}
+      {/* 값을 보내는 폼은 POST — GET이면 비밀번호가 주소 · 기록 · 리퍼러에 남는다(결함 F18 · 컴포지션 린트 no-implicit-get). action은 앱의 로그인 처리 주소 */}
       <form aria-label="로그인" action="/golden/overview-page" method="post">
         <Stack>
           <Field label="아이디" name="id" autoComplete="username" isRequired />

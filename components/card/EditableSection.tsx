@@ -1,9 +1,9 @@
 "use client"
 
 // 53 EditableSection · EditableSections — 제자리 고치는 구역 · 비밀번호 구역(명세 40의 53 · 05 40-12 · 40-13 · 40-14 · 60·70-21)
-// 「수정」과 [취소 · 저장]은 같은 자리에 겹친다 — 머리 높이 · 자리가 바뀌지 않는다. DOM 차례는 제목 → 칸 → 단추
+// 「수정」과 [취소 · 저장]은 같은 자리에 겹친다 — 머리 높이 · 자리가 바뀌지 않는다. DOM 차례는 제목 → 칸 → 버튼
 // 저장은 입력 묶음의 useSave(한 시도 한 키 · 첫 오류 칸 · 성공 토스트), 실패는 구역 안 알림(65)
-// 원본: 대런 웹 components/kit/detail-section.tsx:15-92 · 어드민 components/kit/detail-section.tsx:15-120 · 되살림-C:41-84
+// 원본: 대런 웹 components/kit/detail-section.tsx:15-92 · 어드민 components/kit/detail-section.tsx:15-120 · 복원-C:41-84
 import {
   createContext,
   useContext,
@@ -73,7 +73,7 @@ export type EditableSectionProps = DomProps & {
   doneMessage?: string
   /** 성공 뒤 값을 다시 받기(앱) */
   onSaved?: () => void
-  /** 서버가 준 칸 오류 — 있으면 열린 채 시작하고 첫 오류 칸에 초점(05 40-14) */
+  /** 서버가 준 칸 오류 — 있으면 열린 채 시작하고 첫 오류 칸에 포커스(05 40-14) */
   defaultErrors?: SaveErrors
 }
 
@@ -152,7 +152,7 @@ export function EditableSection({
     was.current = editing
   }, [editing])
 
-  // 고치는 중 바뀐 것이 있으면 떠날 때 안내(05 40-13) — 「취소」는 안내 없이 되돌림
+  // 고치는 중 바뀐 것이 있으면 이탈 확인(05 40-13) — 「취소」는 안내 없이 되돌림
   useLeaveGuard({ isDirty: editing && dirty })
 
   const open = () => {
@@ -223,7 +223,7 @@ export function EditableSection({
           view
         )}
       </div>
-      {/* 겹친 자리 — 안 보이는 쪽은 visibility:hidden(초점 · 읽기에서 빠짐) */}
+      {/* 겹친 자리 — 안 보이는 쪽은 visibility:hidden(포커스 · 읽기에서 빠짐) */}
       <div className="kui-edit-actions">
         <span data-off={editing ? "" : undefined}>
           <Button

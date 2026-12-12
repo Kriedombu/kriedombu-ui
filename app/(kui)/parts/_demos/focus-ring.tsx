@@ -15,7 +15,7 @@ import { Section } from "./_section"
 
 const LINK = { display: "inline-flex", alignItems: "center", minHeight: 24 }
 
-/** 붙은 머리글 두 높이 — 높이를 --kui-header-h에 적고 안에 초점이 있으면 <html data-focus-in-header> */
+/** 붙은 헤더 두 높이 — 높이를 --kui-header-h에 적고 안에 포커스가 있으면 <html data-focus-in-header> */
 function Header({ thick }: { thick: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-header-h", ref)
@@ -33,12 +33,12 @@ function Header({ thick }: { thick: boolean }) {
         padding: thick ? "24px 8px" : "4px 8px",
       }}
     >
-      <Field label="머리글 검색" data-testid="header-search" />
+      <Field label="헤더 검색" data-testid="header-search" />
     </div>
   )
 }
 
-/** 아래에 붙은 막대 — 높이를 --kui-float-h에 */
+/** 아래에 sticky 바 — 높이를 --kui-float-h에 */
 function Bar() {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-float-h", ref)
@@ -72,7 +72,7 @@ export default function FocusRingDemo() {
       <Header thick={thick} />
       <Section id="kinds" title="포커스 링 하나 — 컴포넌트마다 띄움만 다름">
         <div className="demo-row">
-          <Button data-testid="button">단추</Button>
+          <Button data-testid="button">버튼</Button>
           <Checkbox data-testid="check">메일 받기</Checkbox>
           <SegmentedControl
             data-testid="segment"
@@ -86,7 +86,7 @@ export default function FocusRingDemo() {
             data-testid="toggle-thick"
             onPress={() => setThick((v) => !v)}
           >
-            머리글 {thick ? "얇게" : "두껍게"}
+            헤더 {thick ? "얇게" : "두껍게"}
           </Button>
         </div>
         <div style={{ maxWidth: 320 }}>
@@ -95,8 +95,8 @@ export default function FocusRingDemo() {
         <div style={{ maxWidth: 240 }}>
           <ScrollShadow label="넘치는 줄" data-testid="scroll">
             <div style={{ width: 640, padding: 8 }}>
-              가로로 긴 줄 — 글쇠로 넘깁니다. 이중골 택배 박스 · 원두 1kg ·
-              종이컵 · 커피 필터 · 보냉 가방
+              가로로 긴 줄 — 키로 넘깁니다. 이중골 택배 박스 · 원두 1kg · 종이컵
+              · 커피 필터 · 보냉 가방
             </div>
           </ScrollShadow>
         </div>

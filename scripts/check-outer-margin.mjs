@@ -1,15 +1,15 @@
-// 부품 바깥 여백 검사(액션플랜 D10 ③ · 보고서 「에이전트 화면 조립 안정화」 3단계 「부품 바깥 margin 0 정적 검사」)
-//   규칙: 부품은 바깥 여백을 내지 않는다 — 형제 사이 간격은 배치 부품(Stack · Row · Columns …)의 gap 열거형이 쥔다
-//   (Braid Layout 「부품은 주변 여백을 내지 않는다 … 요소 사이 간격은 전적으로 배치 부품이 쥔다」 · Every Layout Stack 「문맥을 꾸민다」).
-// 부품 뿌리: components/의 JSX 가운데 받은 속성(domProps( · rootDomProps( 부름 · 그 값을 담은 이름)을 펼친 요소의 className에 있는 kui-* 클래스.
-//   뿌리 className을 받은 값으로 넘기는 부품(className={className …})은 그 부품을 부르는 자리의 className 글도 뿌리로 센다(PanelFrame → kui-summary 등).
-// 보는 것: 패키지 CSS(components/styles)의 margin · margin-*(scroll-margin 아님) 선언 가운데 선택자의 주어(마지막 덩어리)가 부품 뿌리 클래스인 것.
+// 컴포넌트 바깥 여백 검사(액션플랜 D10 ③ · 보고서 「에이전트 화면 컴포지션 안정화」 3단계 「컴포넌트 바깥 margin 0 정적 검사」)
+//   규칙: 컴포넌트는 바깥 여백을 내지 않는다 — 형제 사이 간격은 배치 컴포넌트(Stack · Row · Columns …)의 gap 열거형이 쥔다
+//   (Braid Layout 「컴포넌트는 주변 여백을 내지 않는다 … 요소 사이 간격은 전적으로 배치 컴포넌트가 쥔다」 · Every Layout Stack 「컨텍스트를 꾸민다」).
+// 컴포넌트 루트: components/의 JSX 가운데 받은 속성(domProps( · rootDomProps( 부름 · 그 값을 담은 이름)을 펼친 요소의 className에 있는 kui-* 클래스.
+//   루트 className을 받은 값으로 넘기는 컴포넌트(className={className …})는 그 컴포넌트를 부르는 자리의 className 글도 루트로 센다(PanelFrame → kui-summary 등).
+// 보는 것: 패키지 CSS(components/styles)의 margin · margin-*(scroll-margin 아님) 선언 가운데 선택자의 주어(마지막 덩어리)가 컴포넌트 루트 클래스인 것.
 //   허용 ① 값이 0 · auto뿐(가운데 맞춤은 Every Layout Center의 margin-inline: auto — 사이가 아님)
-//        ② 부모 문맥 — 주어 앞이 자손 · 자식 결합자이고 앞 덩어리에 kui 클래스(부모 부품이 제 안의 자리 사이를 쥠 — `.kui-alert-content > .kui-alert-actions`)
+//        ② 부모 컨텍스트 — 주어 앞이 자손 · 자식 결합자이고 앞 덩어리에 kui 클래스(부모 컴포넌트가 제 안의 자리 사이를 쥠 — `.kui-alert-content > .kui-alert-actions`)
 //        ③ 번짐(bleed) — margin-inline · margin-block 한 값이 음수(양쪽 같은 만큼 — Braid Button bleed: 바탕을 둘레로 번지게 해 글을 옆 글과 맞춤)
-//        ④ 탈출 표기 `kui-allow outer-margin: 이유`(그 선언 줄이나 바로 윗줄 주석 · 이유 없으면 빨강 — D10 ② 탈출 표기 하나)
-//   빨강: 그 밖 — 뿌리 혼자 선 선택자의 0 아닌 margin · 형제 결합자(+ · ~) 뒤 뿌리의 margin(형제 사이를 부품이 정함) · 한쪽만 음수 · 이유 없는 탈출
-// 환경: OUTER_MARGIN_CSS(CSS 폴더 · 위반 주입 시험용 — 기본 components/styles) · OUTER_MARGIN_TSX(부품 폴더 — 기본 components)
+//        ④ 억제 주석 `kui-allow outer-margin: 이유`(그 선언 줄이나 바로 윗줄 주석 · 이유 없으면 빨강 — D10 ② 억제 주석 하나)
+//   빨강: 그 밖 — 루트 혼자 선 선택자의 0 아닌 margin · 형제 결합자(+ · ~) 뒤 루트의 margin(형제 사이를 컴포넌트가 정함) · 한쪽만 음수 · 이유 없는 억제
+// 환경: OUTER_MARGIN_CSS(CSS 폴더 · 위반 주입 테스트용 — 기본 components/styles) · OUTER_MARGIN_TSX(컴포넌트 폴더 — 기본 components)
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -26,12 +26,12 @@ const CSS_DIR = path.resolve(
 const TSX_DIR = path.resolve(root, process.env.OUTER_MARGIN_TSX ?? "components")
 const rel = (p) => relPath(root, p)
 
-// ── 부품 뿌리 클래스 ─────────────────────────────────────────
+// ── 컴포넌트 루트 클래스 ─────────────────────────────────────────
 const PICK = /^(domProps|rootDomProps)$/
 const KUI = /kui-[a-z0-9-]+/g
 const roots = new Map() // 클래스 → 자리
-const forwards = new Set() // 뿌리 className을 받은 값으로 넘기는 부품 이름
-const tagged = [] // [부품 이름, 클래스들, 자리]
+const forwards = new Set() // 루트 className을 받은 값으로 넘기는 컴포넌트 이름
+const tagged = [] // [컴포넌트 이름, 클래스들, 자리]
 let rootElements = 0
 for (const file of existsSync(TSX_DIR) ? walk(TSX_DIR, /\.tsx$/) : []) {
   const src = readFileSync(file, "utf8")
@@ -181,7 +181,7 @@ for (const file of cssFiles) {
     for (const sel of sels) {
       const cs = compounds(sel)
       const [subject, comb] = cs.at(-1) ?? ["", ""]
-      if (subject.includes("::")) continue // 가상 요소는 부품 상자가 아니다
+      if (subject.includes("::")) continue // 가상 요소는 컴포넌트 상자가 아니다
       const own = classesOf(subject).filter((k) => roots.has(k))
       if (!own.length) continue
       const at = `${d.file}:${d.line} ${sel} { ${d.prop}: ${d.value} }`
@@ -189,12 +189,12 @@ for (const file of cssFiles) {
       const allow = note.match(ALLOW)
       if (allow) {
         if (allow[1]) kept.allow.push(`${at} — ${allow[1]}`)
-        else bad.push(`${at} — 탈출 표기에 이유가 없음`)
+        else bad.push(`${at} — 억제 주석에 이유가 없음`)
         continue
       }
       if (comb === "+" || comb === "~") {
         bad.push(
-          `${at} — 형제 결합자(${comb}) 뒤 뿌리 .${own[0]}에 여백: 형제 사이는 배치 부품 gap이 쥔다`
+          `${at} — 형제 결합자(${comb}) 뒤 루트 .${own[0]}에 여백: 형제 사이는 배치 컴포넌트 gap이 쥔다`
         )
         continue
       }
@@ -214,7 +214,7 @@ for (const file of cssFiles) {
         continue
       }
       bad.push(
-        `${at} — 부품 뿌리 .${own[0]}(${roots.get(own[0])})의 바깥 여백: 0이거나 부모 부품 · 배치 부품 gap으로`
+        `${at} — 컴포넌트 루트 .${own[0]}(${roots.get(own[0])})의 바깥 여백: 0이거나 부모 컴포넌트 · 배치 컴포넌트 gap으로`
       )
     }
   }
@@ -222,19 +222,19 @@ for (const file of cssFiles) {
 
 if (!rootElements || !roots.size || !marginDecls) {
   console.error(
-    `바깥 여백 검사 실패 — 잰 것이 없다(뿌리 요소 ${rootElements} · 뿌리 클래스 ${roots.size} · margin 선언 ${marginDecls} · ${rel(CSS_DIR)} · ${rel(TSX_DIR)})`
+    `바깥 여백 검사 실패 — 잰 것이 없다(루트 요소 ${rootElements} · 루트 클래스 ${roots.size} · margin 선언 ${marginDecls} · ${rel(CSS_DIR)} · ${rel(TSX_DIR)})`
   )
   process.exit(1)
 }
 if (bad.length) {
   console.error(
-    `바깥 여백 검사 실패 ${bad.length}건 — 부품은 바깥 여백을 내지 않는다(간격은 부모 · 배치 부품 gap 열거형)`
+    `바깥 여백 검사 실패 ${bad.length}건 — 컴포넌트는 바깥 여백을 내지 않는다(간격은 부모 · 배치 컴포넌트 gap 열거형)`
   )
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 console.log(
-  `바깥 여백 검사 통과 — 뿌리 요소 ${rootElements} · 뿌리 클래스 ${roots.size} · CSS ${cssFiles.length}파일 margin 선언 ${marginDecls}(0 · auto ${kept.zero} · 부모 문맥 ${kept.parent} · 번짐 ${kept.bleed.length} · 탈출 ${kept.allow.length})`
+  `바깥 여백 검사 통과 — 루트 요소 ${rootElements} · 루트 클래스 ${roots.size} · CSS ${cssFiles.length}파일 margin 선언 ${marginDecls}(0 · auto ${kept.zero} · 부모 컨텍스트 ${kept.parent} · 번짐 ${kept.bleed.length} · 억제 ${kept.allow.length})`
 )
 for (const b of kept.bleed) console.log(`  번짐 ${b}`)
-for (const a of kept.allow) console.log(`  탈출 ${a}`)
+for (const a of kept.allow) console.log(`  억제 ${a}`)

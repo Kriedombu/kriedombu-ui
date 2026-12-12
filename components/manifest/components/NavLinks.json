@@ -75,7 +75,7 @@
     },
     {
       "id": "nav-links--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { NavLinks, Panel } from \"kriedombu-ui\"\n\n<Panel title=\"내 계정\">\n  <NavLinks\n    label=\"계정 메뉴\"\n    items={[\n      { href: \"/account\", label: \"내 정보\" },\n      { href: \"/account/address\", label: \"배송지\" },\n    ]}\n    current={pathname}\n  />\n</Panel>"
     }
   ]

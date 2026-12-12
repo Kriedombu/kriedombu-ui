@@ -1,4 +1,4 @@
-// 웹 견본 화면의 셸 — 80 + 본문 + 82
+// 웹 샘플 화면의 셸 — 80 + 본문 + 82
 import type { Me } from "@/lib/screens/types"
 
 import { ScreensReview } from "../../_sample/review"

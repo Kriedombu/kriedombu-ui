@@ -1,6 +1,6 @@
-// axe(WCAG 2.2 AA)의 하나뿐인 입구 — 부품 시험 · 열린 판(open-axe) · 시험기(check:a11y · check:common)가 모두 이것으로 잰다(check:test-waits ㉒)
-//   재기 전에 앱 요청 · 옮김이 조용해질 때까지 기다린다(tests/lib.mjs appQuiet) — 새로 받기 도중 <title>이 빈 문서를 재지 않게
-//   공통 시험은 처음 그림만 보므로, 눌러야 나타나는 것(토스트 · 결과 자리 …)은 부품 시험이 axe()로 잰다
+// axe(WCAG 2.2 AA)의 하나뿐인 입구 — 컴포넌트 테스트 · 열린 판(open-axe) · 테스트 도구(check:a11y · check:common)가 모두 이것으로 잰다(check:test-waits ㉒)
+//   재기 전에 앱 요청 · 옮김이 조용해질 때까지 기다린다(tests/lib.mjs appQuiet) — 새로고침 도중 <title>이 빈 문서를 재지 않게
+//   공통 테스트는 처음 그림만 보므로, 눌러야 나타나는 것(토스트 · 결과 자리 …)은 컴포넌트 테스트가 axe()로 잰다
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 

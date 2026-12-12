@@ -1,8 +1,8 @@
 "use client"
 
-// 통계r — 단위 링크 · 기간 · 범위 글 · 내려받기 + 기간 직접 입력(새 부품이 아니라 38 · 31 · 17 · 2 · 48로 앱이 짠다)
-// 기간은 36 필터 단추(해제 없음 — clearable={false}). 높이는 세 밀도 모두 32(05 30-39 — data-height="chip")
-// 원본: 대런 어드민 (admin)/stats/_components/stats-view.tsx:106-268 · 견본 되살림-D.jsx:206-225 · 부품.css:420
+// 통계r — 단위 링크 · 기간 · 범위 글 · 내려받기 + 기간 직접 입력(새 컴포넌트가 아니라 38 · 31 · 17 · 2 · 48로 앱이 짠다)
+// 기간은 36 필터 버튼(해제 없음 — clearable={false}). 높이는 세 밀도 모두 32(05 30-39 — data-height="chip")
+// 원본: 대런 어드민 (admin)/stats/_components/stats-view.tsx:106-268 · 데모 복원-D.jsx:206-225 · 컴포넌트.css:420
 import { useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import {
@@ -53,7 +53,7 @@ function Toolbar() {
   const [b, setB] = useState(to)
   const [error, setError] = useState("")
   const periodRef = useRef<HTMLDivElement>(null)
-  // 칸마다 감싼 자리 — 틀린 칸의 첫 구획에 초점(105 focusFirstError — 부품 안쪽을 부르지 않는다)
+  // 칸마다 감싼 자리 — 틀린 칸의 첫 구획에 포커스(105 focusFirstError — 컴포넌트 안쪽을 부르지 않는다)
   const startWrap = useRef<HTMLDivElement>(null)
   const endWrap = useRef<HTMLDivElement>(null)
   const back = () =>
@@ -66,7 +66,7 @@ function Toolbar() {
     back()
   }
   const apply = () => {
-    // 차례: 시작 → 끝 → 앞뒤 → 오늘 → 한도(05 30-37). 초점은 틀린 첫 칸
+    // 차례: 시작 → 끝 → 앞뒤 → 오늘 → 한도(05 30-37). 포커스는 틀린 첫 칸
     const why = !a
       ? "시작일을 입력해 주십시오"
       : !b
@@ -98,7 +98,7 @@ function Toolbar() {
   const csv = `/parts/stats-toolbar?csv=1&unit=${unit.key}&period=${period}`
   return (
     <div className="grid gap-[var(--kui-k)]">
-      {/* 단위 링크(nav) · 기간 단추 · 내려받기를 묶은 도구 줄 — 탐색 랜드마크 안에 탐색을 겹치지 않는다(결정 174 G6) */}
+      {/* 단위 링크(nav) · 기간 버튼 · 내려받기를 묶은 툴바 — 탐색 랜드마크 안에 탐색을 겹치지 않는다(결정 174 G6) */}
       <div
         role="group"
         aria-label="통계 도구"

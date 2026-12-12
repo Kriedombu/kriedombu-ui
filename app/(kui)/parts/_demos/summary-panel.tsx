@@ -32,7 +32,7 @@ const ACTS = [
   { who: "이도윤", what: "메모를 남겼습니다", when: "2026.11.25 09:40" },
   { who: " ", what: "자동 처리", when: "2026.11.24 18:00" },
 ]
-/** 그림 비교 짝(견본 옆칸r 활동 카드)과 같은 기록 셋 — 시각 글 꼴은 앱의 것(명세 40의 54) */
+/** 스크린샷 비교 짝(데모 사이드 영역r 활동 카드)과 같은 기록 셋 — 시각 글 꼴은 앱의 것(명세 40의 54) */
 const SAMPLE_ACTS = [
   {
     who: "김민지",
@@ -57,8 +57,8 @@ export default function SummaryPanelDemo() {
     <>
       <Section
         id="two"
-        title="두 열(부모 800 이상) — 옆칸의 요약 판"
-        note="내릴 때 따라오는 것은 판이 아니라 틀 옆칸 자리째 — DetailPage · FormPage asideSticky(결정 161 G7-8 · /parts/detail-page 「옆칸 따라옴」)"
+        title="두 열(부모 800 이상) — 사이드 영역의 요약 판"
+        note="내릴 때 따라오는 것은 판이 아니라 템플릿 사이드 영역 자리째 — DetailPage · FormPage asideSticky(결정 161 G7-8 · /parts/detail-page 「사이드 영역 따라옴」)"
       >
         <Split data-testid="split">
           <div data-testid="main-col" style={{ display: "grid", gap: 12 }}>
@@ -126,12 +126,12 @@ export default function SummaryPanelDemo() {
           </AsidePanel>
         </Split>
       </Section>
-      <Section id="aside-sample" title="시안 옆칸r과 같은 활동 기록 셋">
+      <Section id="aside-sample" title="시안 사이드 영역r과 같은 활동 기록 셋">
         <Split>
-          <Panel title="주문 상세(견본과 같은 칸)">
+          <Panel title="주문 상세(데모와 같은 칸)">
             <p style={{ margin: 0 }}>본문</p>
           </Panel>
-          <AsidePanel aria-label="견본과 같은 활동">
+          <AsidePanel aria-label="데모와 같은 활동">
             <ActivityPanel data-testid="activity-s" items={SAMPLE_ACTS} />
           </AsidePanel>
         </Split>

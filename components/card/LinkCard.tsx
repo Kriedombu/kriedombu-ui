@@ -1,7 +1,7 @@
 "use client"
 
 // 49 LinkCard · LinkTiles — 누르는 카드 · 분류 타일(명세 40의 49 · 05 여쭘-5 · 40-3 · 40-4)
-// 상자 전체가 링크 하나 — 안에 다른 초점 자리가 없다. 원본: 대런 웹 components/home/home-sections.tsx:224-264(타일) · :94-221(내 거래 칸)
+// 상자 전체가 링크 하나 — 안에 다른 포커스 자리가 없다. 원본: 대런 웹 components/home/home-sections.tsx:224-264(타일) · :94-221(내 거래 칸)
 // card의 그림 자리 · 위 글 · 가로 꼴(D9 결정 115 — 웹 보일러플레이트 ItemCard): 세로는 그림이 위 · 양옆 끝까지(Radix Card + Inset side="top"),
 //   가로는 그림 칸 96(기초 5 크기 단계)이 안쪽 여백 안 왼쪽 · 위 맞춤 · 글은 오른쪽
 import { Check, ChevronRight } from "lucide-react"
@@ -32,7 +32,7 @@ export type LinkCardProps = DomProps & {
   media?: ReactNode
   /** card의 제목 위 짧은 글(분류 · 상태) */
   eyebrow?: ReactNode
-  /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록). 94 CardGrid 안에서는 격자 orientation이 정한다(다르게 적으면 격자가 이김 · 개발 경고 — 결정 162 G21) */
+  /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(리스트). 94 CardGrid 안에서는 그리드 orientation이 정한다(다르게 적으면 그리드가 이김 · 개발 경고 — 결정 162 G21) */
   orientation?: "vertical" | "horizontal"
   /** tile의 그림(24 · 선 1.6) */
   icon?: ReactNode
@@ -44,7 +44,7 @@ export type LinkCardProps = DomProps & {
   isPending?: boolean
 }
 
-/** 잘렸는지 — 폭이 바뀌거나 글꼴이 늦게 와도 다시 잰다 */
+/** 잘렸는지 — 너비가 바뀌거나 글꼴이 늦게 와도 다시 잰다 */
 function useCut(ref: React.RefObject<HTMLElement | null>, text: string) {
   const [cut, setCut] = useState(false)
   useEffect(() => {
@@ -75,7 +75,7 @@ export function LinkCard({
 }: LinkCardProps) {
   const name = useRef<HTMLSpanElement>(null)
   const cut = useCut(name, title)
-  // 방향(결정 162 G21) — 격자 → 카드 → vertical
+  // 방향(결정 162 G21) — 그리드 → 카드 → vertical
   const { orientation, warning: orientationWarning } = useCardOrientation(
     "LinkCard",
     layout === "card" ? ownOrientation : undefined
@@ -162,7 +162,7 @@ export function LinkCard({
     </AppLink>
   )
   if (layout !== "tile") return link
-  // 잘린 이름에만 풍선 — 링크 이름에 이미 전체가 있어 설명으로 잇지 않는다
+  // 잘린 이름에만 툴팁 — 링크 이름에 이미 전체가 있어 설명으로 잇지 않는다
   return (
     <Tooltip content={title} describes={false} isDisabled={!cut}>
       {link}
@@ -194,7 +194,7 @@ export type LinkTilesProps = DomProps & {
   children: ReactNode
 }
 
-/** 분류 타일 격자 — 4열, 부모 760 이상 8열, 사이 8 */
+/** 분류 타일 그리드 — 4열, 부모 760 이상 8열, 사이 8 */
 export function LinkTiles({ children, ...rest }: LinkTilesProps) {
   return (
     <div className="kui-grid-box" data-slot="link-tiles">

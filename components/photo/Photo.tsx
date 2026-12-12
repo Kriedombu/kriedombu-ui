@@ -1,12 +1,12 @@
 "use client"
 
-// 89 사진(실패 대비) — 비율 틀(110) 안에 img. 없거나 받지 못하면 자리표시(깨진 그림을 보이지 않는다). 대런 웹 product-photo.tsx · product-card.tsx ProductThumb
+// 89 사진(실패 대비) — 비율 템플릿(110) 안에 img. 없거나 받지 못하면 자리표시(깨진 그림을 보이지 않는다). 대런 웹 product-photo.tsx · product-card.tsx ProductThumb
 // next/image를 쓰지 않는다 — 주소는 응답 그대로(명세 89)
 // 사진이 없을 때의 자리는 셋(D9 결정 115 — 웹 보일러플레이트 placeholder.tsx를 패키지로): icon 상자 그림(기본) ·
 //   tone 시드 색 칸(Radix Avatar soft 꼴 — 바탕 3단 · 글 12단, 색 여섯 · 해시는 tone.ts) + 표지 글 · stripes 줄무늬 사진 자리
 // 바깥 배치 둘(D10 ① — 보고서 「닫힌 API는 바깥 배치만 열고 안쪽 모양은 닫습니다」 · Spectrum 2 styles가 배치 · 크기만 받는 선):
 //   ratio="fill" 비율 대신 부모 칸을 채움(Next.js Image fill — 「부모 요소의 크기로 늘어남」 · 부모에 높이가 있어야 함) ·
-//   radius="none" 모서리 없음(Radix Themes radius="none" · 칸 끝까지 닿는 그림 — Radix Inset). 색 · 안쪽 여백 · 자리표시 모양은 닫힌 채
+//   radius="none" radius 없음(Radix Themes radius="none" · 칸 끝까지 닿는 그림 — Radix Inset). 색 · 안쪽 여백 · 자리표시 모양은 닫힌 채
 /* eslint-disable @next/next/no-img-element */
 import { Package } from "lucide-react"
 import { useEffect, useRef, type ReactNode, type RefObject } from "react"
@@ -23,7 +23,7 @@ export type PhotoFit = "contain" | "cover"
 export type PhotoPlaceholder = "icon" | "tone" | "stripes"
 /** tone 칸 위의 표지 글 — 제목(네 줄까지) · 보조 글(한 줄) */
 export type PhotoCover = { title: string; sub?: string }
-/** 사진 모서리 — photo(기본) · none(칸 끝까지 닿는 그림 · D10 ①) */
+/** 사진 radius — photo(기본) · none(칸 끝까지 닿는 그림 · D10 ①) */
 export type PhotoRadius = "photo" | "none"
 
 export type PhotoProps = DomProps & {
@@ -31,9 +31,9 @@ export type PhotoProps = DomProps & {
   src?: string | null
   /** ""면 장식 */
   alt: string
-  /** 비율 여섯 가운데 하나, 또는 fill — 비율 없이 부모 칸(폭 · 높이)을 채움(부모에 높이가 있어야 함 · 칸 끝까지 닿는 첫 화면 그림 등) */
+  /** 비율 여섯 가운데 하나, 또는 fill — 비율 없이 부모 칸(너비 · 높이)을 채움(부모에 높이가 있어야 함 · 칸 끝까지 닿는 첫 화면 그림 등) */
   ratio?: PhotoRatio | "fill"
-  /** 모서리 — photo(기본 · 카드 모서리 × 0.75) · none(칸 끝까지 닿는 그림) */
+  /** radius — photo(기본 · 카드 radius × 0.75) · none(칸 끝까지 닿는 그림) */
   radius?: PhotoRadius
   fit?: PhotoFit
   /** 사진이 없거나 받지 못했을 때의 자리 — icon(기본) · tone · stripes */
@@ -48,7 +48,7 @@ export type PhotoProps = DomProps & {
   fallbackText?: string
   /** 첫 줄만 eager */
   loading?: "lazy" | "eager"
-  /** 가장 큰 첫 그림만 — fetchPriority=high + eager */
+  /** 가장 큰 첫 렌더만 — fetchPriority=high + eager */
   isPriority?: boolean
 }
 
@@ -67,7 +67,7 @@ type FillProps = {
   imgRef: RefObject<HTMLImageElement | null>
 }
 
-/** 틀 안을 채우는 것 — img 또는 자리표시(넘김 · 관리가 같이 쓴다) */
+/** 템플릿 안을 채우는 것 — img 또는 자리표시(넘김 · 관리가 같이 쓴다) */
 export function PhotoFill({
   alt,
   fit = "contain",
@@ -136,7 +136,7 @@ export function PhotoFill({
   )
 }
 
-/** 틀의 접근성 — 장식은 숨기고, 실패는 「{alt} — 불러오지 못했습니다」 그림 하나 */
+/** 템플릿의 접근성 — 장식은 숨기고, 실패는 「{alt} — 불러오지 못했습니다」 그림 하나 */
 export function photoA11y(
   state: PhotoState,
   alt: string,
