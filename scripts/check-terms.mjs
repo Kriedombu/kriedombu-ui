@@ -3,8 +3,8 @@
 //   어드민(editable-landing-admin scripts/check-terms.mjs)과 같은 꼴 · 옛 말 → 쓸 말을 아래 표 한 곳에 둔다
 //   주석은 보지 않는다(코드 설명은 그대로 둬도 된다). 한국어는 문자열 · JSX 글에만 있으므로 주석을 뺀 줄 전체를 본다
 // 문구 한 곳 · 합니다체(이월 C-039 「화면 글은 레포마다 문구 파일 한 곳 · 문체는 합니다체 — 문구 검사 동반」 · W1-첫일 3절 9 「부품 파일에 한국어 0」)
-//   ② 부품 파일(components/ — 문구 components/copy와 개발 도구 — 테마 만들기 components/theme · 조립 린트 components/lint · 렌더 검사 components/testing(메시지는 앱 개발자에게 가는 글 · D10 ②) — 는 뺌)의 주석 밖 한글은 개발자 알림 꼴만 —
-//      그 줄의 글이 「kriedombu-ui」 · 「이름:」 · 「${이름}:」으로 시작하거나(throw · console의 글) 한글 범위를 재는 정규식. 화면 글(JSX 글 · aria-label 등)은 0
+//   ② 컴포넌트 파일(components/ — 문구 components/copy와 개발 도구 — 테마 만들기 components/theme · 컴포지션 린트 components/lint · 렌더 검사 components/testing(메시지는 앱 개발자에게 가는 글 · D10 ②) — 는 뺌)의 주석 밖 한글은 개발자 알림 꼴만 —
+//      그 줄의 글이 「kriedombu-ui」 · 「이름:」 · 「${이름}:」으로 시작하거나(throw · console의 글) 한글 범위를 재는 정규식. UI 문구(JSX 글 · aria-label 등)는 0
 //   ③ 문구 파일(components/copy/ko.ts · lib/screens/copy.ts · lib/screens/screen-copy.ts)에 해요체 끝맺음 0(「~해 주세요」 · 「~하세요」 같은 청하는 꼴은 씀 — 규칙 4.13)
 import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync, statSync } from "node:fs"
@@ -89,7 +89,7 @@ const codeLines = (src) =>
     .map((l) =>
       l.replace(/\{\/\*.*?\*\/\}/g, "").replace(/(^|[^:"'`])\/\/.*$/, "$1")
     )
-// ② 부품 파일의 화면 글
+// ② 컴포넌트 파일의 UI 문구
 const DEV = /["'`](kriedombu-ui\b|\$\{\w+\}:|[A-Za-z]\w*:)/
 const HANGUL_RE = /\/[^/\n]*\[[^\]]*[ㄱ-힣][^\]]*\][^/\n]*\//
 let partFiles = 0
@@ -104,7 +104,7 @@ for (const file of files) {
   codeLines(readFileSync(file, "utf8")).forEach((line, i) => {
     if (!/[가-힣]/.test(line) || DEV.test(line) || HANGUL_RE.test(line)) return
     failures.push(
-      `${rel}:${i + 1} 「${line.trim().slice(0, 60)}」 — 부품의 화면 글은 components/copy/ko.ts 한 곳(C-039)`
+      `${rel}:${i + 1} 「${line.trim().slice(0, 60)}」 — 컴포넌트의 UI 문구는 components/copy/ko.ts 한 곳(C-039)`
     )
   })
 }
@@ -216,5 +216,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}그룹 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_ONLY.length}그룹 없음 · 용어 표 옛 말 0 · 짝말 ${BLOCK.length}개(${blockFiles}파일) 0 · 내부 기록 번호(${recordFiles}파일) 0`
+  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}개 없음 · 컴포넌트 파일 ${partFiles}의 UI 문구 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_ONLY.length}개 없음 · 용어 표 옛 말 0 · 짝말 ${BLOCK.length}개(${blockFiles}파일) 0 · 내부 기록 번호(${recordFiles}파일) 0`
 )

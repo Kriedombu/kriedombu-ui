@@ -83,7 +83,7 @@ const PAIRS = {
 /** 새 말 뒤 조사 맞추기 — { at(새 말 끝에서 떨어진 자리), len(옛 조사 길이), to(새 조사) } 또는 null */
 function particle(newWord, rest) {
   const b = batchim(newWord)
-  // 「말(풀이)을」처럼 괄호 하나를 건너 조사를 봄 — 괄호 안 글은 그대로 두고 계속 훑음
+  // 「말(설명)을」처럼 괄호 하나를 건너 조사를 봄 — 괄호 안 글은 그대로 두고 계속 훑음
   const at = rest.match(/^\([^()\n]{0,60}\)/u)?.[0].length ?? 0
   const r = rest.slice(at)
   let m = r.match(/^(으로|로)(?=[^가-힣]|$|는|도|만|서|써|부터|의|까지)/u)
@@ -143,10 +143,21 @@ function mapText(text, { dev, speech, pathMode, hits }) {
       ...KEEP.map((k) => new RegExp(k, "gu")),
     ])
       for (const m of t.matchAll(re)) p.push([m.index, m.index + m[0].length])
+    // 사용자 인용 — 앞 40자 안에 「사용자」가 있는 「…」, 그리고 보호한 인용 뒤에 이음표(공백 · 가운뎃점 · 줄표 · 쉼표)만 두고
+    // 이어진 「…」(「사용자 「a」 — 「b」」의 b — 결정 200에서 b가 바뀐 사고)
+    let chainEnd = -1
     for (const m of t.matchAll(/「[^」\n]*」/gu)) {
       const before = t.slice(Math.max(0, m.index - 40), m.index)
-      if (speech || /사용자/.test(before.slice(before.lastIndexOf("」") + 1)))
+      const chained =
+        chainEnd >= 0 && /^[\s·—,]*$/u.test(t.slice(chainEnd, m.index))
+      if (
+        speech ||
+        chained ||
+        /사용자/.test(before.slice(before.lastIndexOf("」") + 1))
+      ) {
         p.push([m.index, m.index + m[0].length])
+        chainEnd = m.index + m[0].length
+      } else chainEnd = -1
     }
     return p
   }
@@ -174,7 +185,7 @@ export function mapPath(p, dev = true) {
 const PATH_TOKEN =
   /(?:[\w가-힣@()[\]~.+-]+\/)+[\w가-힣@()[\]~.+-]*|[\w가-힣()~+-]+\.(?:md|json|mjs|js|ts|tsx|jsx|css|html|py|sh|txt|ya?ml|png|svg)(?![\w])/gu
 
-/** 줄 단위 글 바꾸기 — 경로 토막은 mapPath, 용어를 정하는 줄은 그대로 */
+/** 줄 단위 글 바꾸기 — 경로 조각은 mapPath, 용어를 정하는 줄은 그대로 */
 function mapProse(text, ctx) {
   return text
     .split("\n")
