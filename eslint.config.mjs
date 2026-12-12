@@ -119,7 +119,11 @@ const eslintConfig = defineConfig([
   {
     files: ["components/**/*.{ts,tsx}"],
     plugins: { "kui-local": kuiLocalPlugin },
-    rules: { "kui-local/render-state": "error" },
+    rules: {
+      "kui-local/render-state": "error",
+      // 운영에서 그리다 던지지 않음(결정 198 ④ · E8)
+      "kui-local/dev-throw": "error",
+    },
   },
   // 콤보는 초점만으로 열지 않는다(결정 182) — HeroUI ComboBox는 menuTrigger를 빼면 "focus"가 기본이고, 열린 동안 react-aria가 칸 · 판 밖을
   // aria-hidden으로 감춰(useComboBox ariaHideOutside · 끄는 길 없음 — react-spectrum #4937) VoiceOver 커서가 칸에 닿기만 해도 판 안에 갇혔다.
@@ -242,6 +246,12 @@ const eslintConfig = defineConfig([
       "app/golden/**/*.{ts,tsx}",
     ],
   })),
+  // 황금 global-error는 앱에서 app/global-error.tsx 자리에 놓인다(결정 198 ④ E2). no-head-element는 파일이 app/ 아래인지로
+  // 판단해 golden/에서만 거짓 경고를 낸다 — 앱 자리에서는 나지 않음(check:golden-app이 그 자리에서 앱 린트 꼴로 빌드)
+  {
+    files: ["golden/global-error.tsx"],
+    rules: { "@next/next/no-head-element": "off" },
+  },
   // ESLint 형에는 JSX 노드가 없어 규칙 몸은 노드를 any로 읽는다(억제 주석 대신 이 파일만)
   {
     files: ["components/lint/rules.ts"],

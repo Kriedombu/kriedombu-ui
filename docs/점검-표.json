@@ -12293,6 +12293,56 @@
      }
     ]
    }
+  },
+  "screen-fail": {
+   "7": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "screen-fail",
+      "이름": "결정 198 ④ error.tsx — 그리다 던지면 PlainFrame + ErrorState page 500 · 제목에 초점 · 문서 제목 · 다시 시도(주) · 홈으로(보조)"
+     },
+     {
+      "시험": "screen-fail",
+      "이름": "결정 198 ④ global-error.tsx — 뿌리 레이아웃까지 던지면 제 문서(html lang · 전역 CSS · 글꼴 · 테마) · 제목에 초점 · 홈으로는 날 링크"
+     },
+     {
+      "시험": "screen-fail",
+      "이름": "결정 198 ④ not-found.tsx — 없는 주소는 404 · PlainFrame + ErrorState page 404 · 제목에 초점 · 홈으로"
+     }
+    ]
+   },
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "screen-fail",
+      "이름": "결정 198 ④ error.tsx — 폭 320 · 360 · 768 · 1280 넘침 0 · 네 테마 axe 0"
+     }
+    ]
+   },
+   "13": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "screen-fail",
+      "이름": "결정 198 ④ error.tsx — 폭 320 · 360 · 768 · 1280 넘침 0 · 네 테마 axe 0"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "screen-fail",
+      "이름": "결정 198 ④ error.tsx — 그리다 던지면 PlainFrame + ErrorState page 500 · 제목에 초점 · 문서 제목 · 다시 시도(주) · 홈으로(보조)"
+     },
+     {
+      "시험": "screen-fail",
+      "이름": "결정 198 ④ not-found.tsx — 없는 주소는 404 · PlainFrame + ErrorState page 404 · 제목에 초점 · 홈으로"
+     }
+    ]
+   }
   }
  },
  "더하는것": [

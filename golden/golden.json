@@ -1,5 +1,5 @@
 {
-  "$comment": "황금 페이지 대장(D10 ⑤) — 틀 10마다 실제 내용을 넣은 한 장. 페이지 틀 일곱은 /golden/<slug>에서 그 셸 틀(frame) 안에 그려지고, 셸 틀 셋은 그 셸을 쓰는 첫 페이지가 황금 페이지다. 파일은 패키지에 dist/golden/<slug>.tsx로 실린다. 검사: pnpm check:manifest(대장 ↔ 파일 ↔ 견본 화면 대장 ↔ 경로 지도) · 시험 tests/screens/golden-*.mjs(틀 · main · h1 · 렌더 검사 checkRender 위반 0 · 폭 넷 · 자바스크립트 끔).",
+  "$comment": "황금 페이지 대장(D10 ⑤) — 틀 10마다 실제 내용을 넣은 한 장. 페이지 틀 일곱은 /golden/<slug>에서 그 셸 틀(frame) 안에 그려지고, 셸 틀 셋은 그 셸을 쓰는 첫 페이지가 황금 페이지다. 파일은 패키지에 dist/golden/<slug>.tsx로 실린다. 검사: pnpm check:manifest(대장 ↔ 파일 ↔ 견본 화면 대장 ↔ 경로 지도) · 시험 tests/screens/golden-*.mjs(틀 · main · h1 · 렌더 검사 checkRender 위반 0 · 폭 넷 · 자바스크립트 끔). 오류 화면 셋(errors — 결정 198 ④ E2)은 틀이 아니라 앱 뿌리의 Next 파일(file)이라 /golden 경로가 없다 — pnpm check:golden-app이 홀로 선 앱의 그 자리에 넣어 빌드하고 없는 주소 · 던지는 경로를 열어 잰다(global-error는 빌드 · 글 대조, 실행은 견본 앱 시험 tests/screens/screen-fail.mjs). 페이지 옆 도우미(helpers — 결정 198 ④ E5)는 틀이 아니라 그 페이지(beside)와 같은 폴더에 두는 파일이다 — 판 경계 panel-boundary(판 하나가 그리다 실패하면 그 판만 ErrorState block). pnpm check:golden-app이 그 페이지 옆에 넣고 던지는 판 경로를 열어 잰다.",
   "pages": [
     {
       "slug": "list-page",
@@ -45,7 +45,11 @@
     }
   ],
   "frames": [
-    { "slug": "site-frame", "template": "SiteFrame", "title": "웹 레이아웃" },
+    {
+      "slug": "site-frame",
+      "template": "SiteFrame",
+      "title": "웹 레이아웃"
+    },
     {
       "slug": "admin-frame",
       "template": "AdminFrame",
@@ -55,6 +59,30 @@
       "slug": "plain-frame",
       "template": "PlainFrame",
       "title": "셸 없는 레이아웃"
+    }
+  ],
+  "errors": [
+    {
+      "slug": "error",
+      "file": "app/error.tsx",
+      "title": "오류 화면(그리다 던짐)"
+    },
+    {
+      "slug": "global-error",
+      "file": "app/global-error.tsx",
+      "title": "뿌리 오류 화면"
+    },
+    {
+      "slug": "not-found",
+      "file": "app/not-found.tsx",
+      "title": "없는 주소"
+    }
+  ],
+  "helpers": [
+    {
+      "slug": "panel-boundary",
+      "title": "판 경계(Next catchError + ErrorState block)",
+      "beside": "overview-page"
     }
   ]
 }

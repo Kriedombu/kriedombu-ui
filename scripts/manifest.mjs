@@ -447,7 +447,24 @@ for (const n of skeletonParts)
 const goldenSlugs = [
   ...GOLD.pages.map((p) => p.slug),
   ...GOLD.frames.map((f) => f.slug),
+  // 오류 화면 셋(결정 198 ④ E2) — 앱 뿌리의 Next 파일 · file이 app/<slug>.tsx
+  ...(GOLD.errors ?? []).map((e) => e.slug),
+  // 페이지 옆 도우미(결정 198 ④ E5) — 그 페이지(beside)와 같은 폴더 · 페이지가 ./<slug>로 부름
+  ...(GOLD.helpers ?? []).map((h) => h.slug),
 ]
+for (const h of GOLD.helpers ?? []) {
+  if (!GOLD.pages.some((p) => p.slug === h.beside))
+    fail(`황금 도우미 ${h.slug} — beside ${h.beside}가 대장 pages에 없다`)
+  else if (!read(`golden/${h.beside}.tsx`).includes(`from "./${h.slug}"`))
+    fail(
+      `황금 도우미 ${h.slug} — golden/${h.beside}.tsx가 ./${h.slug}를 부르지 않는다`
+    )
+}
+for (const e of GOLD.errors ?? [])
+  if (e.file !== `app/${e.slug}.tsx`)
+    fail(
+      `황금 오류 화면 ${e.slug} — file이 app/${e.slug}.tsx가 아니다(${e.file})`
+    )
 const goldenFiles = readdirSync(path.join(root, "golden"))
   .filter((f) => f.endsWith(".tsx"))
   .map((f) => f.replace(/\.tsx$/, ""))
@@ -536,7 +553,13 @@ const FRAG_FILES = [
     f.endsWith(".tsx")
   ),
   ...walk(path.join(root, "app/frame-demo")).filter((f) => f.endsWith(".tsx")),
-  ...["app/layout.tsx", "app/providers.tsx", "app/not-found.tsx"]
+  ...[
+    "app/layout.tsx",
+    "app/providers.tsx",
+    "app/not-found.tsx",
+    "app/error.tsx",
+    "app/global-error.tsx",
+  ]
     .map((f) => path.join(root, f))
     .filter(existsSync),
 ].map((f) => relPath(root, f))

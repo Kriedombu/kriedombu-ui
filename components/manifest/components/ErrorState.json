@@ -113,6 +113,15 @@
       "tsType": {
         "name": "ReactNode"
       }
+    },
+    "focusTitle": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
     }
   },
   "passthrough": [
@@ -142,13 +151,13 @@
     },
     {
       "id": "error-state--2",
-      "name": "데모 앱 /parts/error-state",
-      "snippet": "import { BackButton, ButtonLink, ErrorState } from \"kriedombu-ui\"\n\n<ErrorState\n  variant=\"page\"\n  code={404}\n  actions={\n    <>\n      <BackButton variant=\"outline\" fallbackHref=\"/\" />\n      <ButtonLink href=\"/\">{copy.errorState.home}</ButtonLink>\n    </>\n  }\n/>"
+      "name": "황금 페이지 error",
+      "snippet": "import { ButtonLink, ErrorState } from \"kriedombu-ui\"\n\n<ErrorState\n  variant=\"page\"\n  code={500}\n  focusTitle\n  onRetry={retry}\n  actions={\n    <ButtonLink href=\"/\" variant=\"outline\">\n      {copy.home}\n    </ButtonLink>\n  }\n/>"
     },
     {
       "id": "error-state--3",
-      "name": "데모 앱 /parts/error-state",
-      "snippet": "import { ButtonLink, ErrorState } from \"kriedombu-ui\"\n\n<ErrorState\n  variant=\"page\"\n  code={403}\n  actions={<ButtonLink href=\"/\">{copy.errorState.home}</ButtonLink>}\n/>"
+      "name": "황금 페이지 not-found",
+      "snippet": "import { ButtonLink, ErrorState } from \"kriedombu-ui\"\n\n<ErrorState\n  variant=\"page\"\n  code={404}\n  focusTitle\n  actions={<ButtonLink href=\"/\">홈으로</ButtonLink>}\n/>"
     }
   ]
 }

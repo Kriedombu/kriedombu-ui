@@ -68,6 +68,14 @@ export const SCREENS: ScreenEntry[] = [
     layer: "페이지",
   },
   {
+    no: "오류 화면",
+    slug: "screen-fail",
+    title: "오류 화면(error · global-error · not-found)",
+    path: "/screens/fail",
+    group: "견본 화면",
+    layer: "페이지",
+  },
+  {
     no: "화면7",
     slug: "screen-7",
     title: "대시보드",

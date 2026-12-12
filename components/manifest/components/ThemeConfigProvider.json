@@ -55,8 +55,8 @@
     },
     {
       "id": "theme-config-provider--3",
-      "name": "데모 앱 루트 providers",
-      "snippet": "import { ThemeConfigProvider } from \"kriedombu-ui\"\nimport { NextRouter } from \"kriedombu-ui/next\"\n\n<NextRouter>\n  <ThemeConfigProvider config={THEME_CONFIG}>\n    <>{/* … */}</>\n  </ThemeConfigProvider>\n</NextRouter>"
+      "name": "황금 페이지 global-error",
+      "snippet": "import {\n  ButtonLink,\n  ErrorState,\n  PlainFrame,\n  ThemeConfigProvider,\n} from \"kriedombu-ui\"\n\n<body>\n  <ThemeConfigProvider config={THEME}>\n    <PlainFrame>\n      <ErrorState\n        variant=\"page\"\n        code={500}\n        focusTitle\n        onRetry={retry}\n        actions={\n          <ButtonLink href=\"/\" variant=\"outline\">\n            {copy.home}\n          </ButtonLink>\n        }\n      />\n    </PlainFrame>\n  </ThemeConfigProvider>\n</body>"
     }
   ]
 }

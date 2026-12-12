@@ -1,5 +1,5 @@
 // 4A 안내 한 장 — 오류 · 없음 · 권한(68 page의 큰 숫자) · 완료(68 page의 위 작은 글 overline). 셸 밖 전체 높이 틀(명세 70 4A · 판정 1B 2A 3A 4A 5A)
-// ?kind=404 · 403 · 500 · done · terms · privacy. 단추는 많아야 둘 — 보조 왼쪽 · 주 오른쪽(68r · 규칙 12). 들어오면 제목에 초점(05 60·70-34)
+// ?kind=404 · 403 · 500 · done · terms · privacy. 단추는 많아야 둘 — 보조 왼쪽 · 주 오른쪽(68r · 규칙 12). 들어오면 제목에 초점(05 60·70-34 — ErrorState focusTitle)
 // 상태: 빈 · 로딩 · 거절 · 많음은 이 틀의 것이 아니라 67 · 71 · 65(UC-4A-06) — 기본 꼴로 채운다(05 60·70-22 · 23)
 import type { Metadata } from "next"
 import {
@@ -15,7 +15,6 @@ import { KO60 } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"
 
 import { ErrorFill, LoadingFill } from "../../../_sample/fills"
-import { FocusTitle } from "../../../_sample/focus-title"
 import { one, readState, type SearchParams } from "../../../_sample/states"
 
 const c = screenCopy.notice
@@ -49,8 +48,7 @@ export default async function NoticePage({
     )
   if (state === "empty")
     return (
-      <ErrorState variant="page" title={c.doneTitle}>
-        <FocusTitle />
+      <ErrorState variant="page" title={c.doneTitle} focusTitle>
         <EmptyState title={screenCopy.report.empty} variant="line" />
       </ErrorState>
     )
@@ -61,9 +59,8 @@ export default async function NoticePage({
         title={screenCopy.login.title}
         description={c.kinds["403"].text}
         actions={<ButtonLink href="/screens/login">{c.login}</ButtonLink>}
-      >
-        <FocusTitle />
-      </ErrorState>
+        focusTitle
+      />
     )
 
   const rejectAlert =
@@ -82,6 +79,7 @@ export default async function NoticePage({
       <ErrorState
         variant="page"
         overline={done ? c.doneNo : undefined}
+        focusTitle
         title={
           long
             ? KO60
@@ -103,7 +101,6 @@ export default async function NoticePage({
           </>
         }
       >
-        <FocusTitle />
         {state === "warn" && (
           <Alert
             tone="warning"
@@ -118,7 +115,6 @@ export default async function NoticePage({
   const k = c.kinds[kind]
   return (
     <>
-      <FocusTitle />
       {rejectAlert && (
         <div className="px-(--kui-gut) pt-(--kui-sec)">{rejectAlert}</div>
       )}
@@ -127,6 +123,7 @@ export default async function NoticePage({
           variant="page"
           level={1}
           code={500}
+          focusTitle
           title={long ? KO60 : k.title}
           description={k.text}
           secondary={
@@ -139,6 +136,7 @@ export default async function NoticePage({
         <ErrorState
           variant="page"
           code={k.code}
+          focusTitle
           title={long ? KO60 : k.title}
           description={k.text}
           actions={

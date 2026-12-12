@@ -6,8 +6,8 @@ import {
   destinationCheck,
   hydrated,
   stateTests,
-  topBarWritten,
   until,
+  withoutReviewBar,
 } from "./_lib.mjs"
 
 const box = (t, sel) =>
@@ -145,7 +145,7 @@ export default {
         for (const w of [375, 320]) {
           await t.page.setViewportSize({ width: w, height: 667 })
           await t.open({ state: "long" })
-          await topBarWritten(t)
+          await withoutReviewBar(t)
           const m = await t.page.evaluate(() => ({
             x:
               document.documentElement.scrollWidth -

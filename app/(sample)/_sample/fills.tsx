@@ -38,6 +38,7 @@ export function ErrorFill({
   level,
   code,
   secondary,
+  focusTitle,
 }: {
   title?: string
   description?: string
@@ -46,6 +47,8 @@ export function ErrorFill({
   code?: number
   /** 보조 단추(왼쪽) — 주 동작 다시 시도는 오른쪽(규칙 12 · 05 10-10) */
   secondary?: ReactNode
+  /** 들어오면 제목에 초점(안내 한 장 — 05 정한 것 34) */
+  focusTitle?: boolean
 }) {
   const refresh = useRefresh()
   return (
@@ -53,6 +56,7 @@ export function ErrorFill({
       variant={variant}
       level={level}
       code={code}
+      focusTitle={focusTitle}
       title={title}
       description={description}
       actions={

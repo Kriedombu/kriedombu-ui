@@ -220,18 +220,22 @@ export const until = (t, fn, arg, timeout = WAIT_MS) =>
   t.page.waitForFunction(fn, arg, { timeout })
 
 /**
- * 검토 막대가 제 높이를 --kui-top-h(114)에 적을 때까지 — 붙은 뒤 효과에서 적으므로, 그 전에 재면 「셸 밖 최소 높이」가
- * 막대만큼 커 세로 스크롤이 생긴 것으로 잰다(부하의 웹킷 · 375에서 228 = 막대 높이)
+ * 검토 막대를 걷고 --kui-top-h가 0이 될 때까지 — 막대는 화면이 아니라 검토 도구라 화면 높이 시험(폰 세로 스크롤 0)에서 뺀다.
+ * 막대는 견본 화면 링크가 늘면 좁은 폭에서 줄이 늘어 높아진다(화면 하나를 더하자 320에서 264 → 300 — 4A 긴 제목 세로 스크롤 5 · 결정 198 E3).
+ * 앞 판 topBarWritten(막대 높이가 적힐 때까지)은 막대를 둔 채 재어 견본 화면 수에 매였다
  */
-export const topBarWritten = (t) =>
-  until(t, () => {
-    const bar = document.querySelector("[data-review-top]")
-    const v =
-      parseFloat(
-        document.documentElement.style.getPropertyValue("--kui-top-h")
-      ) || 0
-    return !bar || v >= bar.offsetHeight - 0.5
+export async function withoutReviewBar(t) {
+  await t.page.addStyleTag({
+    content: "[data-review-top]{display:none!important}",
   })
+  await until(
+    t,
+    () =>
+      (parseFloat(
+        document.documentElement.style.getPropertyValue("--kui-top-h")
+      ) || 0) === 0
+  )
+}
 
 /** 요소(sel)의 폭이 target이 되도록 화면 폭을 맞춘다 — 옆 막대 · 여백을 빼고 잰 부모 폭(컨테이너 쿼리 기준) */
 export async function atParent(t, sel, target, height = 900) {

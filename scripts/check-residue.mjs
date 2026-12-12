@@ -247,6 +247,8 @@ const KEEP = [
   ...walk("lib/presets").filter((f) => !f.startsWith("lib/presets/samples")),
   "app/layout.tsx",
   "app/not-found.tsx",
+  "app/error.tsx",
+  "app/global-error.tsx",
   "app/(site)/layout.tsx",
 ].filter((f) => existsSync(f) && /\.(tsx?|mjs)$/.test(f))
 const ONLY_IMPORT =

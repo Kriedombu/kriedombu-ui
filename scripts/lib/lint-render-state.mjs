@@ -229,7 +229,79 @@ const srBlank = {
   },
 }
 
+// 부품은 운영에서 그리다 던지지 않는다(결정 198 ④ · D18 E8) — 속성을 잘못 쓴 것은 개발 때만 던져 알리고 운영에서는 조용히 넘긴다.
+// 운영에서 던지면 화면 전체가 가장 가까운 오류 경계(error.tsx — 없으면 루트)로 바뀐다(DataTable rowName · SideNav.Root 밖 하위 부품이 그랬음).
+// 허용: throw가 `process.env.NODE_ENV !== "production"`을 묻는 if 안 · 같은 함수 앞에 `if (process.env.NODE_ENV === "production") return` ·
+// 같은 줄이나 윗줄 「kui-allow dev-throw: 이유」 · 파일 머리 「kui-allow-file dev-throw: 이유」(그리는 중이 아닌 설정 함수 — create-theme)
+const DEV_TEST = /process\.env\.NODE_ENV\s*!==?\s*["']production["']/
+const PROD_TEST = /process\.env\.NODE_ENV\s*===?\s*["']production["']/
+const devThrow = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "부품은 운영에서 그리다 던지지 않는다 — 개발 때만 던지고 운영에서는 넘긴다(결정 198 ④)",
+    },
+    schema: [],
+  },
+  create(context) {
+    const src = context.sourceCode
+    const fileAllow = src
+      .getAllComments()
+      .some((c) => /kui-allow-file dev-throw:\s*\S/.test(c.value))
+    const lineAllow = (node) =>
+      src
+        .getAllComments()
+        .some(
+          (c) =>
+            /kui-allow dev-throw:\s*\S/.test(c.value) &&
+            c.loc.end.line >= node.loc.start.line - 1 &&
+            c.loc.start.line <= node.loc.start.line
+        )
+    const guarded = (node) => {
+      let child = node
+      for (let p = node.parent; p; child = p, p = p.parent) {
+        if (
+          p.type === "IfStatement" &&
+          p.consequent === child &&
+          DEV_TEST.test(src.getText(p.test))
+        )
+          return true
+        if (FN.has(p.type)) {
+          // 함수 몸 앞쪽의 「운영이면 돌아감」
+          const body = p.body?.type === "BlockStatement" ? p.body.body : []
+          return body.some(
+            (st) =>
+              st.range[1] <= node.range[0] &&
+              st.type === "IfStatement" &&
+              PROD_TEST.test(src.getText(st.test)) &&
+              (st.consequent.type === "ReturnStatement" ||
+                (st.consequent.type === "BlockStatement" &&
+                  st.consequent.body.at(-1)?.type === "ReturnStatement"))
+          )
+        }
+      }
+      return false
+    }
+    return {
+      ThrowStatement(node) {
+        if (fileAllow || guarded(node) || lineAllow(node)) return
+        context.report({
+          node,
+          message:
+            '부품이 운영에서도 던진다 — 화면 전체가 오류 경계로 바뀐다. 개발 때만 던지고(if (process.env.NODE_ENV !== "production") throw …) 운영에서는 조용히 넘긴다(결정 198 ④). 그리는 중이 아닌 설정 함수면 「kui-allow dev-throw: 이유」',
+        })
+      },
+    }
+  },
+}
+
 export const kuiLocalPlugin = {
   meta: { name: "kriedombu-ui-local" },
-  rules: { "render-state": renderState, "sr-gap": srGap, "sr-blank": srBlank },
+  rules: {
+    "render-state": renderState,
+    "sr-gap": srGap,
+    "sr-blank": srBlank,
+    "dev-throw": devThrow,
+  },
 }

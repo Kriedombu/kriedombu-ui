@@ -1963,6 +1963,7 @@ x-kui:
         overline: { type: "ReactNode", required: false }
         inShell: { type: "boolean", required: false, default: "false" }
         children: { type: "ReactNode", required: false }
+        focusTitle: { type: "boolean", required: false, default: "false" }
     ErrorSummary:
       entry: "."
       source: "components/notice/ErrorSummary.tsx"

@@ -672,7 +672,12 @@ try {
     if (!sameText(`dist/manifest/${f}`, `components/manifest/${f}`))
       fail.push(`묶음의 매니페스트가 원본과 다르거나 없다 — dist/manifest/${f}`)
   const golden = JSON.parse(readFileSync("golden/golden.json", "utf8"))
-  const goldenSlugs = [...golden.pages, ...golden.frames].map((g) => g.slug)
+  const goldenSlugs = [
+    ...golden.pages,
+    ...golden.frames,
+    ...(golden.errors ?? []),
+    ...(golden.helpers ?? []),
+  ].map((g) => g.slug)
   for (const g of goldenSlugs)
     if (!sameText(`dist/golden/${g}.tsx`, `golden/${g}.tsx`))
       fail.push(

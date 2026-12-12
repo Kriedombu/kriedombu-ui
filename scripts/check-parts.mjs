@@ -125,8 +125,15 @@ try {
                 }),
                 { ctx }
               )
-              if (errors.length && !run.allowErrors)
-                throw new Error(`브라우저 오류 — ${errors[0]}`)
+              // allowErrors: true는 시험이 오류를 스스로 셈 · 정규식은 맞는 오류만 넘기고 나머지는 빨강(일부러 던지는 오류 화면 시험 — 결정 198 E3)
+              const allow = run.allowErrors
+              const left =
+                allow instanceof RegExp
+                  ? errors.filter((m) => !allow.test(m))
+                  : allow
+                    ? []
+                    : errors
+              if (left.length) throw new Error(`브라우저 오류 — ${left[0]}`)
             })
           } catch (x) {
             failures.push(failLine(`${e} · ${s.slug} · ${name}`, x))

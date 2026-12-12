@@ -1,6 +1,12 @@
 "use client"
 
-import { Suspense, useCallback, useEffect, useSyncExternalStore } from "react"
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import {
   CopyProvider,
@@ -46,6 +52,21 @@ function Leave() {
   )
 }
 
+/**
+ * 뿌리까지 던짐(오류 화면 시험 /screens/fail · 결정 198 ④ E3) — 견본 단추가 보낸 사건을 받아 다음 그림에서 던진다.
+ * 뿌리 레이아웃 안이라 뿌리 구획 error.tsx가 잡지 못하고 global-error.tsx가 문서 전체를 그린다
+ */
+function GlobalBoom() {
+  const [boom, setBoom] = useState(false)
+  useEffect(() => {
+    const on = () => setBoom(true)
+    window.addEventListener("kui-global-boom", on)
+    return () => window.removeEventListener("kui-global-boom", on)
+  }, [])
+  if (boom) throw new Error("견본 — 뿌리까지 실패(오류 화면 시험)")
+  return null
+}
+
 const noSubscribe = () => () => {}
 /**
  * 붙은 뒤 표시 — 하이드레이션의 커밋 · 효과가 끝나고 react-aria useIsSSR(useSyncExternalStore 서버 값 true → 클라 false)가 바뀐
@@ -70,6 +91,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <NextRouter>
       <ThemeConfigProvider config={THEME_CONFIG}>
         <HydratedMark />
+        <GlobalBoom />
         {children}
         <RouteAnnouncer />
         <Suspense fallback={null}>

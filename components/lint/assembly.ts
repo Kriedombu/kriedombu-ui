@@ -43,6 +43,7 @@ export const NESTING_ALLOWED: readonly string[] = NESTING_ALLOWED_PAIRS.map(
 for (const [inner, f] of FIELD_ROWS)
   for (const outer of f.allowedIn ?? [])
     if (SURFACE_SUFFIX.test(inner) && SURFACE_SUFFIX.test(outer))
+      // kui-allow dev-throw: 그리는 중이 아니라 모듈을 부를 때 자료를 검사 — 틀린 조립 자료는 린트 · 빌드에서 멈춰야 한다
       throw new Error(
         `조립 필드 ${inner}.allowedIn에 표면 ${outer} — 겹침 허용은 NESTING_ALLOWED_PAIRS에 적는다(assembly-fields.ts)`
       )

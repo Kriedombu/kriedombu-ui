@@ -1,3 +1,4 @@
+// kui-allow-file dev-throw: 앱 설정 함수(createTheme · themeToCss) — 그리는 중이 아니라 모듈 맨 위 · 빌드에서 부르며, 틀린 테마 설정은 빌드에서 멈춰야 한다
 import {
   generate,
   measure,

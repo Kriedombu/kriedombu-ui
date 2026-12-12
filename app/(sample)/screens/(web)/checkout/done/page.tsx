@@ -6,7 +6,6 @@ import { Alert, ButtonLink, ErrorState } from "kriedombu-ui"
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { PlacedOrder } from "@/lib/screens/types"
 
-import { FocusTitle } from "../../../../_sample/focus-title"
 import { one, readState, type SearchParams } from "../../../../_sample/states"
 import { getJson } from "../../../../_sample/server-api"
 
@@ -27,10 +26,10 @@ export default async function DonePage({
   if (!r.ok)
     return (
       <>
-        <FocusTitle />
         <ErrorState
           variant="page"
           inShell
+          focusTitle
           title={screenCopy.notice.kinds["404"].title}
           description={screenCopy.notice.kinds["404"].text}
           actions={
@@ -43,6 +42,7 @@ export default async function DonePage({
     <ErrorState
       variant="page"
       inShell
+      focusTitle
       overline={c.doneNo(r.data.id)}
       title={c.doneTitle}
       description={c.doneText}
@@ -62,7 +62,6 @@ export default async function DonePage({
           description={r.data.warning.detail}
         />
       )}
-      <FocusTitle />
     </ErrorState>
   )
 }

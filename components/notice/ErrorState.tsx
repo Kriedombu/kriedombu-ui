@@ -2,7 +2,7 @@
 
 // 68 오류 · 없음 · 권한 — 대런 어드민 error-frame.tsx(page) · problem-body.tsx(block). 메시지 · 스택 · 코드값은 보이지 않는다
 // 4A 안내 한 장(70)의 완료 꼴도 이 틀 — 위 작은 글(overline) · 셸 안 최소 420(inShell — 대런 어드민 result.tsx InlineResult)
-import type { ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 
 import { RetryButton } from "../button/RetryButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
@@ -31,6 +31,9 @@ export type ErrorStateProps = DomProps & {
   inShell?: boolean
   /** 덧붙임 — 설명 아래 · 단추 줄 위(성공 + 경고의 65 알림 · 불러오는 중의 71 등) */
   children?: ReactNode
+  /** 그려지면 제목에 초점(tabIndex -1) — 안내 한 장(05 정한 것 34 「4A는 제목에 초점」) · 앱 오류 화면(error.tsx · global-error.tsx · not-found.tsx).
+   *  그리다 던져 화면이 바뀌면 누른 단추가 사라져 초점이 body로 떨어지고 낭독기는 말하지 않는다(세 엔진 잼 — 결정 198 ④ E4) */
+  focusTitle?: boolean
 }
 
 export function ErrorState({
@@ -47,8 +50,13 @@ export function ErrorState({
   overline,
   inShell = false,
   children,
+  focusTitle = false,
   ...rest
 }: ErrorStateProps) {
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (focusTitle) titleRef.current?.focus({ preventScroll: true })
+  }, [focusTitle])
   const copy = useCopy().errorState
   const key = code === undefined ? undefined : String(code)
   const known =
@@ -72,7 +80,11 @@ export function ErrorState({
         {overline != null && overline !== false && (
           <p className="kui-error-overline">{overline}</p>
         )}
-        <Title className="kui-error-title">
+        <Title
+          ref={titleRef}
+          className="kui-error-title"
+          tabIndex={focusTitle ? -1 : undefined}
+        >
           {key && <span className="kui-sr-only">{copy.prefix(key)}</span>}
           {title ?? known?.title ?? copy.unknown}
         </Title>

@@ -17,6 +17,12 @@
 //       SRC_ROOT(① · ③ 원본 자리 — 위반 주입 시험용 · 기본 components)
 //  ⑥ (결정 198 · D18) 크기 예산 — hook stop이 빌드한 이 앱(일반 빌드)을 띄워 빈 페이지(뿌리 레이아웃만 · scripts/lib/size.mjs EMPTY_ROUTE) ·
 //     황금 페이지마다 첫 로드 JS · CSS(전송 바이트)를 재 docs/명세/크기-예산.json 한도와 견줌. 빈 페이지는 render · check 대상이 아님(null을 그림)
+//  ⑦ (결정 198 ④ E2) 황금 오류 화면 셋(대장 errors — error · global-error · not-found)을 앱 뿌리 그 자리(file)에 넣고, 던지는 경로(THROW_ROUTE)를 더해
+//     빌드 뒤 없는 주소(404) · 던지는 경로(error.tsx)를 열어 ErrorState · h1 · 다시 시도 · 제목 초점을 잰다(scripts/lib/golden-errors.mjs).
+//     global-error는 뿌리 레이아웃을 바꿔 그리므로 5절 뿌리 레이아웃과 같은 <html> 속성 · 글꼴(localFont) · THEME · 전역 CSS · ThemeScript ·
+//     ThemeConfigProvider · <title>을 가졌는지 글로 대조(실행은 견본 앱 시험 — 뿌리 레이아웃이 던지는 길이 홀로 선 앱에는 없다)
+//  ⑧ (결정 198 ④ E5) 페이지 옆 도우미(대장 helpers — 판 경계 panel-boundary)를 그 페이지(beside)와 같은 폴더에 넣고, 판 안에서 서버 부품이
+//     던지는 경로(PANEL_ROUTE)를 열어 응답 200 · 페이지 h1 그대로 · 그 판 안만 ErrorState block(h3 · 다시 시도) · 오류 글 안 보임을 잰다
 //  ③ (D10 ⑥ 다시 재기 — 103-02 두 번 받음) 경계 안 부품은 늦게 붙어 크로뮴에서 popstate를 Next 라우터 뒤에 듣는다 — React는 그 사건 안에서
 //     새 주소를 곧바로 그려 경로 효과가 부품의 듣기보다 먼저 온다. next/navigation을 부르며 popstate를 듣는 원본은 효과에서 popstateNow()로
 //     「지금 popstate 안인가」도 본다(components/next/popstate.ts — 듣는 순서와 상관없이 같은 길)
@@ -37,6 +43,13 @@ import path from "node:path"
 
 import { PACK_DIR, REPO } from "./lib/source.mjs"
 import { EMPTY_PAGE, EMPTY_ROUTE, firstLoad, judgeSize } from "./lib/size.mjs"
+import {
+  goldenErrors,
+  PANEL_ROUTE,
+  panelThrowPage,
+  THROW_PAGE,
+  THROW_ROUTE,
+} from "./lib/golden-errors.mjs"
 import { cmdArgs, relPath } from "../bin/platform.mjs"
 
 const fails = []
@@ -197,16 +210,75 @@ export default nextConfig
     "app/layout.tsx": rootLayout(fence(5, "tsx")),
     // ⑥ 크기 재기용 빈 페이지 — 패키지가 모든 앱 바닥에 더하는 몫
     [`app${EMPTY_ROUTE}/page.tsx`]: EMPTY_PAGE,
+    // ⑦ 그리다 던지는 경로 — 황금 error.tsx를 잰다
+    [`app${THROW_ROUTE}/page.tsx`]: THROW_PAGE,
   }
   const read = (slug) =>
     readFileSync(path.join(GOLDEN_FROM, `${slug}.tsx`), "utf8")
   for (const f of G.frames) files[`app/(${f.slug})/layout.tsx`] = read(f.slug)
+  // ⑦ 오류 화면 셋 — 앱 뿌리 그 자리
+  for (const e of G.errors ?? []) files[e.file] = read(e.slug)
+  const ge = (G.errors ?? []).find((e) => e.slug === "global-error")
+  if (!ge) fail("황금 오류 화면 — 대장 errors에 global-error가 없다")
+  else {
+    const src = read(ge.slug)
+    const snippet = fence(5, "tsx")
+    const flat = (s) => s.replace(/\s+/g, "")
+    const htmlAttrs = (s) =>
+      [...(s.match(/<html\s[\s\S]*?>/)?.[0] ?? "").matchAll(/\s([\w-]+)=/g)]
+        .map((m) => m[1])
+        .sort()
+        .join(" ")
+    if (htmlAttrs(src) !== htmlAttrs(snippet))
+      fail(
+        `황금 global-error — <html> 속성 ${htmlAttrs(src)}이 뿌리 레이아웃(${SETUP_DOC} 5절) ${htmlAttrs(snippet)}과 다르다`
+      )
+    for (const [what, re] of [
+      ["글꼴 localFont", /const pretendard = localFont\(\{[\s\S]*?\}\)/],
+      ["THEME", /const THEME = \{[\s\S]*?\}\s*\}?\n/],
+    ]) {
+      const a = snippet.match(re)?.[0]
+      const b = src.match(re)?.[0]
+      if (
+        !a ||
+        !b ||
+        flat(a).replace(/,\}/g, "}") !== flat(b).replace(/,\}/g, "}")
+      )
+        fail(
+          `황금 global-error — ${what}이 뿌리 레이아웃(${SETUP_DOC} 5절)과 다르다`
+        )
+    }
+    for (const [what, re] of [
+      ["전역 CSS", /import "\.\/globals\.css"/],
+      ["ThemeScript", /<ThemeScript\b/],
+      ["ThemeConfigProvider", /<ThemeConfigProvider\b/],
+      ["<body>", /<body\b/],
+      ["<title>", /<title>/],
+    ])
+      if (!re.test(src))
+        fail(`황금 global-error — ${what}이 없다(뿌리 레이아웃을 바꿔 그림)`)
+  }
   for (const p of G.pages) {
     const frame = frameOf[p.frame]
     if (!frame)
       fail(`황금 페이지 ${p.slug} — 셸 틀 ${p.frame}가 대장 frames에 없다`)
     else files[`app/(${frame})/${p.slug}/page.tsx`] = read(p.slug)
   }
+  // ⑧ 페이지 옆 도우미(결정 198 ④ E5) — 그 페이지와 같은 폴더. 판 경계는 던지는 판 경로(PANEL_ROUTE)로도 잰다
+  let panelAt = null
+  for (const h of G.helpers ?? []) {
+    const p = G.pages.find((x) => x.slug === h.beside)
+    const frame = p && frameOf[p.frame]
+    if (!frame) {
+      fail(`황금 도우미 ${h.slug} — beside ${h.beside}가 대장 pages에 없다`)
+      continue
+    }
+    files[`app/(${frame})/${h.beside}/${h.slug}.tsx`] = read(h.slug)
+    if (h.slug === "panel-boundary")
+      panelAt = `../(${frame})/${h.beside}/${h.slug}`
+  }
+  if (!panelAt) fail("황금 도우미 — 대장 helpers에 panel-boundary가 없다")
+  else files[`app${PANEL_ROUTE}/page.tsx`] = panelThrowPage(panelAt)
   // 지우기 전에 우리가 만든 폴더인지 본다 — 남의 폴더를 지우지 않는다
   const MARK = ".kui-golden-app"
   if (
@@ -298,6 +370,10 @@ export default nextConfig
     for (const r of rows)
       console.log(`  크기 ${r.route} — JS ${r.js}KB · CSS ${r.css}KB`)
     built.size = s.values
+    // ⑦ 오류 화면 — 없는 주소 · 던지는 경로
+    const ef = await goldenErrors(APP)
+    for (const m of ef) fail(m)
+    built.errors = (G.errors ?? []).length
   }
   if (process.env.KEEP !== "1") rmSync(APP, { recursive: true, force: true })
   else rmSync(path.join(APP, ".next"), { recursive: true, force: true })
@@ -309,5 +385,5 @@ if (fails.length) {
   process.exit(1)
 }
 console.log(
-  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · hook stop 0 — next build · 빈 포트 next start · render(페이지 ${built.pages} · 셸 틀 ${built.frames}) · 크기(빈 페이지 JS ${built.size.emptyPageJs}KB · 황금 최대 JS ${built.size.goldenPageJsMax}KB · CSS ${built.size.css}KB — 한도 안)`
+  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · hook stop 0 — next build · 빈 포트 next start · render(페이지 ${built.pages} · 셸 틀 ${built.frames}) · 오류 화면 ${built.errors}(not-found 404 · error 던짐 — 제목 초점 · global-error 글 대조) · 판 경계(던지는 판만 ErrorState block) · 크기(빈 페이지 JS ${built.size.emptyPageJs}KB · 황금 최대 JS ${built.size.goldenPageJsMax}KB · CSS ${built.size.css}KB — 한도 안)`
 )
