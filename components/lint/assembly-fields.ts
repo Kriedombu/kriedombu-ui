@@ -14,7 +14,8 @@
 // 순서: 같은 HeroUI 이름을 대신하는 컴포넌트가 여럿이면 이 표에 적힌 순서가 안내 순서다(앞이 먼저 권하는 것)
 
 /** 직접 만든 형태의 종류 — 측정기 PART_CATEGORIES(이름 패턴)와 린트 직접 만든 서피스 안내가 같은 종류를 쓴다. 막대: 직접 만든 진행 바(린트 no-hand-meter) */
-export type HandKind = "카드" | "서피스" | "칩" | "통계 칸" | "안내" | "막대"
+export type HandKind =
+  "카드" | "서피스" | "칩" | "통계 타일" | "안내" | "진행 바"
 
 export type AssemblyField = {
   replaces?: {
@@ -66,7 +67,7 @@ export const ASSEMBLY_FIELDS: Readonly<Record<string, AssemblyField>> = {
   LineCard: { replaces: { heroui: ["Card"], hand: ["카드"] } },
   ChoiceCard: { replaces: { hand: ["카드"] } },
   LinkTiles: { replaces: { hand: ["카드"] } },
-  StatTiles: { replaces: { hand: ["통계 칸"] } },
+  StatTiles: { replaces: { hand: ["통계 타일"] } },
   // ── 안내 ──
   Alert: { replaces: { heroui: ["Alert"], hand: ["안내"] } },
   Banner: { replaces: { heroui: ["Alert"], hand: ["안내"] } },
@@ -132,8 +133,8 @@ export const ASSEMBLY_FIELDS: Readonly<Record<string, AssemblyField>> = {
   Breadcrumb: { replaces: { heroui: ["Breadcrumbs"] } },
   Avatar: { replaces: { heroui: ["Avatar"] } },
   Kbd: { replaces: { heroui: ["Kbd"] } },
-  Meter: { replaces: { heroui: ["Meter"], hand: ["막대"] } },
-  ProgressBar: { replaces: { heroui: ["ProgressBar"], hand: ["막대"] } },
+  Meter: { replaces: { heroui: ["Meter"], hand: ["진행 바"] } },
+  ProgressBar: { replaces: { heroui: ["ProgressBar"], hand: ["진행 바"] } },
   Divider: { replaces: { heroui: ["Separator"] } },
   DataTable: { replaces: { heroui: ["Table"] } },
   ScrollShadow: { replaces: { heroui: ["ScrollShadow"] } },

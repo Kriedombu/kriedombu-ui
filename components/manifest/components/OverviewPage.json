@@ -42,21 +42,21 @@
         "name": "PageHeader"
       },
       "description": "제목 · 설명 · band: true면 헤더 행을 화면 너비 밴드에",
-      "only": "갈래 1"
+      "only": "유니언 멤버 1"
     },
     "primaryAction": {
       "required": false,
       "tsType": {
         "name": "PageAction"
       },
-      "only": "갈래 1"
+      "only": "유니언 멤버 1"
     },
     "secondaryActions": {
       "required": false,
       "tsType": {
         "name": "readonly SecondaryAction[]"
       },
-      "only": "갈래 1"
+      "only": "유니언 멤버 1"
     },
     "notice": {
       "required": false,
@@ -78,7 +78,7 @@
         "name": "PageHero"
       },
       "description": "첫 화면 밴드 — 헤더 대신 템플릿 맨 위 화면 너비 밴드(eyebrow · 제목 h1 · 설명 · 주요 액션 · 보조 액션 · 끝까지 닿는 그림). 글 60 : 그림 40 · 밴드 760 아래는 그림이 글 아래 16:9 · 제목 크기 · 바탕 · 여백은 템플릿이 정함. eyebrow는 글만(h1 밖 위 · 흐린 작은 글) · 설명은 한 단계 큰 보조 텍스트(--kui-s)로 제목 아래 24. header와 함께 받지 않음",
-      "only": "갈래 2"
+      "only": "유니언 멤버 2"
     }
   },
   "passthrough": [

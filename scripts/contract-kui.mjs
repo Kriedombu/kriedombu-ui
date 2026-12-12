@@ -160,7 +160,7 @@ function propsOf(sym, decl) {
           })
       : undefined
   const branchName = (i) => {
-    if (!disc) return `갈래 ${i + 1}`
+    if (!disc) return `유니언 멤버 ${i + 1}`
     const s = propsIn[i].find((p) => p.name === disc)
     return `${disc}=${literal(s).replace(/^"(.*)"$/, "$1")}`
   }

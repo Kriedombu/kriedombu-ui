@@ -127,13 +127,16 @@ test("코드 예 풀기 — 변형 접두 · 괄호 안 콜론 · radius 값", (
   // 누락 기능 F13 — 테두리 · 그림자 없이 둥근 radius + 패널 바탕 + 여백은 직접 만든 패널(웹 d-l3 · 채움으로 넘어가던 패턴). 다른 바탕 · rounded-full뿐 · 여백 없음은 그대로
   const F = new Set(["surface", "panel", "accent-soft"])
   const fill = (c) => surfaceOf(c, F, S)?.kind ?? null
-  assert.equal(fill(["rounded-(--card-radius)", "bg-surface", "p-4"]), "판")
-  assert.equal(fill(["rounded-(--panel-radius)", "bg-(--panel)", "p-6"]), "판")
+  assert.equal(fill(["rounded-(--card-radius)", "bg-surface", "p-4"]), "패널")
+  assert.equal(
+    fill(["rounded-(--panel-radius)", "bg-(--panel)", "p-6"]),
+    "패널"
+  )
   assert.equal(
     fill(["rounded-lg", "bg-[var(--surface-secondary)]", "px-3"]),
-    "판"
+    "패널"
   )
-  assert.equal(fill(["md:rounded-xl", "bg-surface/80", "py-2"]), "판")
+  assert.equal(fill(["md:rounded-xl", "bg-surface/80", "py-2"]), "패널")
   assert.equal(fill(["rounded-lg", "bg-accent-soft", "p-4"]), "채움")
   assert.equal(fill(["rounded-full", "bg-surface", "px-2"]), "채움")
   assert.equal(fill(["rounded-lg", "bg-surface"]), null)

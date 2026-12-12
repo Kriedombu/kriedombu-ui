@@ -14,7 +14,7 @@ export const CARD: Record<string, Usage> = {
       {
         name: "as",
         of: "Panel",
-        note: "루트 — 기본 div(제목으로 찾음) · 페이지의 큰 갈래 하나만 section + 이름(구역)",
+        note: "루트 — 기본 div(제목으로 찾음) · 페이지의 큰 섹션 하나만 section + 이름(region)",
       },
     ],
     code: `import { DetailList, Panel } from "kriedombu-ui"

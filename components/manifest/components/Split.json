@@ -53,7 +53,7 @@
       "defaultValue": {
         "value": "\"end\""
       },
-      "only": "갈래 1"
+      "only": "유니언 멤버 1"
     }
   },
   "passthrough": [

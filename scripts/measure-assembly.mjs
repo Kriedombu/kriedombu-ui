@@ -549,7 +549,7 @@ export function measureFiles(files, contract) {
       )
         markup = `HeroUI ${tag.text}`
       else if (
-        ["카드", "필", "판"].includes(
+        ["카드", "필", "패널"].includes(
           surfaceOf(classesOfElement(el, p.vars), roles, shadows)?.kind
         )
       )
@@ -572,7 +572,7 @@ export function measureFiles(files, contract) {
         return true
       const s = surfaceOf(classesOfElement(el, p.vars), roles, shadows)
       return (
-        (s?.kind === "카드" || s?.kind === "판") &&
+        (s?.kind === "카드" || s?.kind === "패널") &&
         !(src === "html" && CONTROL_TAGS.has(tag.getText()))
       )
     })
@@ -784,12 +784,12 @@ export function measureFiles(files, contract) {
           HEROUI_SURFACE.has(imported)
         )
           isSurface = true
-        else if ((surf?.kind === "카드" || surf?.kind === "판") && !control)
+        else if ((surf?.kind === "카드" || surf?.kind === "패널") && !control)
           isSurface = true
         else if (
           appDef &&
           (appDef.surfaceRoot ||
-            ["카드", "서피스", "안내", "통계 칸"].includes(appDef.category))
+            ["카드", "서피스", "안내", "통계 타일"].includes(appDef.category))
         ) {
           isSurface = true
           viaApp = true

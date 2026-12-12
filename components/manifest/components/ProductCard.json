@@ -26,7 +26,7 @@
         "name": "ProductPhoto"
       },
       "description": "사진 — { src, fit } 값(컴포넌트가 Photo로 렌더 · 비율은 템플릿이 정함)",
-      "only": "갈래 1"
+      "only": "유니언 멤버 1"
     },
     "href": {
       "required": true,
@@ -118,7 +118,7 @@
         "name": "ReactNode"
       },
       "description": "photo 대신 아무 그림(Photo 시드 색 플레이스홀더 등 — 그림 비율을 템플릿에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
-      "only": "갈래 2"
+      "only": "유니언 멤버 2"
     }
   },
   "passthrough": [

@@ -1192,17 +1192,17 @@ x-kui:
       attributes:
         id: { type: "string", required: false }
         variant: { type: "\"block\" | \"strip\"", required: false }
-        title: { type: "ReactNode", required: true, only: "갈래 1 · 갈래 2" }
-        description: { type: "ReactNode", required: false, only: "갈래 1 · 갈래 2" }
-        headingLevel: { type: "HeadingLevel", required: false, only: "갈래 1 · 갈래 2" }
-        eyebrow: { type: "string", required: false, only: "갈래 1 · 갈래 2" }
-        media: { type: "BannerMedia", required: false, only: "갈래 1 · 갈래 2" }
-        href: { type: "string", required: false, only: "갈래 1" }
-        actions: { type: "readonly [BannerAction, BannerAction?]", required: true, only: "갈래 2" }
-        text: { type: "string", required: true, only: "갈래 3" }
-        shortText: { type: "string", required: false, only: "갈래 3" }
-        action: { type: "BannerAction", required: false, only: "갈래 3" }
-        aria-label: { type: "string", required: true, only: "갈래 3" }
+        title: { type: "ReactNode", required: true, only: "유니언 멤버 1 · 유니언 멤버 2" }
+        description: { type: "ReactNode", required: false, only: "유니언 멤버 1 · 유니언 멤버 2" }
+        headingLevel: { type: "HeadingLevel", required: false, only: "유니언 멤버 1 · 유니언 멤버 2" }
+        eyebrow: { type: "string", required: false, only: "유니언 멤버 1 · 유니언 멤버 2" }
+        media: { type: "BannerMedia", required: false, only: "유니언 멤버 1 · 유니언 멤버 2" }
+        href: { type: "string", required: false, only: "유니언 멤버 1" }
+        actions: { type: "readonly [BannerAction, BannerAction?]", required: true, only: "유니언 멤버 2" }
+        text: { type: "string", required: true, only: "유니언 멤버 3" }
+        shortText: { type: "string", required: false, only: "유니언 멤버 3" }
+        action: { type: "BannerAction", required: false, only: "유니언 멤버 3" }
+        aria-label: { type: "string", required: true, only: "유니언 멤버 3" }
     Bars:
       entry: "."
       source: "components/chart/Bars.tsx"
@@ -2727,12 +2727,12 @@ x-kui:
         id: { type: "string", required: false }
         width: { type: "PageWidth", required: false, default: "\"page\"" }
         children: { type: "ReactNode", required: true }
-        header: { type: "PageHeader", required: false, only: "갈래 1" }
-        primaryAction: { type: "PageAction", required: false, only: "갈래 1" }
-        secondaryActions: { type: "readonly SecondaryAction[]", required: false, only: "갈래 1" }
+        header: { type: "PageHeader", required: false, only: "유니언 멤버 1" }
+        primaryAction: { type: "PageAction", required: false, only: "유니언 멤버 1" }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false, only: "유니언 멤버 1" }
         notice: { type: "ReactNode", required: false }
         loading: { type: "DomProps & { label: string }", required: false }
-        hero: { type: "PageHero", required: true, only: "갈래 2" }
+        hero: { type: "PageHero", required: true, only: "유니언 멤버 2" }
     PageHead:
       entry: "."
       source: "components/text/PageHead.tsx"
@@ -2933,7 +2933,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        photo: { type: "ProductPhoto", required: true, only: "갈래 1" }
+        photo: { type: "ProductPhoto", required: true, only: "유니언 멤버 1" }
         href: { type: "string", required: true }
         name: { type: "string", required: true }
         headingLevel: { type: "HeadingLevel", required: false, default: "3" }
@@ -2947,7 +2947,7 @@ x-kui:
         variant: { type: "ProductCardVariant", required: false }
         ratio: { type: "PhotoRatio", required: false }
         orientation: { type: "\"vertical\" | \"horizontal\"", required: false }
-        media: { type: "ReactNode", required: true, only: "갈래 2" }
+        media: { type: "ReactNode", required: true, only: "유니언 멤버 2" }
     ProgressBar:
       entry: "."
       source: "components/status/ProgressBar.tsx"
@@ -3398,7 +3398,7 @@ x-kui:
         asideWidth: { type: "256 | 320", required: false, default: "320" }
         children: { type: "ReactNode", required: true }
         layout: { type: "\"aside\" | \"half\" | \"filter\"", required: false, default: "\"aside\"" }
-        asideAt: { type: "\"start\" | \"end\"", required: false, only: "갈래 1", default: "\"end\"" }
+        asideAt: { type: "\"start\" | \"end\"", required: false, only: "유니언 멤버 1", default: "\"end\"" }
     SplitPane:
       entry: "."
       source: "components/layout/SplitPane.tsx"

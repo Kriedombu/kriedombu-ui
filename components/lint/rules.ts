@@ -618,11 +618,11 @@ const noHandSurface: Rule.RuleModule = {
           context,
           "no-hand-surface",
           node,
-          `직접 만든 ${surf.kind === "필" ? "칩(필)" : surf.kind === "판" ? "패널(둥근 radius + 패널 바탕)" : "카드"} <${s.name}>(${classes
+          `직접 만든 ${surf.kind === "필" ? "칩(필)" : surf.kind === "패널" ? "패널(둥근 radius + 패널 바탕)" : "카드"} <${s.name}>(${classes
             .filter(
               (c) =>
                 /rounded|border|shadow|(^|:)p[xytrblse]?-/.test(c) ||
-                (surf.kind === "판" && SURFACE_FILL.test(utilityOfToken(c)))
+                (surf.kind === "패널" && SURFACE_FILL.test(utilityOfToken(c)))
             )
             .join(
               " "

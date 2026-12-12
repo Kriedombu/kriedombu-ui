@@ -98,7 +98,7 @@ export const PART_CATEGORIES: readonly (readonly [HandKind, RegExp, string])[] =
       ["카드", /(Card|Cards|Tile|Tiles)$/],
       ["서피스", /(Panel|Surface|Box)$/],
       ["칩", /(Chip|Chips|Badge|Badges|Tag|Tags|Pill)$/],
-      ["통계 칸", /(Stat|Stats|Metric|Metrics|Kpi|Kpis)$/],
+      ["통계 타일", /(Stat|Stats|Metric|Metrics|Kpi|Kpis)$/],
       [
         "안내",
         /(Alert|Notice|Banner|Callout|Empty|EmptyState|ErrorState|Hint|Note|Message)$/,
@@ -108,9 +108,9 @@ export const PART_CATEGORIES: readonly (readonly [HandKind, RegExp, string])[] =
 
 /** 직접 만든 서피스 종류 → 대신 쓸 kui 컴포넌트(린트 메시지 — 컴포지션 필드 replaces.hand에서) */
 export const SURFACE_REPLACES = {
-  카드: `패널 ${handReplaces("서피스")} · 카드 ${handReplaces("카드")} · 통계 ${handReplaces("통계 칸")} · 안내 ${handReplaces("안내")}`,
+  카드: `패널 ${handReplaces("서피스")} · 카드 ${handReplaces("카드")} · 통계 ${handReplaces("통계 타일")} · 안내 ${handReplaces("안내")}`,
   필: handReplaces("칩"),
-  판: `${handReplaces("서피스")}(바탕 · radius · 여백은 시스템이 정함)`,
+  패널: `${handReplaces("서피스")}(바탕 · radius · 여백은 시스템이 정함)`,
 } as const
 
 /** 하드코딩 글자 크기 class 대신 쓸 것 — D14에서 Text · Heading이 생기면 이 글만 바꾼다(결정 후보 · 사용자 2026-12-03 승인 「날 글자 크기 class를 잡아 대신 쓸 것을 알리는 규칙」) */
@@ -263,7 +263,7 @@ const isFill = (u: string, roles: ReadonlySet<string>) => {
   return roles.has(m[1]) || TW_PALETTE_RE.test(u)
 }
 
-export type SurfaceKind = "카드" | "필" | "판" | "채움"
+export type SurfaceKind = "카드" | "필" | "패널" | "채움"
 /** 클래스 목록 → 서피스 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 너비 또는 shadow) + 안쪽 여백 · 필: 그 가운데 radius가 rounded-full뿐 ·
  *  판: 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 패널 바탕(SURFACE_FILL) + 여백 · 채움: 테두리 · 그림자 없이 rounded + 그 밖의 배경색 + 여백 */
 export function surfaceOf(
@@ -285,7 +285,7 @@ export function surfaceOf(
     !(radii.includes("full") && radii.length === 1) &&
     u.some((x) => SURFACE_FILL.test(x))
   )
-    return { kind: "판", radii }
+    return { kind: "패널", radii }
   if (u.some((x) => isFill(x, roles))) return { kind: "채움", radii }
   return null
 }
@@ -387,7 +387,7 @@ export function negativeOffsetOf(token: string): string | null {
 export const isPhotoName = (name: string): boolean => /Photo$/.test(name)
 
 /** 직접 만든 진행 바 대신 쓸 것(컴포지션 필드 replaces.hand 「막대」) */
-export const METER_REPLACES = `${handReplaces("막대")} — 양 · 한도가 있는 값(쓴 몫 · 지난 기간)은 Meter, 일의 진행(올리기 · 단계)은 ProgressBar(접근 가능한 이름 · 값 텍스트 · 채움 색은 컴포넌트가 — 라벨을 숨기려면 Meter hideLabel)`
+export const METER_REPLACES = `${handReplaces("진행 바")} — 양 · 한도가 있는 값(쓴 몫 · 지난 기간)은 Meter, 일의 진행(올리기 · 단계)은 ProgressBar(접근 가능한 이름 · 값 텍스트 · 채움 색은 컴포넌트가 — 라벨을 숨기려면 Meter hideLabel)`
 /** 그림을 패널 밖으로 오버랩한 직접 만든 배치 대신 쓸 것 */
 export const OVERLAP_REPLACES =
   "그림은 패널 안에 둡니다 — Panel 안 Row(시작 열에 Photo · 너비는 열이), 그림이 주인공인 카드는 ProductCard · LinkCard의 이미지 영역. 음수 위치로 패널 밖에 오버랩하면 패널의 여백 · radius · 쌓임을 시스템이 모릅니다"

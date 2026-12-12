@@ -33,28 +33,28 @@
         "name": "ReactNode"
       },
       "description": "block의 제목 — href가 있으면 전체가 링크 · 위 짧은 분류 글은 eyebrow(20자 안쪽)",
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
       },
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "headingLevel": {
       "required": false,
       "tsType": {
         "name": "HeadingLevel"
       },
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "eyebrow": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "media": {
       "required": false,
@@ -62,14 +62,14 @@
         "name": "BannerMedia"
       },
       "description": "block 끝 영역 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "href": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 1"
+      "only": "유니언 멤버 1"
     },
     "actions": {
       "required": true,
@@ -77,28 +77,28 @@
         "name": "readonly [BannerAction, BannerAction?]"
       },
       "description": "block 액션 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 패널 · href와 함께 못 씀",
-      "only": "갈래 2"
+      "only": "유니언 멤버 2"
     },
     "text": {
       "required": true,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     },
     "shortText": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     },
     "action": {
       "required": false,
       "tsType": {
         "name": "BannerAction"
       },
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     },
     "aria-label": {
       "required": true,
@@ -106,7 +106,7 @@
         "name": "string"
       },
       "description": "strip의 이름(필수)",
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     }
   },
   "passthrough": [

@@ -798,7 +798,7 @@ for (const p of pending) {
 
 const index = {
   $comment:
-    "만들어진 파일 — pnpm manifest(scripts/manifest.mjs). 손으로 고치지 않는다. 꼴: Storybook 컴포넌트 매니페스트 + 컴포지션 필드(layer · allowedIn · mustNotContain · replaces). 컴포넌트마다 components/<이름>.json",
+    "만들어진 파일 — pnpm manifest(scripts/manifest.mjs). 손으로 고치지 않는다. 형식: Storybook 컴포넌트 매니페스트 + 컴포지션 필드(layer · allowedIn · mustNotContain · replaces). 컴포넌트마다 components/<이름>.json",
   v: 0,
   package: "kriedombu-ui",
   groups: Object.fromEntries(
