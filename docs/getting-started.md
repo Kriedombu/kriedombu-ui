@@ -171,6 +171,80 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 
 **확인:** `npx kriedombu-ui check`가 0으로 끝나고(Pretendard 버전 포함), 앱을 띄운 뒤 `npx kriedombu-ui render http://localhost:3000/`가 글꼴까지 통과합니다.
 
+## 6. Error screens
+
+앱 루트에 Next 오류 파일 셋을 둡니다. 패키지에 든 황금 페이지(`node_modules/kriedombu-ui/dist/golden/`)를 그대로 옮깁니다.
+
+| 파일 | 뜨는 때 | 황금 페이지 |
+| --- | --- | --- |
+| `app/not-found.tsx` | 없는 주소, `notFound()` | `not-found.tsx` |
+| `app/error.tsx` | 페이지를 그리다 실패 | `error.tsx` |
+| `app/global-error.tsx` | 루트 레이아웃까지 실패 | `global-error.tsx` |
+
+- 셋 모두 `PlainFrame` 안의 `ErrorState variant="page"`입니다. 손으로 그리지 않습니다.
+- `focusTitle`로 제목에 포커스를 줍니다. 그리다 실패하면 누른 버튼이 사라져 포커스가 body로 떨어지고, 화면 낭독기가 아무것도 읽지 않습니다.
+- `error.tsx`의 다시 시도는 Next `retry`입니다(그 구획을 다시 받아 그림). 오류 메시지는 화면에 보이지 않습니다.
+- 앱 루트의 `error.tsx`는 루트 레이아웃 아래를 셸 없는 한 장으로 바꿉니다. 같은 폴더의 `layout.tsx`는 감싸지 않으므로, 루트 레이아웃에서 난 실패는 `global-error.tsx`가 받습니다.
+
+### `global-error.tsx`
+
+루트 레이아웃을 바꿔 그리므로 루트 레이아웃이 하던 일을 스스로 합니다.
+
+- `<html>`, `<body>`, 전역 CSS, 글꼴, `ThemeScript`, `ThemeConfigProvider`를 둡니다. 5절과 같은 `<html>` 속성, 글꼴, `THEME`을 써야 모드, 밀도, 모서리, 글꼴이 앱과 같습니다.
+- `metadata`를 내보낼 수 없어 `<title>`을 그립니다.
+- `NextRouter`가 없어서 「홈으로」는 날 링크입니다. 누르면 페이지를 새로 불러옵니다.
+
+### One panel fails
+
+판 여럿을 두는 페이지(`OverviewPage`)에서 판 하나가 실패해도 페이지 전체가 오류 한 장이 되지 않게, 판 안을 경계로 감쌉니다.
+패키지는 경계 컴포넌트를 두지 않습니다. 황금 페이지 `panel-boundary.tsx`(Next `catchError` + `ErrorState variant="block"`)를 쓰는 페이지와 같은 폴더에 옮깁니다. `overview-page.tsx`가 쓰는 모습입니다.
+
+```tsx
+import { DataTable, Panel } from "kriedombu-ui"
+
+import PanelBoundary from "./panel-boundary"
+
+async function RecentOrders() {
+  const orders = await getRecentOrders()
+  return <DataTable label="최근 주문" columns={COLUMNS} rows={orders} />
+}
+
+<Panel title="최근 주문" headingLevel={2}>
+  <PanelBoundary>
+    <RecentOrders />
+  </PanelBoundary>
+</Panel>
+```
+
+- 실패한 판만 「이 판을 불러오지 못했습니다」와 다시 시도로 바뀝니다. 페이지 머리와 다른 판은 그대로입니다.
+- 경계 안에 `Suspense`가 들어 있습니다. 판 안의 서버 컴포넌트가 실패할 때 `Suspense`가 없으면 화면은 같아도 응답 코드가 500이 됩니다.
+- `loading`에는 판을 불러오는 동안 그릴 것을 줍니다. 1초 안은 아무것도 그리지 않고, 1–4초는 `BusyMark`, 4초를 넘기면 `Skeleton`입니다. 시간은 앱이 잽니다.
+- 오류 제목은 `h3`입니다(판 제목이 `h2`). 다른 단계면 `level`을 줍니다.
+
+### Where failures show
+
+경계는 그리다 난 실패만 잡습니다. 버튼 처리기(`onPress`)와 비동기 처리의 실패는 잡지 않으므로, 앱이 받아서 아래 자리에 보입니다.
+
+| 실패 | 보이는 자리 | 쓰는 것 |
+| --- | --- | --- |
+| 페이지를 그리지 못함 | 오류 한 장 | `error.tsx` |
+| 판 하나를 그리지 못함 | 그 판 안 | `PanelBoundary` |
+| 없는 화면, 권한 없음, 조회 실패 | 오류 한 장 또는 판 안 | `ErrorState`(`page`, `block`) |
+| 입력 칸 검사 오류 | 칸 아래, 첫 오류 칸에 포커스 | `FormFrame`, `useSave` |
+| 저장 실패, 거절 | 폼 위 알림(판 밖), 친 값은 그대로 | `useSave`의 알림, 페이지 템플릿의 `notice` |
+| 목록 줄의 명령(승인, 삭제) 실패 | 목록 위 명령 결과 자리, 다시 시도 또는 화면 새로고침 | `CommandResultSlot`, `useCommandResult` |
+| 누르면 바로 바뀌는 찜, 스위치 실패 | 앱이 값을 되돌림 | 앱 |
+
+### Error logging
+
+패키지는 오류를 기록하지 않습니다. 앱이 기록 자리를 둡니다.
+
+- 서버: `instrumentation.ts`의 `onRequestError`
+- 오류 화면과 판 경계: 황금 페이지의 `useEffect` 안 `console.error` 자리를 앱의 기록 서비스로 바꿉니다
+- 그 밖의 브라우저 오류: `instrumentation-client.ts`에서 `window`의 `error`, `unhandledrejection`
+
+**확인:** 없는 주소를 열면 응답 404와 「페이지를 찾을 수 없습니다」가 뜨고 제목에 포커스가 있습니다.
+
 ## Next steps
 
 - [컴포넌트 조립](./composition.md)

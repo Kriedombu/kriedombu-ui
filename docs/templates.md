@@ -50,6 +50,8 @@
 
 셸 틀은 패키지 파일이 따로 있고, 데모 앱에서는 그 셸을 쓰는 첫 페이지 틀의 황금 페이지에서 함께 보입니다(예: `SiteFrame` → `/golden/list-page`).
 
+틀 밖의 황금 파일도 있습니다. 앱 루트의 오류 화면 셋(`not-found.tsx`, `error.tsx`, `global-error.tsx`)과, 판 하나만 실패할 때 쓰는 판 경계(`panel-boundary.tsx` — `overview-page.tsx`와 같은 폴더)입니다. 사용법은 [오류 화면](./getting-started.md#6-error-screens)에 있습니다.
+
 ## What frames decide
 
 - 영역 이름은 틀이 닫았습니다. 폭과 간격은 열거형만 받습니다.

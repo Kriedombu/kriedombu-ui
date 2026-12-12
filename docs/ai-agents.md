@@ -33,7 +33,7 @@
 
 ## Golden pages
 
-`dist/golden/<slug>.tsx`는 템플릿 열 개의 정답 예입니다. 틀과 파일의 짝은 [템플릿 선택](./templates.md#golden-pages-and-sample-screens)에 있습니다.
+`dist/golden/<slug>.tsx`는 템플릿 열 개의 정답 예입니다. 틀 밖의 오류 화면 셋과 판 경계도 함께 있습니다([오류 화면](./getting-started.md#6-error-screens)). 틀과 파일의 짝은 [템플릿 선택](./templates.md#golden-pages-and-sample-screens)에 있습니다.
 
 ## Sample app AGENTS.md
 

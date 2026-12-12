@@ -3,7 +3,13 @@
 //   설정으로 tsc(컴파일러 API)를 돌린다 — 업계의 typescript-docs-verifier(BBC) · twoslash와 같은 길(토막 = 파일 하나 · 컴파일만, 실행 안 함)
 //   토막이라 생기는 오류(정의 안 한 이름 — 토막 밖 데이터 · 상태)만 거르고 나머지는 모두 돌려준다
 //   부르는 바깥 모듈(import "x")의 패키지 이름도 돌려준다 — 설치 줄 대조는 부르는 쪽(check-usage)이 한다
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import {
+  copyFileSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
@@ -91,6 +97,16 @@ export function compileSnippets(snippets, { ignore = [] } = {}) {
     // CSS · 그림 import(앱 쪽 파일 · 글꼴 CSS)는 형이 없다 — 모듈로만 받는다
     const env = path.join(dir, "env.d.ts")
     writeFileSync(env, 'declare module "*.css"\n')
+    // 황금 페이지 옆 도우미(golden/golden.json helpers — 결정 198 ④ E5)는 문서 토막이 ./<slug>로 부른다 — 임시 폴더에
+    // 같은 이름으로 두어 실제 파일의 형으로 잰다(앱도 쓰는 페이지 옆에 옮겨 둠)
+    const golden = JSON.parse(
+      readFileSync(path.join(root, "golden/golden.json"), "utf8")
+    )
+    for (const h of golden.helpers ?? [])
+      copyFileSync(
+        path.join(root, `golden/${h.slug}.tsx`),
+        path.join(dir, `${h.slug}.tsx`)
+      )
     const options = {
       target: ts.ScriptTarget.ES2017,
       lib: ["lib.dom.d.ts", "lib.dom.iterable.d.ts", "lib.esnext.d.ts"],
