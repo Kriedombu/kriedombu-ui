@@ -7,6 +7,7 @@ import {
   liveLog,
   spyLive,
 } from "../input-tools.mjs"
+import { setLook } from "../lib.mjs"
 
 const input = (t, id) =>
   t.page.locator(`[data-testid="${id}"] input[type="file"]`)
@@ -483,10 +484,11 @@ export default {
           t.near(n.x, i.x, 0.01, `${density} 시작`)
         }
         await input(t, "a").setInputFiles(pdf())
-        await t.page.evaluate(() => {
-          document.querySelector(".kui-scope").dataset.density = "compact"
-          document.querySelector(".kui-scope").dataset.theme = "dark"
-        })
+        await setLook(
+          t.page,
+          { density: "compact", theme: "dark" },
+          { on: ".kui-scope" }
+        )
         t.eq(await names(t, "a"), ["사업자등록증.pdf"], "남음")
         if (t.engine === "webkit") return
         await t.page.emulateMedia({ forcedColors: "active" })

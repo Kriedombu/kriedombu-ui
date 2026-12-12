@@ -9,6 +9,7 @@ import {
   stateTests,
   until,
 } from "./_lib.mjs"
+import { setLook } from "../lib.mjs"
 
 const PANEL = '[data-slot="list-panel"]'
 const TOOLS = `${PANEL} [role="search"]`
@@ -144,19 +145,13 @@ export default {
           ["regular", 68],
           ["roomy", 80],
         ]) {
-          await t.page.evaluate(
-            (x) => (document.documentElement.dataset.density = x),
-            d
-          )
-          await t.frames(2)
+          await setLook(t.page, { density: d })
           const m = await read()
           t.eq(m.bar.height, h, `${d} 상단바`)
           t.eq(m.brand.height, m.bar.height, `${d} 로고 줄 = 상단바`)
           t.near(m.brand.bottom, m.bar.bottom, 0.5, `${d} 아래 선 한 줄`)
         }
-        await t.page.evaluate(
-          () => (document.documentElement.dataset.density = "compact")
-        )
+        await setLook(t.page, { density: "compact" })
         await t.page
           .locator('[data-slot="side-nav-rail-toggle"] button')
           .click()

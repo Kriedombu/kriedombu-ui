@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto"
 
 import { holdScripts } from "../behavior-lib.mjs"
-import { WAIT_MS, hydratedEl } from "../lib.mjs"
+import { WAIT_MS, hydratedEl, setLook } from "../lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 
 const KEY = "kui-sample-theme"
@@ -231,10 +231,7 @@ export default {
       const bg = {}
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
-          await t.page.evaluate(
-            (th) => (document.documentElement.dataset.kuiTheme = th),
-            theme
-          )
+          await setLook(t.page, { kuiTheme: theme })
           await t.$(`@a-${mode}`).click()
           t.eq((await html(t)).theme, mode, `${theme} ${mode}`)
           bg[`${theme}-${mode}`] = await t.page.evaluate(

@@ -288,6 +288,7 @@ try {
             html.setAttribute("data-theme", mode)
             html.classList.remove("light", "dark")
             html.classList.add(mode)
+            // 크기 안 읽음: 같은 evaluate 안에서 계산된 색만 읽는다(색은 바꾼 즉시 다시 셈 — 크기 감시가 건 다시 그림과 무관)
             if (id === null) html.removeAttribute("data-kui-theme")
             else html.setAttribute("data-kui-theme", id)
             // 덧댈 테마(darren-admin — :root)는 같은 층(kriedombu.theme)에 나중에 들어와 기본(darren-web)을 덮는다
@@ -390,6 +391,7 @@ try {
             html.setAttribute("data-theme", mode)
             html.classList.remove("light", "dark")
             html.classList.add(mode)
+            // 크기 안 읽음: 같은 evaluate 안에서 계산된 색만 읽는다(색은 바꾼 즉시 다시 셈 — 크기 감시가 건 다시 그림과 무관)
             if (id === null) html.removeAttribute("data-kui-theme")
             else html.setAttribute("data-kui-theme", id)
             document.getElementById("__tokens-extra")?.remove()

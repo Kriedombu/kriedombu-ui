@@ -1,5 +1,5 @@
 // 13 Field · 폼 틀 — 명세 20의 0절 · 13의 시험 줄과 유즈케이스 UC-13
-import { ABSENT_MS, K, WAIT_MS } from "../lib.mjs"
+import { ABSENT_MS, K, WAIT_MS, setLook } from "../lib.mjs"
 import {
   axName,
   beforeHydration,
@@ -499,10 +499,11 @@ export default [
           ["roomy", 48],
           ["regular", 40],
         ]) {
-          await t.page.evaluate((x) => {
-            document.querySelector(".kui-scope").dataset.density = x
-            document.querySelector(".kui-scope").dataset.theme = "dark"
-          }, d)
+          await setLook(
+            t.page,
+            { density: d, theme: "dark" },
+            { on: ".kui-scope" }
+          )
           t.eq((await t.rect('[data-testid="who"] .kui-box')).h, h, d)
           t.eq(await control(t, "who").inputValue(), "김담당", "값")
           t.ok(

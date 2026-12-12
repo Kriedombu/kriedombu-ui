@@ -1,6 +1,6 @@
 // 21 AddressFields — 명세 21의 시험 줄과 유즈케이스 UC-21 · 05 20-27 · 28
 import { DENSITIES, beforeHydration, described } from "../input-tools.mjs"
-import { WAIT_MS } from "../lib.mjs"
+import { WAIT_MS, setLook } from "../lib.mjs"
 
 const input = (t, id, part) =>
   t.page.locator(`[data-testid="${id}"] [data-part="${part}"] input`)
@@ -473,10 +473,11 @@ export default {
           "상세 주소",
           "(선택) 감춤"
         )
-        await t.page.evaluate(() => {
-          document.querySelector(".kui-scope").dataset.density = "roomy"
-          document.querySelector(".kui-scope").dataset.theme = "dark"
-        })
+        await setLook(
+          t.page,
+          { density: "roomy", theme: "dark" },
+          { on: ".kui-scope" }
+        )
         t.eq(await input(t, "s-filled", "zip").inputValue(), "13529", "값")
         t.eq((await t.rect(box("s-filled", "zip"))).h, 48, "넉넉")
         t.eq(

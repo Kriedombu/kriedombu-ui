@@ -9,6 +9,7 @@ import {
   otherIcuLiterals,
   spyLive,
 } from "../input-tools.mjs"
+import { setLook } from "../lib.mjs"
 
 const segs = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-date-segment`)
@@ -477,10 +478,11 @@ export default {
     "UC-26-10 밀도 · 다크를 바꿔도 값 · 강제 색에서 지금 구획": async (t) => {
       await t.open()
       await segs(t, "b").first().focus()
-      await t.page.evaluate(() => {
-        document.querySelector(".kui-scope").dataset.density = "roomy"
-        document.querySelector(".kui-scope").dataset.theme = "dark"
-      })
+      await setLook(
+        t.page,
+        { density: "roomy", theme: "dark" },
+        { on: ".kui-scope" }
+      )
       t.eq(await shown(t, "b"), "오전 9:05", "값")
       if (t.engine === "webkit") return
       await t.page.emulateMedia({ forcedColors: "active" })

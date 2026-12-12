@@ -14,7 +14,13 @@ import {
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 import { axeViolations } from "../tests/axe.mjs"
-import { openReady, setViewport, trackApp } from "../tests/lib.mjs"
+import {
+  injectLate,
+  openReady,
+  setLook,
+  setViewport,
+  trackApp,
+} from "../tests/lib.mjs"
 
 /** 올림을 해 볼 한도 — 가려진 단추는 올릴 수 없어 넘기는 것이 정상이다(끝까지 기다리는 것이 통과의 길 · WAIT_MS가 아님) */
 const TRY_MS = 1500
@@ -85,6 +91,8 @@ try {
           timezoneId: "Asia/Seoul",
         })
       )
+      // 늦음 주입(LATE_RENDER 등 — 환경 변수가 없으면 하는 일 없음 · tests/lib.mjs injectLate)
+      await injectLate(ctx)
       // 앱 요청 · 옮김 기록 — axe 전 조용함(appQuiet)이 읽는다
       const page = trackApp(await ctx.newPage())
       const errors = []
@@ -101,30 +109,25 @@ try {
         failures.push(`${slug} — 응답 ${res?.status()}`)
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(500)
+      // 테마 · 밀도 · 모서리를 바꾸고 크기가 멈출 때까지(setLook — 크기 감시가 건 다시 그림 뒤 · check:test-waits ㉙)
       const set = (theme, density) =>
-        page.evaluate(
-          ([t, d]) => {
-            for (const el of [
-              document.documentElement,
-              ...document.querySelectorAll(".kui-scope"),
-            ]) {
-              el.dataset.kuiTheme = t
-              el.dataset.density = d
-              el.dataset.radius = t === "admin" ? "base" : "up"
-            }
+        setLook(
+          page,
+          {
+            kuiTheme: theme,
+            density,
+            radius: theme === "admin" ? "base" : "up",
           },
-          [theme, density]
+          { on: "all" }
         )
       for (const t of ["web", "admin"])
         for (const d of DENSITIES) {
           await set(t, d)
-          await page.waitForTimeout(120)
           await runAxe(page, `${slug} ${t}-${mode} ${d}`)
         }
       if (!FAST)
         for (const s of seeds) {
           await set(s.id, "compact")
-          await page.waitForTimeout(120)
           await runAxe(page, `${slug} ${s.name}-${mode}`, ["color-contrast"])
         }
       if (mode === "light") {
@@ -132,7 +135,6 @@ try {
           for (const w of [320, 360, 768, 1280]) {
             await setViewport(page, { width: w, height: 900 })
             await set("web", d)
-            await page.waitForTimeout(120)
             const m = await page.evaluate(() => {
               const over =
                 document.documentElement.scrollWidth -

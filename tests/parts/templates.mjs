@@ -2163,6 +2163,7 @@ const overviewPage = {
           const sub = sec.querySelector(".kui-hero-sub")
           const out = []
           for (const d of ["compact", "regular", "roomy"]) {
+            // 크기 안 읽음: 계산된 글자 크기(--kui-s)만 — 바꾼 즉시 다시 셈
             sub.closest(".kui-hero").setAttribute("data-density", d)
             out.push(getComputedStyle(sub).fontSize)
           }

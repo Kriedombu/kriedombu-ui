@@ -7,7 +7,7 @@ import {
   described,
   lefts,
 } from "../input-tools.mjs"
-import { WAIT_MS } from "../lib.mjs"
+import { WAIT_MS, setLook } from "../lib.mjs"
 
 const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 
@@ -249,10 +249,11 @@ export default {
       await control(t, "both").focus()
       // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
       await t.still(":focus", { frames: 3 })
-      await t.page.evaluate(() => {
-        document.querySelector(".kui-scope").dataset.density = "roomy"
-        document.querySelector(".kui-scope").dataset.theme = "dark"
-      })
+      await setLook(
+        t.page,
+        { density: "roomy", theme: "dark" },
+        { on: ".kui-scope" }
+      )
       t.eq((await t.rect('[data-testid="both"] .kui-box')).h, 48, "넉넉")
       t.eq(await control(t, "both").inputValue(), "kriedombu", "값")
       t.ok(await active(control(t, "both")), "초점")

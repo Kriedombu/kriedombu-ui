@@ -5,7 +5,7 @@
 //  - 주소 대조(실행): 화면의 안쪽 링크가 모두 열린다(400 미만)
 //  - 같은 목적지 표(C-027): 같은 주소로 가는 링크 · 단추를 모양별로 모은다(링크마다 이름이 있는지 — 표를 쓰던 scripts/same-destination.mjs는 D1 ②로 뺐다)
 import { axe } from "../axe.mjs"
-import { WAIT_MS, hydratedEl } from "../lib.mjs"
+import { WAIT_MS, hydratedEl, setLook } from "../lib.mjs"
 
 export const WIDTHS = [320, 360, 768, 1280]
 export const STATES = [
@@ -40,19 +40,17 @@ export async function start(t, query = {}, opts = {}) {
   await t.open(query)
 }
 
-export const setTheme = (page, theme, mode) =>
-  page.evaluate(
-    ([t, m]) => {
-      const html = document.documentElement
-      for (const el of [html, ...document.querySelectorAll(".kui-scope")])
-        el.dataset.kuiTheme = t
-      html.setAttribute("data-theme", m)
-      html.classList.remove(m === "dark" ? "light" : "dark")
-      html.classList.add(m)
-      html.style.colorScheme = m
-    },
-    [theme, mode]
-  )
+export const setTheme = async (page, theme, mode) => {
+  await page.evaluate((m) => {
+    const html = document.documentElement
+    html.classList.remove(m === "dark" ? "light" : "dark")
+    html.classList.add(m)
+    html.style.colorScheme = m
+  }, mode)
+  // 테마 이름 · 라이트/다크 속성은 setLook — 바꾼 뒤 크기가 멈출 때까지(check:test-waits ㉙)
+  await setLook(page, { kuiTheme: theme }, { on: "all" })
+  await setLook(page, { theme: mode })
+}
 
 /** 지금 폭의 넘침 · 한 줄 꺾임 · 세로 가운데(C-027) — 넘친 것의 이름까지 */
 export const layoutFaults = (page) =>

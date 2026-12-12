@@ -29,6 +29,7 @@ import {
   launchOpts,
   openReady,
   setViewport,
+  setLook,
 } from "../tests/lib.mjs"
 
 const ITEMS = (process.env.ITEMS ?? "4,12,14,27").split(",").filter(Boolean)
@@ -247,14 +248,7 @@ try {
               for (const d of ["compact", "regular", "roomy"])
                 for (const w of [320, 360, 768, 1280]) {
                   await setViewport(page, { width: w, height: 900 })
-                  await page.evaluate((density) => {
-                    for (const el of [
-                      document.documentElement,
-                      ...document.querySelectorAll(".kui-scope"),
-                    ])
-                      el.dataset.density = density
-                  }, d)
-                  await page.waitForTimeout(120)
+                  await setLook(page, { density: d }, { on: "all" })
                   const measure = () =>
                     page.evaluate(() => {
                       const out = []

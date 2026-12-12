@@ -6,6 +6,7 @@ import {
   hydrated,
   stateTests,
 } from "./_lib.mjs"
+import { setLook } from "../lib.mjs"
 
 const PANE = '[data-slot="split-pane"]'
 const phone = { width: 375, height: 667 }
@@ -143,11 +144,7 @@ export default {
         await t.open({ frame: "" })
         await hydrated(t, PANE)
         for (const d of ["compact", "regular", "roomy"]) {
-          await t.page.evaluate(
-            (x) => (document.documentElement.dataset.density = x),
-            d
-          )
-          await t.frames(2)
+          await setLook(t.page, { density: d })
           t.eq(await bottomFixed(t), [], `${d} 아래 고정 줄`)
           t.eq(
             await t.page.evaluate(() =>

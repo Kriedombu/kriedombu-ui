@@ -17,7 +17,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
-import { openReady } from "../tests/lib.mjs"
+import { openReady, setLook } from "../tests/lib.mjs"
 
 const VIVID = [
   "action",
@@ -181,22 +181,22 @@ try {
     const page = await ctx.newPage()
     await openReady(page, `${server.base}/parts/${slug}`)
     await page.waitForTimeout(300)
-    const set = (theme, mode) =>
-      page.evaluate(
-        ([t, m]) => {
-          const html = document.documentElement
-          html.dataset.kuiTheme = t
-          html.dataset.density = "compact"
-          html.dataset.radius = t === "admin" ? "base" : "up"
-          html.setAttribute("data-theme", m)
-          html.classList.remove("light", "dark")
-          html.classList.add(m)
-        },
-        [theme, mode]
-      )
+    // 테마 · 밀도 · 모서리 · 라이트/다크를 바꾸고 크기가 멈출 때까지(setLook — check:test-waits ㉙)
+    const set = async (theme, mode) => {
+      await page.evaluate((m) => {
+        const html = document.documentElement
+        html.classList.remove("light", "dark")
+        html.classList.add(m)
+      }, mode)
+      await setLook(page, {
+        kuiTheme: theme,
+        density: "compact",
+        radius: theme === "admin" ? "base" : "up",
+        theme: mode,
+      })
+    }
     // 가. 자리
     await set("web", "light")
-    await page.waitForTimeout(120)
     const found = await page.evaluate((VIVID) => {
       const cv = document.createElement("canvas").getContext("2d")
       const cache = new Map()
@@ -300,7 +300,6 @@ try {
       ["admin", "dark"],
     ]) {
       await set(theme, mode)
-      await page.waitForTimeout(150)
       const colors = await page.evaluate((VIVID) => {
         const cv = document.createElement("canvas").getContext("2d")
         const s = new Set()

@@ -102,6 +102,11 @@
 //      가짜 시계를 옮기면 타이머 콜백은 돌지만, 그 상태 바뀜을 React가 그리는 일감(MessageChannel)은 시계 밖이라 옮김이 돌아올 때 아직 그려지지 않았을 수 있다 —
 //      옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 +301에 「」 17/20 · 맥 LATE_RENDER=50 주입 옛 꼴 4/5 빨강 2026-12-10).
 //      옮김은 t.tick · clockRun(tests/lib.mjs — runFor 뒤 다시 그림 끝까지)으로만. 근거: Playwright Clock(https://playwright.dev/docs/clock)
+//   ㉙ (⑲의 이웃 — 밀도 · 테마 바꾸고 바로 · 몇 ms 뒤 한 번 읽기) tests/lib.mjs 밖에서 data-density · data-kui-theme · data-radius를 날로 바꾸면 빨강
+//      (dataset.density · kuiTheme · radius 대입 · setAttribute("data-…")). 밀도를 바꾸면 크기 감시(observeSize)가 건 React 다시 그림이 뒤에 와
+//      바꾼 직후 읽으면 옛 꼴을 읽는다(0.8.0 게이트 check:common screen-fail 「올리면 크기가 바뀜」 — roomy에서 쌓인 단추 줄 · 부하 32벌 중 12 ·
+//      주입 LATE_RENDER=200 옛 꼴 5/5 빨강 · 새 꼴 0/5 2026-12-12). 바꾸기는 setLook(page, look) — 크기 멈춤(resizeSettled) + 끝이 있는 움직임 끝까지.
+//      같은 evaluate 안에서 계산된 색 · 글자 크기만 읽는 곳은 바로 위 3줄 안에 「// 크기 안 읽음: 까닭」
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -1318,6 +1323,45 @@ for (const file of gotoFiles) {
     }
   })
 }
+// ㉙ 밀도 · 테마 날로 바꾸기 — setLook으로(머리글 ㉙)
+{
+  const lib = readFileSync(LIB, "utf8")
+  const sl =
+    lib.match(
+      /export async function setLook\(page, look[^)]*\) \{[\s\S]*?\n\}/
+    )?.[0] ?? ""
+  if (
+    !/await resizeSettled\(page\)/.test(sl) ||
+    !/getAnimations\(\)[\s\S]*?\.finished/.test(sl)
+  )
+    bad.push(
+      `${relPath(process.cwd(), LIB)} ㉙ setLook이 바꾼 뒤 크기 멈춤(resizeSettled) · 끝이 있는 움직임 끝까지 기다리지 않는다`
+    )
+}
+let rawLooks = 0
+let lookReasons = 0
+const LOOK_SET =
+  /\.dataset\.(density|kuiTheme|radius)\s*=(?!=)|setAttribute\(\s*["'`]data-(density|kui-theme|radius)["'`]/
+for (const file of gotoFiles) {
+  if (path.resolve(file) === LIB) continue
+  const rel = relPath(process.cwd(), file)
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l) || !LOOK_SET.test(l)) return
+    if (
+      lines
+        .slice(Math.max(0, i - 3), i)
+        .some((x) => /\/\/\s*크기 안 읽음:\s*\S/.test(x))
+    ) {
+      lookReasons++
+      return
+    }
+    rawLooks++
+    bad.push(
+      `${rel}:${i + 1} ㉙ 밀도 · 테마를 날로 바꿈 — 크기 감시가 건 다시 그림 전에 읽는다(setLook(page, look) · 크기를 읽지 않으면 바로 위에 「// 크기 안 읽음: 까닭」)`
+    )
+  })
+}
 const dblCalls = files.reduce(
   (n, f) =>
     n +
@@ -1407,5 +1451,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(움직임 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 까닭 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ㉘ 날 시계 옮김 ${rawClockRuns}(t.tick · clockRun만) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(움직임 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 까닭 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ㉘ 날 시계 옮김 ${rawClockRuns}(t.tick · clockRun만) · ㉙ 날 밀도 · 테마 바꾸기 ${rawLooks}(setLook · 「크기 안 읽음」 ${lookReasons}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

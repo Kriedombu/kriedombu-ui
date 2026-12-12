@@ -8,7 +8,7 @@ import {
   liveLog,
   spyLive,
 } from "../input-tools.mjs"
-import { WAIT_MS } from "../lib.mjs"
+import { WAIT_MS, setLook } from "../lib.mjs"
 
 /** 요소 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 그 값으로 빨강 */
 const textIs = async (t, id, want, what) => {
@@ -309,10 +309,11 @@ export default {
           await cdp.send("Input.insertText", { text: "안녕\n하세요" })
         } else await el.fill("안녕\n하세요")
         t.eq((await size(el)).h, 52, "두 줄")
-        await t.page.evaluate(() => {
-          document.querySelector(".kui-scope").dataset.density = "roomy"
-          document.querySelector(".kui-scope").dataset.theme = "dark"
-        })
+        await setLook(
+          t.page,
+          { density: "roomy", theme: "dark" },
+          { on: ".kui-scope" }
+        )
         t.eq((await size(el)).h, 72, "넉넉 두 줄")
         t.eq(await el.inputValue(), "안녕\n하세요", "글")
         t.ok(await el.evaluate((x) => x === document.activeElement), "초점")

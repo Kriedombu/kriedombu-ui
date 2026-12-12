@@ -1,6 +1,6 @@
 // 화면7 대시보드 + 어드민 셸(틀 공통) — 명세 70 화면7 · 틀 공통 · UC-화면7-01-12 · UC-틀공통 · 05 「이동 · 글」 80(NavLocation)
 import { pressWhilePending } from "../behavior-lib.mjs"
-import { headerH } from "../lib.mjs"
+import { headerH, setLook } from "../lib.mjs"
 import {
   addressCheck,
   atParent,
@@ -242,13 +242,9 @@ export default {
         const bar = '[data-slot="top-bar"]'
         t.eq(await t.css(bar, "z-index"), "40", "층")
         t.eq(await t.css(bar, "height"), `${headerH()}px`, "높이")
-        await t.page.evaluate(
-          () => (document.documentElement.dataset.density = "regular")
-        )
+        await setLook(t.page, { density: "regular" })
         t.eq(await t.css(bar, "height"), "68px", "보통")
-        await t.page.evaluate(
-          () => (document.documentElement.dataset.density = "roomy")
-        )
+        await setLook(t.page, { density: "roomy" })
         t.eq(await t.css(bar, "height"), "80px", "넉넉")
       },
     "틀공통-09 인쇄 — 옆 막대 · 상단바가 사라지고 본문이 남음": async (t) => {

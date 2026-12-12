@@ -687,6 +687,62 @@ export async function setViewport(page, size) {
   await resizeSettled(page)
 }
 /**
+ * 테마 · 밀도 · 모서리(data-kui-theme · data-density · data-radius · data-theme)를 바꾸고 크기가 멈출 때까지 — 시험 · 시험기는 이것으로(check:test-waits ㉙).
+ * 밀도를 바꾸면 크기 감시(observeSize)가 건 React 다시 그림(ButtonGroup 쌓기 등)이 뒤에 온다 — 바꾼 바로 뒤나 몇 ms 뒤 한 번 읽으면 옛 꼴을 읽는다
+ * (0.8.0 게이트 check:common screen-fail 「올리면 크기가 바뀜」 — roomy에서 쌓인 단추 줄을 compact로 바꾼 직후 잼 · 폭 374 → 183 · 부하 32벌 중 12 · 2026-12-12).
+ * 테마를 바꾸면 색 전환(단추 background-color 100ms 등)도 돈다 — 크기가 멈춘 뒤 끝이 있는 움직임(전환 · 유한 키프레임)이 끝날 때까지 기다린다
+ * (무한 움직임 — 도는 표시 · 반짝임 — 은 뺀다). 그래서 바꾼 뒤 axe · 색 읽기도 섞인 색을 읽지 않는다(㉖과 같은 까닭). 시각을 세지 않는다(상한 WAIT_MS)
+ * look: { kuiTheme, density, radius, theme } — null이면 그 속성을 뺀다. on: "html"(기본 · 문서) · "all"(문서 + 모든 .kui-scope) · 고르개(첫 요소)
+ */
+export async function setLook(page, look, { on = "html" } = {}) {
+  await page.evaluate(
+    ([look, on]) => {
+      const els =
+        on === "html"
+          ? [document.documentElement]
+          : on === "all"
+            ? [
+                document.documentElement,
+                ...document.querySelectorAll(".kui-scope"),
+              ]
+            : [document.querySelector(on)]
+      for (const el of els)
+        for (const [k, v] of Object.entries(look))
+          if (v == null) delete el.dataset[k]
+          else el.dataset[k] = v
+    },
+    [look, on]
+  )
+  await resizeSettled(page)
+  await page.evaluate(async (timeout) => {
+    const B = globalThis.__pwClock?.builtins
+    const later = B?.setTimeout ?? setTimeout
+    const finite = document
+      .getAnimations()
+      .filter(
+        (a) =>
+          a.playState === "running" &&
+          Number.isFinite(a.effect?.getComputedTiming().endTime)
+      )
+    let timer
+    const cap = new Promise((_, no) => {
+      timer = later(
+        () =>
+          no(new Error(`setLook — 움직임이 ${timeout}ms 동안 끝나지 않는다`)),
+        timeout
+      )
+    })
+    try {
+      await Promise.race([
+        Promise.all(finite.map((a) => a.finished.catch(() => {}))),
+        cap,
+      ])
+    } finally {
+      ;(B?.clearTimeout ?? clearTimeout)(timer)
+    }
+  }, WAIT_MS)
+}
+/**
  * 시험 쪽의 두 기다림을 감싼다(tools가 부름 · check:test-waits ⑲ · ⑳)
  * - setViewportSize: 바꾼 뒤 크기가 멈출 때까지(resizeSettled) — 「폭을 바꾸고 몇 ms 뒤 한 번 읽기」 대신
  * - waitForURL: 쪽을 연(goto · reload) 뒤 주 틀이 한 번도 옮기지 않았는데 지금 주소가 이미 맞으면 빨강 — Playwright waitForURL은 지금 주소가 맞으면 곧바로 돌아온다(playwright-core frame.waitForURL:

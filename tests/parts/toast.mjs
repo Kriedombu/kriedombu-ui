@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url"
 
 import { startServer } from "../../scripts/lib/server.mjs"
 import { axe } from "../axe.mjs"
-import { WAIT_MS, hydratedPage } from "../lib.mjs"
+import { WAIT_MS, hydratedPage, setLook } from "../lib.mjs"
 
 const TOAST = '[data-slot="toast"]'
 const LIVE = `${TOAST}:not([data-exiting])`
@@ -910,10 +910,7 @@ export default [
             for (const mode of ["light", "dark"]) {
               await t.page.emulateMedia({ colorScheme: mode })
               await t.open({ look })
-              await t.page.evaluate(
-                (n) => (document.documentElement.dataset.kuiTheme = n),
-                theme
-              )
+              await setLook(t.page, { kuiTheme: theme })
               await t.$("@all").click()
               await t.$("@danger").click()
               await t.$(`${TOAST}[data-frontmost]`).hover()

@@ -7,7 +7,7 @@ import {
   liveLog,
   spyLive,
 } from "../input-tools.mjs"
-import { WAIT_MS } from "../lib.mjs"
+import { WAIT_MS, setLook } from "../lib.mjs"
 
 const btn = (t, id) => t.page.locator(`[data-testid="${id}"] button`)
 const active = (loc) => loc.evaluate((x) => x === document.activeElement)
@@ -214,10 +214,11 @@ export default {
       async (t) => {
         await t.open()
         await btn(t, "pw").click()
-        await t.page.evaluate(() => {
-          document.querySelector(".kui-scope").dataset.density = "roomy"
-          document.querySelector(".kui-scope").dataset.theme = "dark"
-        })
+        await setLook(
+          t.page,
+          { density: "roomy", theme: "dark" },
+          { on: ".kui-scope" }
+        )
         t.eq(await control(t, "pw").getAttribute("type"), "text", "보임")
         t.eq(await control(t, "pw").inputValue(), "secret12", "값")
         t.eq(
