@@ -23,13 +23,9 @@ test("G10-1 · 2 세로 틀은 격자 비율 여섯을 그대로", () => {
     assert.equal(frameRatio({ orientation: V, grid: r }), r, r)
 })
 
-test("G10-1 격자 밖 카드는 카드 ratio · 옛 photo.ratio는 카드 ratio가 없을 때만", () => {
+test("G10-1 격자 밖 카드는 카드 ratio(옛 photo.ratio는 0.8.0에서 걷음)", () => {
   assert.equal(frameRatio({ orientation: V, grid: null, card: "2:3" }), "2:3")
-  assert.equal(frameRatio({ orientation: V, grid: null, legacy: "4:5" }), "4:5")
-  assert.equal(
-    frameRatio({ orientation: V, grid: null, card: "3:4", legacy: "4:5" }),
-    "3:4"
-  )
+  assert.equal(frameRatio({ orientation: V, grid: null }), "1:1")
 })
 
 test("G10-1 격자 안에서는 격자가 이김 · 다르게 적으면 경고 · 같으면 조용함", () => {
@@ -41,10 +37,6 @@ test("G10-1 격자 안에서는 격자가 이김 · 다르게 적으면 경고 �
     null
   )
   assert.equal(gridRatioWarning({ orientation: V, grid: "2:3" }), null)
-  assert.match(
-    gridRatioWarning({ orientation: V, grid: "1:1", legacy: "4:5" }),
-    /「4:5」/
-  )
   assert.equal(
     gridRatioWarning({ orientation: V, grid: null, card: "4:3" }),
     null

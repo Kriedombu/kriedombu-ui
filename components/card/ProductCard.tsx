@@ -40,8 +40,6 @@ import {
 
 export type ProductPhoto = {
   src?: string | null
-  /** @deprecated 카드 ratio로(94 CardGrid 안에서는 격자 photoRatio — 결정 161 G10). 같은 자리에 쓴다. v0.6에서 걷는다 */
-  ratio?: "1:1" | "4:5"
   fit?: "contain" | "cover"
   /** 첫 줄만 eager */
   loading?: "lazy" | "eager"
@@ -122,7 +120,6 @@ export function ProductCard({
     orientation,
     grid: useGridPhotoRatio(),
     card: ratio,
-    legacy: photo?.ratio,
   }
   const frame = frameRatio(ratioIn)
   const gridWarning = gridRatioWarning(ratioIn)

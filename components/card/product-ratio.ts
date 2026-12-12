@@ -12,8 +12,6 @@ export type RatioInput = {
   grid: PhotoRatio | null
   /** 카드 ratio */
   card?: PhotoRatio
-  /** 옛 photo.ratio(@deprecated) — 카드 ratio가 없을 때만 */
-  legacy?: PhotoRatio
 }
 
 /** 그림 틀 비율 — 세로는 격자 → 카드 → 1:1, 가로는 카드 → 1:1(격자를 따르지 않음) */
@@ -21,9 +19,8 @@ export function frameRatio({
   orientation,
   grid,
   card,
-  legacy,
 }: RatioInput): PhotoRatio {
-  const own = card ?? legacy
+  const own = card
   if (orientation === "vertical") return grid ?? own ?? "1:1"
   return own ?? "1:1"
 }
@@ -33,9 +30,8 @@ export function gridRatioWarning({
   orientation,
   grid,
   card,
-  legacy,
 }: RatioInput): string | null {
-  const own = card ?? legacy
+  const own = card
   if (orientation !== "vertical" || !grid || !own || own === grid) return null
   return `ProductCard: 비율 「${own}」이 격자 비율 「${grid}」과 다릅니다 — 격자 안에서는 CardGrid photoRatio로 고릅니다(격자가 이김 · 한 격자에 비율 하나)`
 }
