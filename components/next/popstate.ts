@@ -4,7 +4,7 @@
 // 듣는 순서는 엔진마다 다르다 — 크로뮴은 같은 대상(window)에서 붙은 순서(capture를 주어도), 파이어폭스 · 웹킷은 capture 먼저.
 // 컴포넌트가 Suspense 경계 안에서 늦게 붙으면 크로뮴에서 Next 뒤가 된다(실측 2026-12-04 · Next 16.5.0 · React 19.2.8).
 // → popstate 듣기에서 표시만 세우고 경로 효과가 읽는 컴포넌트는, 효과에서 이 함수로 「지금 popstate 안인가」도 본다(두 순서를 같은 길로).
-//    그 사건은 효과가 받았다고 적어 두고, 뒤에 오는 같은 사건의 듣기는 건너뛴다. check:golden-app ③이 next/navigation 곁의 popstate 듣기에 이것을 요구한다
+//    그 사건은 효과가 받았다고 적어 두고, 뒤에 오는 같은 사건의 듣기는 건너뛴다. check:examples-app ③이 next/navigation 곁의 popstate 듣기에 이것을 요구한다
 /** 지금 배달 중인 popstate — 없으면 null */
 export function popstateNow(): PopStateEvent | null {
   if (typeof window === "undefined") return null

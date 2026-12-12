@@ -98,16 +98,16 @@ for (const f of ["app", "components"]
 //    레지스트리 = app/(sample)/_sample/registry.ts의 SCREENS(첫 화면 목차 · 검토 바 · 공통 테스트가 읽는 표). 셸은 프로젝트에 남는 것이라
 //    데모 앱은 80 · 81 · 82의 뼈대로 그린다
 //    가. 레지스트리 항목의 주소(path · steps)마다 샘플 화면 파일(page.tsx)이 있다
-//    나. 샘플 화면 파일(app/(sample)/screens/**/page.tsx · 예제 페이지 app/golden/**/page.tsx — D10 ⑤)마다 레지스트리 줄이 있다 — 레지스트리 밖 화면은 목차 · 테스트에 잡히지 않는다
+//    나. 샘플 화면 파일(app/(sample)/screens/**/page.tsx · 예제 페이지 app/examples/**/page.tsx — D10 ⑤)마다 레지스트리 줄이 있다 — 레지스트리 밖 화면은 목차 · 테스트에 잡히지 않는다
 //    다. 레지스트리 항목마다 테스트 파일(tests/screens/<slug>.mjs)이 있다
 //    라. 셸 — 웹 데모 레이아웃은 WebShell(템플릿 SiteFrame — 80 StickyHeader · 82 Footer), 어드민은 AdminShell(템플릿 AdminFrame — 81 SideNav),
 //       셸 없는 화면은 템플릿 PlainFrame으로 그린다(D10 ④ — 셸 레이아웃은 패키지 templates 단계의 템플릿이 쥔다)
 const SCREEN_REG = "app/(sample)/_sample/registry.ts"
 const SCREEN_DIR = "app/(sample)/screens"
-// 화면 파일을 찾는 위치와 그 주소의 루트 — 예제 페이지(D10 ⑤)는 데모 셸 밖 /golden/<slug>(패키지 golden/*.tsx를 그 셸 템플릿 안에 그림)
+// 화면 파일을 찾는 위치와 그 주소의 루트 — 예제 페이지(D10 ⑤)는 데모 셸 밖 /examples/<slug>(패키지 examples/*.tsx를 그 셸 템플릿 안에 그림)
 const SCREEN_ROOTS = [
   [SCREEN_DIR, "app/(sample)"],
-  ["app/golden", "app"],
+  ["app/examples", "app"],
 ]
 // 파일 → 주소 형식(경로 그룹 「(…)」은 주소에 없고, [이름]은 한 세그먼트)
 const routeOf = (f, base) =>

@@ -59,8 +59,8 @@ const COPY = [
   "pnpm-lock.yaml",
   // 컴포넌트 목록 첫 화면이 읽는 W2 판정(app/(kui)/page.tsx)
   "docs/W2-컴포넌트판정.json",
-  // 예제 페이지(D10 ⑤ — app/golden/[slug]가 그림). 앱 형태 파일이라 패키지 앱에서는 설치한 패키지로 빌드된다(앱이 dist/golden을 옮겨 쓴 모습)
-  "golden",
+  // 예제 페이지(D10 ⑤ — app/examples/[slug]가 그림). 앱 형태 파일이라 패키지 앱에서는 설치한 패키지로 빌드된다(앱이 dist/examples를 옮겨 쓴 모습)
+  "examples",
 ]
 for (const f of COPY)
   if (existsSync(path.join(REPO, f))) {

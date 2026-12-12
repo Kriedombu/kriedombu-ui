@@ -55,7 +55,7 @@ export default function DashboardPage() {
             label: "승인 대기",
             value: 5,
             tone: "warning",
-            href: "/golden/detail-page",
+            href: "/examples/detail-page",
           },
           { id: "ship", label: "출고 준비", value: 12, tone: "info" },
           { id: "done", label: "출고 완료", value: 31, tone: "success" },
@@ -69,8 +69,8 @@ export default function DashboardPage() {
         </Panel>
         <Panel title="건너뛰기 링크" headingLevel={2}>
           <Stack gap="tight">
-            <TextLink href="/golden/list-detail-page">신청서 검토</TextLink>
-            <TextLink href="/golden/document-page">계약서 검토</TextLink>
+            <TextLink href="/examples/list-detail-page">신청서 검토</TextLink>
+            <TextLink href="/examples/document-page">계약서 검토</TextLink>
           </Stack>
         </Panel>
       </Columns>

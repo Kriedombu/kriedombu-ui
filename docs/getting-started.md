@@ -173,7 +173,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 
 ## 6. Error screens
 
-앱 루트에 Next 오류 파일 셋을 둡니다. 패키지에 든 예제 페이지(`node_modules/kriedombu-ui/dist/golden/`)를 그대로 옮깁니다.
+앱 루트에 Next 오류 파일 셋을 둡니다. 패키지에 든 예제 페이지(`node_modules/kriedombu-ui/dist/examples/`)를 그대로 옮깁니다.
 
 | 파일 | 뜨는 때 | 예제 페이지 |
 | --- | --- | --- |

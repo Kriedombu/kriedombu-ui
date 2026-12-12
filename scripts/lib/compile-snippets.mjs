@@ -97,14 +97,14 @@ export function compileSnippets(snippets, { ignore = [] } = {}) {
     // CSS · 그림 import(앱 쪽 파일 · 글꼴 CSS)는 형이 없다 — 모듈로만 받는다
     const env = path.join(dir, "env.d.ts")
     writeFileSync(env, 'declare module "*.css"\n')
-    // 예제 페이지 옆 도우미(golden/golden.json helpers — 결정 198 ④ E5)는 문서 코드 예가 ./<slug>로 import한다 — 임시 폴더에
+    // 예제 페이지 옆 도우미(examples/examples.json helpers — 결정 198 ④ E5)는 문서 코드 예가 ./<slug>로 import한다 — 임시 폴더에
     // 같은 이름으로 두어 실제 파일의 형으로 검사한다(앱도 쓰는 페이지 옆에 옮겨 둠)
-    const golden = JSON.parse(
-      readFileSync(path.join(root, "golden/golden.json"), "utf8")
+    const examples = JSON.parse(
+      readFileSync(path.join(root, "examples/examples.json"), "utf8")
     )
-    for (const h of golden.helpers ?? [])
+    for (const h of examples.helpers ?? [])
       copyFileSync(
-        path.join(root, `golden/${h.slug}.tsx`),
+        path.join(root, `examples/${h.slug}.tsx`),
         path.join(dir, `${h.slug}.tsx`)
       )
     const options = {

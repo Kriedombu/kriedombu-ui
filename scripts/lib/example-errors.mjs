@@ -1,4 +1,4 @@
-// 예제 오류 화면(결정 198 ④ E2) — check:golden-app이 독립 실행 앱(일반 빌드)을 띄워 없는 주소 · 던지는 경로를 열어 검사한다
+// 예제 오류 화면(결정 198 ④ E2) — check:examples-app이 독립 실행 앱(일반 빌드)을 띄워 없는 주소 · 던지는 경로를 열어 검사한다
 //  - 없는 주소 → 응답 404 · ErrorState 하나 · h1 「오류 404 — …」 하나 · main 하나 · 포커스가 제목(focusTitle)
 //  - 던지는 경로(THROW_ROUTE — 요청마다 그리며 서버에서 던짐) → error.tsx: ErrorState 500 · 다시 시도 · 포커스가 제목 · 오류 글이 화면에 없음
 //  global-error는 루트 레이아웃이 던져야 떠서 여기서는 검사하지 않는다(빌드 · 글 대조 — 실행은 데모 앱 테스트 tests/screens/screen-fail.mjs)
@@ -9,16 +9,16 @@ import { startServer } from "./server.mjs"
 
 /** 그리다 던지는 경로 — 빌드 때 미리 그리지 않게 요청마다(force-dynamic) */
 export const THROW_ROUTE = "/kui-throw"
-export const THROW_MESSAGE = "kui-golden-throw"
+export const THROW_MESSAGE = "kui-example-throw"
 export const THROW_PAGE = `export const dynamic = "force-dynamic"
 
 export default function Page() {
   throw new Error("${THROW_MESSAGE}")
 }
 `
-/** 패널 하나가 던지는 경로(E5) — 패널 경계(golden/panel-boundary.tsx) 안의 서버 컴포넌트가 던진다. 페이지 헤더 · 다른 패널은 그대로여야 */
+/** 패널 하나가 던지는 경로(E5) — 패널 경계(examples/panel-boundary.tsx) 안의 서버 컴포넌트가 던진다. 페이지 헤더 · 다른 패널은 그대로여야 */
 export const PANEL_ROUTE = "/kui-panel-throw"
-export const PANEL_MESSAGE = "kui-golden-panel-throw"
+export const PANEL_MESSAGE = "kui-example-panel-throw"
 export const panelThrowPage = (
   from
 ) => `import { OverviewPage, Panel, Columns } from "kriedombu-ui"
@@ -54,9 +54,9 @@ const LIMIT = unitLimit(60_000)
 const FOCUS_MS = Math.min(15_000, Math.floor(LIMIT / 3))
 
 /** cwd의 next start를 띄워 오류 화면 둘을 검사한다 — 돌려줌: 실패 글 목록 */
-export async function goldenErrors(cwd) {
+export async function exampleErrors(cwd) {
   const fails = []
-  const server = await startServer("GOLDEN_ERR_PORT", { cwd })
+  const server = await startServer("EXAMPLES_ERR_PORT", { cwd })
   const browser = await chromium.launch()
   const look = (page) =>
     page.evaluate(() => ({

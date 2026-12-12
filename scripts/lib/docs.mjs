@@ -1,5 +1,5 @@
 // 패키지 문서 세트 — README.md와 docs/의 영어 이름 문서 10(README 초안 2 · Material Web 형식 · 결정 196).
-// 패키지 파일(tarball)에 포함되고, README를 읽던 검사(check:usage · check:manifest · check:golden-app · check:pkg · check:terms ·
+// 패키지 파일(tarball)에 포함되고, README를 읽던 검사(check:usage · check:manifest · check:examples-app · check:pkg · check:terms ·
 // 컴포넌트 테스트 guide)는 이 목록 하나를 읽는다 — 문서가 늘거나 이름이 바뀌면 여기만 고친다.
 // docs/의 한국어 이름 문서(결정 · 규칙 · 명세 …)는 레포 안 기록이라 패키지에 포함하지 않는다.
 import { readFileSync } from "node:fs"

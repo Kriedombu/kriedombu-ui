@@ -42,7 +42,7 @@ function answers(host, port) {
 }
 
 /** env 이름(예: "LAYOUT_PORT")에 값이 있으면 그 포트, 없으면 OS가 고른 빈 포트로 next start(dev면 next dev)를 띄운다.
- *  cwd를 주면 그 앱을 띄운다(check:golden-app ⑥ 크기 측정 — 독립 실행 앱) · 없으면 사본 · 패키지 스위치의 앱 */
+ *  cwd를 주면 그 앱을 띄운다(check:examples-app ⑥ 크기 측정 — 독립 실행 앱) · 없으면 사본 · 패키지 스위치의 앱 */
 export async function startServer(envName, { dev = false, cwd } = {}) {
   const fixed = process.env[envName] ? Number(process.env[envName]) : null
   if (fixed) {

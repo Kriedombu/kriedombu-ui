@@ -44,10 +44,10 @@
   },
   "surface": false,
   "template": "frame",
-  "golden": {
-    "frame": "dist/golden/plain-frame.tsx",
+  "examples": {
+    "frame": "dist/examples/plain-frame.tsx",
     "pages": [
-      "dist/golden/focus-page.tsx"
+      "dist/examples/focus-page.tsx"
     ]
   },
   "stories": [

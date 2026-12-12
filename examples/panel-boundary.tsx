@@ -3,7 +3,7 @@
 // 예제 페이지 · 패널 에러 바운더리 — 패널 하나가 그리다 실패하면 그 패널 안만 ErrorState block(왼쪽 + 점선 · 다시 시도)으로 바꾼다.
 // 대시보드 전체가 오류 전체 페이지(error.tsx)가 되지 않게. 패키지는 경계 컴포넌트를 두지 않는다 — Next catchError(next/error)가
 // 다시 시도(retry — 그 패널을 다시 받아 그림) · 다른 주소로 옮기면 저절로 풀림 · notFound() · redirect()를 가로채지 않음을 맡는다.
-// 경계 안에 Suspense를 둔다 — 패널 안 서버 컴포넌트가 던질 때 Suspense가 없으면 화면은 같아도 응답이 500, 있으면 200(check:golden-app ⑧이 잼).
+// 경계 안에 Suspense를 둔다 — 패널 안 서버 컴포넌트가 던질 때 Suspense가 없으면 화면은 같아도 응답이 500, 있으면 200(check:examples-app ⑧이 잼).
 // 쓰는 쪽(overview-page.tsx)과 같은 폴더에 둔다. 패널 제목이 h2라 오류 제목은 h3(level). 오류 값은 화면에 보이지 않고 앱의 기록 위치로(getting-started 6절)
 import { Suspense, useEffect, type ReactNode } from "react"
 import { catchError, type ErrorInfo } from "next/error"

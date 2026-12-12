@@ -126,9 +126,9 @@
   },
   "surface": false,
   "template": "page",
-  "golden": {
-    "page": "dist/golden/form-page.tsx",
-    "frame": "dist/golden/site-frame.tsx"
+  "examples": {
+    "page": "dist/examples/form-page.tsx",
+    "frame": "dist/examples/site-frame.tsx"
   },
   "stories": [
     {
@@ -139,7 +139,7 @@
     {
       "id": "form-page--2",
       "name": "예제 페이지 form-page",
-      "snippet": "import { FormPage, Panel, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<FormPage\n  header={{\n    title: \"주문서\",\n    description: \"배송지와 결제 수단을 고릅니다.\",\n  }}\n  secondaryActions={[{ label: \"장바구니로\", href: \"/golden/list-page\" }]}\n  primaryAction={{ label: \"주문하기\", type: \"submit\" }}\n  asideSticky\n  aside={\n    <SummaryPanel title=\"결제 금액\">\n      <TotalsList\n        items={[\n          { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n          { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n          { label: \"배송비\", value: \"3,000원\" },\n        ]}\n        total={{ label: \"합계\", value: \"87,000원\" }}\n      />\n    </SummaryPanel>\n  }\n>\n  <Panel title=\"받는 곳\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n  <Panel title=\"결제\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n</FormPage>"
+      "snippet": "import { FormPage, Panel, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<FormPage\n  header={{\n    title: \"주문서\",\n    description: \"배송지와 결제 수단을 고릅니다.\",\n  }}\n  secondaryActions={[{ label: \"장바구니로\", href: \"/examples/list-page\" }]}\n  primaryAction={{ label: \"주문하기\", type: \"submit\" }}\n  asideSticky\n  aside={\n    <SummaryPanel title=\"결제 금액\">\n      <TotalsList\n        items={[\n          { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n          { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n          { label: \"배송비\", value: \"3,000원\" },\n        ]}\n        total={{ label: \"합계\", value: \"87,000원\" }}\n      />\n    </SummaryPanel>\n  }\n>\n  <Panel title=\"받는 곳\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n  <Panel title=\"결제\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n</FormPage>"
     },
     {
       "id": "form-page--3",

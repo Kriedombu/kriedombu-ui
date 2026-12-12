@@ -14,7 +14,7 @@ import {
   TotalsList,
 } from "kriedombu-ui"
 
-const PATH = "/golden/form-page"
+const PATH = "/examples/form-page"
 
 export default function CheckoutPage() {
   return (
@@ -25,7 +25,9 @@ export default function CheckoutPage() {
           title: "주문서",
           description: "배송지와 결제 수단을 고릅니다.",
         }}
-        secondaryActions={[{ label: "장바구니로", href: "/golden/list-page" }]}
+        secondaryActions={[
+          { label: "장바구니로", href: "/examples/list-page" },
+        ]}
         primaryAction={{ label: "주문하기", type: "submit" }}
         asideSticky
         aside={

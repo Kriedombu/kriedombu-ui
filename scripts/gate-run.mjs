@@ -48,13 +48,13 @@ const CHAIN = new Set(["build:review", "pkg:app", "build"])
 /** 앞 단계가 실패하면 뜻이 없는 단계 — 그 단계가 기대는 앞 단계(사슬)
  *  검토 빌드(.next-review)를 띄워 검사하는 브라우저 단계 → build:review · 패키지 앱을 검사하는 단계(예제 페이지 앱 · 판정의 pack) → pkg:app ·
  *  check:tokens → build. pkg:app은 패키지 앱 안에서 스스로 검토 빌드를 한다(레포 build:review에 기대지 않음) */
-const NEEDS_PACK = new Set(["check:golden-app", "check:judgement"])
+const NEEDS_PACK = new Set(["check:examples-app", "check:judgement"])
 const NO_REVIEW = new Set([
   "build:review",
   "pkg:app",
   "build",
   "check:tokens",
-  "check:golden-app",
+  "check:examples-app",
 ])
 function needs(stage, stages) {
   if (stage === "check:tokens") return stages.includes("build") ? ["build"] : []

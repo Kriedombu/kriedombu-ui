@@ -10,7 +10,7 @@
 //  ⑨ 컴포지션 검사(D10 ②)가 패키지에서도 — bin `check`가 dist의 판정 데이터로 돌고(오버라이드 하나를 심으면 1 · 억제 주석면 0 · Pretendard 버전이 다르면 1),
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
 //  ⑩ 에이전트 지식(D10 ⑤)이 패키지에 — 컴포넌트 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 컴포넌트마다 · 원본과 같은 글자) ·
-//     예제 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 위치에 있음
+//     예제 페이지 dist/examples/<slug>.tsx(examples/examples.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 위치에 있음
 //  ⑪ (결정 198 · D18) 트리 셰이킹 — 패키지 package.json의 sideEffects = CSS만 · dist의 .js에 맨 import(가져오기만 하는 import "x" — sideEffects가 지우는 것) 0
 import { PKG_DOCS } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
@@ -92,7 +92,7 @@ try {
 
   // ① 파일
   const OK =
-    /^(package\.json|README\.md|CHANGELOG\.md|LICENSE|bin\/(kriedombu-ui|check|disk-path|platform)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/golden\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
+    /^(package\.json|README\.md|CHANGELOG\.md|LICENSE|bin\/(kriedombu-ui|check|disk-path|platform)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/examples\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
   const BAD_PATH =
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
@@ -671,17 +671,17 @@ try {
   ])
     if (!sameText(`dist/manifest/${f}`, `components/manifest/${f}`))
       fail.push(`묶음의 매니페스트가 원본과 다르거나 없다 — dist/manifest/${f}`)
-  const golden = JSON.parse(readFileSync("golden/golden.json", "utf8"))
-  const goldenSlugs = [
-    ...golden.pages,
-    ...golden.frames,
-    ...(golden.errors ?? []),
-    ...(golden.helpers ?? []),
+  const examples = JSON.parse(readFileSync("examples/examples.json", "utf8"))
+  const exampleSlugs = [
+    ...examples.pages,
+    ...examples.frames,
+    ...(examples.errors ?? []),
+    ...(examples.helpers ?? []),
   ].map((g) => g.slug)
-  for (const g of goldenSlugs)
-    if (!sameText(`dist/golden/${g}.tsx`, `golden/${g}.tsx`))
+  for (const g of exampleSlugs)
+    if (!sameText(`dist/examples/${g}.tsx`, `examples/${g}.tsx`))
       fail.push(
-        `묶음의 예제 페이지가 원본과 다르거나 없다 — dist/golden/${g}.tsx`
+        `묶음의 예제 페이지가 원본과 다르거나 없다 — dist/examples/${g}.tsx`
       )
   if (!sameText("dist/manifest/AGENTS.md", "components/manifest/AGENTS.md"))
     fail.push("묶음에 앱 AGENTS.md 샘플이 없다 — dist/manifest/AGENTS.md")
@@ -713,7 +713,7 @@ try {
     process.exitCode = 1
   } else
     console.log(
-      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 데모 15 + 경우 ${CASES.length} · 두 벌 판정 · 컴포지션 검사(bin check · eslint · testing) · 에이전트 지식(매니페스트 ${manifestNames.length + 1} · 예제 페이지 ${goldenSlugs.length} · AGENTS.md)`
+      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 데모 15 + 경우 ${CASES.length} · 두 벌 판정 · 컴포지션 검사(bin check · eslint · testing) · 에이전트 지식(매니페스트 ${manifestNames.length + 1} · 예제 페이지 ${exampleSlugs.length} · AGENTS.md)`
     )
 } finally {
   rmSync(tmp, { recursive: true, force: true })

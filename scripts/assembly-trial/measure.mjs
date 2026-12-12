@@ -384,7 +384,7 @@ export function transcriptStats(text) {
     result: null,
     tools: {},
     bash: 0,
-    kuiReads: { readme: 0, manifest: 0, golden: 0, dist: 0, agents: 0 },
+    kuiReads: { readme: 0, manifest: 0, examples: 0, dist: 0, agents: 0 },
     heroReads: 0,
     kuiHookBlocks: 0,
     hookBlocks: {},
@@ -437,7 +437,7 @@ export function transcriptStats(text) {
           if (/README\.md/.test(p)) s.kuiReads.readme++
           else if (/dist\/manifest\/AGENTS\.md/.test(p)) s.kuiReads.agents++
           else if (/dist\/manifest/.test(p)) s.kuiReads.manifest++
-          else if (/dist\/golden/.test(p)) s.kuiReads.golden++
+          else if (/dist\/examples/.test(p)) s.kuiReads.examples++
           else s.kuiReads.dist++
         }
         if (/@heroui/.test(p)) s.heroReads++

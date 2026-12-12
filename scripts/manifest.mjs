@@ -2,7 +2,7 @@
 //   나오는 곳: components/manifest/index.json(목차 · 그룹) + components/manifest/components/<이름>.json → 패키지 dist/manifest/…(pkg-build가 JSON을 그대로 옮김)
 //   형식은 Storybook 컴포넌트 매니페스트(components.json — id · name · path · import · summary · description · jsDocTags · stories[{ id · name · snippet }])를 따르고,
 //   속성은 react-docgen 속성 형식({ required · tsType: { name } · defaultValue: { value } · description })로 계약(contract/openapi.yaml x-kui)에서 옮긴다.
-//   표준에 없는 컴포지션 필드(layer · allowedIn · mustNotContain · replaces · surface · template · golden)는 같은 이름으로 덧붙인다 — 직접 적는 곳은 components/lint/assembly-fields.ts 하나
+//   표준에 없는 컴포지션 필드(layer · allowedIn · mustNotContain · replaces · surface · template · examples)는 같은 이름으로 덧붙인다 — 직접 적는 곳은 components/lint/assembly-fields.ts 하나
 //   읽는 곳(한 자료):
 //     계약 x-kui components            이름 · 진입점 · 원본 · 속성(형 · 필수 · 기본 · 종류)
 //     컴포넌트 목록 레지스트리 _registry          단계(layer) · 페이지(slug · 제목) — 레지스트리 항목이 없는 하위 컴포넌트는 같은 원본 파일의 레지스트리 항목
@@ -10,7 +10,7 @@
 //     원본 JSDoc                       description · jsDocTags
 //     컴포지션 필드 assembly-fields.ts      replaces · allowedIn · mustNotContain · notSurface · template(린트 · 렌더 검사가 읽는 같은 데이터)
 //     판정 데이터 kui-names.json          surface(서피스 컴포넌트 — 「@surface」를 mustNotContain에)
-//     예제 페이지 golden/golden.json    템플릿마다 예제 페이지 파일(dist/golden/<slug>.tsx)
+//     예제 페이지 examples/examples.json    템플릿마다 예제 페이지 파일(dist/examples/<slug>.tsx)
 //   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → 패키지 문서(README · docs/ 10) 울타리 → 황금 페이지 · 데모 앱 부품 페이지(_demos) · 샘플 화면 · 데모 앱 루트에서
 //     그 컴포넌트가 그려진 JSX 조각(TS 구문 트리로 잘라 패키지 import만 다시 붙임 · data-testid · className · key를 제거하고 · 데모 앱 안쪽 컴포넌트가 든 조각은 버림 ·
 //     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 사용법 추가-코드-예(app/(kui)/parts/_usage/examples.ts) 순서로 모아
@@ -19,7 +19,7 @@
 //     그 페이지 레이아웃을 대신하는 템플릿의 코드 예(「대신 쓰는 템플릿 …」)로 채운다 — 앱 코드는 그 템플릿을 쓴다
 // 사용: pnpm manifest(쓰기) · pnpm check:manifest(= node scripts/manifest.mjs --check — 다시 만든 것 = 커밋한 것 · 아래 대조)
 //   대조: 계약 컴포넌트마다 매니페스트 · 매니페스트마다 계약 컴포넌트 · 코드 예 셋 · 컴포지션 필드의 이름(필드 키 · allowedIn · mustNotContain · skeleton)이 계약 컴포넌트 · 그룹 · 레이아웃 요소 ·
-//     「@templates」를 쓰는 컴포넌트 = 템플릿의 skeleton에 적힌 컴포넌트 · 예제 페이지 레지스트리 ↔ golden/*.tsx ↔ 샘플 화면 레지스트리 ↔ 경로 지도(app/golden/[slug]) ·
+//     「@templates」를 쓰는 컴포넌트 = 템플릿의 skeleton에 적힌 컴포넌트 · 예제 페이지 레지스트리 ↔ examples/*.tsx ↔ 샘플 화면 레지스트리 ↔ 경로 지도(app/examples/[slug]) ·
 //     앱 AGENTS.md 샘플(components/manifest/AGENTS.md)의 경로가 패키지 위치에 있음 · 패키지 문서가 그 데모를 가리킴
 // 환경: MANIFEST_DIR(쓰는 · 읽는 위치 — 위반 주입 테스트용 · 기본 components/manifest)
 import {
@@ -56,7 +56,7 @@ const OUT = path.resolve(
 )
 const CONTRACT = path.join(root, "contract/openapi.yaml")
 const NAMES = path.join(root, "components/lint/kui-names.json")
-const GOLDEN = path.join(root, "golden/golden.json")
+const EXAMPLE_PAGES = path.join(root, "examples/examples.json")
 const AGENTS = path.join(OUT, "AGENTS.md")
 const SNIPPET_LINES = 30
 const STORIES = 3
@@ -319,7 +319,7 @@ const P = parts()
 const LAYERS = layers()
 const S = screens()
 const { USAGE, EXAMPLES } = await load("app/(kui)/parts/usage.ts")
-const GOLD = JSON.parse(readFileSync(GOLDEN, "utf8"))
+const GOLD = JSON.parse(readFileSync(EXAMPLE_PAGES, "utf8"))
 const README = readDocs(root)
 const comps = Object.keys(C).sort()
 const rowNames = (p) => p.name.split(" · ").map((s) => s.trim())
@@ -444,7 +444,7 @@ for (const n of skeletonParts)
     )
 
 // ── 예제 페이지 대조 — 레지스트리 ↔ 파일 ↔ 샘플 화면 레지스트리 ↔ 경로 지도 ──
-const goldenSlugs = [
+const exampleSlugs = [
   ...GOLD.pages.map((p) => p.slug),
   ...GOLD.frames.map((f) => f.slug),
   // 오류 화면 셋(결정 198 ④ E2) — 앱 루트의 Next 파일 · file이 app/<slug>.tsx
@@ -455,9 +455,9 @@ const goldenSlugs = [
 for (const h of GOLD.helpers ?? []) {
   if (!GOLD.pages.some((p) => p.slug === h.beside))
     fail(`예제 도우미 ${h.slug} — beside ${h.beside}가 레지스트리 pages에 없다`)
-  else if (!read(`golden/${h.beside}.tsx`).includes(`from "./${h.slug}"`))
+  else if (!read(`examples/${h.beside}.tsx`).includes(`from "./${h.slug}"`))
     fail(
-      `예제 도우미 ${h.slug} — golden/${h.beside}.tsx가 ./${h.slug}를 부르지 않는다`
+      `예제 도우미 ${h.slug} — examples/${h.beside}.tsx가 ./${h.slug}를 부르지 않는다`
     )
 }
 for (const e of GOLD.errors ?? [])
@@ -465,17 +465,17 @@ for (const e of GOLD.errors ?? [])
     fail(
       `예제 오류 화면 ${e.slug} — file이 app/${e.slug}.tsx가 아니다(${e.file})`
     )
-const goldenFiles = readdirSync(path.join(root, "golden"))
+const exampleFiles = readdirSync(path.join(root, "examples"))
   .filter((f) => f.endsWith(".tsx"))
   .map((f) => f.replace(/\.tsx$/, ""))
   .sort()
-for (const s of goldenSlugs)
-  if (!goldenFiles.includes(s))
-    fail(`예제 페이지 레지스트리 ${s} — golden/${s}.tsx가 없다`)
-for (const f of goldenFiles)
-  if (!goldenSlugs.includes(f))
+for (const s of exampleSlugs)
+  if (!exampleFiles.includes(s))
+    fail(`예제 페이지 레지스트리 ${s} — examples/${s}.tsx가 없다`)
+for (const f of exampleFiles)
+  if (!exampleSlugs.includes(f))
     fail(
-      `예제 페이지 파일 golden/${f}.tsx — 레지스트리(golden/golden.json)에 줄이 없다`
+      `예제 페이지 파일 examples/${f}.tsx — 레지스트리(examples/examples.json)에 줄이 없다`
     )
 for (const t of [...FRAMES, ...PAGES]) {
   const hits = [...GOLD.pages, ...GOLD.frames].filter((x) => x.template === t)
@@ -484,47 +484,47 @@ for (const t of [...FRAMES, ...PAGES]) {
       `예제 페이지 — 템플릿 ${t}의 레지스트리 줄이 ${hits.length}개(하나여야)`
     )
 }
-const ROUTE = read("app/golden/[slug]/page.tsx")
+const ROUTE = read("app/examples/[slug]/page.tsx")
 for (const p of GOLD.pages) {
   if (
     !S.some(
-      (s) => s.slug === `golden-${p.slug}` && s.path === `/golden/${p.slug}`
+      (s) => s.slug === `example-${p.slug}` && s.path === `/examples/${p.slug}`
     )
   )
     fail(
-      `예제 페이지 ${p.slug} — 샘플 화면 레지스트리에 golden-${p.slug}(/golden/${p.slug}) 줄이 없다`
+      `예제 페이지 ${p.slug} — 샘플 화면 레지스트리에 example-${p.slug}(/examples/${p.slug}) 줄이 없다`
     )
   if (!new RegExp(`"${p.slug}":\\s*\\[\\s*\\w+,\\s*\\w+\\s*\\]`).test(ROUTE))
     fail(
-      `예제 페이지 ${p.slug} — 경로 지도(app/golden/[slug]/page.tsx PAGES)에 줄이 없다`
+      `예제 페이지 ${p.slug} — 경로 지도(app/examples/[slug]/page.tsx PAGES)에 줄이 없다`
     )
   if (!FRAMES.includes(p.frame))
     fail(`예제 페이지 ${p.slug} — frame ${p.frame}이 셸 템플릿이 아니다`)
-  const src = read(`golden/${p.slug}.tsx`)
+  const src = read(`examples/${p.slug}.tsx`)
   if (!new RegExp(`<${p.template}\\b`).test(src))
     fail(
-      `예제 페이지 ${p.slug} — golden/${p.slug}.tsx가 ${p.template}을 그리지 않는다`
+      `예제 페이지 ${p.slug} — examples/${p.slug}.tsx가 ${p.template}을 그리지 않는다`
     )
 }
 for (const f of GOLD.frames)
-  if (!new RegExp(`<${f.template}\\b`).test(read(`golden/${f.slug}.tsx`)))
+  if (!new RegExp(`<${f.template}\\b`).test(read(`examples/${f.slug}.tsx`)))
     fail(
-      `예제 페이지 ${f.slug} — golden/${f.slug}.tsx가 ${f.template}을 그리지 않는다`
+      `예제 페이지 ${f.slug} — examples/${f.slug}.tsx가 ${f.template}을 그리지 않는다`
     )
-const goldenOf = (name) => {
+const exampleOf = (name) => {
   const page = GOLD.pages.find((p) => p.template === name)
   if (page)
     return {
-      page: `dist/golden/${page.slug}.tsx`,
-      frame: `dist/golden/${GOLD.frames.find((f) => f.template === page.frame).slug}.tsx`,
+      page: `dist/examples/${page.slug}.tsx`,
+      frame: `dist/examples/${GOLD.frames.find((f) => f.template === page.frame).slug}.tsx`,
     }
   const frame = GOLD.frames.find((f) => f.template === name)
   if (frame)
     return {
-      frame: `dist/golden/${frame.slug}.tsx`,
+      frame: `dist/examples/${frame.slug}.tsx`,
       pages: GOLD.pages
         .filter((p) => p.frame === name)
-        .map((p) => `dist/golden/${p.slug}.tsx`),
+        .map((p) => `dist/examples/${p.slug}.tsx`),
     }
   return undefined
 }
@@ -544,7 +544,7 @@ const usesName = (code, n) =>
       .join("\n")
   )
 const FRAG_FILES = [
-  ...walk(path.join(root, "golden")).filter((f) => f.endsWith(".tsx")),
+  ...walk(path.join(root, "examples")).filter((f) => f.endsWith(".tsx")),
   ...walk(path.join(root, "app/(kui)/parts/_demos")).filter((f) =>
     f.endsWith(".tsx")
   ),
@@ -566,7 +566,7 @@ const FRAG_FILES = [
     .filter(existsSync),
 ].map((f) => relPath(root, f))
 const fragLabel = (f) =>
-  f.startsWith("golden/")
+  f.startsWith("examples/")
     ? `예제 페이지 ${path.basename(f, ".tsx")}`
     : f.includes("_demos/")
       ? `데모 앱 /parts/${path.basename(f, ".tsx").replace(/^_/, "")}`
@@ -598,9 +598,9 @@ async function candidates(name, row, own) {
   // 조각 — 레지스트리 줄이 없는 하위 컴포넌트는 감싼 kui 요소 하나 위까지(맥락)
   const ownDemo = row ? `app/(kui)/parts/_demos/${row.slug}.tsx` : null
   const files = [
-    ...FRAG_FILES.filter((f) => f.startsWith("golden/")),
+    ...FRAG_FILES.filter((f) => f.startsWith("examples/")),
     ...(ownDemo && FRAG_FILES.includes(ownDemo) ? [ownDemo] : []),
-    ...FRAG_FILES.filter((f) => !f.startsWith("golden/") && f !== ownDemo),
+    ...FRAG_FILES.filter((f) => !f.startsWith("examples/") && f !== ownDemo),
   ]
   for (const f of files) {
     const { elements, imports } = parsed(f)
@@ -705,7 +705,7 @@ for (const name of comps) {
     surface,
     ...(f.notSurface ? { notSurface: f.notSurface } : {}),
     ...(f.plain ? { plain: true } : {}),
-    ...(f.template ? { template: f.template, golden: goldenOf(name) } : {}),
+    ...(f.template ? { template: f.template, examples: exampleOf(name) } : {}),
     stories: [],
   }
   manifests[name] = m
@@ -808,11 +808,14 @@ const index = {
     ])
   ),
   layers: LAYERS.map((l) => ({ name: l.name, en: l.en, meaning: l.meaning })),
-  golden: {
-    pages: GOLD.pages.map((p) => ({ ...p, file: `dist/golden/${p.slug}.tsx` })),
+  examples: {
+    pages: GOLD.pages.map((p) => ({
+      ...p,
+      file: `dist/examples/${p.slug}.tsx`,
+    })),
     frames: GOLD.frames.map((f) => ({
       ...f,
-      file: `dist/golden/${f.slug}.tsx`,
+      file: `dist/examples/${f.slug}.tsx`,
     })),
   },
   components: Object.fromEntries(
@@ -881,9 +884,9 @@ else {
         (rel.includes("<") && rel.startsWith("components/"))
       )
     }
-    if (p.startsWith("dist/golden/")) {
-      const rel = p.slice("dist/golden/".length)
-      return rel.includes("<") || existsSync(path.join(root, "golden", rel))
+    if (p.startsWith("dist/examples/")) {
+      const rel = p.slice("dist/examples/".length)
+      return rel.includes("<") || existsSync(path.join(root, "examples", rel))
     }
     if (p.startsWith("dist/")) {
       const src = p.replace(/^dist\//, "components/")
@@ -920,5 +923,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `매니페스트 ${CHECK ? "검사 통과" : "만듦"} — 컴포넌트 ${comps.length}(계약 컴포넌트 모두 · 템플릿 ${FRAMES.length + PAGES.length}) · 코드 예 ${stories}(후보 ${all.length} — 컴파일 실패 ${bad.size} · 컴포지션 린트 위반 ${linted.size}) · 컴포지션 필드 ${Object.keys(ASSEMBLY_FIELDS).length} · 그룹 ${Object.keys(GROUPS).length} · 예제 페이지 ${goldenSlugs.length} · ${relPath(root, OUT)}`
+  `매니페스트 ${CHECK ? "검사 통과" : "만듦"} — 컴포넌트 ${comps.length}(계약 컴포넌트 모두 · 템플릿 ${FRAMES.length + PAGES.length}) · 코드 예 ${stories}(후보 ${all.length} — 컴파일 실패 ${bad.size} · 컴포지션 린트 위반 ${linted.size}) · 컴포지션 필드 ${Object.keys(ASSEMBLY_FIELDS).length} · 그룹 ${Object.keys(GROUPS).length} · 예제 페이지 ${exampleSlugs.length} · ${relPath(root, OUT)}`
 )

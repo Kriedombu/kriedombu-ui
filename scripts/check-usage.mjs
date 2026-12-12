@@ -17,8 +17,8 @@
 //  ⑩ 내보낸 이름(형 말고 — 컴포넌트 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): 패키지 문서 · 가이드(data · page) · 사용법 · 컴포넌트 목록 레지스트리.
 //     목차의 「Cell*」 형식은 앞이 같은 이름. 사용법에 없는 도우미는 docs/api.md 「Additional exports」에 적는다
 //  ⑪ 앱 루트에 한 번 두는 컴포넌트(components의 내보낸 함수 중 JSDoc @root)는 루트 레이아웃 섹션(가이드 root · docs/getting-started.md 「## 5.」 섹션)에 이름이 있다(D8 후속)
-//  ⑫ 템플릿 선택(D10 ④ · ⑤): 가이드 TEMPLATE_PICK = 내보낸 템플릿(…Page · …Frame) · 예제 페이지(golden · file) = 예제 페이지 레지스트리 golden/golden.json
-//     (페이지 템플릿은 /golden/<slug> · 셸 템플릿은 그 셸을 쓰는 첫 페이지) · 샘플 화면(samples) = 샘플 화면 레지스트리 경로 · docs/templates.md 종류 표에 템플릿 행 · 예제 페이지 표 행(경로 · 파일 · 샘플 화면)이 같은 값 · 린트 안내가 페이지 템플릿을 모두 부름
+//  ⑫ 템플릿 선택(D10 ④ · ⑤): 가이드 TEMPLATE_PICK = 내보낸 템플릿(…Page · …Frame) · 예제 페이지(example · file) = 예제 페이지 레지스트리 examples/examples.json
+//     (페이지 템플릿은 /examples/<slug> · 셸 템플릿은 그 셸을 쓰는 첫 페이지) · 샘플 화면(samples) = 샘플 화면 레지스트리 경로 · docs/templates.md 종류 표에 템플릿 행 · 예제 페이지 표 행(경로 · 파일 · 샘플 화면)이 같은 값 · 린트 안내가 페이지 템플릿을 모두 부름
 //  ⑭ 코드 예를 쓰는 앱의 린트 형식으로(D10 ⑥ 고침 1 — README 12절 예시가 next 린트 경고였음): ⑨의 코드 예 모두(사용법 · 가이드 · README · 추가 코드 예)를
 //     scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고 0(앱의 --max-warnings 0). 코드 예이라 생기는 것(쓰는 곳이 코드 예 밖인 값 ·
 //     컴포넌트 몸통 없이 적은 훅)과 컴포넌트 자기 페이지 사용법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
@@ -621,23 +621,23 @@ for (const n of pickNames)
   if (!tplExports.includes(n))
     fail(`템플릿 선택의 ${n}은 components/templates가 내보낸 템플릿이 아니다`)
 const screenPaths = new Set(screens().map((s) => s.path))
-const GOLDEN = JSON.parse(
-  readFileSync(path.join(root, "golden/golden.json"), "utf8")
+const EXAMPLE_PAGES = JSON.parse(
+  readFileSync(path.join(root, "examples/examples.json"), "utf8")
 )
-/** 템플릿 이름 → 예제 페이지 주소 · 패키지 파일(golden.json에서) */
-const goldenOf = (name) => {
-  const page = GOLDEN.pages.find((p) => p.template === name)
+/** 템플릿 이름 → 예제 페이지 주소 · 패키지 파일(examples.json에서) */
+const exampleOf = (name) => {
+  const page = EXAMPLE_PAGES.pages.find((p) => p.template === name)
   if (page)
     return {
-      path: `/golden/${page.slug}`,
-      file: `dist/golden/${page.slug}.tsx`,
+      path: `/examples/${page.slug}`,
+      file: `dist/examples/${page.slug}.tsx`,
     }
-  const frame = GOLDEN.frames.find((f) => f.template === name)
-  const first = GOLDEN.pages.find((p) => p.frame === name)
+  const frame = EXAMPLE_PAGES.frames.find((f) => f.template === name)
+  const first = EXAMPLE_PAGES.pages.find((p) => p.frame === name)
   if (frame && first)
     return {
-      path: `/golden/${first.slug}`,
-      file: `dist/golden/${frame.slug}.tsx`,
+      path: `/examples/${first.slug}`,
+      file: `dist/examples/${frame.slug}.tsx`,
     }
   return null
 }
@@ -649,19 +649,19 @@ const TPL_DOC = process.env.DOCS_FILE
   : readFileSync(path.resolve(root, "docs/templates.md"), "utf8")
 const tplTable = (head) =>
   TPL_DOC.split(new RegExp(`^## ${head}$`, "m"))[1]?.split(/^## /m)[0] ?? ""
-const goldenRow = (r) =>
-  `| \`${r.name}\` | \`${r.golden}\` | \`kriedombu-ui/${r.file}\` | ${(r.samples ?? []).map((p) => "`" + p + "`").join(", ")} |`
+const exampleRow = (r) =>
+  `| \`${r.name}\` | \`${r.example}\` | \`kriedombu-ui/${r.file}\` | ${(r.samples ?? []).map((p) => "`" + p + "`").join(", ")} |`
 for (const r of pick) {
-  const want = goldenOf(r.name)
+  const want = exampleOf(r.name)
   if (!want)
-    fail(`템플릿 선택 ${r.name}의 예제 페이지가 golden/golden.json에 없다`)
-  else if (r.golden !== want.path || r.file !== want.file)
+    fail(`템플릿 선택 ${r.name}의 예제 페이지가 examples/examples.json에 없다`)
+  else if (r.example !== want.path || r.file !== want.file)
     fail(
-      `템플릿 선택 ${r.name}의 예제 페이지 ${r.golden} · ${r.file}가 golden/golden.json(${want.path} · ${want.file})과 다르다`
+      `템플릿 선택 ${r.name}의 예제 페이지 ${r.example} · ${r.file}가 examples/examples.json(${want.path} · ${want.file})과 다르다`
     )
-  if (!screenPaths.has(r.golden))
+  if (!screenPaths.has(r.example))
     fail(
-      `템플릿 선택 ${r.name}의 예제 페이지 ${r.golden}가 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts — 예제 페이지 줄)에 없다`
+      `템플릿 선택 ${r.name}의 예제 페이지 ${r.example}가 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts — 예제 페이지 줄)에 없다`
     )
   if (!r.samples?.length) fail(`템플릿 선택 ${r.name}에 샘플 화면이 없다`)
   for (const p of r.samples ?? [])
@@ -674,9 +674,9 @@ for (const r of pick) {
     fail(
       `docs/templates.md 「${kindHead}」 표에 ${r.name} 줄이 없다(가이드 갈래 ${r.kind})`
     )
-  if (!TPL_DOC.includes(goldenRow(r)))
+  if (!TPL_DOC.includes(exampleRow(r)))
     fail(
-      `docs/templates.md 예제 페이지 표의 ${r.name} 줄이 가이드(예제 페이지 · 파일 · 샘플 화면)와 다르다 — 이 줄로: ${goldenRow(r)}`
+      `docs/templates.md 예제 페이지 표의 ${r.name} 줄이 가이드(예제 페이지 · 파일 · 샘플 화면)와 다르다 — 이 줄로: ${exampleRow(r)}`
     )
 }
 if (!/no-page-skeleton/.test(TPL_DOC))

@@ -252,7 +252,7 @@ test("에이전트 기록 읽기 — 결과 줄 · 도구 · 패키지 문서 �
             name: "Bash",
             input: {
               command:
-                "cat node_modules/kriedombu-ui/dist/golden/overview-page.tsx",
+                "cat node_modules/kriedombu-ui/dist/examples/overview-page.tsx",
             },
           },
           {
@@ -308,7 +308,7 @@ test("에이전트 기록 읽기 — 결과 줄 · 도구 · 패키지 문서 �
   assert.deepEqual(s.kuiReads, {
     readme: 1,
     manifest: 1,
-    golden: 1,
+    examples: 1,
     dist: 0,
     agents: 0,
   })

@@ -190,7 +190,7 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
 ]
 
 /** ⑤ 템플릿 선택(원칙 1 「배치 셋」) — 셸 템플릿 셋 · 페이지 템플릿 일곱.
- *  golden · file: 예제 페이지(템플릿마다 실제 내용을 넣은 전체 페이지 · 패키지에 포함된 파일 dist/golden/<slug>.tsx · 데모 앱 주소 /golden/<slug>) — golden/golden.json과 같다(check:usage ⑫)
+ *  example · file: 예제 페이지(템플릿마다 실제 내용을 넣은 전체 페이지 · 패키지에 포함된 파일 dist/examples/<slug>.tsx · 데모 앱 주소 /examples/<slug>) — examples/examples.json과 같다(check:usage ⑫)
  *  samples: 그 템플릿으로 구성한 샘플 화면(샘플 화면 레지스트리 경로)
  *  같은 템플릿 이름 · 예제 페이지 · 파일 · 샘플 화면이 패키지 docs/templates.md 표에 같은 값으로 있다 · 이름은 components/templates의 내보낸 템플릿과 같다(check:usage ⑫) */
 export const TEMPLATE_PICK_NOTE =
@@ -200,7 +200,7 @@ export const TEMPLATE_PICK: readonly {
   kind: "셸" | "페이지"
   when: string
   not: string
-  golden: string
+  example: string
   file: string
   samples: readonly string[]
 }[] = [
@@ -209,8 +209,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "셸",
     when: "손님이 보는 웹 화면의 셸입니다. 위 밴드 → 헤더(로고 · 메뉴 · 검색 · 도구 · 주요 액션 · 계정) → 본문 → 푸터(여러 열 · 로고 행 · 글 줄) 순서이고, 슬롯은 데이터로만 받습니다.",
     not: "어드민 화면(AdminFrame) · 메뉴 없는 한 가지 일(PlainFrame)",
-    golden: "/golden/list-page",
-    file: "dist/golden/site-frame.tsx",
+    example: "/examples/list-page",
+    file: "dist/examples/site-frame.tsx",
     samples: ["/screens/products", "/screens/checkout"],
   },
   {
@@ -218,8 +218,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "셸",
     when: "어드민 화면의 셸입니다. 사이드 내비게이션(로고 · 메뉴 · 사용자 메뉴) → 상단 바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. 사용자 메뉴는 데이터로 받고, 접힘 · 지금 위치는 앱이 넘길 수 있습니다.",
     not: "손님이 보는 웹 화면(SiteFrame)",
-    golden: "/golden/detail-page",
-    file: "dist/golden/admin-frame.tsx",
+    example: "/examples/detail-page",
+    file: "dist/examples/admin-frame.tsx",
     samples: ["/screens/admin", "/screens/admin/orders"],
   },
   {
@@ -227,8 +227,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "셸",
     when: "메뉴 없이 본문만 놓는 셸입니다(로그인 · 알림 · 오류 페이지).",
     not: "메뉴로 다른 화면에 가야 하는 화면(SiteFrame · AdminFrame)",
-    golden: "/golden/focus-page",
-    file: "dist/golden/plain-frame.tsx",
+    example: "/examples/focus-page",
+    file: "dist/examples/plain-frame.tsx",
     samples: ["/screens/login", "/screens/notice?kind=404"],
   },
   {
@@ -236,8 +236,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "페이지",
     when: "같은 종류의 객체 여럿을 찾고 고릅니다(표 · 카드 그리드 + 필터 영역).",
     not: "한 객체를 볼 때(DetailPage) · 목록 옆에서 상세를 함께 볼 때(ListDetailPage)",
-    golden: "/golden/list-page",
-    file: "dist/golden/list-page.tsx",
+    example: "/examples/list-page",
+    file: "dist/examples/list-page.tsx",
     samples: ["/screens/products", "/screens/admin/orders"],
   },
   {
@@ -245,8 +245,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "페이지",
     when: "한 객체를 보고 그 객체에 액션합니다(헤더 · 본문 + 사이드 영역 · 액션 바).",
     not: "값을 입력해 저장할 때(FormPage)",
-    golden: "/golden/detail-page",
-    file: "dist/golden/detail-page.tsx",
+    example: "/examples/detail-page",
+    file: "dist/examples/detail-page.tsx",
     samples: ["/screens/products/p0001", "/screens/admin/orders/OR-3006"],
   },
   {
@@ -254,8 +254,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "페이지",
     when: "값을 입력해 저장 · 주문합니다(두 열 · 한 열 · 가운데).",
     not: "읽기 위주인 객체(DetailPage) · 셸 밖 한 가지 일(FocusPage)",
-    golden: "/golden/form-page",
-    file: "dist/golden/form-page.tsx",
+    example: "/examples/form-page",
+    file: "dist/examples/form-page.tsx",
     samples: ["/screens/checkout", "/screens/admin/products/new"],
   },
   {
@@ -263,8 +263,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "페이지",
     when: "패널 여럿을 한 페이지에 놓습니다(대시보드 · 설정 · 보고서).",
     not: "한 종류의 목록(ListPage)",
-    golden: "/golden/overview-page",
-    file: "dist/golden/overview-page.tsx",
+    example: "/examples/overview-page",
+    file: "dist/examples/overview-page.tsx",
     samples: [
       "/screens/admin",
       "/screens/admin/settings",
@@ -276,8 +276,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "페이지",
     when: "목록에서 고른 행의 상세를 옆 영역에서 봅니다(부모 800 아래는 목록만).",
     not: "상세가 길어 페이지를 옮겨야 할 때(DetailPage)",
-    golden: "/golden/list-detail-page",
-    file: "dist/golden/list-detail-page.tsx",
+    example: "/examples/list-detail-page",
+    file: "dist/examples/list-detail-page.tsx",
     samples: ["/screens/admin/applications"],
   },
   {
@@ -285,8 +285,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "페이지",
     when: "문서 한 장을 앞뒤로 넘기며 봅니다(검토 · 미리 보기 — 위 줄에 뒤로 · 제목 · 앞뒤 이동).",
     not: "액션이 많은 객체(DetailPage)",
-    golden: "/golden/document-page",
-    file: "dist/golden/document-page.tsx",
+    example: "/examples/document-page",
+    file: "dist/examples/document-page.tsx",
     samples: ["/screens/admin/review/1"],
   },
   {
@@ -294,8 +294,8 @@ export const TEMPLATE_PICK: readonly {
     kind: "페이지",
     when: "셸 밖에서 한 가지 일만 합니다(로그인 — 가운데 · 둘로 나눔).",
     not: "셸 안의 입력(FormPage)",
-    golden: "/golden/focus-page",
-    file: "dist/golden/focus-page.tsx",
+    example: "/examples/focus-page",
+    file: "dist/examples/focus-page.tsx",
     samples: ["/screens/login"],
   },
 ]

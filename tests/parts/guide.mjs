@@ -540,7 +540,7 @@ export default {
           )
         t.eq(
           got,
-          TEMPLATE_PICK.map((r) => [r.name, [r.golden, ...r.samples]]),
+          TEMPLATE_PICK.map((r) => [r.name, [r.example, ...r.samples]]),
           "템플릿 줄 · 예제 페이지 · 샘플 화면"
         )
         const known = new Set(screens().map((s) => s.path))

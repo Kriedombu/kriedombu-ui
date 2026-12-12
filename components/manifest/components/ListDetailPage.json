@@ -83,9 +83,9 @@
   },
   "surface": false,
   "template": "page",
-  "golden": {
-    "page": "dist/golden/list-detail-page.tsx",
-    "frame": "dist/golden/admin-frame.tsx"
+  "examples": {
+    "page": "dist/examples/list-detail-page.tsx",
+    "frame": "dist/examples/admin-frame.tsx"
   },
   "stories": [
     {

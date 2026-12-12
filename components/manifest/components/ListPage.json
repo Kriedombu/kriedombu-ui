@@ -97,9 +97,9 @@
   },
   "surface": false,
   "template": "page",
-  "golden": {
-    "page": "dist/golden/list-page.tsx",
-    "frame": "dist/golden/site-frame.tsx"
+  "examples": {
+    "page": "dist/examples/list-page.tsx",
+    "frame": "dist/examples/site-frame.tsx"
   },
   "stories": [
     {

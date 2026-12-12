@@ -12,7 +12,7 @@ export type ScreenEntry = {
   path: string
   /** 이 화면에서만 들어가는 다음 주소(제출 뒤 화면 등) — 잔재 검사 5가 샘플 화면 파일마다 레지스트리 항목을 찾을 때 함께 본다 */
   steps?: string[]
-  /** 예제 페이지(D10 ⑤) — 템플릿마다 실제 내용을 넣은 한 페이지 · 파일은 golden/<slug>.tsx(패키지에 포함됨) · 레지스트리 golden/golden.json */
+  /** 예제 페이지(D10 ⑤) — 템플릿마다 실제 내용을 넣은 한 페이지 · 파일은 examples/<slug>.tsx(패키지에 포함됨) · 레지스트리 examples/examples.json */
   group: "샘플 화면" | "화면 템플릿" | "예제 페이지"
   layer: LayerName
 }
@@ -141,57 +141,57 @@ export const SCREENS: ScreenEntry[] = [
   },
   {
     no: "예제1",
-    slug: "golden-list-page",
+    slug: "example-list-page",
     title: "예제 페이지 ListPage(상품 목록)",
-    path: "/golden/list-page",
+    path: "/examples/list-page",
     group: "예제 페이지",
     layer: "페이지",
   },
   {
     no: "예제2",
-    slug: "golden-form-page",
+    slug: "example-form-page",
     title: "예제 페이지 FormPage(주문서)",
-    path: "/golden/form-page",
+    path: "/examples/form-page",
     group: "예제 페이지",
     layer: "페이지",
   },
   {
     no: "예제3",
-    slug: "golden-detail-page",
+    slug: "example-detail-page",
     title: "예제 페이지 DetailPage(주문 상세)",
-    path: "/golden/detail-page",
+    path: "/examples/detail-page",
     group: "예제 페이지",
     layer: "페이지",
   },
   {
     no: "예제4",
-    slug: "golden-overview-page",
+    slug: "example-overview-page",
     title: "예제 페이지 OverviewPage(대시보드)",
-    path: "/golden/overview-page",
+    path: "/examples/overview-page",
     group: "예제 페이지",
     layer: "페이지",
   },
   {
     no: "예제5",
-    slug: "golden-list-detail-page",
+    slug: "example-list-detail-page",
     title: "예제 페이지 ListDetailPage(신청서 검토)",
-    path: "/golden/list-detail-page",
+    path: "/examples/list-detail-page",
     group: "예제 페이지",
     layer: "페이지",
   },
   {
     no: "예제6",
-    slug: "golden-document-page",
+    slug: "example-document-page",
     title: "예제 페이지 DocumentPage(계약서 검토)",
-    path: "/golden/document-page",
+    path: "/examples/document-page",
     group: "예제 페이지",
     layer: "페이지",
   },
   {
     no: "예제7",
-    slug: "golden-focus-page",
+    slug: "example-focus-page",
     title: "예제 페이지 FocusPage(로그인)",
-    path: "/golden/focus-page",
+    path: "/examples/focus-page",
     group: "예제 페이지",
     layer: "페이지",
   },

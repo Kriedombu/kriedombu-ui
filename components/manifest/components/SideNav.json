@@ -108,7 +108,7 @@
     {
       "id": "side-nav--2",
       "name": "대신 쓰는 템플릿 AdminFrame — 예제 페이지 admin-frame",
-      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n<AdminFrame\n  brand={{ name: \"자재몰 관리\" }}\n  nav={NAV}\n  user={{\n    name: \"김담당\",\n    description: \"관리자\",\n    items: [\n      [{ label: \"내 계정\", href: \"/golden/overview-page\" }],\n      [{ label: \"로그아웃\", onPress: logout }],\n    ],\n  }}\n  crumbs={crumbsOf(pathname)}\n>\n  {children}\n</AdminFrame>"
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n<AdminFrame\n  brand={{ name: \"자재몰 관리\" }}\n  nav={NAV}\n  user={{\n    name: \"김담당\",\n    description: \"관리자\",\n    items: [\n      [{ label: \"내 계정\", href: \"/examples/overview-page\" }],\n      [{ label: \"로그아웃\", onPress: logout }],\n    ],\n  }}\n  crumbs={crumbsOf(pathname)}\n>\n  {children}\n</AdminFrame>"
     },
     {
       "id": "side-nav--3",

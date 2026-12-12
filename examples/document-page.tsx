@@ -11,13 +11,13 @@ import {
   TextArea,
 } from "kriedombu-ui"
 
-const PATH = "/golden/document-page"
+const PATH = "/examples/document-page"
 
 export default function ContractReviewPage() {
   return (
     <DocumentPage
       bar={{
-        back: { href: "/golden/overview-page", label: "대시보드" },
+        back: { href: "/examples/overview-page", label: "대시보드" },
         title: "거래 기본 계약서 — 나란상사",
         pager: { total: 3, value: 1, prevHref: null, nextHref: `${PATH}?n=2` },
       }}

@@ -6,7 +6,7 @@
 | 장치 | 무엇 | 위치 |
 | --- | --- | --- |
 | [컴포넌트 매니페스트](#component-manifest) | 컴포넌트마다 사용할 때, 속성, 코드 예, 놓일 위치 | `dist/manifest/` |
-| [예제 페이지](#golden-pages) | 템플릿마다 정답 예 페이지 | `dist/golden/` |
+| [예제 페이지](#example-pages) | 템플릿마다 정답 예 페이지 | `dist/examples/` |
 | [앱 AGENTS.md 샘플](#sample-app-agentsmd) | 읽을 경로와 끝내기 전 검사 명령 | `dist/manifest/AGENTS.md` |
 | [컴포지션 린트](./checks.md#composition-lint) | 16규칙 — 메시지마다 대신 쓸 컴포넌트 | `kriedombu-ui/eslint` |
 | [컴포지션 검사, 렌더 검사](./checks.md#composition-check) | 컴포넌트 오버라이드, 그려진 페이지 | `kriedombu-ui check`, `render` |
@@ -31,9 +31,9 @@
 
 형식은 Storybook 컴포넌트 매니페스트에 컴포지션 필드를 더한 것입니다. 컴포지션 필드는 컴포지션 린트와 렌더 검사가 읽는 것과 같은 데이터입니다.
 
-## Golden pages
+## Example pages
 
-`dist/golden/<slug>.tsx`는 템플릿 열 개의 정답 예입니다. 템플릿 밖의 오류 화면 셋과 패널 에러 바운더리도 함께 있습니다([오류 화면](./getting-started.md#6-error-screens)). 템플릿과 파일의 짝은 [템플릿 선택](./templates.md#golden-pages-and-sample-screens)에 있습니다.
+`dist/examples/<slug>.tsx`는 템플릿 열 개의 정답 예입니다. 템플릿 밖의 오류 화면 셋과 패널 에러 바운더리도 함께 있습니다([오류 화면](./getting-started.md#6-error-screens)). 템플릿과 파일의 짝은 [템플릿 선택](./templates.md#example-pages-and-sample-screens)에 있습니다.
 
 ## Sample app AGENTS.md
 

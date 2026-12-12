@@ -88,56 +88,56 @@
       "meaning": "템플릿에 실제와 같은 내용을 넣은 샘플 화면 한 장"
     }
   ],
-  "golden": {
+  "examples": {
     "pages": [
       {
         "slug": "list-page",
         "template": "ListPage",
         "frame": "SiteFrame",
         "title": "상품 목록",
-        "file": "dist/golden/list-page.tsx"
+        "file": "dist/examples/list-page.tsx"
       },
       {
         "slug": "form-page",
         "template": "FormPage",
         "frame": "SiteFrame",
         "title": "주문서",
-        "file": "dist/golden/form-page.tsx"
+        "file": "dist/examples/form-page.tsx"
       },
       {
         "slug": "detail-page",
         "template": "DetailPage",
         "frame": "AdminFrame",
         "title": "주문 상세",
-        "file": "dist/golden/detail-page.tsx"
+        "file": "dist/examples/detail-page.tsx"
       },
       {
         "slug": "overview-page",
         "template": "OverviewPage",
         "frame": "AdminFrame",
         "title": "대시보드",
-        "file": "dist/golden/overview-page.tsx"
+        "file": "dist/examples/overview-page.tsx"
       },
       {
         "slug": "list-detail-page",
         "template": "ListDetailPage",
         "frame": "AdminFrame",
         "title": "신청서 검토",
-        "file": "dist/golden/list-detail-page.tsx"
+        "file": "dist/examples/list-detail-page.tsx"
       },
       {
         "slug": "document-page",
         "template": "DocumentPage",
         "frame": "AdminFrame",
         "title": "계약서 검토",
-        "file": "dist/golden/document-page.tsx"
+        "file": "dist/examples/document-page.tsx"
       },
       {
         "slug": "focus-page",
         "template": "FocusPage",
         "frame": "PlainFrame",
         "title": "로그인",
-        "file": "dist/golden/focus-page.tsx"
+        "file": "dist/examples/focus-page.tsx"
       }
     ],
     "frames": [
@@ -145,19 +145,19 @@
         "slug": "site-frame",
         "template": "SiteFrame",
         "title": "웹 레이아웃",
-        "file": "dist/golden/site-frame.tsx"
+        "file": "dist/examples/site-frame.tsx"
       },
       {
         "slug": "admin-frame",
         "template": "AdminFrame",
         "title": "어드민 레이아웃",
-        "file": "dist/golden/admin-frame.tsx"
+        "file": "dist/examples/admin-frame.tsx"
       },
       {
         "slug": "plain-frame",
         "template": "PlainFrame",
         "title": "셸 없는 레이아웃",
-        "file": "dist/golden/plain-frame.tsx"
+        "file": "dist/examples/plain-frame.tsx"
       }
     ]
   },

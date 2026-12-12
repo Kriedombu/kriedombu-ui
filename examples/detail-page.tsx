@@ -38,7 +38,7 @@ export default function OrderDetailPage() {
         badge: { tone: "warning", label: "승인 대기" },
       }}
       secondaryActions={[{ print: true }]}
-      primaryAction={{ label: "출고 등록", href: "/golden/document-page" }}
+      primaryAction={{ label: "출고 등록", href: "/examples/document-page" }}
       notice={
         <Alert
           tone="warning"

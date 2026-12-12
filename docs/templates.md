@@ -31,24 +31,24 @@
 | `DocumentPage` | 문서 한 장을 앞뒤로 넘기며 봅니다(검토, 미리 보기 — 위 행에 뒤로, 제목, 앞뒤 이동). | 액션이 많은 객체(`DetailPage`) |
 | `FocusPage` | 셸 밖에서 한 가지 일만 합니다(로그인 — 가운데, 둘로 나눔). | 셸 안의 입력(`FormPage`) |
 
-## Golden pages and sample screens
+## Example pages and sample screens
 
 예제 페이지는 템플릿마다 하나씩 둔 정답 예입니다. 패키지 파일을 복사해 시작합니다.
 
 | 템플릿 | 예제 페이지(데모 앱) | 패키지 파일 | 샘플 화면(데모 앱) |
 | --- | --- | --- | --- |
-| `SiteFrame` | `/golden/list-page` | `kriedombu-ui/dist/golden/site-frame.tsx` | `/screens/products`, `/screens/checkout` |
-| `AdminFrame` | `/golden/detail-page` | `kriedombu-ui/dist/golden/admin-frame.tsx` | `/screens/admin`, `/screens/admin/orders` |
-| `PlainFrame` | `/golden/focus-page` | `kriedombu-ui/dist/golden/plain-frame.tsx` | `/screens/login`, `/screens/notice?kind=404` |
-| `ListPage` | `/golden/list-page` | `kriedombu-ui/dist/golden/list-page.tsx` | `/screens/products`, `/screens/admin/orders` |
-| `DetailPage` | `/golden/detail-page` | `kriedombu-ui/dist/golden/detail-page.tsx` | `/screens/products/p0001`, `/screens/admin/orders/OR-3006` |
-| `FormPage` | `/golden/form-page` | `kriedombu-ui/dist/golden/form-page.tsx` | `/screens/checkout`, `/screens/admin/products/new` |
-| `OverviewPage` | `/golden/overview-page` | `kriedombu-ui/dist/golden/overview-page.tsx` | `/screens/admin`, `/screens/admin/settings`, `/screens/admin/reports` |
-| `ListDetailPage` | `/golden/list-detail-page` | `kriedombu-ui/dist/golden/list-detail-page.tsx` | `/screens/admin/applications` |
-| `DocumentPage` | `/golden/document-page` | `kriedombu-ui/dist/golden/document-page.tsx` | `/screens/admin/review/1` |
-| `FocusPage` | `/golden/focus-page` | `kriedombu-ui/dist/golden/focus-page.tsx` | `/screens/login` |
+| `SiteFrame` | `/examples/list-page` | `kriedombu-ui/dist/examples/site-frame.tsx` | `/screens/products`, `/screens/checkout` |
+| `AdminFrame` | `/examples/detail-page` | `kriedombu-ui/dist/examples/admin-frame.tsx` | `/screens/admin`, `/screens/admin/orders` |
+| `PlainFrame` | `/examples/focus-page` | `kriedombu-ui/dist/examples/plain-frame.tsx` | `/screens/login`, `/screens/notice?kind=404` |
+| `ListPage` | `/examples/list-page` | `kriedombu-ui/dist/examples/list-page.tsx` | `/screens/products`, `/screens/admin/orders` |
+| `DetailPage` | `/examples/detail-page` | `kriedombu-ui/dist/examples/detail-page.tsx` | `/screens/products/p0001`, `/screens/admin/orders/OR-3006` |
+| `FormPage` | `/examples/form-page` | `kriedombu-ui/dist/examples/form-page.tsx` | `/screens/checkout`, `/screens/admin/products/new` |
+| `OverviewPage` | `/examples/overview-page` | `kriedombu-ui/dist/examples/overview-page.tsx` | `/screens/admin`, `/screens/admin/settings`, `/screens/admin/reports` |
+| `ListDetailPage` | `/examples/list-detail-page` | `kriedombu-ui/dist/examples/list-detail-page.tsx` | `/screens/admin/applications` |
+| `DocumentPage` | `/examples/document-page` | `kriedombu-ui/dist/examples/document-page.tsx` | `/screens/admin/review/1` |
+| `FocusPage` | `/examples/focus-page` | `kriedombu-ui/dist/examples/focus-page.tsx` | `/screens/login` |
 
-셸 템플릿은 패키지 파일이 따로 있고, 데모 앱에서는 그 셸을 쓰는 첫 페이지 템플릿의 예제 페이지에서 함께 보입니다(예: `SiteFrame` → `/golden/list-page`).
+셸 템플릿은 패키지 파일이 따로 있고, 데모 앱에서는 그 셸을 쓰는 첫 페이지 템플릿의 예제 페이지에서 함께 보입니다(예: `SiteFrame` → `/examples/list-page`).
 
 템플릿 밖의 예제 파일도 있습니다. 앱 루트의 오류 화면 셋(`not-found.tsx`, `error.tsx`, `global-error.tsx`)과, 패널 하나만 실패할 때 쓰는 패널 에러 바운더리(`panel-boundary.tsx` — `overview-page.tsx`와 같은 폴더)입니다. 사용법은 [오류 화면](./getting-started.md#6-error-screens)에 있습니다.
 

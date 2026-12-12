@@ -1,4 +1,4 @@
-// 예제 페이지 테스트(D10 ⑤) — golden/<slug>.tsx를 그 셸 템플릿 안에 그린 /golden/<slug>. 테스트 몸은 여기, 이름은 golden-<slug>.mjs에 글자 그대로
+// 예제 페이지 테스트(D10 ⑤) — examples/<slug>.tsx를 그 셸 템플릿 안에 그린 /examples/<slug>. 테스트 몸은 여기, 이름은 example-<slug>.mjs에 글자 그대로
 // (점검 표 check:checklist가 테스트 파일에서 이름으로 행을 찾는다)
 //  frameCheck  템플릿 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사(kriedombu-ui/testing checkRender) 위반 0 — 앱이 같은 파일을 옮겨 쓴 모습에서 오탐 · 컴포지션 위반이 없다
 //  widthCheck  너비 넷(320 · 360 · 768 · 1280) 넘침 0
@@ -42,7 +42,7 @@ export const jsOffCheck =
     try {
       const page = await off.newPage()
       // 하이드레이션 전: 자바스크립트 끔 — 하이드레이션되지 않는 페이지의 서버 그림만 읽는다
-      await page.goto(`${t.base}/golden/${slug}`, { waitUntil: "load" })
+      await page.goto(`${t.base}/examples/${slug}`, { waitUntil: "load" })
       t.eq(
         await page.locator(`[data-slot="${slug}"]`).count(),
         1,
@@ -65,7 +65,7 @@ export const postCheck =
     try {
       const page = await off.newPage()
       // 하이드레이션 전: 자바스크립트 끔 — 하이드레이션되지 않는 페이지의 브라우저 기본 제출을 검사한다
-      await page.goto(`${t.base}/golden/${slug}`, { waitUntil: "load" })
+      await page.goto(`${t.base}/examples/${slug}`, { waitUntil: "load" })
       // 보내는 폼 하나(셸의 검색 폼 등 GET 폼은 뺌 — 예제 폼은 method="post"를 적는다)
       const form = page.locator('form[method="post"]')
       t.eq(await form.count(), 1, "보내는 폼 하나")

@@ -15,7 +15,7 @@ import {
   type StatusTone,
 } from "kriedombu-ui"
 
-const PATH = "/golden/list-detail-page"
+const PATH = "/examples/list-detail-page"
 
 type Application = {
   id: string

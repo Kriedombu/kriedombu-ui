@@ -82,7 +82,7 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 | 용어 | 업계 용어 | 뜻 |
 | --- | --- | --- |
 | 템플릿 | template | 영역 이름이 닫힌 페이지 레이아웃. 앱 전체를 감싸는 셸 템플릿과 화면 하나를 맡는 페이지 템플릿이 있습니다 |
-| 예제 페이지 | golden page | 템플릿마다 하나씩 둔 정답 예 페이지. 패키지 `dist/golden/`과 데모 앱 `/golden/<템플릿>`에 있습니다 |
+| 예제 페이지 | example page | 템플릿마다 하나씩 둔 정답 예 페이지. 패키지 `dist/examples/`와 데모 앱 `/examples/<템플릿>`에 있습니다 |
 | 패널 | panel | 테두리와 바탕이 있는 서피스 하나(`Panel`) |
 | 서피스 안 서피스 | nested surface | 패널 안에 또 패널(카드 안 카드). 렌더 검사가 잡습니다 |
 | 셀, 슬롯 | cell, slot | 그리드나 나눔의 한 위치 |

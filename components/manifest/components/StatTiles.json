@@ -77,7 +77,7 @@
     {
       "id": "stat-tiles--2",
       "name": "예제 페이지 overview-page",
-      "snippet": "import { StatTiles } from \"kriedombu-ui\"\n\n<StatTiles\n  label=\"오늘 할 일\"\n  tiles={[\n    {\n      id: \"wait\",\n      label: \"승인 대기\",\n      value: 5,\n      tone: \"warning\",\n      href: \"/golden/detail-page\",\n    },\n    { id: \"ship\", label: \"출고 준비\", value: 12, tone: \"info\" },\n    { id: \"done\", label: \"출고 완료\", value: 31, tone: \"success\" },\n  ]}\n/>"
+      "snippet": "import { StatTiles } from \"kriedombu-ui\"\n\n<StatTiles\n  label=\"오늘 할 일\"\n  tiles={[\n    {\n      id: \"wait\",\n      label: \"승인 대기\",\n      value: 5,\n      tone: \"warning\",\n      href: \"/examples/detail-page\",\n    },\n    { id: \"ship\", label: \"출고 준비\", value: 12, tone: \"info\" },\n    { id: \"done\", label: \"출고 완료\", value: 31, tone: \"success\" },\n  ]}\n/>"
     },
     {
       "id": "stat-tiles--3",

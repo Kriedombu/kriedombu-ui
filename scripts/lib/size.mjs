@@ -1,4 +1,4 @@
-// 앱이 처음 열 때 받는 JS · CSS 크기(결정 198 · D18 성능 예산) — check:golden-app ⑥이 독립 실행 앱(패키지 설치 · 일반 빌드)에서 측정한다
+// 앱이 처음 열 때 받는 JS · CSS 크기(결정 198 · D18 성능 예산) — check:examples-app ⑥이 독립 실행 앱(패키지 설치 · 일반 빌드)에서 측정한다
 //  - 측정값 = 브라우저 Resource Timing의 encodedBodySize(next start가 gzip으로 보낸 바이트) 합 · 같은 주소는 한 번 · KB = 1024바이트
 //  - 기다림 = load 사건까지 — Next가 HTML에 적은 스크립트(async)는 load 전에 받는다. 하이드레이션 후 늦게 import하는 조각(dynamic import)은 첫 로드가 아니다
 //  - 한도 = docs/명세/번들-크기-예산.json(측정값 + 10% · 10KB 단위 올림 — 늘리려면 사용자 판정)
@@ -68,16 +68,16 @@ export function judgeSize(repo, rows) {
   for (const r of rows)
     if (r.status !== 200) fails.push(`크기 재기 — ${r.route} 응답 ${r.status}`)
   const empty = rows.find((r) => r.route === EMPTY_ROUTE)
-  const golden = rows.filter((r) => r.route !== EMPTY_ROUTE)
-  const heaviest = golden.reduce((a, r) => (r.js > a.js ? r : a), golden[0])
+  const examples = rows.filter((r) => r.route !== EMPTY_ROUTE)
+  const heaviest = examples.reduce((a, r) => (r.js > a.js ? r : a), examples[0])
   const values = {
     emptyPageJs: empty?.js ?? NaN,
-    goldenPageJsMax: heaviest?.js ?? NaN,
+    examplePageJsMax: heaviest?.js ?? NaN,
     css: Math.max(...rows.map((r) => r.css)),
   }
   const names = {
     emptyPageJs: `빈 페이지 JS(${EMPTY_ROUTE} — 패키지 바닥)`,
-    goldenPageJsMax: `가장 무거운 예제 페이지 JS(${heaviest?.route})`,
+    examplePageJsMax: `가장 무거운 예제 페이지 JS(${heaviest?.route})`,
     css: "CSS",
   }
   for (const k of Object.keys(values)) {

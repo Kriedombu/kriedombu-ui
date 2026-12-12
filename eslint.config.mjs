@@ -166,7 +166,7 @@ const eslintConfig = defineConfig([
   // 낭독 경계(결정 174 A) — 공백만 있는 글 마디를 {식} 옆에 두지 않는다(서버 그림의 주석 사이에 끼어 NVDA가 버림 · 「1Button」).
   // 컴포넌트와 데모 앱 모두(데모 h1도 같은 패턴이었음). 붙은 칸 경계는 check:a11y 낭독 경계(tests/sr-gaps.mjs)가 브라우저에서 검사한다
   {
-    files: ["components/**/*.tsx", "app/**/*.tsx", "golden/**/*.tsx"],
+    files: ["components/**/*.tsx", "app/**/*.tsx", "examples/**/*.tsx"],
     plugins: { "kui-local": kuiLocalPlugin },
     // 빈줄(결정 183 N2) — 시각적으로 숨긴 텍스트가 블록을 품거나 SrGap이 블록 사이에 있으면 NVDA가 「빈줄」로 읽는다(브라우저 그물: check:a11y 빈줄 · tests/sr-blanks.mjs)
     rules: { "kui-local/sr-gap": "error", "kui-local/sr-blank": "error" },
@@ -236,20 +236,20 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  // 컴포지션 린트(kriedombu-ui/eslint — D10 ②)를 데모 화면(app/(sample) — 앱이 쓰는 패턴)과 예제 페이지(golden · app/golden — D10 ⑤, 억제 없이 0)에 건다.
+  // 컴포지션 린트(kriedombu-ui/eslint — D10 ②)를 데모 화면(app/(sample) — 앱이 쓰는 패턴)과 예제 페이지(examples · app/examples — D10 ⑤, 억제 없이 0)에 건다.
   // 컴포넌트 페이지 · 한 페이지 설명(app/(kui))은 컴포넌트를 보여 주는 문서라 걸지 않는다
   ...kuiLint.map((c) => ({
     ...c,
     files: [
       "app/(sample)/**/*.{ts,tsx}",
-      "golden/**/*.{ts,tsx}",
-      "app/golden/**/*.{ts,tsx}",
+      "examples/**/*.{ts,tsx}",
+      "app/examples/**/*.{ts,tsx}",
     ],
   })),
   // 예제 global-error는 앱에서 app/global-error.tsx 위치에 놓인다(결정 198 ④ E2). no-head-element는 파일이 app/ 아래인지로
-  // 판단해 golden/에서만 거짓 경고를 낸다 — 앱 위치에서는 나지 않음(check:golden-app이 그 위치에서 앱 린트 형식으로 빌드)
+  // 판단해 examples/에서만 거짓 경고를 낸다 — 앱 위치에서는 나지 않음(check:examples-app이 그 위치에서 앱 린트 형식으로 빌드)
   {
-    files: ["golden/global-error.tsx"],
+    files: ["examples/global-error.tsx"],
     rules: { "@next/next/no-head-element": "off" },
   },
   // ESLint 형에는 JSX 노드가 없어 규칙 몸은 노드를 any로 읽는다(억제 주석 대신 이 파일만)

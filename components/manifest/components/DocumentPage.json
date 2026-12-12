@@ -61,9 +61,9 @@
   },
   "surface": false,
   "template": "page",
-  "golden": {
-    "page": "dist/golden/document-page.tsx",
-    "frame": "dist/golden/admin-frame.tsx"
+  "examples": {
+    "page": "dist/examples/document-page.tsx",
+    "frame": "dist/examples/admin-frame.tsx"
   },
   "stories": [
     {
@@ -74,7 +74,7 @@
     {
       "id": "document-page--2",
       "name": "예제 페이지 document-page",
-      "snippet": "import { DocumentPage, Prose, SplitPane, Stack } from \"kriedombu-ui\"\n\n<DocumentPage\n  bar={{\n    back: { href: \"/golden/overview-page\", label: \"대시보드\" },\n    title: \"거래 기본 계약서 — 나란상사\",\n    pager: { total: 3, value: 1, prevHref: null, nextHref: `${PATH}?n=2` },\n  }}\n>\n  <SplitPane label=\"문서와 검토 칸 사이\">\n    <Prose>\n      <>{/* … */}</>\n    </Prose>\n    <Stack gap=\"card\">\n      <>{/* … */}</>\n    </Stack>\n  </SplitPane>\n</DocumentPage>"
+      "snippet": "import { DocumentPage, Prose, SplitPane, Stack } from \"kriedombu-ui\"\n\n<DocumentPage\n  bar={{\n    back: { href: \"/examples/overview-page\", label: \"대시보드\" },\n    title: \"거래 기본 계약서 — 나란상사\",\n    pager: { total: 3, value: 1, prevHref: null, nextHref: `${PATH}?n=2` },\n  }}\n>\n  <SplitPane label=\"문서와 검토 칸 사이\">\n    <Prose>\n      <>{/* … */}</>\n    </Prose>\n    <Stack gap=\"card\">\n      <>{/* … */}</>\n    </Stack>\n  </SplitPane>\n</DocumentPage>"
     },
     {
       "id": "document-page--3",

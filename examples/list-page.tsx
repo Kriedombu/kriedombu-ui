@@ -15,7 +15,7 @@ import {
   type FilterPanelGroup,
 } from "kriedombu-ui"
 
-const PATH = "/golden/list-page"
+const PATH = "/examples/list-page"
 
 const PRODUCTS = [
   { id: "p01", name: "택배 박스 3호", price: "1,200원", note: "10개 묶음" },

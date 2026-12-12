@@ -4,7 +4,7 @@
 
 - 컴포넌트 목차 · 그룹(@surface · @frame · @page · @templates) · 예제 페이지 목록: `node_modules/kriedombu-ui/dist/manifest/index.json`
 - 컴포넌트 하나(언제 · 속성 · 컴파일한 코드 예 셋 · layer · allowedIn · mustNotContain · replaces): `node_modules/kriedombu-ui/dist/manifest/components/<이름>.json`
-- 템플릿마다 예제 페이지(셸 템플릿은 앱 레이아웃 · 페이지 템플릿은 한 화면): `node_modules/kriedombu-ui/dist/golden/<slug>.tsx`
+- 템플릿마다 예제 페이지(셸 템플릿은 앱 레이아웃 · 페이지 템플릿은 한 화면): `node_modules/kriedombu-ui/dist/examples/<slug>.tsx`
 - 설치 · 루트 레이아웃: `node_modules/kriedombu-ui/docs/getting-started.md`
 - 템플릿 선택(셸 템플릿 · 페이지 템플릿 · 예제 페이지): `node_modules/kriedombu-ui/docs/templates.md`
 - 간격 · 카드 그리드 · 열 나눔: `node_modules/kriedombu-ui/docs/composition.md`

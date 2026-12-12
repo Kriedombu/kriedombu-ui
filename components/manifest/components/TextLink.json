@@ -114,12 +114,12 @@
     {
       "id": "text-link--2",
       "name": "예제 페이지 focus-page",
-      "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/golden/list-page\">처음 화면으로</TextLink>"
+      "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/examples/list-page\">처음 화면으로</TextLink>"
     },
     {
       "id": "text-link--3",
       "name": "예제 페이지 overview-page",
-      "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/golden/list-detail-page\">신청서 검토</TextLink>"
+      "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/examples/list-detail-page\">신청서 검토</TextLink>"
     }
   ]
 }

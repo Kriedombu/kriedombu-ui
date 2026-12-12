@@ -39,7 +39,7 @@
 | A. 데모 `save-form`(규칙 4.4대로) | `app/(kui)/parts/_demos/save-form.tsx:121-133` | **아무 일도 없습니다.** 보이는 버튼은 SSR에서 `type="button"`(`:126`)이라 눌러도 제출되지 않습니다. 숨은 꺼진 제출 버튼(`:122`)이 기본 버튼(default button — 「the first submit button in tree order」)라 Enter 암묵 제출도 막힙니다(WHATWG: 「whose default button has activation behavior and is not disabled, must cause … click」). 표시는 `aria-disabled="true"`(`:127`)뿐이고 모양은 그대로입니다(`:51-55` · `:124` `--disabled-opacity: 1`). 스크린 리더는 「사용할 수 없음」을 읽고, 눈으로는 바뀐 것이 없습니다(추정 — 읽는 말은 이번에 측정하지 않음). 하이드레이션되면 풀립니다. **JS 없음이면 폼이 영영 죽고 알림도 없습니다** | `tests/parts/save-form.mjs:39`(UC-105-01) |
 | B. `FormFrame` 사용법 코드 예 그대로 | `app/(kui)/parts/_usage/input.ts:57` — `<FormFrame aria-label="배송 정보" onSubmit={save} actions={<Button type="submit">저장</Button>}>` | **브라우저 기본 제출이 나갑니다.** `action`도 `method`도 없으니 **GET으로 지금 주소에** 필드 값을 쿼리로 붙여 새로 엽니다. `onSubmit`(→ `useSave`)는 돌지 않고, 검사(`noValidate`)도 없습니다. 새 페이지는 빈 폼이라 친 값은 사라집니다(그 페이지가 쿼리를 읽지 않으면). 규칙 4.4의 「앱이 막습니다」를 코드 예가 보여 주지 않는 누락 기능입니다 | `FormFrame.tsx:42-52` · HTML 기본 GET(코드로 확인 · 브라우저로 측정하지 않음) |
 | B′. 보일러플레이트 어드민의 비밀번호 폼(같은 패턴) | `../fullstack-boilerplate-admin-web/app/(admin)/me/_components/me-view.tsx:141-156`(이름 `current` `:172` · `next` `:179` · `confirm` `:187`) | B와 같이 GET으로 나가면 **비밀번호 셋이 주소에 포함됩니다**(추정 — 코드 읽기 · 측정하지 않음). OWASP: 「sensitive data is passed to parameters in the URL」 → Referer · 웹 로그 · 브라우저 기록 · 캐시에 남고 「Regardless of using encryption」 | 읽기만 하는 레포 — 고치지 않음 |
-| C. 예제 페이지 | `golden/form-page.tsx:21` `<form action={PATH}>` · `golden/focus-page.tsx:31` `<form action="/golden/overview-page">` + 제출 버튼 `:41` | 문자열 action이라 JS 없이도 GET으로 옮겨 갑니다(데모가 실제로 저장하지는 않음). 로그인 데모는 `pw`(`:36`)가 GET 주소에 실립니다. 앱이 이 파일을 옮겨 쓰면 그대로 따라갑니다(추정) | — |
+| C. 예제 페이지 | `examples/form-page.tsx:21` `<form action={PATH}>` · `examples/focus-page.tsx:31` `<form action="/examples/overview-page">` + 제출 버튼 `:41` | 문자열 action이라 JS 없이도 GET으로 옮겨 갑니다(데모가 실제로 저장하지는 않음). 로그인 데모는 `pw`(`:36`)가 GET 주소에 실립니다. 앱이 이 파일을 옮겨 쓰면 그대로 따라갑니다(추정) | — |
 | D. 패키지가 폼을 그리는 컴포넌트 | `card/EditableSection.tsx:198-221`(편집 중일 때만 폼) · `overlay/FormDialog.tsx:150-188`(다이얼로그가 열려야 폼) | 폼이 JS 클릭 뒤에만 생기므로 하이드레이션 전 제출이 없습니다 | — |
 | E. 검색 필드 | `input/SearchField.tsx:38-40` 「자바스크립트 없이 GET으로 갈 때」 · `:136-147` | **이미 점진적 향상**: `action`을 주면 하이드레이션 전에는 GET으로 가고, 하이드레이션 후 `onSearch`가 있으면 `preventDefault`로 가로챕니다. 이 레포 안의 선례입니다 | — |
 | 참고. 실제 웹 앱 | `../ddd/b2b-order/ddd-b2b-order-web/components/account/*.tsx`(제 `useReady` 정의 · `isDisabled={!ready}`) | 하이드레이션 전 버튼을 **흐린 비활성**으로 막습니다 — 패키지 데모의 「모양 그대로」와 다른 패턴 | 읽기만 하는 레포 |
@@ -138,7 +138,7 @@ https://community.owasp.org/vulnerabilities/Information_exposure_through_query_s
 
 같이 볼 것(이번 판정과 따로 · 고치지 않음)
 - `app/(kui)/parts/_usage/input.ts:57` `FormFrame` 코드 예는 막기도 action도 없어 B 패턴을 가르칩니다
-- `golden/focus-page.tsx:31-41` 로그인 데모가 GET으로 `pw`를 주소에 포함합니다 — 앱이 옮겨 쓰면 OWASP 2.9에 걸림(추정)
+- `examples/focus-page.tsx:31-41` 로그인 데모가 GET으로 `pw`를 주소에 포함합니다 — 앱이 옮겨 쓰면 OWASP 2.9에 걸림(추정)
 - `../fullstack-boilerplate-admin-web/app/(admin)/me/_components/me-view.tsx:141-187` 비밀번호 폼이 B′ 패턴(읽기만 하는 레포 — 보일러플레이트 역반영이 맡을 일)
 
 사람이 판정할 것
