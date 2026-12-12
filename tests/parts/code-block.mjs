@@ -43,7 +43,7 @@ const until = async (t, id, want) => {
 export default {
   slug: "code-block",
   tests: {
-    "자리 — 언어 글은 왼쪽 위 · 복사 버튼은 오른쪽 위 · 코드는 그 아래 · 글 그대로":
+    "위치 — 언어 글은 왼쪽 위 · 복사 버튼은 오른쪽 위 · 코드는 그 아래 · 글 그대로":
       async (t) => {
         await t.open()
         const m = await t.page.evaluate(() => {
@@ -112,7 +112,7 @@ export default {
             .locator('[data-testid="tsx"] [role="status"]')
             .textContent(),
           "복사했습니다",
-          "읽는 자리"
+          "라이브 리전"
         )
         await until(t, "tsx", "복사")
       },
@@ -211,7 +211,7 @@ export default {
         for (const id of ["tsx", "bash", "named"])
           t.ok((await name(id)).includes(await shown(t, id)), `${id} 보이는 글`)
       },
-    "누르는 자리 — 24 이상 · 1의 sm 높이(밀도 셋)": async (t) => {
+    "터치 영역 — 24 이상 · 1의 sm 높이(밀도 셋)": async (t) => {
       for (const d of ["compact", "regular", "roomy"]) {
         await t.open({ density: d })
         const r = await t.rect(btn("tsx"))
@@ -219,7 +219,7 @@ export default {
         t.near(r.h, SZ[d]["c-h-sm"], 0.5, `${d} 높이 = c-h-sm 토큰`)
       }
     },
-    "긴 줄 — 너비 360 · 320에서 블록 · 코드 넘침 0 · 판 안에서 끊음":
+    "긴 줄 — 너비 360 · 320에서 블록 · 코드 넘침 0 · 패널 안에서 끊음":
       Object.assign(
         async (t) => {
           for (const w of [360, 320]) {
@@ -241,7 +241,7 @@ export default {
         },
         { context: { viewport: { width: 360, height: 800 } } }
       ),
-    "강제 색상 — 판 테두리가 보임": Object.assign(
+    "강제 색상 — 패널 테두리가 보임": Object.assign(
       async (t) => {
         if (t.engine !== "chromium") return
         await t.open()

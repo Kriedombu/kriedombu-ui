@@ -16,7 +16,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "isIndeterminate",
         of: "Checkbox",
-        note: "일부만 선택(「모두 선택」 칸)",
+        note: "일부만 선택(「모두 선택」 체크박스)",
       },
       {
         name: "errorMessage",
@@ -163,7 +163,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "scale",
         of: "SegmentedControl",
-        note: "score면 1-10 점수 칸(좁으면 두 줄)",
+        note: "score면 1-10 점수 세그먼트(좁으면 두 줄)",
       },
     ],
     code: `import { SegmentedControl } from "kriedombu-ui"
@@ -199,7 +199,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "placement",
         of: "FilterDrawer",
-        note: "right(기본) · left · bottom(bottom sheet) · auto(화면 768 아래 bottom sheet · 위 오른쪽 — 한 벌로). 왼쪽 필터 영역 옆이면 FilterToggle 안에 둠",
+        note: "right(기본) · left · bottom(bottom sheet) · auto(화면 768 아래 bottom sheet · 위 오른쪽 — 하나로). 왼쪽 필터 영역 옆이면 FilterToggle 안에 둠",
       },
     ],
     code: `import { FilterBar, FilterPick, SortMenu } from "kriedombu-ui"
@@ -221,7 +221,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "getRemoveHref",
         of: "FilterChips",
-        note: "링크 꼴 — 그 조건만 뺀 주소",
+        note: "링크 스타일 — 그 조건만 뺀 주소",
       },
       { name: "total", of: "FilterChips", note: "결과 수(「24개」)" },
     ],

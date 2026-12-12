@@ -175,28 +175,27 @@ export default {
           "소수까지 합쳐"
         )
       },
-    "UC-15-06 화살표 · 휠로 값이 바뀌지 않음 · 글 칸(spinbutton 아님)": async (
-      t
-    ) => {
-      await t.open()
-      const el = control(t, "stock")
-      await el.click()
-      for (const k of ["ArrowUp", "ArrowDown", "PageUp"])
-        await t.page.keyboard.press(k)
-      await t.page.mouse.wheel(0, 120)
-      await t.wait(80)
-      t.eq(await el.inputValue(), "5,000", "값")
-      t.eq(await el.getAttribute("type"), "text", "글 칸")
-      t.eq(await el.getAttribute("inputmode"), "numeric", "자판")
-      t.eq(
-        await t.page
-          .locator('[data-testid="stock"] [role="spinbutton"]')
-          .count(),
-        0,
-        "spinbutton 없음"
-      )
-    },
-    "UC-15-07 오류가 떠도 「저장」 첫 누름이 나가고 포커스가 이 칸으로 · 맞는 값은 쉼표 없는 수":
+    "UC-15-06 화살표 · 휠로 값이 바뀌지 않음 · 텍스트 필드(spinbutton 아님)":
+      async (t) => {
+        await t.open()
+        const el = control(t, "stock")
+        await el.click()
+        for (const k of ["ArrowUp", "ArrowDown", "PageUp"])
+          await t.page.keyboard.press(k)
+        await t.page.mouse.wheel(0, 120)
+        await t.wait(80)
+        t.eq(await el.inputValue(), "5,000", "값")
+        t.eq(await el.getAttribute("type"), "text", "텍스트 필드")
+        t.eq(await el.getAttribute("inputmode"), "numeric", "자판")
+        t.eq(
+          await t.page
+            .locator('[data-testid="stock"] [role="spinbutton"]')
+            .count(),
+          0,
+          "spinbutton 없음"
+        )
+      },
+    "UC-15-07 오류가 떠도 「저장」 첫 클릭이 나가고 포커스가 이 필드로 · 맞는 값은 쉼표 없는 수":
       async (t) => {
         await t.open()
         const el = control(t, "price")
@@ -249,7 +248,7 @@ export default {
         await t.tick(400)
         t.eq(await liveSaid(t), [INT], "한 번")
       },
-    "UC-15-10 상태와 겹침 — 네 테마 × 세 밀도 · 쉼표 없는 칸": async (t) => {
+    "UC-15-10 상태와 겹침 — 네 테마 × 세 밀도 · 쉼표 없는 필드": async (t) => {
       await checkStates(t, [
         "plain",
         "invalid",
@@ -267,7 +266,7 @@ export default {
       await el.blur()
       t.eq(await el.inputValue(), "1284500", "groupOnBlur=false")
     },
-    "앞자리 0 — 떠나면 지워 「1」로 보임(쉼표 칸 · 쉼표 없는 칸) · 데모 설명(W2 D2 15)":
+    "앞자리 0 — 떠나면 지워 「1」로 보임(쉼표 필드 · 쉼표 없는 필드) · 데모 설명(W2 D2 15)":
       async (t) => {
         await t.open()
         const note = await t.$('[data-demo="basic"]').innerText()
@@ -350,7 +349,7 @@ export default {
           t.eq(await el.inputValue(), "ㅁ", "조합")
           await cdp.send("Input.insertText", { text: "ㅁ" })
         } else await el.fill("ㅁ")
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         t.eq(await el.inputValue(), "ㅁ", "남음")
         t.eq(await err(t, "price"), [INT], "오류")
@@ -383,7 +382,7 @@ export default {
           await t.open({ density: d })
           t.eq((await t.rect('[data-testid="price"] .kui-box')).h, h, d)
           const l = await lefts(t, "price")
-          t.eq(l.note, l.text, `${d} 아래 글은 칸의 안쪽`)
+          t.eq(l.note, l.text, `${d} 아래 글은 필드의 안쪽`)
         }
       },
   },

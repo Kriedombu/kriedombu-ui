@@ -64,7 +64,7 @@ const compose = (loc, text, end = false) =>
 export default {
   slug: "search-field",
   tests: {
-    "UC-19-01 멈춘 뒤 0.3초에 한 번 · 앞에서는 0회 · 결과 글은 polite 자리":
+    "UC-19-01 멈춘 뒤 0.3초에 한 번 · 앞에서는 0회 · 결과 글은 polite 라이브 리전":
       async (t) => {
         // 디바운스 300은 앱의 setTimeout — 쥔 시계로 옮긴다(실제 시간으로 측정하면 부하에서 「0.3초 앞」을 지나 읽거나 0.45초 안에 알림이 오지 않는다)
         await t.openHeld()
@@ -187,7 +187,7 @@ export default {
       await t.wait(450)
       t.eq(await log(t, "leading"), "「감귤」", "한 번")
     },
-    "UC-19-04 삭제 — 24 × 24 · 바로 알림 · 자리 그대로 · 포커스는 칸 · 글이 없으면 안 보임":
+    "UC-19-04 삭제 — 24 × 24 · 바로 알림 · 위치 그대로 · 포커스는 필드 · 글이 없으면 안 보임":
       async (t) => {
         for (const id of ["leading", "inside"]) {
           // 디바운스 300 — 쥔 시계로(알림이 온 뒤에 지우고, 지운 뒤에는 시계를 옮기지 않아 「바로」가 디바운스가 아님을 본다)
@@ -196,7 +196,7 @@ export default {
           t.eq(
             await clear(t, id).evaluate((x) => getComputedStyle(x).visibility),
             "hidden",
-            `${id} 빈 칸`
+            `${id} 빈 필드`
           )
           await input(t, id).fill("감귤")
           await t.tick(450)
@@ -213,26 +213,25 @@ export default {
           await logged(t, id, "「감귤」「」", `${id} 바로`)
           t.eq(await input(t, id).inputValue(), "", `${id} 비움`)
           t.ok(await active(input(t, id)), `${id} 포커스`)
-          t.eq((await input(t, id).boundingBox()).width, w, `${id} 자리`)
+          t.eq((await input(t, id).boundingBox()).width, w, `${id} 위치`)
           await t.tick(400)
           t.eq(await log(t, id), "「감귤」「」", `${id} 더 부르지 않음`)
         }
       },
-    "UC-19-05 Esc — 글이 있으면 비우고 바로, 비었으면 창의 Esc로": async (
-      t
-    ) => {
-      // 디바운스 300 — 쥔 시계로(Esc 뒤에는 시계를 옮기지 않는다 — 「바로」)
-      await t.openHeld()
-      await input(t, "esc").fill("감귤")
-      await t.tick(450)
-      await logged(t, "esc", "「감귤」", "알림")
-      await input(t, "esc").press("Escape")
-      await logged(t, "esc", "「감귤」「」", "비우고 알림")
-      t.eq(await t.$("@esc-count").textContent(), "0", "창은 그대로")
-      await input(t, "esc").press("Escape")
-      await t.wait(40)
-      t.eq(await t.$("@esc-count").textContent(), "1", "창의 Esc")
-    },
+    "UC-19-05 Esc — 글이 있으면 비우고 바로, 비었으면 다이얼로그의 Esc로":
+      async (t) => {
+        // 디바운스 300 — 쥔 시계로(Esc 뒤에는 시계를 옮기지 않는다 — 「바로」)
+        await t.openHeld()
+        await input(t, "esc").fill("감귤")
+        await t.tick(450)
+        await logged(t, "esc", "「감귤」", "알림")
+        await input(t, "esc").press("Escape")
+        await logged(t, "esc", "「감귤」「」", "비우고 알림")
+        t.eq(await t.$("@esc-count").textContent(), "0", "다이얼로그는 그대로")
+        await input(t, "esc").press("Escape")
+        await t.wait(40)
+        t.eq(await t.$("@esc-count").textContent(), "1", "다이얼로그의 Esc")
+      },
     "UC-19-06 앞뒤 빈칸을 뗌 · 빈칸만은 알리지 않음 · 긴 글이 버튼을 덮지 않음":
       async (t) => {
         // 디바운스 300 — 쥔 시계로
@@ -315,7 +314,7 @@ export default {
         await input(t, "kind").press("Enter")
         t.eq(await log(t, "kind"), "「감귤/code」", "같은 값은 한 번")
       },
-    "UC-19-08 칸이 비어도 걸린 검색어가 있으면 종류를 바꿀 때 알림 · 버튼으로만이면 종류만":
+    "UC-19-08 필드가 비어도 걸린 검색어가 있으면 종류를 바꿀 때 알림 · 버튼으로만이면 종류만":
       async (t) => {
         // 비운 글의 0.3초 알림이 먼저 가지 않게 시계를 멈춘다
         await t.page.clock.install({ time: new Date("2026-11-26T00:00:00Z") })
@@ -350,7 +349,7 @@ export default {
           const box = await t.rect('[data-testid="kind"] .kui-box')
           const k = await kind(t, "kind").boundingBox()
           t.ok(k.width >= 88, `${d} 최소 88 (${k.width})`)
-          t.eq([k.x, k.y, k.height], [box.x + 1, box.y + 1, h - 2], `${d} 자리`)
+          t.eq([k.x, k.y, k.height], [box.x + 1, box.y + 1, h - 2], `${d} 위치`)
           const sel = '[data-testid="kind"] .kui-select-trigger'
           t.eq(
             await t.css(sel, "font-size"),
@@ -454,15 +453,15 @@ export default {
           "돋보기 고리는 안쪽"
         )
       },
-    "UC-19-10 구역과 칸의 이름 · 돋보기 「검색」": async (t) => {
+    "UC-19-10 영역과 필드의 이름 · 돋보기 「검색」": async (t) => {
       await t.open()
       for (const name of ["주문 검색", "거래처 검색"]) {
         const s = t.page.getByRole("search", { name, exact: true })
-        t.eq(await s.count(), 1, `${name} 구역`)
+        t.eq(await s.count(), 1, `${name} 영역`)
         t.eq(
           await s.getByRole("searchbox", { name, exact: true }).count(),
           1,
-          `${name} 칸`
+          `${name} 필드`
         )
         t.eq(
           await s.getByRole("button", { name: "검색", exact: true }).count(),
@@ -505,7 +504,7 @@ export default {
       await t.tick(300)
       await logged(t, "early", "「감」", "알림")
     },
-    "UC-19-12 onSearch가 없으면 GET — 앞뒤 빈칸을 뗀 글과 숨은 칸이 실림":
+    "UC-19-12 onSearch가 없으면 GET — 앞뒤 빈칸을 뗀 글과 숨은 필드가 포함됨":
       async (t) => {
         await t.open()
         await input(t, "get").fill("  감귤 ")
@@ -520,7 +519,7 @@ export default {
           "주소"
         )
       },
-    "UC-19-12 GET — 고른 종류가 숨은 칸 field로 실리고 keep의 field는 빠짐":
+    "UC-19-12 GET — 고른 종류가 숨은 필드 field로 포함되고 keep의 field는 빠짐":
       async (t) => {
         await t.open()
         await input(t, "get-kind").fill("감귤")
@@ -547,7 +546,7 @@ export default {
       },
       { context: { javaScriptEnabled: false } }
     ),
-    "UC-19-13 높이 · 왼쪽 돋보기 자리 · 24 · 360 · 320 넘침 0 · 올림": async (
+    "UC-19-13 높이 · 왼쪽 돋보기 위치 · 24 · 360 · 320 넘침 0 · 올림": async (
       t
     ) => {
       for (const [d, h, px] of [
@@ -562,7 +561,7 @@ export default {
           const g = await go(t, id).boundingBox()
           if (id === "leading") {
             t.eq([g.width, g.height], [24, 24], `${d} 돋보기 24`)
-            t.eq(g.x - box.x - 1, px - 4, `${d} 돋보기 자리`)
+            t.eq(g.x - box.x - 1, px - 4, `${d} 돋보기 위치`)
             const i = await input(t, id).evaluate(
               (x) =>
                 x.getBoundingClientRect().left +
@@ -595,11 +594,11 @@ export default {
         "올림 바탕 그대로"
       )
     },
-    "비활성 — 0.5 · 칸 · 삭제 · 돋보기 모두 안 눌림": async (t) => {
+    "비활성 — 0.5 · 필드 · 삭제 · 돋보기 모두 안 눌림": async (t) => {
       await t.open()
       for (const id of ["disabled", "disabled-in"]) {
         t.eq(await t.css(`@${id}`, "opacity"), "0.5", `${id} 흐림`)
-        t.ok(await input(t, id).isDisabled(), `${id} 칸`)
+        t.ok(await input(t, id).isDisabled(), `${id} 필드`)
         t.ok(await go(t, id).isDisabled(), `${id} 돋보기`)
         await clear(t, id).click({ force: true })
         t.eq(await input(t, id).inputValue(), "감귤", `${id} 삭제`)

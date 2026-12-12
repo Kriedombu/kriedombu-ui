@@ -108,7 +108,7 @@ for (const [name, theme] of [
 const t = createTheme({ seed: "#2d76c5" })
 const css = themeToCss(t, { name: "x" })
 if (!/@layer kriedombu\.theme/.test(css) || !/\[data-kui-theme="x"\]/.test(css))
-  fail.push("themeToCss 꼴이 다르다")
+  fail.push("themeToCss 형식이 다르다")
 if (Object.keys(t.light).join() !== Object.keys(t.dark).join())
   fail.push("다크에 빠진 역할이 있다")
 const throws = (f, what) => {
@@ -223,7 +223,7 @@ const want = [
   [R, `${R}[data-theme="dark"]`, `${R} [data-theme="dark"]`],
 ]
 if (JSON.stringify(rooted.map((r) => r.sel)) !== JSON.stringify(want))
-  fail.push(`root 꼴이 다르다 — ${JSON.stringify(rooted.map((r) => r.sel))}`)
+  fail.push(`root 형식이 다르다 — ${JSON.stringify(rooted.map((r) => r.sel))}`)
 else {
   // 스코프 형식(루트 아래 [data-theme])이 라이트 · 다크 모두에 있어야 Scope mode가 앱 테마를 받는다
   for (const [i, m] of [
@@ -231,7 +231,7 @@ else {
     [1, "dark"],
   ])
     if (!rooted[i].sel.includes(`${R} [data-theme="${m}"]`))
-      fail.push(`root ${m}에 구역 꼴이 없다`)
+      fail.push(`root ${m}에 스코프 형식이 없다`)
   if (
     !/--hero: #222f3f;/.test(rooted[0].body) ||
     !/--hero: #1b2433;/.test(rooted[1].body) ||
@@ -250,10 +250,10 @@ if (
   ancestor.some((x) => !x.endsWith(':not([data-theme="light"])'))
 )
   fail.push(
-    `이름 테마의 조상 다크 꼴이 라이트 구역을 거르지 않는다 — ${ancestor.join(" · ") || "없음"}`
+    `이름 테마의 조상 다크 형식이 라이트 스코프를 거르지 않는다 — ${ancestor.join(" · ") || "없음"}`
   )
 if (!darkNamed.includes(`[data-theme="dark"]${S}`))
-  fail.push("이름 테마 다크에 겹 꼴이 없다")
+  fail.push("이름 테마 다크에 겹 형식이 없다")
 throws(() => themeToCss(darrenWeb, { name: "x", root: ":root" }), "name과 root")
 for (const bad of [
   "body",
@@ -263,7 +263,7 @@ for (const bad of [
   ".app",
   ":root{",
 ])
-  throws(() => themeToCss(darrenWeb, { root: bad }), `root 꼴 ${bad}`)
+  throws(() => themeToCss(darrenWeb, { root: bad }), `root 형식 ${bad}`)
 for (const ok of [":root", "html.sale", ':root[data-preset="sale"]'])
   try {
     themeToCss(darrenWeb, { root: ok })
@@ -282,7 +282,7 @@ throws(
 // ⑦ 89 시드 색 자리 표시자
 if (PLACEHOLDER_SCALES.length !== TONE_COUNT)
   fail.push(
-    `자리표시 색 ${PLACEHOLDER_SCALES.length}쌍(placeholder.ts) ≠ 해시의 색 수 ${TONE_COUNT}(tone.ts)`
+    `자리 표시자 색 ${PLACEHOLDER_SCALES.length}쌍(placeholder.ts) ≠ 해시의 색 수 ${TONE_COUNT}(tone.ts)`
   )
 let placeholderPairs = 0
 for (const m of ["light", "dark"]) {
@@ -295,7 +295,7 @@ for (const m of ["light", "dark"]) {
   for (const [name, roles] of themes)
     for (const [k, v] of Object.entries(want))
       if (roles[k] !== v)
-        fail.push(`자리표시 역할 — ${name} ${m} ${k}: ${roles[k]} ≠ ${v}`)
+        fail.push(`자리 표시자 역할 — ${name} ${m} ${k}: ${roles[k]} ≠ ${v}`)
   for (let n = 1; n <= TONE_COUNT; n++) {
     const r = contrast(
       want[`placeholder-${n}-foreground`],
@@ -304,7 +304,7 @@ for (const m of ["light", "dark"]) {
     placeholderPairs++
     if (r < 4.5)
       fail.push(
-        `자리표시 ${n}(${PLACEHOLDER_SCALES[n - 1]}) ${m} 글 대비 ${r.toFixed(2)} < 4.5`
+        `자리 표시자 ${n}(${PLACEHOLDER_SCALES[n - 1]}) ${m} 글 대비 ${r.toFixed(2)} < 4.5`
       )
   }
 }
@@ -316,7 +316,7 @@ const checkDigit = (body) => {
 const spread = []
 for (const [name, seed] of [
   [
-    "13자리 체크 숫자 꼴",
+    "13자리 체크 숫자 형식",
     (i) => checkDigit(`9791199999${String(i).padStart(2, "0")}`),
   ],
   ["「항목 n」", (i) => `항목 ${i}`],
@@ -328,7 +328,7 @@ for (const [name, seed] of [
   spread.push(counts.join("·"))
   if (counts.some((c) => c === 0) || Math.max(...counts) > cap)
     fail.push(
-      `자리표시 색 — ${name} 시드 ${TONE_SEEDS}개(예: ${seed(1)})가 고르지 않다: 색 1-${TONE_COUNT} = ${counts.join(" · ")}(모든 색 · 한 색 ${cap}개 이하여야)`
+      `자리 표시자 색 — ${name} 시드 ${TONE_SEEDS}개(예: ${seed(1)})가 고르지 않다: 색 1-${TONE_COUNT} = ${counts.join(" · ")}(모든 색 · 한 색 ${cap}개 이하여야)`
     )
 }
 
@@ -339,5 +339,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `테마 검사 통과 — 시드 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 프리셋 테마 4 · 반전 서피스 ${inverseThemes}벌 × 2 · themeToCss 선택자(기본 · root · 이름 가까움) · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
+  `테마 검사 통과 — 시드 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 세트(${off.join(" · ")}) · 프리셋 테마 4 · 반전 서피스 ${inverseThemes}세트 × 2 · themeToCss 선택자(기본 · root · 이름 가까움) · 자리 표시자 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
 )

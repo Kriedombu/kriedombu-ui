@@ -88,7 +88,7 @@ export const postCheck =
           `필수 확인란 ${i + 1} 켬`
         )
       }
-      t.ok(typed.length > 0, "친 칸")
+      t.ok(typed.length > 0, "친 필드")
       const sent = page.waitForRequest(
         (r) => r.isNavigationRequest() && r.frame() === page.mainFrame(),
         { timeout: WAIT_MS }

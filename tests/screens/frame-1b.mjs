@@ -19,7 +19,7 @@ export default {
   path: "/screens/admin/review/1",
   tests: {
     ...stateTests(),
-    "W2 판정 5-1 점수 칸 — 점수 1/4 · 한 줄 평은 여러 줄 칸 1/1(부모 대비 · 400 아래 1/1 · 20 0-1)":
+    "W2 판정 5-1 점수 필드 — 점수 1/4 · 한 줄 평은 여러 줄 필드 1/1(부모 대비 · 400 아래 1/1 · 20 0-1)":
       async (t) => {
         await begin(t)
         for (const w of [1280, 1024, 360]) {
@@ -30,7 +30,7 @@ export default {
             ["한 줄 평", "full", "TEXTAREA"],
           ]) {
             const f = await fieldWidth(t, '[data-testid="score"]', label)
-            t.eq(f?.tag, tag, `${w} ${label} 칸`)
+            t.eq(f?.tag, tag, `${w} ${label} 필드`)
             checkWidth(t, f, want, `${w} ${label}`)
           }
         }
@@ -144,7 +144,7 @@ export default {
           )
         t.eq(a, [true, true, true, true, true], "속성")
       },
-    "UC-1B-05 끌기 대신 버튼 셋 — 같은 결과 · 잡는 자리 24": async (t) => {
+    "UC-1B-05 끌기 대신 버튼 셋 — 같은 결과 · 터치 영역 24": async (t) => {
       await begin(t)
       await t.open()
       const tools = t.page.locator(
@@ -167,7 +167,7 @@ export default {
       })
       t.ok(hit, "막대 옆 10px도 막대(24)")
     },
-    "UC-1B-06 · 11 두 칸을 각각 스크롤 — 문서 전체는 움직이지 않음 · 글 쓰는 줄은 늘 보임(많음)":
+    "UC-1B-06 · 11 두 패널을 각각 스크롤 — 문서 전체는 움직이지 않음 · 글 쓰는 줄은 늘 보임(많음)":
       async (t) => {
         await begin(t)
         await t.open({ state: "many" })
@@ -238,7 +238,7 @@ export default {
         "글 그대로"
       )
     },
-    "2A 점수 — 점수 범위 오류(첫 오류 칸 포커스)": async (t) => {
+    "2A 점수 — 점수 범위 오류(첫 오류 필드 포커스)": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, '[data-testid="score-save"]')

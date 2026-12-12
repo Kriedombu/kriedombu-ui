@@ -55,7 +55,7 @@ const pad = (t, side) =>
 export default {
   slug: "focus-ring",
   tests: {
-    "UC-108-01 Tab — 모두 바깥 2px --focus · 띄움: 버튼 · 고르는 컴포넌트 2 · 입력 -1 · 스크롤 칸 -2":
+    "UC-108-01 Tab — 모두 바깥 2px --focus · 띄움: 버튼 · 고르는 컴포넌트 2 · 입력 -1 · 스크롤 영역 -2":
       async (t) => {
         await start(t)
         const focusColor = await t.token("@button", "focus")
@@ -99,7 +99,7 @@ export default {
         await tabTo(t, "field")
         t.eq((await ring(t)).shadow, "none", "입력 칸 box-shadow 0")
       },
-    "UC-108-04 붙은 헤더 두 높이에서 Tab · Shift+Tab — 헤더 · 아래 막대에 가린 포커스 0":
+    "UC-108-04 붙은 헤더 두 높이에서 Tab · Shift+Tab — 헤더 · 하단 바에 가린 포커스 0":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 600 })
         await start(t)
@@ -119,7 +119,7 @@ export default {
           const hidden = []
           const check = async (key) => {
             await t.page.keyboard.press(key)
-            // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 위치
+            // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 프레임)가 끝난 뒤의 위치
             await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const el = document.activeElement
@@ -143,7 +143,7 @@ export default {
           t.eq(hidden, [], `${thick ? "두꺼운" : "얇은"} 헤더 — 가린 포커스`)
         }
       },
-    "UC-108-05 헤더 안 칸에 포커스 — 화면이 끌려가지 않음 · 표지 켜고 끔 · CSS에 :has() 0":
+    "UC-108-05 헤더 안 필드에 포커스 — 화면이 끌려가지 않음 · 표지 켜고 끔 · CSS에 :has() 0":
       async (t) => {
         await start(t)
         // 내린 뒤 스크롤 · 헤더가 멈춘 위치에서 칸의 좌표를 읽는다(움직이는 중의 좌표를 누르면 옆을 누른다)
@@ -193,7 +193,7 @@ export default {
         })
         t.eq(has, [], "패키지 층의 :has()")
       },
-    "UC-108-06 아래 막대가 있는 화면 끝의 칸 — 아래 여백 막대 + 12 · 가리지 않음":
+    "UC-108-06 하단 바가 있는 화면 끝의 필드 — 아래 여백 하단 바 + 12 · 가리지 않음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 600 })
         await start(t)
@@ -206,14 +206,14 @@ export default {
         t.eq(await pad(t, "Bottom"), "68px", "아래 여백 = 56 + 12")
         await t.$("@item-29").focus()
         await tabTo(t, "last-field")
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.wait(100)
         const field = await t.rect('[data-testid="last-field"] input')
         const bar = await t.rect("@bar")
-        t.ok(field.bottom <= bar.y + 0.5, `막대 위 ${field.bottom}/${bar.y}`)
+        t.ok(field.bottom <= bar.y + 0.5, `하단 바 위 ${field.bottom}/${bar.y}`)
       },
-    "UC-108-06 아래 막대 바로 뒤의 칸으로 Tab — 막대 + 12 위로 밀림(세 엔진 · 웹킷 보정) · Tab이 아닌 포커스는 밀지 않음":
+    "UC-108-06 하단 바 바로 뒤의 필드로 Tab — 하단 바 + 12 위로 밀림(세 엔진 · 웹킷 보정) · Tab이 아닌 포커스는 밀지 않음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 600 })
         await start(t)
@@ -238,7 +238,7 @@ export default {
         await place()
         await t.$("@item-19").focus({ preventScroll: true })
         await t.page.keyboard.press("Tab")
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.page.waitForFunction(
           () =>
@@ -247,7 +247,7 @@ export default {
         await t.wait(150)
         const r = await t.rect("@item-20")
         const bar = await t.rect("@bar")
-        t.ok(r.bottom <= bar.y - 12 + 1, `막대 + 12 위 ${r.bottom}/${bar.y}`)
+        t.ok(r.bottom <= bar.y - 12 + 1, `하단 바 + 12 위 ${r.bottom}/${bar.y}`)
         // Tab이 아닌 포커스(코드 포커스 · preventScroll)는 밀지 않음 — 앱이 고른 위치를 지킴
         await t.page.evaluate(() => document.activeElement?.blur())
         await t.wait(600)
@@ -293,7 +293,7 @@ export default {
       await tabTo(t, "utility")
       t.eq(await t.css("@utility", "outline-width"), "4px", "utilities")
     },
-    "앵커 — 두 헤더 높이에서 구역이 헤더 + 12 아래": async (t) => {
+    "앵커 — 두 헤더 높이에서 섹션이 헤더 + 12 아래": async (t) => {
       await start(t)
       for (const thick of [false, true]) {
         if (thick) {
@@ -335,7 +335,7 @@ export default {
           const head = (await t.rect("@header")).bottom
           const title = await t.rect("@sec-far")
           t.ok(title.y >= head - 0.5, `헤더 아래 ${title.y}/${head}`)
-          t.near(title.y, 76, 1.5, "76 자리")
+          t.near(title.y, 76, 1.5, "76 위치")
         },
         { context: { javaScriptEnabled: false } }
       ),

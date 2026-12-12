@@ -37,7 +37,7 @@ const 판 = runs[0].판
 for (const r of runs) {
   if (r.판 !== 판)
     stop(
-      `회차들의 판이 다르다: ${runs.map((x) => `${path.basename(x.dir)} ${x.판.slice(0, 7)}`).join(" · ")} — 한 판에서 찍은 회차만 함께 승인한다`
+      `회차들의 커밋이 다르다: ${runs.map((x) => `${path.basename(x.dir)} ${x.판.slice(0, 7)}`).join(" · ")} — 한 커밋에서 찍은 회차만 함께 승인한다`
     )
   if (r.바뀐파일?.length)
     stop(
@@ -85,7 +85,7 @@ const removed = Object.keys(prev?.그림 ?? {}).filter(
 ).length
 const sorted = Object.entries(merged).sort(([a], [b]) => a.localeCompare(b))
 const head = {
-  설명: "스크린샷 비교의 기준 — 컴포넌트 쪽(/parts/<slug> 캔버스 보기) 요소 스크린샷마다 「바이트 수 너비x높이 sha256」(그 조합에서 감춘 조각은 「안 보임」). PNG는 커밋하지 않고 레포 밖 캐시(<sha256>.png)에 둔다 — 캐시가 비면 pnpm visual:restore가 「판」을 풀어 다시 찍는다. 손으로 고치지 않는다 — 사람이 차이를 본 뒤 pnpm visual:approve <회차 폴더…>(scripts/visual-approve.mjs)",
+  설명: "스크린샷 비교의 기준 — 컴포넌트 페이지(/parts/<slug> 캔버스 보기) 요소 스크린샷마다 「바이트 수 너비x높이 sha256」(그 조합에서 숨긴 조각은 「안 보임」). PNG는 커밋하지 않고 레포 밖 캐시(<sha256>.png)에 둔다 — 캐시가 비면 pnpm visual:restore가 「판」을 풀어 다시 찍는다. 손으로 고치지 않는다 — 사람이 차이를 본 뒤 pnpm visual:approve <회차 폴더…>(scripts/visual-approve.mjs)",
   판,
   찍는곳: {
     크로미엄: runs[0].찍는곳?.크로미엄,
@@ -112,5 +112,5 @@ JSON.parse(text)
 mkdirSync(path.dirname(SHA_FILE), { recursive: true })
 writeFileSync(SHA_FILE, text)
 console.log(
-  `승인: 기준 ${sorted.length}장(바뀜 · 새것 ${changed} · 빠짐 ${removed}) · 판 ${판.slice(0, 7)} · 회차 ${runs.length} → ${relPath(process.cwd(), SHA_FILE)}`
+  `승인: 기준 ${sorted.length}장(바뀜 · 새것 ${changed} · 빠짐 ${removed}) · 커밋 ${판.slice(0, 7)} · 회차 ${runs.length} → ${relPath(process.cwd(), SHA_FILE)}`
 )

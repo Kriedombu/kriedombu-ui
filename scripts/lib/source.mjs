@@ -24,7 +24,7 @@ export const PACK_DIR = path.resolve(
     )
 )
 if (PACK_DIR === REPO || PACK_DIR.startsWith(REPO + path.sep)) {
-  console.error(`묶음 앱은 레포 밖에 둔다 — KUI_PACK_DIR ${PACK_DIR}`)
+  console.error(`패키지 앱은 레포 밖에 둔다 — KUI_PACK_DIR ${PACK_DIR}`)
   process.exit(2)
 }
 /** 서버를 띄울 폴더 — 사본이면 레포(지금 폴더), 패키지면 패키지 앱 */

@@ -44,7 +44,11 @@ export default {
           '{"from":"2026-11-25","to":"2026-11-30"}',
           "값"
         )
-        t.eq(await shown(t, "range"), ["2026.11.25", "2026.11.30"], "보이는 꼴")
+        t.eq(
+          await shown(t, "range"),
+          ["2026.11.25", "2026.11.30"],
+          "보이는 형식"
+        )
         t.eq(
           await t.$("@text").textContent(),
           "2026.11.25 - 2026.11.30",
@@ -58,7 +62,7 @@ export default {
           "폼 값"
         )
       },
-    "UC-18-03 앞뒤가 바뀜 — 묶음 오류 한 자리 · 두 칸 aria-invalid와 같은 설명 · 첫 칸 포커스 · alert 없음":
+    "UC-18-03 앞뒤가 바뀜 — 그룹 오류 한 위치 · 두 필드 aria-invalid와 같은 설명 · 첫 필드 포커스 · alert 없음":
       async (t) => {
         await t.open({ theme: "web" })
         await type(t, "range", 0, "20261130")
@@ -71,7 +75,7 @@ export default {
             .locator('[data-testid="range"] .kui-field-note')
             .allTextContents(),
           [m],
-          "한 자리"
+          "한 위치"
         )
         for (const i of [0, 1]) {
           t.eq(
@@ -101,7 +105,7 @@ export default {
           await segs(t, "range", 0)
             .first()
             .evaluate((x) => x === document.activeElement),
-          "시작일 첫 구획"
+          "시작일 첫 세그먼트"
         )
         t.eq(
           await t.page.locator('[data-testid="range"] [role="alert"]').count(),
@@ -124,7 +128,7 @@ export default {
         "오류 없음"
       )
     },
-    "UC-18-05 Tab은 시작 → 종료 · 방향키 · 구획의 Enter는 제출 0, 앱이 묶음에서 잡음":
+    "UC-18-05 Tab은 시작 → 종료 · 방향키 · 세그먼트의 Enter는 제출 0, 앱이 그룹에서 잡음":
       async (t) => {
         await t.open()
         await segs(t, "range", 0).first().focus()
@@ -140,18 +144,18 @@ export default {
           await segs(t, "range", 1)
             .nth(1)
             .evaluate((x) => x === document.activeElement),
-          "구획 하나"
+          "세그먼트 하나"
         )
         await t.page.keyboard.press("Enter")
         await t.wait(80)
         t.eq(await t.$("@applied").textContent(), "", "제출 0")
-        t.eq(await t.$("@keys").textContent(), "1", "묶음 onKeyDown 1회")
+        t.eq(await t.$("@keys").textContent(), "1", "그룹 onKeyDown 1회")
       },
-    "UC-18-06 묶음 이름 → 칸 이름 → 구획 · 중복 id 0 · 보이는 묶음 이름":
+    "UC-18-06 그룹 이름 → 필드 이름 → 세그먼트 · 중복 id 0 · 보이는 그룹 이름":
       async (t) => {
         await t.open()
         const g = t.page.getByRole("group", { name: "주문 기간", exact: true })
-        t.eq(await g.count(), 1, "묶음")
+        t.eq(await g.count(), 1, "그룹")
         t.eq(
           await g.getByRole("group", { name: "시작일", exact: true }).count(),
           1,
@@ -177,10 +181,10 @@ export default {
             .getByRole("group", { name: "대관 기간", exact: true })
             .count(),
           1,
-          "보이는 묶음 이름"
+          "보이는 그룹 이름"
         )
       },
-    "UC-18-07 달력 둘 — 함께 열리지 않음 · 기간 밖은 두 칸 모두 못 누름 · 제한은 도움말 한 자리":
+    "UC-18-07 달력 둘 — 함께 열리지 않음 · 기간 밖은 두 필드 모두 못 누름 · 제한은 도움말 한 위치":
       async (t) => {
         await t.open()
         t.eq(
@@ -221,7 +225,7 @@ export default {
           await t.wait(400)
         }
       },
-    "UC-18-08 상태 — 두 칸에 함께(네 테마 × 세 밀도)": async (t) => {
+    "UC-18-08 상태 — 두 필드에 함께(네 테마 × 세 밀도)": async (t) => {
       for (const th of THEMES)
         for (const density of DENSITIES) {
           await t.open({ ...th, density })
@@ -257,7 +261,7 @@ export default {
       t.eq(
         await segs(t, "s-required", 1).first().getAttribute("aria-required"),
         "true",
-        "필수는 두 칸"
+        "필수는 두 필드"
       )
     },
     "UC-18-09 부모 360부터 나란히 · 아래는 두 줄 · 사이 8 · 최소 140 · 잘림과 넘침 0":
@@ -295,11 +299,11 @@ export default {
                 .evaluateAll((x) =>
                   x.every((y) => y.scrollWidth <= y.clientWidth + 1)
                 ),
-              `${w} ${density} 구획 잘림`
+              `${w} ${density} 세그먼트 잘림`
             )
           }
       },
-    "UC-18-10 밀도와 다크를 바꿔도 값 그대로 · 달력이 구역의 밀도를 따름":
+    "UC-18-10 밀도와 다크를 바꿔도 값 그대로 · 달력이 스코프의 밀도를 따름":
       async (t) => {
         await t.open({ density: "roomy", mode: "dark" })
         t.eq(await shown(t, "cal"), ["2026.11.10", "2026.11.12"], "값")

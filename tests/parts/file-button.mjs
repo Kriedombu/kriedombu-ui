@@ -172,7 +172,7 @@ export default {
             `${name} 글`
           )
           const box = await b.boundingBox()
-          t.eq(box.height, 4, `${name} 막대`)
+          t.eq(box.height, 4, `${name} 진행 바`)
           t.near(
             await b
               .locator("i")
@@ -251,7 +251,7 @@ export default {
       await b.click()
       t.eq(await t.$("@retries").textContent(), "2", "끝나면 다시")
     },
-    "05 20-26 삭제한 뒤 포커스 — 다음 줄의 같은 버튼, 없으면 올리기 버튼":
+    "05 20-26 삭제한 뒤 포커스 — 다음 항목의 같은 버튼, 없으면 올리기 버튼":
       async (t) => {
         await t.open()
         const del = (name) =>
@@ -266,11 +266,11 @@ export default {
         await del("하나.pdf").focus()
         await t.page.keyboard.press("Enter")
         await t.wait(150)
-        t.eq(await now(), "둘.pdf 삭제", "다음 줄")
+        t.eq(await now(), "둘.pdf 삭제", "다음 항목")
         await del("셋.pdf").focus()
         await t.page.keyboard.press("Enter")
         await t.wait(150)
-        t.eq(await now(), "upload", "다음 줄이 없으면 올리기 버튼")
+        t.eq(await now(), "upload", "다음 항목이 없으면 올리기 버튼")
         await del("둘.pdf").focus()
         await t.page.keyboard.press("Enter")
         await t.wait(150)
@@ -326,7 +326,7 @@ export default {
           "빈 목록"
         )
       },
-    "동작 줄이기 — 정해지지 않은 막대가 움직이지 않음": Object.assign(
+    "동작 줄이기 — 정해지지 않은 진행 바가 움직이지 않음": Object.assign(
       async (t) => {
         await t.open()
         t.eq(
@@ -339,7 +339,7 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "강제 색상 — 막대 채움이 테두리로 보임": Object.assign(
+    "강제 색상 — 진행 바 채움이 테두리로 보임": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()

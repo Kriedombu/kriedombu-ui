@@ -104,7 +104,7 @@ export default [
   {
     slug: "disclosure",
     tests: {
-      "UC-51-01 line — 누르면 펼침 · 꺾쇠 반 바퀴 0.15초 · 다시 누르면 접힘 · 머리 최소 높이":
+      "UC-51-01 line — 누르면 펼침 · 꺾쇠 반 바퀴 0.15초 · 다시 누르면 접힘 · 헤더 최소 높이":
         async (t) => {
           for (const [d, i] of DENS) {
             await t.open({ density: d })
@@ -141,7 +141,7 @@ export default [
           await b.click()
           t.eq(await b.getAttribute("aria-expanded"), "false", "접힘")
         },
-      "UC-51-02 · 03 Tab 머리마다 · Enter 펼침 · Space 접음 · 접힌 내용엔 포커스가 가지 않음":
+      "UC-51-02 · 03 Tab 헤더마다 · Enter 펼침 · Space 접음 · 접힌 내용엔 포커스가 가지 않음":
         async (t) => {
           await t.open()
           const spec = trig(t, "line", "상품 정보")
@@ -150,7 +150,7 @@ export default [
           t.eq(
             await t.page.evaluate(() => document.activeElement.textContent),
             "배송배송 안내",
-            "접힌 내용 건너 다음 머리"
+            "접힌 내용 건너 다음 헤더"
           )
           await spec.focus()
           await t.page.keyboard.press("Enter")
@@ -238,7 +238,7 @@ export default [
           )
         }
       ),
-      "card — 머리 48 · 카드 사이 8 · 답 위 선 · 올림 row-hover · 포커스 안쪽 · 제어됨 · 비활성":
+      "card — 헤더 48 · 카드 사이 8 · 답 위 선 · 올림 row-hover · 포커스 안쪽 · 제어됨 · 비활성":
         async (t) => {
           await t.open()
           const s = t.page.locator('[data-testid="faq"] summary')
@@ -296,7 +296,7 @@ export default [
             "0.5"
           )
         },
-      "W2 판정 2-2 divided — 테두리 · 바탕 없음 · 묶음 사이에만 선 · 머리 600 · 머리 48 · 좌우 0 · 펼친 안 아래 16 · 포커스 바깥 2":
+      "W2 판정 2-2 divided — 테두리 · 바탕 없음 · 묶음 사이에만 선 · 헤더 600 · 헤더 48 · 좌우 0 · 펼친 안 아래 16 · 포커스 바깥 2":
         async (t) => {
           await t.open()
           const sep = await t.token(DIV, "separator")
@@ -337,9 +337,9 @@ export default [
               getComputedStyle(e).paddingRight,
             ]),
             ["600", "0px", "0px"],
-            "머리 600 · 좌우 0"
+            "헤더 600 · 좌우 0"
           )
-          t.ok((await s.boundingBox()).height >= 48, "머리 48")
+          t.ok((await s.boundingBox()).height >= 48, "헤더 48")
           t.eq(
             await t
               .$(DIV)
@@ -519,7 +519,7 @@ export default [
           t.ok(m && m.panels > 3, `펼친 안 ${m?.panels}`)
           t.eq(m.ssr, 0, "서버 그림의 hidden이 남은 펼친 안 0")
         },
-      "W2 D2 51 동작 줄이기 — 모든 꼴의 펼친 안 · 꺾쇠가 바로(card는 누른 그때 다 펼침)":
+      "W2 D2 51 동작 줄이기 — 모든 variant의 펼친 안 · 꺾쇠가 바로(card는 누른 그때 다 펼침)":
         reduced(async (t) => {
           await t.open()
           const d = await t.page.evaluate(() =>
@@ -551,7 +551,7 @@ export default [
         )
         t.eq(await shown(t, '[data-testid="divided-ship"]'), true, "보임")
       }),
-      "W2 판정 2-2 · 44 auto — 펼침 묶음 안의 DetailList는 판 안(lined): 테두리 · 이름 칸 바탕 없음 · 줄 사이 separator":
+      "W2 판정 2-2 · 44 auto — 펼침 묶음 안의 DetailList는 패널 안(lined): 테두리 · 이름 셀 바탕 없음 · 행 사이 separator":
         async (t) => {
           await t.open()
           const sep = await t.token(DIV, "separator")
@@ -668,7 +668,7 @@ export default [
           },
         }
       ),
-      "UC-51-13 긴 제목 · 표 칸 안 · 리스트 안 — 360 · 320 넘침 0 · 꺾쇠는 남음":
+      "UC-51-13 긴 제목 · 표 셀 안 · 리스트 안 — 360 · 320 넘침 0 · 꺾쇠는 남음":
         async (t) => {
           for (const w of [360, 320]) {
             await t.page.setViewportSize({ width: w, height: 800 })

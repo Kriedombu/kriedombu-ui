@@ -48,7 +48,7 @@ export default [
   {
     slug: "scroll-shadow",
     tests: {
-      "UC-96-01 처음 — 오른쪽 24만 바램 · 스크롤 막대 자리 10은 바래지 않음":
+      "UC-96-01 처음 — 오른쪽 24만 바램 · 스크롤바 영역 10은 바래지 않음":
         async (t) => {
           await t.open()
           await waitFades(t, "@basic", [0, 24])
@@ -62,7 +62,7 @@ export default [
                     getComputedStyle(e).webkitMaskSize
                 )
             ),
-            "막대 자리 10"
+            "스크롤바 영역 10"
           )
           t.eq(
             await t
@@ -85,7 +85,7 @@ export default [
         await scrollTo(t, "@basic", "start")
         await waitFades(t, "@basic", [0, 24])
       },
-      "UC-96-03 · 05 40-31 칸을 넓히면 바램 없음 · Tab 자리 없음 · 다시 좁히면 나타남":
+      "UC-96-03 · 05 40-31 영역을 넓히면 바램 없음 · Tab 자리 없음 · 다시 좁히면 나타남":
         async (t) => {
           await t.open()
           await waitFades(t, "@resize", [0, 24])
@@ -122,7 +122,7 @@ export default [
             "붙은 열 그림자"
           )
         },
-      "UC-96-05 Tab → 구역 · → 로 넘김 · 고리는 바래지 않는 상자에": async (
+      "UC-96-05 Tab → 영역 · → 로 넘김 · 고리는 바래지 않는 상자에": async (
         t
       ) => {
         await t.open()
@@ -131,7 +131,7 @@ export default [
           await tab(t)
           if ((await t.focused()) === "basic") break
         }
-        t.eq(await t.focused(), "basic", "구역에 포커스")
+        t.eq(await t.focused(), "basic", "영역에 포커스")
         const box = t.$("@basic").locator("xpath=..")
         t.eq(
           await box.evaluate((e) => [
@@ -160,18 +160,18 @@ export default [
       "끝 칸 링크에 포커스 — 끝까지 넘겨져 오른쪽이 바래지 않음": async (t) => {
         await t.open()
         await t.$("@links-a-1-6").focus()
-        // 포커스가 건 컨테이너의 가로 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪). 컨테이너에는 스크롤에 매인
+        // 포커스가 건 컨테이너의 가로 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪). 컨테이너에는 스크롤에 매인
         // 바램 모션이 늘 걸려 있어 t.still(":focus")은 끝나지 않는다 — 스크롤 값으로 본다
         await t.settledScroll("@links", { frames: 3 })
         await waitFades(t, "@links", [24, 0])
         const a = await t.rect("@links-a-1-6")
         const c = await t.rect("@links")
-        t.ok(a.right <= c.right + 0.5, "링크가 칸 안")
+        t.ok(a.right <= c.right + 0.5, "링크가 영역 안")
       },
-      "UC-96-06 · 10 이름 있으면 구역 · 없으면 역할 없음 · 넘치지 않으면 Tab 없음(D-31)":
+      "UC-96-06 · 10 이름 있으면 영역 · 없으면 역할 없음 · 넘치지 않으면 Tab 없음(D-31)":
         async (t) => {
           await t.open()
-          t.ok(/region "주문 목록"/.test(await t.aria("@basic")), "구역 이름")
+          t.ok(/region "주문 목록"/.test(await t.aria("@basic")), "영역 이름")
           t.eq(
             await t.$("@links").getAttribute("role"),
             null,
@@ -180,13 +180,13 @@ export default [
           t.eq(
             await t.$("@links").getAttribute("tabindex"),
             null,
-            "안에 링크 — 칸은 Tab 없음"
+            "안에 링크 — 영역은 Tab 없음"
           )
           await t.wait(300)
           t.eq(await t.$("@fit").getAttribute("tabindex"), null, "넘치지 않음")
           t.eq(await t.$("@fit").getAttribute("role"), "region", "역할은 남음")
         },
-      "UC-96-07 부모 360 · 화면 360 — 칸 안만 넘김 · 문서 넘침 0": async (
+      "UC-96-07 부모 360 · 화면 360 — 영역 안만 넘김 · 문서 넘침 0": async (
         t
       ) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
@@ -194,7 +194,7 @@ export default [
         t.eq(await t.overflow(), 0, "문서")
         t.ok(
           await t.$("@narrow").evaluate((e) => e.scrollWidth > e.clientWidth),
-          "칸은 넘침"
+          "영역은 넘침"
         )
         t.eq(await t.css("@narrow", "min-width"), "0px", "min-width 0")
       },

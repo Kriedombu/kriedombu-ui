@@ -145,7 +145,7 @@ const hookDir = () => {
 }
 let built = null
 if (!existsSync(path.join(KUI, "package.json")))
-  fail(`묶음 앱이 없다 — ${PACK_DIR}에 pnpm pkg:app 먼저`)
+  fail(`패키지 앱이 없다 — ${PACK_DIR}에 pnpm pkg:app 먼저`)
 else {
   // 레지스트리는 레포 examples/examples.json(패키지에는 페이지 파일만 포함됨)
   const G = JSON.parse(
@@ -320,7 +320,7 @@ export default nextConfig
     process.stdout.write(inst.stdout ?? "")
     process.stderr.write(inst.stderr ?? "")
     fail(
-      `독립 실행 앱 설치 ${inst.status ?? inst.signal}(pnpm install --frozen-lockfile --offline — 묶음 앱의 잠금 파일 · 저장소)`
+      `독립 실행 앱 설치 ${inst.status ?? inst.signal}(pnpm install --frozen-lockfile --offline — 패키지 앱의 잠금 파일 · 저장소)`
     )
   }
   // ④ 패키지에 포함된 bin의 hook stop — 앱 check · next build · 빈 포트 next start · 예제 페이지마다 render(D10 ⑥ 둘째 묶음 #7 · 결정 137).
@@ -361,7 +361,7 @@ export default nextConfig
     )
   else if (!/render — next build · next start/.test(r.stdout ?? ""))
     fail(
-      "hook stop이 이 앱을 스스로 빌드 · 띄워 재지 않았다(render — next build · next start 줄 없음)"
+      "hook stop이 이 앱을 스스로 빌드 · 띄워 검사하지 않았다(render — next build · next start 줄 없음)"
     )
   else built = { pages: G.pages.length, frames: G.frames.length }
   // ⑥ 번들 크기 예산 — 빌드가 남긴 .next를 그대로 띄워 측정한다(빌드는 hook stop 한 번)
@@ -390,5 +390,5 @@ if (fails.length) {
   process.exit(1)
 }
 console.log(
-  `예제 페이지 독립 실행 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · hook stop 0 — next build · 빈 포트 next start · render(페이지 ${built.pages} · 셸 템플릿 ${built.frames}) · 오류 화면 ${built.errors}(not-found 404 · error 던짐 — 제목 포커스 · global-error 글 대조) · 패널 에러 바운더리(던지는 판만 ErrorState block) · 크기(빈 페이지 JS ${built.size.emptyPageJs}KB · 예제 최대 JS ${built.size.examplePageJsMax}KB · CSS ${built.size.css}KB — 한도 안)`
+  `예제 페이지 독립 실행 앱 검사 통과 — useSearchParams 호출하는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · hook stop 0 — next build · 빈 포트 next start · render(페이지 ${built.pages} · 셸 템플릿 ${built.frames}) · 오류 화면 ${built.errors}(not-found 404 · error 던짐 — 제목 포커스 · global-error 글 대조) · 패널 에러 바운더리(던지는 패널만 ErrorState block) · 크기(빈 페이지 JS ${built.size.emptyPageJs}KB · 예제 최대 JS ${built.size.examplePageJsMax}KB · CSS ${built.size.css}KB — 한도 안)`
 )

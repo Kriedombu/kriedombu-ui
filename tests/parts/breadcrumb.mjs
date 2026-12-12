@@ -33,7 +33,7 @@ async function setLast(t, want) {
       { timeout: WAIT_MS }
     )
     .catch(() => {})
-  t.eq(await t.page.locator(sel).textContent(), want, `마지막 칸 ${want}`)
+  t.eq(await t.page.locator(sel).textContent(), want, `마지막 항목 ${want}`)
 }
 
 export default {
@@ -160,7 +160,7 @@ export default {
       t.ok(b[2].text.endsWith("…"), "29자는 …")
       t.eq(b[2].text.slice(0, 28), a[2].text, "앞 28자 그대로")
     },
-    "bar — 360 · 320에서 넘침 0 · 앞 칸은 24 아래로 줄지 않고 마지막 칸만 말줄임":
+    "bar — 360 · 320에서 넘침 0 · 앞 항목은 24 아래로 줄지 않고 마지막 항목만 말줄임":
       async (t) => {
         for (const vw of [360, 320]) {
           await t.page.setViewportSize({ width: vw, height: 800 })
@@ -171,7 +171,7 @@ export default {
         await t.open()
         for (const w of [360, 320]) {
           const c = await crumbs(t, `@bar-${w}`)
-          t.ok(c[0].w >= 24 && c[1].w >= 24, `${w} 앞 칸 ${c[0].w} ${c[1].w}`)
+          t.ok(c[0].w >= 24 && c[1].w >= 24, `${w} 앞 항목 ${c[0].w} ${c[1].w}`)
           const box = await t.rect(`@bar-${w}`)
           t.ok(box.w <= w + 0.5, `${w} 너비 ${box.w}`)
           const last = await t
@@ -180,10 +180,10 @@ export default {
               el.scrollWidth > el.clientWidth,
               getComputedStyle(el).textOverflow,
             ])
-          t.eq(last, [true, "ellipsis"], `${w} 마지막 칸 말줄임`)
+          t.eq(last, [true, "ellipsis"], `${w} 마지막 항목 말줄임`)
         }
       },
-    "SetCrumb — 붙이면 마지막 칸이 그 글, 떼면 원래 글": async (t) => {
+    "SetCrumb — 붙이면 마지막 항목이 그 글, 떼면 원래 글": async (t) => {
       await t.open()
       const last = () =>
         t.$('[data-testid="set"] [aria-current="page"]').textContent()
@@ -218,7 +218,7 @@ export default {
         await t.$("@toggle").click()
         await setLast(t, "A-012 한빛식품")
         const after = await read()
-        t.eq(after.page, before.page, "본문 위 마지막 칸")
+        t.eq(after.page, before.page, "본문 위 마지막 항목")
         t.eq(after.h, before.h, "문서 높이")
       },
     "SetCrumb 둘 — 나중에 붙은 것의 글 · 하나를 떼면 남은 것의 글 · 모두 떼면 원래 글":
@@ -237,7 +237,7 @@ export default {
         await t.$("@toggle2").click()
         await setLast(t, "상세")
       },
-    "SetCrumb parentHref — 바로 위 칸 주소만 바뀜(첫 칸 · 마지막 칸 링크 없음 그대로) · 떼면 원래 주소":
+    "SetCrumb parentHref — 바로 위 항목 주소만 바뀜(첫 항목 · 마지막 항목 링크 없음 그대로) · 떼면 원래 주소":
       async (t) => {
         await t.open()
         const hrefs = () =>
@@ -280,7 +280,7 @@ export default {
         "붙은 뒤"
       )
     },
-    "키보드 — Tab은 링크 칸에만 · 고리 안쪽 2px · Enter로 이동(문서 새로 부름 없음)":
+    "키보드 — Tab은 링크 항목에만 · 고리 안쪽 2px · Enter로 이동(문서 새로 부름 없음)":
       async (t) => {
         await t.open()
         const first = t.page.locator('[data-testid="page"] a').first()
@@ -297,7 +297,7 @@ export default {
             () =>
               document.activeElement?.closest('[data-testid="page"]') !== null
           )),
-          "지금 칸에는 서지 않음"
+          "지금 항목에는 서지 않음"
         )
         await tab(t, "Shift+")
         const ring = await t.page.evaluate(() => {
@@ -340,7 +340,7 @@ export default {
           })
         try {
           put("", "kriedombu-ui")
-          t.eq(run().status, 0, "한 벌")
+          t.eq(run().status, 0, "중복 설치 없음")
           // 앱의 다른 패키지가 제 kriedombu-ui를 따로 가짐 — 상단 바와 화면이 다른 저장소를 봄
           put("", "admin-shell")
           put("node_modules/admin-shell", "kriedombu-ui")

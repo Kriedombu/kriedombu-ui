@@ -73,7 +73,7 @@ export function Menu({
     for (const s of groups)
       if (s.selectionMode !== "single" && s.items.some((i) => i.isSelected))
         console.warn(
-          `kriedombu-ui Menu: 묶음 「${s.id}」에 isSelected가 있는데 selectionMode가 single이 아닙니다 — 체크 그림만 보이고 선택 상태가 읽히지 않습니다. selectionMode: "single"을 주십시오.`
+          `kriedombu-ui Menu: 그룹 「${s.id}」에 isSelected가 있는데 selectionMode가 single이 아닙니다 — 체크 그림만 보이고 선택 상태가 읽히지 않습니다. selectionMode: "single"을 주십시오.`
         )
   const anchor = useRef<HTMLSpanElement>(null)
   const act = (key: Key) => {

@@ -14,7 +14,7 @@ const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 export default {
   slug: "input-group",
   tests: {
-    "05-사람 14 혼자 쓴 상자 — 안쪽 입력의 이름은 inputLabel · 칸 안과 같은 모양":
+    "05-사람 14 혼자 쓴 상자 — 안쪽 입력의 이름은 inputLabel · 필드 안과 같은 모양":
       async (t) => {
         await t.open()
         const inner = '[data-testid="alone"] input'
@@ -121,7 +121,7 @@ export default {
         // 데모의 처리 중 0.8초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 클릭이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 패턴 「3 ≠ 1」)
         await t.openHeld()
         await control(t, "btn").focus()
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
         const b = t.page.locator('[data-testid="apply"]')
@@ -218,7 +218,7 @@ export default {
           "짧은 붙임은 줄지 않음"
         )
       },
-    "UC-109-07 · 05 20-35 붙임 없음 · 앞만 · 뒤만 — 여백 · 아래 글은 칸의 안쪽":
+    "UC-109-07 · 05 20-35 붙임 없음 · 앞만 · 뒤만 — 여백 · 아래 글은 필드의 안쪽":
       async (t) => {
         for (const [d, px] of [
           ["compact", "8px"],
@@ -247,7 +247,7 @@ export default {
     ) => {
       await t.open()
       await control(t, "both").focus()
-      // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+      // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
       await t.still(":focus", { frames: 3 })
       await setLook(
         t.page,

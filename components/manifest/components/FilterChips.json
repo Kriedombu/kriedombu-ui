@@ -32,7 +32,7 @@
       "tsType": {
         "name": "(key: string) => string"
       },
-      "description": "링크 꼴 — 그 조건만 뺀 주소"
+      "description": "링크 스타일 — 그 조건만 뺀 주소"
     },
     "clearHref": {
       "required": false,

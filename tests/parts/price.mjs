@@ -110,7 +110,7 @@ export default {
       const v = await t.rect('[data-testid="card-0"] .kui-price-value')
       t.ok(note.y >= v.bottom - 0.5, "보조는 다음 줄")
     },
-    "품절 · 손님 — 앱이 넣은 글이 같은 자리에": async (t) => {
+    "품절 · 손님 — 앱이 넣은 글이 같은 위치에": async (t) => {
       await t.open()
       t.eq(
         await t.$('[data-testid="soldout"] .kui-price-value').textContent(),

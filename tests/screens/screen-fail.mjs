@@ -94,7 +94,7 @@ export default {
       }),
     "결정 198 ④ error.tsx — 너비 320 · 360 · 768 · 1280 넘침 0 · 네 테마 axe 0":
       thrown((t) => stateCheck(t, "error", { ready: (t) => boom(t, "boom") })),
-    "결정 198 ④ global-error.tsx — 루트 레이아웃까지 던지면 제 문서(html lang · 전역 CSS · 글꼴 · 테마) · 제목에 포커스 · 홈으로는 날 링크":
+    "결정 198 ④ global-error.tsx — 루트 레이아웃까지 던지면 제 문서(html lang · 전역 CSS · 글꼴 · 테마) · 제목에 포커스 · 홈으로는 네이티브 링크":
       thrown(async (t) => {
         await begin(t)
         await t.open()

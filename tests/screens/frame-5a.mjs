@@ -15,11 +15,11 @@ export default {
   path: "/screens/admin/reports",
   tests: {
     ...stateTests(),
-    "UC-5A-01 표 넷 — 구역마다 판(제목 --s) 안에 flush 표 · 판 사이 --sec":
+    "UC-5A-01 표 넷 — 섹션마다 패널(제목 --s) 안에 flush 표 · 패널 사이 --sec":
       async (t) => {
         await begin(t)
         await t.open()
-        t.eq(await t.page.locator(PANELS).count(), 4, "판 넷")
+        t.eq(await t.page.locator(PANELS).count(), 4, "패널 넷")
         t.eq(
           await t.page
             .locator(
@@ -57,7 +57,7 @@ export default {
       t.eq(new Set(names).size, 4, "서로 다름")
       t.eq(names, titles, "패널 제목")
     },
-    "UC-5A-03 숫자 열 — 오른쪽 + tabular-nums · 빈 칸 「—」": async (t) => {
+    "UC-5A-03 숫자 열 — 오른쪽 + tabular-nums · 빈 셀 「—」": async (t) => {
       await begin(t)
       await t.open()
       const c = t.page
@@ -85,7 +85,7 @@ export default {
         t.eq(await t.overflow(), 0, `${w} 넘침`)
       }
     },
-    "UC-5A-05 판 하나의 빈 · 실패 — 다른 판은 그대로 · 실패한 판의 다시 시도는 한 번":
+    "UC-5A-05 패널 하나의 빈 · 실패 — 다른 패널은 그대로 · 실패한 패널의 다시 시도는 한 번":
       async (t) => {
         await begin(t)
         await t.open({ state: "empty" })
@@ -94,13 +94,13 @@ export default {
             .locator('[data-testid="table-returns"] [data-slot="empty-state"]')
             .count(),
           1,
-          "빈 판"
+          "빈 패널"
         )
         t.ok(
           (await t.page
             .locator('[data-testid="table-monthly"] tbody tr')
             .count()) > 0,
-          "다른 판"
+          "다른 패널"
         )
         await t.open({ state: "reject" })
         t.eq(
@@ -108,13 +108,13 @@ export default {
             .locator('[data-testid="table-accounts"] [data-slot="error-state"]')
             .count(),
           1,
-          "실패한 판"
+          "실패한 패널"
         )
         t.ok(
           (await t.page
             .locator('[data-testid="table-goods"] tbody tr')
             .count()) > 0,
-          "다른 판"
+          "다른 패널"
         )
         await hydrated(t, '[data-testid="table-accounts"] button')
         const b = t.page.locator('[data-testid="table-accounts"] button', {
@@ -123,25 +123,24 @@ export default {
         // 두 번째 클릭은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
         t.eq(await pressWhilePending(t, b), 1, "한 번")
       },
-    "UC-5A-06 많음(표마다 200줄) — 판마다 이어지고 화면 하나만 스크롤": async (
-      t
-    ) => {
-      await begin(t)
-      await t.open({ state: "many" })
-      t.ok(
-        (await t.page
-          .locator('[data-testid="table-monthly"] tbody tr')
-          .count()) >= 200,
-        "200줄"
-      )
-      t.ok(
-        await t.page.evaluate(
-          () => document.documentElement.scrollHeight > innerHeight * 5
-        ),
-        "화면 스크롤"
-      )
-    },
-    "UC-5A-07 긴 문자열 — 표 칸만 잘림(툴팁) · 패널 제목은 줄바꿈": async (
+    "UC-5A-06 많음(표마다 200행) — 패널마다 이어지고 화면 하나만 스크롤":
+      async (t) => {
+        await begin(t)
+        await t.open({ state: "many" })
+        t.ok(
+          (await t.page
+            .locator('[data-testid="table-monthly"] tbody tr')
+            .count()) >= 200,
+          "200행"
+        )
+        t.ok(
+          await t.page.evaluate(
+            () => document.documentElement.scrollHeight > innerHeight * 5
+          ),
+          "화면 스크롤"
+        )
+      },
+    "UC-5A-07 긴 문자열 — 표 셀만 잘림(툴팁) · 패널 제목은 줄바꿈": async (
       t
     ) => {
       await begin(t)
@@ -158,11 +157,11 @@ export default {
       )
       t.eq(await t.overflow(), 0, "넘침")
     },
-    "UC-5A-10 인쇄 — 판과 표가 모두 나오고 셸이 사라짐": async (t) => {
+    "UC-5A-10 인쇄 — 패널과 표가 모두 나오고 셸이 사라짐": async (t) => {
       await begin(t)
       await t.open()
       await t.page.emulateMedia({ media: "print" })
-      t.eq(await t.page.locator(`${PANELS}:visible`).count(), 4, "판 넷")
+      t.eq(await t.page.locator(`${PANELS}:visible`).count(), 4, "패널 넷")
       t.eq(await t.css('[data-slot="side-nav"]', "display"), "none", "사이드바")
       t.eq(await t.css('[data-slot="top-bar"]', "display"), "none", "상단 바")
     },

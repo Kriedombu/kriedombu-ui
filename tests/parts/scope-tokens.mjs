@@ -89,34 +89,35 @@ const read = (t, attrs, name) =>
 export default {
   slug: "button",
   tests: {
-    "radius만 바꾼 구역 — 밀도는 쪽에서 물려받고 radius 값만 바뀜": async (
+    "radius만 바꾼 스코프 — 밀도는 페이지에서 물려받고 radius 값만 바뀜":
+      async (t) => {
+        for (const [d, up, base] of [
+          ["compact", "6px", "4px"],
+          ["regular", "8px", "6px"],
+          ["roomy", "12px", "8px"],
+        ]) {
+          await t.open({ density: d, radius: "up" })
+          t.eq(await read(t, {}, "--kui-c-r"), up, `${d} 페이지`)
+          t.eq(
+            await read(t, { "data-radius": "base" }, "--kui-c-r"),
+            base,
+            `${d} 스코프 base`
+          )
+          await t.open({ density: d, radius: "base" })
+          t.eq(
+            await read(t, { "data-radius": "up" }, "--kui-c-r"),
+            up,
+            `${d} 스코프 up`
+          )
+        }
+      },
+    "다크 스코프 — 글은 페이지의 글색이 아니라 스코프 테마의 글색": async (
       t
     ) => {
-      for (const [d, up, base] of [
-        ["compact", "6px", "4px"],
-        ["regular", "8px", "6px"],
-        ["roomy", "12px", "8px"],
-      ]) {
-        await t.open({ density: d, radius: "up" })
-        t.eq(await read(t, {}, "--kui-c-r"), up, `${d} 쪽`)
-        t.eq(
-          await read(t, { "data-radius": "base" }, "--kui-c-r"),
-          base,
-          `${d} 구역 base`
-        )
-        await t.open({ density: d, radius: "base" })
-        t.eq(
-          await read(t, { "data-radius": "up" }, "--kui-c-r"),
-          up,
-          `${d} 구역 up`
-        )
-      }
-    },
-    "다크 구역 — 글은 쪽의 글색이 아니라 구역 테마의 글색": async (t) => {
       await t.open({ mode: "light" })
       const page = await read(t, {}, "color")
       const dark = await read(t, { "data-theme": "dark" }, "color")
-      t.ok(page !== dark, `쪽 ${page} · 구역 ${dark}`)
+      t.ok(page !== dark, `페이지 ${page} · 스코프 ${dark}`)
       const want = await t.page.evaluate(() => {
         const box = document.createElement("div")
         box.setAttribute("data-theme", "dark")
@@ -128,21 +129,21 @@ export default {
         box.remove()
         return v
       })
-      t.eq(dark, want, "구역의 foreground")
+      t.eq(dark, want, "스코프의 foreground")
     },
-    "누락 기능 G12-1 · 2 — 프리셋 앱(themeToCss root)에서 구역 다크 · 라이트가 그 프리셋의 값(쪽 라이트 · 쪽 다크 · 겹침)":
+    "누락 기능 G12-1 · 2 — 프리셋 앱(themeToCss root)에서 스코프 다크 · 라이트가 그 프리셋의 값(페이지 라이트 · 페이지 다크 · 겹침)":
       async (t) => {
         await t.open({ mode: "light" })
         await attachPreset(t)
         t.eq(
           await rolesIn(t, []),
           pick(PRESET.light),
-          "쪽 라이트 = 프리셋 라이트"
+          "페이지 라이트 = 프리셋 라이트"
         )
         t.eq(
           await rolesIn(t, [{ "data-theme": "dark" }]),
           pick(PRESET.dark),
-          "쪽 라이트 · 구역 다크 = 프리셋 다크(HeroUI 기본 다크 · 쪽 값 섞임 없음)"
+          "페이지 라이트 · 스코프 다크 = 프리셋 다크(HeroUI 기본 다크 · 페이지 값 섞임 없음)"
         )
         t.eq(
           await rolesIn(t, [
@@ -150,18 +151,22 @@ export default {
             { "data-theme": "light" },
           ]),
           pick(PRESET.light),
-          "다크 구역 안 라이트 구역 = 프리셋 라이트"
+          "다크 스코프 안 라이트 스코프 = 프리셋 라이트"
         )
         await t.open({ mode: "dark" })
         await attachPreset(t)
-        t.eq(await rolesIn(t, []), pick(PRESET.dark), "쪽 다크 = 프리셋 다크")
+        t.eq(
+          await rolesIn(t, []),
+          pick(PRESET.dark),
+          "페이지 다크 = 프리셋 다크"
+        )
         t.eq(
           await rolesIn(t, [{ "data-theme": "light" }]),
           pick(PRESET.light),
-          "쪽 다크 · 구역 라이트 = 프리셋 라이트(기본 테마 라이트가 아님)"
+          "페이지 다크 · 스코프 라이트 = 프리셋 라이트(기본 테마 라이트가 아님)"
         )
       },
-    "누락 기능 G12-3 — 이름 테마: 다크 쪽 안 라이트 구역은 라이트 · 라이트 쪽 안 다크 구역은 다크":
+    "누락 기능 G12-3 — 이름 테마: 다크 페이지 안 라이트 스코프는 라이트 · 라이트 페이지 안 다크 스코프는 다크":
       async (t) => {
         await t.open({ mode: "dark" })
         t.eq(
@@ -169,7 +174,7 @@ export default {
             { "data-kui-theme": "web", "data-theme": "light" },
           ]),
           pick(darrenWeb.light),
-          "다크 쪽 · 이름 web 라이트 구역"
+          "다크 페이지 · 이름 web 라이트 스코프"
         )
         t.eq(
           await rolesIn(t, [
@@ -177,18 +182,18 @@ export default {
             { "data-kui-theme": "web", "data-theme": "light" },
           ]),
           pick(darrenWeb.light),
-          "이름 web 다크 구역 안 라이트 구역(Scope가 합친 속성 그대로)"
+          "이름 web 다크 스코프 안 라이트 스코프(Scope가 합친 속성 그대로)"
         )
         t.eq(
           await rolesIn(t, [{ "data-kui-theme": "web" }]),
           pick(darrenWeb.dark),
-          "다크 쪽 · 모드 없는 이름 구역은 쪽 다크"
+          "다크 페이지 · 모드 없는 이름 스코프는 페이지 다크"
         )
         await t.open({ mode: "light" })
         t.eq(
           await rolesIn(t, [{ "data-kui-theme": "web", "data-theme": "dark" }]),
           pick(darrenWeb.dark),
-          "라이트 쪽 · 이름 web 다크 구역"
+          "라이트 페이지 · 이름 web 다크 스코프"
         )
       },
   },

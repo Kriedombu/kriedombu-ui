@@ -122,7 +122,7 @@ export default {
         "앱의 글"
       )
     },
-    "클립보드 API가 막히면 글 칸으로 · 결과 같음 · 포커스 그대로 · 칸이 안 남음":
+    "클립보드 API가 막히면 textarea로 · 결과 같음 · 포커스 그대로 · textarea가 안 남음":
       async (t) => {
         await clip(t, "area")
         await t.open()
@@ -131,10 +131,10 @@ export default {
         await t.page.waitForFunction(() => window.__got.length)
         t.eq(await got(t), ["012-345-678901"], "값")
         t.eq(await t.focused(), "copy", "포커스")
-        t.eq(await t.page.locator("textarea").count(), 0, "글 칸")
+        t.eq(await t.page.locator("textarea").count(), 0, "textarea")
         t.eq(await t.$("@done").textContent(), "1", "onCopied")
       },
-    "실제 클립보드로 글 칸 복사가 됨(크롬)": async (t, { ctx }) => {
+    "실제 클립보드로 textarea 복사가 됨(크롬)": async (t, { ctx }) => {
       if (t.engine !== "chromium") return
       await ctx.grantPermissions(["clipboard-read", "clipboard-write"])
       await t.page.addInitScript(() => {
@@ -264,7 +264,7 @@ export default {
         )
       }
     },
-    "size sm — 1의 sm 높이(밀도 셋) · 누르는 자리 24 이상 · 같은 선": async (
+    "size sm — 1의 sm 높이(밀도 셋) · 터치 영역 24 이상 · 같은 선": async (
       t
     ) => {
       for (const d of ["compact", "regular", "roomy"]) {

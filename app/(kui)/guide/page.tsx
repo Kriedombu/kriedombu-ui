@@ -520,7 +520,7 @@ export default function GuidePage() {
             ))}
           </ul>
           <div data-testid="widths">
-            <FormSection title="칸 너비 데모" headingLevel={3}>
+            <FormSection title="필드 너비 데모" headingLevel={3}>
               <Field label="1/1 full" name="guide-w-full" />
               <Field label="1/2 half" name="guide-w-half-1" width="half" />
               <Field label="1/2 half" name="guide-w-half-2" width="half" />

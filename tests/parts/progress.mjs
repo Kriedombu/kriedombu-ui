@@ -59,7 +59,7 @@ export default [
   {
     slug: "progress",
     tests: {
-      "0.1초 이동 — 막대 0번 · 읽기 0번": async (t) => {
+      "0.1초 이동 — 진행 바 0번 · 읽기 0번": async (t) => {
         // 데모의 0.06초 이동 · 진행 바의 150ms 지연(setTimeout) — 쥔 시계로. 실제 시간이면 주 스레드가 0.15초 넘게 막힐 때 두 타이머가 한꺼번에 돌아 진행 바가 잠깐 뜬다
         await t.openHeld()
         await watch(t)
@@ -118,7 +118,7 @@ export default [
           t.eq(
             await t.css(".kui-nav-progress-bar", "background-color"),
             await t.token(BAR, "foreground"),
-            "막대 색"
+            "진행 바 색"
           )
           await t.tick(2000)
           await barIs(t, "detached")
@@ -229,7 +229,7 @@ export default [
         await t.wait(400)
         t.eq(await t.page.locator(BAR).count(), 0, "사라짐")
       },
-      "뒤로 가기 — 주소가 바뀐 바로 뒤(그림 전)에 뒤로 · 막대가 남지 않음":
+      "뒤로 가기 — 주소가 바뀐 바로 뒤(그림 전)에 뒤로 · 진행 바가 남지 않음":
         async (t) => {
           // 느린 기계에서 주소가 바뀐 그림이 그려지기 전에 뒤로 가면 currentKey가 누르기 전 값 그대로다(웹킷은 둘이 한 번에 그려짐) —
           // 스팀덱 리눅스 웹킷에서 진행 바가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
@@ -288,14 +288,14 @@ export default [
           const late = l.at(-1)[1] >= 10_000
           if (late)
             console.log(
-              `관찰 progress 뒤로 — 막대 ${JSON.stringify(l)} · ${JSON.stringify(await t.page.evaluate(() => window.__trace))}`
+              `관찰 progress 뒤로 — 진행 바 ${JSON.stringify(l)} · ${JSON.stringify(await t.page.evaluate(() => window.__trace))}`
             )
           t.ok(
             !late,
             `15초 거둠 전에 꺼짐(${l.at(-1)[1]}ms)${late ? ` · ${JSON.stringify(await t.page.evaluate(() => window.__trace))}` : ""}`
           )
         },
-      "뒤로 가기 — 막대를 그린 전환 그리기가 끊긴 뒤(주입) · 막대가 남지 않음":
+      "뒤로 가기 — 진행 바를 그린 전환 그리기가 끊긴 뒤(주입) · 진행 바가 남지 않음":
         async (t) => {
           // 결정 154: 주소가 바뀐 전환 그리기가 「옮겨졌다」(그리는 중 setState)로 go를 지운 뒤 커밋 전에 뒤로 가기에 끊기면, useState는 그 버려진 값
           // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(루트 예약 0 · 15초 거둠까지 진행 바 — 스팀덱 리눅스 firefox 30회 중 2-6). 그 순서를 주입한다:
@@ -364,7 +364,7 @@ export default [
           t.eq(l.map((x) => x[0]).at(-1), "off", "마지막은 꺼짐")
           t.ok(l.at(-1)[1] < 10_000, `15초 거둠 전에 꺼짐(${l.at(-1)[1]}ms)`)
         },
-      "뒤로 가기 — 막대가 돌지도 남지도 않음": async (t) => {
+      "뒤로 가기 — 진행 바가 돌지도 남지도 않음": async (t) => {
         await t.open()
         await t.$("@slow").click()
         await t.page.waitForURL("**?go=slow")
@@ -374,7 +374,7 @@ export default [
         t.eq(await t.$("@here").textContent(), "처음", "돌아옴")
         t.eq([await log(t), await said(t)], [[], []], "0번")
       },
-      "useNavBusy — 같은 막대가 보였다 사라짐": async (t) => {
+      "useNavBusy — 같은 진행 바가 보였다 사라짐": async (t) => {
         // 진행 바의 150ms 지연 · 데모의 0.9초 바쁨(setTimeout) — 쥔 시계로
         await t.openHeld()
         await watch(t)
@@ -410,26 +410,27 @@ export default [
         )
         t.near(l[1][1], 15000, 300, "15초")
       },
-      "막대가 도는 동안 창을 열고 닫음 — 포커스를 빼앗지 않음": async (t) => {
-        // 진행 바의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.4초 쉼은 늦은 타이머에 진행 바가 아직 없었다). 창의 포커스 옮김(rAF)도 쥔 시계 안
-        await t.openHeld()
-        await t.$("@never").click()
-        await t.tick(400)
-        await barIs(t, "attached")
-        await t.$("@pop").click()
-        await t.page.locator('[data-slot="popover"]').waitFor()
-        await t.tick(100)
-        t.eq(await t.page.locator(BAR).count(), 1, "막대")
-        t.ok(
-          await t.page.evaluate(() =>
-            Boolean(document.activeElement.closest('[data-slot="popover"]'))
-          ),
-          "포커스는 창"
-        )
-        await t.page.keyboard.press("Escape")
-        await t.tick(300)
-        await focusIsHeld(t, "pop", "연 버튼으로")
-      },
+      "진행 바가 도는 동안 다이얼로그를 열고 닫음 — 포커스를 빼앗지 않음":
+        async (t) => {
+          // 진행 바의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.4초 쉼은 늦은 타이머에 진행 바가 아직 없었다). 창의 포커스 옮김(rAF)도 쥔 시계 안
+          await t.openHeld()
+          await t.$("@never").click()
+          await t.tick(400)
+          await barIs(t, "attached")
+          await t.$("@pop").click()
+          await t.page.locator('[data-slot="popover"]').waitFor()
+          await t.tick(100)
+          t.eq(await t.page.locator(BAR).count(), 1, "진행 바")
+          t.ok(
+            await t.page.evaluate(() =>
+              Boolean(document.activeElement.closest('[data-slot="popover"]'))
+            ),
+            "포커스는 다이얼로그"
+          )
+          await t.page.keyboard.press("Escape")
+          await t.tick(300)
+          await focusIsHeld(t, "pop", "연 버튼으로")
+        },
       "동작 줄이기 — 온 너비 · 흐림 0.6 · 멈춤": Object.assign(
         async (t) => {
           await t.open()
@@ -454,65 +455,66 @@ export default [
               "animation-name"
             ),
             "none",
-            "정해지지 않은 막대"
+            "정해지지 않은 진행 바"
           )
         },
         { context: { reducedMotion: "reduce" } }
       ),
-      "진행 막대 — 역할 · 이름 · 값 · 퍼센트 · 앱의 값 텍스트 · 자른 값":
-        async (t) => {
-          await t.open({ theme: "web" })
-          for (const v of [0, 1, 60, 99, 100])
-            t.eq(
-              await bar(t, `v-${v}`),
-              {
-                role: "progressbar",
-                now: String(v),
-                text: `${v}%`,
-                name: "송장.pdf 업로드 중",
-              },
-              `${v}`
-            )
+      "진행 바 — 역할 · 이름 · 값 · 퍼센트 · 앱의 값 텍스트 · 자른 값": async (
+        t
+      ) => {
+        await t.open({ theme: "web" })
+        for (const v of [0, 1, 60, 99, 100])
           t.eq(
-            await bar(t, "text"),
+            await bar(t, `v-${v}`),
             {
               role: "progressbar",
-              now: "3",
-              text: "3 / 8개",
-              name: "명세서.xlsx 업로드 중",
+              now: String(v),
+              text: `${v}%`,
+              name: "송장.pdf 업로드 중",
             },
-            "앱의 글"
+            `${v}`
           )
-          for (const [id, now, text] of [
-            ["over", "100", "100%"],
-            ["minus", "0", "0%"],
-          ]) {
-            const b = await bar(t, id)
-            t.eq([b.now, b.text], [now, text], id)
-          }
-          const f = '[data-testid="v-60"] .kui-progress-fill'
-          t.eq(
-            await t.css(f, "background-color"),
-            await t.token("@v-60", "action"),
-            "채움"
-          )
-          t.eq(
-            (await t.rect('[data-testid="v-60"] .kui-progress-track')).h,
-            8,
-            "높이 8"
-          )
-          t.eq(
-            (await t.rect('[data-testid="row"] .kui-progress-track')).h,
-            4,
-            "줄 안 4"
-          )
-          t.near(
-            (await t.rect(f)).w,
-            (await t.rect('[data-testid="v-60"] .kui-progress-track')).w * 0.6,
-            1,
-            "60%"
-          )
-        },
+        t.eq(
+          await bar(t, "text"),
+          {
+            role: "progressbar",
+            now: "3",
+            text: "3 / 8개",
+            name: "명세서.xlsx 업로드 중",
+          },
+          "앱의 글"
+        )
+        for (const [id, now, text] of [
+          ["over", "100", "100%"],
+          ["minus", "0", "0%"],
+        ]) {
+          const b = await bar(t, id)
+          t.eq([b.now, b.text], [now, text], id)
+        }
+        const f = '[data-testid="v-60"] .kui-progress-fill'
+        t.eq(
+          await t.css(f, "background-color"),
+          await t.token("@v-60", "action"),
+          "채움"
+        )
+        t.eq(
+          (await t.rect('[data-testid="v-60"] .kui-progress-track')).h,
+          8,
+          "높이 8"
+        )
+        t.eq(
+          (await t.rect('[data-testid="row"] .kui-progress-track')).h,
+          4,
+          "줄 안 4"
+        )
+        t.near(
+          (await t.rect(f)).w,
+          (await t.rect('[data-testid="v-60"] .kui-progress-track')).w * 0.6,
+          1,
+          "60%"
+        )
+      },
       "정해지지 않음 — 흐르고 값 속성이 없음": async (t) => {
         await t.open()
         const b = await bar(t, "unknown")
@@ -642,7 +644,7 @@ export default [
           }
         }
       },
-      "axe — 막대가 도는 동안 네 테마": async (t) => {
+      "axe — 진행 바가 도는 동안 네 테마": async (t) => {
         if (t.engine !== "chromium") return
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {
@@ -673,7 +675,7 @@ export default [
                 '[data-testid="v-60"] .kui-progress-track',
                 "background-color"
               )),
-            "진행 막대"
+            "진행 바"
           )
           t.eq(
             await t.css(

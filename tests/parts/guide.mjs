@@ -133,10 +133,10 @@ const accentCheck = (t) =>
       text: {
         "목차 지금 절 글": cr(fg(cur), bg(cur)),
         "목차 다른 절 글": cr(fg(other), bg(nav)),
-        "머리 작은 이름": cr(fg(hero.children[0]), bg(hero)),
-        "머리 제목": cr(fg(hero.querySelector("h1")), bg(hero)),
-        "머리 한 줄": cr(fg(hero.querySelector("h1 + p")), bg(hero)),
-        "머리 링크": cr(fg(hero.querySelector("a")), bg(hero)),
+        "헤더 작은 이름": cr(fg(hero.children[0]), bg(hero)),
+        "헤더 제목": cr(fg(hero.querySelector("h1")), bg(hero)),
+        "헤더 한 줄": cr(fg(hero.querySelector("h1 + p")), bg(hero)),
+        "헤더 링크": cr(fg(hero.querySelector("a")), bg(hero)),
         "절 링크": cr(fg(link), bg(link)),
       },
       line: {
@@ -186,7 +186,7 @@ export default {
   slug: "guide",
   path: "/guide",
   tests: {
-    "D4 절 차례 · 목차 = 절 · 「누가 무엇을」 세 줄 제거 · 머리(이름 · 제목 · 한 줄)":
+    "D4 섹션 차례 · 목차 = 섹션 · 「누가 무엇을」 세 줄 제거 · 헤더(이름 · 제목 · 한 줄)":
       async (t) => {
         await t.open()
         const got = await t.page
@@ -243,10 +243,10 @@ export default {
             ]
           }),
           ["kriedombu-ui", "P", "guide-hero", "28px"],
-          "머리 — 이름 · 제목(넉넉 밀도의 t 28) · 한 줄"
+          "헤더 — 이름 · 제목(넉넉 밀도의 t 28) · 한 줄"
         )
       },
-    "D4 목차 — 넓으면 왼쪽에 붙음 · 지금 절 표시(처음 · 스크롤 · 누름 · 쪽 끝) · 포커스가 절 제목":
+    "D4 목차 — 넓으면 왼쪽에 붙음 · 지금 섹션 표시(처음 · 스크롤 · 클릭 · 페이지 끝) · 포커스가 섹션 제목":
       Object.assign(
         async (t) => {
           await t.open()
@@ -303,7 +303,7 @@ export default {
               Object.fromEntries(
                 Object.keys(got.colors).map((r) => [r, hexRgb(want[r])])
               ),
-              `${mode} 강조 자리 = 웹 테마 역할`
+              `${mode} 강조 영역 = 웹 테마 역할`
             )
             t.ok(
               got.hue >= 60 && got.hue <= 160,
@@ -465,7 +465,7 @@ export default {
               b.closest("[data-theme]")?.dataset.theme,
             ]),
             [theme, mode],
-            `${theme}-${mode} 구역`
+            `${theme}-${mode} 스코프`
           )
           t.eq(
             await axe(t.page, '[data-testid="theme-preview"]'),
@@ -482,7 +482,7 @@ export default {
           )
         }
     },
-    "D4 층별 컴포넌트 수 = 레지스트리 · 층 다섯": async (t) => {
+    "D4 단계별 컴포넌트 수 = 레지스트리 · 단계 다섯": async (t) => {
       await t.open()
       const got = await t.page
         .locator('[data-guide="layers"] [data-layer]')
@@ -498,7 +498,7 @@ export default {
           l.name,
           `${ROWS.filter((r) => r.layer === l.name).length}개`,
         ]),
-        "층별 수"
+        "단계별 수"
       )
     },
     "D4 설치 코드 예 = 데이터 · 패키지 문서(README · docs/)와 같은 글": async (
@@ -527,7 +527,7 @@ export default {
         "패키지 문서에 없는 코드 예"
       )
     },
-    "D10 ④ 템플릿 선택 — 줄 = 데이터(템플릿 이름 · 예제 페이지 링크 · 샘플 화면 링크 · 링크는 샘플 화면 레지스트리 경로) · 배치 규칙 절 안":
+    "D10 ④ 템플릿 선택 — 행 = 데이터(템플릿 이름 · 예제 페이지 링크 · 샘플 화면 링크 · 링크는 샘플 화면 레지스트리 경로) · 배치 규칙 섹션 안":
       async (t) => {
         await t.open()
         const got = await t.page
@@ -541,7 +541,7 @@ export default {
         t.eq(
           got,
           TEMPLATE_PICK.map((r) => [r.name, [r.example, ...r.samples]]),
-          "템플릿 줄 · 예제 페이지 · 샘플 화면"
+          "템플릿 행 · 예제 페이지 · 샘플 화면"
         )
         const known = new Set(screens().map((s) => s.path))
         t.eq(
@@ -613,7 +613,7 @@ export default {
               .trim(),
             p.parentElement.lastElementChild === p,
           ])
-        t.eq([fs, last], [xs, true], "근거 줄 작은 글 · 절 끝")
+        t.eq([fs, last], [xs, true], "근거 줄 작은 글 · 섹션 끝")
         t.eq(await axe(t.page, sec), "", "7절 axe")
       },
     "D4 axe 0 · 넘침 0 — 1280 라이트": async (t) => {
@@ -636,7 +636,7 @@ export default {
             const hero = await t.rect('[data-testid="guide-hero"]')
             t.ok(
               nav.bottom <= hero.y,
-              `링크 줄이 머리 위 ${nav.bottom} ≤ ${hero.y}`
+              `링크 줄이 헤더 위 ${nav.bottom} ≤ ${hero.y}`
             )
             t.eq(await overflow(t), 0, "390 가로 넘침")
             t.eq(await axe(t.page), "", `${mode} axe`)

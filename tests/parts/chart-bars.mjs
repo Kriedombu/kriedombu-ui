@@ -23,8 +23,8 @@ const bars = (t, id) =>
 const opacities = async (t, id) => (await bars(t, id)).map((b) => b[0])
 const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()
 /**
- * 막대 i의 위치(화면 기준) — 공용 t.box(상자가 비지 않고 그림 템플릿 둘 동안 같으며 막대를 감싼 것에 도는 모션이 없을 때 · 5초 넘으면 실패).
- * 파이어폭스는 scaleY(0)인 막대(들어오는 모션의 첫 템플릿 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(측정 2026-11-29: 시각 0에 멈춘 모션에서
+ * 막대 i의 위치(화면 기준) — 공용 t.box(상자가 비지 않고 두 프레임 동안 같으며 막대를 감싼 것에 도는 모션이 없을 때 · 5초 넘으면 실패).
+ * 파이어폭스는 scaleY(0)인 막대(들어오는 모션의 첫 프레임 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(측정 2026-11-29: 시각 0에 멈춘 모션에서
  * {x:56,y:149,0×0} · 크로뮴 · 웹킷은 제 x에 높이 0). 그 위치를 누르면 영역 밖이라 「누르면 선택: "null" ≠ "3"」으로 흔들렸다
  */
 const barBox = (t, id, i) =>
@@ -245,7 +245,7 @@ export default {
         t.eq(name, "주간 매출(12주)", "이름")
         t.ok(
           desc.startsWith("가장 많은 주는 09.21 - 09.27로 1,500,000원"),
-          "설명 = 요약(짧은 꼴 기간 — 결정 162 G19-4)"
+          "설명 = 요약(짧은 형식 기간 — 결정 162 G19-4)"
         )
         t.eq(
           await t
@@ -263,7 +263,7 @@ export default {
           "제목 단계 3"
         )
       },
-    "누락 기능 G19 날짜 축 글은 짧은 꼴 「08.31」(숫자 꼴에서 연도만 뺀 것 · 솎은 뒤 남은 글 모두 · 마지막 칸 11.16)":
+    "누락 기능 G19 날짜 축 글은 짧은 형식 「08.31」(숫자 형식에서 연도만 뺀 것 · 솎은 뒤 남은 글 모두 · 마지막 칸 11.16)":
       async (t) => {
         await t.open()
         await ready(t, "weeks")
@@ -274,11 +274,11 @@ export default {
         t.eq(
           labels.filter((l) => !/^\d{2}\.\d{2}$/.test(l)),
           [],
-          "짧은 꼴이 아닌 축 글"
+          "짧은 형식이 아닌 축 글"
         )
         t.eq(labels.at(-1), "11.16", "끝 라벨")
       },
-    "UC-97-05 · 06 범례 — 목록 + 이름 · 글 + 값 + 몫 · 색 점 장식 · 올리면 같은 칸":
+    "UC-97-05 · 06 범례 — 목록 + 이름 · 글 + 값 + 비율 · 색 점 장식 · 올리면 같은 칸":
       async (t) => {
         await t.open()
         await ready(t, "status")
@@ -290,7 +290,7 @@ export default {
             .first()
             .textContent(),
           "승인 대기56%",
-          "글 · 값 · 몫"
+          "글 · 값 · 비율"
         )
         t.eq(
           await t
@@ -360,7 +360,7 @@ export default {
           `겹침 ${labels[i - 1][0]} · ${labels[i][0]}`
         )
     },
-    "UC-97-08 · 05 40-33 빈 자료 — 제목 · 요약은 남고 그림 자리에 앱의 빈 화면":
+    "UC-97-08 · 05 40-33 빈 데이터 — 제목 · 요약은 남고 그림 영역에 앱의 빈 화면":
       async (t) => {
         await t.open()
         t.eq(await t.page.locator(q("empty", "svg")).count(), 0, "그림 없음")
@@ -526,7 +526,7 @@ export default {
       })
       t.eq(await t.overflow(), 0, "줄인 뒤 넘침")
     },
-    "UC-97-14 다크 — 막대와 판 대비 4.5 이상 · 고른 상태 axe": async (t) => {
+    "UC-97-14 다크 — 막대와 패널 대비 4.5 이상 · 고른 상태 axe": async (t) => {
       for (const mode of ["light", "dark"]) {
         for (const theme of ["web", "admin"]) {
           // 페이지 전체를 그 모드로(Scope의 다크 스코프는 바탕을 칠하지 않아 투명한 차트에는 맞지 않는다)

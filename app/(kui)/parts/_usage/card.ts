@@ -70,12 +70,12 @@ export const CARD: Record<string, Usage> = {
       {
         name: "media",
         of: "ProductCard",
-        note: "photo 대신 아무 그림(Photo 시드 색 플레이스홀더 등 — 그림 비율을 템플릿에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
+        note: "photo 대신 아무 그림(Photo 시드 색 플레이스홀더 등 — 그림 비율을 이미지 영역에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
       },
       {
         name: "ratio",
         of: "ProductCard",
-        note: "그림 템플릿 비율(기본 1:1) — 그리드 밖 카드만. CardGrid 안에서는 그리드 photoRatio 하나가 정함(한 화면 한 비율)",
+        note: "이미지 영역 비율(기본 1:1) — 그리드 밖 카드만. CardGrid 안에서는 그리드 photoRatio 하나가 정함(한 화면 한 비율)",
       },
       {
         name: "orientation",

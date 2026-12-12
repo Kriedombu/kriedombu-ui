@@ -44,7 +44,7 @@ export function layers() {
     meaning: str(m[1], "meaning"),
   }))
   if (!all.length || all.some((l) => !l.name || !l.meaning))
-    throw new Error(`${LAYERS}에서 층을 읽지 못했다 — 꼴이 바뀌었는가`)
+    throw new Error(`${LAYERS}에서 단계를 읽지 못했다 — 형식이 바뀌었는가`)
   return all
 }
 
@@ -71,7 +71,7 @@ export function screens() {
     }))
   if (!all.length || all.some((s) => !s.slug || !s.path))
     throw new Error(
-      `${SCREEN_REGISTRY}에서 샘플 화면 줄을 읽지 못했다 — 레지스트리 꼴이 바뀌었는가`
+      `${SCREEN_REGISTRY}에서 샘플 화면 항목을 읽지 못했다 — 레지스트리 형식이 바뀌었는가`
     )
   const want = only("SCREENS")
   if (want) {
@@ -112,7 +112,7 @@ export function parts() {
     })
   if (!all.length)
     throw new Error(
-      `${PART_DIR}에서 컴포넌트 줄을 읽지 못했다 — 목차 꼴이 바뀌었는가`
+      `${PART_DIR}에서 컴포넌트 항목을 읽지 못했다 — 목차 형식이 바뀌었는가`
     )
   const want = only("PARTS")
   if (want?.includes("none")) return []

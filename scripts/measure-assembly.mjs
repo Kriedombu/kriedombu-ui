@@ -419,19 +419,19 @@ function resolveImport(fromRel, spec, files) {
 // ── 지표 정의(문서에도 그대로 쓴다) ──
 export const METRICS = {
   handSurface:
-    "손으로 만든 서피스 — 날 HTML 요소(소문자 태그) · 디자인 시스템 밖 패키지 요소(next/link Link 등) · HeroUI · 앱 컴포넌트(className을 제 요소로 넘김 — 결함 F8) — 결국 날 요소를 그리는 받는 쪽의 className · *ClassName(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 너비(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 버튼 · 입력(button · select · input · textarea)은 빼고 「손 컨트롤」로 따로 센다. 「필」= radius가 rounded-full뿐인 것(직접 만든 칩). 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…)) + 여백인 「직접 만든 판」도 센다(카드 갈래 · 누락 기능 F13). 참고 줄: 같은 조합이 kui 컴포넌트에 붙은 수(덧칠한 서피스 — 앱 컴포넌트 · HeroUI는 결함 F8 고침부터 직접 만든 서피스로 셈), 테두리 · 그림자 없이 rounded + 그 밖의 배경색(역할 · 팔레트 · 임의 값) + 여백인 「채움 서피스」 수",
+    "직접 만든 서피스 — 네이티브 HTML 요소(소문자 태그) · 디자인 시스템 밖 패키지 요소(next/link Link 등) · HeroUI · 앱 컴포넌트(className을 제 요소로 전달 — 결함 F8) — 결국 네이티브 요소를 그리는 받는 쪽의 className · *ClassName(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 너비(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 버튼 · 입력(button · select · input · textarea)은 빼고 「직접 만든 컨트롤」로 따로 센다. 「필」= radius가 rounded-full뿐인 것(직접 만든 칩). 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 패널 바탕(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…)) + 여백인 「직접 만든 패널」도 센다(카드 종류 · 누락 기능 F13). 참고 줄: 같은 조합이 kui 컴포넌트에 붙은 수(덧칠한 서피스 — 앱 컴포넌트 · HeroUI는 결함 F8 고침부터 직접 만든 서피스로 셈), 테두리 · 그림자 없이 rounded + 그 밖의 배경색(역할 · 팔레트 · 임의 값) + 여백인 「채움 서피스」 수",
   heroImports:
-    "날 HeroUI import — `@heroui/*`를 부르는 import · re-export 문 수(타입만 부르는 문은 따로), 부른 이름별 수, HeroUI 출처 JSX 요소 사용 수",
+    "직접 HeroUI import — `@heroui/*`를 가져오는 import · re-export 문 수(타입만 가져오는 문은 따로), 가져온 이름별 수, HeroUI 출처 JSX 요소 사용 수",
   handParts:
-    "직접 만든 컴포넌트 비율 — 앱이 정의한 React 컴포넌트(대문자 이름의 function · 화살표 · memo/forwardRef 감싼 것 가운데 몸에 JSX가 있는 것) 가운데 kui에 대응 컴포넌트가 있는 것 ÷ kui 컴포넌트 JSX 사용 수. 대응 판정: ① 이름 끝말이 갈래 꼴(카드 Card·Tile / 서피스 Panel·Surface·Box / 칩 Chip·Badge·Tag·Pill / 통계 칸 Stat·Metric·Kpi / 안내 Alert·Notice·Banner·Callout·Empty·Hint·Note·Message) 또는 ② 반환하는 바깥 요소가 직접 만든 서피스이거나 HeroUI Card · Alert · Surface · Chip · Badge · Tag · EmptyState. 단 바깥 요소가 모두 kui 컴포넌트이면 「kui 감싸기」로 빼고 따로 센다. 참고 줄: 그 컴포넌트들의 JSX 사용 수 ÷ kui 사용 수(사용 가중). JSX 요소는 출처별로 센다(react-scanner 꼴 — kui · HeroUI · 앱(상대 · @/ import 또는 같은 파일 정의) · 날 HTML · 다른 패키지 · 모름(동적 태그))",
+    "직접 만든 컴포넌트 비율 — 앱이 정의한 React 컴포넌트(대문자 이름의 function · 화살표 · memo/forwardRef 감싼 것 가운데 몸에 JSX가 있는 것) 가운데 kui에 대응 컴포넌트가 있는 것 ÷ kui 컴포넌트 JSX 사용 수. 대응 판정: ① 이름 끝말이 종류 패턴(카드 Card·Tile / 서피스 Panel·Surface·Box / 칩 Chip·Badge·Tag·Pill / 통계 타일 Stat·Metric·Kpi / 안내 Alert·Notice·Banner·Callout·Empty·Hint·Note·Message) 또는 ② 반환하는 바깥 요소가 직접 만든 서피스이거나 HeroUI Card · Alert · Surface · Chip · Badge · Tag · EmptyState. 단 바깥 요소가 모두 kui 컴포넌트이면 「kui 감싸기」로 빼고 따로 센다. 참고 줄: 그 컴포넌트들의 JSX 사용 수 ÷ kui 사용 수(사용 가중). JSX 요소는 출처별로 센다(react-scanner 형식 — kui · HeroUI · 앱(상대 · @/ import 또는 같은 파일 정의) · 네이티브 HTML · 다른 패키지 · 모름(동적 태그))",
   offTheme:
-    "테마 밖 색 — ① Tailwind 날 팔레트 class(bg/text/border/ring/fill/stroke/from/via/to…-{팔레트}-{50~950} · -white · -black, /투명도 포함) ② 임의 값 색 class(`text-[#…]` · `bg-[rgb(…)]` 등 괄호 안에 hex · rgb · hsl · oklch · lab) ③ 인라인 style 객체의 색 속성에 날 색 값(hex · rgb() · oklch() · 이름 색) ④ SVG 색 속성(fill · stroke · stopColor…)의 날 색 ⑤ CSS 파일 선언 값의 날 hex · rgb · hsl · oklch · lab — 단 색 역할 이름(계약 x-kui-tokens.roles) · --kui-* · --color-{역할} 사용자 정의 속성에 값을 넣는 줄은 「테마 정의」로 따로 센다. 역할 이름 class(bg-surface · text-muted · bg-accent/10)와 var(--…)는 세지 않는다. class는 className만이 아니라 파일의 모든 글 조각에서 찾는다(변형 표 · 상수 포함)",
+    "테마 밖 색 — ① Tailwind 기본 팔레트 class(bg/text/border/ring/fill/stroke/from/via/to…-{팔레트}-{50~950} · -white · -black, /투명도 포함) ② 임의 값 색 class(`text-[#…]` · `bg-[rgb(…)]` 등 괄호 안에 hex · rgb · hsl · oklch · lab) ③ 인라인 style 객체의 색 속성에 하드코딩 색 값(hex · rgb() · oklch() · 이름 색) ④ SVG 색 속성(fill · stroke · stopColor…)의 하드코딩 색 ⑤ CSS 파일 선언 값의 하드코딩 hex · rgb · hsl · oklch · lab — 단 색 역할 이름(계약 x-kui-tokens.roles) · --kui-* · --color-{역할} 사용자 정의 속성에 값을 넣는 줄은 「테마 정의」로 따로 센다. 역할 이름 class(bg-surface · text-muted · bg-accent/10)와 var(--…)는 세지 않는다. class는 className만이 아니라 파일의 모든 글 조각에서 찾는다(변형 표 · 상수 포함)",
   nestedSurface:
-    "중첩 서피스(정적 근사) — 서피스 요소가 같은 파일 JSX 안에서 다른 서피스 요소의 자손(자식 · 속성으로 넘긴 JSX 포함)인 수. 서피스 = kui 서피스 컴포넌트(계약 이름이 Panel·Card·Alert·Banner·EmptyState·ErrorState·ErrorSummary·StatTiles·LinkTiles·EditableSection으로 끝남) — 단 CSS로 서피스가 아님을 확인한 AsidePanel(세로 쌓기 칸) · ErrorState variant=page · EmptyState variant=line은 뺌 — · HeroUI Card · Alert · Surface · className 서피스 조합(카드 꼴 — 필 · 버튼 · 입력 뺌)이 붙은 모든 요소 · 앱 컴포넌트 가운데 3의 카드 · 서피스 · 안내 · 통계 칸 갈래이거나 바깥 요소가 서피스인 것(import를 따라 정의 파일을 찾음). 「앱 컴포넌트 경계」= 그 가운데 안쪽이나 바깥이 앱 컴포넌트인 것. 짝(바깥 > 안쪽)별 수를 함께 낸다. 겹침 허용 짝(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS — 렌더 검사 checkRender와 같은 목록 하나 · 지금 0)에 든 kui 짝은 count에서 빼고 allowed로 따로 센다(판 안 빈 화면은 짝이 아니라 EmptyState variant=line — 서피스 아님). 컴포넌트 안에서 그리는 서피스를 다시 감싸는 경우(kui Panel을 그리는 앱 컴포넌트 ← 다른 파일 Card)는 정의 파일 한 단만 본다 — 렌더한 DOM의 [data-slot] 중첩은 D10 ② DOM 도우미 몫",
+    "중첩 서피스(정적 근사) — 서피스 요소가 같은 파일 JSX 안에서 다른 서피스 요소의 자손(자식 · 속성으로 전달한 JSX 포함)인 수. 서피스 = kui 서피스 컴포넌트(계약 이름이 Panel·Card·Alert·Banner·EmptyState·ErrorState·ErrorSummary·StatTiles·LinkTiles·EditableSection으로 끝남) — 단 CSS로 서피스가 아님을 확인한 AsidePanel(세로 스택 영역) · ErrorState variant=page · EmptyState variant=line은 뺌 — · HeroUI Card · Alert · Surface · className 서피스 조합(카드 형태 — 필 · 버튼 · 입력 뺌)이 붙은 모든 요소 · 앱 컴포넌트 가운데 3의 카드 · 서피스 · 안내 · 통계 타일 종류이거나 바깥 요소가 서피스인 것(import를 따라 정의 파일을 찾음). 「앱 컴포넌트 경계」= 그 가운데 안쪽이나 바깥이 앱 컴포넌트인 것. 짝(바깥 > 안쪽)별 수를 함께 낸다. 겹침 허용 짝(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS — 렌더 검사 checkRender와 같은 목록 하나 · 지금 0)에 든 kui 짝은 count에서 빼고 allowed로 따로 센다(판 안 빈 화면은 짝이 아니라 EmptyState variant=line — 서피스 아님). 컴포넌트 안에서 그리는 서피스를 다시 감싸는 경우(kui Panel을 그리는 앱 컴포넌트 ← 다른 파일 Card)는 정의 파일 한 단만 본다 — 렌더한 DOM의 [data-slot] 중첩은 D10 ② DOM 도우미 몫",
   mixedRadius:
     "섞인 radius — 파일의 모든 글 조각에서 rounded* 코드 예를 모아 값(방향 · 변형 접두 뗌 · none 뺌)의 종류를 센다. 파일마다, 화면마다. 화면 = app 아래 page 파일 하나(라우트) + 그 page에서 import를 따라간 앱 파일 전부. 위쪽 layout · template(껍데기)은 넣지 않고 「껍데기 더하면」 줄로 따로 낸다(껍데기가 모든 변형을 import하면 화면 사이 차이가 사라지므로). 「섞인 화면」= 종류 둘 이상. 참고 줄: rounded-full(필 · 원)을 뺀 종류",
   kuiOverride:
-    "kui 컴포넌트 덧칠 — kui 출처 JSX 요소에 넘긴 className · classNames · style 속성 수(eslint-plugin-react forbid-component-props의 기본 금지 꼴)",
+    "kui 컴포넌트 덧칠 — kui 출처 JSX 요소에 넘긴 className · classNames · style 속성 수(eslint-plugin-react forbid-component-props의 기본 금지 패턴)",
   suppressions:
     "억제 주석 — 주석 안의 eslint-disable(…-line · -next-line 포함) · @ts-ignore · @ts-expect-error · @ts-nocheck · stylelint-disable 수(글 조각 안의 같은 글자는 세지 않음)",
   arbitraryWidth:
@@ -1144,7 +1144,7 @@ export function summaryRows(m) {
   const pct = (x) => (x == null ? "—" : x.toFixed(3))
   return [
     [
-      "1 직접 만든 서피스(날 요소)",
+      "1 직접 만든 서피스(네이티브 요소)",
       `${m.handSurface.count} (카드 ${m.handSurface.card} · 필 ${m.handSurface.pill})`,
     ],
     [
@@ -1157,7 +1157,7 @@ export function summaryRows(m) {
       String(m.handSurface.controls),
     ],
     [
-      "2 날 HeroUI import 문",
+      "2 직접 HeroUI import 문",
       `${m.heroImports.statements} (타입만 ${m.heroImports.typeOnlyStatements}) · JSX ${m.heroImports.jsx}`,
     ],
     [

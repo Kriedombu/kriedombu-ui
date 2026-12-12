@@ -1,6 +1,6 @@
 // 테스트 단위의 바깥 시간 제한 — 브라우저를 띄우는 테스트-도구(scripts/check-*.mjs · scripts/lib/visual-shots.mjs)가 같이 쓴다
 // 원인 패턴: 「안쪽 기다림이 풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춤」 — page.evaluate · context.close에는 시간 제한이 없고,
-//   파이어폭스는 그림 템플릿(rAF) 약속이 풀리지 않는 일이 있다(Mozilla 1937118 · Playwright 30399 · 부하 30회 중 1번 출력 없이 멈춤 — 2026-12-01).
+//   파이어폭스는 프레임(rAF) 약속이 풀리지 않는 일이 있다(Mozilla 1937118 · Playwright 30399 · 부하 30회 중 1번 출력 없이 멈춤 — 2026-12-01).
 //   근거: Playwright Test는 테스트마다 timeout(기본 30초)을 두고, 넘으면 그 테스트 이름으로 실패하고 fixture(context · page)를 닫는다 — 같은 생각을 우리 테스트 도구에
 // 사용법:
 //   const LIMIT = unitLimit(120_000)   // 테스트 도구마다의 기본값(머리 주석에 이유) — 환경 변수 LINE_TIMEOUT_MS가 있으면 그 값
@@ -157,7 +157,7 @@ function watchGone(x, gone, state) {
   const br =
     typeof x.pages === "function" ? x.browser?.() : x.context?.().browser?.()
   if (br && !state.engine)
-    state.engine = `${br.browserType?.().name?.() ?? "엔진"} ${br.version?.() ?? "판 모름"}`
+    state.engine = `${br.browserType?.().name?.() ?? "엔진"} ${br.version?.() ?? "버전 모름"}`
   const onPage = (p) => {
     p.once("crash", () =>
       gone.add("페이지 충돌(page crash — 엔진의 페이지 프로세스가 죽음)")
@@ -210,7 +210,7 @@ export async function runUnit(name, ms, fn) {
       if (gone.size && err instanceof Error) {
         const parts = [...gone]
         if (parts.some((g) => /충돌|끊김/.test(g))) {
-          if (state.engine) parts.push(`판 ${state.engine}`)
+          if (state.engine) parts.push(`버전 ${state.engine}`)
           parts.push(await osEvidence(t0))
         }
         err.kuiEngine = parts.join(" · ")

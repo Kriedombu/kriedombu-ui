@@ -119,7 +119,7 @@ export default {
       await other.goto(`${t.base}/parts/theme-mode`, { waitUntil: "load" })
       await hydratedEl(other, '[data-testid="b-dark"]')
       await t.$("@a-dark").click()
-      t.eq(await t.$("@b-mode").textContent(), "dark", "같은 탭의 다른 묶음")
+      t.eq(await t.$("@b-mode").textContent(), "dark", "같은 탭의 다른 그룹")
       await other.waitForFunction(
         () =>
           document.documentElement.getAttribute("data-theme") === "dark" &&
@@ -191,7 +191,7 @@ export default {
         const m = [...page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
           .map((x) => x[1])
           .find((s) => s.includes(KEY) && s.includes("data-theme-mode"))
-        t.ok(m, "머리 스크립트")
+        t.ok(m, "head 스크립트")
         const want = `sha256-${createHash("sha256").update(m).digest("base64")}`
         await start(t)
         await t.page.waitForFunction(

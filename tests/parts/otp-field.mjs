@@ -51,7 +51,7 @@ export default {
               x.findIndex((y) => y.dataset.active === "true")
             ),
             i,
-            `${i} 지금 자리`
+            `${i} 지금 슬롯`
           )
           await t.type(c)
           await t.wait(80)
@@ -84,7 +84,7 @@ export default {
           )
         }
       },
-    "UC-25-03 Backspace — 앞 자리부터 하나씩": async (t) => {
+    "UC-25-03 Backspace — 앞 슬롯부터 하나씩": async (t) => {
       await t.open()
       await input(t, "a").focus()
       await t.type("123", { delay: 40 })
@@ -130,7 +130,7 @@ export default {
           )
         ),
         true,
-        "자리마다 이름 없음"
+        "슬롯마다 이름 없음"
       )
       // 문자 자동 채움은 값을 한 번에 넣고 input 사건을 낸다
       await el.evaluate((x) => {
@@ -223,7 +223,7 @@ export default {
       await t.wait(80)
       t.eq(await t.$("@done").textContent(), "123456|123457", "두 번")
     },
-    "UC-25-08 · 05 20-32 자리 너비 · 높이 · 사이 8, 좁으면 사이 4 · 너비가 줄고 높이는 그대로 · 넘침 0 · 숫자 굵기 400(입력 글 — HeroUI 600을 덮음)":
+    "UC-25-08 · 05 20-32 슬롯 너비 · 높이 · 사이 8, 좁으면 사이 4 · 너비가 줄고 높이는 그대로 · 넘침 0 · 숫자 굵기 400(입력 글 — HeroUI 600을 오버라이드함)":
       async (t) => {
         await t.open()
         await paste(t, "a", "123456")
@@ -247,7 +247,7 @@ export default {
             })
           )
           for (const [i, s] of r.entries()) {
-            t.eq([s.w, s.h], [h, h], `${d} 자리 ${i}`)
+            t.eq([s.w, s.h], [h, h], `${d} 슬롯 ${i}`)
             if (i) t.near(s.x - r[i - 1].right, 8, 0.05, `${d} 사이 ${i}`)
           }
           for (const w of [256, 280, 288]) {
@@ -358,7 +358,7 @@ export default {
                 .filter((a) => a.animationName !== "caret-blink").length
           ),
           0,
-          "자리 안에 커서 말고 도는 모션 없음"
+          "슬롯 안에 커서 말고 도는 모션 없음"
         )
       },
     "UC-25-09 동작 줄이기 — 커서 · 글자의 모션 없음": Object.assign(
@@ -383,7 +383,7 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "강제 색상 — 자리 테두리와 지금 자리가 갈림": Object.assign(
+    "강제 색상 — 슬롯 테두리와 지금 슬롯이 갈림": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()
@@ -400,7 +400,7 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
-    "UC-25-10 값이 있는 칸에 포커스가 남은 채 문서의 선택이 밖으로 나가면 되찾지 않음 — VoiceOver가 다음 글로 넘어감(결정 190)":
+    "UC-25-10 값이 있는 슬롯에 포커스가 남은 채 문서의 선택이 밖으로 나가면 되찾지 않음 — VoiceOver가 다음 글로 넘어감(결정 190)":
       async (t) => {
         await t.open()
         for (const typed of ["123", "123456"]) {
@@ -447,7 +447,7 @@ export default {
       })
       await t.wait(200)
       t.eq(await t.$("@early-out").textContent(), "1234|1", "알림")
-      t.eq(await shown(t, "early"), "1234__", "자리")
+      t.eq(await shown(t, "early"), "1234__", "슬롯")
     },
   },
 }

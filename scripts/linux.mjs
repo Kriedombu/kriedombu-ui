@@ -153,7 +153,7 @@ if (cmd === "run") {
   // 표준 입력은 그대로 전달한다 — 볼륨 밖 탐침 글을 `pnpm linux run node - < 탐침.cjs`로
   process.exit(
     inContainer(
-      `echo "[linux $(uname -m) · 판 $(cat .linux-src 2>/dev/null)]" >&2; ${quoted}`,
+      `echo "[linux $(uname -m) · 커밋 $(cat .linux-src 2>/dev/null)]" >&2; ${quoted}`,
       { env, stdin: !process.stdin.isTTY }
     )
   )

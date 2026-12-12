@@ -138,7 +138,7 @@ export default [
           "하루 뒤"
         )
       },
-      "표 칸 — 왼쪽 시작이 같음 · 빈칸 없음 · DueText는 한 줄": async (t) => {
+      "표 셀 — 왼쪽 시작이 같음 · 빈칸 없음 · DueText는 한 줄": async (t) => {
         await t.open()
         for (const slot of ["mark", "due-text"]) {
           const all = await t.page

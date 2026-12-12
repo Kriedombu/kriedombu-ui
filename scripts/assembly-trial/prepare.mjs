@@ -310,7 +310,7 @@ export function appFiles(id) {
   )
   if (local !== (c.enable.font === "local"))
     throw new Error(
-      `${id}: README 5절 글꼴 꼴이 조건 표(${c.enable.font})와 다르다`
+      `${id}: README 5절 글꼴 형식이 조건 표(${c.enable.font})와 다르다`
     )
   if (deps.next !== c.next)
     throw new Error(`${id}: README 1절 next ${deps.next} ≠ 조건 표 ${c.next}`)

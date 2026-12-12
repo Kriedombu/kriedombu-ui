@@ -311,7 +311,7 @@ B를 고를 때 사람이 판정할 것(모양 — 원칙 3 「컴포넌트의 �
 | --- | --- | --- |
 | `--kui-screen-h` | `components/styles/tokens.css` 42 · 46 — `100vh`, dvh를 알면 `100dvh`. **아무도 바꾸지 않는 고정값** | 템플릿 최소 높이 · 높이: `templates.css` 73(`.kui-focus-grid` min) · 152(`.kui-list-detail-grid` 800부터 height) · 190(`.kui-doc-frame[data-width=full]` 768부터 height) · 252(`.kui-admin-frame` min) · 260(`.kui-admin-side` height) · `notice.css` 444(`.kui-error[data-variant=page]` min) |
 | `--kui-top-h` | 기본 0 · `usePageVar("--kui-top-h")`가 **합**으로 적음 — 지금 적는 이는 `Banner`(55 위 밴드) 하나(`components/card/Banner.tsx` 54) | 위 템플릿 최소 높이에서 모두 뺌 — **위쪽에는 「쓸 수 있는 높이를 줄이는 공식 자리」가 이미 있다** |
-| `--kui-float-h` | 기본 0 · `StickyBar`가 `<html>`(sticky면 스크롤 템플릿)에 직접 적음(`StickyBar.tsx` 132 — 바 offsetHeight + 계산된 `bottom`, 곧 띄움 `--_gap` + 키버전 올림 `--_lift`). `usePageVar("--kui-float-h")`(큰 값)로도 적을 수 있음 | `base.css` 5-8 `html { scroll-padding-bottom: max(float-h, btt-reach) + 12px }` · `notice.css` 15 토스트 영역. **템플릿 높이 식에는 하나도 없다** |
+| `--kui-float-h` | 기본 0 · `StickyBar`가 `<html>`(sticky면 스크롤 컨테이너)에 직접 적음(`StickyBar.tsx` 132 — 바 offsetHeight + 계산된 `bottom`, 곧 띄움 `--_gap` + 키버전 올림 `--_lift`). `usePageVar("--kui-float-h")`(큰 값)로도 적을 수 있음 | `base.css` 5-8 `html { scroll-padding-bottom: max(float-h, btt-reach) + 12px }` · `notice.css` 15 토스트 영역. **템플릿 높이 식에는 하나도 없다** |
 
 곧 아래쪽은 「포커스 · 앵커 · 토스트가 가리지 않게」(WCAG 2.4.11)만 있고, 「템플릿이 차지할 높이를 줄인다」는 자리가 없다. 위쪽(`--kui-top-h`)과 짝이 맞지 않는다.
 
@@ -1392,7 +1392,7 @@ B(열린 슬롯)는 그림으로는 A와 같다(잎이 같은 컴포넌트를 �
 | --- | --- | --- | --- |
 | G8 `StatTiles` 글 값 | 가 닫힌 패턴 — `StatTile.value`를 `number \| string \| null`로 넓히고 글 값에는 단위 · 「전체의 n%」를 형으로 막음 · 크기는 숫자와 같은 `--kui-t` · 긴 글은 줄바꿈(Ant Design Statistic) | 억제 0(잃은 모양) — 웹이 등급 타일을 숫자 행 밖 `Panel`로 뺀 3곳이 숫자 행 안으로 돌아옴 | 글 값 형태 · 글 값 크기 · 긴 글 값 · 단위와 몫 · 웹 등급 위치 |
 | G9 `dateText` | 가 형식 열거형 — `dateText(value, { style: "numeric" \| "monthDay" \| "long", weekday?, today? })` + `dateTimeText` · ICU 없이 계산 · 요일 낱말은 문구 파일 · 기본은 지금 「2026.10.12」 | 억제 0 — 웹 직접 계산 두 함수(13곳) · 어드민 `lib/format.ts` 날짜 둘이 패키지로 | 형식 수 · 요일 · 괄호 앞 띄움 · 연도 · 위치마다 형식 · `<time>` 래퍼 · 어드민 숫자 형식 · 날짜+시각 |
-| G10 `ProductCard` 그림 비율 | 가 그리드가 하나를 정함 — `CardGrid photoRatio`(기본 1:1 · 여섯) · 그리드 밖 카드는 카드 `ratio` · 세로 템플릿은 사진 · media 모두 그 비율(Shopify Dawn · 결정 116 기본 1:1 유지) | 억제 0(잃은 모양) — 웹 프리셋 2:3 표지 · 데모 16:9가 1:1 템플릿에 들어간 것을 되찾음 | 비율 정하는 위치 · 열 비율 · 기본 비율 · 세로로 긴 셀 · 안 그림과 템플릿이 다를 때 · 가로 형태 |
+| G10 `ProductCard` 그림 비율 | 가 그리드가 하나를 정함 — `CardGrid photoRatio`(기본 1:1 · 여섯) · 그리드 밖 카드는 카드 `ratio` · 세로 이미지 영역은 사진 · media 모두 그 비율(Shopify Dawn · 결정 116 기본 1:1 유지) | 억제 0(잃은 모양) — 웹 프리셋 2:3 표지 · 데모 16:9가 1:1 이미지 영역에 들어간 것을 되찾음 | 비율 정하는 위치 · 열 비율 · 기본 비율 · 세로로 긴 셀 · 안 그림과 이미지 영역이 다를 때 · 가로 형태 |
 | G11 문서째 다시 열기 | 나 동작 버튼 — `CommandResult`에 `reload: true` · `ReloadButton` 공개(`window.location.reload()`) · 근거 Carbon 「Do not use links for actions」 · APG | 억제 0 — 웹 네이티브 `<a>` 둘 · 직접 만든 링크 클래스가 걷힘(모양은 글 링크 → 테두리 작은 버튼) | 요소 · 누르면 하는 일(동작) · 위치 · 글 · 버튼 스타일 · 「다시 시도」와 함께 |
 | G12 `Scope mode="dark"` | 가 — `themeToCss`가 앱이 고른 루트 선택자를 받아 라이트 · 다크 값을 `<html>`과 스코프 두 형식으로 `kriedombu.theme` 레이어에 냄 + `<html>`에만 묶은 테마 블록을 잡는 잎 검사(Radix · Primer · Atlassian · Polaris 패턴) | 억제 0 — 웹 `build-themes.mjs` 직접 쓴 선택자 · `check-tokens.mjs` 맞댐이 바뀜 · 어드민은 문제 없음(계산) | 스코프 모드가 따를 값 · 앱 테마 거는 길 · 겹친 스코프 가까움 · 스코프 바탕 칠 · 짙은 패널 바탕(G6-4와 함께) · 막는 검사 |
 
@@ -1416,7 +1416,7 @@ B(열린 슬롯)는 그림으로는 A와 같다(잎이 같은 컴포넌트를 �
 | 누락 기능 | 권고 | 걷히는 잎 억제 | 사람이 판정할 모양 |
 | --- | --- | --- | --- |
 | G8 `StatTiles` 글 값 | 가 닫힌 패턴 — `StatTile.value`를 `number \| string \| null`로 넓힘. 글 값에는 단위 · 「전체의 n%」를 붙이지 않음(형으로 막음) · 숫자와 같은 값 영역(`--kui-t` 700) · 본문색 · 줄바꿈(자르지 않음) | 억제 아님 — 웹이 등급 타일을 숫자 행 밖 `Panel`로 뺀 것(3곳)을 숫자 행 안 한 타일로 되돌림 | 글 값을 받는 형태 · 글 값 크기 · 긴 글 값 · 단위와 몫 · 웹 등급 위치 |
-| G10 `ProductCard` 그림 비율 | 가 그리드가 하나를 정함 — `CardGrid photoRatio`(기본 1:1 · `PhotoRatio` 여섯) + 그리드 밖 카드는 카드 `ratio`(`variant` · `cardVariant`와 같은 짝) · 세로 그림 템플릿(`photo` · `media` 모두)이 그 비율 · 가로 형태는 지금 그대로 | 억제 아님 — 웹 프리셋 2:3 표지가 1:1 템플릿에 들어간 것 · 데모 16:9가 말없이 1:1이 된 것을 되찾음 | 비율을 정하는 위치 · 열 비율 · 기본 비율 · 세로로 긴 이미지 영역 · 안 그림과 템플릿이 다를 때 · 가로 형태 |
+| G10 `ProductCard` 그림 비율 | 가 그리드가 하나를 정함 — `CardGrid photoRatio`(기본 1:1 · `PhotoRatio` 여섯) + 그리드 밖 카드는 카드 `ratio`(`variant` · `cardVariant`와 같은 짝) · 세로 이미지 영역(`photo` · `media` 모두)이 그 비율 · 가로 형태는 지금 그대로 | 억제 아님 — 웹 프리셋 2:3 표지가 1:1 이미지 영역에 들어간 것 · 데모 16:9가 말없이 1:1이 된 것을 되찾음 | 비율을 정하는 위치 · 열 비율 · 기본 비율 · 세로로 긴 이미지 영역 · 안 그림과 이미지 영역이 다를 때 · 가로 형태 |
 
 G8 · G10 모두 잎 억제(`kui-allow`)는 0이다. 둘 다 옮기면서 **모양을 잃은 것**이다(G3 「등록」 「초대」 아이콘과 같은 종류).
 
@@ -1580,7 +1580,7 @@ const tiles = [
 - 원문(`docs/D10-옮기기-누락-기능.md` 34줄): 「G10 | `ProductCard` | photo 비율 1:1 · 4:5 밖 | 웹 1:1」
 - 관련 결정: `docs/decisions.md:121` 결정 115(D9 — 카드 이미지 영역 · Photo 비율 넷) · `:122` 결정 116(D9 모양 판정 — 「50 ProductCard는 고친 뒤 좋음 — 세로 그림 자리 1:1 템플릿(넣은 그림이 2:3이어도 · 비율 넷 비교를 본 뒤 그대로 · 필요하면 나중에 바꿈)」 · 사용자 「그냥 그대로하자. 필요하면 나중에 비율 바꾸지 뭐.」) · `docs/권고-기록.md:378`(D9 ② 「50 ProductPhoto는 1:1 · 4:5 그대로 — 기초 5 「상품 사진 비율 둘 · 한 화면에서 하나」는 상품에 남기고 표지 · 안내 · 배너 자리에 넷」) · `docs/기초-나머지.md:11`(기초 5 「비율 둘(1:1 · 4:5) … 사케 문제 5의 「비율이 섞인다」를 막고」 — 판정 「제안대로」) · 원본 데이터 `research/w0/foundation.json` 358-427
 - 읽은 곳: kriedombu-ui `master` 40b1717(`components/card/ProductCard.tsx` · `card-variant.tsx` · `components/photo/AspectRatio.tsx` · `Photo.tsx` · `components/styles/card.css` 617-660 · 770-860 · `photo.css` 1-40 · `layout.css` 165-174 · `components/layout/Grid.tsx` 1-41 · `contract/openapi.yaml` 2877-2896 · `app/(kui)/parts/_usage/card.ts` 51-82 · `app/(kui)/parts/_demos/product-card.tsx` · `docs/명세/40-카드-사진-배치-차트.md` 41-45 · 114-146 · 324-344). 웹 3161ad3(읽기만 · 옮기기 전은 `git show 3d2f0e1^` · `b8d1c59^`) · 웹 `docs/역반영-검수-D9.md`. 어드민 811c1ef 사본
-- 쓰는 말: **세로 그림 템플릿** = 세로 형태 카드의 이미지 영역(`.kui-product-media` · 사진 종류는 `Photo`의 비율 템플릿). **안 그림** = `media`로 전달한 그림(제 `ratio`가 있음)
+- 쓰는 말: **세로 이미지 영역** = 세로 형태 카드의 이미지 영역(`.kui-product-media` · 사진 종류는 `Photo`의 이미지 영역). **안 그림** = `media`로 전달한 그림(제 `ratio`가 있음)
 
 ### 1. 잎이 직접 만든 것 · 잃은 것
 
@@ -1588,19 +1588,19 @@ const tiles = [
 
 | # | 어디(웹 3161ad3) | 옮기기 전 | 지금 | 잃은 것 |
 | - | --- | --- | --- | --- |
-| 1 | 프리셋 표지 카드 — `components/presets/d-l1/tile.tsx:21-41` `CardTile` · `d-l3/tile.tsx:20-38` `CoverTile`(둘 다 `media={<CoverPhoto cover={…} />}` — `parts.tsx:41-58`, 기본 `ratio = "2:3"`). 쓰는 곳 D-L1 `home.tsx:247` · `list.tsx:66` · `detail.tsx:83` · D-L3 `home.tsx:64` · `:92` · `list.tsx:70` · `detail.tsx:107` | `3d2f0e1^`(D9 앞): D-L1은 2:3 표지를 카드 너비의 64% 가운데(`classNames.media: "mb-4 w-[64%]"` · 글 가운데 맞춤) · D-L3은 2:3 표지를 셀 너비 전체 + 오른쪽 위 배지. 근거는 도서관 잎 「표지 줄」 · 「4열 그리드」(파일 머리 주석) | 2:3 표지가 세로 그림 템플릿 1:1(`card.css:794-800`)을 채움 — 시드 색 표지 영역이 정사각이 됨 | 책 표지 형태(세로로 긴 표지)이 정사각으로. 웹 D9 검수 「프리셋 카드 — ProductCard(1:1 그림 템플릿 …)」(`docs/역반영-검수-D9.md:77`) |
-| 2 | 데모 — `app/(site)/(sample)/kit/card/page.tsx:28-42` · `kit/save-share/page.tsx:59-64` | D9에서 처음 생김 | `media={<Photo … ratio="16:9" placeholder="stripes" />}` — 안 그림은 16:9인데 템플릿이 1:1로 바꿈. 섹션 설명이 「그림(1:1 템플릿)」(`kit/card/page.tsx:23`) | 16:9가 **말없이** 1:1이 됨(형 · 경고 없음) |
+| 1 | 프리셋 표지 카드 — `components/presets/d-l1/tile.tsx:21-41` `CardTile` · `d-l3/tile.tsx:20-38` `CoverTile`(둘 다 `media={<CoverPhoto cover={…} />}` — `parts.tsx:41-58`, 기본 `ratio = "2:3"`). 쓰는 곳 D-L1 `home.tsx:247` · `list.tsx:66` · `detail.tsx:83` · D-L3 `home.tsx:64` · `:92` · `list.tsx:70` · `detail.tsx:107` | `3d2f0e1^`(D9 앞): D-L1은 2:3 표지를 카드 너비의 64% 가운데(`classNames.media: "mb-4 w-[64%]"` · 글 가운데 맞춤) · D-L3은 2:3 표지를 셀 너비 전체 + 오른쪽 위 배지. 근거는 도서관 잎 「표지 줄」 · 「4열 그리드」(파일 머리 주석) | 2:3 표지가 세로 이미지 영역 1:1(`card.css:794-800`)을 채움 — 시드 색 표지 영역이 정사각이 됨 | 책 표지 형태(세로로 긴 표지)이 정사각으로. 웹 D9 검수 「프리셋 카드 — ProductCard(1:1 이미지 영역 …)」(`docs/역반영-검수-D9.md:77`) |
+| 2 | 데모 — `app/(site)/(sample)/kit/card/page.tsx:28-42` · `kit/save-share/page.tsx:59-64` | D9에서 처음 생김 | `media={<Photo … ratio="16:9" placeholder="stripes" />}` — 안 그림은 16:9인데 이미지 영역이 1:1로 바꿈. 섹션 설명이 「그림(1:1 템플릿)」(`kit/card/page.tsx:23`) | 16:9가 **말없이** 1:1이 됨(형 · 경고 없음) |
 | 3 | 데모 목록 — `app/(site)/(sample)/sample/page.tsx:127` `photo={{ ratio: "1:1" }}` | `b8d1c59^` 123-152: 그림 없는 직접 만든 카드 | 사진 종류 1:1 자리 표시자(아이콘) | 잃은 것 없음 — 옮기며 이미지 영역이 생김 |
 
 - 원문 「웹 1:1」이 위 셋 가운데 어느 곳을 가리키는지는 적혀 있지 않다(웹 `docs/decisions.md` · 커밋 글에 G10 줄 없음 — 확인 못 함). 셋 모두 적었다
 - 가로 형태(`w-l3/card.tsx:21` `orientation="horizontal"` · 그림 열 96)은 안 그림 비율을 그대로 둔다(`card.css` 가로 규칙에 `aspect-ratio` 없음) — 잃은 것 없음
-- 웹 D9 검수 53줄: 「1:1 그림 템플릿으로 카드가 길어져 첫 카드 아래 끝이 1280 × 900 화면 밖」 — 1:1도 이미 카드를 길게 만든다(테스트 고침 기록)
+- 웹 D9 검수 53줄: 「1:1 이미지 영역으로 카드가 길어져 첫 카드 아래 끝이 1280 × 900 화면 밖」 — 1:1도 이미 카드를 길게 만든다(테스트 고침 기록)
 - 어드민(811c1ef): `ProductCard` · `Photo` · `AspectRatio`를 쓰지 않는다 — 같은 패턴 없음
 
 ### 2. 패키지 지금 형태
 
 - `ProductPhoto.ratio?: "1:1" | "4:5"`(`ProductCard.tsx:28-29` 「1:1 · 4:5 — 한 화면에서 하나만」) — 사진 종류는 이 값을 `Photo ratio`에 그대로 전달한다(`:124-133`). 계약 `openapi.yaml:2884` `photo: ProductPhoto`(종류 1) · `:2896` `media: ReactNode`(종류 2)
-- `media` 종류(`:134-138`): `div.kui-product-media`에 넣고, 세로 형태면 그 템플릿이 **1:1 고정**이다 — `.kui-product[data-orientation="vertical"] .kui-product-media { aspect-ratio: 1 }` · 안 비율 템플릿은 `height: 100%; aspect-ratio: auto`로 템플릿을 채움(`card.css:794-800` · 주석 「넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(D9 판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」)」)
+- `media` 종류(`:134-138`): `div.kui-product-media`에 넣고, 세로 형태면 그 이미지 영역이 **1:1 고정**이다 — `.kui-product[data-orientation="vertical"] .kui-product-media { aspect-ratio: 1 }` · 안 이미지 영역은 `height: 100%; aspect-ratio: auto`로 이미지 영역을 채움(`card.css:794-800` · 주석 「넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(D9 판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」)」)
 - 공개 비율 형: `PhotoRatio = "1:1" | "4:5" | "2:3" | "3:4" | "4:3" | "16:9"`(`AspectRatio.tsx:7` · 주석 「상품 사진은 1:1 · 4:5 가운데 하나 … 나머지 넷은 표지 · 안내 · 배너 그림 자리」). `Photo`는 여기에 `"fill"`(`Photo.tsx:34`)
 - 그리드: `CardGrid { size: sm | md | lg; cardVariant: flush | inset }`(`Grid.tsx:13-41`) — `cardVariant`는 컨텍스트(`ProductCardVariantScope`)로 카드에 내려가고, 카드가 다른 `variant`를 적으면 개발 경고(`ProductCard.tsx:96-104`). **「그리드가 정하고 카드는 따른다」의 선례**다. 그리드 셀은 subgrid 두 행(링크 영역 · 값 영역 — `layout.css:165-174` · `card.css:657-661`)이라 같은 행 카드의 값 행이 맞는다
 - 사용법(`_usage/card.ts:51-82`): `photo` 「사진 — { src, ratio, fit } 값」 · 예시 `photo={{ src, ratio: "1:1" }}`. 비율을 고르는 안내는 없다
@@ -1647,7 +1647,7 @@ const tiles = [
 
 | | 가. 그리드가 하나를 정함(닫힌 패턴) | 나. 카드마다 고름(열거형만 넓힘) | 다. 그림 제 비율(Dawn adapt) |
 | --- | --- | --- | --- |
-| API | `CardGrid photoRatio?: PhotoRatio`(기본 `"1:1"` — `cardVariant`처럼 컨텍스트로 내려감) + 그리드 밖 카드는 `ProductCard ratio?: PhotoRatio`(그리드 안에서 다르게 적으면 개발 경고 — `variant`와 같은 규칙). `photo.ratio`는 제거(또는 `ratio`의 옛 이름으로 경고). 세로 그림 템플릿은 사진 · `media` 모두 그 비율. 안 그림의 제 비율이 다르면 템플릿이 이기고 개발 경고(안 비율 템플릿의 `data-ratio`를 개발 중에만 읽음 — 추정 · 설계로 정함) | `photo.ratio: PhotoRatio` · 새 `mediaRatio?: PhotoRatio`(기본 1:1). 섞임은 사용법 글로만 막음 | 세로 `media` 템플릿의 1:1을 제거 — 안 그림 비율 그대로(`LinkCard`와 같게) · 사진 종류는 `photo.ratio: PhotoRatio` |
+| API | `CardGrid photoRatio?: PhotoRatio`(기본 `"1:1"` — `cardVariant`처럼 컨텍스트로 내려감) + 그리드 밖 카드는 `ProductCard ratio?: PhotoRatio`(그리드 안에서 다르게 적으면 개발 경고 — `variant`와 같은 규칙). `photo.ratio`는 제거(또는 `ratio`의 옛 이름으로 경고). 세로 이미지 영역은 사진 · `media` 모두 그 비율. 안 그림의 제 비율이 다르면 이미지 영역이 이기고 개발 경고(안 이미지 영역의 `data-ratio`를 개발 중에만 읽음 — 추정 · 설계로 정함) | `photo.ratio: PhotoRatio` · 새 `mediaRatio?: PhotoRatio`(기본 1:1). 섞임은 사용법 글로만 막음 | 세로 `media` 이미지 영역의 1:1을 제거 — 안 그림 비율 그대로(`LinkCard`와 같게) · 사진 종류는 `photo.ratio: PhotoRatio` |
 | 한 행 섞임 | **형으로 막힘**(그리드 하나 = 비율 하나) — 기초 5를 구조로 지킴 | 막히지 않음(사용법 · 사람 검토) | 늘 섞일 수 있음 — 같은 행 카드의 글이 다른 높이에서 시작(subgrid는 링크 영역째만 맞춤 · 추정) |
 | 원칙 1 | 맞음 — 잎은 그리드에 비율 하나만 고름 | 반 — 카드마다 고르는 길이 열림 | 어긋남 — 그림이 모양을 정함 |
 | 원칙 2 | Dawn 섹션 설정 · Shopify 「consistent aspect ratio」 · Carbon 열거형 · 패키지 `cardVariant` | Carbon 열거형 | Dawn `adapt` |
@@ -1686,8 +1686,8 @@ const tiles = [
 | 1 | 비율을 정하는 위치 | (1) 그리드 하나(`CardGrid photoRatio` + 그리드 밖 카드 `ratio` — 가 · Dawn 섹션 설정) (2) 카드마다(나) (3) 그림 제 비율(다 · Dawn adapt) | (1) |
 | 2 | 열 비율 | (1) `PhotoRatio` 여섯(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) (2) 세로 넷(1:1 · 4:5 · 3:4 · 2:3 — 상품 · 표지) (3) 지금 둘 + 2:3 | (1) — 이미 공개된 형 하나 |
 | 3 | 기본 비율 | (1) 1:1(지금 · Dawn · Shopify) (2) 4:5 | (1) |
-| 4 | 세로로 긴 비율(2:3 · 3:4)의 이미지 영역 | (1) 카드 너비를 다 씀(카드가 길어짐 — D9 「길어 보임」과 같은 물음) (2) 가운데 좁게 64%(옮기기 전 D-L1) (3) 1:1 템플릿에 담음(지금) | (1) — 길면 그리드 `size`로 카드 너비를 줄임. D9 판정과 겹쳐 그림으로 봄 |
-| 5 | 안 그림 비율이 템플릿과 다를 때 | (1) 템플릿이 이김 · 개발 경고 (2) 안 그림이 이김(템플릿 제거) | (1) |
+| 4 | 세로로 긴 비율(2:3 · 3:4)의 이미지 영역 | (1) 카드 너비를 다 씀(카드가 길어짐 — D9 「길어 보임」과 같은 물음) (2) 가운데 좁게 64%(옮기기 전 D-L1) (3) 1:1 이미지 영역에 담음(지금) | (1) — 길면 그리드 `size`로 카드 너비를 줄임. D9 판정과 겹쳐 그림으로 봄 |
+| 5 | 안 그림 비율이 이미지 영역과 다를 때 | (1) 이미지 영역이 이김 · 개발 경고 (2) 안 그림이 이김(이미지 영역 비율 제거) | (1) |
 | 6 | 가로 형태 그림 열 | (1) 안 그림 비율 그대로(지금) (2) 그리드 비율을 따름 | (1) |
 
 #### 판정 페이지에서 지금 컴포넌트로 그리는 법
@@ -1698,10 +1698,10 @@ const tiles = [
 
 카드: `CardGrid size={size} cardVariant={card}` 안에 `ProductCard` 여덟 — `href={HERE(`?at=item-${i}`)}` · `name` · `headingLevel={2}` · `media={<Photo … ratio={안 그림 비율} />}` · `eyebrow`(분류 글) · `description`(한 줄) · `badges={<StatusBadge tone="success">신청 가능</StatusBadge>}`(짝수 카드만) · `price={<Price value="12,000원" note="묶음" />}`. 사진 종류 비교는 `photo={{ ratio: "1:1" | "4:5" }}`(지금 형 안 — 오버라이드 없이 그대로 됨).
 
-**템플릿 비율 흉내** — 카드는 `data-*`를 전달한다(계약 passthrough). 카드마다 `data-demo-ratio={템플릿 비율}`를 달고 이음 CSS가 세로 그림 템플릿만 바꾼다:
+**이미지 영역 비율 흉내** — 카드는 `data-*`를 전달한다(계약 passthrough). 카드마다 `data-demo-ratio={이미지 영역 비율}`를 달고 이음 CSS가 세로 이미지 영역만 바꾼다:
 
 ```
-/* kui-allow overrides: 판정 쪽 후보 흉내(G10 판정 1-5) — 세로 media 템플릿이 1:1뿐이라 비율 후보를 그림으로 보이려고 템플릿을 바꾼다 · 판정 뒤 제거한다 */
+/* kui-allow overrides: 판정 쪽 후보 흉내(G10 판정 1-5) — 세로 media 이미지 영역이 1:1뿐이라 비율 후보를 그림으로 보이려고 이미지 영역 비율을 바꾼다 · 판정 뒤 제거한다 */
 .kui-product[data-demo-ratio="4:5"][data-orientation="vertical"] .kui-product-media { aspect-ratio: 4 / 5; }
 /* … 2:3 · 3:4 · 4:3 · 16:9 같은 꼴 — 1:1은 지금 값이라 줄 없음 */
 ```
@@ -1723,7 +1723,7 @@ const tiles = [
 | `photo` | `0` · `1` | `1`: 사진 종류 `photo={{ ratio: r === "4:5" ? "4:5" : "1:1" }}`(지금 형이 받는 둘 — 아이콘 자리 표시자) |
 | `row` (판정 6) | `0` · `1` | `1`: 그리드 아래 가로 형태 둘 `ProductCard orientation="horizontal" media={<Photo … ratio="2:3" />}`(+ `data-demo-ratio`를 주어도 가로 규칙엔 줄이 없어 그대로임을 보임) |
 
-그림 조합(라이트 · 다크 × 360 · 800 · 1280): 권고 `?look=rec`(1:1) · 표지 그리드 `?r=2:3` · `?r=2:3&size=sm` · `?r=3:4` · `?r=4:5` · 웹 지금 `?look=now` · 옮기기 전 `?look=dl1` · `?look=dl3` · 데모 `?look=kit` · `?r=16:9&inner=16:9` · 섞임 `?at=card` · adapt `?at=adapt` · 템플릿이 이김 `?r=2:3&inner=16:9` · 사진 종류 `?photo=1&r=4:5` · 가로 형태 `?row=1`.
+그림 조합(라이트 · 다크 × 360 · 800 · 1280): 권고 `?look=rec`(1:1) · 표지 그리드 `?r=2:3` · `?r=2:3&size=sm` · `?r=3:4` · `?r=4:5` · 웹 지금 `?look=now` · 옮기기 전 `?look=dl1` · `?look=dl3` · 데모 `?look=kit` · `?r=16:9&inner=16:9` · 섞임 `?at=card` · adapt `?at=adapt` · 이미지 영역이 이김 `?r=2:3&inner=16:9` · 사진 종류 `?photo=1&r=4:5` · 가로 형태 `?row=1`.
 
 ---
 

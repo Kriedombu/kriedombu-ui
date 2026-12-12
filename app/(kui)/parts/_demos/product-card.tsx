@@ -245,7 +245,7 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="media"
-        title="이미지 영역 · 위 글 · 설명(D9) — 사진 대신 아무 그림 · 1:1 템플릿"
+        title="이미지 영역 · 위 글 · 설명(D9) — 사진 대신 아무 그림 · 1:1 비율"
         note="media에 89 Photo의 시드 색 플레이스홀더(장식 — alt 빈 글) · 위 글은 이름 위 · 설명은 규격 아래 두 줄까지. 값 · 동작은 그대로 링크 밖"
       >
         <CardGrid size="md">

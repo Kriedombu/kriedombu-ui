@@ -30,7 +30,7 @@ const lum = (c) => {
 export default {
   slug: "slider",
   tests: {
-    "UC-27-01 끌어서 70 · 막대를 눌러 30 · 값 텍스트와 채움이 함께 · 손잡이 크기 그대로 · 놓을 때 한 번":
+    "UC-27-01 끌어서 70 · 트랙을 눌러 30 · 값 텍스트와 채움이 함께 · 손잡이 크기 그대로 · 놓을 때 한 번":
       async (t) => {
         await t.open()
         const tr = await track(t, "a").boundingBox()
@@ -53,7 +53,7 @@ export default {
         t.near(fill.w, inner.w * 0.7, 1, "채움")
         await t.page.mouse.click(inner.x + inner.w * 0.3, y)
         await t.wait(60)
-        t.eq(await t.$("@v").textContent(), "30", "막대 누름")
+        t.eq(await t.$("@v").textContent(), "30", "트랙 클릭")
         // 손잡이 반쪽만큼의 양 끝도 눌린다
         await t.page.mouse.click(tr.x + tr.width - 3, y)
         await t.wait(60)
@@ -135,7 +135,7 @@ export default {
         "aria-label"
       )
     },
-    "UC-27-04 끝에서 더 눌러도 범위 · 0이면 채움 0, 손잡이는 막대 안 · ko-KR 쉼표 · 어긋난 값":
+    "UC-27-04 끝에서 더 눌러도 범위 · 0이면 채움 0, 손잡이는 트랙 안 · ko-KR 쉼표 · 어긋난 값":
       async (t) => {
         await t.open()
         for (const [id, k, want] of [
@@ -148,7 +148,7 @@ export default {
           await t.page.keyboard.press(k)
           t.eq((await read(t, id))[0], want, `${id} ${k}`)
         }
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         t.eq(
           (await t.rect('[data-testid="zero"] .kui-slider-fill')).w,
@@ -160,7 +160,7 @@ export default {
           const th = await thumb(t, id).boundingBox()
           t.ok(
             th.x >= tr.x - 0.5 && th.x + th.width <= tr.x + tr.width + 0.5,
-            `${id} 막대 안`
+            `${id} 트랙 안`
           )
         }
         t.eq(
@@ -170,7 +170,7 @@ export default {
         )
         t.eq((await read(t, "over"))[0], "100", "범위로 맞춤")
       },
-    "UC-27-05 막대 24 · 손잡이 24 이상 · 밀도와 상관없음 · 둥글게 · 터치":
+    "UC-27-05 트랙 24 · 손잡이 24 이상 · 밀도와 상관없음 · 둥글게 · 터치":
       Object.assign(
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
@@ -229,12 +229,12 @@ export default {
         t.ok(l.right <= o.x + 0.5, `${w} 겹침`)
       }
     },
-    "UC-27-08 값 칸과 함께 — 한쪽을 바꾸면 손잡이 · 채움 · 읽는 값이 함께":
+    "UC-27-08 값 필드와 함께 — 한쪽을 바꾸면 손잡이 · 채움 · 읽는 값이 함께":
       async (t) => {
         await t.open()
         await t.page.locator('[data-testid="amount"] input').first().fill("55")
         await t.wait(80)
-        t.eq(await read(t, "with"), ["55", "55%", "55%"], "값 칸에서")
+        t.eq(await read(t, "with"), ["55", "55%", "55%"], "값 필드에서")
         await input(t, "with").focus()
         await t.page.keyboard.press("ArrowRight")
         await t.wait(80)
@@ -244,7 +244,7 @@ export default {
             .first()
             .inputValue(),
           "56",
-          "막대에서"
+          "트랙에서"
         )
       },
     "UC-27-09 채움과 바탕 3:1(네 테마) · 강제 색상에서 채움이 보임 · 모션 없음":

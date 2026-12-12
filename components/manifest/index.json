@@ -654,7 +654,7 @@
       "id": "document-page",
       "name": "DocumentPage",
       "import": "import { DocumentPage } from \"kriedombu-ui\"",
-      "summary": "화면 높이를 다 쓰는 작업 영역(문서 검토 · 작성) — 위 줄(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
+      "summary": "화면 높이를 다 쓰는 작업 영역(문서 검토 · 작성) — 헤더 행(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/DocumentPage.json"
     },
@@ -1214,7 +1214,7 @@
       "id": "photo",
       "name": "Photo",
       "import": "import { Photo } from \"kriedombu-ui\"",
-      "summary": "카드 · 줄 · 상세의 모든 사진 — 비율 템플릿 안에, 없거나 받지 못하면 자리 표시자(상자 그림 · 시드 색 표지 · 줄무늬)",
+      "summary": "카드 · 줄 · 상세의 모든 사진 — 이미지 영역 안에, 없거나 받지 못하면 자리 표시자(상자 그림 · 시드 색 표지 · 줄무늬)",
       "layer": "원자",
       "manifest": "dist/manifest/components/Photo.json"
     },

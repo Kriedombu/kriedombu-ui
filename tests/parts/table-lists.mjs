@@ -11,7 +11,7 @@ export default [
   {
     slug: "list",
     tests: {
-      "꼴 셋 — plain 위 선 + 줄 아래 선 · card 테두리 + radius · flush 테두리 없음 · 글 크기(UC-42-01)":
+      "variant 셋 — plain 위 선 + 행 아래 선 · card 테두리 + radius · flush 테두리 없음 · 글 크기(UC-42-01)":
         async (t) => {
           for (const [d, py, cp] of [
             ["compact", "8px", "12px"],
@@ -31,12 +31,12 @@ export default [
                 "borderBottomWidth"
               ),
               "1px",
-              "plain 줄 아래"
+              "plain 행 아래"
             )
             t.eq(
               await css(t, '[data-testid="plain"] .kui-rows-row', "paddingTop"),
               py,
-              `${d} 줄 여백`
+              `${d} 행 여백`
             )
             t.eq(
               await css(
@@ -78,7 +78,7 @@ export default [
                 "borderTopWidth"
               ),
               "0px",
-              "한 줄이면 줄 사이 선 없음"
+              "한 행이면 행 사이 선 없음"
             )
           }
           t.eq(
@@ -101,7 +101,7 @@ export default [
             "보조 --x(넉넉 14)"
           )
         },
-      "누르는 줄 — 누르는 자리 = 줄 전체 · plain 올림 row-hover · card 바탕 press · 올림 sel · 읽는 card 줄 surface(UC-42-02)":
+      "누르는 행 — 클릭 영역 = 행 전체 · plain 올림 row-hover · card 바탕 press · 올림 sel · 읽는 card 행 surface(UC-42-02)":
         async (t) => {
           await t.open({ theme: "web" })
           const row = '[data-testid="card"] a.kui-rows-row'
@@ -112,7 +112,7 @@ export default [
           )
           const item = await t.rect('[data-testid="card"] .kui-rows-item')
           const link = await t.rect(row)
-          t.eq([link.w, link.h], [item.w, item.h], "링크 = 줄 전체")
+          t.eq([link.w, link.h], [item.w, item.h], "링크 = 행 전체")
           await t.page.locator(row).first().hover()
           await t.wait(150)
           t.eq(
@@ -132,7 +132,7 @@ export default [
           t.eq(
             await css(t, read, "backgroundColor"),
             await t.token(read, "surface"),
-            "읽는 줄 surface"
+            "읽는 행 surface"
           )
           await t.page.locator(plain).first().hover()
           await t.page.mouse.down()
@@ -145,7 +145,7 @@ export default [
           await t.page.mouse.up()
           await t.page.waitForURL(/o=1/)
         },
-      "키보드 — 링크 줄마다 멈춤 · 포커스 2 안쪽 -2 · Enter 이동(UC-42-03)":
+      "키보드 — 링크 행마다 멈춤 · 포커스 2 안쪽 -2 · Enter 이동(UC-42-03)":
         async (t) => {
           await t.open()
           // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — 포커스와 Enter만 검사한다
@@ -173,7 +173,7 @@ export default [
               document.activeElement?.getAttribute("href")
             ),
             "/parts/list?o=2",
-            "다음 줄"
+            "다음 행"
           )
           await t.page.keyboard.press("Enter")
           await t.page.waitForURL(/o=2/)
@@ -248,7 +248,7 @@ export default [
             .locator('[data-testid="bare"] .kui-rows-main > *')
             .count(),
           1,
-          "없는 자리는 그리지 않음"
+          "없는 슬롯은 그리지 않음"
         )
         t.eq(
           await t.page.locator('[data-testid="bare"] .kui-rows-meta').count(),
@@ -276,7 +276,7 @@ export default [
             t.eq(await t.overflow(), 0, `${w} 넘침`)
           }
         },
-      "줄 0개 — 기본 빈 글 · 앱의 글(05 30-14 · UC-42-08)": async (t) => {
+      "행 0개 — 기본 빈 글 · 앱의 글(05 30-14 · UC-42-08)": async (t) => {
         await t.open()
         t.eq(
           await t.page
@@ -310,7 +310,7 @@ export default [
   {
     slug: "detail-list",
     tests: {
-      "auto — 판 밖 boxed · 판 안 lined(서버에서 CSS로 · UC-44-02)": async (
+      "auto — 패널 밖 boxed · 패널 안 lined(서버에서 CSS로 · UC-44-02)": async (
         t
       ) => {
         await t.open({ theme: "web" })
@@ -320,21 +320,21 @@ export default [
         t.eq(
           await css(t, `${out} dt`, "backgroundColor"),
           await t.token(out, "surface-secondary"),
-          "밖 이름 칸 회색"
+          "밖 이름 셀 회색"
         )
-        t.eq(await css(t, `${out} dt`, "paddingLeft"), "12px", "밖 칸 여백 12")
+        t.eq(await css(t, `${out} dt`, "paddingLeft"), "12px", "밖 셀 여백 12")
         t.eq(await css(t, `${out} dt`, "paddingTop"), "8px", "밖 위아래 8")
         t.eq(await css(t, inn, "borderTopWidth"), "0px", "안 테두리 없음")
         t.eq(
           await css(t, `${inn} dt`, "backgroundColor"),
           "rgba(0, 0, 0, 0)",
-          "안 회색 칸 없음"
+          "안 회색 셀 없음"
         )
         t.eq(await css(t, `${inn} dt`, "paddingLeft"), "0px", "안 이름 좌 0")
         t.eq(
           await css(t, `${inn} dt`, "borderBottomColor"),
           await t.token(inn, "separator"),
-          "안 줄 사이 separator"
+          "안 행 사이 separator"
         )
         t.eq(
           await css(
@@ -343,12 +343,12 @@ export default [
             "borderBottomWidth"
           ),
           "0px",
-          "마지막 줄 선 없음"
+          "마지막 행 선 없음"
         )
         t.eq(
           await css(t, '[data-testid="one"] dd', "borderBottomWidth"),
           "0px",
-          "한 줄 lined 선 없음"
+          "한 행 lined 선 없음"
         )
       },
       "이름 끝에서 값까지 lined 12 · boxed 24 이하 · 긴 이름은 40% 이하(UC-44-03 · 명세 테스트)":
@@ -374,14 +374,14 @@ export default [
           for (const id of ["long-boxed", "long-lined"]) {
             const all = (await t.rect(`[data-testid="${id}"]`)).w
             const dt = (await t.rect(`[data-testid="${id}"] dt`)).w
-            t.ok(dt <= all * 0.4 + 0.5, `${id} 이름 칸 ${dt} / ${all}`)
+            t.ok(dt <= all * 0.4 + 0.5, `${id} 이름 셀 ${dt} / ${all}`)
           }
           t.ok(
             (await t.rect('[data-testid="long-boxed"] dt')).w <= 160.5,
             "boxed 160 이하"
           )
         },
-      "빈 값 「—」 · 0 · 「없음」 · 설명 · 줄 끝 동작 · 버튼은 다음 줄(UC-44-04 · 06)":
+      "빈 값 「—」 · 0 · 「없음」 · 설명 · 행 끝 동작 · 버튼은 다음 줄(UC-44-04 · 06)":
         async (t) => {
           await t.open()
           for (const id of ["v-null", "v-undef", "v-empty"])
@@ -444,7 +444,7 @@ export default [
             "링크색"
           )
           const lr = await t.rect(link)
-          t.ok(lr.h >= 24 && lr.w >= 24, `눌리는 자리 24 — ${lr.w}×${lr.h}`)
+          t.ok(lr.h >= 24 && lr.w >= 24, `터치 영역 24 — ${lr.w}×${lr.h}`)
           t.eq(
             await t.page.locator(link).getAttribute("title"),
             null,
@@ -466,7 +466,7 @@ export default [
           // 이름 셀과 값 셀은 같은 여백(8) 안에서 첫 줄이 시작한다
           t.near(dt.y + 8, dd.y, 0.6, "이름과 첫 줄이 같은 높이")
         },
-      "줄 끝 글 링크(75)는 이동 — 자바스크립트 없이도 · 포커스 링(UC-44-06)":
+      "행 끝 글 링크(75)는 이동 — 자바스크립트 없이도 · 포커스 링(UC-44-06)":
         noJs(async (t) => {
           // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/detail-list`, {
@@ -491,7 +491,7 @@ export default [
           t.eq(await t.overflow(), 0, `${w}`)
         }
       },
-      "stack은 639에서 한 열 · 640에서 두 칸 · two는 639에서도 두 칸(UC-44-07)":
+      "stack은 639에서 한 열 · 640에서 두 열 · two는 639에서도 두 열(UC-44-07)":
         async (t) => {
           await t.open()
           const cols = (id) =>
@@ -507,7 +507,7 @@ export default [
           const dd = await t.rect('[data-testid="stack-639"] dd')
           t.ok(dd.y >= dt.bottom - 0.5, "이름 아래 값")
         },
-      "columns — 640부터 세 칸 · 639는 한 칸씩 · 넷은 900부터 네 칸 · 899는 둘(05 30-21 · UC-44-08)":
+      "columns — 640부터 세 열 · 639는 한 열씩 · 넷은 900부터 네 열 · 899는 둘(05 30-21 · UC-44-08)":
         async (t) => {
           await t.open()
           const cols = (id) =>
@@ -527,7 +527,7 @@ export default [
               "paddingTop"
             ),
             "12px",
-            "칸 여백 12"
+            "셀 여백 12"
           )
           t.eq(
             await css(t, '[data-testid="col-640"] .kui-detail-row', "rowGap"),
@@ -546,7 +546,7 @@ export default [
           const bb = await t.rect('[data-testid="fixed-b"]')
           t.near(a.x - ab.x, b.x - bb.x, 0.5, "값 시작")
         },
-      "dl · dt · dd로 읽힘 · 자식 DetailRow도 같음 · 0줄 · 인쇄에서 감추는 줄(UC-44-01 · 10 · 11)":
+      "dl · dt · dd로 읽힘 · 자식 DetailRow도 같음 · 0행 · 인쇄에서 숨기는 행(UC-44-01 · 10 · 11)":
         async (t) => {
           await t.open()
           t.eq(
@@ -559,7 +559,7 @@ export default [
           t.eq(
             await t.page.locator('[data-testid="values"] dt').count(),
             9,
-            "자식 줄"
+            "자식 행"
           )
           t.eq(
             await t.page
@@ -635,7 +635,7 @@ export default [
             t.eq(
               await css(t, '[data-testid="basic"]', "rowGap"),
               "8px",
-              "줄 사이 · 선 위 8"
+              "행 사이 · 선 위 8"
             )
           }
           const r = await t.page
@@ -653,7 +653,7 @@ export default [
                   '[data-testid="basic"] [data-total] .kui-totals-name'
                 )
               ).y,
-            "보조 줄은 합계 아래"
+            "보조 행은 합계 아래"
           )
         },
       "360 · 320 — 큰 금액 넘침 0 · 이름과 겹치면 값이 다음 줄 오른쪽 · 금액 안에서 끊기지 않음(UC-45-04)":
@@ -675,7 +675,7 @@ export default [
           const val = await t.rect('[data-testid="big-320"] .kui-totals-value')
           t.ok(val.y >= name.bottom - 0.5, "긴 이름이면 값이 다음 줄")
         },
-      "합계만이면 위 선 없음 · 다시 세는 중 높이 변화 0 · 줄도 합계도 없으면 빈 글(UC-45-05 · 06 · 05 30-14)":
+      "합계만이면 위 선 없음 · 다시 세는 중 높이 변화 0 · 행도 합계도 없으면 빈 글(UC-45-05 · 06 · 05 30-14)":
         async (t) => {
           await t.open()
           t.eq(
@@ -691,7 +691,7 @@ export default [
           const alone = await t.rect('[data-testid="alone"] [data-total]')
           t.ok(
             Math.abs(busy.h - 9 - alone.h) <= 0.5, // 선 위 여백 8 + 선 1
-            `스피너로 줄이 높아지지 않음 ${busy.h}`
+            `스피너로 행이 높아지지 않음 ${busy.h}`
           )
           t.eq(
             await t.page
@@ -727,7 +727,7 @@ export default [
                 "paddingBottom"
               ),
               k,
-              `${d} 줄 사이`
+              `${d} 행 사이`
             )
           }
           const line = await t.page

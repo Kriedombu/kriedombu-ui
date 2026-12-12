@@ -87,7 +87,7 @@ export function setPageVar(
     map.size > 1
   )
     console.warn(
-      "kriedombu-ui: --kui-float-h를 적는 막대가 둘 이상입니다 — 큰 값만 씁니다(05 40-37)"
+      "kriedombu-ui: --kui-float-h를 적는 바가 둘 이상입니다 — 큰 값만 씁니다(05 40-37)"
     )
   write(name)
 }

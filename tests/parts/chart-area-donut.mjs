@@ -351,26 +351,33 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "UC-98-11 다크 — 남은 몫 바탕 border가 판과 갈림 · 고른 상태 axe": async (
-      t
-    ) => {
-      for (const mode of ["light", "dark"]) {
-        await t.page.emulateMedia({ colorScheme: mode })
-        await t.open()
-        await ready(t, "donut0")
-        t.ok(
-          (await t.css(q("donut0", ".kui-chart-ring"), "fill")) !==
-            (await t.token("@donut0", "surface")),
-          `${mode} 고리가 보임`
-        )
-        await t.$(svg("donut")).focus()
-        await t.$(svg("area")).focus()
-        await t.page.keyboard.press("Home")
-        t.eq(await axe(t.page, '[data-testid="area"]'), "", `${mode} 영역 axe`)
-        await t.$(svg("donut")).focus()
-        t.eq(await axe(t.page, '[data-testid="donut"]'), "", `${mode} 도넛 axe`)
-      }
-    },
+    "UC-98-11 다크 — 남은 비율 바탕 border가 패널과 갈림 · 고른 상태 axe":
+      async (t) => {
+        for (const mode of ["light", "dark"]) {
+          await t.page.emulateMedia({ colorScheme: mode })
+          await t.open()
+          await ready(t, "donut0")
+          t.ok(
+            (await t.css(q("donut0", ".kui-chart-ring"), "fill")) !==
+              (await t.token("@donut0", "surface")),
+            `${mode} 고리가 보임`
+          )
+          await t.$(svg("donut")).focus()
+          await t.$(svg("area")).focus()
+          await t.page.keyboard.press("Home")
+          t.eq(
+            await axe(t.page, '[data-testid="area"]'),
+            "",
+            `${mode} 영역 axe`
+          )
+          await t.$(svg("donut")).focus()
+          t.eq(
+            await axe(t.page, '[data-testid="donut"]'),
+            "",
+            `${mode} 도넛 axe`
+          )
+        }
+      },
     "UC-98-11 강제 색상 — 조각 경계가 보임": Object.assign(
       async (t) => {
         await t.open()

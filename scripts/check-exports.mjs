@@ -111,7 +111,7 @@ for (const { key, src } of entries) {
       const vd = valueOf(pd)
       if (!vd) {
         fail.push(
-          `${at} — 값이 이름 있는 함수가 아니다(속성 자리에 바로 쓴 함수). 함수 ${want}로 따로 선언하고 내보낸다`
+          `${at} — 값이 이름 있는 함수가 아니다(속성 위치에 바로 쓴 함수). 함수 ${want}로 따로 선언하고 내보낸다`
         )
         continue
       }

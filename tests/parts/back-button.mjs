@@ -6,8 +6,8 @@ const path = (t) => {
   return u.pathname + u.search
 }
 /**
- * 다시 시도의 처리 중 · 화살표 · 스피너를 바뀔 때마다(__log) · 그림 템플릿마다(__frames — 처리 중 내내) 화면 안에서 적는다.
- * 그림 템플릿 기록은 처리 중이 풀리면 멈춘다
+ * 다시 시도의 처리 중 · 화살표 · 스피너를 바뀔 때마다(__log) · 프레임마다(__frames — 처리 중 내내) 화면 안에서 적는다.
+ * 프레임 기록은 처리 중이 풀리면 멈춘다
  */
 const watch = (t, id) =>
   t.page.evaluate((i) => {
@@ -112,7 +112,7 @@ const openFrom = async (t) => {
 export default {
   slug: "back-button",
   tests: {
-    "50:491 테두리 꼴 — 선 control-line 1px · 버튼과 링크가 같은 높이 · 뒤로 감":
+    "50:491 테두리 variant — 선 control-line 1px · 버튼과 링크가 같은 높이 · 뒤로 감":
       async (t) => {
         await openFrom(t)
         for (const id of ["outline", "outline-link"]) {
@@ -149,7 +149,7 @@ export default {
         await t.page.waitForURL("**/parts/button?from=list")
         t.eq(await t.page.evaluate(() => window.__same), 1, "같은 문서")
       },
-    "히스토리가 있으면 앞 화면 — 누름 · Space · Enter · 글 링크 꼴": async (
+    "히스토리가 있으면 앞 화면 — 클릭 · Space · Enter · 글 링크 스타일": async (
       t
     ) => {
       for (const [id, key] of [
@@ -199,13 +199,13 @@ export default {
       await p.locator('[data-testid="history"]').click()
       await p.waitForURL("**/parts/button")
     },
-    "기본 글 「뒤로」 · 글 링크 꼴은 사이 4 · 24 이상 · 포커스 링": async (
+    "기본 글 「뒤로」 · 글 링크 스타일은 사이 4 · 24 이상 · 포커스 링": async (
       t
     ) => {
       await t.open()
       t.ok(/button "뒤로"/.test(await t.aria("@history")), "기본 글")
       t.eq(await t.css("@link", "column-gap"), "4px", "사이")
-      t.ok((await t.rect("@link")).h >= 24, "자리")
+      t.ok((await t.rect("@link")).h >= 24, "터치 영역")
       t.eq(
         await t.css("@link", "color"),
         await t.token("@link", "link"),
@@ -458,7 +458,7 @@ export default {
           await t.page.keyboard.press(key)
         })
     },
-    "화면 새로고침(G11) — 버튼(링크 아님) · 접근성 이름 「화면 새로고침」 · 테두리 꼴 · md는 다시 시도와 같은 높이 · sm은 --kui-c-h-sm(세 밀도)":
+    "화면 새로고침(G11) — 버튼(링크 아님) · 접근성 이름 「화면 새로고침」 · 테두리 variant · md는 다시 시도와 같은 높이 · sm은 --kui-c-h-sm(세 밀도)":
       async (t) => {
         for (const d of ["compact", "regular", "roomy"]) {
           await t.open({ density: d })
@@ -482,7 +482,7 @@ export default {
             t.eq(
               await t.css(`@${id}`, "background-color"),
               await t.token(`@${id}`, "surface"),
-              `${d} ${id} 테두리 꼴`
+              `${d} ${id} 테두리 variant`
             )
           }
           t.eq(

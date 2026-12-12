@@ -4,7 +4,7 @@ import { axe } from "../axe.mjs"
 export default {
   slug: "num",
   tests: {
-    "숫자 넷이 같은 칸에서 세로로 맞음(tabular-nums · 오른쪽 맞춤)": async (
+    "숫자 넷이 같은 열에서 세로로 맞음(tabular-nums · 오른쪽 맞춤)": async (
       t
     ) => {
       await t.open()

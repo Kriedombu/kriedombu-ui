@@ -52,7 +52,7 @@ export default {
       await t.open()
       const snap = await t.$("@bullet").ariaSnapshot()
       t.ok(/^- list/.test(snap.trim()), `목록 ${snap}`)
-      t.eq((snap.match(/listitem/g) ?? []).length, 3, "세 줄")
+      t.eq((snap.match(/listitem/g) ?? []).length, 3, "세 항목")
       t.eq(await t.$("@number3").evaluate((e) => e.tagName), "OL", "ol")
       t.eq(
         await t.css("@number3", "list-style-type"),
@@ -72,11 +72,11 @@ export default {
       )
       t.eq(await t.$("@none").evaluate((e) => e.tagName), "UL", "목록")
     },
-    "번호 목록 열둘 — 왼쪽 20(+ 두 자리 너비) · 줄 사이 8 · 10 이상이 왼쪽에서 잘리지 않음":
+    "번호 목록 열둘 — 왼쪽 20(+ 두 자리 너비) · 항목 사이 8 · 10 이상이 왼쪽에서 잘리지 않음":
       async (t) => {
         await t.open()
         t.eq(await t.css("@number3", "padding-left"), "20px", "왼쪽 20")
-        t.eq(await t.css("@number3", "row-gap"), "8px", "줄 사이")
+        t.eq(await t.css("@number3", "row-gap"), "8px", "항목 사이")
         // 표시 상자는 ::marker라 측정하지 못한다 — 두 자리 칸이 한 자리 칸보다 넓다(최소 「12.」 너비)
         const pad = parseFloat(await t.css("@number", "padding-left"))
         const need = await t.$("@number").evaluate((ol) => {

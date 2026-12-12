@@ -72,7 +72,7 @@ export function ComboBox({
   const [quiet, setQuiet] = useState(false)
   useEffect(() => {
     if (!quiet) return
-    // react-aria의 효과(자식)가 먼저 돈 뒤 바로 푼다 — 그림 템플릿을 기다리면 곧장 다시 들어온 포커스에 안 열린다
+    // react-aria의 효과(자식)가 먼저 돈 뒤 바로 푼다 — 프레임을 기다리면 곧장 다시 들어온 포커스에 안 열린다
     let live = true
     queueMicrotask(() => live && setQuiet(false))
     return () => {

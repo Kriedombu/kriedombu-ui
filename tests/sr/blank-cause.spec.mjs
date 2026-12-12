@@ -43,7 +43,7 @@ const PICK = (
   .filter(Boolean)
 const unknown = PICK.filter((n) => !ALL.some(([name]) => name === n))
 if (unknown.length)
-  throw new Error(`빈줄 탐침 — 없는 꼴: ${unknown.join(" · ")}`)
+  throw new Error(`빈줄 탐침 — 없는 패턴: ${unknown.join(" · ")}`)
 const VARIANTS = ALL.filter(([name]) => PICK.includes(name))
 
 test.use({ extraHTTPHeaders: { "x-kui-view": "canvas" } })

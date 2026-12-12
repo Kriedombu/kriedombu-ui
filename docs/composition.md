@@ -41,7 +41,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 | `orientation` | `"horizontal"` — 그림과 글이 가로로 놓인 줄 카드 목록 |
 
 - 카드에는 비율을 적지 않습니다. 그리드 밖 카드만 `ratio`를 적습니다.
-- 넣은 그림(`media`)의 비율이 템플릿과 다르면 템플릿이 이기고, 개발 중 경고가 나옵니다.
+- 넣은 그림(`media`)의 비율이 이미지 영역과 다르면 이미지 영역이 이기고, 개발 중 경고가 나옵니다.
 - `photo.ratio`는 제거 예정입니다. 아직 받지만 새로 쓰지 않고 `ratio`를 씁니다.
 
 ### Horizontal card lists

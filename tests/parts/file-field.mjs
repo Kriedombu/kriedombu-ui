@@ -72,7 +72,7 @@ const PDF = { name: "끌어온.pdf", size: 2048, type: "application/pdf" }
 export default {
   slug: "file-field",
   tests: {
-    "UC-20-01 칸 어디를 눌러도 파일 창 하나 · 고른 앞뒤 칸 너비 · 최소 높이 58 · 66 · 74 · 버튼 너비 그대로":
+    "UC-20-01 필드 어디를 눌러도 파일 창 하나 · 고른 앞뒤 필드 너비 · 최소 높이 58 · 66 · 74 · 버튼 너비 그대로":
       async (t) => {
         const files = choosers(t)
         for (const [d, h] of [
@@ -104,7 +104,7 @@ export default {
           t.eq(
             [z2.x, z2.width, z2.height],
             [z.x, z.width, z.height],
-            `${d} 칸 그대로`
+            `${d} 필드 그대로`
           )
           const b2 = await t.rect('[data-testid="a"] .kui-file-button')
           t.eq(b2.w, b.w, `${d} 버튼 너비`)
@@ -124,7 +124,7 @@ export default {
           t.ok(r.x >= b2.right, `${d} ×가 버튼을 덮지 않음`)
         }
       },
-    "UC-20-02 × — 창이 열리지 않고 값과 오류를 지우고 포커스는 파일 입력(고리는 칸)":
+    "UC-20-02 × — 창이 열리지 않고 값과 오류를 지우고 포커스는 파일 입력(고리는 필드)":
       async (t) => {
         await t.open()
         await input(t, "a").setInputFiles(pdf())
@@ -351,7 +351,7 @@ export default {
         )
         t.eq(await status(t, "s-nodrop"), "선택한 파일 없음", "바뀌지 않음")
       },
-    "05 20-24 여럿 — 어긴 것만 거절 · 하나 칸에 여럿이면 첫 파일 + 글 · 폴더":
+    "05 20-24 여럿 — 어긴 것만 거절 · 하나 필드에 여럿이면 첫 파일 + 글 · 폴더":
       async (t) => {
         await t.open()
         await drag(t, "many", "drop", [
@@ -421,7 +421,7 @@ export default {
             const b = await t.rect('[data-testid="long"] .kui-file-button')
             const z = await zone(t, "long").boundingBox()
             t.ok(r.x >= b.right - 0.5, `${w} ${density} × 덮음`)
-            t.ok(r.x + r.width <= z.x + z.width, `${w} ${density} 칸 안`)
+            t.ok(r.x + r.width <= z.x + z.width, `${w} ${density} 필드 안`)
           }
     },
     "UC-20-12 상태 — 네 테마의 선 · 바탕, 올림, 비활성(누름 · 놓기 안 됨), 저장 중(모양 그대로)":
@@ -475,7 +475,7 @@ export default {
         )
         t.eq(await t.css("@s-pending", "opacity"), "1", "저장 중 모양")
       },
-    "UC-20-13 밀도 · 다크를 바꿔도 고른 파일 · 아래 글의 왼쪽 = 칸 안 글의 왼쪽(아이콘) · 강제 색상":
+    "UC-20-13 밀도 · 다크를 바꿔도 고른 파일 · 아래 글의 왼쪽 = 필드 안 글의 왼쪽(아이콘) · 강제 색상":
       async (t) => {
         for (const density of DENSITIES) {
           await t.open({ density })

@@ -21,7 +21,7 @@ export default [
   {
     slug: "error-summary",
     tests: {
-      "제출 → 요약에 포커스 · 제목 (4) · 도움말 · 네 줄 · 앞 표시 없음 · 고리":
+      "제출 → 요약에 포커스 · 제목 (4) · 도움말 · 네 항목 · 앞 표시 없음 · 고리":
         async (t) => {
           await t.open()
           t.eq(await t.page.locator(SUM).count(), 0, "처음에는 없음")
@@ -52,7 +52,7 @@ export default [
             "none",
             "앞 표시 없음"
           )
-          t.eq(await t.css(`${SUM} ul`, "row-gap"), "4px", "줄 사이 4")
+          t.eq(await t.css(`${SUM} ul`, "row-gap"), "4px", "항목 사이 4")
           t.eq(await t.css(SUM, "outline-width"), "2px", "고리 2")
           t.eq(await t.css(SUM, "outline-offset"), "2px", "사이 2")
           t.eq(await t.css(SUM, "border-radius"), "12px", "radius --card-r")
@@ -84,7 +84,7 @@ export default [
             )
             .count(),
           0,
-          "읽는 자리 0"
+          "라이브 리전 0"
         )
       },
       "모양 — 65 위험 · 링크는 75 TextLink(inherit · 혼자 선) · 둘레 글색 + 밑줄 · 목록 글 크기 · 올리면 본문색 · 높이 24":
@@ -124,7 +124,7 @@ export default [
             "올리면 본문색"
           )
         },
-      "Tab으로 항목 사이 · Enter로 그 칸(글 · 선택 · 날짜 · 파일)": async (
+      "Tab으로 항목 사이 · Enter로 그 필드(글 · 선택 · 날짜 · 파일)": async (
         t
       ) => {
         for (const [i, want] of [
@@ -146,11 +146,11 @@ export default [
           t.eq(await active(t), want, `Enter ${i + 1}`)
         }
       },
-      "마우스로 항목 → 그 칸": async (t) => {
+      "마우스로 항목 → 그 필드": async (t) => {
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).nth(1).click()
-        t.eq(await active(t), "kind-button", "선택 칸의 눌리는 요소")
+        t.eq(await active(t), "kind-button", "선택 필드의 눌리는 요소")
         t.ok(!t.page.url().includes("#"), "주소 그대로")
       },
       "고정 헤더에 포커스가 가리지 않음 — 아래로도 위로도": async (t) => {
@@ -167,17 +167,19 @@ export default [
             .first()
             .evaluate((el) => el.click())
           await t.wait(400)
-          t.eq(await active(t), "f-name", `${from} 칸`)
+          t.eq(await active(t), "f-name", `${from} 필드`)
           const r = await t.rect("#f-name")
           t.ok(r.y >= 64 && r.bottom <= 900, `${from} 보임 ${r.y}`)
         }
       },
-      "고치면 줄이 줄고 포커스는 칸에 · 다 고치면 요약이 사라짐": async (t) => {
+      "고치면 항목이 줄고 포커스는 필드에 · 다 고치면 요약이 사라짐": async (
+        t
+      ) => {
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).first().click()
         await t.type("박스")
-        t.eq((await links(t)).length, 3, "한 줄 줄어듦")
+        t.eq((await links(t)).length, 3, "한 항목 줄어듦")
         t.eq(
           await t.$(`${SUM} .kui-alert-title-text`).textContent(),
           "입력을 확인해 주십시오 (3)",
@@ -191,7 +193,7 @@ export default [
         t.eq(
           await links(t),
           ["사진 — 한 장 이상 등록해 주십시오."],
-          "마지막 줄"
+          "마지막 항목"
         )
         await t.$("#f-photo").setInputFiles({
           name: "a.png",
@@ -251,14 +253,14 @@ export default [
         await t.$('[data-testid="static"] a').click()
         t.eq(await active(t), "static-name", "href의 요소")
       },
-      "자바스크립트를 꺼도 href로 칸에 감": Object.assign(
+      "자바스크립트를 꺼도 href로 필드에 감": Object.assign(
         async (t) => {
           // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/error-summary`)
           await t.$('[data-testid="static"] a').click()
           await t.page.waitForURL("**#static-name")
           const r = await t.rect("#static-name")
-          t.ok(r.y >= 0 && r.bottom <= 900, `칸이 보임 ${r.y}`)
+          t.ok(r.y >= 0 && r.bottom <= 900, `필드가 보임 ${r.y}`)
         },
         { context: { javaScriptEnabled: false } }
       ),

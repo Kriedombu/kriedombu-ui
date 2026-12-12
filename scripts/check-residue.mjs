@@ -90,7 +90,7 @@ for (const f of ["app", "components"]
   const n = read(f).match(SLOT_OVERRIDE)?.length ?? 0
   if (n)
     failures.push(
-      `컴포넌트 안쪽 칸을 바깥에서 덮는 선택자 ${n}회 — ${f} (컴포넌트의 classNames 자리를 쓴다)`
+      `컴포넌트 안쪽 슬롯을 바깥에서 오버라이드하는 선택자 ${n}회 — ${f} (컴포넌트의 classNames 슬롯을 쓴다)`
     )
 }
 
@@ -147,7 +147,7 @@ else {
       .map((u) => u.split(/[?#]/)[0]),
   }))
   if (!rows.length)
-    failures.push(`샘플 화면 레지스트리에 줄이 없다 — ${SCREEN_REG}`)
+    failures.push(`샘플 화면 레지스트리에 항목이 없다 — ${SCREEN_REG}`)
   const pages = SCREEN_ROOTS.flatMap(([dir, base]) =>
     walk(dir)
       .filter((f) => path.basename(f) === "page.tsx")
@@ -156,7 +156,7 @@ else {
   for (const r of rows) {
     if (!r.slug || !r.urls.length) {
       failures.push(
-        `샘플 화면 레지스트리의 줄에 slug · path가 없다 — ${SCREEN_REG} (${r.slug ?? "slug 없음"})`
+        `샘플 화면 레지스트리의 항목에 slug · path가 없다 — ${SCREEN_REG} (${r.slug ?? "slug 없음"})`
       )
       continue
     }
@@ -173,7 +173,7 @@ else {
   for (const p of pages)
     if (!rows.some((r) => r.urls.some((u) => p.re.test(u))))
       failures.push(
-        `레지스트리 밖 샘플 화면 — ${p.f} (${SCREEN_REG}에 줄 · steps를 더하거나 화면을 지운다)`
+        `레지스트리 밖 샘플 화면 — ${p.f} (${SCREEN_REG}에 항목 · steps를 더하거나 화면을 지운다)`
       )
   const SHELLS = [
     [
@@ -258,7 +258,7 @@ for (const f of KEEP) {
   const m = read(f).match(ONLY_IMPORT)
   if (m)
     failures.push(
-      `사용하는 앱에 남는 코드가 템플릿 전용(@/${m[1]})을 부른다 — ${f} (모델 · 값은 쓰는 쪽이 넘긴다)`
+      `사용하는 앱에 남는 코드가 템플릿 전용(@/${m[1]})을 import한다 — ${f} (모델 · 값은 쓰는 쪽이 전달한다)`
     )
 }
 
@@ -266,12 +266,12 @@ for (const f of KEEP) {
 if (!TEMPLATE) {
   const site = existsSync("lib/site.ts") ? read("lib/site.ts") : ""
   if (/사이트 이름|파생 레포에서 교체|회사명/.test(site))
-    failures.push("자리표시 사이트 값이 남았다 — lib/site.ts")
+    failures.push("자리 표시자 사이트 값이 남았다 — lib/site.ts")
   if (/["'`]\/kit(\/|\?|["'`])/.test(site))
     failures.push("컴포넌트 데모(/kit)을 가리키는 메뉴가 남았다 — lib/site.ts")
   const home = "app/(site)/page.tsx"
   if (existsSync(home) && /자리표시/.test(read(home)))
-    failures.push(`자리표시 첫 화면이 남았다 — ${home}`)
+    failures.push(`자리 표시자 첫 화면이 남았다 — ${home}`)
   for (const f of TEMPLATE_ONLY)
     if (existsSync(f)) failures.push(`템플릿 전용이 남았다 — ${f}`)
   // create-next-app 기본 파비콘(템플릿이 물려받은 app/favicon.ico — 25,931바이트 · sha256 아래) — 사용하는 앱은 제 아이콘으로 바꾼다 (backlog 44)
@@ -291,7 +291,7 @@ if (!TEMPLATE) {
     if (f.endsWith("check-residue.mjs")) continue
     if (/example\.com\/problems\//.test(read(f)))
       failures.push(
-        `problem type의 자리 주소(example.com/problems/)가 남았다 — ${f} (실제 문서 주소로)`
+        `problem type의 자리 표시자 주소(example.com/problems/)가 남았다 — ${f} (실제 문서 주소로)`
       )
   }
 }
@@ -344,7 +344,7 @@ if (TEMPLATE) {
     for (const t of RULE7)
       if (line.includes(t))
         failures.push(
-          `CLAUDE.md:${i + 1} — 규칙 7 템플릿 문장 「${t}」이 남았다(사용하는 앱 판: 「보일러플레이트는 역반영으로만 바뀐다」 + platform-notes 한 줄)`
+          `CLAUDE.md:${i + 1} — 규칙 7 템플릿 문장 「${t}」이 남았다(사용하는 앱 버전: 「보일러플레이트는 역반영으로만 바뀐다」 + platform-notes 한 줄)`
         )
   })
   const start = claude.findIndex((line) => line.startsWith("## 파생 기록"))
@@ -419,7 +419,7 @@ if (!TEMPLATE) {
     )
     if (rows.length < SIAN_MIN)
       failures.push(
-        `docs/시안-대장.md — 갤러리 이름과 원본 링크가 있는 표 줄이 ${rows.length}건(${SIAN_MIN}건 이상)`
+        `docs/시안-대장.md — 갤러리 이름과 원본 링크가 있는 표 행이 ${rows.length}건(${SIAN_MIN}건 이상)`
       )
     if (used.length < 2)
       failures.push(

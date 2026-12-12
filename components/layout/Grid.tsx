@@ -1,6 +1,6 @@
 // 94 CardGrid · Columns · Split — 카드 그리드 · 같은 너비 두세 열 · 본문과 사이드 영역 · 왼쪽 필터 영역(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27)
 // 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다. 보는 너비는 화면이 아니라 루트(부모) 너비
-// 그리드가 안 카드의 variant(cardVariant) · 세로 그림 템플릿 비율(photoRatio)을 정하고 카드는 따른다(ul의 data-card · data-photo-ratio)
+// 그리드가 안 카드의 variant(cardVariant) · 세로 이미지 영역 비율(photoRatio)을 정하고 카드는 따른다(ul의 data-card · data-photo-ratio)
 // 서버 컴포넌트에서도 그린다
 import { Children, type ReactNode } from "react"
 
@@ -23,7 +23,7 @@ export type CardGridProps = DomProps & {
         orientation?: "vertical"
         /** sm 작게 · md 보통 · lg 크게 */
         size?: "sm" | "md" | "lg"
-        /** 안의 50 ProductCard 세로 그림 템플릿 비율(사진 · media 모두) — 그리드 하나에 비율 하나(Shopify Dawn 섹션 image_ratio). 카드에는 비율을 적지 않는다(적으면 그리드가 이김 · 개발 경고) */
+        /** 안의 50 ProductCard 세로 이미지 영역 비율(사진 · media 모두) — 그리드 하나에 비율 하나(Shopify Dawn 섹션 image_ratio). 카드에는 비율을 적지 않는다(적으면 그리드가 이김 · 개발 경고) */
         photoRatio?: PhotoRatio
       }
     | {

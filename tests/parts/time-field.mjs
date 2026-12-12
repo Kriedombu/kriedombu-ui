@@ -63,15 +63,15 @@ const focused = (t) =>
 export default {
   slug: "time-field",
   tests: {
-    "UC-26-01 오후 2시 30분 — 보이는 꼴 · 값 14:30 · 폼": async (t) => {
+    "UC-26-01 오후 2시 30분 — 보이는 형식 · 값 14:30 · 폼": async (t) => {
       await t.open()
       await put(t, "a", true, "230")
-      t.eq(await shown(t, "a"), "오후 2:30", "보이는 꼴")
+      t.eq(await shown(t, "a"), "오후 2:30", "보이는 형식")
       t.eq((await t.$("@log").textContent()).split("|").at(-1), "14:30", "값")
       await t.$("@submit").click()
       t.eq(await t.$("@sent").textContent(), "14:30", "폼")
     },
-    "UC-26-02 00:00 · 12:00 · 23:59 · 못 읽는 글은 빈 칸": async (t) => {
+    "UC-26-02 00:00 · 12:00 · 23:59 · 못 읽는 글은 빈 필드": async (t) => {
       await t.open()
       for (const [v, s] of [
         ["00:00", "오전 12:00"],
@@ -88,11 +88,11 @@ export default {
           x.every((y) => y.dataset.placeholder === "true")
         ),
         true,
-        "빈 구획"
+        "빈 세그먼트"
       )
       t.eq(await t.$("@log").textContent(), "", "처음에 알리지 않음")
     },
-    "UC-26-03 왼 · 오른은 구획 하나 · 오전/오후를 바꾸면 09:05 → 21:05 · 위 · 아래 · Backspace · Enter 제출 0":
+    "UC-26-03 왼 · 오른은 세그먼트 하나 · 오전/오후를 바꾸면 09:05 → 21:05 · 위 · 아래 · Backspace · Enter 제출 0":
       async (t) => {
         await t.open()
         await segs(t, "b").first().focus()
@@ -115,7 +115,11 @@ export default {
         t.eq(await kind(t), "hour", "왼")
         await t.page.keyboard.press("Backspace")
         await t.wait(60)
-        t.eq(await t.$("@b-out").textContent(), "", "구획 하나를 지우면 값 빔")
+        t.eq(
+          await t.$("@b-out").textContent(),
+          "",
+          "세그먼트 하나를 지우면 값 빔"
+        )
         t.ok((await shown(t, "b")).startsWith("오전"), "글은 남음")
         await t.$("@submit").click()
         await t.wait(80)
@@ -131,7 +135,7 @@ export default {
         await t.$("@reset").click()
         t.eq(await shown(t, "b"), "오전 9:05", "밖에서 복원")
       },
-    "W2 D2 26 칸 옆 「오전 | 오후」 — radiogroup 이름 · 고른 칸 = 세그먼트 글 · 칸과 같은 높이 · 사이 8 · 칸 오른쪽 · 세 밀도":
+    "W2 D2 26 필드 옆 「오전 | 오후」 — radiogroup 이름 · 고른 항목 = 세그먼트 글 · 필드와 같은 높이 · 사이 8 · 필드 오른쪽 · 세 밀도":
       async (t) => {
         for (const [d, h] of [
           ["compact", 32],
@@ -153,15 +157,15 @@ export default {
           )
           t.eq(await checked(t, "b"), ["오전"], `${d} 오전 9:05 — 오전 고름`)
           t.eq(await checked(t, "v-23:59"), ["오후"], `${d} 23:59 — 오후 고름`)
-          t.eq(await checked(t, "a"), [], `${d} 빈 칸 — 고른 것 없음`)
+          t.eq(await checked(t, "a"), [], `${d} 빈 필드 — 고른 것 없음`)
           const box = await t.rect('[data-testid="b"] .kui-date-box')
           const p = await t.rect('[data-testid="b"] [data-slot="time-period"]')
-          t.near(p.h, h, 0.5, `${d} 높이 = 칸`)
+          t.near(p.h, h, 0.5, `${d} 높이 = 필드`)
           t.near(p.y, box.y, 0.5, `${d} 위 맞춤`)
-          t.near(p.x - box.right, 8, 0.5, `${d} 칸 오른쪽 8`)
+          t.near(p.x - box.right, 8, 0.5, `${d} 필드 오른쪽 8`)
         }
       },
-    "W2 D2 26 「오전 | 오후」를 누르면 바뀜 — 09:05 → 21:05 → 09:05 · 세그먼트 글도 · 빈 칸은 오전/오후 구획만 채움(값 빔) · 폼에 따로 나가지 않음":
+    "W2 D2 26 「오전 | 오후」를 누르면 바뀜 — 09:05 → 21:05 → 09:05 · 세그먼트 글도 · 빈 필드는 오전/오후 세그먼트만 채움(값 빔) · 폼에 따로 나가지 않음":
       async (t) => {
         await t.open()
         await radio(t, "b", "오후").click()
@@ -185,7 +189,7 @@ export default {
             document.querySelector('[data-testid="a"] .kui-date-segment')
               ?.textContent === "오후"
         )
-        t.eq(await checked(t, "a"), ["오후"], "빈 칸 — 오후 고름")
+        t.eq(await checked(t, "a"), ["오후"], "빈 필드 — 오후 고름")
         t.eq(
           await t.$("@log").textContent(),
           "",
@@ -201,12 +205,12 @@ export default {
         await t.$("@submit").click()
         t.eq(await t.$("@sent").textContent(), "14:30", "폼에는 시각 하나")
       },
-    "W2 D2 26 「오전 | 오후」 키보드 — APG radio: Tab은 고른 칸에 한 번 · 방향키는 옮기며 고름(끝에서 돌아감) · Space · 구획 방향키도 그대로":
+    "W2 D2 26 「오전 | 오후」 키보드 — APG radio: Tab은 고른 항목에 한 번 · 방향키는 옮기며 고름(끝에서 돌아감) · Space · 세그먼트 방향키도 그대로":
       async (t) => {
         await t.open()
         await segs(t, "b").last().focus()
         await tab(t)
-        t.eq(await focused(t), ["radio", "오전", "b"], "Tab — 고른 칸(오전)")
+        t.eq(await focused(t), ["radio", "오전", "b"], "Tab — 고른 항목(오전)")
         await t.page.keyboard.press("ArrowRight")
         await t.page.waitForFunction(
           () =>
@@ -240,20 +244,20 @@ export default {
         await tab(t)
         t.ok(
           (await focused(t))[2] !== "b",
-          "Tab 한 번에 묶음을 나감(칸마다 멈추지 않음)"
+          "Tab 한 번에 그룹을 나감(항목마다 멈추지 않음)"
         )
         await tab(t, "Shift+")
         t.eq(
           await focused(t),
           ["radio", "오전", "b"],
-          "Shift+Tab — 고른 칸으로 돌아옴"
+          "Shift+Tab — 고른 항목으로 돌아옴"
         )
         await tab(t, "Shift+")
-        t.eq(await kind(t), "minute", "Shift+Tab — 분 구획")
+        t.eq(await kind(t), "minute", "Shift+Tab — 분 세그먼트")
         // 빈 필드: Tab이 첫 칸(오전)에 오고 Space로 고름
         await segs(t, "a").last().focus()
         await tab(t)
-        t.eq(await focused(t), ["radio", "오전", "a"], "빈 칸 — 첫 칸")
+        t.eq(await focused(t), ["radio", "오전", "a"], "빈 필드 — 첫 항목")
         await t.page.keyboard.press("Space")
         await t.page.waitForFunction(
           () =>
@@ -269,7 +273,11 @@ export default {
             document.querySelector('[data-testid="b-out"]').textContent ===
             "21:05"
         )
-        t.eq(await checked(t, "b"), ["오후"], "구획 방향키 → 나눔 버튼도 오후")
+        t.eq(
+          await checked(t, "b"),
+          ["오후"],
+          "세그먼트 방향키 → 나눔 버튼도 오후"
+        )
       },
     "W2 D2 26 axe — 「오전 | 오후」가 붙은 쪽 네 테마(radiogroup · radio 이름 · 대비)":
       async (t) => {
@@ -281,18 +289,17 @@ export default {
             t.eq(await axe(t.page), "", `${theme} ${mode}`)
           }
       },
-    "W2 D2 26 24시간제 칸에는 「오전 | 오후」가 없음 — 구획 시 · 분": async (
-      t
-    ) => {
-      await t.open()
-      t.eq(await period(t, "h24").count(), 0, "나눔 버튼 없음")
-      t.eq(
-        await segs(t, "h24").evaluateAll((x) => x.map((y) => y.dataset.type)),
-        ["hour", "minute"],
-        "구획"
-      )
-      t.eq(await shown(t, "h24"), "21:05", "24시간 글")
-    },
+    "W2 D2 26 24시간제 필드에는 「오전 | 오후」가 없음 — 세그먼트 시 · 분":
+      async (t) => {
+        await t.open()
+        t.eq(await period(t, "h24").count(), 0, "나눔 버튼 없음")
+        t.eq(
+          await segs(t, "h24").evaluateAll((x) => x.map((y) => y.dataset.type)),
+          ["hour", "minute"],
+          "구획"
+        )
+        t.eq(await shown(t, "h24"), "21:05", "24시간 글")
+      },
     "W2 D2 26 읽기 전용 · 저장 중 · 비활성 — 눌러도 그대로 · aria-readonly · aria-disabled":
       async (t) => {
         await t.open()
@@ -320,7 +327,7 @@ export default {
           "비활성 버튼"
         )
       },
-    "UC-26-04 구획 셋이 spinbutton · 묶음 이름 · 중복 id 0 · group 하나 · 감춘 방향 글자 없음":
+    "UC-26-04 세그먼트 셋이 spinbutton · 그룹 이름 · 중복 id 0 · group 하나 · 숨긴 방향 글자 없음":
       async (t) => {
         await t.open()
         t.eq(
@@ -353,7 +360,7 @@ export default {
           await t.page
             .getByRole("group", { name: "방문 시각", exact: true })
             .count(),
-          "묶음 이름"
+          "그룹 이름"
         )
         t.ok(
           !/[\u2066-\u2069]/.test(await t.$("@a").textContent()),
@@ -418,47 +425,48 @@ export default {
         t.eq(await shown(t, `s-${n}`), "오후 2:30", `${n} 값`)
       }
     },
-    "UC-26-07 필수를 비우고 냄 — 첫 구획 포커스 · 오류 글 한 번": async (t) => {
+    "UC-26-07 필수를 비우고 냄 — 첫 세그먼트 포커스 · 오류 글 한 번": async (
+      t
+    ) => {
       await t.open()
       await spyLive(t, "need")
       await t.$("@need-go").click()
       await t.wait(400)
-      t.eq(await kind(t), "dayPeriod", "첫 구획")
+      t.eq(await kind(t), "dayPeriod", "첫 세그먼트")
       t.eq(await err(t, "need"), ["시각을 입력해 주십시오"], "글")
       t.eq(await liveLog(t), [], "live 없음")
     },
-    "UC-26-08 구획 24 × 24 · 칸 높이 · 아래 글 맞춤 · 360 · 320 넘침 0": async (
-      t
-    ) => {
-      for (const [d, h] of [
-        ["compact", 32],
-        ["regular", 40],
-        ["roomy", 48],
-      ]) {
-        await t.open({ density: d })
-        t.eq((await t.rect('[data-testid="b"] .kui-box')).h, h, `${d} 높이`)
-        for (const r of await segs(t, "b").evaluateAll((x) =>
-          x.map((y) => {
-            const b = y.getBoundingClientRect()
-            return [b.width, b.height]
-          })
-        ))
-          t.ok(r[0] >= 24 && r[1] >= 24, `${d} 구획 ${r}`)
-        const l = await lefts(t, "a")
-        t.near(l.note, l.text, 0.01, `${d} 아래 글`)
-        t.near(
-          (await segs(t, "a").first().boundingBox()).x,
-          l.text,
-          0.01,
-          `${d} 구획`
-        )
-      }
-      for (const w of [360, 320]) {
-        await t.page.setViewportSize({ width: w, height: 800 })
-        await t.open()
-        t.eq(await t.overflow(), 0, `${w} 넘침`)
-      }
-    },
+    "UC-26-08 세그먼트 24 × 24 · 필드 높이 · 아래 글 맞춤 · 360 · 320 넘침 0":
+      async (t) => {
+        for (const [d, h] of [
+          ["compact", 32],
+          ["regular", 40],
+          ["roomy", 48],
+        ]) {
+          await t.open({ density: d })
+          t.eq((await t.rect('[data-testid="b"] .kui-box')).h, h, `${d} 높이`)
+          for (const r of await segs(t, "b").evaluateAll((x) =>
+            x.map((y) => {
+              const b = y.getBoundingClientRect()
+              return [b.width, b.height]
+            })
+          ))
+            t.ok(r[0] >= 24 && r[1] >= 24, `${d} 세그먼트 ${r}`)
+          const l = await lefts(t, "a")
+          t.near(l.note, l.text, 0.01, `${d} 아래 글`)
+          t.near(
+            (await segs(t, "a").first().boundingBox()).x,
+            l.text,
+            0.01,
+            `${d} 세그먼트`
+          )
+        }
+        for (const w of [360, 320]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w} 넘침`)
+        }
+      },
     "UC-26-09 시간대 · 서머타임에 밀리지 않음 · 영어 브라우저에서도 오전/오후":
       Object.assign(
         async (t) => {
@@ -475,7 +483,9 @@ export default {
         },
         { context: { timezoneId: "America/New_York", locale: "en-US" } }
       ),
-    "UC-26-10 밀도 · 다크를 바꿔도 값 · 강제 색상에서 지금 구획": async (t) => {
+    "UC-26-10 밀도 · 다크를 바꿔도 값 · 강제 색상에서 지금 세그먼트": async (
+      t
+    ) => {
       await t.open()
       await segs(t, "b").first().focus()
       await setLook(
@@ -491,10 +501,10 @@ export default {
           .first()
           .evaluate((x) => getComputedStyle(x).outlineStyle),
         "solid",
-        "지금 구획"
+        "지금 세그먼트"
       )
     },
-    "05 20-5 하이드레이션 전에는 구획이 편집되지 않음": async (t) => {
+    "05 20-5 하이드레이션 전에는 세그먼트가 편집되지 않음": async (t) => {
       await beforeHydration(t, "time-field", async () => {
         t.eq(
           await segs(t, "early").evaluateAll((x) =>
@@ -511,11 +521,11 @@ export default {
       async (t) => {
         await otherIcuLiterals(t)
         await t.open()
-        t.eq(await shown(t, "b"), "오전 9:05", "값 있는 칸")
+        t.eq(await shown(t, "b"), "오전 9:05", "값 있는 필드")
         await put(t, "a", true, "230")
         t.eq(await shown(t, "a"), "오후 2:30", "친 뒤")
       },
-    "05 15 런타임 ICU 오전/오후 글과 상관없이(브라우저에 「AM · PM」을 심음 — 스팀덱 리눅스 웹킷) — 보이는 꼴 · 읽는 글 · 「오」 치기 · 붙이기 오류 0":
+    "05 15 런타임 ICU 오전/오후 글과 상관없이(브라우저에 「AM · PM」을 심음 — 스팀덱 리눅스 웹킷) — 보이는 형식 · 읽는 글 · 「오」 치기 · 붙이기 오류 0":
       async (t) => {
         await otherIcuDayPeriod(t)
         await t.open()
@@ -532,7 +542,7 @@ export default {
           ),
           "심음"
         )
-        t.eq(await shown(t, "b"), "오전 9:05", "값 있는 칸")
+        t.eq(await shown(t, "b"), "오전 9:05", "값 있는 필드")
         t.eq(
           await segs(t, "b").evaluateAll((x) =>
             x.slice(0, 2).map((y) => y.getAttribute("aria-valuetext"))

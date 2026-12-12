@@ -15,7 +15,7 @@ info:
 paths: {}
 # ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──
 x-kui:
-  description: "컴포넌트의 공개 API — 진입점마다 내보내는 이름 · 컴포넌트 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 컴포넌트가 정하는 값은 빈칸이고 사용법의 「기본」 설명이 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)"
+  description: "컴포넌트의 공개 API — 진입점마다 내보내는 이름 · 컴포넌트 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 섹션은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 컴포넌트가 정하는 값은 빈칸이고 사용법의 「기본」 설명이 맞춘다. 판별 유니언 속성은 분기마다 모으고 일부 분기에만 있으면 only(판별 속성=값)"
   package: "kriedombu-ui"
   entries:
     ".":
@@ -4063,7 +4063,7 @@ x-kui:
       source: "components/behavior/list-back.ts"
       signature: ["(href: string, path: string, query: string) => string"]
 x-kui-tokens:
-  description: "토큰 이름 — 화면 · 사용하는 앱은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 층 · 테마 생성기이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다"
+  description: "토큰 이름 — 화면 · 사용하는 앱은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 레이어 · 테마 생성기이고 이 섹션은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다"
   source: "components/tokens/tokens.json"
   density:
     - "--kui-c-h"
@@ -4169,19 +4169,19 @@ x-kui-tokens:
         setBy: ["components/table/DetailList.tsx"]
       "--kui-focus-offset":
         readBy: ["components/styles/base.css"]
-        setBy: "없음 — CSS의 기본값으로 읽는다(부르는 쪽이 넣을 수 있음)"
+        setBy: "없음 — CSS의 기본값으로 읽는다(호출하는 쪽이 넣을 수 있음)"
       "--kui-font-body":
         readBy: ["components/styles/base.css"]
-        setBy: "없음 — CSS의 기본값으로 읽는다(부르는 쪽이 넣을 수 있음)"
+        setBy: "없음 — CSS의 기본값으로 읽는다(호출하는 쪽이 넣을 수 있음)"
       "--kui-font-mono":
         readBy: ["components/styles/text.css"]
-        setBy: "없음 — CSS의 기본값으로 읽는다(부르는 쪽이 넣을 수 있음)"
+        setBy: "없음 — CSS의 기본값으로 읽는다(호출하는 쪽이 넣을 수 있음)"
       "--kui-list-row-h":
         readBy: ["components/styles/button.css"]
-        setBy: "없음 — CSS의 기본값으로 읽는다(부르는 쪽이 넣을 수 있음)"
+        setBy: "없음 — CSS의 기본값으로 읽는다(호출하는 쪽이 넣을 수 있음)"
       "--kui-otp-count":
         readBy: ["components/styles/input.css"]
-        setBy: "없음 — CSS의 기본값으로 읽는다(부르는 쪽이 넣을 수 있음)"
+        setBy: "없음 — CSS의 기본값으로 읽는다(호출하는 쪽이 넣을 수 있음)"
       "--kui-otp-n":
         readBy: ["components/styles/input.css"]
         setBy: ["components/input/OTPField.tsx"]
@@ -4194,7 +4194,7 @@ x-kui-tokens:
   roles:
     source: "components/theme/generate.ts · components/theme/darren.ts"
     spec: "docs/명세/01-테마.md 2"
-    css: "테마가 이름 그대로 CSS 변수로 쓴다(--accent 꼴 · components/themes/*.css)"
+    css: "테마가 이름 그대로 CSS 변수로 쓴다(--accent 형식 · components/themes/*.css)"
     names:
       - "accent"
       - "accent-foreground"
@@ -4290,7 +4290,7 @@ x-planned:
       reason: "컴포넌트 목록 「해당 없음」(쓰는 화면 없음)이고 데모에 그려져 있지 않다."
       evidence:
         - "docs/명세/30-표와-목록.md 「47 Tree — 트리」"
-        - "docs/컴포넌트-목록.md 「47 Tree」 줄 — 해당 없음"
+        - "docs/컴포넌트-목록.md 「47 Tree」 행 — 해당 없음"
         - "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
         - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)"
     ContextMenu:
@@ -4300,7 +4300,7 @@ x-planned:
       reason: "컴포넌트 목록 111 「해당 없음」(쓰는 화면 없음), 데모에도 그리지 않았습니다(`데모.jsx:211` 「쓰는 화면이 없어 그리지 않은 것」). 행의 동작은 RowMenu(40)를 씁니다."
       evidence:
         - "docs/명세/60-이동-글.md 「111 ContextMenu — 오른쪽 클릭 메뉴」"
-        - "docs/컴포넌트-목록.md 「111 ContextMenu」 줄 — 해당 없음"
+        - "docs/컴포넌트-목록.md 「111 ContextMenu」 행 — 해당 없음"
         - "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
         - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)"
     ProgressCircle:
@@ -4310,7 +4310,7 @@ x-planned:
       reason: "컴포넌트 목록 113 「해당 없음」(쓰는 화면 없음 · 처리 중 표시로 충분), 데모에도 그림이 없다."
       evidence:
         - "docs/명세/50-창-알림-상태.md 「113 ProgressCircle — 진행 원」"
-        - "docs/컴포넌트-목록.md 「113 ProgressCircle」 줄 — 해당 없음"
+        - "docs/컴포넌트-목록.md 「113 ProgressCircle」 행 — 해당 없음"
         - "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
         - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)"
 # ── 만들어진 절 끝 ──

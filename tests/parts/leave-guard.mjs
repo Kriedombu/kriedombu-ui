@@ -53,7 +53,7 @@ export default [
   {
     slug: "leave-guard",
     tests: {
-      "바꾼 채 링크 — 묻는 창 · 글 · 그림 · 색 · 버튼으로만(UC-61-01 · 04)":
+      "바꾼 채 링크 — 질문 다이얼로그 · 글 · 그림 · 색 · 버튼으로만(UC-61-01 · 04)":
         async (t) => {
           await t.open({ theme: "web" })
           await hydrated(t, '[data-testid="to-mark"]')
@@ -132,7 +132,7 @@ export default [
         async (t) => {
           await t.open()
           await hydrated(t, '[data-testid="to-mark"]')
-          for (const when of ["창이 빠지자마자", "돌아온 바로 뒤"]) {
+          for (const when of ["다이얼로그가 빠지자마자", "돌아온 바로 뒤"]) {
             await dirty(t)
             await t.$("@to-mark").click()
             await asked(t)
@@ -192,7 +192,7 @@ export default [
           t.eq(await t.$("@a-memo").inputValue(), "요청", "값")
           await stay(t)
           here(t, "계속")
-          await focusIs(t, "a-memo", "마지막 칸")
+          await focusIs(t, "a-memo", "마지막 필드")
           await back(t)
           await asked(t)
           await t.$(GO).click()
@@ -377,7 +377,7 @@ export default [
         await t.$("@to-mark").click()
         await asked(t)
       },
-      "formRef 꼴 · 안에서 조절되는 칸(13 Field) — 바꾸면 묻고 · 되돌리면 0 · 저장 뒤에는 저장한 값이 처음 값":
+      "formRef 패턴 · 안에서 조절되는 필드(13 Field) — 바꾸면 묻고 · 되돌리면 0 · 저장 뒤에는 저장한 값이 처음 값":
         async (t) => {
           const name = (t) => control(t, "early")
           await t.open()
@@ -403,7 +403,7 @@ export default [
           await t.$("@to-mark").click()
           await t.page.waitForURL("**/parts/mark")
         },
-      "formRef 꼴 · 선택 칸(31) — 입력 사건 없이 바뀐 값도 뒤로 가기에 묻는다 · 되돌리면 칸을 제거":
+      "formRef 패턴 · 선택 필드(31) — 입력 사건 없이 바뀐 값도 뒤로 가기에 묻는다 · 되돌리면 칸을 제거":
         async (t) => {
           await start(t)
           const len = await t.page.evaluate(() => history.length)
@@ -431,7 +431,9 @@ export default [
           await back(t)
           await atStart(t)
         },
-      "formRef 꼴 · 하이드레이션 전에 친 글도 바뀐 것(05 20-5)": async (t) => {
+      "formRef 패턴 · 하이드레이션 전에 친 글도 바뀐 것(05 20-5)": async (
+        t
+      ) => {
         await beforeHydration(t, "leave-guard", async () => {
           // 웹킷은 하이드레이션 전(스크립트를 막은 동안) 클릭의 「멈춘 요소」 기다림이 끝나지 않는다 — 포커스로
           await control(t, "early").focus()

@@ -3,7 +3,7 @@ import type { Usage } from "../usage.ts"
 
 export const PHOTO: Record<string, Usage> = {
   photo: {
-    when: "카드 · 줄 · 상세의 모든 사진 — 비율 템플릿 안에, 없거나 받지 못하면 자리 표시자(상자 그림 · 시드 색 표지 · 줄무늬)",
+    when: "카드 · 줄 · 상세의 모든 사진 — 이미지 영역 안에, 없거나 받지 못하면 자리 표시자(상자 그림 · 시드 색 표지 · 줄무늬)",
     avoid: "사람은 Avatar · 여러 장은 Gallery",
     props: [
       { name: "src", of: "Photo", note: "주소 — 없으면 자리 표시자" },

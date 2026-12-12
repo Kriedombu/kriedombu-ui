@@ -15,7 +15,7 @@ const flyBtn = (t, name) =>
 const flyOf = (t, name) =>
   flyBtn(t, name).locator("xpath=following-sibling::*[1]")
 const expanded = (t, name) => flyBtn(t, name).getAttribute("aria-expanded")
-/** 열림 · 닫힘이 그림 템플릿 둘 동안 그대로일 때의 값(패널은 모션이 없다 — React가 그린 뒤를 읽는다) */
+/** 열림 · 닫힘이 두 프레임 동안 그대로일 때의 값(패널은 모션이 없다 — React가 그린 뒤를 읽는다) */
 const openState = async (t, name) => {
   await t.frames(2)
   return [
@@ -34,7 +34,7 @@ const focusedText = (t) =>
 export default {
   slug: "side-nav",
   tests: {
-    "W2 D2 81 데모 상단 바 = 로고 줄 — 높이(헤더 식 headerH) · 아래 선 y · 선 두께 같음(세 밀도 × 두 테마 × 펼침 · 접힘)":
+    "W2 D2 81 데모 상단 바 = 로고 행 — 높이(헤더 식 headerH) · 아래 선 y · 선 두께 같음(세 밀도 × 두 테마 × 펼침 · 접힘)":
       async (t) => {
         for (const rail of ["0", "1"])
           for (const density of ["compact", "regular", "roomy"])
@@ -58,13 +58,13 @@ export default {
                 ]
               }, side)
               const what = `${rail === "1" ? "접힘" : "펼침"} ${density} ${mode}`
-              t.eq(brand.h, headerH(density), `${what} 로고 줄`)
+              t.eq(brand.h, headerH(density), `${what} 로고 행`)
               t.eq(bar.h, brand.h, `${what} 높이`)
               t.near(bar.bottom, brand.bottom, 0.01, `${what} 아래 선 y`)
               t.eq([bar.line, brand.line], ["1px", "1px"], `${what} 선 두께`)
             }
       },
-    "펼침 — 너비 256 · 항목 40 · radius 8 · 14/20 500 · 지금 = --nav-active + 왼쪽 2px --accent 밴드 · 품은 묶음은 글과 아이콘만":
+    "펼침 — 너비 256 · 항목 40 · radius 8 · 14/20 500 · 지금 = --nav-active + 왼쪽 2px --accent 밴드 · 품은 그룹은 글과 아이콘만":
       async (t) => {
         await t.open({ theme: "admin" })
         t.eq((await t.rect(side)).w, 256, "너비")
@@ -99,21 +99,21 @@ export default {
             panel.left
           )
         })
-        t.near(bandX, 0, 0.5, "판 왼쪽 끝")
+        t.near(bandX, 0, 0.5, "패널 왼쪽 끝")
         const group = `${side} [aria-current="true"]`
-        t.eq(await t.page.locator(group).count(), 1, "품은 묶음")
+        t.eq(await t.page.locator(group).count(), 1, "품은 그룹")
         t.eq(
           await t.css(group, "background-color"),
           "rgba(0, 0, 0, 0)",
-          "묶음은 바탕 없음"
+          "그룹은 바탕 없음"
         )
         t.eq(
           await t.css(group, "color"),
           await t.css(cur, "color"),
-          "묶음 글색"
+          "그룹 글색"
         )
       },
-    "접기 버튼 — 256 → 56(W2 판정 3-2) · 200ms · 판은 고정 너비(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
+    "접기 버튼 — 256 → 56(W2 판정 3-2) · 200ms · 패널은 고정 너비(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
       async (t) => {
         await t.open()
         const b = toggle(t)
@@ -153,7 +153,7 @@ export default {
         )
         t.eq(await b.getAttribute("aria-label"), "메뉴 펼치기", "이름")
         t.eq(await b.getAttribute("aria-expanded"), "false", "접힘")
-        t.eq((await t.rect(`${side} .kui-side-panel`)).w, 56, "판 56")
+        t.eq((await t.rect(`${side} .kui-side-panel`)).w, 56, "패널 56")
       },
     "접힌 채 새로 고침 — 첫 렌더부터 56(쿠키 값 · W2 판정 3-2) · 깜박임 0":
       async (t) => {
@@ -182,7 +182,7 @@ export default {
           `너비 ${[...new Set(ws)]}`
         )
       },
-    "접힌 항목 — 훑으면 툴팁이 바로(0.1초 안) · 앞 툴팁은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
+    "접힌 항목 — 훑으면 툴팁이 바로(0.1초 안) · 앞 툴팁은 바로 사라짐 · 이름은 숨은 글 한 번(그룹이 아닌 링크 — 그룹은 하위 패널)":
       async (t) => {
         // 「바로」를 실제 시간(클릭 포함 0.6초)으로 측정하면 부하에서 올림 동작이 늘어 넘는다 — 쥔 시계로 앱 시간 0.1초 안(지연 200을 거치지 않음)
         await t.openHeld({ rail: "1" })
@@ -274,7 +274,7 @@ export default {
       },
       { context: { hasTouch: true, isMobile: true } }
     ),
-    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-current — 결정 174 B4) · 접힌 것은 옆 하위 판을 여는 버튼(W2 판정 11)":
+    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-current — 결정 174 B4) · 접힌 것은 옆 하위 패널을 여는 버튼(W2 판정 11)":
       async (t) => {
         await t.open()
         const prod = t.page.locator(`${side} button`, { hasText: "상품" })
@@ -329,18 +329,22 @@ export default {
             .getByRole("link", { name: "주문", exact: true })
             .count(),
           0,
-          "접힌 묶음은 링크가 아님"
+          "접힌 그룹은 링크가 아님"
         )
         const railOrder = flyBtn(t, "주문")
-        t.eq(await railOrder.getAttribute("aria-expanded"), "false", "닫힌 판")
+        t.eq(
+          await railOrder.getAttribute("aria-expanded"),
+          "false",
+          "닫힌 패널"
+        )
         t.eq(
           await railOrder.getAttribute("aria-controls"),
           await flyOf(t, "주문").getAttribute("id"),
-          "aria-controls = 하위 판"
+          "aria-controls = 하위 패널"
         )
-        t.eq(await railOrder.getAttribute("aria-current"), "true", "품은 묶음")
+        t.eq(await railOrder.getAttribute("aria-current"), "true", "품은 그룹")
       },
-    "좁은 너비 — 셸 767은 메뉴 버튼 + 왼쪽 드로어 288 · 링크에 닫힘 · 768은 막대":
+    "좁은 너비 — 셸 767은 메뉴 버튼 + 왼쪽 드로어 288 · 링크에 닫힘 · 768은 사이드바":
       async (t) => {
         for (const [w, wide] of [
           [767, false],
@@ -349,7 +353,7 @@ export default {
           await t.page.setViewportSize({ width: w + 32, height: 800 })
           await t.open()
           t.eq((await t.rect("@shell")).w, w, "셸 너비")
-          t.eq(await t.page.locator(side).isVisible(), wide, `${w} 막대`)
+          t.eq(await t.page.locator(side).isVisible(), wide, `${w} 사이드바`)
           t.eq(
             await t.page.locator('[data-testid="trigger"] button').isVisible(),
             !wide,
@@ -387,7 +391,7 @@ export default {
       await t.frames(2)
       t.eq((await t.box('[data-testid="side-c"]')).w, 256, "그대로")
     },
-    "메뉴 60개 · 긴 이름 — 판 안에서 스크롤 · 아래 슬롯이 남음 · 넘침 0":
+    "메뉴 60개 · 긴 이름 — 패널 안에서 스크롤 · 아래 슬롯이 남음 · 넘침 0":
       async (t) => {
         await t.open()
         const sc = await t
@@ -404,7 +408,7 @@ export default {
         await t.open()
         t.eq(await t.overflow(), 0, "넘침")
       },
-    "밀도와 무관한 고정 값 · 로고 줄은 상단 바와 같은 식 c-h + gut + k(촘촘 60 · 넉넉 80 — W2 판정 3-2)":
+    "밀도와 무관한 고정 값 · 로고 행은 상단 바와 같은 식 c-h + gut + k(촘촘 60 · 넉넉 80 — W2 판정 3-2)":
       async (t) => {
         for (const [d, logo] of [
           ["compact", 60],
@@ -420,11 +424,11 @@ export default {
           t.eq(
             (await t.rect(`${side} .kui-side-brand`)).h,
             logo,
-            `${d} 로고 줄`
+            `${d} 로고 행`
           )
         }
       },
-    "W2 판정 7 · 3-2 — 펼친 로고 줄 60(촘촘 c-h + gut + k) · 고리 24 · 이름 14/20 600 · 고리↔글 12":
+    "W2 판정 7 · 3-2 — 펼친 로고 행 60(촘촘 c-h + gut + k) · 고리 24 · 이름 14/20 600 · 고리↔글 12":
       async (t) => {
         await t.open()
         const [row, logo, name] = await t.$(side).evaluate((s) => {
@@ -438,12 +442,12 @@ export default {
             [r(n), cs.fontSize, cs.lineHeight, cs.fontWeight],
           ]
         })
-        t.eq(row.height, 60, "로고 줄 60")
+        t.eq(row.height, 60, "로고 행 60")
         t.eq([logo.width, logo.height], [24, 24], "고리 24")
         t.eq(name.slice(1), ["14px", "20px", "600"], "이름 14/20 600")
         t.near(name[0].left - logo.right, 12, 0.5, "고리↔글 12")
       },
-    "W2 판정 11 — 접힘: 로고는 고리만 · 이름은 숨은 글 · 아래 슬롯은 얼굴 32만(이름 · 역할 숨은 글) · 지금 위치 묶음 바탕 nav-active":
+    "W2 판정 11 — 접힘: 로고는 고리만 · 이름은 숨은 글 · 아래 슬롯은 얼굴 32만(이름 · 역할 숨은 글) · 지금 위치 그룹 바탕 nav-active":
       async (t) => {
         await t.open({ rail: "1" })
         const m = await t.$(side).evaluate((s) => {
@@ -473,17 +477,17 @@ export default {
             (e) => getComputedStyle(e).backgroundColor
           ),
           await t.token(side, "nav-active"),
-          "지금 위치 묶음 바탕"
+          "지금 위치 그룹 바탕"
         )
         t.eq(
           await flyBtn(t, "상품").evaluate(
             (e) => getComputedStyle(e).backgroundColor
           ),
           "rgba(0, 0, 0, 0)",
-          "다른 묶음 바탕 없음"
+          "다른 그룹 바탕 없음"
         )
       },
-    "W2 판정 2-4 · 3-2 — 접힘 판 56 = 좌우 여백 8 + 메뉴 칸 40×40 정사각형 · 칸 가운데 · 아이콘 20 가운데 · 밴드는 판 왼쪽 끝":
+    "W2 판정 2-4 · 3-2 — 접힘 패널 56 = 좌우 여백 8 + 메뉴 항목 40×40 정사각형 · 항목 가운데 · 아이콘 20 가운데 · 밴드는 패널 왼쪽 끝":
       async (t) => {
         await t.open({ rail: "1" })
         const m = await t.$(side).evaluate((s) => {
@@ -511,12 +515,12 @@ export default {
               : null,
           }
         })
-        t.eq(m.aside, 56, "막대 56")
-        t.eq(m.panel.width, 56, "판 56")
-        t.eq(m.pad, ["8px", "8px"], "판 안 좌우 8")
-        t.ok(m.items.length > 3, `칸 ${m.items.length}`)
+        t.eq(m.aside, 56, "사이드바 56")
+        t.eq(m.panel.width, 56, "패널 56")
+        t.eq(m.pad, ["8px", "8px"], "패널 안 좌우 8")
+        t.ok(m.items.length > 3, `항목 ${m.items.length}`)
         for (const [i, [b, ic]] of m.items.entries()) {
-          t.eq([b.width, b.height], [40, 40], `${i} 칸 40×40 정사각형`)
+          t.eq([b.width, b.height], [40, 40], `${i} 항목 40×40 정사각형`)
           t.near(b.left - m.panel.left, 8, 0.5, `${i} 왼쪽 8`)
           t.near(m.panel.right - b.right, 8, 0.5, `${i} 오른쪽 8`)
           t.near(
@@ -533,9 +537,9 @@ export default {
           )
         }
         if (m.band !== null)
-          t.near(m.band, m.panel.left, 0.5, "밴드는 판 왼쪽 끝")
+          t.near(m.band, m.panel.left, 0.5, "밴드는 패널 왼쪽 끝")
       },
-    "W2 판정 11 — 묶음 아이콘에 올리면 옆 하위 판: 막대 오른쪽 8 · 버튼 위 4 · 너비 200 · 머리 = 묶음 이름 · 하위 링크 · 지금 위치 줄 · 떠나면 닫힘":
+    "W2 판정 11 — 그룹 아이콘에 올리면 옆 하위 패널: 사이드바 오른쪽 8 · 버튼 위 4 · 너비 200 · 헤더 = 그룹 이름 · 하위 링크 · 지금 위치 항목 · 떠나면 닫힘":
       async (t) => {
         await t.open({ rail: "1" })
         t.eq(await openState(t, "주문"), ["false", false], "처음 닫힘")
@@ -551,13 +555,13 @@ export default {
         const f = await t.box(fly)
         const btn = await t.box(flyBtn(t, "주문"))
         const aside = await t.box(side)
-        t.near(f.x, aside.x + aside.width + 8, 0.5, "막대 오른쪽 8")
+        t.near(f.x, aside.x + aside.width + 8, 0.5, "사이드바 오른쪽 8")
         t.near(f.y, btn.y - 4, 0.5, "버튼 위 4")
         t.near(f.width, 200, 0.5, "너비 200")
         t.eq(
           await fly.locator(".kui-side-fly-head").textContent(),
           "주문",
-          "머리 = 묶음 이름"
+          "헤더 = 그룹 이름"
         )
         t.eq(
           await fly
@@ -568,19 +572,19 @@ export default {
         )
         t.ok(
           /group "주문"/.test(await fly.ariaSnapshot()),
-          "판 이름 = 묶음 이름"
+          "패널 이름 = 그룹 이름"
         )
         const cur = fly.locator('[aria-current="page"]')
-        t.eq(await cur.textContent(), "주문 등록", "지금 위치 줄")
+        t.eq(await cur.textContent(), "주문 등록", "지금 위치 항목")
         t.eq(
           await cur.evaluate((e) => getComputedStyle(e).backgroundColor),
           await t.token(side, "nav-active"),
-          "지금 위치 줄 바탕"
+          "지금 위치 항목 바탕"
         )
         t.eq(
           await t.page.locator('[role="tooltip"]').count(),
           0,
-          "묶음은 이름 툴팁 없음(판 머리가 대신)"
+          "그룹은 이름 툴팁 없음(패널 헤더가 대신)"
         )
         // 떠나면 닫힘(페이지 본문으로)
         await t.page.mouse.move(
@@ -594,7 +598,7 @@ export default {
         )
         t.eq(await openState(t, "주문"), ["false", false], "떠나면 닫힘")
       },
-    "W2 판정 11 — 아이콘 → 판 길에 다른 아이콘을 지나도 그대로(지연) · 머물면 바뀜 · 떠나면 닫힘(가짜 시계)":
+    "W2 판정 11 — 아이콘 → 패널 길에 다른 아이콘을 지나도 그대로(지연) · 머물면 바뀜 · 떠나면 닫힘(가짜 시계)":
       async (t) => {
         await t.page.clock.install({ time: new Date("2026-11-30T00:00:00Z") })
         await t.open({ rail: "1" })
@@ -625,14 +629,14 @@ export default {
         await t.tick(100)
         t.eq(await openState(t, "상품"), ["false", false], "350에 닫힘")
       },
-    "W2 판정 11 — 키보드: Tab 포커스에 열림 → 판 안 링크 · ↑ ↓ Home End · Esc · ←로 닫고 버튼으로 · Enter · Space · ↑로 열고 첫 · 끝 링크 · 묶음 밖으로 나가면 닫힘":
+    "W2 판정 11 — 키보드: Tab 포커스에 열림 → 패널 안 링크 · ↑ ↓ Home End · Esc · ←로 닫고 버튼으로 · Enter · Space · ↑로 열고 첫 · 끝 링크 · 그룹 밖으로 나가면 닫힘":
       async (t) => {
         await t.open({ rail: "1" })
         await t.page.locator(`${side} .kui-side-item`).nth(0).focus()
         await tab(t)
         t.eq(await openState(t, "주문"), ["true", true], "Tab 포커스에 열림")
         await tab(t)
-        t.eq(await focusedText(t), "주문 목록", "Tab → 판 안 첫 링크")
+        t.eq(await focusedText(t), "주문 목록", "Tab → 패널 안 첫 링크")
         for (const [k, want] of [
           ["ArrowDown", "주문 등록"],
           ["ArrowDown", "주문 목록"],
@@ -669,20 +673,20 @@ export default {
         t.eq(
           await openState(t, "주문"),
           ["false", false],
-          "묶음 밖으로 나가면 닫힘"
+          "그룹 밖으로 나가면 닫힘"
         )
         t.eq(
           await openState(t, "상품"),
           ["true", true],
-          "다음 묶음은 포커스에 열림"
+          "다음 그룹은 포커스에 열림"
         )
         await tab(t)
         await tab(t)
         await tab(t)
-        t.eq(await focusedText(t), "거래처", "판을 지나 다음 항목")
+        t.eq(await focusedText(t), "거래처", "패널을 지나 다음 항목")
         t.eq(await openState(t, "상품"), ["false", false], "지나면 닫힘")
       },
-    "W2 판정 11 — 누르면 고정(떠나도 열린 채) · 다시 누르거나 판 밖을 누르면 닫힘(가짜 시계)":
+    "W2 판정 11 — 누르면 고정(떠나도 열린 채) · 다시 누르거나 패널 밖을 누르면 닫힘(가짜 시계)":
       async (t) => {
         await t.page.clock.install({ time: new Date("2026-11-30T00:00:00Z") })
         await t.open({ rail: "1" })
@@ -697,9 +701,13 @@ export default {
         await flyBtn(t, "상품").click()
         t.eq(await openState(t, "상품"), ["true", true], "다시 열림")
         await t.page.mouse.click(...away)
-        t.eq(await openState(t, "상품"), ["false", false], "판 밖 누름에 닫힘")
+        t.eq(
+          await openState(t, "상품"),
+          ["false", false],
+          "패널 밖 클릭에 닫힘"
+        )
       },
-    "W2 판정 11 — 접힌 채 하위 페이지로 이동 · 판 닫힘 · 포커스는 버튼으로":
+    "W2 판정 11 — 접힌 채 하위 페이지로 이동 · 패널 닫힘 · 포커스는 버튼으로":
       async (t) => {
         await t.open({ rail: "1" })
         await flyBtn(t, "상품").hover()
@@ -707,7 +715,7 @@ export default {
         await link.waitFor()
         await link.click()
         await t.page.waitForURL("**/parts/side-nav?at=stock")
-        t.eq(await openState(t, "상품"), ["false", false], "판 닫힘")
+        t.eq(await openState(t, "상품"), ["false", false], "패널 닫힘")
         t.ok(
           await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
           "접힌 채"
@@ -718,7 +726,7 @@ export default {
           "포커스는 버튼"
         )
       },
-    "W2 판정 11 — 터치: 묶음을 누르면 판 · 하위 링크로 이동": Object.assign(
+    "W2 판정 11 — 터치: 그룹을 누르면 패널 · 하위 링크로 이동": Object.assign(
       async (t) => {
         if (t.engine === "firefox") return
         await t.open({ rail: "1" })
@@ -730,30 +738,31 @@ export default {
       },
       { context: { hasTouch: true, isMobile: true } }
     ),
-    "W2 판정 11 — 강제 색상: 하위 판 테두리 · 지금 위치 줄 밴드": Object.assign(
-      async (t) => {
-        if (t.engine !== "chromium") return
-        await t.open({ rail: "1" })
-        await flyBtn(t, "주문").hover()
-        t.eq(await openState(t, "주문"), ["true", true], "열림")
-        t.eq(
-          await flyOf(t, "주문").evaluate(
-            (e) => getComputedStyle(e).borderTopWidth
-          ),
-          "1px",
-          "판 테두리"
-        )
-        t.eq(
-          await flyOf(t, "주문")
-            .locator('[aria-current="page"]')
-            .evaluate((e) => getComputedStyle(e).borderLeftWidth),
-          "2px",
-          "지금 위치 밴드"
-        )
-      },
-      { context: { forcedColors: "active" } }
-    ),
-    "W2 판정 11 — 동작 줄이기: 하위 판에 모션 없음": Object.assign(
+    "W2 판정 11 — 강제 색상: 하위 패널 테두리 · 지금 위치 항목 밴드":
+      Object.assign(
+        async (t) => {
+          if (t.engine !== "chromium") return
+          await t.open({ rail: "1" })
+          await flyBtn(t, "주문").hover()
+          t.eq(await openState(t, "주문"), ["true", true], "열림")
+          t.eq(
+            await flyOf(t, "주문").evaluate(
+              (e) => getComputedStyle(e).borderTopWidth
+            ),
+            "1px",
+            "패널 테두리"
+          )
+          t.eq(
+            await flyOf(t, "주문")
+              .locator('[aria-current="page"]')
+              .evaluate((e) => getComputedStyle(e).borderLeftWidth),
+            "2px",
+            "지금 위치 밴드"
+          )
+        },
+        { context: { forcedColors: "active" } }
+      ),
+    "W2 판정 11 — 동작 줄이기: 하위 패널에 모션 없음": Object.assign(
       async (t) => {
         await t.open({ rail: "1" })
         await flyBtn(t, "주문").hover()
@@ -770,7 +779,7 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "읽기 — div + nav 「주 메뉴」 + 목록(묶음 제목이 이름) · 주 메뉴를 보조 영역(aside)에 넣지 않음(결정 174 D2)":
+    "읽기 — div + nav 「주 메뉴」 + 목록(그룹 제목이 이름) · 주 메뉴를 보조 영역(aside)에 넣지 않음(결정 174 D2)":
       async (t) => {
         await t.open()
         t.eq(await t.$(side).evaluate((e) => e.tagName), "DIV", "루트 div")
@@ -781,7 +790,7 @@ export default {
         )
         t.ok(
           (await t.$(side).ariaSnapshot()).includes('list "주문과 거래"'),
-          "묶음 이름"
+          "그룹 이름"
         )
       },
     "동작 줄이기 — 전환 없음": Object.assign(
@@ -808,7 +817,7 @@ export default {
       await t.page.emulateMedia({ media: "print" })
       t.eq(await t.css(side, "display"), "none", "인쇄")
     },
-    "axe — 네 테마 · 접힘 · 접힘 하위 판(네 테마) · 연 드로어": async (t) => {
+    "axe — 네 테마 · 접힘 · 접힘 하위 패널(네 테마) · 연 드로어": async (t) => {
       if (t.engine !== "chromium") return
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
@@ -825,7 +834,7 @@ export default {
           await t.open({ rail: "1", theme, mode })
           await flyBtn(t, "주문").hover()
           t.eq(await openState(t, "주문"), ["true", true], "열림")
-          t.eq(await axe(t.page), "", `접힘 하위 판 ${theme} ${mode}`)
+          t.eq(await axe(t.page), "", `접힘 하위 패널 ${theme} ${mode}`)
         }
       await t.page.emulateMedia({ colorScheme: "light" })
       await t.page.setViewportSize({ width: 600, height: 800 })
@@ -835,7 +844,7 @@ export default {
       await t.wait(400)
       t.eq(await axe(t.page, '[role="dialog"]'), "", "드로어")
     },
-    "D6 서버 컴포넌트에서 이름으로 — SideNavRoot · SideNavTrigger · SideNavRailToggle: 서버 HTML에 그려짐 · 접기 버튼이 같은 루트의 막대를 접음 · 좁으면 메뉴 버튼이 드로어를 엶":
+    "D6 서버 컴포넌트에서 이름으로 — SideNavRoot · SideNavTrigger · SideNavRailToggle: 서버 HTML에 그려짐 · 접기 버튼이 같은 루트의 사이드바를 접음 · 좁으면 메뉴 버튼이 드로어를 엶":
       async (t) => {
         const s = '[data-testid="side-s"]'
         const res = await t.page.request.get(`${t.base}/parts/side-nav`)

@@ -88,7 +88,7 @@ export default {
         await start(t)
         t.eq(await t.$("@ready").textContent(), "true", "붙은 뒤")
       },
-    "UC-105-02 칸 셋이 비고 Enter — 보내지 않고 첫 오류 칸(DOM 순서)에 포커스 · 설명으로 읽힘":
+    "UC-105-02 필드 셋이 비고 Enter — 보내지 않고 첫 오류 필드(DOM 순서)에 포커스 · 설명으로 읽힘":
       async (t) => {
         await start(t)
         await input(t, "memo").focus()
@@ -243,7 +243,7 @@ export default {
         t.eq(await t.page.locator(TOAST).count(), 1, "토스트")
         t.eq(await t.$("@refreshes").textContent(), "1", "refresh")
       },
-    "서버 칸 오류 — 그 칸에 포커스 · 알림 0": async (t) => {
+    "서버 필드 오류 — 그 필드에 포커스 · 알림 0": async (t) => {
       await start(t)
       await answer(t, "칸 오류").click()
       await fill(t)

@@ -31,7 +31,7 @@ export default {
           t.eq(await t.css(a, "text-decoration-line"), "underline", "밑줄")
         }
       },
-    "링크 — Tab · Enter로 그 자리 · onPress는 한 번 · 링크도 onPress도 없으면 글":
+    "링크 — Tab · Enter로 그 위치 · onPress는 한 번 · 링크도 onPress도 없으면 글":
       async (t) => {
         await t.open()
         const a = t.page.locator('[data-testid="link"] a')

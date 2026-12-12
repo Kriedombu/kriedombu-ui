@@ -11,7 +11,7 @@ const retryOnce = async (t) => {
   await t.tick(1000)
   await t.page.locator(`${RETRY}:not([data-pending="true"])`).waitFor()
 }
-/** 누른 동안의 버튼 — 글 · 화살표 · 가운데 스피너 · 화살표의 각을 그림 템플릿마다 적는다(처리 중이 풀리면 멈춤) */
+/** 누른 동안의 버튼 — 글 · 화살표 · 가운데 스피너 · 화살표의 각을 프레임마다 적는다(처리 중이 풀리면 멈춤) */
 const spinLog = (t, sel) =>
   t.$(sel).evaluate(
     (b) =>
@@ -107,7 +107,7 @@ export default [
             "다시 처음부터"
           )
         },
-      "조회 실패의 다시 시도 — 누른 동안 글 · 화살표 그대로 · 화살표만 돎 · 가운데 스피너 0 · 화살표 자리 start · end(W2 D2 71)":
+      "조회 실패의 다시 시도 — 누른 동안 글 · 화살표 그대로 · 화살표만 돎 · 가운데 스피너 0 · 화살표 위치 start · end(W2 D2 71)":
         async (t) => {
           await t.open()
           for (const [phase, side] of [
@@ -222,7 +222,7 @@ export default [
         },
         { context: { reducedMotion: "reduce" } }
       ),
-      "읽기 — 묶음에 글 하나 · 조각은 장식 · aria-busy · 포커스 없음": async (
+      "읽기 — 그룹에 글 하나 · 조각은 장식 · aria-busy · 포커스 없음": async (
         t
       ) => {
         await t.open()
@@ -260,7 +260,7 @@ export default [
           "포커스 없음"
         )
       },
-      "표의 뼈대 줄 — 표 이름과 머리가 남음": async (t) => {
+      "표의 스켈레톤 행 — 표 이름과 헤더가 남음": async (t) => {
         await t.open()
         t.eq(
           await t.$("@table").getAttribute("aria-label"),
@@ -301,7 +301,7 @@ export default [
             "0건"
           )
         },
-      "네 테마 — 판과 쪽 바탕에서 갈려 보임": async (t) => {
+      "네 테마 — 패널과 페이지 바탕에서 갈려 보임": async (t) => {
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {
             await t.open({ theme, mode })

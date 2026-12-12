@@ -99,21 +99,21 @@ export const CASES = [
   ],
   [
     "11",
-    "글 줄 + 감춘 「필수」 — 대체 글 비움(gap-probe 6번)",
+    "글 줄 + 숨긴 「필수」 — 대체 글 비움(gap-probe 6번)",
     "띄움",
     "은행 필수",
     `<p>은행<span class="sr sr-alt">필수</span></p>`,
   ],
   [
     "12",
-    "grid label 칸 사이 빈 감춘 요소 — 대체 글 비움(gap-probe 25번)",
+    "grid label 셀 사이 빈 숨긴 요소 — 대체 글 비움(gap-probe 25번)",
     "띄움",
     "주문 상태 승인 출고",
     `<label class="g"><input type="checkbox"><span>주문 상태</span><span class="sr sr-alt"></span><span>승인 출고 배송이 바뀔 때마다 보냅니다.</span></label>`,
   ],
   [
     "13",
-    "링크 안 블록 둘 · 칸 사이 빈 감춘 요소 — 대체 글 비움(gap-probe 26번)",
+    "링크 안 블록 둘 · 칸 사이 빈 숨긴 요소 — 대체 글 비움(gap-probe 26번)",
     "띄움",
     "주문 내역 보기 최근 주문 12건",
     `<a href="#k13"><span class="b">주문 내역 보기</span><span class="sr sr-alt"></span><span class="b">최근 주문 12건</span></a>`,
@@ -127,7 +127,7 @@ export const CASES = [
   ],
   [
     "15",
-    "블록 앞 칸 사이 빈 감춘 요소 — 대체 글 비움(gap-probe 22번)",
+    "블록 앞 칸 사이 빈 숨긴 요소 — 대체 글 비움(gap-probe 22번)",
     "띄움",
     "12건 전체의 30 퍼센트",
     `<p><span>12건</span><span class="sr sr-alt"></span><span class="b">전체의 30%</span></p>`,

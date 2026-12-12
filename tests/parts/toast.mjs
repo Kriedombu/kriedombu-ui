@@ -114,7 +114,7 @@ const press = async (t, s) => {
   await away(t)
 }
 /**
- * 토스트가 뜨고 들어오는 · 쌓이는 모션이 끝날 때까지 — 닫히는 중이 아닌 토스트마다 상자가 그림 템플릿 둘 동안 같고 그것이나 감싼 것에 도는 모션이 없을 때,
+ * 토스트가 뜨고 들어오는 · 쌓이는 모션이 끝날 때까지 — 닫히는 중이 아닌 토스트마다 상자가 두 프레임 동안 같고 그것이나 감싼 것에 도는 모션이 없을 때,
  * 그 한 바퀴 앞뒤로 토스트 수가 같을 때까지. 안쪽 남은 시간 진행 바(긴 모션)는 토스트의 위치를 바꾸지 않아 세지 않는다.
  * 시각을 세지 않는다 — 고정 0.5초는 부하에서 들어오는 중에 쟀다
  */
@@ -155,7 +155,9 @@ export default [
   {
     slug: "toast",
     tests: {
-      "card 모양 — 자리 · 막대 · 아이콘 · 링크 · 닫기가 대런 값": async (t) => {
+      "card 모양 — 위치 · 진행 바 · 아이콘 · 링크 · 닫기가 대런 값": async (
+        t
+      ) => {
         await t.open({ theme: "web" })
         await press(t, "@full")
         await settle(t)
@@ -224,7 +226,7 @@ export default [
           "링크 올림 밑줄"
         )
       },
-      "남은 시간 막대 — 3px 강조색 · 왼쪽 축으로 줄어듦 · 위험에는 없음":
+      "남은 시간 진행 바 — 3px 강조색 · 왼쪽 축으로 줄어듦 · 위험에는 없음":
         async (t) => {
           await openHeld(t, { theme: "web" })
           await press(t, "@success")
@@ -258,7 +260,7 @@ export default [
               .locator('[data-kind="danger"] [data-slot="toast-timer"]')
               .count(),
             0,
-            "위험에는 막대 없음"
+            "위험에는 진행 바 없음"
           )
         },
       "성공 — 3초 ± 0.2 뒤 닫힘 · onClose 한 번": closesIn(
@@ -268,13 +270,13 @@ export default [
       "정보 — 3초": closesIn("@info", "새 단가가 적용되었습니다"),
       "주의 — 3초": closesIn("@warning", "한도가 얼마 남지 않았습니다"),
       "링크가 있어도 3초": closesIn("@link", "장바구니에 담았습니다"),
-      "동작 줄이기 — 막대는 멈춰 보이고 같은 때 닫힘": Object.assign(
+      "동작 줄이기 — 진행 바는 멈춰 보이고 같은 때 닫힘": Object.assign(
         async (t) => {
           await openHeld(t)
           await watch(t)
           await press(t, "@success")
           await t.toastTick(1500)
-          t.eq(await t.css(TIMER, "transform"), "none", "막대 그대로")
+          t.eq(await t.css(TIMER, "transform"), "none", "진행 바 그대로")
           t.eq(await stays(t), 1, "1.5초에는 남음")
           await t.toastTick(1300)
           t.eq(
@@ -420,7 +422,7 @@ export default [
         },
         { context: { reducedMotion: "reduce" } }
       ),
-      "키보드 — F6 · Alt+T로 알림 자리, Tab은 링크 → 닫기, Esc는 닫지 않고 나감":
+      "키보드 — F6 · Alt+T로 알림 영역, Tab은 링크 → 닫기, Esc는 닫지 않고 나감":
         async (t) => {
           await t.open()
           await t.$("@full").focus()
@@ -433,7 +435,7 @@ export default [
                 () => document.activeElement.dataset.slot ?? ""
               ),
               "toast-region",
-              `${key} 자리`
+              `${key} 알림 영역`
             )
             // 자리 → 토스트 → 링크 → 닫기(웹킷은 기본이 링크를 건너뛴다 — Alt+Tab으로 같은 순서)
             const order = []
@@ -583,14 +585,14 @@ export default [
           "새것이 앞"
         )
       },
-      "같은 틱에 여럿 — 자기 시간 · 링크 · 종류를 지님 · 한 자리": async (
+      "같은 틱에 여럿 — 자기 시간 · 링크 · 종류를 지님 · 한 알림 영역": async (
         t
       ) => {
         await openHeld(t)
         await watch(t)
         await press(t, "@mixed")
         await settle(t)
-        t.eq(await count(t, '[data-slot="toast-region"]'), 1, "자리 하나")
+        t.eq(await count(t, '[data-slot="toast-region"]'), 1, "알림 영역 하나")
         t.eq(
           await t.page
             .locator(TOAST)
@@ -653,7 +655,7 @@ export default [
         await t.open()
         t.eq(await count(t), 0, "없음")
       },
-      "읽기 — 자리 이름 · alertdialog + alert 하나 · 같은 글의 status 없음":
+      "읽기 — 알림 영역 이름 · alertdialog + alert 하나 · 같은 글의 status 없음":
         async (t) => {
           await t.open()
           await press(t, "@full")
@@ -687,34 +689,36 @@ export default [
             "이름"
           )
         },
-      "창이 열려 있어도 보이고 읽힘 · 토스트 누름은 창의 바깥이 아님": async (
-        t
-      ) => {
-        await t.open()
-        await t.$("@pop").click()
-        await t.$("@pop-toast").click()
-        await settle(t)
-        const r = t.$('[data-slot="toast-region"]')
-        t.ok(
-          await r.evaluate(
-            (el) => !el.closest('[aria-hidden="true"], [inert]')
-          ),
-          "가려지지 않음"
-        )
-        t.ok(
-          await t.$(".kui-toast-title").evaluate((el) => {
-            const b = el.getBoundingClientRect()
-            return el.contains(
-              document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)
-            )
-          }),
-          "맨 위에 보임"
-        )
-        await t.$(".kui-toast-title").click()
-        await t.wait(300)
-        t.ok(await t.$('[data-slot="popover"]').isVisible(), "창이 열린 채")
-      },
-      "밀도 · 테마 물려받기 — useNotify는 구역, notify는 앱 기본": async (
+      "팝오버가 열려 있어도 보이고 읽힘 · 토스트 클릭은 팝오버의 바깥이 아님":
+        async (t) => {
+          await t.open()
+          await t.$("@pop").click()
+          await t.$("@pop-toast").click()
+          await settle(t)
+          const r = t.$('[data-slot="toast-region"]')
+          t.ok(
+            await r.evaluate(
+              (el) => !el.closest('[aria-hidden="true"], [inert]')
+            ),
+            "가려지지 않음"
+          )
+          t.ok(
+            await t.$(".kui-toast-title").evaluate((el) => {
+              const b = el.getBoundingClientRect()
+              return el.contains(
+                document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)
+              )
+            }),
+            "맨 위에 보임"
+          )
+          await t.$(".kui-toast-title").click()
+          await t.wait(300)
+          t.ok(
+            await t.$('[data-slot="popover"]').isVisible(),
+            "팝오버가 열린 채"
+          )
+        },
+      "밀도 · 테마 물려받기 — useNotify는 스코프, notify는 앱 기본": async (
         t
       ) => {
         await t.open()
@@ -723,7 +727,7 @@ export default [
         t.eq(
           await t.$(TOAST).getAttribute("data-density"),
           "roomy",
-          "구역 밀도"
+          "스코프 밀도"
         )
         t.eq(await t.css(TOAST, "border-radius"), "16px", "넉넉 · up radius")
         await press(t, "@clear")
@@ -745,7 +749,7 @@ export default [
             .$(TOAST)
             .evaluate((e) => [e.dataset.theme, e.dataset.kuiTheme]),
           ["dark", "admin"],
-          "구역 테마"
+          "스코프 테마"
         )
         t.ok(
           (await t.css(TOAST, "background-color")) !== "rgb(255, 255, 255)",
@@ -838,7 +842,7 @@ export default [
             "주면 그림"
           )
         },
-      "pill — 옆 빈 자리는 누름을 막지 않음 · 올리면 멈춤": async (t) => {
+      "pill — 옆 빈 영역은 클릭을 막지 않음 · 올리면 멈춤": async (t) => {
         await openHeld(t, { look: "pill" })
         await watch(t)
         await press(t, "@success")
@@ -853,7 +857,7 @@ export default [
             [r.x + 4, r.y + 20]
           ),
           false,
-          "옆 빈 자리"
+          "옆 빈 영역"
         )
         await t.$(".kui-toast-title").hover()
         await timersAre(t, "paused", LIVE, "올리면 멈춤")
@@ -864,7 +868,7 @@ export default [
         await t.toastTick(3000)
         await countIs(t, 0, "뗀 뒤 닫힘")
       },
-      "아래 막대만큼 올라감 · 맨 위로가 비킬 높이를 적음": async (t) => {
+      "하단 바만큼 올라감 · 맨 위로가 비킬 높이를 적음": async (t) => {
         await t.open()
         const h = () =>
           t.page.evaluate(() =>
@@ -888,7 +892,7 @@ export default [
         await t.wait(700)
         t.eq(await h(), "0px", "다 닫힘")
       },
-      "강제 색상 — 테두리 · 막대 · 글이 보임": Object.assign(
+      "강제 색상 — 테두리 · 진행 바 · 글이 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
           await openHeld(t)
@@ -1014,7 +1018,7 @@ export default [
         try {
           put("", "kriedombu-ui", "1.0.0")
           put("", "@heroui/react", "3.2.6")
-          t.eq(run(app).status, 0, "한 벌")
+          t.eq(run(app).status, 0, "하나")
           put("node_modules/kriedombu-ui", "@heroui/react", "3.2.5")
           const two = run(app)
           t.eq(two.status, 1, "HeroUI 두 벌")
@@ -1022,7 +1026,7 @@ export default [
           put("node_modules/other", "kriedombu-ui", "1.0.0")
           put("", "other", "1.0.0")
           t.ok(/kriedombu-ui ×2/.test(run(app).stderr), "패키지 두 벌")
-          t.eq(run(".").status, 0, "이 레포는 한 벌씩")
+          t.eq(run(".").status, 0, "이 레포는 하나씩")
         } finally {
           rmSync(app, { recursive: true, force: true })
         }

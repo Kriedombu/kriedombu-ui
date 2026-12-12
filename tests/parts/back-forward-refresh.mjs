@@ -41,7 +41,7 @@ const settled = (t) =>
 export default {
   slug: "back-forward-refresh",
   tests: {
-    "UC-103-01 캐시에 쪽이 있는 뒤로 — 그려진 뒤 refresh 한 번 · 새 값이 보임":
+    "UC-103-01 캐시에 페이지가 있는 뒤로 — 그려진 뒤 refresh 한 번 · 새 값이 보임":
       async (t) => {
         const rsc = await start(t)
         const first = await served(t)
@@ -64,27 +64,26 @@ export default {
         t.eq(await step(t), "지금 화면: 목록", "목록")
         t.ok((await served(t)) !== first, "새로 받은 값")
       },
-    "UC-103-02 캐시에 쪽이 없는 앞으로 · 뒤로 — 각각 한 번만(두 번 0)": async (
-      t
-    ) => {
-      const rsc = await start(t)
-      await toDetail(t)
-      await t.page.goBack()
-      await t.page.waitForURL(/back-forward-refresh$/)
-      await settled(t)
-      // 앞의 refresh가 캐시를 비웠다 — 앞으로는 서버에서 새로 받는다
-      rsc.reset()
-      await t.page.goForward()
-      await t.page.waitForURL(/step=detail$/)
-      await settled(t)
-      t.eq(rsc.n, 1, `앞으로 — 한 번 ${rsc.list.join(" ")}`)
-      t.eq(await step(t), "지금 화면: 상세", "상세")
-      rsc.reset()
-      await t.page.goBack()
-      await t.page.waitForURL(/back-forward-refresh$/)
-      await settled(t)
-      t.eq(rsc.n, 1, `다시 뒤로 — 한 번 ${rsc.list.join(" ")}`)
-    },
+    "UC-103-02 캐시에 페이지가 없는 앞으로 · 뒤로 — 각각 한 번만(두 번 0)":
+      async (t) => {
+        const rsc = await start(t)
+        await toDetail(t)
+        await t.page.goBack()
+        await t.page.waitForURL(/back-forward-refresh$/)
+        await settled(t)
+        // 앞의 refresh가 캐시를 비웠다 — 앞으로는 서버에서 새로 받는다
+        rsc.reset()
+        await t.page.goForward()
+        await t.page.waitForURL(/step=detail$/)
+        await settled(t)
+        t.eq(rsc.n, 1, `앞으로 — 한 번 ${rsc.list.join(" ")}`)
+        t.eq(await step(t), "지금 화면: 상세", "상세")
+        rsc.reset()
+        await t.page.goBack()
+        await t.page.waitForURL(/back-forward-refresh$/)
+        await settled(t)
+        t.eq(rsc.n, 1, `다시 뒤로 — 한 번 ${rsc.list.join(" ")}`)
+      },
     "UC-103-03 해시만 바뀐 뒤로 · 링크 · push · 조건 바꾸기에는 부르지 않음":
       async (t) => {
         const rsc = await start(t)
@@ -160,7 +159,7 @@ export default {
           t.eq(rsc.n, 0, "새 문서에서 refresh 0")
         }
       },
-    "UC-103-06 next/* 는 kriedombu-ui/next 갈래에만": async (t) => {
+    "UC-103-06 next/* 는 kriedombu-ui/next 진입점에만": async (t) => {
       const root = path.resolve("components")
       const bad = []
       const walk = (d) => {
@@ -175,12 +174,12 @@ export default {
         }
       }
       walk(root)
-      t.eq(bad, [], "next/*를 부르는 묶음 밖 파일")
+      t.eq(bad, [], "next/*를 import하는 패키지 밖 파일")
       t.ok(
         !/BackForwardRefresh/.test(
           readFileSync(path.join(root, "behavior/index.ts"), "utf8")
         ),
-        "본 갈래에 없음"
+        "본 진입점에 없음"
       )
     },
   },

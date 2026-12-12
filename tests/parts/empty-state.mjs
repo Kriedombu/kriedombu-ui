@@ -57,7 +57,7 @@ export default [
         await t.open({ theme: "web", mode: "dark" })
         t.ok((await t.css("@none", "border-top-color")) !== a, "바뀜")
       },
-      "갈래 — 없음 · 조건(필터 초기화) · 없는 페이지(첫 페이지로) · 손님":
+      "종류 — 없음 · 조건(필터 초기화) · 없는 페이지(첫 페이지로) · 손님":
         async (t) => {
           await t.open()
           t.eq(await focusables(t, "@none"), ["상품 보기"], "없음")
@@ -74,7 +74,7 @@ export default [
             "덧붙임"
           )
         },
-      "필터 초기화 — 조건이 풀리고 스크롤 자리 그대로": async (t) => {
+      "필터 초기화 — 조건이 풀리고 스크롤 위치 그대로": async (t) => {
         await t.page.setViewportSize({ width: 800, height: 400 })
         await t.open({ q: "a" })
         t.eq(await t.$("@filtered").textContent(), "조건 있음", "처음")
@@ -85,7 +85,7 @@ export default [
         await t.page.waitForFunction(() => !location.search)
         await t.wait(300)
         t.eq(await t.$("@filtered").textContent(), "없음", "풀림")
-        t.near(await at(t), y, 1, "자리")
+        t.near(await at(t), y, 1, "위치")
       },
       "접근성 — 역할 없음 · level이면 heading · 루트 속성 · 상자에 포커스 없음":
         async (t) => {
@@ -125,7 +125,7 @@ export default [
         await t.page.waitForFunction(() => !location.search)
         t.eq(await t.$("@filtered").textContent(), "없음", "Enter")
       },
-      "검색 결과가 0으로 — 읽는 자리는 개수 글 하나": async (t) => {
+      "검색 결과가 0으로 — 라이브 리전은 개수 글 하나": async (t) => {
         await t.open()
         await t.$("@search").click()
         t.eq(await t.$("@count").textContent(), "결과 0건", "개수")

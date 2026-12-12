@@ -41,7 +41,7 @@ export default {
         // 완료 형태도 68 page(overline) — 같은 컴포넌트이라 같은 간격
         const dt = await box(t, `${err} .kui-error-text`)
         const da = await box(t, `${err} .kui-error-actions`)
-        t.near(da.y - dt.bottom, gap, 1, "완료 꼴도 같은 간격")
+        t.near(da.y - dt.bottom, gap, 1, "완료 variant도 같은 간격")
         await t.open()
         const inner = await box(t, `${err} .kui-error-in`)
         t.ok(inner.w <= 400.5, `글 너비 ${inner.w}`)

@@ -74,7 +74,7 @@ export default {
         t.near(m[2], 12, 0.5, "고리↔글 12")
         t.eq(m[3], "true", "고리는 읽지 않음")
       },
-    "W2 판정 3-3 — 헤더 아래 선은 내리기 전에도 1px separator · 왼쪽 필터 칸 오른쪽 1px separator 세로선이 위로 헤더 선 · 아래로 푸터 선과 만남 · 위쪽 필터는 세로선 없음":
+    "W2 판정 3-3 — 헤더 아래 선은 내리기 전에도 1px separator · 왼쪽 필터 영역 오른쪽 1px separator 세로선이 위로 헤더 선 · 아래로 푸터 선과 만남 · 위쪽 필터는 세로선 없음":
       async (t) => {
         await begin(t)
         // 창 1280(테스트 기본) — 부모 1168
@@ -114,7 +114,7 @@ export default {
         t.near(m.cell.bottom, m.foot, 0.5, "아래로 푸터 선과 만남")
         t.ok(
           m.cell.right >= m.aside.right - 0.5,
-          "선은 필터 칸 오른쪽(칸 안 글을 가르지 않음)"
+          "선은 필터 영역 오른쪽(영역 안 글을 가르지 않음)"
         )
         await t.open({ cat: "box", filter: "top" })
         t.eq(
@@ -128,7 +128,7 @@ export default {
           "위쪽 필터도 헤더 선"
         )
       },
-    "UC-화면1-01 왼쪽 필터 — 부모 760부터 칸 208 + 사이 32, 759는 필터 버튼이 오른쪽 드로어(초기화 · n개 보기)":
+    "UC-화면1-01 왼쪽 필터 — 부모 760부터 영역 208 + 사이 32, 759는 필터 버튼이 오른쪽 드로어(초기화 · n개 보기)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -161,7 +161,7 @@ export default {
         t.ok((await dlg.textContent()).includes("24개 보기"), "결과 버튼 글")
         t.ok((await dlg.textContent()).includes("초기화"), "초기화")
       },
-    "W2 판정 2-6 — 창 720 · 800 · 864 · 960 · 1280에서 검색 줄(왼쪽 필터) · 필터 줄(위쪽 필터) 한 줄 · 검색 224-320 · 41 한 줄":
+    "W2 판정 2-6 — 창 720 · 800 · 864 · 960 · 1280에서 검색 바(왼쪽 필터) · 필터 바(위쪽 필터) 한 줄 · 검색 224-320 · 41 한 줄":
       async (t) => {
         await begin(t)
         for (const [q, bar, n] of [
@@ -237,7 +237,7 @@ export default {
         t.ok((await t.page.locator(CARDS).count()) > 0, "앞 카드가 남음")
         await t.page.waitForURL(/cat=box/)
       },
-    "UC-화면1-05 성공 — 카드 그리드 · 상품 카드는 옅은 테두리(꼴은 기본 flush — 화면이 고르지 않음 · W2 판정 4-3) · 페이지 번호":
+    "UC-화면1-05 성공 — 카드 그리드 · 상품 카드는 옅은 테두리(variant는 기본 flush — 화면이 고르지 않음 · W2 판정 4-3) · 페이지 번호":
       async (t) => {
         await begin(t)
         await t.open()
@@ -246,11 +246,11 @@ export default {
         t.eq(
           await t.page.locator(CARDS).first().getAttribute("data-variant"),
           "flush",
-          "기본 꼴"
+          "기본 variant"
         )
         t.eq(await t.page.locator('[data-slot="pagination"]').count(), 1, "41")
       },
-    "W2 판정 4-2 — 카드 줄 사이 16(촘촘 12에서) · 열 사이 16 그대로 · 창 1280 · 720 · 390":
+    "W2 판정 4-2 — 카드 행 사이 16(촘촘 12에서) · 열 사이 16 그대로 · 창 1280 · 720 · 390":
       async (t) => {
         await begin(t)
         for (const w of [1280, 720, 390]) {
@@ -266,7 +266,7 @@ export default {
               cols: cards[1].left - cards[0].right,
             }
           }, CARDS)
-          t.near(m.rows, 16, 0.5, `${w} 줄 사이`)
+          t.near(m.rows, 16, 0.5, `${w} 행 사이`)
           t.near(m.cols, 16, 0.5, `${w} 열 사이`)
         }
       },
@@ -345,7 +345,7 @@ export default {
         const price = await box(t, `${CARDS} [data-slot="price"]`)
         t.ok(price.x + price.width <= card.x + card.width + 0.5, "값이 카드 안")
       },
-    "UC-화면1-10 조건 둘 → 새로고침 → 상세 → 뒤로 — 같은 조건 · 같은 자리 · 조건 바꿈은 기록에 쌓이지 않음":
+    "UC-화면1-10 조건 둘 → 새로고침 → 상세 → 뒤로 — 같은 조건 · 같은 위치 · 조건 바꿈은 기록에 쌓이지 않음":
       async (t) => {
         await begin(t)
         await t.open()

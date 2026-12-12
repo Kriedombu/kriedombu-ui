@@ -72,7 +72,7 @@ export default {
       t.ok((await t.rect("@pre")).h >= lh * 7, "다섯 줄 + 긴 줄")
       t.ok((await t.rect("@pre")).right <= 320, "안")
     },
-    "읽기 — h2부터 이은 단계 · 글 표는 table · 머리 칸 scope · 표는 넘칠 때만 Tab":
+    "읽기 — h2부터 이은 단계 · 글 표는 table · 헤더 셀 scope · 표는 넘칠 때만 Tab":
       async (t) => {
         await t.open()
         t.eq(await t.$("@h").evaluate((e) => e.tagName), "H2", "h2")
@@ -85,7 +85,7 @@ export default {
         t.eq(
           await t.$("@table").getAttribute("aria-label"),
           "월별 보관 건수 표",
-          "표 구역 이름"
+          "표 영역 이름"
         )
       },
     "360 · 열 여섯 표 — 문서를 밀지 않고 표만 넘김": async (t) => {

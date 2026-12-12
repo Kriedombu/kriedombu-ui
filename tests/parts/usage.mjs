@@ -64,7 +64,7 @@ const tests = {}
 for (const g of groups) {
   const mine = P.filter((p) => groupOf(p) === g)
   tests[
-    `D4 사용법 블록 — ${g}(${mine.length}) · 데이터 · 층 · 코드 언어 · 포커스는 복사 버튼 하나 · 자리 · axe`
+    `D4 사용법 블록 — ${g}(${mine.length}) · 데이터 · 단계 · 코드 언어 · 포커스는 복사 버튼 하나 · 위치 · axe`
   ] = async (t) => {
     for (const p of mine) {
       await go(t, p.slug)
@@ -73,7 +73,7 @@ for (const g of groups) {
       const b = await read(t)
       t.ok(b, `${p.slug} 블록이 없다`)
       t.eq(b.count, 1, `${p.slug} 블록 수`)
-      t.eq(b.layer, p.layer, `${p.slug} 층`)
+      t.eq(b.layer, p.layer, `${p.slug} 단계`)
       t.eq(b.when, u.when, `${p.slug} 언제`)
       t.eq(b.avoid, u.avoid, `${p.slug} 사용하지 않을 때`)
       t.eq(b.code, u.code, `${p.slug} 코드`)
@@ -137,7 +137,7 @@ for (const g of groups) {
 
 // 캔버스 보기(canvas — 컴포넌트 테스트가 도는 보기)에는 블록이 없고 데모가 h1(· 앱 공용 줄) 바로 뒤 — 문서 블록이 컴포넌트 테스트의 위치를 밀지 않게 막는다
 tests[
-  "D4 캔버스 보기(x-kui-view: canvas) — 블록 0 · 데모가 h1 바로 뒤(컴포넌트 테스트의 자리 그대로)"
+  "D4 캔버스 보기(x-kui-view: canvas) — 블록 0 · 데모가 h1 바로 뒤(컴포넌트 테스트의 위치 그대로)"
 ] = Object.assign(
   async (t) => {
     for (const p of P) {

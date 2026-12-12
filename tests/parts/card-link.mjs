@@ -333,7 +333,7 @@ const linkCard = {
       await t.page.locator('[data-testid="tax"]').click()
       await t.page.waitForURL(/#to-tax$/)
     }),
-    "UC-49-20 그림 자리 세로 — 그림이 선 안쪽 위 · 양옆 끝까지(위 두 radius = radius − 1 · 그림 radius 0) · 그림 ↔ 글 --k · 위 글은 제목 위 --x · muted(D9)":
+    "UC-49-20 이미지 영역 세로 — 그림이 선 안쪽 위 · 양옆 끝까지(위 두 radius = radius − 1 · 그림 radius 0) · 그림 ↔ 글 --k · 위 글은 제목 위 --x · muted(D9)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -372,14 +372,14 @@ const linkCard = {
           }
         }
       },
-    "UC-49-21 가로 — 그림 칸 96 · 안쪽 여백 안 왼쪽 위 · 글은 그림 오른쪽 --k · 긴 글도 카드 너비 안(D9)":
+    "UC-49-21 가로 — 이미지 영역 96 · 안쪽 여백 안 왼쪽 위 · 글은 그림 오른쪽 --k · 긴 글도 카드 너비 안(D9)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
           const p = SZ[d]["card-p"]
           for (const id of ["h-book", "h-shot", "h-long"]) {
             const g = await geo(t, `@${id}`)
-            t.eq(g.media.w, 96, `${d} ${id} 그림 칸 96`)
+            t.eq(g.media.w, 96, `${d} ${id} 이미지 영역 96`)
             t.near(g.media.left, p + 1, 0.5, `${d} ${id} 그림 왼쪽 여백`)
             t.near(g.media.top, p + 1, 0.5, `${d} ${id} 그림 위 여백`)
             t.near(
@@ -394,7 +394,7 @@ const linkCard = {
           t.eq(await t.overflow(), 0, `${d} 넘침`)
         }
       },
-    "UC-49-22 그림 자리 카드도 링크 하나 — 안 포커스 자리 0 · 그림은 숨김 · 이름 = 위 글 + 제목 + 보조 글 · 그림을 눌러도 한 번 이동(D9)":
+    "UC-49-22 이미지 영역 카드도 링크 하나 — 안 포커스 자리 0 · 그림은 숨김 · 이름 = 위 글 + 제목 + 보조 글 · 그림을 눌러도 한 번 이동(D9)":
       async (t) => {
         await t.open()
         for (const id of ["m-book", "h-book"]) {
@@ -478,7 +478,7 @@ const dividers = (t, sel) =>
 const statTiles = {
   slug: "stat-tiles",
   tests: {
-    "UC-52-01 한 판 4열 · 흰 바탕 surface · 바깥 선 press-border · 칸 사이 선 separator(W2 판정 5) · 값 --t 700 고정폭 · 단위 「건」":
+    "UC-52-01 한 패널 4열 · 흰 바탕 surface · 바깥 선 press-border · 셀 사이 선 separator(W2 판정 5) · 값 --t 700 고정폭 · 단위 「건」":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -495,7 +495,7 @@ const statTiles = {
               .first()
               .evaluate((e) => getComputedStyle(e).backgroundColor),
             await t.token("@four", "surface"),
-            `${d} 칸 바탕`
+            `${d} 셀 바탕`
           )
           t.eq(
             await ul.evaluate((e) => getComputedStyle(e).borderTopColor),
@@ -507,11 +507,11 @@ const statTiles = {
           t.eq(
             [lines.v.length, lines.h.length],
             [3, 0],
-            `${d} 칸 사이 세로선 셋(W2 D2 52)`
+            `${d} 셀 사이 세로선 셋(W2 D2 52)`
           )
           t.ok(
             lines.v.every((l) => l.color === sep && l.size === "1px"),
-            `${d} 칸 사이 선 separator 1`
+            `${d} 셀 사이 선 separator 1`
           )
           const v = t.$("@four").locator(".kui-stat-value").first()
           t.eq(
@@ -530,7 +530,7 @@ const statTiles = {
           )
         }
       },
-    "UC-52-02 · 04 칸 전체가 링크 · Tab 칸마다 · 고리 안쪽(-4) · Enter": async (
+    "UC-52-02 · 04 셀 전체가 링크 · Tab 셀마다 · 고리 안쪽(-4) · Enter": async (
       t
     ) => {
       await t.open()
@@ -553,8 +553,8 @@ const statTiles = {
           e.getBoundingClientRect().toJSON(),
           e.parentElement.getBoundingClientRect().toJSON(),
         ])
-      t.near(a.width, li.width, 0.5, "칸 전체 너비")
-      t.near(a.height, li.height, 0.5, "칸 전체 높이")
+      t.near(a.width, li.width, 0.5, "셀 전체 너비")
+      t.near(a.height, li.height, 0.5, "셀 전체 높이")
       await tab(t)
       t.eq(
         await t.page.evaluate(() =>
@@ -586,14 +586,14 @@ const statTiles = {
         "surface와 갈림"
       )
     },
-    "UC-52-05 · 06 이름 = 이름 + 값 + 단위 + 보조 글 + 몫 · 「전체의 18%」":
+    "UC-52-05 · 06 이름 = 이름 + 값 + 단위 + 보조 글 + 비율 · 「전체의 18%」":
       async (t) => {
         await t.open()
         const a = await t.aria("@four")
         t.ok(/list "상태별 건수"/.test(a), "목록 이름")
         t.ok(/link "출고 준비 7건 오늘 2건 전체의 18%"/.test(a), a)
       },
-    "UC-52-07 · 13 · D-10 전체 0은 몫 없음 · 넘으면 그대로 · 값 없음 「—」 · 0개":
+    "UC-52-07 · 13 · D-10 전체 0은 비율 없음 · 넘으면 그대로 · 값 없음 「—」 · 0개":
       async (t) => {
         await t.open()
         const z = await t.$("@zero").innerText()
@@ -614,7 +614,7 @@ const statTiles = {
           "0개는 그리지 않음"
         )
       },
-    "UC-52-08 · 10 일곱 칸 — 1200 · 900 4열 · 560 2열 · 559 1열 · 칸마다 선":
+    "UC-52-08 · 10 일곱 셀 — 1200 · 900 4열 · 560 2열 · 559 1열 · 셀마다 선":
       async (t) => {
         await t.open()
         for (const [w, n] of [
@@ -631,7 +631,7 @@ const statTiles = {
               getComputedStyle(e).rowGap,
               getComputedStyle(e).overflow,
             ])
-          t.eq(m, ["1px", "hidden"], `${w} 틈 1 · 판 자름`)
+          t.eq(m, ["1px", "hidden"], `${w} 틈 1 · 패널 자름`)
           // 셀 사이 선은 구분선(W2 D2 52) — 행의 첫 셀이 아니면 세로선, 첫 행이 아니면 가로선
           const l = await dividers(t, `@seven-${w}`)
           const rows = Math.ceil(7 / n)
@@ -651,45 +651,44 @@ const statTiles = {
             e.getBoundingClientRect().right,
             e.closest("li").getBoundingClientRect().right,
           ])
-        t.ok(v <= li + 0.5, `${w} 칸 안`)
+        t.ok(v <= li + 0.5, `${w} 셀 안`)
       }
     },
-    "D-11 섞이면 링크 없는 칸은 같은 판 안의 읽는 칸": async (t) => {
+    "D-11 섞이면 링크 없는 셀은 같은 패널 안의 읽는 셀": async (t) => {
       await t.open()
       t.eq(await t.$("@mixed").locator("a").count(), 1, "링크 하나")
-      t.eq(await t.$("@mixed").locator("ul").count(), 1, "한 판")
-      t.eq(await t.$("@mixed").locator("li").count(), 2, "두 칸")
+      t.eq(await t.$("@mixed").locator("ul").count(), 1, "한 패널")
+      t.eq(await t.$("@mixed").locator("li").count(), 2, "두 셀")
     },
-    "UC-52-11 읽는 꼴 — 흰 판 · 최소 240 · 사이 16 · 포커스 없음": async (
-      t
-    ) => {
-      await t.open()
-      const p = t.$("@read").locator('[data-slot="stat-tile"]').first()
-      t.eq(
-        await p.evaluate((e) => getComputedStyle(e).backgroundColor),
-        await t.token("@read", "surface"),
-        "바탕"
-      )
-      t.eq(
-        await p.evaluate((e) => getComputedStyle(e).borderTopColor),
-        await t.token("@read", "separator"),
-        "선"
-      )
-      t.eq(
-        await t
-          .$("@read")
-          .locator("ul")
-          .evaluate((e) => getComputedStyle(e).columnGap),
-        "16px",
-        "사이"
-      )
-      t.ok((await p.boundingBox()).width >= 240, "최소 240")
-      t.eq(
-        await t.$("@read").locator("a, [tabindex]").count(),
-        0,
-        "포커스 자리 없음"
-      )
-    },
+    "UC-52-11 읽는 variant — 흰 패널 · 최소 240 · 사이 16 · 포커스 없음":
+      async (t) => {
+        await t.open()
+        const p = t.$("@read").locator('[data-slot="stat-tile"]').first()
+        t.eq(
+          await p.evaluate((e) => getComputedStyle(e).backgroundColor),
+          await t.token("@read", "surface"),
+          "바탕"
+        )
+        t.eq(
+          await p.evaluate((e) => getComputedStyle(e).borderTopColor),
+          await t.token("@read", "separator"),
+          "선"
+        )
+        t.eq(
+          await t
+            .$("@read")
+            .locator("ul")
+            .evaluate((e) => getComputedStyle(e).columnGap),
+          "16px",
+          "사이"
+        )
+        t.ok((await p.boundingBox()).width >= 240, "최소 240")
+        t.eq(
+          await t.$("@read").locator("a, [tabindex]").count(),
+          0,
+          "포커스 자리 없음"
+        )
+      },
     "UC-52-12 이름 배지에 글 · 아이콘 없음 · 무채 배지 바탕 lite": async (
       t
     ) => {
@@ -710,7 +709,7 @@ const statTiles = {
       )
     },
     // 셀 구분선은 구분선(CanvasText · W2 D2 52) — 점검 표가 이 이름을 가리킨다
-    "UC-52-14 강제 색상 — 칸 구분선이 보임": forced(async (t) => {
+    "UC-52-14 강제 색상 — 셀 구분선이 보임": forced(async (t) => {
       await t.open()
       const lines = await dividers(t, "@seven-1200")
       t.ok(lines.v.length === 5 && lines.h.length === 3, "선 수")
@@ -727,7 +726,7 @@ const statTiles = {
         "CanvasText"
       )
     }),
-    "W2 D2 52 칸 사이는 구분선 — 양 끝이 판 안 여백(--card-p)만큼 띄어 바깥 테두리와 닿지 않음 · 1 · 2 · 4열(일곱 칸) · 세 밀도":
+    "W2 D2 52 셀 사이는 구분선 — 양 끝이 패널 안 여백(--card-p)만큼 띄어 바깥 테두리와 닿지 않음 · 1 · 2 · 4열(일곱 셀) · 세 밀도":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -742,7 +741,7 @@ const statTiles = {
             t.eq(
               [l.v.length, l.h.length],
               [v, h],
-              `${d} ${id} 세로 ${v} · 가로 ${h}(줄의 첫 칸 · 첫 줄은 없음)`
+              `${d} ${id} 세로 ${v} · 가로 ${h}(행의 첫 셀 · 첫 행은 없음)`
             )
             // 선의 끝은 바깥 테두리에서 --card-p 이상 떨어짐(닿지 않음) · 가장자리 셀의 선은 꼭 --card-p
             for (const [k, ls] of [
@@ -765,12 +764,12 @@ const statTiles = {
         }
       },
     // 글 값(결정 161 · 누락 기능 G8) — 판정 G8-1 · 2 · 5: 숫자 행 안 넷째 셀 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자는 숫자에만
-    "G8-1 · 2 · 5 글 값 칸 — 숫자 셋 + 등급 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자 끔 · 세 밀도":
+    "G8-1 · 2 · 5 글 값 셀 — 숫자 셋 + 등급 넷째 셀 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자 끔 · 세 밀도":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
           const cells = t.$("@text-read").locator('[data-slot="stat-tile"]')
-          t.eq(await cells.count(), 4, `${d} 한 줄 넷`)
+          t.eq(await cells.count(), 4, `${d} 한 행 넷`)
           const look = (n) =>
             cells
               .nth(n)
@@ -813,7 +812,7 @@ const statTiles = {
           )
         }
       },
-    "G8-4 글 값에 몫 · 단위 없음 · 숫자 칸은 몫 그대로 · 빈 글 「—」 · 읽는 이름 「연동 상태 정상」":
+    "G8-4 글 값에 비율 · 단위 없음 · 숫자 셀은 비율 그대로 · 빈 글 「—」 · 읽는 이름 「연동 상태 정상」":
       async (t) => {
         await t.open()
         const a = await t.aria("@text-link")
@@ -829,7 +828,7 @@ const statTiles = {
         t.eq(
           await t.$("@text-link").locator(".kui-stat-unit").count(),
           1,
-          "단위는 숫자 칸 하나에만"
+          "단위는 숫자 셀 하나에만"
         )
         const r = (
           await t
@@ -841,12 +840,12 @@ const statTiles = {
         t.ok(/^등급 플러스 기한 없음/.test(r.trim()), r)
         t.ok(!/플러스\s*건/.test(r), "「플러스건」이 아님")
       },
-    "G8-3 긴 글 값 — 320 · 240 칸 · 쪽 360 · 320에서 낱말 사이 줄바꿈 · 자르지 않음 · 넘침 0":
+    "G8-3 긴 글 값 — 320 · 240 셀 · 페이지 360 · 320에서 낱말 사이 줄바꿈 · 자르지 않음 · 넘침 0":
       async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
           await t.open()
-          t.eq(await t.overflow(), 0, `${w} 쪽 넘침`)
+          t.eq(await t.overflow(), 0, `${w} 페이지 넘침`)
           for (const id of ["text-long-320", "text-long-240"]) {
             const m = await t
               .$(`@${id}`)
@@ -876,7 +875,7 @@ const statTiles = {
             t.ok(m[0].lines >= 2, `${w} ${id} 줄바꿈 ${m[0].lines}줄`)
             t.ok(
               m.every((x) => x.inside && x.fits),
-              `${w} ${id} 칸 안 · 넘침 0`
+              `${w} ${id} 셀 안 · 넘침 0`
             )
             t.ok(
               m.every(

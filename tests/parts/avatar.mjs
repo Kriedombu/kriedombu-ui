@@ -29,7 +29,7 @@ export default {
         ]) {
           await t.open({ density: d })
           const f = await face(t, "@lg")
-          t.eq([f.w, f.h, f.r, f.text], [40, 40, "8px", "김"], `${d} 꼴`)
+          t.eq([f.w, f.h, f.r, f.text], [40, 40, "8px", "김"], `${d} 형태`)
           t.eq(f.bg, await t.token("@lg", "accent-soft"), "바탕")
           t.eq(f.color, await t.token("@lg", "accent-soft-foreground"), "글")
           t.eq([f.size, f.weight], [x, "500"], "글자")
@@ -50,7 +50,7 @@ export default {
         t.eq([f.w, f.h], [txt, txt], `${d} text`)
       }
     },
-    "사진 — 받으면 사진, 404면 첫 글자 · 자리와 크기 변화 0": async (t) => {
+    "사진 — 받으면 사진, 404면 첫 글자 · 위치와 크기 변화 0": async (t) => {
       await t.open()
       await t.page.waitForFunction(
         () => document.querySelector('[data-testid="photo"] img')?.complete

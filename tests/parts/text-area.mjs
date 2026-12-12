@@ -29,8 +29,8 @@ const size = (loc) =>
     scroll: el.scrollHeight - el.clientHeight,
   }))
 /**
- * 브라우저가 스스로 거는 스크롤이 끝난 뒤의 scrollTop — 공용 t.settledScroll(그림 템플릿 둘 동안 같을 때 · 5초 넘으면 실패).
- * 파이어폭스는 select() 뒤 다음 그림 템플릿에 선택 끝을 보이게 굴린다(잼 2026-11-29: select() 직후 0 → 첫 템플릿 전에 152).
+ * 브라우저가 스스로 거는 스크롤이 끝난 뒤의 scrollTop — 공용 t.settledScroll(두 프레임 동안 같을 때 · 5초 넘으면 실패).
+ * 파이어폭스는 select() 뒤 다음 프레임에 선택 끝을 보이게 굴린다(잼 2026-11-29: select() 직후 0 → 첫 프레임 전에 152).
  * 그 굴림보다 먼저 scrollTop을 넣으면 덮여 「스크롤: 152 ≠ 40」으로 흔들렸다
  */
 const scrollTop = async (t, loc) => (await t.settledScroll(loc)).top
@@ -87,7 +87,7 @@ export default {
         "다음 필드"
       )
     },
-    "UC-14-03 손잡이 — 세로로만 · 자라는 칸에는 없음 · 360에서 글을 가리지 않음":
+    "UC-14-03 손잡이 — 세로로만 · 자라는 필드에는 없음 · 360에서 글을 가리지 않음":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
         for (const d of ["compact", "regular", "roomy"]) {
@@ -184,7 +184,7 @@ export default {
         await el.evaluate((x) => x.selectionEnd - x.selectionStart > 20),
         "선택"
       )
-      // 선택이 건 스크롤이 끝난 뒤에 굴리고, 굴린 위치가 그림 템플릿이 지나도 남는지 검사한다
+      // 선택이 건 스크롤이 끝난 뒤에 굴리고, 굴린 위치가 프레임이 지나도 남는지 검사한다
       await scrollTop(t, el)
       await el.evaluate((x) => (x.scrollTop = 40))
       t.eq(await scrollTop(t, el), 40, "스크롤")
@@ -271,7 +271,7 @@ export default {
           "두 줄 높이"
         )
       },
-    "UC-14-10 긴 글 — 360 · 320 넘침 0 · 영문 낱말이 칸 안에서 줄을 바꿈 · 아래 글 맞춤":
+    "UC-14-10 긴 글 — 360 · 320 넘침 0 · 영문 낱말이 필드 안에서 줄을 바꿈 · 아래 글 맞춤":
       async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -281,7 +281,7 @@ export default {
           t.eq(
             await el.evaluate((x) => x.scrollWidth - x.clientWidth),
             0,
-            `${w} 칸 안 가로 스크롤`
+            `${w} 필드 안 가로 스크롤`
           )
           t.eq(
             await t.css('[data-testid="memo"] textarea', "font-size"),
@@ -331,13 +331,13 @@ export default {
           "모션 없음"
         )
       },
-    "자라는 칸과 글자 수 — 자라도 칸 아래 오른쪽(UC-23-10)": async (t) => {
+    "자라는 필드와 글자 수 — 자라도 필드 아래 오른쪽(UC-23-10)": async (t) => {
       await t.open()
       const el = control(t, "grow-count")
       await el.fill("하나\n둘\n셋")
       const a = await el.boundingBox()
       const c = await t.rect('[data-testid="grow-count"] .kui-char-count')
-      t.ok(c.y >= a.y + a.height, "칸 아래")
+      t.ok(c.y >= a.y + a.height, "필드 아래")
       t.near(c.right, a.x + a.width - 9, 0.5, "오른쪽 여백 --i-px + 1")
     },
   },

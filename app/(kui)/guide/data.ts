@@ -168,8 +168,8 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
     text: "컴포넌트는 바깥 여백(margin)을 내지 않습니다. 형제 사이 간격은 배치 컴포넌트(Stack · Row · Columns)의 gap 열거형(none · tight · item · card · section)으로만 주고, 좁아질 때 한 열로 접는 것은 collapseBelow 임계값(화면이 아니라 부모 너비)으로 정합니다 — 앱의 미디어 쿼리나 감싼 div의 margin을 쓰지 않습니다. 서피스 안에 놓인 패널 · 얼럿은 스스로 평평해집니다(테두리 · 그림자 없음 — 겹친 컴포지션은 렌더 검사가 그래도 경고).",
   },
   {
-    title: "칸 너비는 셋",
-    text: "입력 칸은 부모 너비의 1/1(full · 기본) · 1/2(half) · 1/4(quarter) 가운데 하나를 고릅니다. 폼 그룹은 4열 그리드라 1/2 둘 · 1/4 넷이 한 줄에 서고, 부모가 400보다 좁으면 모두 1/1입니다.",
+    title: "필드 너비는 셋",
+    text: "입력 칸은 부모 너비의 1/1(full · 기본) · 1/2(half) · 1/4(quarter) 가운데 하나를 고릅니다. 폼 그룹은 4열 그리드라 1/2 둘 · 1/4 넷이 한 행에 서고, 부모가 400보다 좁으면 모두 1/1입니다.",
   },
   {
     title: "폼은 한 줄에 필드 하나를 권장",
@@ -185,7 +185,7 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
   },
   {
     title: "카드 그림 비율은 그리드 하나",
-    text: "상품 카드의 그림 템플릿 비율은 카드 그리드(CardGrid photoRatio)가 하나를 고릅니다 — 1:1(기본) · 4:5 · 2:3 · 3:4 · 4:3 · 16:9. 사진 · 이미지 영역 모두 그 템플릿이고 카드 너비를 다 씁니다. 그리드 밖 카드만 ProductCard ratio를 적고, 넣은 그림의 비율이 템플릿과 다르면 템플릿이 이깁니다(개발 중 경고).",
+    text: "상품 카드의 이미지 영역 비율은 카드 그리드(CardGrid photoRatio)가 하나를 고릅니다 — 1:1(기본) · 4:5 · 2:3 · 3:4 · 4:3 · 16:9. 사진 · 이미지 영역 모두 그 이미지 영역이고 카드 너비를 다 씁니다. 그리드 밖 카드만 ProductCard ratio를 적고, 넣은 그림의 비율이 이미지 영역과 다르면 이미지 영역이 이깁니다(개발 중 경고).",
   },
 ]
 
@@ -283,7 +283,7 @@ export const TEMPLATE_PICK: readonly {
   {
     name: "DocumentPage",
     kind: "페이지",
-    when: "문서 한 장을 앞뒤로 넘기며 봅니다(검토 · 미리 보기 — 위 줄에 뒤로 · 제목 · 앞뒤 이동).",
+    when: "문서 한 장을 앞뒤로 넘기며 봅니다(검토 · 미리 보기 — 헤더 행에 뒤로 · 제목 · 앞뒤 이동).",
     not: "액션이 많은 객체(DetailPage)",
     example: "/examples/document-page",
     file: "dist/examples/document-page.tsx",
@@ -469,7 +469,7 @@ export default config`,
     title: "13. 컴포지션 검사 · 렌더 검사 — kriedombu-ui check · render",
     kind: "sh",
     lang: "bash",
-    note: "check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 오버라이드(컴포넌트에 전달한 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 억제 목록과 Pretendard 버전(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 검사합니다 — 서피스 안 서피스 0 · 주요 액션(primary) 한 영역에 2개까지(열린 다이얼로그는 따로) · 서피스 radius 값 한 가지 · 한 화면의 상품 사진 비율 한 가지(세로 상품 카드 — 기초 5) · 크기 0인 그림 템플릿 없음(Photo의 너비 · 높이가 1px 아래) · 잘린 글 없음(잘라 내는 상자에 걸쳐 일부만 보이는 줄 — 스크롤 영역 · 말줄임 · 줄 제한 안의 접힘은 뺌) · Pretendard를 로드했고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 setup 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 검사 전에 한 번 호출하고, 같은 브라우저 컨텍스트이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 검사하지 못함으로 1입니다.",
+    note: "check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 오버라이드(컴포넌트에 전달한 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 억제 목록과 Pretendard 버전(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 검사합니다 — 서피스 안 서피스 0 · 주요 액션(primary) 한 영역에 2개까지(열린 다이얼로그는 따로) · 서피스 radius 값 한 가지 · 한 화면의 상품 사진 비율 한 가지(세로 상품 카드 — 기초 5) · 크기 0인 이미지 영역 없음(Photo의 너비 · 높이가 1px 아래) · 잘린 글 없음(잘라 내는 상자에 걸쳐 일부만 보이는 줄 — 스크롤 영역 · 말줄임 · 줄 제한 안의 접힘은 뺌) · Pretendard를 로드했고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 setup 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 검사 전에 한 번 호출하고, 같은 브라우저 컨텍스트이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 검사하지 못함으로 1입니다.",
     code: `npx kriedombu-ui check
 npx kriedombu-ui render http://localhost:3000/ http://localhost:3000/orders
 npx kriedombu-ui render http://localhost:3000/orders --setup scripts/render-login.mjs`,

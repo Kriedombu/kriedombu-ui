@@ -43,7 +43,7 @@ export default {
       await t.page.getByRole("tab", { name: "활동" }).click()
       await t.page.locator('[data-slot="activity-panel"]').waitFor()
     },
-    "UC-상세r-03 부모 479 — 머리 버튼이 같은 너비로 꽉 참": async (t) => {
+    "UC-상세r-03 부모 479 — 헤더 버튼이 같은 너비로 꽉 참": async (t) => {
       await begin(t)
       await t.open()
       await atParent(t, '[data-slot="page-head"]', 479)
@@ -72,7 +72,9 @@ export default {
         "—"
       )
     },
-    "UC-상세r-05 로딩 — 뼈대(머리 · 구역 둘 · 사이드 영역 하나)": async (t) => {
+    "UC-상세r-05 로딩 — 스켈레톤(헤더 · 섹션 둘 · 사이드 영역 하나)": async (
+      t
+    ) => {
       await begin(t)
       await t.open({ state: "loading" })
       t.eq(
@@ -138,7 +140,7 @@ export default {
       t.eq(
         await t.page.locator('[data-slot="page-parent"]').count(),
         0,
-        "머리 위 상위 링크 없음(상단 바 하나)"
+        "헤더 위 상위 링크 없음(상단 바 하나)"
       )
     },
     "UC-상세r-09 권한 없음 — 파일은 글만(버튼 없음) · 화면 전체면 4A": async (
@@ -186,7 +188,7 @@ export default {
         await t.open({ state: "long" })
         t.eq(await t.overflow(), 0, "넘침")
       },
-    "UC-상세r-11 목록(조건 셋) → 상세 → 새로고침 → 상단 바 「주문 목록」 — 조건 셋이 되살아남(머리 위 뒤로 없음)":
+    "UC-상세r-11 목록(조건 셋) → 상세 → 새로고침 → 상단 바 「주문 목록」 — 조건 셋이 되살아남(헤더 위 뒤로 없음)":
       async (t) => {
         await begin(t)
         await t.page.goto(
@@ -206,7 +208,7 @@ export default {
         t.eq(
           await t.page.locator('[data-slot="page-parent"]').count(),
           0,
-          "머리 위 상위 링크 없음"
+          "헤더 위 상위 링크 없음"
         )
         await crumb.click()
         await t.page.waitForURL(/\/orders\?/)
@@ -221,7 +223,7 @@ export default {
           "조건 셋"
         )
       },
-    "W2 판정 5-1 메모 구역 칸 너비 — 연락처 1/2 · 메모 1/1(칸 자리가 400 아래면 1/1 · 20 0-1)":
+    "W2 판정 5-1 메모 섹션 필드 너비 — 연락처 1/2 · 메모 1/1(필드 슬롯이 400 아래면 1/1 · 20 0-1)":
       async (t) => {
         await begin(t)
         for (const w of [1280, 360]) {
@@ -256,7 +258,7 @@ export default {
         .click()
       await t.page.locator('[data-leave="screen"]').first().waitFor()
     },
-    "UC-상세r-13 Tab — 머리 버튼 → 본문 판 → 사이드 영역": async (t) => {
+    "UC-상세r-13 Tab — 헤더 버튼 → 본문 패널 → 사이드 영역": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, APPROVE)

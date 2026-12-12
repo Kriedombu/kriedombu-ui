@@ -99,7 +99,7 @@ npx kriedombu-ui render http://localhost:3000/orders --setup scripts/render-logi
 | 주요 액션(primary) | 한 영역에 2개까지(열린 다이얼로그는 따로) |
 | 서피스 radius | 값 한 가지 |
 | 상품 사진 비율 | 한 화면의 세로 상품 카드가 한 가지 |
-| 크기 0인 그림 템플릿 | 없음(`Photo`의 너비이나 높이가 1px 아래) |
+| 크기 0인 이미지 영역 | 없음(`Photo`의 너비이나 높이가 1px 아래) |
 | 크기 0인 칸 | 없음(`Panel` 등 크기 컨테인먼트 컨테이너의 내용 너비가 1px 아래 — [패널을 내용 너비 래퍼 안에 두지 않습니다](./composition.md#dont-wrap-panels-in-content-width-containers)) |
 | 잘린 글 | 없음(잘라 내는 상자에 걸쳐 일부만 보이는 줄) |
 | 글꼴 | Pretendard를 로드했고 body의 첫 글꼴 |

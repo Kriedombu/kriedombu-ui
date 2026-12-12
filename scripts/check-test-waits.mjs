@@ -4,7 +4,7 @@
 //   tests/overlay-lib.mjs의 settle · shown · openBy
 // 패턴(거짓 경보가 적은 것만 — 같은 블록 안의 문장 차례를 TypeScript 구문 나무로 본다. 정규식이 아니다):
 //   ① 다이얼로그 · 드로어 · 툴팁 · 메뉴 패널을 waitFor()(보임)만 기다린 뒤 여섯 문장 안의 boundingBox · t.rect 읽기 — 사이에 기다리는 도구가 없으면(들어오는 중의 위치)
-//   ② 같은 요소의 scrollTop · scrollLeft 대입이나 .select() 뒤 세 문장 안의 scrollTop · scrollLeft 읽기 — 사이에 t.settledScroll이 없으면(브라우저가 다음 템플릿에 굴림)
+//   ② 같은 요소의 scrollTop · scrollLeft 대입이나 .select() 뒤 세 문장 안의 scrollTop · scrollLeft 읽기 — 사이에 t.settledScroll이 없으면(브라우저가 다음 프레임에 굴림)
 //   ③ waitForFunction에 약속을 돌려주는 판정(async · new Promise) — 약속 자체가 참으로 계산돼 false로 풀려도 다시 검사하지 않고 끝난다
 //   ④ window.scrollTo 뒤 네 문장 안의 클릭(click · dblclick · tap — 페이지 안 함수의 el.click()은 빼고) — 사이에 t.scrolledTo가 없으면(헤더가 줄어드는 0.2초 동안 위치가 옮겨 감)
 //   ⑤ (측정하는 때가 아니라 측정하는 값) 이름에 「--k」가 있는 테스트의 몸에 K가 없거나, 설명 글에 「--k」가 있는 t.eq · t.near에 수를 적음 — tests/lib.mjs K(토큰 원본)로
@@ -29,7 +29,7 @@
 //      근거: Playwright page.waitForTimeout 「Never wait for timeout in production. Tests that wait for time are inherently flaky.」
 //      (https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · Playwright Clock(https://playwright.dev/docs/clock)
 //   ⑪ (①의 이웃) 포커스를 옮긴 뒤(.focus() · Tab 누름) 여섯 문장 안의 t.rect · boundingBox — 사이에 기다리는 도구가 없으면. 포커스가 건 스크롤을
-//      웹킷 · 파이어폭스는 다음 그림 템플릿에 한다 — 바로 읽으면 굴리기 전 위치(filter 「포커스 링 2px」 webkit y 856 ≠ 466 · 부하 2026-12-02)
+//      웹킷 · 파이어폭스는 다음 프레임에 한다 — 바로 읽으면 굴리기 전 위치(filter 「포커스 링 2px」 webkit y 856 ≠ 466 · 부하 2026-12-02)
 //   ⑩ (새 탭) 수정키(⌘ · Ctrl) · 가운데 클릭으로 새 탭을 여는 테스트 도구(그 글이 있거나 tests/parts · tests/judgement.mjs를 도는 것)는 모든 .launch(를
 //      tests/lib.mjs launchOpts(엔진)로 — Playwright 1.62-1.65 headless shell 크로미움에서 새 탭이 이따금 안 열린다(빈 기계에서 checkbox ④ 4/6 ·
 //      https://github.com/microsoft/playwright/issues/42142 · 우회 channel "chromium"). 1.66 이상으로 올리면 launchOpts의 그 줄을 제거한다
@@ -513,7 +513,7 @@ for (const file of files) {
       promised(n.arguments[0])
     )
       bad.push(
-        `${file}:${line(n)} ③ waitForFunction에 약속을 돌려주는 판정 — false로 풀려도 다시 재지 않고 끝난다(t.box · t.settledScroll 같은 공용 도구로)`
+        `${file}:${line(n)} ③ waitForFunction에 약속을 돌려주는 판정 — false로 풀려도 다시 검사하지 않고 끝난다(t.box · t.settledScroll 같은 공용 도구로)`
       )
   })
 
@@ -572,7 +572,7 @@ for (const file of files) {
         n.text.includes("__react")
       )
         bad.push(
-          `${file}:${line(n)} ⑥ React 키(__react…)로 붙음을 판정 — 렌더 단계 키라 커밋 · 효과 전(tests/lib.mjs hydratedPage · hydratedEl · untouched로)`
+          `${file}:${line(n)} ⑥ React 키(__react…)로 하이드레이션을 판정 — 렌더 단계 키라 커밋 · 효과 전(tests/lib.mjs hydratedPage · hydratedEl · untouched로)`
         )
     })
 
@@ -612,7 +612,7 @@ for (const file of files) {
         const x = after(6, reads1, hasGuard1)
         if (x)
           bad.push(
-            `${file}:${line(x)} ① 창 · 판을 보임만 기다리고(${line(s)}줄) 자리를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
+            `${file}:${line(x)} ① 다이얼로그 · 패널을 보임만 기다리고(${line(s)}줄) 위치를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
           )
       }
       // ㉖ 패널을 보임만 기다리고 axe — 들어오는 모션 중의 섞인 색으로 대비를 검사함
@@ -620,29 +620,29 @@ for (const file of files) {
         const x = after(6, axes26, hasGuard26)
         if (x)
           bad.push(
-            `${file}:${line(x)} ㉖ 창 · 판 · 툴팁을 보임만 기다리고(${line(s)}줄) axe로 잼 — 들어오는 모션(투명도) 중의 섞인 색으로 대비를 잼(settle · t.still로 다 들어온 뒤에)`
+            `${file}:${line(x)} ㉖ 다이얼로그 · 패널 · 툴팁을 보임만 기다리고(${line(s)}줄) axe로 검사 — 들어오는 모션(투명도) 중의 섞인 색으로 대비를 측정(settle · t.still로 다 들어온 뒤에)`
           )
       }
-      // ⑪ 포커스를 옮기고(.focus() · Tab) 바로 위치를 읽음 — 포커스가 건 스크롤을 웹킷 · 파이어폭스는 다음 그림 템플릿에 한다
+      // ⑪ 포커스를 옮기고(.focus() · Tab) 바로 위치를 읽음 — 포커스가 건 스크롤을 웹킷 · 파이어폭스는 다음 프레임에 한다
       if (focuses11(s) && !hasGuard(s)) {
         const x = after(6, reads1, hasGuard)
         if (x)
           bad.push(
-            `${file}:${line(x)} ⑪ 포커스를 옮기고(${line(s)}줄) 바로 자리를 읽음 — 포커스 스크롤이 다음 템플릿에 옴(t.box(…, { frames: 3 })로 멈춘 뒤)`
+            `${file}:${line(x)} ⑪ 포커스를 옮기고(${line(s)}줄) 바로 위치를 읽음 — 포커스 스크롤이 다음 프레임에 옴(t.box(…, { frames: 3 })로 멈춘 뒤)`
           )
       }
       if (sets2(s) && !hasGuard(s)) {
         const x = after(3, (y) => reads2(y) && sameEl2(s, y), hasGuard)
         if (x)
           bad.push(
-            `${file}:${line(x)} ② 스크롤을 넣고(${line(s)}줄) 바로 스크롤 값을 읽음 — 브라우저가 다음 템플릿에 굴림(t.settledScroll로)`
+            `${file}:${line(x)} ② 스크롤을 넣고(${line(s)}줄) 바로 스크롤 값을 읽음 — 브라우저가 다음 프레임에 굴림(t.settledScroll로)`
           )
       }
       if (scrolls4(s) && !hasGuard(s)) {
         const x = after(4, clicks4, hasGuard)
         if (x)
           bad.push(
-            `${file}:${line(x)} ④ window.scrollTo 뒤(${line(s)}줄) 바로 누름 — 헤더가 줄어드는 동안 자리가 옮겨 감(t.scrolledTo로)`
+            `${file}:${line(x)} ④ window.scrollTo 뒤(${line(s)}줄) 바로 클릭 — 헤더가 줄어드는 동안 위치가 옮겨 감(t.scrolledTo로)`
           )
       }
     })
@@ -773,7 +773,7 @@ for (const file of files) {
             if (exempt) tally27.ok++
             else
               bad.push(
-                `${where} ㉗ 빠르게 두 번(t.dbl · pressTwice)인데 첫 누름의 일을 테스트가 쥐지 않음 — 둘째 누름이 첫 일(타이머 · 받기 · 모션) 안에 오는지가 부하에 달림(t.openHeld + t.tick · pressWhilePending · 쪽 안 한 번의 누름 · 사이와 무관하면 바로 위에 「// 시계무관: 이유」)`
+                `${where} ㉗ 빠르게 두 번(t.dbl · pressTwice)인데 첫 클릭의 일을 테스트가 쥐지 않음 — 두 번째 클릭이 첫 일(타이머 · 받기 · 모션) 안에 오는지가 부하에 달림(t.openHeld + t.tick · pressWhilePending · 페이지 안 한 번의 클릭 · 사이와 무관하면 바로 위에 「// 시계무관: 이유」)`
               )
             return
           }
@@ -815,7 +815,7 @@ for (const file of files) {
           if (exempt) tally27.ok++
           else
             bad.push(
-              `${where} ㉗ 같은 과녁을 여러 번 누른 뒤 「한 번」을 단언하는데 첫 일의 창을 테스트가 쥐지 않음 — 다시 누름이 처리 중에 오는지가 부하에 달림(t.openHeld + t.tick · holdRsc · pressWhilePending · __kuiHold · 쪽 안 한 번의 누름 · 걸쇠면 바로 위에 「// 처리 중 보장: 이유」)`
+              `${where} ㉗ 같은 과녁을 여러 번 누른 뒤 「한 번」을 단언하는데 첫 일의 창을 테스트가 쥐지 않음 — 다시 클릭이 처리 중에 오는지가 부하에 달림(t.openHeld + t.tick · holdRsc · pressWhilePending · __kuiHold · 페이지 안 한 번의 클릭 · 걸쇠면 바로 위에 「// 처리 중 보장: 이유」)`
             )
         })
       })
@@ -859,7 +859,7 @@ for (const file of files) {
           const x = st.slice(i + 1, i + 4).find(readsN27)
           if (x)
             bad.push(
-              `${file}:${line(x)} ㉗ 고정 쉼(${line(s)}줄) 뒤 RSC 수(countRsc .n)를 한 번 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 잰다(rsc.settled(n) · pressWhilePending)`
+              `${file}:${line(x)} ㉗ 고정 쉼(${line(s)}줄) 뒤 RSC 수(countRsc .n)를 한 번 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 측정한다(rsc.settled(n) · pressWhilePending)`
             )
         })
       })
@@ -988,7 +988,7 @@ for (const file of files) {
   })
   if (reads && !/t\.entered\(/.test(src))
     bad.push(
-      `${rel} ⑫ 차트 그림의 자리 · 포인터를 ${reads}곳에서 읽는데 t.entered가 없음 — 들어옴 모션이 끝난 뒤 재야 한다(tests/lib.mjs t.entered)`
+      `${rel} ⑫ 차트 그림의 위치 · 포인터를 ${reads}곳에서 읽는데 t.entered가 없음 — 들어옴 모션이 끝난 뒤 측정해야 한다(tests/lib.mjs t.entered)`
     )
 }
 
@@ -1042,7 +1042,7 @@ for (const file of files) {
       return
     rawClockRuns++
     bad.push(
-      `${relPath(process.cwd(), file)}:${i + 1} ㉘ 날 시계 옮김 — 옮긴 타이머가 건 다시 그림(MessageChannel)은 시계 밖이라 바로 뒤 읽기가 앞 그림을 읽는다(t.tick · clockRun으로)`
+      `${relPath(process.cwd(), file)}:${i + 1} ㉘ 직접 시계 옮김 — 옮긴 타이머가 건 다시 그림(MessageChannel)은 시계 밖이라 바로 뒤 읽기가 앞 그림을 읽는다(t.tick · clockRun으로)`
     )
   })
 }
@@ -1060,7 +1060,7 @@ for (const file of files) {
     if (!/\.keyboard\.type\(|\.pressSequentially\(/.test(l)) return
     if (own) return
     bad.push(
-      `${rel}:${i + 1} ⑭ 날 치기(keyboard.type · pressSequentially) — 앱이 미룬 포커스 이동보다 먼저 칠 수 있다(t.type · typeInto — tests/lib.mjs focusSettled)`
+      `${rel}:${i + 1} ⑭ 직접 치기(keyboard.type · pressSequentially) — 앱이 미룬 포커스 이동보다 먼저 칠 수 있다(t.type · typeInto — tests/lib.mjs focusSettled)`
     )
   })
 }
@@ -1086,7 +1086,7 @@ for (const file of files) {
     .forEach((l, i) => {
       if (/^\s*(\/\/|\*)/.test(l) || !/\.dblclick\(/.test(l)) return
       bad.push(
-        `${rel}:${i + 1} ⑯ 날 dblclick — 첫 누름의 자리에 두 번 눌러, 그 사이 모션이 끝나면 옆 것을 누른다(t.dbl · pressTwice — 둘째 누름은 요소의 지금 자리로)`
+        `${rel}:${i + 1} ⑯ 직접 dblclick — 첫 클릭의 위치에 두 번 눌러, 그 사이 모션이 끝나면 옆 것을 누른다(t.dbl · pressTwice — 두 번째 클릭은 요소의 지금 위치로)`
       )
     })
 }
@@ -1123,7 +1123,7 @@ for (const file of gotoFiles) {
     if (lines.slice(i + 1, i + 13).some((x) => HYD_WAIT.test(x)))
       return void gotoReady++
     bad.push(
-      `${rel}:${i + 1} ⑰ 날 goto — 붙기를 기다리지 않고 이어 간다(openReady로 열거나 · 하이드레이션 전이 뜻이면 바로 위에 「// 하이드레이션 전: 이유」)`
+      `${rel}:${i + 1} ⑰ 직접 goto — 하이드레이션을 기다리지 않고 이어 간다(openReady로 열거나 · 하이드레이션 전이 뜻이면 바로 위에 「// 하이드레이션 전: 이유」)`
     )
   })
 }
@@ -1205,7 +1205,7 @@ for (const file of gotoFiles) {
       return
     rawMarkWaits++
     bad.push(
-      `${rel}:${i + 1} ⑱ 붙은 표시를 날로 기다림 — 스트리밍 경계 드러냄 전에 이어 간다(hydratedPage · openReady로)`
+      `${rel}:${i + 1} ⑱ 하이드레이션 표시를 직접 기다림 — 스트리밍 경계 드러냄 전에 이어 간다(hydratedPage · openReady로)`
     )
   })
 }
@@ -1223,7 +1223,7 @@ for (const file of gotoFiles) {
     )
       return void idleWaits++
     bad.push(
-      `${rel}:${i + 1} ㉑ networkidle로 준비 판정 — 닫히지 않는 미리 받기 · 연결이 있으면 영영 오지 않는다(openReady · 경계 드러남 · 쪽 조용함으로 기다리거나, 뜻이면 바로 위에 「// networkidle: 이유」)`
+      `${rel}:${i + 1} ㉑ networkidle로 준비 판정 — 닫히지 않는 미리 받기 · 연결이 있으면 영영 오지 않는다(openReady · 경계 드러남 · 페이지 조용함으로 기다리거나, 뜻이면 바로 위에 「// networkidle: 이유」)`
     )
   })
 }
@@ -1247,7 +1247,7 @@ for (const file of gotoFiles) {
     /\baxe\s*\.\s*run\s*\(|axe-core\/axe(\.min)?\.js/g
   ))
     bad.push(
-      `${rel}:${code.slice(0, m.index).split("\n").length} ㉒ axe를 날로 부름 — 옮기는 도중(새로고침으로 <title>이 빈 때)의 문서를 잰다(tests/axe.mjs axeViolations · axe로)`
+      `${rel}:${code.slice(0, m.index).split("\n").length} ㉒ axe를 직접 호출 — 옮기는 도중(새로고침으로 <title>이 빈 때)의 문서를 검사한다(tests/axe.mjs axeViolations · axe로)`
     )
 }
 {
@@ -1268,7 +1268,7 @@ for (const file of gotoFiles) {
     )?.[0] ?? ""
   if (!/\btrackApp\(page\)/.test(gp))
     bad.push(
-      `${relPath(process.cwd(), LIB)} ㉒ guardPage가 trackApp을 걸지 않는다 — 쪽을 연 뒤의 새로고침을 appQuiet가 모른다`
+      `${relPath(process.cwd(), LIB)} ㉒ guardPage가 trackApp을 걸지 않는다 — 페이지를 연 뒤의 새로고침을 appQuiet가 모른다`
     )
 }
 // ⑲ · ⑳ 테스트 페이지 래퍼 — 너비 바꾼 뒤 크기 멈춤 · 헛 waitForURL(헤더 ⑲ · ⑳)
@@ -1300,10 +1300,10 @@ for (const file of gotoFiles) {
     )
   )
     bad.push(
-      `${rel} ⑳ guardPage가 waitForURL을 감싸지 않는다 — 앞 단계 주소(쪽을 연 때 · 앞 기다림이 끝난 때)에 이미 맞는 기다림이 빈 채로 지나간다`
+      `${rel} ⑳ guardPage가 waitForURL을 감싸지 않는다 — 앞 단계 주소(페이지를 연 때 · 앞 기다림이 끝난 때)에 이미 맞는 기다림이 빈 채로 지나간다`
     )
   if (!callsGuard)
-    bad.push(`${rel} ⑲ · ⑳ tools가 테스트 쪽을 guardPage로 감싸지 않는다`)
+    bad.push(`${rel} ⑲ · ⑳ tools가 테스트 페이지를 guardPage로 감싸지 않는다`)
 }
 let rawResizes = 0
 for (const file of gotoFiles) {
@@ -1316,7 +1316,7 @@ for (const file of gotoFiles) {
       if (m[1] === "t.page") continue
       rawResizes++
       bad.push(
-        `${rel}:${i + 1} ⑲ 날 setViewportSize — 너비를 바꾼 뒤 크기가 멈추기 전에 읽는다(setViewport(page, 크기) · 테스트는 t.page)`
+        `${rel}:${i + 1} ⑲ 직접 setViewportSize — 너비를 바꾼 뒤 크기가 멈추기 전에 읽는다(setViewport(page, 크기) · 테스트는 t.page)`
       )
     }
   })
@@ -1356,7 +1356,7 @@ for (const file of gotoFiles) {
     }
     rawLooks++
     bad.push(
-      `${rel}:${i + 1} ㉙ 밀도 · 테마를 날로 바꿈 — ResizeObserver가 건 다시 그림 전에 읽는다(setLook(page, look) · 크기를 읽지 않으면 바로 위에 「// 크기 안 읽음: 이유」)`
+      `${rel}:${i + 1} ㉙ 밀도 · 테마를 직접 바꿈 — ResizeObserver가 건 다시 그림 전에 읽는다(setLook(page, look) · 크기를 읽지 않으면 바로 위에 「// 크기 안 읽음: 이유」)`
     )
   })
 }
@@ -1449,5 +1449,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `테스트가 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 테스트 도구 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(테스트 ${files.length} + 테스트 도구 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「하이드레이션 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 너비 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 래퍼 · ㉑ networkidle ${idleWaits}곳 모두 이유 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(모션 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 이유 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ㉘ 날 시계 옮김 ${rawClockRuns}(t.tick · clockRun만) · ㉙ 날 밀도 · 테마 바꾸기 ${rawLooks}(setLook · 「크기 안 읽음」 ${lookReasons}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `테스트가 측정하는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 패턴 여섯(① 보임만 뒤 위치 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 클릭 ⑤ --k 수 ⑥ React 키로 하이드레이션) · ⑦ 브라우저를 띄우는 테스트 도구 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(테스트 ${files.length} + 테스트 도구 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 클릭 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 직접 goto ${gotoReady + gotoBefore}곳(하이드레이션 기다림 ${gotoReady} · 「하이드레이션 전」 ${gotoBefore}) · ⑱ 하이드레이션 기다림은 드러냄까지 · 직접 하이드레이션 표시 기다림 ${rawMarkWaits} · ⑲ 너비 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 래퍼 · ㉑ networkidle ${idleWaits}곳 모두 이유 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(모션 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 이유 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ㉘ 날 시계 옮김 ${rawClockRuns}(t.tick · clockRun만) · ㉙ 날 밀도 · 테마 바꾸기 ${rawLooks}(setLook · 「크기 안 읽음」 ${lookReasons}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

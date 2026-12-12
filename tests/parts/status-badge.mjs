@@ -40,7 +40,7 @@ export default [
             }
           }
       },
-      "tone 없음 — 무채 · 아이콘 없음 · 웹 라이트 흰 판에서 #e8e8e8": async (
+      "tone 없음 — 무채 · 아이콘 없음 · 웹 라이트 흰 패널에서 #e8e8e8": async (
         t
       ) => {
         await t.open({ theme: "web" })
@@ -153,7 +153,7 @@ export default [
           const l = await t.rect('[data-testid="success"] .kui-badge-label')
           t.ok(i.right <= l.x, "왼쪽")
         },
-      "상태 아이콘 한 벌 — 네 종류 × 12 · 14 · 16 · 20 · 원과 세모 없음 · 장식":
+      "상태 아이콘 세트 — 네 종류 × 12 · 14 · 16 · 20 · 원과 세모 없음 · 장식":
         async (t) => {
           await t.open()
           for (const k of ["success", "warning", "danger", "info"])

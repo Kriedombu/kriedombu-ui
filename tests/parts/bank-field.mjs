@@ -48,7 +48,7 @@ export default {
       )
       t.eq(await text(t, "sent"), "", "보내지 않음")
     },
-    "UC-22-02 기타 → 이름 칸이 아래로(포커스는 그대로 · 사이 --k) · 빈 이름이면 이름 칸에 포커스 · 보내면 두 칸":
+    "UC-22-02 기타 → 이름 필드가 아래로(포커스는 그대로 · 사이 --k) · 빈 이름이면 이름 필드에 포커스 · 보내면 두 필드":
       async (t) => {
         await t.open()
         t.eq(await nameBox(t, "bank").count(), 0, "처음엔 없음")
@@ -66,7 +66,7 @@ export default {
         t.eq(s.w, f.w, "같은 너비")
         const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
         await t.page.keyboard.press(tab)
-        t.ok(await active(nameBox(t, "bank")), "Tab 은행 → 이름 칸")
+        t.ok(await active(nameBox(t, "bank")), "Tab 은행 → 이름 필드")
         t.eq(
           await t
             .$("@bank")
@@ -76,7 +76,12 @@ export default {
           "이름"
         )
         await t.$("@submit").click()
-        await until(t, () => active(nameBox(t, "bank")), true, "이름 칸 포커스")
+        await until(
+          t,
+          () => active(nameBox(t, "bank")),
+          true,
+          "이름 필드 포커스"
+        )
         t.eq(
           await t
             .$('[data-testid="bank"] .kui-select')
@@ -117,7 +122,7 @@ export default {
           t,
           () => text(t, "sent"),
           "우리은행|bank=우리은행",
-          "감춘 칸은 실리지 않음"
+          "숨긴 필드는 포함되지 않음"
         )
         await pick(t, "bank", "기타(직접 입력)")
         await until(t, () => nameBox(t, "bank").inputValue(), "신협", "복원")
@@ -141,12 +146,12 @@ export default {
       await nameBox(t, "bank").fill("가".repeat(30))
       t.eq((await nameBox(t, "bank").inputValue()).length, 26, "26")
     },
-    "UC-22-06 판이 구역 밀도를 물려받음": async (t) => {
+    "UC-22-06 패널이 스코프 밀도를 물려받음": async (t) => {
       await t.open({ density: "compact" })
       await trig(t, "roomy").click()
       const panel = t.page.locator(".kui-list-panel").last()
       await panel.waitFor()
-      t.eq(await panel.getAttribute("data-density"), "roomy", "판의 밀도")
+      t.eq(await panel.getAttribute("data-density"), "roomy", "패널의 밀도")
       t.eq(
         await t.page
           .getByRole("option")
@@ -183,7 +188,11 @@ export default {
         null,
         "은행은 오류 아님"
       )
-      t.eq((await trig(t, "empty").textContent()).trim(), "은행 선택", "자리글")
+      t.eq(
+        (await trig(t, "empty").textContent()).trim(),
+        "은행 선택",
+        "자리 표시자"
+      )
       t.eq((await trig(t, "picked").textContent()).trim(), "신한은행", "고름")
       t.ok(await trig(t, "disabled").isDisabled(), "비활성 버튼")
       t.ok(await nameBox(t, "disabled").isDisabled(), "비활성 이름")

@@ -8,7 +8,7 @@ const current = (t, id) =>
   dots(t, id).evaluateAll((els) =>
     els.findIndex((el) => el.getAttribute("aria-current") === "true")
   )
-/** 스크롤이 멈출 때까지 지켜본다 — 공용 t.settledScroll(그림 템플릿 여섯 동안 같을 때 · 부드러운 굴림 · 붙임까지 · 5초 넘으면 실패) */
+/** 스크롤이 멈출 때까지 지켜본다 — 공용 t.settledScroll(여섯 프레임 동안 같을 때 · 부드러운 굴림 · 붙임까지 · 5초 넘으면 실패) */
 const settle = (t, id) => t.settledScroll(list(id), { frames: 6 })
 const scroll = (t, id) => t.$(list(id)).evaluate((el) => el.scrollLeft)
 
@@ -16,11 +16,11 @@ export default [
   {
     slug: "rail",
     tests: {
-      "UC-91-01 열두 장 — 칸 160 · 사이 16 · 아래 8 · 첫 화면에서 이전 aria-disabled · 점":
+      "UC-91-01 열두 장 — 항목 160 · 사이 16 · 아래 8 · 첫 화면에서 이전 aria-disabled · 점":
         async (t) => {
           await t.open()
           const items = t.page.locator(q("r12", ".kui-rail-item"))
-          t.eq((await items.nth(0).boundingBox()).width, 160, "칸 너비")
+          t.eq((await items.nth(0).boundingBox()).width, 160, "항목 너비")
           const [a, b] = [
             await items.nth(0).boundingBox(),
             await items.nth(1).boundingBox(),
@@ -93,39 +93,38 @@ export default [
           "끝에서 눌러도 남음"
         )
       },
-      "UC-91-04 Tab 버튼 → 줄 → 카드 · 줄에서 → 스크롤 · 줄에 고리": async (
-        t
-      ) => {
-        await t.open()
-        await t.$(q("r12", '[data-slot="rail-next"]')).focus()
-        await t.page.keyboard.press("Tab")
-        t.eq(
-          await t.page.evaluate(() => document.activeElement.dataset.slot),
-          "rail-list",
-          "줄"
-        )
-        t.eq(await t.css(list("r12"), "outline-style"), "solid", "고리")
-        await t.page.keyboard.press("ArrowRight")
-        await settle(t, "r12")
-        t.ok((await scroll(t, "r12")) > 0, "→ 스크롤")
-        // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다(사파리 「Tab으로 각 항목 강조」 꺼짐) — 카드 링크가 차례에서 빠지지 않았는지만 본다
-        if (t.engine === "webkit") {
+      "UC-91-04 Tab 버튼 → 목록 → 카드 · 목록에서 → 스크롤 · 목록에 고리":
+        async (t) => {
+          await t.open()
+          await t.$(q("r12", '[data-slot="rail-next"]')).focus()
+          await t.page.keyboard.press("Tab")
           t.eq(
-            await t.$(q("r12", 'a[href="#card-0"]')).getAttribute("tabindex"),
-            null,
-            "카드 링크가 차례에 있음"
+            await t.page.evaluate(() => document.activeElement.dataset.slot),
+            "rail-list",
+            "줄"
           )
-          return
-        }
-        await t.page.keyboard.press("Tab")
-        t.eq(
-          await t.page.evaluate(() =>
-            document.activeElement.getAttribute("href")
-          ),
-          "#card-0",
-          "카드"
-        )
-      },
+          t.eq(await t.css(list("r12"), "outline-style"), "solid", "고리")
+          await t.page.keyboard.press("ArrowRight")
+          await settle(t, "r12")
+          t.ok((await scroll(t, "r12")) > 0, "→ 스크롤")
+          // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다(사파리 「Tab으로 각 항목 강조」 꺼짐) — 카드 링크가 차례에서 빠지지 않았는지만 본다
+          if (t.engine === "webkit") {
+            t.eq(
+              await t.$(q("r12", 'a[href="#card-0"]')).getAttribute("tabindex"),
+              null,
+              "카드 링크가 차례에 있음"
+            )
+            return
+          }
+          await t.page.keyboard.press("Tab")
+          t.eq(
+            await t.page.evaluate(() =>
+              document.activeElement.getAttribute("href")
+            ),
+            "#card-0",
+            "카드"
+          )
+        },
       "UC-91-05 이름 — 제목 이전 · 다음 · 「n페이지 보기」 · 「제목 페이지」 · 글 아닌 제목은 「슬라이드」":
         async (t) => {
           await t.open()
@@ -143,7 +142,7 @@ export default [
           t.eq(
             await label(q("r12", '[data-slot="rail-dots"]')),
             "추천 상품 페이지",
-            "점 묶음"
+            "점 그룹"
           )
           t.eq(
             await dots(t, "r12").nth(1).getAttribute("aria-label"),
@@ -190,12 +189,12 @@ export default [
           t.eq(
             await listRole.evaluate((el) => el.tabIndex),
             0,
-            "이름 붙은 줄이 포커스를 받음"
+            "이름 붙은 목록이 포커스를 받음"
           )
           t.eq(
             await listRole.getByRole("listitem").count(),
             12,
-            "칸 listitem 12"
+            "항목 listitem 12"
           )
           const name = await t
             .$("@r12")
@@ -208,7 +207,7 @@ export default [
           t.eq(
             await label(list("rnode")),
             "슬라이드 목록",
-            "글 아닌 제목의 줄 이름"
+            "글 아닌 제목의 목록 이름"
           )
           t.eq(
             await t.$(q("r12", ".kui-rail-title")).evaluate((el) => el.tagName),
@@ -216,10 +215,10 @@ export default [
             "단계 2"
           )
         },
-      "UC-91-07 한 장 — 버튼 · 점 없음 · 칸 160": async (t) => {
+      "UC-91-07 한 장 — 버튼 · 점 없음 · 항목 160": async (t) => {
         await t.open()
         t.eq(await t.page.locator(q("r1", "button")).count(), 0, "버튼 · 점")
-        t.eq((await t.rect(q("r1", ".kui-rail-item"))).w, 160, "칸")
+        t.eq((await t.rect(q("r1", ".kui-rail-item"))).w, 160, "항목")
       },
       "UC-91-08 · 05 40-21 0장은 그리지 않음 · 접힌 안(너비 0)에서 펼치면 점이 맞음":
         async (t) => {
@@ -243,7 +242,7 @@ export default [
               document.querySelector('[data-testid="fold-open"]').click()
               return new Promise((done) => {
                 let frames = 0
-                // 누른 뒤 모션이 걸릴 때까지 그림 템플릿을 센다(60템플릿 넘게 없으면 모션 없음으로 끝)
+                // 누른 뒤 모션이 걸릴 때까지 프레임을 센다(60프레임 넘게 없으면 모션 없음으로 끝)
                 const look = () => {
                   const anims = el.getAnimations()
                   if (!anims.length && frames++ < 60)
@@ -382,7 +381,7 @@ export default [
         )
         const l = await t.rect(list("rfoot"))
         const n = await t.rect(q("rfoot", '[data-slot="rail-next"]'))
-        t.ok(n.y >= l.bottom, "버튼이 줄 아래")
+        t.ok(n.y >= l.bottom, "버튼이 목록 아래")
         t.ok((await dots(t, "rfoot").count()) > 1, "footer 점")
         t.eq(
           await t.page.locator(q("rnoctl", '[data-slot="rail-next"]')).count(),
@@ -391,7 +390,7 @@ export default [
         )
         t.ok((await dots(t, "rnoctl").count()) > 1, "점은 있음")
       },
-      "UC-91-12 카드 안 숨은 글 — 줄 relative · 문서 넘침 0": async (t) => {
+      "UC-91-12 카드 안 숨은 글 — 목록 relative · 문서 넘침 0": async (t) => {
         for (const w of [1280, 360, 320]) {
           await t.page.setViewportSize({ width: w, height: 900 })
           await t.open()
@@ -413,7 +412,7 @@ export default [
             .evaluate((el) =>
               Math.min(el.clientWidth, el.scrollWidth - el.clientWidth)
             )
-          // 「바로」 — 누른 그 evaluate 안에서(그림 템플릿이 지나기 전) 측정한다. 붙임(scroll-snap)이 다음 템플릿에 옮기면 그 뒤에 측정하는 값이 흐려진다
+          // 「바로」 — 누른 그 evaluate 안에서(프레임이 지나기 전) 측정한다. 붙임(scroll-snap)이 다음 프레임에 옮기면 그 뒤에 측정하는 값이 흐려진다
           const now = await t
             .$(q("r12", '[data-slot="rail-next"]'))
             .evaluate((el) => {
@@ -424,7 +423,7 @@ export default [
             })
           t.near(now, w, 2, "바로")
           // 멈춘 뒤에도 같은 위치
-          t.near((await settle(t, "r12")).left, w, 2, "그 자리에 멈춤")
+          t.near((await settle(t, "r12")).left, w, 2, "그 위치에 멈춤")
         },
         { context: { reducedMotion: "reduce" } }
       ),
@@ -442,12 +441,12 @@ export default [
             await t
               .$(list("r12"))
               .evaluate((el) => el.scrollWidth > el.clientWidth),
-            "넘침은 줄 안에서"
+            "넘침은 목록 안에서"
           )
         },
         { context: { javaScriptEnabled: false } }
       ),
-      "머리 — 제목 --s 600 · 설명 --x muted · 점 누르는 자리 24": async (t) => {
+      "헤더 — 제목 --s 600 · 설명 --x muted · 점 터치 영역 24": async (t) => {
         for (const d of ["compact", "roomy"]) {
           await t.open({ density: d })
           const v = (n) =>
@@ -476,7 +475,7 @@ export default [
           t.eq([b.width, b.height], [24, 24], "점 24")
         }
       },
-      "D9-91-01 칸 너비 — sm 160 · md 200 · lg 240(사이 16) · full은 줄 너비 전체 · 사이 0 · 한 칸씩 멈춤":
+      "D9-91-01 항목 너비 — sm 160 · md 200 · lg 240(사이 16) · full은 목록 너비 전체 · 사이 0 · 한 항목씩 멈춤":
         async (t) => {
           await t.open()
           for (const [size, w] of [
@@ -489,7 +488,7 @@ export default [
               await items.nth(0).boundingBox(),
               await items.nth(1).boundingBox(),
             ]
-            t.eq(a.width, w, `${size} 칸`)
+            t.eq(a.width, w, `${size} 항목`)
             t.eq(b.x - (a.x + a.width), 16, `${size} 사이`)
             t.eq(
               await t.$(`@rsize-${size}`).getAttribute("data-item-size"),
@@ -514,11 +513,11 @@ export default [
             t.eq(
               await t.css(q(id, ".kui-rail-item"), "scroll-snap-stop"),
               "always",
-              `${id} 한 칸씩 멈춤`
+              `${id} 한 항목씩 멈춤`
             )
           }
         },
-      "D9-91-02 full — 점 수 = 칸 수(1280 · 360) · 다음은 한 칸 · 지금 점 · 넘침 0":
+      "D9-91-02 full — 점 수 = 항목 수(1280 · 360) · 다음은 한 항목 · 지금 점 · 넘침 0":
         async (t) => {
           for (const w of [1280, 360]) {
             await t.page.setViewportSize({ width: w, height: 900 })
@@ -526,7 +525,7 @@ export default [
             t.eq(await dots(t, "rfull").count(), 4, `${w} 점 4`)
             const cw = await t.$(list("rfull")).evaluate((el) => el.clientWidth)
             await t.$(q("rfull", '[data-slot="rail-next"]')).click()
-            t.near((await settle(t, "rfull")).left, cw, 1, `${w} 한 칸`)
+            t.near((await settle(t, "rfull")).left, cw, 1, `${w} 한 항목`)
             await t.page.waitForFunction(
               () =>
                 document
@@ -537,7 +536,7 @@ export default [
             t.eq(await t.overflow(), 0, `${w} 넘침`)
           }
         },
-      "D9-91-03 앞뒤 화살표(sides) — 줄 양 끝에서 8 · 세로 가운데 · Gallery 화살표 꼴 · 머리에 없음 · 끝에 닿은 쪽은 감추고 누름은 칸으로":
+      "D9-91-03 앞뒤 화살표(sides) — 목록 양 끝에서 8 · 세로 가운데 · Gallery 화살표 형태 · 헤더에 없음 · 끝에 닿은 쪽은 숨기고 클릭은 항목으로":
         async (t) => {
           await t.open()
           const id = "rsides"
@@ -554,7 +553,7 @@ export default [
               .locator(q(id, ".kui-rail-head .kui-rail-arrow"))
               .count(),
             0,
-            "머리에 버튼 없음"
+            "헤더에 버튼 없음"
           )
           const look = (s) =>
             t.$(s).evaluate((el) => {
@@ -585,11 +584,11 @@ export default [
           t.eq(
             await t.css(prev, "pointer-events"),
             "none",
-            "감춘 버튼은 누름이 칸으로"
+            "숨긴 버튼은 클릭이 항목으로"
           )
           t.eq(await t.css(next, "opacity"), "1", "다음 보임")
           const d = await t.rect(q(id, '[data-slot="rail-dots"]'))
-          t.ok(d.y >= l.bottom, "점은 줄 아래")
+          t.ok(d.y >= l.bottom, "점은 목록 아래")
           t.eq(
             await t.$(prev).getAttribute("aria-label"),
             "함께 보면 좋은 상품 이전",
@@ -605,7 +604,7 @@ export default [
           )
           t.eq(await t.css(prev, "opacity"), "1", "넘긴 뒤 이전 보임")
         },
-      "D9-91-04 앞뒤 화살표 — Tab 이전 → 다음 → 줄 · 막힌 버튼도 키보드 포커스이면 보임 · 끝에서 포커스 남음":
+      "D9-91-04 앞뒤 화살표 — Tab 이전 → 다음 → 목록 · 막힌 버튼도 키보드 포커스이면 보임 · 끝에서 포커스 남음":
         async (t) => {
           await t.open()
           const id = "rsides"
@@ -615,7 +614,7 @@ export default [
             t.page.evaluate(() => document.activeElement.dataset.slot)
           await t.$(list(id)).focus()
           await t.page.keyboard.press("Shift+Tab")
-          t.eq(await at(), "rail-next", "줄 앞은 다음")
+          t.eq(await at(), "rail-next", "목록 앞은 다음")
           await t.page.keyboard.press("Shift+Tab")
           t.eq(await at(), "rail-prev", "그 앞은 이전")
           t.eq(
@@ -639,7 +638,7 @@ export default [
             "끝의 다음 — 포커스가 있어 보임"
           )
           await t.page.keyboard.press("Tab")
-          t.eq(await at(), "rail-list", "다음 → 줄")
+          t.eq(await at(), "rail-list", "다음 → 목록")
           t.eq(await t.css(next, "opacity"), "0", "포커스가 떠나면 감춤")
         },
     },
@@ -654,7 +653,7 @@ export default [
       viewport: { width: 390, height: 844 },
     },
     tests: {
-      "UC-91-06 · 05 40-21 터치 — 버튼 없이 점만 · 점이 없으면 버튼 · 칸에 맞춰 섬":
+      "UC-91-06 · 05 40-21 터치 — 버튼 없이 점만 · 점이 없으면 버튼 · 항목에 맞춰 섬":
         async (t) => {
           await t.open()
           t.ok(
@@ -684,7 +683,7 @@ export default [
           t.eq(
             await t.css(q("r12", ".kui-rail-item"), "scroll-snap-align"),
             "start",
-            "칸 맞춤"
+            "항목 맞춤"
           )
         },
       "D9-91-05 터치 — 앞뒤 화살표(sides)도 점이 있으면 감추고 점만": async (

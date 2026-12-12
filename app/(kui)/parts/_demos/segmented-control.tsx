@@ -85,7 +85,7 @@ export default function SegmentedControlDemo() {
           <TestOut data-testid="base-count">{n}</TestOut>
         </div>
       </Section>
-      <Section id="none" title="아무것도 선택하지 않음 · 비활성 칸">
+      <Section id="none" title="아무것도 선택하지 않음 · 비활성 세그먼트">
         <SegmentedControl
           data-testid="none"
           label="언어"
@@ -216,7 +216,7 @@ export default function SegmentedControlDemo() {
           ))}
         </div>
       </Section>
-      <Section id="long" title="긴 글 · 다섯 칸">
+      <Section id="long" title="긴 글 · 다섯 세그먼트">
         <SegmentedControl
           data-testid="long"
           label={KO60}

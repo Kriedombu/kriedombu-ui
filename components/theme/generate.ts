@@ -426,7 +426,7 @@ export function measure(
   }
   const apart: [string, string, string, number][] = [
     ["hover", "page", "올린 색과 페이지 바탕", 2],
-    ["hover", "surface", "올린 색과 판", 2],
+    ["hover", "surface", "올린 색과 패널", 2],
     ["hover", "surface-secondary", "올린 색과 보조 서피스", 2],
     ["sel", "page", "선택한 칸과 페이지 바탕", 2],
     ["press", "page", "누르는 카드와 페이지 바탕", 1.2],
@@ -466,7 +466,7 @@ export function measure(
     if (dark && lch(ink)[1] > 0.13)
       P.push(["형광빛", `다크 링크 채도 ${lch(ink)[1].toFixed(2)}`])
     for (const [k, n] of [
-      ["sel", "선택한 줄"],
+      ["sel", "선택한 행"],
       ["press", "누르는 카드"],
       ["surface-secondary", "표 헤더"],
     ]) {
@@ -481,20 +481,20 @@ export function measure(
     if (dark && distance(fill, card) < 13)
       P.push([
         "버튼이 묻힘",
-        `다크 버튼과 판 ${distance(fill, card).toFixed(1)}`,
+        `다크 버튼과 패널 ${distance(fill, card).toFixed(1)}`,
       ])
     if (dark && distance(card, page) < 3.5)
       P.push([
         "면이 안 갈림",
-        `판과 페이지 바탕 ${distance(card, page).toFixed(1)}`,
+        `패널과 페이지 바탕 ${distance(card, page).toFixed(1)}`,
       ])
   }
   const ratios: [string, string, string, number][] = [
     ["foreground", "page", "본문", 4.5],
     ["muted", "page", "보조 글", 4.5],
-    ["muted", "sel", "보조 글(선택한 줄)", 4.5],
+    ["muted", "sel", "보조 글(선택한 행)", 4.5],
     ["link", "page", "링크", 4.5],
-    ["link", "sel", "링크(선택한 줄)", 4.5],
+    ["link", "sel", "링크(선택한 행)", 4.5],
     ["action-foreground", "action", "버튼 글", 4.5],
     ["action-foreground", "action-hover", "버튼 글(올림)", 4.5],
     ["accent-soft-foreground", "accent-soft", "옅은 강조 글", 4.5],

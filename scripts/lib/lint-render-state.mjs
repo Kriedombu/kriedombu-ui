@@ -106,7 +106,7 @@ const srGap = {
           context.report({
             node: kids[i],
             message:
-              "공백만 있는 글 마디가 {식} 옆에 있다 — 서버 그림이 사이에 <!-- -->를 끼우고 NVDA가 그 공백을 버려 붙여 읽는다(「1Button」). 글 마디 하나(템플릿 글 `${a} ${b}`)로 · 보이는 칸 사이면 SrGap(components/core/sr-gap.tsx)(결정 174 A)",
+              "공백만 있는 글 마디가 {식} 옆에 있다 — 서버 그림이 사이에 <!-- -->를 끼우고 NVDA가 그 공백을 버려 붙여 읽는다(「1Button」). 글 마디 하나(템플릿 글 `${a} ${b}`)로 · 보이는 셀 사이면 SrGap(components/core/sr-gap.tsx)(결정 174 A)",
           })
       }
     }
@@ -194,7 +194,7 @@ const srBlank = {
         if (inner)
           context.report({
             node: inner,
-            message: `시각적으로 숨긴 텍스트(.kui-sr-only)가 블록 <${tagOf(inner)}>을 품는다 — 앞뒤 공백 의사 요소가 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. className "kui-sr-block"(의사 요소 없는 감춤)으로(결정 183 N2)`,
+            message: `시각적으로 숨긴 텍스트(.kui-sr-only)가 블록 <${tagOf(inner)}>을 품는다 — 앞뒤 공백 의사 요소가 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. className "kui-sr-block"(의사 요소 없는 숨김)으로(결정 183 N2)`,
           })
       }
       for (let i = 0; i < kids.length; i++) {

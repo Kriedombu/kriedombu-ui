@@ -35,7 +35,7 @@ export function gateStages(pkg = readPkg(), key = "gate") {
     .map((x) => x.trim())
     .map((x) => {
       const m = x.match(/^pnpm (\S+)$/)
-      if (!m) throw new Error(`${key}의 「${x}」 — pnpm <이름> 꼴이 아니다`)
+      if (!m) throw new Error(`${key}의 「${x}」 — pnpm <이름> 형식이 아니다`)
       return m[1]
     })
 }
@@ -161,7 +161,7 @@ async function main() {
     console.log(line)
   }
   say(
-    `게이트 실행기 — 커밋 ${commit}${dirty ? "(고친 파일 있음)" : ""} · 몫 ${part} · 단계 ${rows.length} · 브라우저 동시 ${browsers} · 결과 ${OUT}`
+    `게이트 실행기 — 커밋 ${commit}${dirty ? "(고친 파일 있음)" : ""} · 샤드 ${part} · 단계 ${rows.length} · 브라우저 동시 ${browsers} · 결과 ${OUT}`
   )
 
   // 통과한 단계는 건너뜀(이어 돌기) — --fresh면 state가 비어 모두 돎
@@ -277,7 +277,7 @@ async function main() {
         input: JSON.stringify({
           hook_event_name: "Stop",
           cwd: REPO,
-          message: `게이트 실행기 끝 — 몫 ${part} · 커밋 ${commit} · 통과 ${ok} / ${all.length}${bad.length ? ` · 실패 ${bad.map(([r]) => r.stage).join(", ")}` : ""} · 결과 ${result}`,
+          message: `게이트 실행기 끝 — 샤드 ${part} · 커밋 ${commit} · 통과 ${ok} / ${all.length}${bad.length ? ` · 실패 ${bad.map(([r]) => r.stage).join(", ")}` : ""} · 결과 ${result}`,
         }),
         encoding: "utf8",
       })

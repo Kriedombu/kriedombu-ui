@@ -72,7 +72,7 @@ export default {
         await t.page.emulateMedia({ media: "screen" })
       }
     },
-    "인쇄 — 표의 넘침과 바램이 풀리고 고정 열 그림자가 없음 · 나란한 칸은 한 열":
+    "인쇄 — 표의 넘침과 바램이 풀리고 고정 열 그림자가 없음 · 나란한 영역은 한 열":
       async (t) => {
         await t.open()
         t.eq(await t.css(SCROLL, "overflow-x"), "auto", "화면")

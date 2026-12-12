@@ -64,10 +64,10 @@ export default {
       t.eq(await count(t, "block"), "100 / 100", "붙여 넣은 글")
       // 막는 것은 maxLength, 보이는 것은 countMax(05 20-30)
       await control(t, "both").fill("가".repeat(12))
-      t.eq(await count(t, "both"), "10 / 8", "둘 다 준 칸")
+      t.eq(await count(t, "both"), "10 / 8", "둘 다 준 필드")
       t.eq(await count(t, "only"), "0", "한도 없음")
     },
-    "UC-23-03 넘겨 적고 오류 — 글은 남고 줄이면 바로 풀림 · 자리 높이 그대로":
+    "UC-23-03 넘겨 적고 오류 — 글은 남고 줄이면 바로 풀림 · 영역 높이 그대로":
       async (t) => {
         await t.open({ theme: "web" })
         const el = control(t, "over")

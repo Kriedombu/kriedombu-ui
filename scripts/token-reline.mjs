@@ -27,4 +27,4 @@ const out = src.replace(
   }
 )
 if (out !== src) writeFileSync(p, out)
-console.log(`근거 줄 다시 맞춤 — ${moved}자리`)
+console.log(`근거 줄 다시 맞춤 — ${moved}곳`)

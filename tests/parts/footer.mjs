@@ -57,7 +57,7 @@ export default {
         }
       }
     },
-    "읽기 — <footer>(셸 자리에서 contentinfo) 하나 · 링크 묶음은 nav 「하단 메뉴」":
+    "읽기 — <footer>(셸 슬롯에서 contentinfo) 하나 · 링크 그룹은 nav 「하단 메뉴」":
       async (t) => {
         await t.open()
         t.eq(
@@ -92,7 +92,7 @@ export default {
         const links = t.page.locator('[data-testid="footer"] a')
         await links.nth(0).focus()
         await tab(t)
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         t.eq(
           await t.page.evaluate(() => document.activeElement?.textContent),

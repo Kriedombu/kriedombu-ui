@@ -11,7 +11,7 @@
   "layerEn": "Atoms",
   "part": {
     "slug": "aspect-ratio",
-    "title": "비율 템플릿"
+    "title": "이미지 영역 비율"
   },
   "props": {
     "id": {

@@ -5,7 +5,7 @@ import { axe } from "../axe.mjs"
 export default {
   slug: "page-head",
   tests: {
-    "다 있는 머리 — 상위 링크는 제목 위 자기 줄 · 제목 + 배지 · 액션 한 줄 · 제목 --t 700 · 배지 사이 12 · 보조 --x · 링크 아래 = 8 + (12 − 제목 반 여백)":
+    "다 있는 헤더 — 상위 링크는 제목 위 자기 줄 · 제목 + 배지 · 액션 한 줄 · 제목 --t 700 · 배지 사이 12 · 보조 --x · 링크 아래 = 8 + (12 − 제목 반 여백)":
       async (t) => {
         for (const [d, fs] of [
           ["compact", "20px"],
@@ -40,7 +40,7 @@ export default {
           const title = await t.rect(h)
           const act = await t.rect('[data-testid="full"] .kui-page-actions')
           t.near(link.x, head.x, 0.5, `${d} 링크 상자 = 시작선`)
-          t.near(text.x, head.x, 0.5, `${d} 제목 자리 = 시작선`)
+          t.near(text.x, head.x, 0.5, `${d} 제목 위치 = 시작선`)
           t.ok(row.bottom <= text.y, `${d} 링크 줄이 제목 위`)
           t.ok(title.right <= act.x, `${d} 제목 · 액션 한 줄 차례`)
           // 제목 줄 높이의 반 여백(compact 4 · regular 3 · roomy 4)을 빼 밀도가 바뀌어도 잉크 사이가 같다(결정 147 — 잉크 22–24)
@@ -48,7 +48,7 @@ export default {
           t.near(text.y - link.bottom, 8 + 12 - half, 0.5, `${d} 링크 아래`)
         }
       },
-    "읽기 — h1이 머리에 하나 · 배지는 제목 다음 · 다른 언어 이름은 그 lang":
+    "읽기 — h1이 헤더에 하나 · 배지는 제목 다음 · 다른 언어 이름은 그 lang":
       async (t) => {
         await t.open()
         t.eq(
@@ -147,7 +147,7 @@ export default {
           `처음 ${base} · ${seen.join(" · ")}`
         )
       },
-    "부모 479 · 480은 버튼 셋이 한 줄 같은 너비 칸에 꽉 · 481은 글 길이":
+    "부모 479 · 480은 버튼 셋이 한 줄 같은 너비 열에 꽉 · 481은 글 길이":
       async (t) => {
         await t.open()
         for (const w of [479, 480, 481]) {
@@ -264,7 +264,7 @@ export default {
       t.ok(await t.$('[data-testid="full"] h1').isVisible(), "제목")
       t.ok(await t.$("@badge").isVisible(), "배지")
     },
-    "상위 링크 — 링크 하나 · 이름 = 상위 화면 이름(화살표는 숨은 그림) · 누르는 상자 24×24 이상 · 옛 back도 같은 자리":
+    "상위 링크 — 링크 하나 · 이름 = 상위 화면 이름(화살표는 숨은 그림) · 누르는 상자 24×24 이상 · 옛 back도 같은 위치":
       async (t) => {
         await t.open()
         const a = t.page.locator(

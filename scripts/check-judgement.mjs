@@ -25,9 +25,9 @@ function where(a, b) {
     const ys = y.split("\n")
     const j = xs.findIndex((l, n) => l !== ys[n])
     const at = j === -1 ? xs.length : j
-    return `보기 ${i + 1} 줄 ${at + 1}: 사본 ${JSON.stringify(xs[at] ?? "(없음)")} · 묶음 ${JSON.stringify(ys[at] ?? "(없음)")}`
+    return `보기 ${i + 1} 줄 ${at + 1}: 사본 ${JSON.stringify(xs[at] ?? "(없음)")} · 패키지 ${JSON.stringify(ys[at] ?? "(없음)")}`
   }
-  return `보기 ${i + 1}: 사본 ${JSON.stringify(x)?.slice(0, 200)} · 묶음 ${JSON.stringify(y)?.slice(0, 200)}`
+  return `보기 ${i + 1}: 사본 ${JSON.stringify(x)?.slice(0, 200)} · 패키지 ${JSON.stringify(y)?.slice(0, 200)}`
 }
 
 /** 등록표의 컴포넌트 페이지 — app/(kui)/parts/_registry/*.ts의 slug */
@@ -67,14 +67,14 @@ if (!process.env.JUDGE_CHILD) {
   )
   if (shape.length) {
     console.error(
-      `판정 표 꼴 실패 ${shape.length}건\n- ${shape.slice(0, 40).join("\n- ")}`
+      `판정 표 형식 실패 ${shape.length}건\n- ${shape.slice(0, 40).join("\n- ")}`
     )
     process.exit(1)
   }
   const unknown = (only ?? []).filter((x) => !slugs.includes(x))
   if (unknown.length || !rows.length) {
     console.error(
-      `판정 표 테스트 실패 — 잴 줄이 없다(없는 컴포넌트: ${unknown.join(" · ") || "없음"} · PART=${process.env.PART ?? "1/1"})`
+      `판정 표 테스트 실패 — 검사할 행이 없다(없는 컴포넌트: ${unknown.join(" · ") || "없음"} · PART=${process.env.PART ?? "1/1"})`
     )
     process.exit(1)
   }
@@ -119,16 +119,16 @@ if (!process.env.JUDGE_CHILD) {
     for (const k of [...keys].sort()) {
       const a = results.copy[k]
       const b = results.pack[k]
-      if (!a || !b) diffs.push(`${k} — ${a ? "묶음" : "사본"}에서 돌지 않음`)
+      if (!a || !b) diffs.push(`${k} — ${a ? "패키지" : "사본"}에서 돌지 않음`)
       else if (a.ok !== b.ok || !isDeepStrictEqual(a.seen, b.seen))
         diffs.push(
-          `${k} — 사본 ${a.ok ? "통과" : "실패"} · 묶음 ${b.ok ? "통과" : "실패"} · ${where(a.seen, b.seen)}`
+          `${k} — 사본 ${a.ok ? "통과" : "실패"} · 패키지 ${b.ok ? "통과" : "실패"} · ${where(a.seen, b.seen)}`
         )
     }
   }
   if (diffs.length) {
     console.error(
-      `판정 표 — 사본 ↔ 묶음 다름 ${diffs.length}건\n- ${diffs.join("\n- ")}`
+      `판정 표 — 사본 ↔ 패키지 다름 ${diffs.length}건\n- ${diffs.join("\n- ")}`
     )
     failed = true
   }
@@ -137,7 +137,7 @@ if (!process.env.JUDGE_CHILD) {
   )
   if (failed) process.exit(1)
   console.log(
-    `판정 표 통과 — 줄 ${rows.length} · ${sources.join(" ↔ ")} · 건수 ${JSON.stringify(counts)}${results.copy && results.pack ? " · 두 곳 같음" : " · 맞대기 없음(한 곳만)"}`
+    `판정 표 통과 — 행 ${rows.length} · ${sources.join(" ↔ ")} · 건수 ${JSON.stringify(counts)}${results.copy && results.pack ? " · 두 곳 같음" : " · 맞대기 없음(한 곳만)"}`
   )
   process.exit(0)
 }
@@ -247,7 +247,7 @@ try {
 if (process.env.JUDGE_OUT)
   writeFileSync(process.env.JUDGE_OUT, JSON.stringify(results))
 const count = Object.keys(results).length
-if (!count) failures.push("돌린 줄이 0건")
+if (!count) failures.push("돌린 행이 0건")
 if (failures.length) {
   console.error(
     `판정 표 테스트 실패(${SOURCE}) ${failures.length}/${count}\n- ${failures.sort().join("\n- ")}`

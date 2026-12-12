@@ -182,11 +182,11 @@ const divider = {
         t.ok(
           (await t.css("@h", "border-top-color")) !==
             (await t.token("@panel", "surface")),
-          `${mode} 판과 갈림`
+          `${mode} 패널과 갈림`
         )
       }
     },
-    "UC-95-02 세로 — 1px border · 높이 16 · 묶음 사이": async (t) => {
+    "UC-95-02 세로 — 1px border · 높이 16 · 그룹 사이": async (t) => {
       for (const mode of ["light", "dark"]) {
         await t.open({ mode })
         const r = await t.rect("@v")
@@ -262,12 +262,12 @@ const pageVars = {
         t.eq(await htmlVar(t, "--kui-header-h"), "4rem", "헤더")
         t.eq(await htmlVar(t, "--kui-float-h"), "0px", "하단 바")
         t.eq(await htmlVar(t, "--kui-top-h"), "0px", "위 밴드")
-        t.eq(await htmlVar(t, "--kui-bottom-h"), "0px", "아래 고정 막대")
+        t.eq(await htmlVar(t, "--kui-bottom-h"), "0px", "하단 고정 바")
         t.ok(
           /^calc\(\s*100d?vh\s*-\s*0px\s*\)$/.test(
             await htmlVar(t, "--kui-screen-h")
           ),
-          "화면 높이 − 아래 고정 막대(G14)"
+          "화면 높이 − 하단 고정 바(G14)"
         )
         t.eq(await pad(t, "top"), "76px", "위 여백 = 64 + 12")
         t.eq(await pad(t, "bottom"), "12px", "아래 여백")
@@ -339,7 +339,7 @@ const pageVars = {
       for (let i = 0; i < 39; i++) await check("Shift+Tab")
       t.eq(hidden, [], "가린 포커스")
     },
-    "UC-114-03 헤더 안 검색 칸 — 위 여백 0 · 글자마다 밀리지 않음": async (
+    "UC-114-03 헤더 안 검색 필드 — 위 여백 0 · 글자마다 밀리지 않음": async (
       t
     ) => {
       await t.open()
@@ -383,7 +383,7 @@ const pageVars = {
         t.near(title.y - head, 12, 2, "사이 12")
       }
     },
-    "UC-114-07 · 08 막대 둘이면 큰 것 · 사라지면 0px": async (t) => {
+    "UC-114-07 · 08 바 둘이면 큰 것 · 사라지면 0px": async (t) => {
       await t.open()
       await t.$("@toggle-bar").click()
       await t.$("@toggle-two").click()
@@ -437,7 +437,7 @@ const grid = {
               t.eq(await cols(t, `g-${s}-${w}`), v[i], `${d} ${s} ${w}`)
         }
       },
-    "결정 162 G21 줄 카드 그리드 — 최소 칸 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로 카드와 같음 · 안 카드는 그리드 방향(ProductCard · LinkCard)":
+    "결정 162 G21 줄 카드 그리드 — 최소 열 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로 카드와 같음 · 안 카드는 그리드 방향(ProductCard · LinkCard)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -465,10 +465,10 @@ const grid = {
                 ),
               }
             }, `h-${w}`)
-            t.eq(m.min, "256px", `${d} ${w} 최소 칸`)
+            t.eq(m.min, "256px", `${d} ${w} 최소 열`)
             t.eq(m.gap, ["16px", `${Math.max(p, 16)}px`], `${d} ${w} 틈`)
             t.eq(new Set(m.o), new Set(["horizontal"]), `${d} ${w} 카드 방향`)
-            t.ok(m.w >= Math.min(256, w) - 0.5, `${d} ${w} 칸 너비 ${m.w}`)
+            t.ok(m.w >= Math.min(256, w) - 0.5, `${d} ${w} 열 너비 ${m.w}`)
           }
           const links = await t.page.evaluate(() =>
             [
@@ -484,7 +484,7 @@ const grid = {
           )
         }
       },
-    "UC-94-01 카드는 열 너비를 끝까지 채움 · 열 사이 16 · 줄 사이 --card-p이되 16 아래로 안 내려감(W2 판정 4-2)":
+    "UC-94-01 카드는 열 너비를 끝까지 채움 · 열 사이 16 · 행 사이 --card-p이되 16 아래로 안 내려감(W2 판정 4-2)":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -504,10 +504,10 @@ const grid = {
           t.eq(m.gap, ["16px", `${[16, 16, 24][i]}px`], `${d} 사이`)
           t.ok(m.fill < 0.5, `${d} 카드가 열을 채움`)
           t.near(m.between, 16, 0.5, `${d} 실제 열 사이`)
-          t.ok(m.right < 0.5, `${d} 줄 끝까지`)
+          t.ok(m.right < 0.5, `${d} 행 끝까지`)
         }
       },
-    "W2 판정 4-3 카드 꼴과 그리드 틈 — flush 열 16 · 줄 max(--card-p, 16) · inset 가로 · 세로 그 0.75 · 세 밀도 · 실제 사이 · 카드 꼴 = 그리드 꼴":
+    "W2 판정 4-3 카드 variant와 그리드 틈 — flush 열 16 · 행 max(--card-p, 16) · inset 가로 · 세로 그 0.75 · 세 밀도 · 실제 사이 · 카드 variant = 그리드 variant":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -533,12 +533,12 @@ const grid = {
             }, `cv-${v}`)
             t.eq(m.gap, [`${col}px`, `${row}px`], `${d} ${v} 틈`)
             t.near(m.cols, col, 0.5, `${d} ${v} 실제 열 사이`)
-            t.ok(m.rows !== null, `${d} ${v} 두 줄 이상`)
-            t.near(m.rows, row, 0.5, `${d} ${v} 실제 줄 사이`)
+            t.ok(m.rows !== null, `${d} ${v} 두 행 이상`)
+            t.near(m.rows, row, 0.5, `${d} ${v} 실제 행 사이`)
             t.eq(
               new Set(m.cards),
               new Set([v]),
-              `${d} ${v} 카드 꼴 = 그리드 꼴`
+              `${d} ${v} 카드 variant = 그리드 variant`
             )
           }
         }
@@ -617,7 +617,7 @@ const grid = {
               `${d} ${k} 사이`
             )
           }
-          t.eq(await cols(t, "col-3"), 3, `${d} 세 칸`)
+          t.eq(await cols(t, "col-3"), 3, `${d} 세 열`)
         }
       },
     "D10 ③ Columns collapseBelow · gap — 임계값 480(479 한 열 · 480 두 열) · 사이 section(--sec)이 kind 값보다 앞섬":
@@ -683,7 +683,7 @@ const grid = {
         )
         t.near(top[0], top[1], 0.5, "위 맞춤")
       },
-    "W2 판정 3-3 Split filter — 759 왼쪽 패널 숨김 · 760 208 + 사이 32 · 칸마다 위아래 --sec · 사이 가운데 1px separator 세로선(칸 위 끝 → 아래 끝)":
+    "W2 판정 3-3 Split filter — 759 왼쪽 패널 숨김 · 760 208 + 사이 32 · 영역마다 위아래 --sec · 사이 가운데 1px separator 세로선(영역 위 끝 → 아래 끝)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -734,11 +734,11 @@ const grid = {
           t.ok(/^208px\s/.test(m.wide.tpl), `${d} 760 왼쪽 208 — ${m.wide.tpl}`)
           t.eq(b.box.left - a.box.right, 32, `${d} 사이 32`)
           t.eq(a.pad, [m.wide.sec, m.wide.sec], `${d} 왼쪽 패널 위아래 --sec`)
-          t.eq(b.pad, [m.wide.sec, m.wide.sec], `${d} 본문 칸 위아래 --sec`)
+          t.eq(b.pad, [m.wide.sec, m.wide.sec], `${d} 본문 영역 위아래 --sec`)
           t.eq(
             [a.box.top, a.box.bottom],
             [m.wide.grid.top, m.wide.grid.bottom],
-            `${d} 왼쪽 패널이 줄 높이까지`
+            `${d} 왼쪽 패널이 행 높이까지`
           )
           t.eq(
             [
@@ -748,7 +748,7 @@ const grid = {
               m.wide.line.bottom,
             ],
             ["1px", "solid", "0px", "0px"],
-            `${d} 세로선 1px · 칸 위 끝 → 아래 끝`
+            `${d} 세로선 1px · 영역 위 끝 → 아래 끝`
           )
           t.eq(
             m.wide.line.color,
@@ -759,7 +759,7 @@ const grid = {
           t.eq(m.wide.line.right, "-16px", `${d} 사이 가운데`)
         }
       },
-    "결정 162 G23-1 FilterToggle — 필터 칸 상자 759(칸 숨음)에서만 보이고 760(칸 보임)에서 숨음 · 화면 너비와 상관없음":
+    "결정 162 G23-1 FilterToggle — 필터 영역 상자 759(영역 숨음)에서만 보이고 760(영역 보임)에서 숨음 · 화면 너비와 상관없음":
       async (t) => {
         for (const vw of [1280, 900]) {
           await t.page.setViewportSize({ width: vw, height: 800 })
@@ -776,11 +776,11 @@ const grid = {
               ]
             })
           )
-          t.eq(m[0], [true, false], `${vw} 759 버튼 보임 · 칸 숨음`)
-          t.eq(m[1], [false, true], `${vw} 760 버튼 숨음 · 칸 보임`)
+          t.eq(m[0], [true, false], `${vw} 759 버튼 보임 · 영역 숨음`)
+          t.eq(m[1], [false, true], `${vw} 760 버튼 숨음 · 영역 보임`)
         }
       },
-    "결정 162 G24 Split asideAt=start — 부모 800부터 시작 칸 320(256) + 본문 · 첫째 자식이 시작 칸 · 799는 쌓여 시작 칸이 위 · 제 너비 그대로 · 시작선 맞춤":
+    "결정 162 G24 Split asideAt=start — 부모 800부터 시작 영역 320(256) + 본문 · 첫째 자식이 시작 영역 · 799는 쌓여 시작 영역이 위 · 제 너비 그대로 · 시작선 맞춤":
       async (t) => {
         await t.open()
         const at = (id) =>
@@ -805,8 +805,8 @@ const grid = {
           ["start-256-900", 256],
         ]) {
           const m = await at(id)
-          t.eq(m.cols, 2, `${id} 두 칸`)
-          t.eq([m.a.x, m.a.w], [0, w], `${id} 첫째가 시작 칸 ${w}`)
+          t.eq(m.cols, 2, `${id} 두 열`)
+          t.eq([m.a.x, m.a.w], [0, w], `${id} 첫째가 시작 영역 ${w}`)
           t.eq(m.b.x, w + parseFloat(m.gap), `${id} 본문은 사이 --sec 뒤`)
           t.eq(m.a.top, m.b.top, `${id} 위 맞춤`)
         }
@@ -816,8 +816,8 @@ const grid = {
         ]) {
           const m = await at(id)
           t.eq(m.cols, 1, `${id} 한 열`)
-          t.eq([m.a.x, m.a.w], [0, w], `${id} 시작 칸 제 너비 · 시작선`)
-          t.ok(m.b.top > m.a.top, `${id} 시작 칸이 위`)
+          t.eq([m.a.x, m.a.w], [0, w], `${id} 시작 영역 제 너비 · 시작선`)
+          t.ok(m.b.top > m.a.top, `${id} 시작 영역이 위`)
           t.eq(m.b.w, 799, `${id} 본문은 칸 너비`)
         }
       },
@@ -826,7 +826,7 @@ const grid = {
         await t.open()
         t.eq(await cols(t, "in-700"), 1, "한 열")
       },
-    "인쇄에서 두 칸은 한 열": async (t) => {
+    "인쇄에서 두 열은 한 열": async (t) => {
       await t.open()
       await t.page.emulateMedia({ media: "print" })
       t.eq(await cols(t, "aside-800"), 1, "Split")

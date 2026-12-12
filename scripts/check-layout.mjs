@@ -592,7 +592,7 @@ async function checkBackToTopToast(own, browser, path, width) {
       return !!b
     })
     if (!fired) {
-      notes.push(`9-⑤ 알림 ${path}: 쪽에 「알림」 버튼이 없다 — 대상 없음`)
+      notes.push(`9-⑤ 알림 ${path}: 페이지에 「알림」 버튼이 없다 — 대상 없음`)
       return
     }
     await page.locator(TOAST).first().waitFor({ timeout: WAIT_MS })
@@ -619,7 +619,7 @@ async function checkBackToTopToast(own, browser, path, width) {
 
 // 9-⑦ 하단 고정 액션 바 — 맨 아래에서 너비 전체 · 높이 72px 바([data-float-avoid] · 오른쪽 끝에 버튼)를 문서에 넣고, 버튼이 그 위로 비켜 겹치지 않는지
 async function checkBackToTopBar(own, browser, path, width) {
-  const at = `${path} @ ${width}px 맨 위로 · 아래 고정 막대`
+  const at = `${path} @ ${width}px 맨 위로 · 하단 고정 바`
   const page = await newPage(own, browser, {
     width,
     height: width < 768 ? 800 : 900,
@@ -630,7 +630,7 @@ async function checkBackToTopBar(own, browser, path, width) {
     const { room, inner } = await scrollTo(page, "max")
     if (room < inner * 1.25) {
       failures.push(
-        `${at}: 화면이 짧아 맨 위로 버튼이 나오지 않는다 — 막대 겹침을 잴 수 없다`
+        `${at}: 화면이 짧아 맨 위로 버튼이 나오지 않는다 — 바 겹침을 측정할 수 없다`
       )
       return
     }
@@ -653,10 +653,10 @@ async function checkBackToTopBar(own, browser, path, width) {
       hits: window.__fab.overlaps("[data-gate-bar]"),
     }))
     fabRuns.bar++
-    if (!r.shown) failures.push(`${at}: 막대가 생기자 맨 위로 버튼이 사라졌다`)
+    if (!r.shown) failures.push(`${at}: 바가 생기자 맨 위로 버튼이 사라졌다`)
     if (r.hits.length)
       failures.push(
-        `${at}: 맨 위로 버튼이 아래 고정 막대([data-float-avoid])와 겹친다 — 막대 위로 비켜야`
+        `${at}: 맨 위로 버튼이 하단 고정 바([data-float-avoid])와 겹친다 — 바 위로 비켜야`
       )
   } catch (error) {
     failures.push(`${at}: 실행 오류 ${error.message.split("\n")[0]}`)
@@ -679,7 +679,7 @@ async function checkBackToTopDialog(own, browser, path) {
     const trigger = menuTrigger(page)
     if (!(await trigger.count())) {
       notes.push(
-        `9-⑥ 드로어 ${path}: 맨 위로 버튼이 있는 쪽에 메뉴 드로어 버튼이 없다 — 대상 없음(샘플 화면은 맨 위로 버튼을 쓰지 않는다)`
+        `9-⑥ 드로어 ${path}: 맨 위로 버튼이 있는 페이지에 메뉴 드로어 버튼이 없다 — 대상 없음(샘플 화면은 맨 위로 버튼을 쓰지 않는다)`
       )
       return
     }
@@ -695,7 +695,7 @@ async function checkBackToTopDialog(own, browser, path) {
     fabRuns.dialog++
     if (hits.length)
       failures.push(
-        `${at}: 열린 창과 맨 위로 버튼의 상자가 겹친다 — 창이 열리면 버튼을 감춘다`
+        `${at}: 열린 다이얼로그와 맨 위로 버튼의 상자가 겹친다 — 다이얼로그가 열리면 버튼을 숨긴다`
       )
   } catch (error) {
     failures.push(`${at}: 실행 오류 ${error.message.split("\n")[0]}`)
@@ -735,7 +735,7 @@ async function checkFilterDrawer(own, browser, path, width, height) {
         const n = await dialog.filter({ visible: true }).count()
         if (n !== 1)
           failures.push(
-            `${at}: 버튼을 눌렀는데 열린 「필터」 창이 ${n}개 — 하나여야`
+            `${at}: 버튼을 눌렀는데 열린 「필터」 다이얼로그가 ${n}개 — 하나여야`
           )
       } else {
         if (visible)
@@ -748,7 +748,7 @@ async function checkFilterDrawer(own, browser, path, width, height) {
           .count()
         if (n)
           failures.push(
-            `${at}: 넓은 너비에 「필터」 창이 열려 있다(${n}) — 감춘 드로어를 열었다`
+            `${at}: 넓은 너비에 「필터」 다이얼로그가 열려 있다(${n}) — 숨긴 드로어를 열었다`
           )
       }
     } catch (error) {
@@ -763,7 +763,7 @@ async function checkFilterDrawer(own, browser, path, width, height) {
 const BOTTOM_PATHS = PATHS.filter((p) => /[?&]bottom=/.test(p))
 const bottomSeen = new Map() // 경로 → 따라 변하는 요소를 검사한 너비 수
 async function checkBottomBars(own, browser, path, width) {
-  const at = `${path} @ ${width}px 아래 막대 · 화면 높이`
+  const at = `${path} @ ${width}px 하단 바 · 화면 높이`
   const page = await newPage(own, browser, { width, height: 800 })
   try {
     await openReady(page, BASE + path)
@@ -824,9 +824,7 @@ async function checkBottomBars(own, browser, path, width) {
       }
     }, 100)
     if (!m.bars) {
-      failures.push(
-        `${at}: 아래 고정 막대가 없다 — 사례가 막대를 그리지 않는다`
-      )
+      failures.push(`${at}: 하단 고정 바가 없다 — 사례가 바를 그리지 않는다`)
       return
     }
     if (m.followers.length)
@@ -834,13 +832,13 @@ async function checkBottomBars(own, browser, path, width) {
     for (const f of m.followers)
       if (f.bottom + m.reserve > m.H + 0.5)
         failures.push(
-          `${at}: 화면 높이에 묶인 ${f.name}의 아래 끝 ${Math.round(f.bottom)} + 막대 자리 ${Math.round(m.reserve)} > 화면 ${m.H} — 짧은 쪽이 ${Math.round(f.bottom + m.reserve - m.H)}px 헛 스크롤되거나 칸 아래가 막대에 가린다(--kui-screen-h가 --kui-bottom-h를 빼야)`
+          `${at}: 화면 높이에 묶인 ${f.name}의 아래 끝 ${Math.round(f.bottom)} + 바 영역 ${Math.round(m.reserve)} > 화면 ${m.H} — 짧은 페이지가 ${Math.round(f.bottom + m.reserve - m.H)}px 헛 스크롤되거나 영역 아래가 바에 가린다(--kui-screen-h가 --kui-bottom-h를 빼야)`
         )
     for (const o of m.overlaps)
-      failures.push(`${at}: 아래 막대끼리 겹친다(${o}) — 쌓아 올려야(G14-2)`)
+      failures.push(`${at}: 하단 바끼리 겹친다(${o}) — 쌓아 올려야(G14-2)`)
     if (Math.abs(m.bottomH - m.reserve) > 1)
       failures.push(
-        `${at}: --kui-bottom-h ${m.bottomH}px ≠ 막대 자리 ${Math.round(m.reserve)}px — 막대의 쉬는 높이(띄움 포함) 합이어야`
+        `${at}: --kui-bottom-h ${m.bottomH}px ≠ 바 영역 ${Math.round(m.reserve)}px — 바의 쉬는 높이(띄움 포함) 합이어야`
       )
   } catch (error) {
     failures.push(`${at}: 실행 오류 ${error.message.split("\n")[0]}`)
@@ -968,7 +966,7 @@ try {
           if (m.mainWidth === null) failures.push(`${at}: <main>이 없다`)
           else if (m.mainWidth < DESKTOP_MIN_MAIN)
             failures.push(
-              `${at}: 본문(main) 너비 ${m.mainWidth}px < ${DESKTOP_MIN_MAIN}px — 데스크톱에서 좁은 한 줄 레이아웃`
+              `${at}: 본문(main) 너비 ${m.mainWidth}px < ${DESKTOP_MIN_MAIN}px — 데스크톱에서 좁은 1열 레이아웃`
             )
           if (SCREEN_PATHS.has(path) && m.container) {
             const max = SIZE_MAX[m.container.size] ?? Infinity
@@ -1002,7 +1000,7 @@ try {
               const [sb, sa] = [h.sideBefore, h.sideAfter]
               if (!sb || !sa)
                 failures.push(
-                  `${at}: 헤더 안쪽 칸(.kui-site-header-in)이 없다 — 양옆을 잴 수 없다`
+                  `${at}: 헤더 안쪽 영역(.kui-site-header-in)이 없다 — 양옆을 측정할 수 없다`
                 )
               else if (width < 768) {
                 if (
@@ -1070,7 +1068,7 @@ try {
       await unit(`${path} @ ${width}px 맨 위로 · 알림`, (own) =>
         checkBackToTopToast(own, browser, path, width)
       )
-      await unit(`${path} @ ${width}px 맨 위로 · 아래 고정 막대`, (own) =>
+      await unit(`${path} @ ${width}px 맨 위로 · 하단 고정 바`, (own) =>
         checkBackToTopBar(own, browser, path, width)
       )
     }
@@ -1081,13 +1079,13 @@ try {
   // 10. 하단 고정 바 — 사례마다 360 · 1280
   for (const path of BOTTOM_PATHS)
     for (const width of [360, 1280])
-      await unit(`${path} @ ${width}px 아래 막대 · 화면 높이`, (own) =>
+      await unit(`${path} @ ${width}px 하단 바 · 화면 높이`, (own) =>
         checkBottomBars(own, browser, path, width)
       )
   for (const path of BOTTOM_PATHS)
     if (!bottomSeen.get(path))
       failures.push(
-        `${path}: 화면 높이에 묶인 요소를 한 너비에서도 찾지 못했다 — 아래 막대 사례가 재는 것이 없다`
+        `${path}: 화면 높이에 묶인 요소를 한 너비에서도 찾지 못했다 — 하단 바 사례가 검사하는 것이 없다`
       )
   // 샤드로 나눠 돌면 그 샤드에 그 대상이 없을 수 있다 — 샤드가 없을 때만 「하나는 재야」를 본다
   if (!process.env.LAYOUT_PART && !process.env.LAYOUT_PATHS) {
@@ -1101,7 +1099,7 @@ try {
       for (const [width, n] of Object.entries(fabSeen))
         if (!n)
           failures.push(
-            `${width}px: 맨 위로 버튼을 하나도 재지 못했다(컴포넌트 쪽 /parts/back-to-top이 있는가)`
+            `${width}px: 맨 위로 버튼을 하나도 측정하지 못했다(컴포넌트 페이지 /parts/back-to-top이 있는가)`
           )
       if (!fabRuns.keys) failures.push(`맨 위로 키보드: 잰 화면이 없다`)
     }
@@ -1117,7 +1115,7 @@ try {
     if (!seenMenus.size) failures.push(`드로어 메뉴: 잰 메뉴가 없다`)
     if (!BOTTOM_PATHS.length)
       failures.push(
-        `아래 막대(10): 사례가 없다(scripts/paths/frames.json의 bottom= 주소)`
+        `하단 바(10): 사례가 없다(scripts/paths/frames.json의 bottom= 주소)`
       )
   }
   await closeWithin(browser)
@@ -1135,5 +1133,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `레이아웃 게이트 통과${process.env.LAYOUT_PART ? `(몫 ${process.env.LAYOUT_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px · 드로어 메뉴 ${seenMenus.size}벌(링크마다 닫힘 · 그 링크만 aria-current) · 필터 드로어 ${filterChecks}(360 하나 열림 · 1280 버튼 없음) · 고정 헤더 360 ${stickyMeasured[360]} · 1280 ${stickyMeasured[1280]}곳 · 포커스 ${focusChecked}화면(Tab · Shift+Tab ${FOCUS_STEPS}번씩) · 200% 확대 ${zoomChecked}곳 · 맨 위로 버튼 360 ${fabSeen[360]} · 1280 ${fabSeen[1280]}곳 · 키보드 ${fabRuns.keys} · 알림 ${fabRuns.toast} · 드로어 ${fabRuns.dialog} · 아래 고정 막대 ${fabRuns.bar} · 아래 막대 화면 높이 ${BOTTOM_PATHS.length}사례 × 360/1280`
+  `레이아웃 게이트 통과${process.env.LAYOUT_PART ? `(샤드 ${process.env.LAYOUT_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px · 드로어 메뉴 ${seenMenus.size}개(링크마다 닫힘 · 그 링크만 aria-current) · 필터 드로어 ${filterChecks}(360 하나 열림 · 1280 버튼 없음) · 고정 헤더 360 ${stickyMeasured[360]} · 1280 ${stickyMeasured[1280]}곳 · 포커스 ${focusChecked}화면(Tab · Shift+Tab ${FOCUS_STEPS}번씩) · 200% 확대 ${zoomChecked}곳 · 맨 위로 버튼 360 ${fabSeen[360]} · 1280 ${fabSeen[1280]}곳 · 키보드 ${fabRuns.keys} · 알림 ${fabRuns.toast} · 드로어 ${fabRuns.dialog} · 하단 고정 바 ${fabRuns.bar} · 하단 바 화면 높이 ${BOTTOM_PATHS.length}사례 × 360/1280`
 )

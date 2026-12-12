@@ -34,7 +34,7 @@ if (
   !existsSync(path.join(PACK_DIR, MARK))
 ) {
   console.error(
-    `${PACK_DIR}에 묶음 앱이 아닌 파일이 있다 — 지우지 않고 멈춘다(KUI_PACK_DIR를 바꾸거나 비운다)`
+    `${PACK_DIR}에 패키지 앱이 아닌 파일이 있다 — 지우지 않고 멈춘다(KUI_PACK_DIR를 바꾸거나 비운다)`
   )
   process.exit(2)
 }
@@ -96,7 +96,7 @@ for (const f of walk(PACK_DIR).filter((x) => /\.(css|tsx?|mjs)$/.test(x))) {
 }
 if (left.length) {
   console.error(
-    `묶음 앱 실패 — 데모 앱이 패키지 이름이 아닌 길로 components/를 부른다\n- ${left.join("\n- ")}`
+    `패키지 앱 실패 — 데모 앱이 패키지 이름이 아닌 경로로 components/를 import한다\n- ${left.join("\n- ")}`
   )
   process.exit(1)
 }
@@ -141,5 +141,5 @@ run("pnpm", ["exec", "next", "build"], {
   env: { ...process.env, NEXT_PUBLIC_REVIEW: review },
 })
 console.log(
-  `묶음 앱 — ${PACK_DIR} · ${tgz} · ${review === "1" ? "검토" : "일반"} 빌드. 테스트: KUI_SOURCE=pack pnpm check:parts`
+  `패키지 앱 — ${PACK_DIR} · ${tgz} · ${review === "1" ? "검토" : "일반"} 빌드. 테스트: KUI_SOURCE=pack pnpm check:parts`
 )

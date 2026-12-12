@@ -71,7 +71,7 @@ const PLACES = [
     slots: ["count-badge"],
   },
   {
-    place: "진행 막대 · 미터",
+    place: "진행 바 · 미터",
     tier: "공통",
     basis: "00-공통 4 · 05 50-1 · 2 「72 · 73 채움」(73 tone은 시맨틱 색)",
     slots: ["progress-bar", "meter", "busy-note"],
@@ -110,7 +110,7 @@ const PLACES = [
     slots: ["banner"],
   },
   {
-    place: "토스트 남은 시간 막대",
+    place: "토스트 남은 시간 바",
     tier: "공통",
     basis: "05 50-1 · 2",
     slots: ["toast-timer", "toast"],
@@ -122,7 +122,7 @@ const PLACES = [
     slots: ["save-toggle", "save-toggle-button"],
   },
   {
-    place: "단계 오류 막대",
+    place: "단계 오류 바",
     tier: "컴포넌트 명세",
     basis: "60:135 「error 막대 --danger」",
     slots: ["stepper"],
@@ -380,7 +380,7 @@ try {
 }
 for (const [k, s] of offPlace)
   bad.push(
-    `가. 자리 밖 ${k} — ${[...s].slice(0, 5).join(" · ")}${s.size > 5 ? ` 외 ${s.size - 5}` : ""}`
+    `가. 위치 밖 ${k} — ${[...s].slice(0, 5).join(" · ")}${s.size > 5 ? ` 외 ${s.size - 5}` : ""}`
   )
 for (const a of areas)
   if (a.pct > AREA_MAX)
@@ -388,7 +388,7 @@ for (const a of areas)
       `나. 면적 ${a.slug} ${a.theme}-${a.mode} ${a.pct.toFixed(2)}% > ${AREA_MAX}%`
     )
 if (!areas.length) {
-  console.error("선명한 색 검사 실패 — 잰 쪽이 없다")
+  console.error("선명한 색 검사 실패 — 측정한 페이지가 없다")
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
@@ -406,15 +406,15 @@ const unusedPlaces = PLACES.filter((p) => !usedPlaces.has(p.place)).map(
   (p) => p.place
 )
 const tail = [
-  `면적(쪽 ${perSlug.size} × 테마 4 = ${areas.length}): 최대 ${pct(0)}% · 상위 10% ${pct(0.1)}% · 중앙 ${pct(0.5)}% · 임계값 ${AREA_MAX}%(만든 쪽 제안 — 사람이 정할 것)`,
-  `0보다 큰 쪽(네 테마 가운데 큰 값): ${top.map((a) => `${a.slug} ${a.pct.toFixed(2)}%(${a.theme}-${a.mode})`).join(" · ")}`,
+  `면적(페이지 ${perSlug.size} × 테마 4 = ${areas.length}): 최대 ${pct(0)}% · 상위 10% ${pct(0.1)}% · 중앙 ${pct(0.5)}% · 임계값 ${AREA_MAX}%(만든 쪽 제안 — 사람이 정할 것)`,
+  `0보다 큰 페이지(네 테마 가운데 큰 값): ${top.map((a) => `${a.slug} ${a.pct.toFixed(2)}%(${a.theme}-${a.mode})`).join(" · ")}`,
   `컴포넌트 명세만이 근거인 자리(05에 더할 줄): ${PLACES.filter(
     (p) => p.tier === "컴포넌트 명세"
   )
     .map((p) => p.place)
     .join(" · ")}`,
   unusedPlaces.length
-    ? `데모가 처음 그린 모습에서 만나지 않은 자리(누른 뒤 · 켠 뒤에 나타남 — 확인 못 함): ${unusedPlaces.join(" · ")}`
+    ? `데모가 처음 그린 모습에서 만나지 않은 위치(누른 뒤 · 켠 뒤에 나타남 — 확인 못 함): ${unusedPlaces.join(" · ")}`
     : "",
 ]
   .filter(Boolean)

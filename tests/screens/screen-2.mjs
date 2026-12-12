@@ -46,7 +46,7 @@ export default {
   path: "/screens/admin/orders",
   tests: {
     ...stateTests(),
-    "UC-화면2-01 한 판 — 툴바(검색 320 · 필터 버튼 왼쪽, 정렬 오른쪽 끝) · 칩 · 표 · 페이지, 바깥 검색 버튼 없음":
+    "UC-화면2-01 한 패널 — 툴바(검색 320 · 필터 버튼 왼쪽, 정렬 오른쪽 끝) · 칩 · 표 · 페이지, 바깥 검색 버튼 없음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -118,7 +118,7 @@ export default {
           t.eq(await t.overflow(), 0, `${vw} 넘침`)
         }
       },
-    "W2 판정 3-2 — 81 로고 줄 = 상단 바 높이 · 아래 선 한 줄(세 밀도 · 촘촘 60) · 접으면 56 · 판 안 좌우 8 · 고리 · 얼굴 가운데":
+    "W2 판정 3-2 — 81 로고 행 = 상단 바 높이 · 아래 선 한 줄(세 밀도 · 촘촘 60) · 접으면 56 · 패널 안 좌우 8 · 고리 · 얼굴 가운데":
       async (t) => {
         await begin(t)
         await t.open()
@@ -148,7 +148,7 @@ export default {
           await setLook(t.page, { density: d })
           const m = await read()
           t.eq(m.bar.height, h, `${d} 상단 바`)
-          t.eq(m.brand.height, m.bar.height, `${d} 로고 줄 = 상단 바`)
+          t.eq(m.brand.height, m.bar.height, `${d} 로고 행 = 상단 바`)
           t.near(m.brand.bottom, m.bar.bottom, 0.5, `${d} 아래 선 한 줄`)
         }
         await setLook(t.page, { density: "compact" })
@@ -163,16 +163,16 @@ export default {
         const m = await read()
         const mid = m.nav.left + m.nav.width / 2
         t.eq(m.nav.width, 56, "접힘 56")
-        t.eq(m.brand.height, m.bar.height, "접혀도 로고 줄 = 상단 바")
+        t.eq(m.brand.height, m.bar.height, "접혀도 로고 행 = 상단 바")
         t.near(m.logo.left + m.logo.width / 2, mid, 0.5, "고리 가운데")
         t.near(m.av.left + m.av.width / 2, mid, 0.5, "얼굴 가운데")
-        t.ok(m.items.length > 3, `칸 ${m.items.length}`)
+        t.ok(m.items.length > 3, `항목 ${m.items.length}`)
         for (const [i, b] of m.items.entries()) {
           t.near(b.left - m.nav.left, 8, 0.5, `${i} 왼쪽 8`)
           t.near(m.nav.right - b.right, 8, 0.5, `${i} 오른쪽 8`)
         }
       },
-    "W2 판정 3-5 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 39 표 그대로(리스트 아님) · 넘치는 열은 표 안 가로 스크롤 · 쪽 넘침 0 · 부모 399에서만 리스트":
+    "W2 판정 3-5 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 39 표 그대로(리스트 아님) · 넘치는 열은 표 안 가로 스크롤 · 페이지 넘침 0 · 부모 399에서만 리스트":
       async (t) => {
         await begin(t)
         const TABLE = '[data-slot="data-table"]'
@@ -195,7 +195,7 @@ export default {
           await t.open()
           const m = await shown()
           t.eq([m.table, m.list], [true, false], `${vw} 표(부모 ${m.w})`)
-          t.eq(await t.overflow(), 0, `${vw} 쪽 넘침`)
+          t.eq(await t.overflow(), 0, `${vw} 페이지 넘침`)
           if (m.w < 640) t.ok(m.over, `${vw} 부모 ${m.w} — 표 안 가로 스크롤`)
         }
         await atParent(t, TABLE, 399)
@@ -205,7 +205,7 @@ export default {
         const w = await shown()
         t.eq([w.table, w.list], [true, false], "부모 400 표")
       },
-    "UC-화면2-03 빈 — 툴바는 남고 판 안에 빈 화면 · 「필터 초기화」": async (
+    "UC-화면2-03 빈 — 툴바는 남고 패널 안에 빈 화면 · 「필터 초기화」": async (
       t
     ) => {
       await begin(t)
@@ -221,7 +221,7 @@ export default {
         "필터 초기화"
       )
     },
-    "UC-화면2-04 조건 바꿈 — 툴바와 표의 자리 변화 0 · 앞 줄이 남음": async (
+    "UC-화면2-04 조건 바꿈 — 툴바와 표의 위치 변화 0 · 앞 행이 남음": async (
       t
     ) => {
       await begin(t)
@@ -236,12 +236,12 @@ export default {
       await t.page.getByRole("option", { name: "승인 대기" }).click()
       t.ok(
         (await t.page.locator(`${PANEL} tbody tr`).count()) > 0,
-        "앞 줄이 남음"
+        "앞 행이 남음"
       )
       await t.page.waitForURL(/st=waiting/)
       await t.wait(300)
       const y1 = [(await box(t, TOOLS)).y, (await box(t, `${PANEL} table`)).y]
-      t.eq(y1, y0, "자리 그대로")
+      t.eq(y1, y0, "위치 그대로")
       t.ok(
         (await t.$('[data-slot="filter-chips"]').textContent()).includes(
           "상태: 승인 대기"
@@ -249,7 +249,7 @@ export default {
         "칩"
       )
     },
-    "UC-화면2-05 성공 — 83(제목 · 설명 · 등록 버튼) + 표 줄 36(촘촘)": async (
+    "UC-화면2-05 성공 — 83(제목 · 설명 · 등록 버튼) + 표 행 36(촘촘)": async (
       t
     ) => {
       await begin(t)
@@ -281,14 +281,14 @@ export default {
         "4A 권한 없음"
       )
     },
-    "UC-화면2-07 많음 — 페이지를 옮길 때만 표 맨 위로 · 줄 수 10 · 25 · 50":
+    "UC-화면2-07 많음 — 페이지를 옮길 때만 표 맨 위로 · 행 수 10 · 25 · 50":
       async (t) => {
         await begin(t)
         // 높이 500 — 끝까지 내리면 표 맨 위가 화면 위 여백(72)보다 올라가는 높이(1280×900은 문서가 내려가지 않는다. 옛 통과는 사이드바가 검토 바 88만큼
         // 문서를 늘린 헛 스크롤 덕에 표가 258에 있었을 뿐 표 맨 위로 옮김을 검사하지 않았다 — 결함 F7 고침 2026-12-08)
         await t.page.setViewportSize({ width: 1280, height: 500 })
         await t.open({ state: "many" })
-        t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 10, "10줄")
+        t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 10, "10행")
         // 끝까지 내리고 스크롤이 멈춘 뒤에 누른다(screen-1과 같은 도구 — 어드민 셸에는 줄어드는 헤더가 없어 스크롤만 본다)
         await t.scrolledTo(
           await t.page.evaluate(() => document.body.scrollHeight)
@@ -319,7 +319,7 @@ export default {
           return top >= 0 && top < 300
         })
         await t.open({ state: "many", size: "25" })
-        t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 25, "25줄")
+        t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 25, "25행")
       },
     "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 상단 바 「주문 목록」 — 조건이 모두 되살아남":
       async (t) => {
@@ -340,7 +340,7 @@ export default {
         await t.page.waitForURL(/st=waiting/)
         t.ok(/sort=-amount/.test(t.page.url()), "정렬도")
       },
-    "UC-화면2-10 검색어 Enter — 바로 한 번 · 지우면 바로 전체 · 포커스는 검색 칸":
+    "UC-화면2-10 검색어 Enter — 바로 한 번 · 지우면 바로 전체 · 포커스는 검색 필드":
       async (t) => {
         await begin(t)
         await t.open()
@@ -426,7 +426,7 @@ export default {
           await page.locator('input[name="q"]').fill("OR-3002")
           await page.keyboard.press("Enter")
           await page.waitForURL(/q=OR-3002/)
-          t.eq(await page.locator("tbody tr").count(), 1, "한 줄")
+          t.eq(await page.locator("tbody tr").count(), 1, "한 행")
         } finally {
           await off.close()
         }

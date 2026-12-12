@@ -91,7 +91,7 @@ export function useFailure(
     if (isField) focusFirstError(content.current)
     else if (isDev)
       console.warn(
-        "kriedombu-ui: 창의 일이 실패했는데 error가 없습니다. 거절 이유를 error로 주십시오."
+        "kriedombu-ui: 다이얼로그의 일이 실패했는데 error가 없습니다. 거절 이유를 error로 주십시오."
       )
   })
   // 앱이 던지기 전에 적은 필드의 오류가 그려진 다음에 본다

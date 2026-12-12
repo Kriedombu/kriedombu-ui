@@ -191,7 +191,7 @@ function App() {
       <G t="사진" />
       <S n="89" t="사진(없을 때 자리표시)"><div style={{ width: 160 }}><Ph /></div></S><S n="90" t="사진 넘김"><Gal /></S><S n="91" t="넘김 줄"><div className="rail" tabIndex={0} role="region" aria-label="추천 상품">{[...PR, ...PR].map((p, i) => <PCard key={i} p={p} />)}</div></S>
       <S n="92" t="사진 관리"><div className="rows">{["이미지 1", "옆면"].map((t, i) => <div key={t}><span className="row"><span style={{ width: 64 }}><Ph /></span>{t}</span><span className="row"><Button isIconOnly variant="ghost" aria-label={t + " 위로"} isDisabled={i === 0}><ArrowUp /></Button><Button isIconOnly variant="ghost" aria-label={t + " 삭제"}><Trash2 /></Button></span></div>)}</div></S>
-      <S n="110" t="비율 템플릿"><div className="row"><div style={{ width: 120 }}><Ph /></div><div style={{ width: 120 }}><Ph r45 /></div></div></S>
+      <S n="110" t="이미지 영역 비율"><div className="row"><div style={{ width: 120 }}><Ph /></div><div style={{ width: 120 }}><Ph r45 /></div></div></S>
       <G t="배치와 차트" />
       <S n="94" t="그리드(카드 · 두 칸)"><div className="two"><div className="panel">본문</div><div className="panel">옆 칸 320</div></div></S><S n="95" t="구분선"><hr /></S>
       <S n="97" t="차트 템플릿 · 막대"><Bars /></S><S n="98" t="영역 · 도넛 차트"><svg viewBox="0 0 120 120" width="120" role="img" aria-label="결제 방법: 월말 청구 70, 카드 30"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--border)" strokeWidth="16" /><circle cx="60" cy="60" r="44" fill="none" stroke="var(--action)" strokeWidth="16" strokeDasharray="193 277" transform="rotate(-90 60 60)" /><text x="60" y="65" textAnchor="middle" fontSize="16" fill="var(--foreground)">70%</text></svg></S><S n="99" t="맛 그래프"><Radar /></S>

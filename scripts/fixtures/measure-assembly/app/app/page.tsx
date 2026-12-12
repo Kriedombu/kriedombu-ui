@@ -8,7 +8,7 @@ const label = "eslint-disable 은 글이라 세지 않는다"
 export default function Page() {
   return (
     <AsidePanel aria-label={label}>
-      <Panel title="판">
+      <Panel title="패널">
         <p className="text-muted bg-surface/50 bg-accent/10 bg-[var(--accent)] rounded-(--kui-card-r)">
           // eslint-disable 이것도 JSX 글
         </p>

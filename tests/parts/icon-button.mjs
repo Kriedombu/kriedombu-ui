@@ -24,7 +24,7 @@ export default {
         t.eq([svg.w, svg.h], [16, 16], `${d} 그림`)
       }
     },
-    "기본 테두리 · 다크에서 선이 판과 2.2 이상": async (t) => {
+    "기본 테두리 · 다크에서 선이 패널과 2.2 이상": async (t) => {
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
           await t.open({ theme, mode })
@@ -215,7 +215,7 @@ export default {
         t.ok(r.x >= -0.5 && r.right <= w + 0.5, `${w} 툴팁이 화면 밖`)
       }
     },
-    "구역에서 연 툴팁은 구역의 밀도": async (t) => {
+    "스코프에서 연 툴팁은 스코프의 밀도": async (t) => {
       await t.open({ density: "roomy" })
       await t.$("@outline").hover()
       await tip(t).waitFor()

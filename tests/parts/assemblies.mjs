@@ -16,7 +16,7 @@ export default [
   {
     slug: "sales",
     tests: {
-      "구역 둘 — 제목 --x 600 · 큰 값 --t 600 고른 너비 · 이름 - 값 lined 왼쪽 정렬(UC-매출r-01)":
+      "섹션 둘 — 제목 --x 600 · 큰 값 --t 600 고른 너비 · 이름 - 값 lined 왼쪽 정렬(UC-매출r-01)":
         async (t) => {
           for (const [d, size] of [
             ["compact", "20px"],
@@ -59,7 +59,7 @@ export default [
           t.eq(
             await css(t, '[data-testid="sales-today-list"]', "borderTopWidth"),
             "0px",
-            "판 안 lined"
+            "패널 안 lined"
           )
           t.eq(
             await css(t, '[data-testid="sales-today-list"] dd', "textAlign"),
@@ -67,7 +67,7 @@ export default [
             "왼쪽 정렬"
           )
         },
-      "구역 이름은 제목 · id에 빈칸 없음 · 「−」가 글로 읽힘(UC-매출r-02)":
+      "영역 이름은 제목 · id에 빈칸 없음 · 「−」가 글로 읽힘(UC-매출r-02)":
         async (t) => {
           await t.open()
           const snap = await t.page
@@ -75,7 +75,7 @@ export default [
             .ariaSnapshot()
           t.ok(
             /region "오늘"/.test(snap) && /region "이번 달"/.test(snap),
-            "구역 이름"
+            "영역 이름"
           )
           const ids = await t.page
             .locator('[data-testid="sales"] [id]')
@@ -86,15 +86,15 @@ export default [
           )
           t.ok(/− 120,000원/.test(snap), "환불 −")
         },
-      "판 안쪽 640은 두 칸 · 639는 한 칸 · 360 넘침 0 · 구역 사이 --sec(UC-매출r-03)":
+      "패널 안쪽 640은 두 열 · 639는 한 열 · 360 넘침 0 · 섹션 사이 --sec(UC-매출r-03)":
         async (t) => {
           await t.open()
-          t.eq(await cols(t, "w-666"), 2, "640 두 칸")
-          t.eq(await cols(t, "w-665"), 1, "639 한 칸")
+          t.eq(await cols(t, "w-666"), 2, "640 두 열")
+          t.eq(await cols(t, "w-665"), 1, "639 한 열")
           t.eq(
             await css(t, '[data-testid="w-666-grid"]', "columnGap"),
             "24px",
-            "구역 사이 --sec"
+            "섹션 사이 --sec"
           )
           for (const w of [360, 320]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -127,7 +127,7 @@ export default [
           "읽는 글"
         )
       },
-      "불러오는 중은 뼈대 · 한 구역만 실패하면 그 구역만 68(UC-매출r-05 · 05 30-36)":
+      "불러오는 중은 스켈레톤 · 한 섹션만 실패하면 그 섹션만 68(UC-매출r-05 · 05 30-36)":
         async (t) => {
           await t.open()
           t.eq(
@@ -135,7 +135,7 @@ export default [
               .locator('[data-testid="loading"] [data-slot="skeleton-group"]')
               .count(),
             2,
-            "뼈대 둘"
+            "스켈레톤 둘"
           )
           t.ok(
             await t.page
@@ -199,7 +199,7 @@ export default [
             "범위 글 하이픈"
           )
         },
-      "기간은 36 필터 버튼(해제 없음) — 이름 · 값 칸 · 판에 해제 줄 없음 · 같은 기간을 다시 고르면 그대로 · 다른 기간은 주소(UC-통계r-02)":
+      "기간은 36 필터 버튼(해제 없음) — 이름 · 값 칸 · 패널에 해제 줄 없음 · 같은 기간을 다시 고르면 그대로 · 다른 기간은 주소(UC-통계r-02)":
         async (t) => {
           await t.open()
           const trig = '[data-testid="period"] [data-slot="filter-pick"]'
@@ -277,7 +277,7 @@ export default [
             "같은 날 하루"
           )
         },
-      "검사 — 시작 > 끝 · 93일 · 끝 > 오늘은 적용 안 됨 · 한 줄 × + 글 role=alert · 날짜 칸에 이어짐 · 첫 날짜 칸 포커스 · 값 남음(UC-통계r-04 · 05 30-37)":
+      "검사 — 시작 > 끝 · 93일 · 끝 > 오늘은 적용 안 됨 · 한 줄 × + 글 role=alert · 날짜 필드에 이어짐 · 첫 날짜 필드 포커스 · 값 남음(UC-통계r-04 · 05 30-37)":
         async (t) => {
           await t.open()
           const trig = '[data-testid="period"] button'

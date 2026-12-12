@@ -36,7 +36,7 @@ test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async (t) => {
     t.diagnostic(`실패 줄: ${line}`) // 기계마다 붙는 증거를 로그에서 본다
     assert.match(line, /엔진: .*페이지 충돌/, line)
     // 결정 157 — 충돌이면 엔진 버전과 운영체제 쪽 증거가 같은 줄에
-    assert.match(line, /판 chromium \d+\./, line)
+    assert.match(line, /버전 chromium \d+\./, line)
     assert.match(
       line,
       process.platform === "linux"

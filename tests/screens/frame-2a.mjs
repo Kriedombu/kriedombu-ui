@@ -36,7 +36,7 @@ export default {
           "차례"
         )
         t.eq(await t.page.locator(`${PANE} nav`).count(), 0, "이동 nav 없음")
-        t.eq(await bottomFixed(t), [], "아래 고정 줄 없음")
+        t.eq(await bottomFixed(t), [], "하단 고정 바 없음")
         t.eq(
           await t.page.evaluate(() =>
             getComputedStyle(document.documentElement)
@@ -53,10 +53,10 @@ export default {
             .first()
             .evaluate((e) => getComputedStyle(e).overflowY),
           "visible",
-          "칸 스크롤 없음"
+          "패널 스크롤 없음"
         )
       },
-    "UC-2A-08 구역 이동 nav · 앵커 링크 없음(W2 판정 3-1) — 구역은 제목(h2) 셋으로 읽힘":
+    "UC-2A-08 섹션 이동 nav · 앵커 링크 없음(W2 판정 3-1) — 섹션은 제목(h2) 셋으로 읽힘":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize(phone)
@@ -64,7 +64,7 @@ export default {
         t.eq(
           await t.page.locator('nav[aria-label="구역 이동"]').count(),
           0,
-          "구역 이동 nav 없음"
+          "섹션 이동 nav 없음"
         )
         t.eq(
           await t.page
@@ -82,10 +82,10 @@ export default {
             ["sec-talk", "대화"],
             ["sec-score", "점수"],
           ],
-          "구역 제목 셋"
+          "섹션 제목 셋"
         )
       },
-    "UC-2A-02 · 03 「대화」로 가는 버튼 · 링크 없음(W2 판정 3-1) — 대화 구역은 문서 바로 아래로 이어짐":
+    "UC-2A-02 · 03 「대화」로 가는 버튼 · 링크 없음(W2 판정 3-1) — 대화 섹션은 문서 바로 아래로 이어짐":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize(phone)
@@ -102,7 +102,7 @@ export default {
         const talk = await t.rect("#sec-talk")
         t.ok(talk.y > doc.bottom, "문서 다음 대화")
       },
-    "UC-2A-04 Tab으로 끝까지 — 아래 고정 줄이 없어 포커스가 화면 안(W2 판정 3-1 · 108)":
+    "UC-2A-04 Tab으로 끝까지 — 하단 고정 바가 없어 포커스가 화면 안(W2 판정 3-1 · 108)":
       async (t) => {
         // 웹킷은 Tab 포커스의 스크롤에 scroll-padding-bottom(108)을 쓰지 않는다 — 114 쪽 변수가 가려진 포커스를 밀어 보정(세 엔진 모두 검사한다)
         await begin(t)
@@ -137,7 +137,7 @@ export default {
         }
         t.eq(hidden, [], "가린 포커스")
       },
-    "UC-2A-05 320 · 밀도 셋 — 아래 고정 줄 없음 · float-h 0 · 가로 넘침 0(W2 판정 3-1)":
+    "UC-2A-05 320 · 밀도 셋 — 하단 고정 바 없음 · float-h 0 · 가로 넘침 0(W2 판정 3-1)":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize({ width: 320, height: 640 })
@@ -145,7 +145,7 @@ export default {
         await hydrated(t, PANE)
         for (const d of ["compact", "regular", "roomy"]) {
           await setLook(t.page, { density: d })
-          t.eq(await bottomFixed(t), [], `${d} 아래 고정 줄`)
+          t.eq(await bottomFixed(t), [], `${d} 하단 고정 바`)
           t.eq(
             await t.page.evaluate(() =>
               getComputedStyle(document.documentElement)
@@ -158,7 +158,7 @@ export default {
           t.eq(await t.overflow(), 0, `${d} 넘침`)
         }
       },
-    "UC-2A-07 많음 — 점수 구역까지 스크롤해 저장 · 성공 토스트가 화면 안(아래 고정 줄 없음 — W2 판정 3-1)":
+    "UC-2A-07 많음 — 점수 섹션까지 스크롤해 저장 · 성공 토스트가 화면 안(하단 고정 바 없음 — W2 판정 3-1)":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize(phone)

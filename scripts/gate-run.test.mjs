@@ -24,7 +24,7 @@ test("단계 = package.json gate 그대로(all)", () => {
 // 정적 검사가 게이트에만 있으면 커밋 전에 돌지 않아 두 시간짜리 전체 실행 1회 뒤에야 걸린다(8eda2b7 check:checklist · ae6ca8c check:terms — 결정 140)
 const NOT_FAST = {
   "check:part-tables":
-    "그림 기준 조각 — 사람이 visual:approve하기 전까지 빨강(새 조각이 있는 동안 커밋을 막지 않게)",
+    "그림 기준 조각 — 사람이 visual:approve하기 전까지 실패(새 조각이 있는 동안 커밋을 막지 않게)",
 }
 test("gate:fast = 게이트 정적 단계 − 사람 승인 대기(NOT_FAST)", () => {
   const first = stages.indexOf("build:review")

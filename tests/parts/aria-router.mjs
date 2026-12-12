@@ -127,7 +127,7 @@ export default {
       },
     "UC-100-09 이탈 확인 — 묻는 동안 · 「계속 입력」 뒤 내비게이션 진행 바(72)가 돌지 않음 · 떠나기는 그대로 앱 이동(W2 D2 100)":
       async (t) => {
-        // 지연 주입 — 메뉴 패널이 닫히는 모션을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21템플릿 뒤에 묻는다). 부하의 파이어폭스에서
+        // 지연 주입 — 메뉴 패널이 닫히는 모션을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21프레임 뒤에 묻는다). 부하의 파이어폭스에서
         // 메뉴가 늦게 닫혀 누른 뒤 150ms가 지나 바가 먼저 떴다(21ms 깜박임 — 측정). 이 주입으로 그 늦음을 늘 만든다
         await t.page.addInitScript(() =>
           document.addEventListener("DOMContentLoaded", () => {
@@ -172,7 +172,11 @@ export default {
           await t.$(`${ASK} [data-slot="confirm-cancel"]`).click()
           await gone(t, "confirm-dialog")
           await t.frames(10)
-          t.eq(await t.page.evaluate(() => window.__bar), [], `${how} 막대 0번`)
+          t.eq(
+            await t.page.evaluate(() => window.__bar),
+            [],
+            `${how} 진행 바 0번`
+          )
           t.eq(
             await t.$('[data-slot="nav-progress-status"]').textContent(),
             "",
@@ -228,16 +232,16 @@ export default {
           const client = await t.page
             .locator('[data-testid="date"] [role="spinbutton"]')
             .evaluateAll((a) => a.map((x) => x.getAttribute("aria-label")))
-          t.ok(client.length >= 3, `구획 ${client.length}`)
+          t.ok(client.length >= 3, `세그먼트 ${client.length}`)
           t.ok(
             client.every((x) => !/year|month|day/i.test(x ?? "")),
             `영어 없음 ${client}`
           )
           t.ok(
             client.some((x) => /년/.test(x ?? "")),
-            `한국어 구획 ${client}`
+            `한국어 세그먼트 ${client}`
           )
-          t.ok(server.length >= 3, "서버 HTML의 구획")
+          t.ok(server.length >= 3, "서버 HTML의 세그먼트")
           t.eq(
             [...new Set(server)].sort(),
             [...new Set(client)].sort(),
@@ -305,7 +309,7 @@ export default {
       async (t) => {
         await start(t)
         const live = t.page.locator('[data-slot="route-announcer"]')
-        t.eq(await live.getAttribute("role"), "status", "읽는 자리")
+        t.eq(await live.getAttribute("role"), "status", "라이브 리전")
         t.eq((await live.textContent()).trim(), "", "첫 렌더에는 읽지 않음")
         await t.$("@inner").click()
         await atMark(t)

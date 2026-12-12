@@ -20,7 +20,7 @@ function PanelError({ level = 3 }: Level, { error, retry }: ErrorInfo) {
     <ErrorState
       variant="block"
       level={level}
-      title="이 판을 불러오지 못했습니다"
+      title="이 패널을 불러오지 못했습니다"
       onRetry={retry}
     />
   )

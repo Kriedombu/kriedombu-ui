@@ -348,7 +348,7 @@ for (const p of parts()) {
   const hidden = names.filter((n) => !owner.has(n))
   if (hidden.length && !p.reach)
     fail.push(
-      `컴포넌트 목록 ${p.no} ${p.slug}의 ${hidden.join(" · ")}은 공개 이름이 아니다 — 내보내거나 레지스트리 줄에 reach(닿는 공개 이름)를 적는다`
+      `컴포넌트 목록 ${p.no} ${p.slug}의 ${hidden.join(" · ")}은 공개 이름이 아니다 — 내보내거나 레지스트리 항목에 reach(닿는 공개 이름)를 적는다`
     )
   if (!hidden.length && p.reach)
     fail.push(
@@ -368,7 +368,7 @@ for (const p of parts()) {
       )
     if (!want && APP_KEYS.has(at))
       fail.push(
-        `컴포넌트 목록 ${p.no} ${p.slug}의 ${n}은 앱 공용(${at})에서 나가는데 레지스트리 줄에 entry가 없다`
+        `컴포넌트 목록 ${p.no} ${p.slug}의 ${n}은 앱 공용(${at})에서 나가는데 레지스트리 항목에 entry가 없다`
       )
   }
 }
@@ -434,7 +434,7 @@ for (const f of SRC) {
     for (const m of text.matchAll(/(--kui-[a-z0-9-]+)\s*:/g))
       if (!tokenNames.has(m[1]) && !local.has(m[1]))
         fail.push(
-          `${f}가 토큰 층 밖에서 ${m[1]}을 정의한다 — 토큰이면 tokens.json, 컴포넌트 안 변수면 style로 넣는다`
+          `${f}가 토큰 레이어 밖에서 ${m[1]}을 정의한다 — 토큰이면 tokens.json, 컴포넌트 안 변수면 style로 넣는다`
         )
 }
 const localNames = Object.fromEntries(
@@ -446,7 +446,7 @@ const localNames = Object.fromEntries(
         readBy: [...v.readBy].sort(),
         setBy: v.setBy.size
           ? [...v.setBy].sort()
-          : "없음 — CSS의 기본값으로 읽는다(부르는 쪽이 넣을 수 있음)",
+          : "없음 — CSS의 기본값으로 읽는다(호출하는 쪽이 넣을 수 있음)",
       },
     ]
   })
@@ -470,7 +470,7 @@ if (new Set(roleSets).size !== 1)
 const roles = {
   source: "components/theme/generate.ts · components/theme/darren.ts",
   spec: "docs/명세/01-테마.md 2",
-  css: "테마가 이름 그대로 CSS 변수로 쓴다(--accent 꼴 · components/themes/*.css)",
+  css: "테마가 이름 그대로 CSS 변수로 쓴다(--accent 형식 · components/themes/*.css)",
   names: roleSets[0].split(" "),
 }
 // 프리셋 테마 CSS(pnpm themes:build가 만든 것)의 변수 이름 = 역할 이름
@@ -526,7 +526,7 @@ for (const [no, name, ko, spec] of PLANNED) {
   if (!head || !why?.text.startsWith("만들지 않음"))
     fail.push(`${spec}에 「### ${no} ${name}」 아래 「만들지 않음」 줄이 없다`)
   if (!row || !row.text.includes("해당 없음"))
-    fail.push(`${LIST}의 ${no} ${name} 줄에 「해당 없음」이 없다`)
+    fail.push(`${LIST}의 ${no} ${name} 행에 「해당 없음」이 없다`)
   planned[name] = {
     number: Number(no),
     name: ko,
@@ -535,7 +535,7 @@ for (const [no, name, ko, spec] of PLANNED) {
     // 줄 번호는 적지 않는다(문서가 늘면 계약이 흔들린다) — 섹션 제목과 표 행으로 가리킨다
     evidence: [
       `${spec} 「${head?.text.replace(/^### /, "") ?? "?"}」`,
-      `${LIST} 「${no} ${name}」 줄 — 해당 없음`,
+      `${LIST} 「${no} ${name}」 행 — 해당 없음`,
       "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인",
       "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)",
     ],
@@ -544,7 +544,7 @@ for (const [no, name, ko, spec] of PLANNED) {
 
 const xkui = {
   description:
-    "컴포넌트의 공개 API — 진입점마다 내보내는 이름 · 컴포넌트 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 컴포넌트가 정하는 값은 빈칸이고 사용법의 「기본」 설명이 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)",
+    "컴포넌트의 공개 API — 진입점마다 내보내는 이름 · 컴포넌트 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 섹션은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 컴포넌트가 정하는 값은 빈칸이고 사용법의 「기본」 설명이 맞춘다. 판별 유니언 속성은 분기마다 모으고 일부 분기에만 있으면 only(판별 속성=값)",
   package: pkg.name,
   entries,
   components: sortKeys(components),
@@ -553,7 +553,7 @@ const xkui = {
 }
 const xtokens = {
   description:
-    "토큰 이름 — 화면 · 사용하는 앱은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 층 · 테마 생성기이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
+    "토큰 이름 — 화면 · 사용하는 앱은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 레이어 · 테마 생성기이고 이 섹션은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
   ...tokens,
   local: {
     description:

@@ -65,7 +65,7 @@ const out = (t, id, k) => t.$(`@${id}-${k}`).textContent()
 export default {
   slug: "photo-manager",
   tests: {
-    "UC-92-01 한 장 업로드(0 → 1) — 점선 칸 도는 그림 → 사진 + 대표 · 상태 글 · 장수":
+    "UC-92-01 한 장 업로드(0 → 1) — 점선 영역 도는 그림 → 사진 + 대표 · 상태 글 · 장수":
       async (t) => {
         await t.open()
         t.eq(
@@ -94,7 +94,7 @@ export default {
         )
         t.eq(await row.locator(".kui-photo-spin").count(), 1, "도는 그림")
         await waitStatus(t, "pm0", /이미지 1을 업로드했습니다\(총 1장\)/)
-        t.eq((await keys(t, "pm0")).length, 1, "사진 한 줄")
+        t.eq((await keys(t, "pm0")).length, 1, "사진 한 항목")
         t.eq(await coverKey(t, "pm0"), (await keys(t, "pm0"))[0], "대표")
         t.eq(
           await t.$(q("pm0", '[data-slot="photo-cover"]')).textContent(),
@@ -142,7 +142,7 @@ export default {
               Boolean(el.querySelector('[data-action="retry"]')),
             ])
           )
-        t.eq(failed.length, 3, "실패 줄 셋")
+        t.eq(failed.length, 3, "실패 항목 셋")
         t.eq(
           failed[0],
           [
@@ -260,7 +260,7 @@ export default {
           .locator(q("pm", '[data-photo-key="mc"] [data-action="first"]'))
           .count(),
         0,
-        "대표인 줄에는 대표 지정이 없음"
+        "대표인 항목에는 대표 지정이 없음"
       )
     },
     "UC-92-05 저장 중 두 번 — 요청 1 · 상태 글 · aria-busy": async (t) => {
@@ -309,7 +309,7 @@ export default {
             "이미지 2 아래로"
         )
       },
-    "UC-92-07 삭제 뒤 포커스 — 다음 줄의 삭제 · 그냥 닫으면 연 삭제 · 마지막 한 장은 올리기":
+    "UC-92-07 삭제 뒤 포커스 — 다음 항목의 삭제 · 그냥 닫으면 연 삭제 · 마지막 한 장은 올리기":
       async (t) => {
         await t.open()
         await btn(t, "pm", 2, "삭제").click()
@@ -343,7 +343,7 @@ export default {
             document.activeElement?.getAttribute("aria-label") ===
             "이미지 2 삭제"
         )
-        t.eq(await keys(t, "pm"), ["ma", "mc", "md"], "남은 줄")
+        t.eq(await keys(t, "pm"), ["ma", "mc", "md"], "남은 항목")
         // 마지막 한 장
         await btn(t, "pmpng", 1, "삭제").click()
         await dlg.getByRole("button", { name: "삭제" }).click()
@@ -354,7 +354,7 @@ export default {
             document.activeElement.closest('[data-testid="pmpng"]')
         )
       },
-    "UC-92-08 대표를 삭제 — 확인 창에 한 줄 · 남은 첫 장이 대표 · 연 창 · 실패 줄 · 알림 axe":
+    "UC-92-08 대표를 삭제 — 확인 다이얼로그에 한 줄 · 남은 첫 장이 대표 · 연 다이얼로그 · 실패 항목 · 알림 axe":
       async (t) => {
         /** 모션이 끝난 뒤 */
         const still = () =>
@@ -373,9 +373,9 @@ export default {
             (await dlg.textContent()).includes(
               "이미지 2를 삭제하시겠습니까?삭제한 이미지는 복구할 수 없습니다. 대표 이미지가 이미지 1로 변경됩니다."
             ),
-            `확인 창 ${await dlg.textContent()}`
+            `확인 다이얼로그 ${await dlg.textContent()}`
           )
-          t.eq(await axe(t.page), "", `${mode} 연 확인 창 axe`)
+          t.eq(await axe(t.page), "", `${mode} 연 확인 다이얼로그 axe`)
           await dlg.getByRole("button", { name: "삭제" }).click()
           await waitStatus(t, "pm", /삭제했습니다/)
           t.eq(await coverKey(t, "pm"), "ma", "남은 첫 장이 대표")
@@ -390,11 +390,11 @@ export default {
           t.eq(
             await axe(t.page, '[data-testid="pm"]'),
             "",
-            `${mode} 실패 줄 · 알림 axe`
+            `${mode} 실패 항목 · 알림 axe`
           )
         }
       },
-    "UC-92-09 충돌 — 구역 알림 + 새로고침 · 목록은 새로 받은 것 · 끝나면 포커스는 제목":
+    "UC-92-09 충돌 — 영역 알림 + 새로고침 · 목록은 새로 받은 것 · 끝나면 포커스는 제목":
       async (t) => {
         await t.open()
         const before = await keys(t, "pm")
@@ -416,7 +416,7 @@ export default {
           document.activeElement?.classList.contains("kui-panel-title")
         )
       },
-    "UC-92-10 끊김 — 이미 붙은 줄을 제거하고 「… 이미 저장되었습니다」 · 저장 안 된 것은 다시 업로드":
+    "UC-92-10 끊김 — 이미 붙은 항목을 제거하고 「… 이미 저장되었습니다」 · 저장 안 된 것은 다시 업로드":
       async (t) => {
         await t.open()
         await t.$("@pm2-unsure-landed").click()
@@ -429,7 +429,7 @@ export default {
         t.eq(
           await t.page.locator(q("pm2", "[data-photo-pending]")).count(),
           0,
-          "붙은 줄 걷힘"
+          "붙은 항목 걷힘"
         )
         t.eq((await keys(t, "pm2")).length, 3, "두 장 되지 않음")
         await t.$("@pm2-unsure-lost").click()
@@ -498,7 +498,7 @@ export default {
       t.eq(
         await t.$("@pm").getAttribute("aria-labelledby"),
         await t.$(q("pm", ".kui-panel-title")).getAttribute("id"),
-        "구역 이름"
+        "영역 이름"
       )
     },
     "UC-92-13 상태 글이 떠도 목록 y 같음(1280 · 부모 480 이하) · 버튼 x 같음 · 깨진 사진은 깨진 그림 24":
@@ -599,10 +599,10 @@ export default {
           .locator(q("pmpng", '[data-photo-pending="uploading"]'))
           .count(),
         0,
-        "줄 대신 알림"
+        "항목 대신 알림"
       )
     },
-    "크기 — 사진 칸 64 · 줄 위아래 12 · 줄 버튼 c-h · 좌우 c-px-sm · 글 --c-fs · 아이콘 글 크기 · 아이콘↔글 4 · 버튼 사이 8 · 빈자리 같은 너비 · 대표 배지 필 accent-soft 600(W2 판정 6)":
+    "크기 — 사진 영역 64 · 항목 위아래 12 · 항목 버튼 c-h · 좌우 c-px-sm · 글 --c-fs · 아이콘 글 크기 · 아이콘↔글 4 · 버튼 사이 8 · 빈 영역 같은 너비 · 대표 배지 필 accent-soft 600(W2 판정 6)":
       async (t) => {
         for (const d of ["compact", "regular", "roomy"]) {
           await t.open({ density: d })
@@ -616,7 +616,7 @@ export default {
           const box = await t.rect(
             q("pm", '[data-photo-key="ma"] .kui-photo-box')
           )
-          t.eq([box.w, box.h], [64, 64], `${d} 사진 칸`)
+          t.eq([box.w, box.h], [64, 64], `${d} 사진 영역`)
           const b = q("pm", '[data-photo-key="mb"] [data-action="replace"]')
           t.eq(
             `${(await t.rect(b)).h}px`,
@@ -658,14 +658,14 @@ export default {
             ])
           const k = parseFloat(await v("--kui-k"))
           const pad = `${Math.max(12, k)}px`
-          t.eq(row, [pad, pad], `${d} 줄 위아래`)
+          t.eq(row, [pad, pad], `${d} 항목 위아래`)
           const gap = await t.rect(
             q("pm", '[data-photo-key="ma"] .kui-photo-gap')
           )
           const up = await t.rect(
             q("pm", '[data-photo-key="mb"] [data-action="up"]')
           )
-          t.eq(gap.w, up.w, `${d} 빈자리 너비`)
+          t.eq(gap.w, up.w, `${d} 빈 영역 너비`)
           const cover = q("pm", '[data-slot="photo-cover"]')
           t.eq(
             await t.css(cover, "background-color"),

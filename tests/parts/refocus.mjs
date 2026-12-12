@@ -32,7 +32,7 @@ const KINDS = [
 export default {
   slug: "refocus",
   tests: {
-    "UC-102-01 창 다섯 종류를 키보드로 열고 닫으면 포커스가 연 버튼으로":
+    "UC-102-01 오버레이 다섯 종류를 키보드로 열고 닫으면 포커스가 연 버튼으로":
       async (t) => {
         await start(t)
         for (const [id, slot, cancel] of KINDS) {
@@ -59,7 +59,7 @@ export default {
         await t.$("@vanished").waitFor()
         await focusIs(t, "main", "본문")
       },
-    "UC-102-03 행 메뉴에서 창 — 메뉴가 다 닫힌 뒤 열림 · 메뉴와 창이 함께 뜬 프레임 0":
+    "UC-102-03 행 메뉴에서 다이얼로그 — 메뉴가 다 닫힌 뒤 열림 · 메뉴와 다이얼로그가 함께 뜬 프레임 0":
       async (t) => {
         await start(t)
         await t.page.evaluate(() => {
@@ -90,7 +90,7 @@ export default {
               document.activeElement?.closest('[data-slot="confirm-dialog"]')
             )
           ),
-          "포커스는 창 안"
+          "포커스는 다이얼로그 안"
         )
         await t.$('[data-slot="confirm-cancel"]').focus()
         await t.page.keyboard.press("Enter")
@@ -115,7 +115,7 @@ export default {
         const cap = await num(t, "cap:")
         t.ok(cap >= 20 && cap <= 25, `안 닫히는 메뉴 ${cap}프레임`)
       },
-    "UC-102-05 토스트가 떠 있어도 창으로 보지 않음 — 포커스가 바로 연 버튼으로":
+    "UC-102-05 토스트가 떠 있어도 오버레이로 보지 않음 — 포커스가 바로 연 버튼으로":
       async (t) => {
         await start(t)
         await t.$("@toast-confirm").focus()
@@ -127,22 +127,21 @@ export default {
         await t.page.locator('[data-slot="toast"]').first().waitFor()
         await focusIs(t, "toast-confirm", "토스트가 있어도 연 버튼")
       },
-    "05 60·70-18 이 창만 기다림 · 안 닫히는 창은 60프레임 뒤 그대로 줌": async (
-      t
-    ) => {
-      await start(t)
-      await t.$("@direct-wait").click()
-      await logHas(t, /wait:\d+:\w+/)
-      const w = (await log(t)).find((x) => x.startsWith("wait:")).split(":")
-      t.eq(w[2], "after", "창이 사라진 뒤에 포커스")
-      t.ok(Number(w[1]) >= 10 && Number(w[1]) <= 14, `${w[1]}프레임`)
-      await focusIs(t, "direct-wait", "연 버튼")
-      await t.$("@direct-stuck").click()
-      await logHas(t, /stuck:\d+/)
-      const s = await num(t, "stuck:")
-      t.ok(s >= 60 && s <= 66, `안 닫히는 창 ${s}프레임`)
-      await focusIs(t, "direct-stuck", "연 버튼")
-    },
+    "05 60·70-18 이 오버레이만 기다림 · 안 닫히는 오버레이는 60프레임 뒤 그대로 줌":
+      async (t) => {
+        await start(t)
+        await t.$("@direct-wait").click()
+        await logHas(t, /wait:\d+:\w+/)
+        const w = (await log(t)).find((x) => x.startsWith("wait:")).split(":")
+        t.eq(w[2], "after", "오버레이가 사라진 뒤에 포커스")
+        t.ok(Number(w[1]) >= 10 && Number(w[1]) <= 14, `${w[1]}프레임`)
+        await focusIs(t, "direct-wait", "연 버튼")
+        await t.$("@direct-stuck").click()
+        await logHas(t, /stuck:\d+/)
+        const s = await num(t, "stuck:")
+        t.ok(s >= 60 && s <= 66, `안 닫히는 오버레이 ${s}프레임`)
+        await focusIs(t, "direct-stuck", "연 버튼")
+      },
     "refocusAfterOverlay — 포커스는 한 번만 줌 · 돌아온 뒤 사람이 옮긴 포커스를 빼앗지 않음(05 56 · 102)":
       async (t) => {
         await start(t)

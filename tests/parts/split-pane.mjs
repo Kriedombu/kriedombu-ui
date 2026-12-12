@@ -96,7 +96,7 @@ export default [
             "Enter 앞 너비"
           )
         },
-      "UC-94-09 role separator · 이름 · 값 · aria-controls 앞 칸 · 값 텍스트 · 버튼 그룹 이름":
+      "UC-94-09 role separator · 이름 · 값 · aria-controls 앞 패널 · 값 텍스트 · 버튼 그룹 이름":
         async (t) => {
           await t.open()
           const m = await t.$(bar("wide")).evaluate((e) => ({
@@ -113,7 +113,7 @@ export default [
           t.eq(
             [m.orient, m.now, m.controls],
             ["vertical", "50", ["start"]],
-            "값 · 칸"
+            "값 · 패널"
           )
           t.eq(
             await t.$(bar("wide")).getAttribute("aria-valuetext"),
@@ -236,7 +236,7 @@ export default [
         await t.open()
         t.near(await w(t, "#wide-doc"), A / 2, 1, "반반")
       },
-      "UC-94-13 칸마다 따로 스크롤 · 긴 글이 막대 위로 나오지 않음": async (
+      "UC-94-13 패널마다 따로 스크롤 · 긴 글이 막대 위로 나오지 않음": async (
         t
       ) => {
         await t.open()
@@ -245,24 +245,24 @@ export default [
         )
         t.ok(
           await cells.first().evaluate((e) => e.scrollHeight > e.clientHeight),
-          "문서 칸은 넘침"
+          "문서 패널은 넘침"
         )
         await cells.first().evaluate((e) => (e.scrollTop = 200))
         t.eq(
           await cells.last().evaluate((e) => e.scrollTop),
           0,
-          "다른 칸은 그대로"
+          "다른 패널은 그대로"
         )
         // 따로 스크롤하는 영역은 키로 닿는다(넘칠 때만) · 이름은 영역 이동 버튼의 글
-        t.eq(await cells.first().getAttribute("tabindex"), "0", "넘친 칸 Tab")
-        t.eq(await cells.last().getAttribute("tabindex"), null, "안 넘친 칸")
+        t.eq(await cells.first().getAttribute("tabindex"), "0", "넘친 패널 Tab")
+        t.eq(await cells.last().getAttribute("tabindex"), null, "안 넘친 패널")
         t.ok(
           /region "문서"/.test(
             await t.page
               .locator('[data-testid="narrow"] [data-pane="start"]')
               .ariaSnapshot()
           ),
-          "구역 이름"
+          "영역 이름"
         )
         const b = await t.rect(bar("wide"))
         const right = await cells
@@ -287,7 +287,7 @@ export default [
         await t.page.keyboard.press("ArrowRight")
         t.eq(await now(t, "controlled"), before, "그대로")
       },
-      "UC-94-14 막대 선 border · 올림 hover · 눌리는 자리 24 — 라이트 · 다크":
+      "UC-94-14 막대 선 border · 올림 hover · 터치 영역 24 — 라이트 · 다크":
         async (t) => {
           for (const mode of ["light", "dark"]) {
             await t.open({ mode })

@@ -67,7 +67,7 @@ try {
   const slugs = all
     .filter((s) => !only || only.includes(s))
     .filter((_, i) => i % pn === pi - 1)
-  if (!slugs.length) throw new Error("데모 쪽이 없다")
+  if (!slugs.length) throw new Error("데모 페이지가 없다")
 
   const runAxe = async (page, at, rules) => {
     axeRuns++
@@ -227,7 +227,7 @@ try {
             }))
           )
             failures.push(
-              `${slug} — 눌리는 자리 ${before.width.toFixed(0)}×${before.height.toFixed(0)} ${(await b.textContent())?.slice(0, 20)}`
+              `${slug} — 터치 영역 ${before.width.toFixed(0)}×${before.height.toFixed(0)} ${(await b.textContent())?.slice(0, 20)}`
             )
           if (!(await b.isEnabled().catch(() => false))) continue
           await b.hover({ timeout: TRY_MS }).catch(() => {})

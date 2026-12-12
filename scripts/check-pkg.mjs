@@ -71,7 +71,7 @@ try {
       .filter((l) => /실패|error|Error/.test(l))
       .slice(0, 3)
       .join(" · ")
-    console.error(`패키지 검사 실패 — 묶음을 만들지 못한다: ${why}`)
+    console.error(`패키지 검사 실패 — 패키지 파일을 만들지 못한다: ${why}`)
     rmSync(tmp, { recursive: true, force: true })
     process.exit(1)
   }
@@ -87,7 +87,7 @@ try {
     extra: ["--strip-components=1"],
   })
   if (untar.status !== 0)
-    throw new Error(`묶음을 풀지 못했다 — ${untar.stderr}`)
+    throw new Error(`패키지 파일을 풀지 못했다 — ${untar.stderr}`)
   const files = walk(at).map((f) => relPath(at, f))
 
   // ① 파일
@@ -97,8 +97,8 @@ try {
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
     if (PKG_DOCS.includes(f)) continue // 패키지 문서(영어 이름 10)만 docs/에서 포함한다
-    if (!OK.test(f)) fail.push(`묶음에 들어가면 안 되는 파일 — ${f}`)
-    if (BAD_PATH.test(f)) fail.push(`데모 앱 · 테스트 · 비밀 자리 — ${f}`)
+    if (!OK.test(f)) fail.push(`패키지 파일에 들어가면 안 되는 파일 — ${f}`)
+    if (BAD_PATH.test(f)) fail.push(`데모 앱 · 테스트 · 비밀 위치 — ${f}`)
   }
   const BAD_TEXT = [
     // 절대 경로만 — 주석의 「components/home/…」 같은 상대 경로는 아니다
@@ -108,7 +108,7 @@ try {
     ],
     [
       /BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9_-]{20}|AKIA[0-9A-Z]{16}|xox[bp]-/,
-      "비밀 꼴",
+      "비밀 패턴",
     ],
     [
       /lib\/mock|@\/(app|lib|components)\/|NEXT_PUBLIC_REVIEW|__review|\?state=/,
@@ -139,7 +139,7 @@ try {
     "LICENSE",
     ...PKG_DOCS,
   ])
-    if (!files.includes(need)) fail.push(`묶음에 없다 — ${need}`)
+    if (!files.includes(need)) fail.push(`패키지 파일에 없다 — ${need}`)
 
   // ② package.json
   const pkg = JSON.parse(readFileSync(path.join(at, "package.json"), "utf8"))
@@ -147,12 +147,12 @@ try {
   const want = packedManifest(repoPkg, path.join(REPO, "dist"))
   if (JSON.stringify(pkg) !== JSON.stringify(want))
     fail.push(
-      "묶음의 package.json이 패키지 몫(pkg-manifest)과 다르다 — .pnpmfile.mjs가 돌았나"
+      "패키지 파일의 package.json이 패키지 몫(pkg-manifest)과 다르다 — .pnpmfile.mjs가 돌았나"
     )
   // ⑪ 트리 셰이킹
   if (JSON.stringify(pkg.sideEffects) !== JSON.stringify(SIDE_EFFECTS))
     fail.push(
-      `묶음 package.json의 sideEffects가 ${JSON.stringify(SIDE_EFFECTS)}가 아니다 — 안 쓰는 컴포넌트까지 앱에 실린다`
+      `패키지 파일 package.json의 sideEffects가 ${JSON.stringify(SIDE_EFFECTS)}가 아니다 — 안 쓰는 컴포넌트까지 앱에 포함된다`
     )
   for (const f of walk(path.join(at, "dist")).filter((x) => x.endsWith(".js")))
     for (const m of readFileSync(f, "utf8").matchAll(
@@ -162,7 +162,7 @@ try {
         `dist에 맨 import — ${relPath(at, f)}: import "${m[1]}" (sideEffects가 지운다 · 이름을 받아 쓰거나 CSS는 앱이 부름)`
       )
   for (const k of ["scripts", "devDependencies"])
-    if (pkg[k]) fail.push(`묶음 package.json에 ${k}가 있다`)
+    if (pkg[k]) fail.push(`패키지 파일 package.json에 ${k}가 있다`)
   const deps = Object.keys(pkg.dependencies ?? {})
   const peers = Object.keys(pkg.peerDependencies ?? {})
   for (const d of deps.filter((d) => peers.includes(d)))
@@ -184,7 +184,7 @@ try {
     if (!used.has(d)) fail.push(`dist가 부르지 않는 의존성 — ${d}`)
   const binFile = pkg.bin?.["kriedombu-ui"]
   if (!binFile || !files.includes(binFile))
-    fail.push(`bin이 묶음에 없다 — ${binFile}`)
+    fail.push(`bin이 패키지 파일에 없다 — ${binFile}`)
 
   // 설치 위치 — 의존성 · 피어는 레포의 것을 잇는다(설치한 앱처럼 이름으로 찾게)
   for (const d of new Set([...deps, ...peers])) {
@@ -533,7 +533,7 @@ try {
   const one = copies()
   if (one.status !== 0)
     fail.push(
-      `한 벌인데 bin copies가 실패 — ${one.stderr.split("\n").slice(0, 3).join(" ")}`
+      `하나만 설치했는데 bin copies가 실패 — ${one.stderr.split("\n").slice(0, 3).join(" ")}`
     )
   // 닿지 않는 이전 버전(pnpm은 버전을 바꾼 뒤 .pnpm에 한동안 남긴다 — D6 빈 앱)은 세지 않는다
   const orphan = path.join(
@@ -549,7 +549,7 @@ try {
   const old = copies()
   if (old.status !== 0)
     fail.push(
-      `닿지 않는 옛 판을 두 벌로 센다(.pnpm 안) — ${old.stderr.split("\n").slice(0, 2).join(" ")}`
+      `닿지 않는 이전 버전을 중복 설치로 센다(.pnpm 안) — ${old.stderr.split("\n").slice(0, 2).join(" ")}`
     )
   cpSync(at, two, { recursive: true })
   cpSync(
@@ -575,7 +575,7 @@ try {
     )
   if (dev.stderr.split("패키지가 중복으로 로드되어").length - 1 !== 1)
     fail.push(
-      "두 벌일 때 개발 오류가 한 번이 아니다(사본 판정 import.meta.url)"
+      "중복 설치일 때 개발 오류가 한 번이 아니다(사본 판정 import.meta.url)"
     )
   const prod = store("production")
   if (prod.stdout.trim() !== "true 3" || /두 벌/.test(prod.stderr))
@@ -587,7 +587,7 @@ try {
     { cwd: app, env: { NODE_ENV: "development" } }
   )
   if (single.stdout.trim() !== "1" || /두 벌/.test(single.stderr))
-    fail.push("한 벌인데 사본 오류가 난다")
+    fail.push("하나만 설치했는데 사본 오류가 난다")
 
   // ⑨ 컴포지션 검사 — 패키지의 bin check · eslint · testing
   const appSrc = path.join(app, "app")
@@ -619,13 +619,13 @@ try {
   const clean = kit()
   if (clean.status !== 0)
     fail.push(
-      `묶음의 bin check가 깨끗한 앱에서 실패 — ${clean.stderr.split("\n").slice(0, 3).join(" ")}`
+      `패키지 파일의 bin check가 깨끗한 앱에서 실패 — ${clean.stderr.split("\n").slice(0, 3).join(" ")}`
     )
   writePage('<Panel title="x" className="mt-2" />')
   const dirty = kit()
   if (dirty.status !== 1 || !/나\. 컴포넌트에 전달함/.test(dirty.stderr))
     fail.push(
-      `묶음의 bin check가 컴포넌트 오버라이드를 잡지 못한다(종료 ${dirty.status})`
+      `패키지 파일의 bin check가 컴포넌트 오버라이드를 잡지 못한다(종료 ${dirty.status})`
     )
   writePage(
     '<Panel\n      title="x"\n      // kui-allow overrides: 테스트\n      className="mt-2"\n    />'
@@ -633,13 +633,13 @@ try {
   const allow = kit()
   if (allow.status !== 0 || !/억제 목록 1건/.test(allow.stdout))
     fail.push(
-      `묶음의 bin check가 억제 주석을 장부에 세지 않는다(종료 ${allow.status})`
+      `패키지 파일의 bin check가 억제 주석을 장부에 세지 않는다(종료 ${allow.status})`
     )
   setFont("0.0.1")
   const oldFont = kit()
   if (oldFont.status !== 1 || !/Pretendard 0\.0\.1/.test(oldFont.stderr))
     fail.push(
-      `묶음의 bin check가 Pretendard 판 차이를 잡지 못한다(종료 ${oldFont.status})`
+      `패키지 파일의 bin check가 Pretendard 버전 차이를 잡지 못한다(종료 ${oldFont.status})`
     )
   setFont(fontPkg.version)
   const lintEntry = node(
@@ -655,7 +655,7 @@ try {
     JSON.stringify([ruleCount, ruleCount, true, "function"])
   )
     fail.push(
-      `묶음의 kriedombu-ui/eslint · testing이 기대와 다르다 — ${lintEntry.stdout.trim() || lintEntry.stderr.split("\n").find((l) => /Error/.test(l))}`
+      `패키지 파일의 kriedombu-ui/eslint · testing이 기대와 다르다 — ${lintEntry.stdout.trim() || lintEntry.stderr.split("\n").find((l) => /Error/.test(l))}`
     )
 
   // ⑩ 에이전트 지식 — 매니페스트 · 예제 페이지 · AGENTS.md 샘플
@@ -670,7 +670,9 @@ try {
     ...manifestNames.map((n) => `components/${n}`),
   ])
     if (!sameText(`dist/manifest/${f}`, `components/manifest/${f}`))
-      fail.push(`묶음의 매니페스트가 원본과 다르거나 없다 — dist/manifest/${f}`)
+      fail.push(
+        `패키지 파일의 매니페스트가 원본과 다르거나 없다 — dist/manifest/${f}`
+      )
   const examples = JSON.parse(readFileSync("examples/examples.json", "utf8"))
   const exampleSlugs = [
     ...examples.pages,
@@ -681,10 +683,12 @@ try {
   for (const g of exampleSlugs)
     if (!sameText(`dist/examples/${g}.tsx`, `examples/${g}.tsx`))
       fail.push(
-        `묶음의 예제 페이지가 원본과 다르거나 없다 — dist/examples/${g}.tsx`
+        `패키지 파일의 예제 페이지가 원본과 다르거나 없다 — dist/examples/${g}.tsx`
       )
   if (!sameText("dist/manifest/AGENTS.md", "components/manifest/AGENTS.md"))
-    fail.push("묶음에 앱 AGENTS.md 샘플이 없다 — dist/manifest/AGENTS.md")
+    fail.push(
+      "패키지 파일에 앱 AGENTS.md 샘플이 없다 — dist/manifest/AGENTS.md"
+    )
   else {
     const md = readFileSync(path.join(at, "dist/manifest/AGENTS.md"), "utf8")
     const refs = [
@@ -701,7 +705,7 @@ try {
         : files.includes(r)
       if (!ok)
         fail.push(
-          `AGENTS.md 샘플의 경로가 묶음에 없다 — node_modules/kriedombu-ui/${r}`
+          `AGENTS.md 샘플의 경로가 패키지 파일에 없다 — node_modules/kriedombu-ui/${r}`
         )
     }
   }
@@ -713,7 +717,7 @@ try {
     process.exitCode = 1
   } else
     console.log(
-      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 데모 15 + 경우 ${CASES.length} · 두 벌 판정 · 컴포지션 검사(bin check · eslint · testing) · 에이전트 지식(매니페스트 ${manifestNames.length + 1} · 예제 페이지 ${exampleSlugs.length} · AGENTS.md)`
+      `패키지 검사 통과 — 패키지 안 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 데모 15 + 경우 ${CASES.length} · 중복 설치 판정 · 컴포지션 검사(bin check · eslint · testing) · 에이전트 지식(매니페스트 ${manifestNames.length + 1} · 예제 페이지 ${exampleSlugs.length} · AGENTS.md)`
     )
 } finally {
   rmSync(tmp, { recursive: true, force: true })

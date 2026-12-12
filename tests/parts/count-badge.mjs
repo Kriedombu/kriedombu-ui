@@ -130,7 +130,7 @@ export default [
             "제 id"
           )
         },
-      "바뀌어도 저절로 읽지 않음 · 아이콘 자리와 크기 변화 0 · 숫자 너비 고정":
+      "바뀌어도 저절로 읽지 않음 · 아이콘 위치와 크기 변화 0 · 숫자 너비 고정":
         async (t) => {
           await t.open()
           const s = '[data-testid="live"]'
@@ -141,7 +141,7 @@ export default [
               )
               .count(),
             0,
-            "읽는 자리 없음"
+            "라이브 리전 없음"
           )
           const a = [await t.rect(s), await t.rect(`${s} svg`)]
           const w = (await t.rect(b("digit"))).w
@@ -175,7 +175,7 @@ export default [
         )
         await t.page.mouse.up()
       },
-      "헤더 320 — 옆 버튼의 누르는 자리를 덮지 않음 · 배지를 눌러도 제 버튼 · 넘침 0":
+      "헤더 320 — 옆 버튼의 터치 영역을 덮지 않음 · 배지를 눌러도 제 버튼 · 넘침 0":
         async (t) => {
           for (const w of [320, 360]) {
             await t.page.setViewportSize({ width: w, height: 800 })

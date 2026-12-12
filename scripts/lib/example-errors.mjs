@@ -138,7 +138,7 @@ export async function exampleErrors(cwd) {
       const res = await page.goto(server.base + PANEL_ROUTE)
       if (res?.status() !== 200)
         fails.push(
-          `예제 패널 에러 바운더리 — 판 하나가 던진 페이지의 응답 ${res?.status()}(200이어야 — 페이지 전체가 오류가 됨)`
+          `예제 패널 에러 바운더리 — 패널 하나가 던진 페이지의 응답 ${res?.status()}(200이어야 — 페이지 전체가 오류가 됨)`
         )
       const shown = await page
         .waitForFunction(
@@ -167,14 +167,14 @@ export async function exampleErrors(cwd) {
       }))
       if (!shown)
         fails.push(
-          `예제 패널 에러 바운더리 — 던진 판 안에 ErrorState block이 없다(h1 ${JSON.stringify(v.h1)} · 오류 한 장 ${v.page})`
+          `예제 패널 에러 바운더리 — 던진 패널 안에 ErrorState block이 없다(h1 ${JSON.stringify(v.h1)} · 전체 페이지 오류 ${v.page})`
         )
       if (
         JSON.stringify(v.h1) !== JSON.stringify(["패널 에러 바운더리"]) ||
         v.ok !== 1
       )
         fails.push(
-          `예제 패널 에러 바운더리 — 페이지 헤더 · 다른 판이 그대로가 아니다(h1 ${JSON.stringify(v.h1)} · 멀쩡한 판 ${v.ok})`
+          `예제 패널 에러 바운더리 — 페이지 헤더 · 다른 패널이 그대로가 아니다(h1 ${JSON.stringify(v.h1)} · 멀쩡한 패널 ${v.ok})`
         )
       if (shown && (v.h3.length !== 1 || v.retry !== 1))
         fails.push(

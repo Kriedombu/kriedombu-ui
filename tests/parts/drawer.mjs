@@ -44,14 +44,14 @@ const suites = [
   {
     slug: "drawer",
     tests: {
-      "필터 드로어 — 역할 · 이름 · 처음 포커스 창 · 오른쪽 · 높이 전체 · radius 0 · 아래 버튼(UC-58-01)":
+      "필터 드로어 — 역할 · 이름 · 처음 포커스 다이얼로그 · 오른쪽 · 높이 전체 · radius 0 · 아래 버튼(UC-58-01)":
         async (t) => {
           await t.open({ theme: "web" })
           await open(t, "filter")
           const n = await named(t, DLG)
           t.eq([n.role, n.name], ["dialog", "필터"], "역할 · 이름")
           t.eq(await t.$(DLG).getAttribute("aria-label"), "필터", "aria-label")
-          t.eq(await focus(t), "drawer-dialog", "포커스 창")
+          t.eq(await focus(t), "drawer-dialog", "포커스 다이얼로그")
           const d = await t.rect(DLG)
           t.near(d.right, 1280, 0.5, "오른쪽")
           t.near(d.h, 900, 0.5, "높이 전체")
@@ -331,7 +331,7 @@ const suites = [
         await t.wait(40)
         t.eq(await count(t, S), 0, "바로 닫힘")
       },
-      "구역의 밀도 — panel 32 · menu 16(UC-58-12)": async (t) => {
+      "스코프의 밀도 — panel 32 · menu 16(UC-58-12)": async (t) => {
         await t.open({ density: "compact" })
         for (const [id, pad] of [
           ["scoped", "32px"],
@@ -348,7 +348,7 @@ const suites = [
           await gone(t, S)
         }
       },
-      "D9-58-01 위 드로어(placement top) — 역할 · 이름 · 위에 붙음 · 너비 100% · 높이 내용만큼 · 아래 radius --dlg-r · 여백 --gut · 처음 포커스 검색 칸":
+      "D9-58-01 위 드로어(placement top) — 역할 · 이름 · 위에 붙음 · 너비 100% · 높이 내용만큼 · 아래 radius --dlg-r · 여백 --gut · 처음 포커스 검색 필드":
         async (t) => {
           for (const w of [1280, 360]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -363,7 +363,7 @@ const suites = [
                 )
               ),
               true,
-              `${w} 처음 포커스 = 검색 칸`
+              `${w} 처음 포커스 = 검색 필드`
             )
             const d = await t.rect(DLG)
             t.near(d.y, 0, 0.5, `${w} 위에 붙음`)
@@ -401,7 +401,7 @@ const suites = [
             t.eq(await isCovered(t), true, "표지")
           }
         },
-      "D9-58-02 위 드로어 — × · 아래 바깥 · 빈 칸의 Esc로 닫히고 연 버튼으로 · 글이 있으면 Esc는 글을 먼저 지움":
+      "D9-58-02 위 드로어 — × · 아래 바깥 · 빈 필드의 Esc로 닫히고 연 버튼으로 · 글이 있으면 Esc는 글을 먼저 지움":
         async (t) => {
           await t.open()
           for (const [k, go] of [
@@ -490,7 +490,7 @@ const suites = [
           await t.page.keyboard.press("Escape")
           await gone(t, S)
         },
-      "D9-58-05 위 드로어 — 위로 끌어 닫기(아래 버튼 그룹의 빈 자리에서 · 화면 안에서만 모션)":
+      "D9-58-05 위 드로어 — 위로 끌어 닫기(아래 버튼 그룹의 빈 영역에서 · 화면 안에서만 모션)":
         async (t) => {
           // 화면 밖(y < 0)으로 끌면 파이어폭스는 모션을 보내지 않는다(측정 2026-12-02 — 헤더에서 드로어 높이만큼 위로 끌면 파이어폭스만 닫히지 않음).
           // 그래서 드로어 아래쪽 버튼 그룹의 빈 영역에서 시작해 화면 안에서 높이의 60%를 올린다
@@ -510,7 +510,7 @@ const suites = [
       "열린 채 axe — 필터": openAxe((t) => open(t, "filter")),
       "열린 채 axe — 메뉴": openAxe((t) => open(t, "menu")),
       "열린 채 axe — 긴 본문": openAxe((t) => open(t, "long-panel")),
-      "터치로 — 열고 바깥을 눌러 닫음 · 눌리는 자리 24": Object.assign(
+      "터치로 — 열고 바깥을 눌러 닫음 · 터치 영역 24": Object.assign(
         async (t) => {
           await t.open()
           await t.$("@filter").tap()

@@ -125,7 +125,7 @@ for (const rel of COPY_FILES)
       )
   })
 
-// ④ 개발자 글(가이드 · README · 컴포넌트 목록 · 컴포넌트 쪽 사용법 · 데모 절 제목 · 설명)의 완역 용어(결정 112 · docs/용어-개발자글.md)
+// ④ 개발자 글(가이드 · README · 컴포넌트 목록 · 컴포넌트 페이지 사용법 · 데모 섹션 제목 · 설명)의 완역 용어(결정 112 · docs/용어-개발자글.md)
 //    자리는 scripts/lib/dev-text.mjs가 뽑는다 — README는 코드 울타리 · 인라인 코드 밖, .ts(x)는 주석 밖 글(데모는 <Section> title · note,
 //    _registry는 title). 화면 문구 파일(components/copy · lib/screens)과 데모 안의 흉내 낸 앱 글은 보지 않는다. 「」 안 인용은 뺀다.
 //    뜻이 하나인 옛 말만 — 칸 · 줄 · 자리 · 판 · 묶음처럼 뜻이 여럿인 말은 문장마다 사람이 본다. 표는 scripts/lib/term-map.mjs DEV_ONLY(결정 200)
@@ -216,5 +216,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}묶음 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_ONLY.length}묶음 없음 · 용어 표 옛 말 0 · 짝말 ${BLOCK.length}개(${blockFiles}파일) 0 · 내부 기록 번호(${recordFiles}파일) 0`
+  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}그룹 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_ONLY.length}그룹 없음 · 용어 표 옛 말 0 · 짝말 ${BLOCK.length}개(${blockFiles}파일) 0 · 내부 기록 번호(${recordFiles}파일) 0`
 )

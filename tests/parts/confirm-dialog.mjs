@@ -44,7 +44,7 @@ export default [
           t.eq(
             await t.page.locator('[role="alertdialog"]').count(),
             1,
-            "창 하나"
+            "다이얼로그 하나"
           )
           const n = await named(t, DLG)
           t.eq(n.role, "alertdialog", "역할")
@@ -52,14 +52,14 @@ export default [
           t.ok(/출고 준비를 시작한 주문입니다/.test(n.description), "설명 본문")
           t.ok(/되돌릴 수 없습니다/.test(n.description), "설명 줄")
           const st = t.page.locator(`${DLG} [role="status"]`)
-          t.eq(await st.count(), 1, "진행 글 자리 하나")
-          t.eq(await st.textContent(), "", "빈 자리")
+          t.eq(await st.count(), 1, "진행 글 라이브 리전 하나")
+          t.eq(await st.textContent(), "", "빈 라이브 리전")
           t.ok(
             (await st.evaluate((e) => getComputedStyle(e).display)) !== "none",
             "display none 아님"
           )
           const icon = await t.rect(`${DLG} [data-slot="status-icon"]`)
-          t.eq([icon.w, icon.h], [20, 20], "머리 그림 20")
+          t.eq([icon.w, icon.h], [20, 20], "헤더 그림 20")
           t.eq(
             await t
               .$(`${DLG} [data-slot="status-icon"]`)
@@ -126,14 +126,18 @@ export default [
         t.eq(await num(t, "basic-n"), "0", "나가지 않음")
         await focusIs(t, "basic")
       },
-      "키 — 처음 포커스는 창 · Tab은 닫기 → primary 버튼만 · Enter · Space(UC-56-03 · UC-가-04)":
+      "키 — 처음 포커스는 다이얼로그 · Tab은 닫기 → primary 버튼만 · Enter · Space(UC-56-03 · UC-가-04)":
         async (t) => {
           await t.open()
           await t.$("@basic").focus()
           await t.page.keyboard.press("Enter")
           await shown(t, S)
-          t.eq(await focus(t), S, "처음 포커스 창")
-          t.eq(await t.css(DLG, "outline-style"), "none", "창 테두리 없음")
+          t.eq(await focus(t), S, "처음 포커스 다이얼로그")
+          t.eq(
+            await t.css(DLG, "outline-style"),
+            "none",
+            "다이얼로그 테두리 없음"
+          )
           const seen = []
           for (let i = 0; i < 5; i++) {
             await t.page.keyboard.press("Tab")
@@ -244,7 +248,7 @@ export default [
         await t.page.evaluate(() => history.back())
         await t.wait(300)
         t.eq(path(t), "/parts/confirm-dialog", "주소 그대로")
-        t.eq(await count(t, S), 1, "창 그대로")
+        t.eq(await count(t, S), 1, "다이얼로그 그대로")
         await gone(t, S)
         await t.wait(400)
         t.eq(path(t), "/parts/confirm-dialog", "끝난 뒤 주소")
@@ -255,7 +259,7 @@ export default [
         await t.page.evaluate(() => history.back())
         await t.page.waitForURL(`${t.base}/`)
       },
-      "바뀐 것이 없는 창은 뒤로 가기에 화면이 옮겨지고 창도 닫힘(05 50-6)":
+      "바뀐 것이 없는 다이얼로그는 뒤로 가기에 화면이 옮겨지고 다이얼로그도 닫힘(05 50-6)":
         async (t) => {
           await comeFrom(t, "confirm-dialog")
           await open(t, "basic")
@@ -311,7 +315,7 @@ export default [
         await open(t, "abort")
         const st = `${DLG} [role="status"]`
         const lh = parseFloat(await t.css(DLG, "line-height"))
-        t.near((await t.rect(st)).h, lh, 0.5, "빈 자리 한 줄")
+        t.near((await t.rect(st)).h, lh, 0.5, "빈 라이브 리전 한 줄")
         const a = await t.rect(ACT)
         await t.$(ACT).click()
         await t.tick(120)
@@ -406,11 +410,11 @@ export default [
         t.eq(await count(t, S), 1, "열린 채")
         t.eq(await t.$(CAN).isDisabled(), false, "처리 중이 풀림")
       },
-      "본문 칸의 오류로 던짐 — 알림 없이 그 칸으로": async (t) => {
+      "본문 필드의 오류로 던짐 — 알림 없이 그 필드로": async (t) => {
         await t.open()
         await open(t, "with-field")
         await t.$(ACT).click()
-        await focusIs(t, "pw", "칸으로")
+        await focusIs(t, "pw", "필드로")
         t.eq(
           await t.page.locator(`${DLG} [data-slot="alert"]`).count(),
           0,
@@ -421,16 +425,16 @@ export default [
         async (t) => {
           await t.open()
           await open(t, "typed")
-          t.eq(await focus(t), S, "처음 포커스 창")
+          t.eq(await focus(t), S, "처음 포커스 다이얼로그")
           const input = t.page.locator(`${DLG} input`)
-          t.eq(await input.count(), 1, "칸 하나")
+          t.eq(await input.count(), 1, "필드 하나")
           // 다이얼로그가 전달한 슬롯 이름이 필드 루트에 남는다 — Field가 제 이름(field)으로 오버라이드하지 않는다(D8 후속)
           t.eq(
             await t.page
               .locator(`${DLG} [data-slot="confirm-type"] input`)
               .count(),
             1,
-            "칸 자리 이름 confirm-type"
+            "필드 슬롯 이름 confirm-type"
           )
           t.ok(
             await t.page
@@ -449,7 +453,7 @@ export default [
           t.eq(
             await input.evaluate((e) => e === document.activeElement),
             true,
-            "포커스는 칸"
+            "포커스는 필드"
           )
           t.eq(await input.getAttribute("aria-invalid"), "true", "오류")
           const id = await input.getAttribute("aria-describedby")
@@ -487,7 +491,7 @@ export default [
           await gone(t, S)
           await focusIs(t, "typed")
         },
-      "이름 칸에 친 뒤 — Esc · 바깥은 막힘 · 닫기는 바로 · 다시 열면 빔(UC-56-12)":
+      "이름 필드에 친 뒤 — Esc · 바깥은 막힘 · 닫기는 바로 · 다시 열면 빔(UC-56-12)":
         async (t) => {
           await t.open()
           await open(t, "typed")
@@ -513,7 +517,7 @@ export default [
             t.eq(
               await t.$(DLG).evaluate((e) => e.scrollWidth - e.clientWidth),
               0,
-              `${w} 창 넘침`
+              `${w} 다이얼로그 넘침`
             )
             const d = await t.rect(DLG)
             t.near(d.x + d.w / 2, w / 2, 1, `${w} 가로 가운데`)
@@ -547,7 +551,7 @@ export default [
           )
           const y0 = (await t.rect(`${DLG} .kui-dialog-title`)).y
           await t.page.keyboard.press("Tab")
-          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           t.eq(await focus(t), "dialog-body", "본문에 포커스")
           t.eq(await t.css(body, "outline-width"), "2px", "보이는 포커스")
@@ -557,10 +561,10 @@ export default [
           t.eq(
             (await t.rect(`${DLG} .kui-dialog-title`)).y,
             y0,
-            "머리는 그대로"
+            "헤더는 그대로"
           )
         },
-      "primary 버튼 색 · 머리 그림 · 막힌 확인(UC-56-14)": async (t) => {
+      "primary 버튼 색 · 헤더 그림 · 막힌 확인(UC-56-14)": async (t) => {
         for (const mode of ["light", "dark"]) {
           await t.open({ theme: "web", mode })
           for (const k of ["danger", "warning", "success", "info", "null"]) {
@@ -589,7 +593,7 @@ export default [
               await t.token(DLG, "overlay"),
               "바탕"
             )
-            t.ok((await t.css(DLG, "box-shadow")) !== "none", "그림자 한 벌")
+            t.ok((await t.css(DLG, "box-shadow")) !== "none", "그림자 하나")
             await t.$(CAN).click()
             await gone(t, S)
           }
@@ -626,7 +630,7 @@ export default [
           )
         }
       },
-      "구역의 밀도 · radius · 모드를 물려받음(UC-가-08 · 05 50-1)": async (
+      "스코프의 밀도 · radius · 모드를 물려받음(UC-가-08 · 05 50-1)": async (
         t
       ) => {
         await t.open({ density: "compact", radius: "base", mode: "light" })
@@ -640,10 +644,10 @@ export default [
         t.eq(
           await t.css(DLG, "background-color"),
           await t.token(DLG, "overlay"),
-          "구역의 바탕"
+          "스코프의 바탕"
         )
         const fg = await t.css(`${DLG} .kui-dialog-title`, "color")
-        t.eq(fg, await t.token(DLG, "foreground"), "구역의 글")
+        t.eq(fg, await t.token(DLG, "foreground"), "스코프의 글")
         const [r] = fg.match(/\d+/g).map(Number)
         t.ok(r > 150, "다크의 밝은 글")
       },
@@ -670,22 +674,21 @@ export default [
         )
         t.eq(await focus(t), "confirm-cancel", "포커스")
       },
-      "바깥에서 연 창 · 열 때만 그리는 창 — 연 버튼으로(UC-가-05)": async (
-        t
-      ) => {
-        await t.open()
-        for (const id of ["outside", "mounted"]) {
-          await open(t, id)
-          await t.$(CAN).click()
-          await gone(t, S)
-          await focusIs(t, id)
-          await open(t, id)
-          await t.$(ACT).click()
-          await gone(t, S)
-          await focusIs(t, id, `${id} 확인 뒤`)
-        }
-        t.eq(await isCovered(t), false, "표지")
-      },
+      "바깥에서 연 다이얼로그 · 열 때만 그리는 다이얼로그 — 연 버튼으로(UC-가-05)":
+        async (t) => {
+          await t.open()
+          for (const id of ["outside", "mounted"]) {
+            await open(t, id)
+            await t.$(CAN).click()
+            await gone(t, S)
+            await focusIs(t, id)
+            await open(t, id)
+            await t.$(ACT).click()
+            await gone(t, S)
+            await focusIs(t, id, `${id} 확인 뒤`)
+          }
+          t.eq(await isCovered(t), false, "표지")
+        },
       "토스트가 함께 떠 있어도 포커스가 늦지 않음(UC-가-11)": async (t) => {
         await t.open()
         await open(t, "outside")
@@ -700,7 +703,7 @@ export default [
         await focusIs(t, "outside")
         t.ok(Date.now() - t0 < 1500, "늦지 않음")
       },
-      "메뉴에서 연 창 — 메뉴가 닫힌 뒤 열리고 닫으면 메뉴를 연 버튼(UC-가-07)":
+      "메뉴에서 연 다이얼로그 — 메뉴가 닫힌 뒤 열리고 닫으면 메뉴를 연 버튼(UC-가-07)":
         async (t) => {
           await t.open()
           await t.$("@menu").focus()
@@ -710,7 +713,7 @@ export default [
           await t.page.keyboard.press("Enter")
           await shown(t, S)
           t.eq(await t.page.getByRole("menu").count(), 0, "메뉴는 닫힘")
-          t.eq(await focus(t), S, "포커스는 창")
+          t.eq(await focus(t), S, "포커스는 다이얼로그")
           await t.wait(300)
           t.eq(await focus(t), S, "빼앗기지 않음")
           t.eq(await num(t, "picked"), "1", "onAction 한 번")
@@ -725,7 +728,7 @@ export default [
           await open(t, "with-가")
           await t.$(ACT).click()
           await gone(t, S)
-          await focusIs(t, "with-나", "다음 줄의 같은 버튼")
+          await focusIs(t, "with-나", "다음 행의 같은 버튼")
           await open(t, "with-다")
           await t.$(CAN).click()
           await gone(t, S)
@@ -735,7 +738,9 @@ export default [
           await gone(t, S)
           await focusIs(t, "main", "본문")
         },
-      "결과 자리로 포커스 — 창이 빼앗지 않음(66과 함께)": async (t) => {
+      "결과 영역으로 포커스 — 다이얼로그가 빼앗지 않음(66과 함께)": async (
+        t
+      ) => {
         await t.open()
         await open(t, "to-slot")
         await t.$(ACT).click()
@@ -772,7 +777,7 @@ export default [
         await t.$(ACT).click()
         await t.page.locator(`${DLG} [data-slot="alert"]`).waitFor()
       }),
-      "열린 채 axe — 이름 칸의 오류": openAxe(async (t) => {
+      "열린 채 axe — 이름 필드의 오류": openAxe(async (t) => {
         await open(t, "typed")
         await t.$(ACT).click()
       }),
@@ -806,7 +811,7 @@ export default [
         t.eq(await t.rect(ACT), a, "처리 중 너비")
         t.ok(/삭제 중/.test(await t.$(ACT).innerText()), "글")
       },
-      "강제 색상 — 창의 경계가 보임": Object.assign(async (t) => {
+      "강제 색상 — 다이얼로그의 경계가 보임": Object.assign(async (t) => {
         if (t.engine !== "chromium") return
         await t.page.emulateMedia({ forcedColors: "active" })
         await t.open()
@@ -824,7 +829,7 @@ export default [
         t.eq(await isCovered(t), false, "표지")
         await settle(t)
       },
-      "터치로 열고 닫음 · 눌리는 자리 24 이상": Object.assign(
+      "터치로 열고 닫음 · 터치 영역 24 이상": Object.assign(
         async (t) => {
           await t.open()
           await t.$("@basic").tap()

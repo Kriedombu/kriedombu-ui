@@ -52,12 +52,17 @@ export default {
         )
         t.eq(await icons(t.page, "text"), ["sun"], "해")
         t.eq((await t.rect("@text")).w, a.w, "너비")
-        t.ok(/라이트 모드로 변경/.test(await t.aria("@icon")), "아이콘 꼴 이름")
-        t.eq(await icons(t.page, "icon"), ["sun"], "아이콘 꼴 그림")
+        t.ok(
+          /라이트 모드로 변경/.test(await t.aria("@icon")),
+          "아이콘 variant 이름"
+        )
+        t.eq(await icons(t.page, "icon"), ["sun"], "아이콘 variant 그림")
         await t.$("@text").click()
         t.eq(await html(t, "data-theme"), "light", "처음")
       },
-    "세 꼴 — 크기 · 한 줄은 줄 높이 · 아이콘 꼴은 툴팁": async (t) => {
+    "세 variant — 크기 · 한 줄은 줄 높이 · 아이콘 variant는 툴팁": async (
+      t
+    ) => {
       for (const [d, h, r] of [
         ["compact", 32, 40],
         ["regular", 40, 48],
@@ -75,7 +80,7 @@ export default {
       await tip.waitFor()
       t.eq((await tip.innerText()).trim(), "다크 모드로 변경", "툴팁")
       await t.$("@row").click()
-      t.eq(await html(t, "data-theme"), "dark", "한 줄 누름")
+      t.eq(await html(t, "data-theme"), "dark", "한 줄 클릭")
     },
     "키보드 — 토글 Enter · Space": async (t) => {
       await t.open()
@@ -85,7 +90,7 @@ export default {
       await t.page.keyboard.press("Space")
       t.eq(await html(t, "data-theme"), "light", "Space")
     },
-    "메뉴 — 세 줄(아이콘 + 글) · 지금 것만 checked · 오른쪽 체크 + 굵게 · 누르면 바뀌고 닫힘":
+    "메뉴 — 세 항목(아이콘 + 글) · 지금 것만 checked · 오른쪽 체크 + 굵게 · 누르면 바뀌고 닫힘":
       async (t) => {
         await t.open()
         t.ok(
@@ -94,7 +99,7 @@ export default {
         )
         t.eq(await icons(t.page, "menu"), ["monitor"], "모니터")
         await open(t, "menu")
-        t.eq(await t.page.getByRole("menuitemradio").count(), 3, "세 줄")
+        t.eq(await t.page.getByRole("menuitemradio").count(), 3, "세 항목")
         for (const [n, on] of [
           ["시스템 설정", "true"],
           ["라이트", "false"],
@@ -252,7 +257,7 @@ export default {
       )
       t.eq(await icons(t.page, "menu-controlled"), ["monitor"], "메뉴 그림")
     },
-    "보일 줄을 정함 · 변형": async (t) => {
+    "보일 항목을 정함 · 변형": async (t) => {
       await t.open()
       t.eq(
         await t.css("@menu-outline", "border-top-color"),
@@ -260,9 +265,9 @@ export default {
         "테두리"
       )
       await open(t, "menu-two")
-      t.eq(await t.page.getByRole("menuitemradio").count(), 2, "두 줄")
+      t.eq(await t.page.getByRole("menuitemradio").count(), 2, "두 항목")
     },
-    "판 너비 208 이상 320 · 90vw 이하 · 넘침 0(1280 · 360 · 320) · 넉넉 구역은 넉넉":
+    "패널 너비 208 이상 320 · 90vw 이하 · 넘침 0(1280 · 360 · 320) · 넉넉 스코프는 넉넉":
       async (t) => {
         for (const w of [1280, 360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -271,7 +276,7 @@ export default {
           await t.wait(300)
           const r = await t.rect(".kui-menu-popover")
           t.ok(r.w >= 208 && r.w <= Math.min(320, w * 0.9), `${w} 너비 ${r.w}`)
-          t.ok(r.x >= 0 && r.right <= w, `${w} 자리`)
+          t.ok(r.x >= 0 && r.right <= w, `${w} 위치`)
           t.eq(await t.overflow(), 0, `${w} 넘침`)
           await t.page.keyboard.press("Escape")
           await closed(t)
@@ -285,7 +290,7 @@ export default {
           "roomy",
           "밀도"
         )
-        t.ok((await t.rect('[role="menuitemradio"]')).h >= 48, "줄 높이")
+        t.ok((await t.rect('[role="menuitemradio"]')).h >= 48, "항목 높이")
       },
     "동작 줄이기 · 강제 색상 — 체크가 보임": Object.assign(
       async (t) => {

@@ -36,7 +36,7 @@ export default {
         t.eq(offset, "4px", `${d} 띄움`)
       }
     },
-    "판 · 표 · 알림 · 칸 오류 안에서 모양이 같음": async (t) => {
+    "패널 · 표 · 얼럿 · 필드 오류 안에서 모양이 같음": async (t) => {
       for (const mode of ["light", "dark"]) {
         await t.open({ mode })
         const a = await look(t, "@inner")
@@ -89,7 +89,7 @@ export default {
         t.eq(
           await t.page.locator('[role="tooltip"]').count(),
           0,
-          "안 잘린 칸은 툴팁 없음"
+          "안 잘린 셀은 툴팁 없음"
         )
         // 표 행 높이를 늘리지 않고 터치 영역은 24
         t.ok((await t.rect("@cell-0")).h >= 23.5, "cell 24")
@@ -166,7 +166,7 @@ export default {
       await t.open()
       await t.$("@in-table-0").focus()
       await tab(t)
-      t.eq(await t.focused(), "cell-0", "표 칸 다음")
+      t.eq(await t.focused(), "cell-0", "표 셀 다음")
       t.eq(await t.css("@cell-0", "outline-width"), "2px", "cell 고리")
       t.eq(await t.css("@cell-0", "outline-offset"), "-1px", "cell 띄움")
       // 데모의 main(tabIndex -1)에서 시작 — 첫 Tab이 첫 링크

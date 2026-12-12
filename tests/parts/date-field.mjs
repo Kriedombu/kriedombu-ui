@@ -87,25 +87,25 @@ const G9_TEXTS = [
 export default {
   slug: "date-field",
   tests: {
-    "UC-17-01 2026 · 11 · 25를 이어 침 — 다음 구획으로 · 2026.11.25 · 값과 폼은 ISO":
+    "UC-17-01 2026 · 11 · 25를 이어 침 — 다음 세그먼트로 · 2026.11.25 · 값과 폼은 ISO":
       async (t) => {
         await t.open()
-        t.eq(await shown(t, "a"), "연도.월.일", "빈 구획의 자리글")
+        t.eq(await shown(t, "a"), "연도.월.일", "빈 세그먼트의 자리 표시자")
         await type(t, "a", "20261125")
-        t.eq(await shown(t, "a"), "2026.11.25", "보이는 꼴")
+        t.eq(await shown(t, "a"), "2026.11.25", "보이는 형식")
         const log = (await t.$("@log").textContent()).split("|")
         t.eq(log.at(-1), "2026-11-25", "값")
         await t.$("@submit").click()
         t.eq(await t.$("@sent").textContent(), "2026-11-25", "폼")
       },
-    "UC-17-02 0을 채움 · 빈 값과 못 읽는 글은 빈 칸": async (t) => {
+    "UC-17-02 0을 채움 · 빈 값과 못 읽는 글은 빈 필드": async (t) => {
       await t.open()
       t.eq(await shown(t, "zero"), "2027.01.04", "0을 채움")
       t.eq(await shown(t, "bad"), "연도.월.일", "못 읽는 글")
       t.eq(await shown(t, "a"), "연도.월.일", "빈 값")
       t.eq(await t.$("@log").textContent(), "", "처음에 알리지 않음")
     },
-    "UC-17-03 왼 · 오른은 구획 하나 · 위 · 아래 · Backspace · 셋을 지우면 빈 값 · Enter 제출 0":
+    "UC-17-03 왼 · 오른은 세그먼트 하나 · 위 · 아래 · Backspace · 셋을 지우면 빈 값 · Enter 제출 0":
       async (t) => {
         await t.open()
         await segs(t, "b").first().focus()
@@ -132,7 +132,7 @@ export default {
         t.eq(await shown(t, "b"), "연도.월.일", "모두 지움")
         t.eq(await t.$("@b-out").textContent(), "", "빈 값")
       },
-    '05 20-17 구획 하나를 지우면 값은 "" · 글은 남음 · 낼 때 오류와 포커스 · 채우면 풀림':
+    '05 20-17 세그먼트 하나를 지우면 값은 "" · 글은 남음 · 낼 때 오류와 포커스 · 채우면 풀림':
       async (t) => {
         await t.open()
         await type(t, "a", "20261125")
@@ -157,7 +157,7 @@ export default {
           (await t.page.evaluate(() =>
             document.activeElement?.closest('[data-testid="a"]')
           )) !== null && (await focusInfo(t)).type === "year",
-          "첫 구획에 포커스"
+          "첫 세그먼트에 포커스"
         )
         await segs(t, "a").nth(2).focus()
         await t.type("25")
@@ -189,7 +189,7 @@ export default {
         "값"
       )
     },
-    "UC-17-04 중복 id 0 · group 하나 · aria-labelledby 하나 · 구획의 역할과 한국어 이름":
+    "UC-17-04 중복 id 0 · group 하나 · aria-labelledby 하나 · 세그먼트의 역할과 한국어 이름":
       async (t) => {
         await t.open()
         t.eq(await dupes(t), [], "중복 id")
@@ -203,7 +203,7 @@ export default {
         t.eq(
           await t.page.locator('[data-testid="cal"] [role="group"]').count(),
           1,
-          "달력 있는 꼴의 group"
+          "달력 있는 variant의 group"
         )
         t.eq(
           await segs(t, "a").evaluateAll((x) =>
@@ -221,7 +221,7 @@ export default {
             .getByRole("group", { name: "납품 희망일", exact: true })
             .first()
             .count(),
-          "묶음 이름"
+          "그룹 이름"
         )
         t.ok(
           await t.page.getByRole("group", { name: "라벨 없는 날짜" }).count(),
@@ -237,7 +237,7 @@ export default {
           "별표는 읽지 않음"
         )
       },
-    "UC-17-05 달력 — 버튼 24 · 고르면 칸과 값 · 고른 날은 sel + 테두리 + 600":
+    "UC-17-05 달력 — 버튼 24 · 고르면 필드와 값 · 고른 날은 sel + 테두리 + 600":
       async (t) => {
         await t.open({ theme: "web" })
         const b = await trigger(t, "ranged").boundingBox()
@@ -253,7 +253,7 @@ export default {
         await cell(t, "25").click()
         await t.wait(300)
         t.eq(await t.$("@ranged-out").textContent(), "2027-01-25", "값")
-        t.eq(await shown(t, "ranged"), "2027.01.25", "칸")
+        t.eq(await shown(t, "ranged"), "2027.01.25", "필드")
         await open(t, "ranged")
         const c = cell(t, "25")
         t.eq(
@@ -424,14 +424,14 @@ export default {
         "Tab 건너뜀"
       )
     },
-    "UC-17-09 필수를 비우고 냄 — 첫 구획 포커스 · 설명 · live 아님": async (
+    "UC-17-09 필수를 비우고 냄 — 첫 세그먼트 포커스 · 설명 · live 아님": async (
       t
     ) => {
       await t.open()
       await spyLive(t, "need")
       await t.$("@need-go").click()
       await t.wait(400)
-      t.eq((await focusInfo(t)).type, "year", "첫 구획")
+      t.eq((await focusInfo(t)).type, "year", "첫 세그먼트")
       t.eq(await err(t, "need"), ["날짜를 선택해 주십시오"], "글")
       const d = await segs(t, "need")
         .first()
@@ -449,7 +449,7 @@ export default {
       )
       t.eq(await liveLog(t), [], "live 없음")
     },
-    "UC-17-10 구획 24 × 24 · 칸 높이 · 여백 하나 · 360 · 320에서 칸과 판이 넘치지 않음":
+    "UC-17-10 세그먼트 24 × 24 · 필드 높이 · 여백 하나 · 360 · 320에서 필드와 패널이 넘치지 않음":
       async (t) => {
         for (const [d, h, px] of [
           ["compact", 32, "8px"],
@@ -469,11 +469,11 @@ export default {
               return [b.width, b.height]
             })
           ))
-            t.ok(r[0] >= 24 && r[1] >= 24, `${d} 구획 ${r}`)
+            t.ok(r[0] >= 24 && r[1] >= 24, `${d} 세그먼트 ${r}`)
           const l = await lefts(t, "a")
           t.near(l.note, l.text, 0.01, `${d} 아래 글의 왼쪽`)
           const first = (await segs(t, "a").first().boundingBox()).x
-          t.near(first, l.text, 0.01, `${d} 구획 글의 왼쪽`)
+          t.near(first, l.text, 0.01, `${d} 세그먼트 글의 왼쪽`)
         }
         for (const w of [360, 320])
           for (const density of DENSITIES) {
@@ -482,19 +482,19 @@ export default {
             t.eq(await t.overflow(), 0, `${w} ${density} 넘침`)
             await open(t, "cal")
             const p = await t.box(panel(t))
-            t.ok(p.x >= 0 && p.x + p.width <= w, `${w} ${density} 판`)
-            t.eq(await t.overflow(), 0, `${w} ${density} 판 넘침`)
+            t.ok(p.x >= 0 && p.x + p.width <= w, `${w} ${density} 패널`)
+            t.eq(await t.overflow(), 0, `${w} ${density} 패널 넘침`)
             t.ok(
               await panel(t).evaluate(
                 (x) => x.scrollWidth <= x.clientWidth + 1
               ),
-              `${w} ${density} 판 안 가로 스크롤`
+              `${w} ${density} 패널 안 가로 스크롤`
             )
             const c = await cell(t, "15").boundingBox()
             t.ok(c.width >= 24 && c.height >= 24, `${w} ${density} 날짜 24`)
           }
       },
-    "05 20-15 점 뒤가 벌어지지 않음 · 구획끼리 겹치지 않음": async (t) => {
+    "05 20-15 점 뒤가 벌어지지 않음 · 세그먼트끼리 겹치지 않음": async (t) => {
       for (const density of DENSITIES) {
         await t.open({ density })
         const r = await segs(t, "b").evaluateAll((x) =>
@@ -520,7 +520,7 @@ export default {
           )
         t.eq(dots.length, 2, "점 둘(끝 점 없음)")
         for (const i of [1, 2]) {
-          t.ok(r[i].l >= r[i - 1].r - 0.01, `${density} 구획 ${i} 겹침`)
+          t.ok(r[i].l >= r[i - 1].r - 0.01, `${density} 세그먼트 ${i} 겹침`)
           t.ok(
             r[i].text - dots[i - 1] <= 4,
             `${density} 점 ${i} 뒤 ${r[i].text - dots[i - 1]}`
@@ -546,7 +546,7 @@ export default {
           }
         }
     },
-    "UC-17-11 넉넉 구역 · 다크에서 연 달력이 그 밀도와 다크 · 판 radius":
+    "UC-17-11 넉넉 스코프 · 다크에서 연 달력이 그 밀도와 다크 · 패널 radius":
       async (t) => {
         await t.open({ mode: "dark", theme: "web" })
         await open(t, "roomy")
@@ -584,7 +584,7 @@ export default {
           "그림자"
         )
       },
-    "UC-17-12 펼침 버튼을 빠르게 두 번 · 바깥 누름 — 판은 하나, 값 그대로":
+    "UC-17-12 펼침 버튼을 빠르게 두 번 · 바깥 클릭 — 패널은 하나, 값 그대로":
       async (t) => {
         await t.open()
         await open(t, "cal")
@@ -603,7 +603,9 @@ export default {
         t.eq(await panel(t).count(), 0, "바깥")
         t.eq(await shown(t, "cal"), "2026.11.11", "값")
       },
-    "UC-17-12 · 결정 188 펼침 버튼 더블클릭 — 판은 열린 채 하나": async (t) => {
+    "UC-17-12 · 결정 188 펼침 버튼 더블클릭 — 패널은 열린 채 하나": async (
+      t
+    ) => {
       // 쥔 시계 — 두 클릭 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 두 번째 클릭은 패널 바깥 막에 떨어져 삼켜진다
       await t.openHeld()
       await hydratedPage(t.page)
@@ -673,7 +675,7 @@ export default {
         },
         { context: { timezoneId: "America/New_York" } }
       ),
-    "강제 색상 — 고른 날은 테두리로 갈림 · 지금 구획이 보임": Object.assign(
+    "강제 색상 — 고른 날은 테두리로 갈림 · 지금 세그먼트가 보임": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()
@@ -695,7 +697,7 @@ export default {
             .first()
             .evaluate((x) => getComputedStyle(x).outlineStyle),
           "solid",
-          "지금 구획"
+          "지금 세그먼트"
         )
       },
       { context: { forcedColors: "active" } }
@@ -714,30 +716,29 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "05 20-5 하이드레이션 전에는 구획이 편집되지 않음 · 모양은 그대로": async (
-      t
-    ) => {
-      await beforeHydration(t, "date-field", async () => {
-        t.eq(
-          await segs(t, "early").evaluateAll((x) =>
-            x.map((y) => y.getAttribute("contenteditable"))
-          ),
-          ["false", "false", "false"],
-          "편집 안 됨"
-        )
-        await segs(t, "early").first().focus()
-        await t.type("1999")
-        t.eq(await shown(t, "early"), "연도.월.일", "키가 안 듦")
-        t.eq(
-          await t.css('[data-testid="early"] .kui-box', "background-color"),
-          await t.css('[data-testid="s-plain"] .kui-box', "background-color"),
-          "모양"
-        )
-      })
-      await type(t, "early", "20261125")
-      t.eq(await shown(t, "early"), "2026.11.25", "붙은 뒤에는 됨")
-    },
-    "누락 기능 G9 날짜 글 — 꼴 셋 · 요일 괄호 앞 붙임 · 다른 해만 연도 · 시각이 든 값(서울) · 12시간 · 서버 HTML = 붙은 뒤(브라우저에 CLDR 49 「/」를 심음)":
+    "05 20-5 하이드레이션 전에는 세그먼트가 편집되지 않음 · 모양은 그대로":
+      async (t) => {
+        await beforeHydration(t, "date-field", async () => {
+          t.eq(
+            await segs(t, "early").evaluateAll((x) =>
+              x.map((y) => y.getAttribute("contenteditable"))
+            ),
+            ["false", "false", "false"],
+            "편집 안 됨"
+          )
+          await segs(t, "early").first().focus()
+          await t.type("1999")
+          t.eq(await shown(t, "early"), "연도.월.일", "키가 안 듦")
+          t.eq(
+            await t.css('[data-testid="early"] .kui-box', "background-color"),
+            await t.css('[data-testid="s-plain"] .kui-box', "background-color"),
+            "모양"
+          )
+        })
+        await type(t, "early", "20261125")
+        t.eq(await shown(t, "early"), "2026.11.25", "붙은 뒤에는 됨")
+      },
+    "누락 기능 G9 날짜 글 — 형식 셋 · 요일 괄호 앞 붙임 · 다른 해만 연도 · 시각이 든 값(서울) · 12시간 · 서버 HTML = 하이드레이션 후(브라우저에 CLDR 49 「/」를 심음)":
       async (t) => {
         const texts = () =>
           t.page
@@ -749,7 +750,7 @@ export default {
           early = await texts()
         })
         const after = await texts()
-        t.eq(after, G9_TEXTS, "판정 꼴")
+        t.eq(after, G9_TEXTS, "판정 형식")
         t.eq(early, after, "서버 HTML과 붙은 뒤가 같음")
       },
     "누락 기능 G9 날짜 글 — 360에서 넘침 0": async (t) => {
@@ -768,8 +769,8 @@ export default {
       async (t) => {
         await otherIcuLiterals(t)
         await t.open()
-        t.eq(await shown(t, "zero"), "2027.01.04", "값 있는 칸")
-        t.eq(await shown(t, "a"), "연도.월.일", "빈 구획의 자리글")
+        t.eq(await shown(t, "zero"), "2027.01.04", "값 있는 필드")
+        t.eq(await shown(t, "a"), "연도.월.일", "빈 세그먼트의 자리 표시자")
         await type(t, "a", "20261125")
         t.eq(await shown(t, "a"), "2026.11.25", "친 뒤")
       },

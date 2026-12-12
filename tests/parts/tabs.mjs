@@ -158,10 +158,10 @@ export default {
         t.eq(
           await t.page.locator('[data-testid="box"] button').count(),
           0,
-          "탭 줄에 버튼 없음"
+          "탭 목록에 버튼 없음"
         )
       },
-    "첫 렌더에서 둘째 탭 — 표시가 둘째 칸에 바로(옮겨 오지 않음)": async (
+    "첫 렌더에서 둘째 탭 — 표시가 둘째 탭에 바로(옮겨 오지 않음)": async (
       t
     ) => {
       // 하이드레이션 전 HTML에서도 고른 탭이 칠해져 있다
@@ -195,7 +195,7 @@ export default {
           `[data-testid="${id}"] [data-slot="tabs-indicator"]`
         )
         const tab = await tabs(t, id).nth(1).boundingBox()
-        t.near(ind.x, tab.x, 0.5, `${id} 표시 자리`)
+        t.near(ind.x, tab.x, 0.5, `${id} 표시 위치`)
         t.near(ind.w, tab.width, 0.5, `${id} 표시 너비`)
         const off = (await t.page.evaluate(() => window.__moves))
           .filter(([k]) => k === id)
@@ -255,7 +255,7 @@ export default {
             }
           }),
           { inert: true, focused: false, controls: true },
-          "빈 칸 — 포커스 없음 · aria-controls가 가리킬 곳은 있음"
+          "빈 패널 — 포커스 없음 · aria-controls가 가리킬 곳은 있음"
         )
         t.eq(await t.$("@empty-box").innerHTML(), "", "빈 탭")
       },
@@ -266,7 +266,7 @@ export default {
       // 탭 목록은 스크롤 컨테이너(.kui-scroll — 스크롤에 매인 바램 모션이 늘 걸려 t.still(":focus")은 끝나지 않음)이라 그 컨테이너의 스크롤 값으로 본다
       const scroller = '[data-testid="many"] .kui-scroll'
       await tabs(t, "many").nth(0).focus()
-      // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+      // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
       await t.settledScroll(scroller, { frames: 3 })
       await t.page.keyboard.press("End")
       // 끝 탭으로 옮긴 포커스가 건 가로 스크롤이 멈출 때까지(예전에는 0.4초 쉼)

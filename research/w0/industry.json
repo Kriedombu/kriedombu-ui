@@ -1558,7 +1558,7 @@
    ]
   },
   {
-   "ko": "비율 템플릿",
+   "ko": "이미지 영역 비율",
    "group": "사진",
    "radix": "AspectRatio",
    "carbon": "AspectRatio",
@@ -1602,7 +1602,7 @@
    ]
   },
   {
-   "ko": "본문 너비 템플릿(Container · Section)",
+   "ko": "본문 너비 컨테이너(Container · Section)",
    "group": "배치",
    "radix": "Container · Section",
    "carbon": "Grid · Content",

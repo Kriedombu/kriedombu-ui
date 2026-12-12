@@ -48,7 +48,7 @@ export default [
   {
     slug: "editable-section",
     tests: {
-      "UC-53-01 「수정」 → [취소 · 저장]이 같은 자리 · 머리 높이 · 자리 변화 0 · 높이(세 밀도)":
+      "UC-53-01 「수정」 → [취소 · 저장]이 같은 위치 · 헤더 높이 · 위치 변화 0 · 높이(세 밀도)":
         async (t) => {
           for (const [d, i] of DENS) {
             await t.open({ density: d })
@@ -58,8 +58,8 @@ export default [
             t.eq((await e.boundingBox()).height, [28, 32, 40][i], `${d} 수정`)
             await e.click()
             await editing(t, "ship")
-            t.eq(await at(t, ".kui-edit-head"), head, `${d} 머리`)
-            t.eq(await at(t, ".kui-edit-actions"), act, `${d} 동작 자리`)
+            t.eq(await at(t, ".kui-edit-head"), head, `${d} 헤더`)
+            t.eq(await at(t, ".kui-edit-actions"), act, `${d} 동작 영역`)
             for (const n of ["취소", "저장"])
               t.eq(
                 (await btn(t, "ship", n).boundingBox()).height,
@@ -68,7 +68,7 @@ export default [
               )
           }
         },
-      "UC-53-02 「수정」 Enter → 첫 칸(숨은 칸 건너뜀) · 칸에서 Enter로 저장":
+      "UC-53-02 「수정」 Enter → 첫 필드(숨은 필드 건너뜀) · 필드에서 Enter로 저장":
         async (t) => {
           await t.open()
           await edit(t, "ship", "배송지").focus()
@@ -84,7 +84,7 @@ export default [
           t.eq(await t.$("@sent").textContent(), "1", "저장 한 번")
           t.ok(/김민지님/.test(await sec(t, "ship").innerText()), "새 값")
         },
-      "UC-53-03 수정 중 Tab 차례 — 칸 → 취소 → 저장 · 안 보이는 「수정」에 서지 않음 · Esc로 닫지 않음":
+      "UC-53-03 수정 중 Tab 차례 — 필드 → 취소 → 저장 · 안 보이는 「수정」에 서지 않음 · Esc로 닫지 않음":
         async (t) => {
           await t.open()
           await edit(t, "ship", "배송지").click()
@@ -98,7 +98,7 @@ export default [
               () =>
                 document.activeElement.closest('[data-testid="addr"]') !== null
             ),
-            "둘째 칸"
+            "둘째 필드"
           )
           await tab(t)
           t.eq(await active(t), "ship:취소", "취소")
@@ -119,10 +119,10 @@ export default [
             "Esc로 닫지 않음"
           )
         },
-      "UC-53-04 이름 — 「배송지 수정」 버튼 · form 「배송지 수정」 · 구역 「배송지」":
+      "UC-53-04 이름 — 「배송지 수정」 버튼 · form 「배송지 수정」 · 영역 「배송지」":
         async (t) => {
           await t.open()
-          t.ok(/region "배송지"/.test(await t.aria("@ship")), "구역")
+          t.ok(/region "배송지"/.test(await t.aria("@ship")), "영역")
           t.ok(/button "배송지 수정"/.test(await t.aria("@ship")), "버튼")
           await edit(t, "ship", "배송지").click()
           await editing(t, "ship")
@@ -173,10 +173,10 @@ export default [
               .locator('.kui-edit-notice [data-slot="alert"]')
               .count(),
             0,
-            "구역 안 알림 없음"
+            "섹션 안 알림 없음"
           )
         },
-      "UC-53-07 거절 — 구역 안 role=alert 한 번 · 입력 그대로 · 저장 글 그대로":
+      "UC-53-07 거절 — 섹션 안 role=alert 한 번 · 입력 그대로 · 저장 글 그대로":
         async (t) => {
           await t.open()
           await kind(t, "거절")
@@ -197,10 +197,10 @@ export default [
           t.eq(
             await a.evaluate((e) => e.closest("[aria-live]")),
             null,
-            "두 번 읽지 않음(알림 자리 밖)"
+            "두 번 읽지 않음(알림 영역 밖)"
           )
         },
-      "UC-53-08 칸 오류 — 첫 오류 칸 포커스 · 오류 글이 설명으로": async (
+      "UC-53-08 필드 오류 — 첫 오류 필드 포커스 · 오류 글이 설명으로": async (
         t
       ) => {
         await t.open()
@@ -266,7 +266,7 @@ export default [
           const k3 = (await t.$("@keys").textContent()).split(",")
           t.ok(k3[2] !== k3[1], "내용이 바뀌면 새 키")
         },
-      "05 40-12 성공 + 경고 — 보기로 돌아가고 구역 안 주의 알림": async (t) => {
+      "05 40-12 성공 + 경고 — 보기로 돌아가고 섹션 안 주의 알림": async (t) => {
         await t.open()
         await kind(t, "성공 + 경고")
         await edit(t, "ship", "배송지").click()
@@ -280,7 +280,7 @@ export default [
         await edit(t, "ship", "배송지").click()
         t.eq(await n.count(), 0, "다시 열면 제거")
       },
-      "UC-53-10 한 구역을 열면 나머지 「수정」 비활성(0.5) · 취소하면 다시":
+      "UC-53-10 한 섹션을 열면 나머지 「수정」 비활성(0.5) · 취소하면 다시":
         async (t) => {
           await t.open()
           await edit(t, "ship", "배송지").click()
@@ -341,7 +341,7 @@ export default [
             "되돌림"
           )
         },
-      "UC-53-13 · 05 40-14 비밀번호 — 가린 글 한 줄(muted) · 칸 둘 · 서버 칸 오류면 열린 채 첫 오류 칸 · 다른 구역 잠김":
+      "UC-53-13 · 05 40-14 비밀번호 — 가린 글 한 줄(muted) · 필드 둘 · 서버 필드 오류면 열린 채 첫 오류 필드 · 다른 섹션 잠김":
         async (t) => {
           await t.open()
           const h = t.$("@hidden-value").locator("span")
@@ -364,17 +364,17 @@ export default [
           t.eq(
             await edit(t, "other", "이메일").isDisabled(),
             true,
-            "다른 구역 잠김"
+            "다른 섹션 잠김"
           )
           await edit(t, "password", "비밀번호").click()
           await editing(t, "password")
           t.eq(
             await sec(t, "password").locator('input[type="password"]').count(),
             2,
-            "칸 둘"
+            "필드 둘"
           )
         },
-      "UC-53-14 375 · 1280 × 세 밀도 — 긴 제목 · 긴 값 · 머리와 버튼이 겹치지 않음 · 넘침 0":
+      "UC-53-14 375 · 1280 × 세 밀도 — 긴 제목 · 긴 값 · 헤더와 버튼이 겹치지 않음 · 넘침 0":
         async (t) => {
           for (const vw of [375, 1280])
             for (const [d] of DENS) {

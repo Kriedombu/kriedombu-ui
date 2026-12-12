@@ -12765,9 +12765,9 @@
       },
       "갈래": "시간",
       "요청": "해당 없음",
-      "기대": "해당 없음 — 기다림은 그림 템플릿(20 · 60프레임)으로 셈 — 브라우저 시계(page.clock)의 requestAnimationFrame을 멈추면 창이 닫히지 않아 잴 수 없음. 프레임 수는 check:parts refocus가 잼",
+      "기대": "해당 없음 — 기다림은 프레임(20 · 60프레임)으로 셈 — 브라우저 시계(page.clock)의 requestAnimationFrame을 멈추면 창이 닫히지 않아 잴 수 없음. 프레임 수는 check:parts refocus가 잼",
       "근거": "명세/70-화면-템플릿-동작.md:66",
-      "해당없음": "기다림은 그림 템플릿(20 · 60프레임)으로 셈 — 브라우저 시계(page.clock)의 requestAnimationFrame을 멈추면 창이 닫히지 않아 잴 수 없음. 프레임 수는 check:parts refocus가 잼"
+      "해당없음": "기다림은 프레임(20 · 60프레임)으로 셈 — 브라우저 시계(page.clock)의 requestAnimationFrame을 멈추면 창이 닫히지 않아 잴 수 없음. 프레임 수는 check:parts refocus가 잼"
     },
     {
       "id": "refocus/기1",

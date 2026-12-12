@@ -61,7 +61,7 @@ export default [
   {
     slug: "filter",
     tests: {
-      "UC-36-01 고르면 바로 닫힘 · 값 칸 · 너비는 글 길이(늘어남) · 값이 없으면 칸도 「전체」도 없음 · 점선 control-line":
+      "UC-36-01 고르면 바로 닫힘 · 값 영역 · 너비는 글 길이(늘어남) · 값이 없으면 영역도 「전체」도 없음 · 점선 control-line":
         async (t) => {
           await t.open({ theme: "web" })
           const b = pick("p-none")
@@ -79,12 +79,12 @@ export default [
           await option(t, "배송 중").click()
           await closed(t)
           t.eq(await log(t, "p-none"), "배송 중", "onChange 1")
-          t.eq(await t.$(value("p-none")).textContent(), "배송 중", "값 칸")
+          t.eq(await t.$(value("p-none")).textContent(), "배송 중", "값 영역")
           t.ok((await t.rect(b)).w > w + 20, "너비가 늘어남")
           t.eq(
             await t.css(value("p-none"), "background-color"),
             await t.token(b, "surface-secondary"),
-            "값 칸 바탕"
+            "값 영역 바탕"
           )
           t.eq(await t.css(value("p-none"), "font-size"), "12px", "값 --x")
           t.eq(await t.css(value("p-none"), "font-weight"), "400", "보통 굵기")
@@ -111,7 +111,7 @@ export default [
           await off.click()
           await closed(t)
           t.eq(await log(t, "p-set"), "null", "해제")
-          t.eq(await t.page.locator(value("p-set")).count(), 0, "값 칸 없음")
+          t.eq(await t.page.locator(value("p-set")).count(), 0, "값 영역 없음")
           t.eq((await t.$(pick("p-set")).innerText()).trim(), "상태", "이름만")
           await openPick(t, "p-clear")
           t.eq(
@@ -161,19 +161,19 @@ export default [
             await t.page.evaluate(() =>
               document.activeElement?.matches(".kui-filter-pick-off")
             ),
-            "Tab → 해제 줄"
+            "Tab → 해제 항목"
           )
           t.eq(
             await t.css(`${PANEL} .kui-filter-pick-off`, "outline-width"),
             "2px",
-            "해제 줄 고리"
+            "해제 항목 고리"
           )
           await t.page.keyboard.press("Enter")
           await closed(t)
-          t.eq(await log(t, "p-set"), "취소,null", "해제 줄 Enter")
+          t.eq(await log(t, "p-set"), "취소,null", "해제 항목 Enter")
           await focusIs(t, "p-set", "해제 뒤 버튼")
         },
-      "UC-36-04 툴바 search + 이름 · 판 dialog 「상태 필터」 · 목록 이름 · 버튼 이름에 값":
+      "UC-36-04 툴바 search + 이름 · 패널 dialog 「상태 필터」 · 목록 이름 · 버튼 이름에 값":
         async (t) => {
           await t.open()
           t.ok(
@@ -184,7 +184,7 @@ export default [
           t.eq(
             await t.page.locator(PANEL).getAttribute("aria-label"),
             "상태 필터",
-            "판 이름"
+            "패널 이름"
           )
           t.eq(
             await t.page
@@ -219,11 +219,11 @@ export default [
           await t.wait(100)
           // 버튼에 포커스를 줄 때 브라우저가 헤더 밑의 버튼을 보이게 당긴다 — 그 뒤부터 측정한다
           await t.$(pick("bar-st")).focus()
-          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           await t.wait(100)
           const sy = await t.page.evaluate(() => scrollY)
-          t.ok(sy > 0, "내려온 자리")
+          t.ok(sy > 0, "내려온 위치")
           const y = (await t.rect("@bar-list")).y
           const hist = await t.page.evaluate(() => history.length)
           // 패널이 나타나는 동안 곧바로 누른다 — 커지는 모션이 있으면 react-aria가 항목을 맞추려고 페이지를 내린다
@@ -255,7 +255,7 @@ export default [
           )
           t.eq((await t.rect("@bar-list")).y, y, "해제 뒤 위치")
         },
-      "UC-36-06 왼쪽 패널 — 링크로 이동 · 지금 것 본문색 600(강조색 아님) · 체크 줄 켜고 끄기 · replace · 같은 문서":
+      "UC-36-06 왼쪽 패널 — 링크로 이동 · 지금 것 본문색 600(강조색 아님) · 체크 항목 켜고 끄기 · replace · 같은 문서":
         async (t) => {
           await t.open({ theme: "web" })
           const P = '[data-testid="panel"]'
@@ -291,7 +291,7 @@ export default [
           t.eq(
             await all.evaluate((e) => getComputedStyle(e).fontWeight),
             "400",
-            "다른 줄 400"
+            "다른 항목 400"
           )
           // 체크 항목(여럿 · 주소)
           const eco = t.page.locator(P).getByRole("link", { name: "친환경" })
@@ -330,7 +330,7 @@ export default [
           t.eq(url(t).searchParams.get("cat"), "box", "앞 조건 남음")
           t.eq(await t.page.evaluate(() => history.length), hist, "replace")
           t.eq(await t.page.evaluate(() => window.__same), 1, "같은 문서")
-          t.ok(/heading "분류" \[level=3\]/.test(await t.aria(P)), "묶음 제목")
+          t.ok(/heading "분류" \[level=3\]/.test(await t.aria(P)), "그룹 제목")
           t.eq(
             await t.page.locator(P).getByText("빈 그룹").count(),
             0,
@@ -385,7 +385,7 @@ export default [
         t.ok(!/cat=/.test(t.page.url()), "원래 탭")
         await p.close()
       },
-      "05 10-25 체크 묶음에 onChange — 체크박스 28 · 여럿 고르기": async (
+      "05 10-25 체크 그룹에 onChange — 체크박스 28 · 여럿 고르기": async (
         t
       ) => {
         await t.open()
@@ -393,7 +393,7 @@ export default [
         await hydrated(t, `${g} input`)
         t.ok(
           /group "주문 상태"/.test(await t.aria(g)),
-          `묶음 이름 ${await t.aria(g)}`
+          `그룹 이름 ${await t.aria(g)}`
         )
         await t.page.locator(g).getByText("배송 중").click()
         t.eq(await t.$("@panel-state").textContent(), "wait,ship", "켬")
@@ -609,9 +609,9 @@ export default [
           await closed(t)
           t.eq(await log(t, "p-none"), "승인 대기,취소", "차례")
           t.eq(await t.$(value("p-none")).textContent(), "취소", "마지막 하나")
-          t.eq(await t.page.locator(value("p-none")).count(), 1, "칸 하나")
+          t.eq(await t.page.locator(value("p-none")).count(), 1, "영역 하나")
         },
-      "W2 판정 2-6 — 필터 줄 검색 칸 224-320(넓으면 320 · 남는 너비는 정렬 앞 빈자리) · 부모가 「검색 224 + 필터 + 정렬」을 담으면 한 줄 · 부모 400 아래 검색 꽉":
+      "W2 판정 2-6 — 필터 바 검색 필드 224-320(넓으면 320 · 남는 너비는 정렬 앞 빈자리) · 부모가 「검색 224 + 필터 + 정렬」을 담으면 한 줄 · 부모 400 아래 검색 꽉":
         async (t) => {
           const bar = '[data-testid="bar"]'
           const measure = () =>
@@ -708,7 +708,7 @@ export default [
             "다음 줄"
           )
         },
-      "UC-36-13 밀도 — 버튼 --c-h · 칩 줄 옆 32(05 10-26) · 정렬도 32 · 판과 드로어는 구역 밀도":
+      "UC-36-13 밀도 — 버튼 --c-h · 칩 줄 옆 32(05 10-26) · 정렬도 32 · 패널과 드로어는 스코프 밀도":
         async (t) => {
           for (const [d, h] of DENS) {
             await t.open({ density: d })
@@ -725,7 +725,7 @@ export default [
             t.eq(
               (await option(t, "승인 대기").boundingBox()).height,
               h,
-              `${d} 판의 줄`
+              `${d} 패널의 항목`
             )
             await t.page.keyboard.press("Escape")
             await closed(t)
@@ -735,7 +735,7 @@ export default [
           t.eq(
             Math.round((await resultBtn(t).boundingBox()).height),
             48,
-            "넉넉 구역의 드로어"
+            "넉넉 스코프의 드로어"
           )
         },
       "05 10-24 placement — 왼쪽 드로어 · bottom sheet(59 — 손잡이와 ×)":
@@ -770,7 +770,7 @@ export default [
             "아래 버튼"
           )
         },
-      "결정 162 G23-2 · 3 placement=auto — 화면 768 위 오른쪽 드로어 · 아래 bottom sheet(한 벌) · 열린 채 임계값을 넘으면 닫지 않고 놓임만 바뀜":
+      "결정 162 G23-2 · 3 placement=auto — 화면 768 위 오른쪽 드로어 · 아래 bottom sheet(하나) · 열린 채 임계값을 넘으면 닫지 않고 놓임만 바뀜":
         async (t) => {
           const where = () =>
             t.page.evaluate((dlg) => {
@@ -816,7 +816,7 @@ export default [
             "놓임이 바뀐 뒤 닫으면 포커스가 여는 버튼으로"
           )
         },
-      "링크 꼴 드로어 — 안의 링크는 드로어를 닫지 않음(즉시 적용) · 초기화는 주소 · 「실행 취소」는 앞 주소 · 기록을 더하지 않음":
+      "링크 스타일 드로어 — 안의 링크는 드로어를 닫지 않음(즉시 적용) · 초기화는 주소 · 「실행 취소」는 앞 주소 · 기록을 더하지 않음":
         async (t) => {
           // 하이드레이션 전: 앞 화면(기록 한 항목)만 만든다 — 다음 줄에서 이 페이지를 다시 연다
           await t.page.goto(`${t.base}/icon.svg`)
@@ -856,7 +856,7 @@ export default [
           )
           t.eq(await t.page.evaluate(() => history.length), hist, "기록 수")
         },
-      "판 — 보기 0개는 「항목이 없습니다」 · 비활성 보기는 건너뜀 · 많은 보기는 판 안 스크롤 · 비활성 버튼 루트 0.5":
+      "패널 — 보기 0개는 「항목이 없습니다」 · 비활성 보기는 건너뜀 · 많은 보기는 패널 안 스크롤 · 비활성 버튼 루트 0.5":
         async (t) => {
           await t.open()
           await openPick(t, "p-empty")
@@ -882,14 +882,14 @@ export default [
           const s = await t.page
             .locator(PANEL)
             .evaluate((e) => [e.scrollHeight, e.clientHeight])
-          t.ok(s[0] > s[1], `판 안 스크롤 ${s}`)
+          t.ok(s[0] > s[1], `패널 안 스크롤 ${s}`)
           t.ok(
             (await t.rect(PANEL)).bottom <=
               (await t.page.evaluate(() => innerHeight)) + 0.5,
             "화면 안"
           )
           await t.page.keyboard.press("End")
-          t.ok(await option(t, "거래처 40").isVisible(), "끝 줄에 닿음")
+          t.ok(await option(t, "거래처 40").isVisible(), "끝 항목에 닿음")
           await t.page.keyboard.press("Escape")
           await closed(t)
           const dis = pick("p-dis")
@@ -912,7 +912,7 @@ export default [
         await t.page.keyboard.press("Tab")
         t.eq(await t.css(pick("p-none"), "outline-width"), "2px", "버튼 고리")
         t.eq(await t.css(pick("p-none"), "outline-offset"), "2px", "띄움 2")
-        // 포커스 · 올림이 건 스크롤이 멈춘 뒤의 상자(그림 템플릿 셋 같음) — 바로 읽으면 웹킷이 다음 템플릿에 굴리기 전 위치를 읽는다(부하 2026-12-02 y 856 ≠ 466)
+        // 포커스 · 올림이 건 스크롤이 멈춘 뒤의 상자(세 프레임 같음) — 바로 읽으면 웹킷이 다음 프레임에 굴리기 전 위치를 읽는다(부하 2026-12-02 y 856 ≠ 466)
         const r = await t.box(pick("p-none"), { frames: 3 })
         await t.$(pick("p-none")).hover()
         await t.wait(200)
@@ -930,32 +930,40 @@ export default [
         await t.page.keyboard.press(`${mod}Tab`)
         t.ok(
           await t.$(line).evaluate((e) => e === document.activeElement),
-          "줄에 포커스"
+          "항목에 포커스"
         )
-        t.eq(await t.css(line, "outline-width"), "2px", "줄 고리")
-        t.eq(await t.css(line, "outline-offset"), "-2px", "줄 안쪽")
+        t.eq(await t.css(line, "outline-width"), "2px", "항목 고리")
+        t.eq(await t.css(line, "outline-offset"), "-2px", "항목 안쪽")
         const lr = await t.box(t.$(line), { frames: 3 })
         await t.$(line).hover()
         await t.wait(200)
         t.eq(
           await t.css(line, "background-color"),
           await t.token(line, "hover"),
-          "줄 올림"
+          "항목 올림"
         )
-        t.eq(await t.box(t.$(line), { frames: 3 }), lr, "줄 크기 그대로")
+        t.eq(await t.box(t.$(line), { frames: 3 }), lr, "항목 크기 그대로")
       },
-      "UC-36-14 강제 색상 — 점선 · 값 칸 테두리 · 지금 줄 왼쪽 2px": forced(
+      "UC-36-14 강제 색상 — 점선 · 값 영역 테두리 · 지금 항목 왼쪽 2px": forced(
         async (t) => {
           await t.open({ cat: "box" })
           t.eq(await t.css(pick("p-set"), "border-top-style"), "dashed", "점선")
-          t.eq(await t.css(value("p-set"), "border-top-width"), "1px", "값 칸")
+          t.eq(
+            await t.css(value("p-set"), "border-top-width"),
+            "1px",
+            "값 영역"
+          )
           const cur = '[data-testid="panel"] a[aria-current="true"]'
-          t.eq(await t.css(cur, "border-left-width"), "2px", "지금 줄")
+          t.eq(await t.css(cur, "border-left-width"), "2px", "지금 항목")
           const other = '[data-testid="panel"] a:not([aria-current]) >> nth=0'
-          t.eq((await t.rect(cur)).x, (await t.rect(other)).x, "줄 자리 그대로")
+          t.eq(
+            (await t.rect(cur)).x,
+            (await t.rect(other)).x,
+            "항목 위치 그대로"
+          )
         }
       ),
-      "UC-36-14 동작 줄이기 — 판과 드로어가 모션 없이": reduced(async (t) => {
+      "UC-36-14 동작 줄이기 — 패널과 드로어가 모션 없이": reduced(async (t) => {
         await t.open()
         await hydrated(t, pick("p-none"))
         await t.$(pick("p-none")).click()
@@ -967,7 +975,7 @@ export default [
           )
         t.ok(
           anim.every((d) => Number(d) < 1),
-          `판 모션 ${JSON.stringify(anim)}`
+          `패널 모션 ${JSON.stringify(anim)}`
         )
         await t.page.keyboard.press("Escape")
         await closed(t)
@@ -992,10 +1000,10 @@ export default [
           "드로어 모션"
         )
       }),
-      "열린 판 axe 0 — 네 테마(값 · 해제 줄)": openAxe((t) =>
+      "열린 패널 axe 0 — 네 테마(값 · 해제 항목)": openAxe((t) =>
         openPick(t, "p-set")
       ),
-      "빈 판 axe 0 — 네 테마": openAxe((t) => openPick(t, "p-empty")),
+      "빈 패널 axe 0 — 네 테마": openAxe((t) => openPick(t, "p-empty")),
       "열린 드로어 axe 0 — 네 테마(걸린 조건 · 처리 중 없음)": openAxe(
         async (t) => {
           await openDrawer(t, "dr")
@@ -1012,13 +1020,13 @@ export default [
       "열린 bottom sheet axe 0 — 네 테마": openAxe((t) =>
         openDrawer(t, "dr-bottom")
       ),
-      "인쇄 — 필터 줄 · 드로어 버튼 감춤": async (t) => {
+      "인쇄 — 필터 바 · 드로어 버튼 숨김": async (t) => {
         await t.open()
         await t.page.emulateMedia({ media: "print" })
-        t.eq(await t.css("@bar", "display"), "none", "필터 줄")
+        t.eq(await t.css("@bar", "display"), "none", "필터 바")
         t.eq(await t.css(pick("dr"), "display"), "none", "드로어 버튼")
       },
-      "다크 — 점선 · 값 칸 · 지금 줄의 색은 역할 그대로": async (t) => {
+      "다크 — 점선 · 값 영역 · 지금 항목의 색은 역할 그대로": async (t) => {
         await t.open({ theme: "admin", mode: "dark", cat: "box" })
         const b = pick("p-set")
         t.eq(
@@ -1029,13 +1037,13 @@ export default [
         t.eq(
           await t.css(value("p-set"), "background-color"),
           await t.token(b, "surface-secondary"),
-          "값 칸"
+          "값 영역"
         )
         const cur = '[data-testid="panel"] a[aria-current="true"]'
         t.eq(
           await t.css(cur, "color"),
           await t.token(cur, "foreground"),
-          "지금 줄"
+          "지금 항목"
         )
       },
     },

@@ -128,7 +128,7 @@ function contractComponents() {
       }
   }
   if (Object.keys(out).length < 10)
-    throw new Error("계약에서 컴포넌트를 읽지 못했다 — 꼴이 바뀌었는가")
+    throw new Error("계약에서 컴포넌트를 읽지 못했다 — 형식이 바뀌었는가")
   return out
 }
 
@@ -407,7 +407,7 @@ for (const [name, f] of Object.entries(ASSEMBLY_FIELDS)) {
     const [base] = v.split(".")
     if (!SKELETON_HTML.has(v) && !C[base])
       fail(
-        `컴포지션 필드 ${name}.replaces.skeleton — 「${v}」가 계약 컴포넌트 · 뼈대 요소(main)에 없다`
+        `컴포지션 필드 ${name}.replaces.skeleton — 「${v}」가 계약 컴포넌트 · 페이지 레이아웃 요소(main)에 없다`
       )
     if (
       v.includes(".") &&
@@ -475,13 +475,13 @@ for (const s of exampleSlugs)
 for (const f of exampleFiles)
   if (!exampleSlugs.includes(f))
     fail(
-      `예제 페이지 파일 examples/${f}.tsx — 레지스트리(examples/examples.json)에 줄이 없다`
+      `예제 페이지 파일 examples/${f}.tsx — 레지스트리(examples/examples.json)에 항목이 없다`
     )
 for (const t of [...FRAMES, ...PAGES]) {
   const hits = [...GOLD.pages, ...GOLD.frames].filter((x) => x.template === t)
   if (hits.length !== 1)
     fail(
-      `예제 페이지 — 템플릿 ${t}의 레지스트리 줄이 ${hits.length}개(하나여야)`
+      `예제 페이지 — 템플릿 ${t}의 레지스트리 항목이 ${hits.length}개(하나여야)`
     )
 }
 const ROUTE = read("app/examples/[slug]/page.tsx")
@@ -492,11 +492,11 @@ for (const p of GOLD.pages) {
     )
   )
     fail(
-      `예제 페이지 ${p.slug} — 샘플 화면 레지스트리에 example-${p.slug}(/examples/${p.slug}) 줄이 없다`
+      `예제 페이지 ${p.slug} — 샘플 화면 레지스트리에 example-${p.slug}(/examples/${p.slug}) 항목이 없다`
     )
   if (!new RegExp(`"${p.slug}":\\s*\\[\\s*\\w+,\\s*\\w+\\s*\\]`).test(ROUTE))
     fail(
-      `예제 페이지 ${p.slug} — 경로 지도(app/examples/[slug]/page.tsx PAGES)에 줄이 없다`
+      `예제 페이지 ${p.slug} — 경로 지도(app/examples/[slug]/page.tsx PAGES)에 항목이 없다`
     )
   if (!FRAMES.includes(p.frame))
     fail(`예제 페이지 ${p.slug} — frame ${p.frame}이 셸 템플릿이 아니다`)
@@ -638,7 +638,7 @@ for (const name of comps) {
   const doc0 = jsDocOf(c.source, name)
   if (!row && !doc0.description)
     fail(
-      `${name} — 컴포넌트 목록 레지스트리 줄이 없고(층 없음) 원본 JSDoc 설명도 없다 — 매니페스트 summary가 빈다`
+      `${name} — 컴포넌트 목록 레지스트리 항목이 없고(단계 없음) 원본 JSDoc 설명도 없다 — 매니페스트 summary가 빈다`
     )
   const u = row ? USAGE[row.slug] : undefined
   const doc = jsDocOf(c.source, name)
@@ -901,7 +901,9 @@ else {
   }
   for (const p of paths)
     if (!shipped(p))
-      fail(`앱 AGENTS.md 샘플 — node_modules/kriedombu-ui/${p}가 묶음에 없다`)
+      fail(
+        `앱 AGENTS.md 샘플 — node_modules/kriedombu-ui/${p}가 패키지 파일에 없다`
+      )
   for (const cmd of ["kriedombu-ui check", "eslint", "checkRender"])
     if (!md.includes(cmd))
       fail(`앱 AGENTS.md 샘플 — 검사 명령 「${cmd}」가 없다`)

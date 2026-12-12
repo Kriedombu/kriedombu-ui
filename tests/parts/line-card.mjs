@@ -27,7 +27,7 @@ export default [
   {
     slug: "line-card",
     tests: {
-      "사진 칸 72 · 88 · 104 · 사진 · 내용 · 오른쪽 세로 가운데 차이 0(세 밀도 · UC-42-2-01)":
+      "사진 영역 72 · 88 · 104 · 사진 · 내용 · 오른쪽 세로 가운데 차이 0(세 밀도 · UC-42-2-01)":
         async (t) => {
           for (const [d, m] of [
             ["compact", 72],
@@ -38,7 +38,7 @@ export default [
             t.eq(
               (await t.rect(`${line("cart", "p1")} .kui-line-media`)).w,
               m,
-              `${d} 사진 칸`
+              `${d} 사진 영역`
             )
             const mid = async (s) => {
               const r = await t.rect(`${line("cart", "p1")} ${s}`)
@@ -54,7 +54,7 @@ export default [
             "테두리 border"
           )
         },
-      "삭제 → 목록 위 알림 줄 · 다음 줄의 삭제로 포커스 · 실행 취소하면 같은 자리 · 살린 줄의 삭제로(UC-42-2-02 · 03 · 05 30-15)":
+      "삭제 → 목록 위 알림 줄 · 다음 항목의 삭제로 포커스 · 실행 취소하면 같은 위치 · 살린 항목의 삭제로(UC-42-2-02 · 03 · 05 30-15)":
         async (t) => {
           await t.open()
           await hydrated(t, del("cart", N.p2))
@@ -88,7 +88,7 @@ export default [
               .locator('[data-testid="cart"] [data-line]')
               .evaluateAll((a) => a.map((e) => e.dataset.line)),
             ["p1", "p2", "p3", "p4"],
-            "같은 자리"
+            "같은 위치"
           )
           t.eq(await t.$("@cart-calls").textContent(), "1/1", "onUndo 한 번")
           t.eq(await said(t, "cart"), "복원했습니다", "복원을 읽음")
@@ -100,26 +100,27 @@ export default [
             "알림 걷힘"
           )
         },
-      "마지막 줄은 앞 줄의 삭제로 · 다 지우면 실행 취소로(UC-42-2-03)": async (
-        t
-      ) => {
-        await t.open()
-        await hydrated(t, del("w-640", "대형 묶음"))
-        await t.page.locator(del("w-640", "대형 묶음")).click()
-        await t.page.waitForFunction(() =>
-          /BIG-1|『온누리/.test(
-            document.activeElement?.getAttribute("aria-label") ?? ""
+      "마지막 항목은 앞 항목의 삭제로 · 다 지우면 실행 취소로(UC-42-2-03)":
+        async (t) => {
+          await t.open()
+          await hydrated(t, del("w-640", "대형 묶음"))
+          await t.page.locator(del("w-640", "대형 묶음")).click()
+          await t.page.waitForFunction(() =>
+            /BIG-1|『온누리/.test(
+              document.activeElement?.getAttribute("aria-label") ?? ""
+            )
           )
-        )
-        await t.page.keyboard.press("Enter")
-        await t.page.waitForFunction(() =>
-          document.activeElement?.hasAttribute("data-line-undo")
-        )
-        t.ok(
-          await t.page.locator('[data-testid="w-640"] .kui-empty').isVisible(),
-          "빈 화면"
-        )
-      },
+          await t.page.keyboard.press("Enter")
+          await t.page.waitForFunction(() =>
+            document.activeElement?.hasAttribute("data-line-undo")
+          )
+          t.ok(
+            await t.page
+              .locator('[data-testid="w-640"] .kui-empty')
+              .isVisible(),
+            "빈 화면"
+          )
+        },
       "이름 · 금액 앞 숨은 글 · 저장 실패 alert · 맞춤 안내는 polite(UC-42-2-04)":
         async (t) => {
           await t.open()
@@ -183,7 +184,7 @@ export default [
           t.eq(
             await css(t, line("cart", "p1"), "opacity"),
             "1",
-            "줄도 흐리지 않음"
+            "항목도 흐리지 않음"
           )
           await t.tick(400)
           await t.page.waitForFunction(
@@ -213,7 +214,7 @@ export default [
           t.eq(
             await t.page.locator(line("cart", "p1")).getAttribute("data-bad"),
             "",
-            "실패 줄 테두리"
+            "실패 항목 테두리"
           )
           await t.page
             .locator(`${line("cart", "p1")}`)
@@ -228,7 +229,7 @@ export default [
             .locator(`${line("cart", "p1")} [role="alert"]`)
             .waitFor({ state: "detached" })
         },
-      "삭제 실패 — 줄이 남고 실패 줄(UC-42-2-08 · 05 30-17)": async (t) => {
+      "삭제 실패 — 항목이 남고 실패 항목(UC-42-2-08 · 05 30-17)": async (t) => {
         await t.open()
         await hydrated(t, del("fail", N.p1))
         await t.page.locator(del("fail", N.p1)).click()
@@ -246,7 +247,7 @@ export default [
           "알림 줄 없음"
         )
       },
-      "주의 · 막힘 — 아이콘과 글 · 막힌 줄 테두리 danger 40%(UC-42-2-09)":
+      "주의 · 막힘 — 아이콘과 글 · 막힌 항목 테두리 danger 40%(UC-42-2-09)":
         async (t) => {
           await t.open({ theme: "web" })
           t.eq(
@@ -269,14 +270,14 @@ export default [
           )
           const good = await css(t, line("cart", "p1"), "borderTopColor")
           const bad = await css(t, line("cart", "p4"), "borderTopColor")
-          t.ok(good !== bad, `막힌 줄 테두리 ${bad}`)
+          t.ok(good !== bad, `막힌 항목 테두리 ${bad}`)
         },
-      "640 · 639 — 오른쪽 묶음은 아래 한 줄 · 금액 오른쪽 끝 · 수량 칸 너비 그대로 · 375 · 360 넘침 0(UC-42-2-10)":
+      "640 · 639 — 오른쪽 그룹은 아래 한 줄 · 금액 오른쪽 끝 · 수량 필드 너비 그대로 · 375 · 360 넘침 0(UC-42-2-10)":
         async (t) => {
           await t.open()
           const q640 = (await t.rect(`${line("w-640", "b1")} .kui-qty`)).w
           const q639 = (await t.rect(`${line("w-639", "b1")} .kui-qty`)).w
-          t.eq(q639, q640, "수량 칸 너비")
+          t.eq(q639, q640, "수량 필드 너비")
           t.eq(
             await t.page
               .locator(`${line("w-639", "b1")} input`)
@@ -310,7 +311,7 @@ export default [
             t.eq(await t.overflow(), 0, `${w}`)
           }
         },
-      "줄 0개 · 인쇄에서 삭제 감춤(UC-42-2-13 · 05 30-18)": async (t) => {
+      "항목 0개 · 인쇄에서 삭제 숨김(UC-42-2-13 · 05 30-18)": async (t) => {
         await t.open()
         t.eq(
           await t.page

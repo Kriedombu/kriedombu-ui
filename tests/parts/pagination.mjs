@@ -153,7 +153,7 @@ export default [
               t.ok(c >= 4.5, `${theme} ${mode} 대비 ${c.toFixed(2)}`)
             }
         },
-      "1 → 끝 → 1 — 이전 · 다음은 자리만 남기고 감춤 · 번호 자리가 밀리지 않음 · 1페이지 주소에 page 없음(UC-41-02)":
+      "1 → 끝 → 1 — 이전 · 다음은 영역만 남기고 숨김 · 번호 위치가 밀리지 않음 · 1페이지 주소에 page 없음(UC-41-02)":
         async (t) => {
           await t.open()
           const one = `${wide("live")} a[aria-label="1 페이지"]`
@@ -165,7 +165,7 @@ export default [
             "감춘 이전 읽지 않음"
           )
           t.eq(await css(t, spot, "visibility"), "hidden", "보이지 않음")
-          t.ok((await t.rect(spot)).w > 40, "자리는 남음")
+          t.ok((await t.rect(spot)).w > 40, "영역은 남음")
           await hydrated(t, one)
           await t.page
             .locator(`${wide("live")} a[aria-label="32 페이지"]`)
@@ -176,7 +176,7 @@ export default [
               document.querySelector('[data-testid="now"]').textContent ===
               "32/10"
           )
-          t.eq((await t.rect(one)).x, x1, "끝에서 1의 자리")
+          t.eq((await t.rect(one)).x, x1, "끝에서 1의 위치")
           t.eq(
             await texts(t, wide("live")).then((a) => a.at(-1)),
             "(감춤)",
@@ -218,7 +218,7 @@ export default [
           t.eq(
             await summary(t, "sizes-one"),
             "1-23 / 23건",
-            "줄 수가 있으면 한 페이지라도(05 30-9)"
+            "행 수가 있으면 한 페이지라도(05 30-9)"
           )
           t.eq(
             await t.page
@@ -263,7 +263,10 @@ export default [
       "좁은 너비 — 639는 「이전 · 124 / 1,235 · 다음」(요약과 한 줄 · W2 판정 2-6) · 360은 요약이 윗줄 · 읽기 「전체 1,235페이지 중 124 페이지」 · 지금 칸 tabIndex -1 · 640은 번호(UC-41-07 · 08 · 05 30-12)":
         async (t) => {
           await t.open()
-          t.ok(await t.page.locator(narrow("w-639")).isVisible(), "639 좁은 꼴")
+          t.ok(
+            await t.page.locator(narrow("w-639")).isVisible(),
+            "639 좁은 형태"
+          )
           t.ok(
             !(await t.page.locator(wide("w-639")).isVisible()),
             "639 번호 감춤"
@@ -340,7 +343,7 @@ export default [
         await other.close()
         await t.wait(300)
         t.ok(/page=5/.test(t.page.url()), "주소 그대로")
-        t.eq(await t.page.evaluate(() => scrollY), y, "자리 그대로")
+        t.eq(await t.page.evaluate(() => scrollY), y, "위치 그대로")
       },
       "넘기면 목록 맨 위가 화면 위보다 올라가 있을 때만 목록 맨 위로(UC-41-09)":
         async (t) => {
@@ -385,7 +388,7 @@ export default [
           await t.wait(300)
           t.eq(await t.page.evaluate(() => scrollY), y0, "보이면 그대로")
         },
-      "줄 수 선택 — 25를 고르면 1페이지 · replace · 요약 1-25(05 30-9 · UC-41-12)":
+      "행 수 선택 — 25를 고르면 1페이지 · replace · 요약 1-25(05 30-9 · UC-41-12)":
         async (t) => {
           await t.open({ page: "3" })
           const trig = '[data-testid="live"] [data-slot="select"] button'

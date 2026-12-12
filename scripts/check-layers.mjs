@@ -19,7 +19,7 @@ const failures = []
 const names = layers().map((l) => l.name)
 if (names.join(",") !== "원자,분자,유기체,템플릿,페이지")
   failures.push(
-    `층 이름 · 순서가 Atomic Design 다섯과 다르다 — ${names.join(" · ")}`
+    `단계 이름 · 순서가 Atomic Design 다섯과 다르다 — ${names.join(" · ")}`
   )
 
 const P = parts()
@@ -35,7 +35,7 @@ const rawParts = readdirSync(PART_DIR)
   ]).length
 if (rawParts !== P.length)
   failures.push(
-    `컴포넌트 목록 글의 줄 ${rawParts} ≠ 읽은 줄 ${P.length} — 목차(registry.ts)에 들지 않은 묶음 파일이 있는가`
+    `컴포넌트 목록 글의 행 ${rawParts} ≠ 읽은 행 ${P.length} — 목차(registry.ts)에 들지 않은 그룹 파일이 있는가`
   )
 
 // ①
@@ -49,19 +49,22 @@ const rows = [
 ]
 for (const r of rows) {
   if (!r.layer)
-    failures.push(`층이 없다 — ${r.where} ${r.slug}(layer: "원자" 등을 붙인다)`)
+    failures.push(
+      `단계가 없다 — ${r.where} ${r.slug}(layer: "원자" 등을 붙인다)`
+    )
   else if (!names.includes(r.layer))
     failures.push(
-      `없는 층 「${r.layer}」 — ${r.where} ${r.slug}(${names.join(" · ")} 가운데 하나)`
+      `없는 단계 「${r.layer}」 — ${r.where} ${r.slug}(${names.join(" · ")} 가운데 하나)`
     )
 }
 // ③
 const count = new Map()
 for (const r of rows) count.set(r.slug, (count.get(r.slug) ?? 0) + 1)
 for (const [slug, n] of count)
-  if (n > 1) failures.push(`slug ${slug}가 ${n}번 — 한 쪽은 한 층에만`)
+  if (n > 1) failures.push(`slug ${slug}가 ${n}번 — 한 페이지는 한 단계에만`)
 for (const n of names)
-  if (!rows.some((r) => r.layer === n)) failures.push(`층 「${n}」에 줄이 없다`)
+  if (!rows.some((r) => r.layer === n))
+    failures.push(`단계 「${n}」에 행이 없다`)
 // ④
 for (const s of S) {
   // 샘플 화면 · 예제 페이지(D10 ⑤ — 템플릿에 실제 내용을 넣은 한 페이지)는 페이지, 화면 템플릿은 템플릿
@@ -76,14 +79,14 @@ const FRAME_GROUP = "템플릿"
 for (const p of P) {
   if (p.layer === "페이지")
     failures.push(
-      `컴포넌트 쪽 ${p.slug}이 페이지 — 페이지는 샘플 화면 레지스트리의 샘플 화면`
+      `컴포넌트 페이지 ${p.slug}이 페이지 — 페이지는 샘플 화면 레지스트리의 샘플 화면`
     )
   else if (p.layer === "템플릿" && p.group !== FRAME_GROUP)
     failures.push(
-      `컴포넌트 쪽 ${p.slug}이 템플릿인데 묶음이 「${p.group}」 — 컴포넌트 쪽 템플릿은 패키지 템플릿(묶음 「${FRAME_GROUP}」 · components/templates)만`
+      `컴포넌트 페이지 ${p.slug}이 템플릿인데 그룹이 「${p.group}」 — 컴포넌트 페이지 템플릿은 패키지 템플릿(그룹 「${FRAME_GROUP}」 · components/templates)만`
     )
   else if (p.group === FRAME_GROUP && p.layer !== "템플릿")
-    failures.push(`템플릿 묶음 ${p.slug}이 ${p.layer} — 템플릿은 템플릿`)
+    failures.push(`템플릿 그룹 ${p.slug}이 ${p.layer} — 템플릿은 템플릿`)
 }
 // ⑥ 내보낸 템플릿마다 레지스트리 항목
 const TPL_INDEX = process.env.TEMPLATES_INDEX ?? "components/templates/index.ts"
@@ -101,7 +104,7 @@ const frameNames = P.filter((p) => p.group === FRAME_GROUP).flatMap((p) =>
 for (const n of exported)
   if (!frameNames.includes(n))
     failures.push(
-      `템플릿 ${n}이 내보내졌는데 컴포넌트 목록 템플릿 묶음(app/(kui)/parts/_registry/frame.ts)의 이름 칸에 없다`
+      `템플릿 ${n}이 내보내졌는데 컴포넌트 목록 템플릿 그룹(app/(kui)/parts/_registry/frame.ts)의 이름 열에 없다`
     )
 // ⑦ 템플릿의 컨테이너 쿼리 이름
 const TPL_CSS = process.env.TEMPLATES_CSS ?? "components/styles/templates.css"
@@ -110,7 +113,7 @@ for (const m of readFileSync(TPL_CSS, "utf8").matchAll(
 ))
   if (m[1].trim().split(/\s+/).includes("kui"))
     failures.push(
-      `${TPL_CSS} — 템플릿의 칸 질의 이름에 kui(「${m[0].trim()}」) — 템플릿은 kui-page · kui-list처럼 제 이름을 쓴다(안쪽 컴포넌트의 @container kui를 가로챔)`
+      `${TPL_CSS} — 템플릿의 컨테이너 쿼리 이름에 kui(「${m[0].trim()}」) — 템플릿은 kui-page · kui-list처럼 제 이름을 쓴다(안쪽 컴포넌트의 @container kui를 가로챔)`
     )
 // ⑧ 뒤로는 BackButton으로만(규칙 4.7 「뒤로 자리」 · 결정 139) — 패키지 컴포넌트 · 템플릿에서 뒤로 주소(`back`이 든 href 식)를 받은 요소는 BackButton이다.
 //    글 링크(TextLink) · AppLink · 네이티브 a로 그리면 실패 — 앞의 문서 템플릿이 작은 글 링크로 제목 앞에 둔 것(판정 C3-23 · 24)이 다시 생기지 않게
@@ -140,7 +143,7 @@ for (const f of tsxFiles(COMP_DIR)) {
 }
 if (backHrefs === 0)
   failures.push(
-    `${COMP_DIR} — 뒤로 주소를 받는 요소를 하나도 못 찾음(PageHead · DocumentPage가 있어야 함 — 찾는 꼴이 낡았음)`
+    `${COMP_DIR} — 뒤로 주소를 받는 요소를 하나도 못 찾음(PageHead · DocumentPage가 있어야 함 — 찾는 패턴이 낡았음)`
   )
 // ⑤
 const J = judgements()
@@ -159,11 +162,11 @@ for (const [slug, j] of Object.entries(J)) {
 }
 
 if (failures.length) {
-  console.error(`층 검사 실패 ${failures.length}\n- ${failures.join("\n- ")}`)
+  console.error(`단계 검사 실패 ${failures.length}\n- ${failures.join("\n- ")}`)
   process.exit(1)
 }
 const by = names.map((n) => `${n} ${rows.filter((r) => r.layer === n).length}`)
 const good = Object.values(J).filter((j) => j.status === "좋음").length
 console.log(
-  `층 검사 통과 — ${rows.length}줄(컴포넌트 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}줄(좋음 ${good}) · 뒤로 주소 ${backHrefs}곳 BackButton`
+  `단계 검사 통과 — ${rows.length}행(컴포넌트 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}행(좋음 ${good}) · 뒤로 주소 ${backHrefs}곳 BackButton`
 )

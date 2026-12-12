@@ -63,7 +63,7 @@ export default [
   {
     slug: "combo-box",
     tests: {
-      "05 20-5 하이드레이션 전에 친 글 — 머물면 그 글로 거르고 판이 열림 · 떠났으면 닫힌 것처럼(③ 고른 이름 · ④ 비우면 emptyValue)":
+      "05 20-5 하이드레이션 전에 친 글 — 머물면 그 글로 거르고 패널이 열림 · 떠났으면 닫힌 것처럼(③ 고른 이름 · ④ 비우면 emptyValue)":
         async (t) => {
           const typeIn = async (id, text) => {
             await t.$(box(id)).focus()
@@ -78,14 +78,14 @@ export default [
           })
           // 머문 필드 — 친 글이 남고, 값은 그대로(고른 것이 없음), 패널은 그 글로 거른 보기
           await opened(t)
-          t.eq(await val(t, "early"), "가온", "머문 칸 — 친 글")
+          t.eq(await val(t, "early"), "가온", "머문 필드 — 친 글")
           t.eq(
             await t.$("@early-out").textContent(),
             "hanbit|0",
-            "머문 칸 — 값 그대로"
+            "머문 필드 — 값 그대로"
           )
-          t.eq(await lines(t), ["가온물류 남동센터"], "머문 칸 — 거른 보기")
-          t.ok(await isFocus(t, box("early")), "머문 칸 — 포커스 그대로")
+          t.eq(await lines(t), ["가온물류 남동센터"], "머문 필드 — 거른 보기")
+          t.ok(await isFocus(t, box("early")), "머문 필드 — 포커스 그대로")
           // 이어 치면 그 글에서 이어짐 · 고르면 onChange 한 번
           await t.page.keyboard.press("Backspace")
           t.eq(await val(t, "early"), "가", "이어 침")
@@ -95,24 +95,24 @@ export default [
           t.eq(await t.$("@early-out").textContent(), "gaon|1", "고름")
           t.eq(await val(t, "early"), "가온물류 남동센터", "고른 이름")
           // 떠난 필드 — 안 고르고 닫은 것과 같음(③), 비우고 떠난 필드는 ④
-          t.eq(await val(t, "early-left"), "한빛상사", "떠난 칸 — 고른 이름")
+          t.eq(await val(t, "early-left"), "한빛상사", "떠난 필드 — 고른 이름")
           t.eq(
             await t.$("@early-left-out").textContent(),
             "hanbit|0",
-            "떠난 칸 — 값 그대로"
+            "떠난 필드 — 값 그대로"
           )
           t.eq(
             await val(t, "early-empty"),
             "전체",
-            "비운 칸 — emptyValue의 이름"
+            "비운 필드 — emptyValue의 이름"
           )
           t.eq(
             await t.$("@early-empty-out").textContent(),
             "ALL|1",
-            "비운 칸 — onChange 한 번"
+            "비운 필드 — onChange 한 번"
           )
         },
-      "UC-32-01 누르면 비고 모든 보기 · 고른 이름은 자리글": async (t) => {
+      "UC-32-01 누르면 비고 모든 보기 · 고른 이름은 자리 표시자": async (t) => {
         await t.open()
         t.eq(await val(t, "base"), "한빛상사", "처음")
         await t.$(box("base")).click()
@@ -121,7 +121,7 @@ export default [
         t.eq(
           await t.$(box("base")).getAttribute("placeholder"),
           "한빛상사",
-          "자리글"
+          "자리 표시자"
         )
         t.eq((await lines(t)).length, 6, "모든 보기")
       },
@@ -140,7 +140,7 @@ export default [
             "false",
             `${what} — 접힘`
           )
-          t.eq(await t.page.locator(panel).count(), 0, `${what} — 판 없음`)
+          t.eq(await t.page.locator(panel).count(), 0, `${what} — 패널 없음`)
         }
         await t.open()
         await tabInto(t, "base")
@@ -293,13 +293,13 @@ export default [
         t.eq(await t.page.locator(clear("base")).count(), 0, "× 없음")
         t.eq(await t.$("@base-count").textContent(), "1", "onChange 한 번")
       },
-      "UC-32-08 × — 목록이 번쩍이지 않음 · 쪽 밀림 0 · 다시 열면 판이 칸 바로 아래(W2 D2 32)":
+      "UC-32-08 × — 목록이 번쩍이지 않음 · 페이지 밀림 0 · 다시 열면 패널이 필드 바로 아래(W2 D2 32)":
         async (t) => {
           for (const width of [1280, 390]) {
             await t.page.setViewportSize({ width, height: 800 })
             await t.open()
             await settle(t, "base")
-            // 누른 뒤 그림 템플릿 30개 동안 목록(패널 · listbox)과 문서 스크롤을 페이지 안에서 적는다
+            // 누른 뒤 프레임 30개 동안 목록(패널 · listbox)과 문서 스크롤을 페이지 안에서 적는다
             await t.page.evaluate(() => {
               window.__log = []
               window.__watch = () => {
@@ -328,29 +328,29 @@ export default [
             t.eq(
               log.filter(([, y]) => y !== y0).length,
               0,
-              `${width} 쪽 밀림 0 ${JSON.stringify(log)}`
+              `${width} 페이지 밀림 0 ${JSON.stringify(log)}`
             )
             t.eq(await out(t), "ALL", `${width} emptyValue`)
             t.ok(await isFocus(t, box("base")), `${width} 포커스`)
             t.eq(
               await val(t, "base"),
               "전체",
-              `${width} 칸은 emptyValue의 이름`
+              `${width} 필드는 emptyValue의 이름`
             )
             // 다시 열면 패널이 필드 바로 아래 · 왼쪽이 필드와 같음 · 페이지 그대로
             await t.$(arrow("base")).click()
             await opened(t)
             const f = await t.rect(field("base"))
             const p = await t.rect(panel)
-            t.near(p.x, f.x, 1, `${width} 판 왼쪽 = 칸`)
+            t.near(p.x, f.x, 1, `${width} 패널 왼쪽 = 필드`)
             t.ok(
               p.y >= f.bottom && p.y - f.bottom <= 16,
-              `${width} 판이 칸 아래(${p.y} · 칸 아래 ${f.bottom})`
+              `${width} 패널이 필드 아래(${p.y} · 필드 아래 ${f.bottom})`
             )
             t.eq(
               await t.page.evaluate(() => scrollY),
               y0,
-              `${width} 열어도 쪽 그대로`
+              `${width} 열어도 페이지 그대로`
             )
           }
         },
@@ -378,7 +378,7 @@ export default [
             t.eq(await t.$("@base-count").textContent(), "0", "onChange")
           }
         },
-      "UC-32-10 Tab — 칸 → × → 다음(화살표 건너뜀)": async (t) => {
+      "UC-32-10 Tab — 필드 → × → 다음(화살표 건너뜀)": async (t) => {
         await t.open()
         await tabInto(t, "base")
         await t.page.keyboard.press("Tab")
@@ -394,11 +394,11 @@ export default [
         t.eq(await t.focused(), "after", "다음")
         t.eq(await t.$(arrow("base")).getAttribute("tabindex"), "-1", "화살표")
       },
-      "화살표 버튼으로 열고 닫음 · ↓로 열고 줄로": async (t) => {
+      "화살표 버튼으로 열고 닫음 · ↓로 열고 옵션으로": async (t) => {
         await t.open()
         await t.$(arrow("plain")).click()
         await opened(t)
-        t.ok(await isFocus(t, box("plain")), "포커스는 칸")
+        t.ok(await isFocus(t, box("plain")), "포커스는 필드")
         await t.page.keyboard.press("Escape")
         await closed(t)
         await t.page.keyboard.press("ArrowDown")
@@ -441,7 +441,7 @@ export default [
             "도움말 감춤"
           )
         },
-      "UC-32-12 360 · 320 — 줄이 꺾이고 판이 화면 안 · 넘침 0": async (t) => {
+      "UC-32-12 360 · 320 — 줄이 꺾이고 패널이 화면 안 · 넘침 0": async (t) => {
         for (const [d] of DENS)
           for (const w of [360, 320]) {
             await t.page.setViewportSize({ width: w, height: 800 })
@@ -512,7 +512,7 @@ export default [
             "주의"
           )
         },
-      "UC-32-13 밀도 · 판도 구역의 밀도 · 글 시작 맞춤": async (t) => {
+      "UC-32-13 밀도 · 패널도 스코프의 밀도 · 글 시작 맞춤": async (t) => {
         for (const [d, h] of DENS) {
           await t.open({ density: d })
           t.eq((await t.rect(field("base"))).h, h, d)
@@ -531,8 +531,8 @@ export default [
         await t.$(box("roomy")).click()
         await opened(t)
         await t.wait(200)
-        t.eq(await t.$(panel).getAttribute("data-density"), "roomy", "판")
-        t.ok((await t.rect(`${panel} .kui-option`)).h >= 48, "보기 줄")
+        t.eq(await t.$(panel).getAttribute("data-density"), "roomy", "패널")
+        t.ok((await t.rect(`${panel} .kui-option`)).h >= 48, "보기 항목")
       },
       "포커스 링 2 · 띄움 -1 · 올림 선 muted": async (t) => {
         await t.open()
@@ -603,14 +603,14 @@ export default [
       }),
       // aria-hidden-focus — react-aria는 패널이 열린 동안 필드와 패널 말고를 aria-hidden으로 숨긴다(1.21.1). 포커스가 나가면 패널이 닫히고
       // 숨김도 풀리므로 숨긴 것에 포커스가 앉지 않는다 — UC-32-10이 그것을 검사한다
-      "열린 판 axe 0 — 네 테마": openAxe(
+      "열린 패널 axe 0 — 네 테마": openAxe(
         async (t) => {
           await t.$(box("base")).click()
           await opened(t)
         },
         ["aria-hidden-focus"]
       ),
-      "맞는 옵션 없는 판 axe 0 — 네 테마": openAxe(
+      "맞는 옵션 없는 패널 axe 0 — 네 테마": openAxe(
         async (t) => {
           await t.$(box("base")).click()
           await t.type("없는곳")

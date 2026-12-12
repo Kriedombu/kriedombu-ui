@@ -19,7 +19,7 @@ export default {
   path: "/screens/admin/applications",
   tests: {
     ...stateTests(),
-    "UC-3A-01 · 05 60·70-29 줄 이름을 누름 — 패널 400이 그 항목 · 지금 줄 aria-current + sel + 왼쪽 2px · 주소에 남음(replace)":
+    "UC-3A-01 · 05 60·70-29 행 이름을 클릭 — 패널 400이 그 항목 · 지금 행 aria-current + sel + 왼쪽 2px · 주소에 남음(replace)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -35,14 +35,14 @@ export default {
         await t.page.waitForURL(/id=ap-002/)
         t.near((await box(t, PANEL)).width, 400, 1, "패널 400")
         const tr = t.page.locator('tr[aria-current="true"]')
-        t.eq(await tr.count(), 1, "지금 줄")
+        t.eq(await tr.count(), 1, "지금 행")
         const s = await tr.evaluate(
           (r) => getComputedStyle(r.firstElementChild).boxShadow
         )
         t.ok(/inset/.test(s) && /2px 0px/.test(s), `왼쪽 2px ${s}`)
         t.eq(await t.page.evaluate(() => history.length), before, "replace")
       },
-    "지금 줄 aria-current가 서버 첫 렌더부터(자바스크립트 끔) · 줄 이름은 39 CellLink":
+    "지금 행 aria-current가 서버 첫 렌더부터(자바스크립트 끔) · 행 이름은 39 CellLink":
       async (t, { ctx }) => {
         await begin(t)
         const off = await ctx.browser().newContext({
@@ -60,7 +60,7 @@ export default {
               .locator('tr[aria-current="true"]')
               .evaluateAll((a) => a.map((x) => x.getAttribute("data-row-id"))),
             ["ap-002"],
-            "지금 줄"
+            "지금 행"
           )
           t.eq(
             await page
@@ -74,7 +74,7 @@ export default {
           await off.close()
         }
       },
-    "UC-3A-02 줄을 바꿈 — 포커스는 목록에 남고 패널 제목을 role=status로 한 번":
+    "UC-3A-02 행을 바꿈 — 포커스는 목록에 남고 패널 제목을 role=status로 한 번":
       async (t) => {
         await begin(t)
         await t.open()
@@ -97,7 +97,7 @@ export default {
           "포커스는 목록"
         )
       },
-    "UC-3A-03 표와 패널을 따로 스크롤 — 패널 아래 [취소][저장]은 움직이지 않음(줄 60)":
+    "UC-3A-03 표와 패널을 따로 스크롤 — 패널 아래 [취소][저장]은 움직이지 않음(행 60)":
       async (t) => {
         await begin(t)
         await t.open({ state: "many", id: "ap-001" })
@@ -107,9 +107,9 @@ export default {
         t.ok((await t.settledScroll(t.page.locator(list))).top > 0, "표 스크롤")
         t.eq(await t.page.evaluate(() => scrollY), 0, "문서 그대로")
         t.eq(await box(t, '[data-testid="app-save"]'), save, "버튼 그대로")
-        t.ok((await t.page.locator("tbody tr").count()) >= 60, "줄 60")
+        t.ok((await t.page.locator("tbody tr").count()) >= 60, "행 60")
       },
-    "UC-3A-04 값을 바꾸고 다른 줄 — 이탈 확인 · 머무르면 값과 지금 줄 그대로":
+    "UC-3A-04 값을 바꾸고 다른 행 — 이탈 확인 · 머무르면 값과 지금 행 그대로":
       async (t) => {
         await begin(t)
         await t.open({ id: "ap-001" })
@@ -128,9 +128,9 @@ export default {
           "77",
           "값 그대로"
         )
-        t.ok(t.page.url().includes("id=ap-001"), "지금 줄 그대로")
+        t.ok(t.page.url().includes("id=ap-001"), "지금 행 그대로")
       },
-    "UC-3A-05 부모 799에서 줄을 누름 — 상세가 화면 전체(드로어 아님) · 뒤로 가면 그 줄에 포커스":
+    "UC-3A-05 부모 799에서 행을 클릭 — 상세가 화면 전체(드로어 아님) · 뒤로 가면 그 행에 포커스":
       async (t) => {
         await begin(t)
         await t.open()
@@ -196,7 +196,7 @@ export default {
         "폼 위"
       )
     },
-    "UC-3A-11 고른 줄 → 새로고침 · 공유 주소 — 같은 줄의 패널이 열린 채":
+    "UC-3A-11 고른 행 → 새로고침 · 공유 주소 — 같은 행의 패널이 열린 채":
       async (t) => {
         await begin(t)
         await t.open({ id: "ap-006" })
@@ -205,10 +205,10 @@ export default {
           (await t.$(PANEL).textContent()).includes(
             (await t.$(ROW("ap-006")).textContent()).trim()
           ),
-          "같은 줄"
+          "같은 행"
         )
       },
-    "UC-3A-13 Tab · Enter — 줄 이름 링크 → Enter로 패널 바뀜 · 패널 칸은 표 다음":
+    "UC-3A-13 Tab · Enter — 행 이름 링크 → Enter로 패널 바뀜 · 패널 영역은 표 다음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -234,7 +234,7 @@ export default {
         })
         t.ok(pos[0] < pos[1], `표 다음 ${pos}`)
       },
-    "UC-3A-14 강제 색상 — 지금 줄이 보임(밴드)": async (t, { ctx }) => {
+    "UC-3A-14 강제 색상 — 지금 행이 보임(밴드)": async (t, { ctx }) => {
       const fc = await ctx.browser().newContext({ forcedColors: "active" })
       const page = await fc.newPage()
       try {

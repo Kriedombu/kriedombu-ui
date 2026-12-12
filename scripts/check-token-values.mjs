@@ -27,7 +27,7 @@ const ALLOW = [
     "00-공통 5 「바깥 2px · 사이 2(입력 칸은 2px · 띄움 -1)」 · 05 20-7 · 05 「19 종류」 안쪽 -2 · 05 108",
   ],
   [
-    "눌리는 자리 24",
+    "터치 영역 24",
     null,
     /^min-(width|height|inline-size|block-size)$/,
     /^24px$/,
@@ -41,7 +41,7 @@ const ALLOW = [
     "40 다 「열 16 고정」 표(140 · 150 · 200 · 240 · 270) · 05 40-1(212) · 05 「40」 26(136 · 240) · 줄 카드 최소 칸 256(결정 162 G21-2 — Split aside 256)",
   ],
   [
-    "칸 너비 1/2 · 1/4 — 부모 400 아래는 1/1",
+    "필드 너비 1/2 · 1/4 — 부모 400 아래는 1/1",
     /\.kui-(field|select)\[data-width="(half|quarter)"\]/,
     /^width$/,
     /^400px$/,
@@ -55,7 +55,7 @@ const ALLOW = [
     "40:96 「사이 8 고정」",
   ],
   [
-    "펼치는 카드 머리 48 · 공지 줄 32",
+    "펼치는 카드 헤더 48 · 공지 행 32",
     /\.kui-(disclosure|latest)/,
     /^min-height$/,
     /^(48|32)px$/,
@@ -69,7 +69,7 @@ const ALLOW = [
     "40:390 「칸 너비 sm 160(데모) · md 200 · lg 240(94 CardGrid 640 이상 최소 너비 — D9 · 결정 115)」 · 40:424 「사진 칸 64 고정」",
   ],
   [
-    "창 · 시트 · 담기 목록 높이(dvh)",
+    "다이얼로그 · 시트 · 담기 목록 높이(dvh)",
     /\.kui-(dialog|sheet|bottom-sheet|sticky|drawer)/,
     /^max-height$/,
     /^(90dvh|85dvh|35dvh|240px)$/,
@@ -87,7 +87,7 @@ const ALLOW = [
     /\.kui-side-/,
     /.*/,
     /^(256|56|40|8|12|14|20|2|24|16|32|288|200|-16|-8|-48)px$|^50%$/,
-    "60 81 「크기가 토큰이 아닌 고정 값」 — 256 · 접힘 56(판 안 8 — W2 판정 2-4 · 3-2) · 40 · 8 · 12 · 14/20 · 20 · 2 · 24(16) · 12/24 · 32 · 288 · 밴드 -16 · -8 · -48 · 접힘 하위 판 너비 200 · 접힘 사람 글 숨김 clip-path inset(50%)(W2 판정 11)",
+    "60 81 「크기가 토큰이 아닌 고정 값」 — 256 · 접힘 56(패널 안 8 — W2 판정 2-4 · 3-2) · 40 · 8 · 12 · 14/20 · 20 · 2 · 24(16) · 12/24 · 32 · 288 · 밴드 -16 · -8 · -48 · 접힘 하위 패널 너비 200 · 접힘 사람 글 숨김 clip-path inset(50%)(W2 판정 11)",
   ],
   [
     "웹 셸 템플릿(SiteFrame) 로고 글 14/20",
@@ -97,11 +97,11 @@ const ALLOW = [
     "W2 판정 7 「81 로고 줄과 같은 값」 — 81 사이드 내비게이션 고정 크기 14/20(위 줄)과 같은 값. 결정 127 억제(데모 셸 상표 글 14px)를 D10 ④ 템플릿 SiteFrame으로 옮김",
   ],
   [
-    "웹 셸 템플릿(SiteFrame) 헤더 검색 칸 256 · 푸터 열 최소 160",
+    "웹 셸 템플릿(SiteFrame) 헤더 검색 필드 256 · 푸터 열 최소 160",
     /^\.kui-site-(search|frame-groups)$/,
     /^(flex|grid-template-columns)$/,
     /^(256|160)px$/,
-    "결정 161 G1-2 · G1-5 판정 그림(/gap/g1 — 검색 칸 16rem = 사용하는 앱 기본 프리셋 header-search w-64 · 푸터 여러 열 minmax(10rem, 1fr) = GOV.UK footer navigation 열)",
+    "결정 161 G1-2 · G1-5 판정 그림(/gap/g1 — 검색 필드 16rem = 사용하는 앱 기본 프리셋 header-search w-64 · 푸터 여러 열 minmax(10rem, 1fr) = GOV.UK footer navigation 열)",
   ],
   [
     "바로가기 세로(78 목차) 지금 밴드 2",
@@ -111,11 +111,11 @@ const ALLOW = [
     "81 사이드 내비게이션 지금 위치의 왼쪽 밴드 2(위 줄 · 강제 색상은 2px Highlight — 05 20-6)와 같은 밴드 — 78 세로(가이드 D4-1 목차 · 권고-기록)",
   ],
   [
-    "드로어 메뉴 줄(80) 지금 밴드 2",
+    "드로어 메뉴 항목(80) 지금 밴드 2",
     /\.kui-nav-row\[aria-current="page"\]::before/,
     /^width$/,
     /^2px$/,
-    "81 사이드 내비게이션 지금 위치의 왼쪽 밴드 2(위 줄)와 같은 밴드 — 80 드로어 지금 줄을 81과 같은 꼴로(D10 ① · 결정 122 · 명세 60 공통 약속 3)",
+    "81 사이드 내비게이션 지금 위치의 왼쪽 밴드 2(위 줄)와 같은 밴드 — 80 드로어 지금 항목을 81과 같은 형태로(D10 ① · 결정 122 · 명세 60 공통 약속 3)",
   ],
   [
     "헤더 아래 띄움 12",
@@ -153,14 +153,14 @@ const ALLOW = [
     "05 「30」 2 · 3 「붙지 않은 너비에서는 양쪽을 바랜다」 — 마스크의 #000은 그려지는 색이 아니라 불투명도",
   ],
   [
-    "89 표지 글 — 칸의 짧은 변에 비례(cqmin)",
+    "89 표지 글 — 컨테이너의 짧은 변에 비례(cqmin)",
     /\.kui-cover\b/,
     /^(gap|padding|width|height|font-size|min-height)$/,
     /^(4|9|30|1\.5|10|7)cqmin$|^1lh$|^100%$/,
     "40 89 크기 「표지 글은 칸의 짧은 변에 비례 — 여백 9cqmin · 사이 4cqmin · 위 선 30 × 1.5cqmin · 제목 10cqmin · 보조 7cqmin(한 줄 자리 1lh) · 짧은 변 120 아래는 글을 감춤」(D9 결정 115 · 결함 F11)",
   ],
   [
-    "49 · 50 가로 꼴 그림 칸 96",
+    "49 · 50 가로 형태 그림 영역 96",
     /\.kui-(link-card|product)\[data-orientation="horizontal"\]/,
     /^(width|--_media-w)$/,
     /^96px$/,
@@ -331,14 +331,14 @@ const unused = ALLOW.filter(([n]) => !used.has(n)).map(([n]) => n)
 const shown = new Set(files.map((f) => path.basename(f)))
 for (const [k, s] of siteMap)
   if (shown.has(s[0]) && !siteUsed.has(k))
-    siteBad.push(`쓰이지 않는 자리 허용 — ${s[0]} ${s[1]} { ${s[2]} } ${s[3]}`)
+    siteBad.push(`쓰이지 않는 위치 허용 — ${s[0]} ${s[1]} { ${s[2]} } ${s[3]}`)
 if (siteBad.length) {
   console.error(
-    `토큰 밖 값 검사 실패 — 자리 허용 ${siteBad.length}건\n- ${siteBad.join("\n- ")}`
+    `토큰 밖 값 검사 실패 — 위치 허용 ${siteBad.length}건\n- ${siteBad.join("\n- ")}`
   )
   if (!bad.length) process.exit(1)
 }
-const siteLine = `자리 허용 ${siteUsed.size}/${SITES.length}(${["데모", "heroui", "명세", "관계"].map((k) => `${k} ${byKind.get(k) ?? 0}`).join(" · ")})`
+const siteLine = `위치 허용 ${siteUsed.size}/${SITES.length}(${["데모", "heroui", "명세", "관계"].map((k) => `${k} ${byKind.get(k) ?? 0}`).join(" · ")})`
 if (bad.length) {
   const byFile = new Map()
   for (const b of bad) byFile.set(b.file, (byFile.get(b.file) ?? 0) + 1)

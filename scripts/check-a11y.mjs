@@ -140,7 +140,7 @@ async function measure(own, browser, base, [path, width, mode]) {
             ? `✗ ${at} — 빈줄(감춘 블록 싸개 · 안에 ${b.inner}) ${b.where} — .kui-sr-only 대신 .kui-sr-block`
             : b.kind === "focus"
               ? `✗ ${at} — 빈줄(빈 포커스 자리) ${b.where} — 비었을 때는 tabindex를 떼고 포커스를 옮길 때만 붙임`
-              : `✗ ${at} — 빈줄(블록 사이 빈 감춘 요소) ${b.where} — 지우거나 뒤 블록의 글 첫머리로`
+              : `✗ ${at} — 빈줄(블록 사이 빈 숨긴 요소) ${b.where} — 지우거나 뒤 블록의 글 첫머리로`
         )
       }
     for (const v of result) {

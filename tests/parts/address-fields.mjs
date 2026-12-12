@@ -36,7 +36,7 @@ const failedShown = (t, id) =>
 export default {
   slug: "address-fields",
   tests: {
-    "W2 D2 21 데모 — 실제 주소 찾기 창은 앱이 넣는다는 한 줄(패키지는 서비스를 부르지 않음)":
+    "W2 D2 21 데모 — 실제 주소 찾기 다이얼로그는 앱이 넣는다는 한 줄(패키지는 서비스를 호출하지 않음)":
       async (t) => {
         await t.open()
         t.eq(
@@ -45,7 +45,7 @@ export default {
           "한 줄"
         )
       },
-    "UC-21-01 · 10 버튼으로 엶 — 처리 중(너비 그대로) · 고르면 두 칸 · 오류가 지워지고 상세 주소에 포커스 · 상세는 남음":
+    "UC-21-01 · 10 버튼으로 엶 — 처리 중(너비 그대로) · 고르면 두 필드 · 오류가 지워지고 상세 주소에 포커스 · 상세는 남음":
       async (t) => {
         await t.open()
         await t.$("@save").click()
@@ -82,12 +82,12 @@ export default {
         )
         const busy = await t.page.evaluate(() => window.__busy)
         const on = busy.find((x) => x[0] === "true")
-        t.ok(on && !on[2], `처리 중(창 전) ${JSON.stringify(busy)}`)
+        t.ok(on && !on[2], `처리 중(다이얼로그 전) ${JSON.stringify(busy)}`)
         t.eq(on[1], w, "너비")
         t.eq(
           await btn(t, "a").getAttribute("aria-disabled"),
           null,
-          "창이 뜨면 풀림"
+          "다이얼로그가 뜨면 풀림"
         )
         // 상세 주소에 포커스가 오는 때 다이얼로그가 아직 있었는지 적는다(다이얼로그는 고른 뒤 0.15초에 사라짐)
         await input(t, "a", "detail").evaluate((x) => {
@@ -110,7 +110,7 @@ export default {
         t.eq(
           await t.page.evaluate(() => window.__early),
           false,
-          "창이 있는 동안은 기다림"
+          "다이얼로그가 있는 동안은 기다림"
         )
         t.eq(
           await value(t, "a"),
@@ -152,7 +152,7 @@ export default {
       await t.wait(400)
       t.eq((await value(t, "a")).detail, "5층", "상세")
     },
-    "UC-21-02 잠긴 칸 — 손가락 커서 · 누르면 창 · 손으로 못 적음 · 설명":
+    "UC-21-02 잠긴 필드 — 손가락 커서 · 누르면 다이얼로그 · 손으로 못 적음 · 설명":
       async (t) => {
         await t.open()
         for (const part of ["zip", "address"]) {
@@ -170,7 +170,7 @@ export default {
           await t.type("1")
           t.eq(await input(t, "a", part).inputValue(), "", `${part} 못 적음`)
         }
-        t.eq(await opens(t, "a"), "2", "창 두 번")
+        t.eq(await opens(t, "a"), "2", "다이얼로그 두 번")
       },
     "UC-21-03 포커스가 오면 preload · Enter · Space로 엶 · 제출 0 · 스크롤 0":
       async (t) => {
@@ -179,7 +179,7 @@ export default {
         t.ok(Number(await t.$("@a-preloads").textContent()) >= 1, "preload")
         for (const k of ["Enter", "Space"]) {
           await input(t, "a", "zip").focus()
-          // 포커스가 건 스크롤(파이어폭스는 다음 그림 템플릿)이 끝난 위치 → 다이얼로그가 뜬 뒤 스크롤이 멈춘 위치
+          // 포커스가 건 스크롤(파이어폭스는 다음 프레임)이 끝난 위치 → 다이얼로그가 뜬 뒤 스크롤이 멈춘 위치
           const { top: y } = await t.settledScroll(null, { frames: 3 })
           await t.page.keyboard.press(k)
           await dialog(t).waitFor()
@@ -190,7 +190,7 @@ export default {
         t.eq(await t.$("@sent").textContent(), "", "제출 0")
         t.eq(await errs(t, "a", "zip"), [], "제출되지 않아 오류 없음")
       },
-    "UC-21-04 Tab — 기본은 우편번호 → 버튼 → 주소 → 상세, 회사 꼴은 주소를 건너뜀 · 눌러도 포커스와 창 없음 · 폼 값에 실림":
+    "UC-21-04 Tab — 기본은 우편번호 → 버튼 → 주소 → 상세, 회사 variant는 주소를 건너뜀 · 눌러도 포커스와 다이얼로그 없음 · 폼 값에 포함됨":
       async (t) => {
         await t.open()
         const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
@@ -203,11 +203,14 @@ export default {
         t.ok(await active(input(t, "a", "detail")), "상세")
         await btn(t, "company").focus()
         await t.page.keyboard.press(tab)
-        t.ok(await active(input(t, "company", "detail")), "회사 꼴은 건너뜀")
+        t.ok(
+          await active(input(t, "company", "detail")),
+          "회사 variant는 건너뜀"
+        )
         await input(t, "company", "address").click()
         await t.wait(400)
         t.ok(!(await active(input(t, "company", "address"))), "포커스 없음")
-        t.eq(await opens(t, "company"), "0", "창 없음")
+        t.eq(await opens(t, "company"), "0", "다이얼로그 없음")
         t.eq(
           [
             await t.css(box("company", "address"), "cursor"),
@@ -240,7 +243,7 @@ export default {
           "폼 값"
         )
       },
-    "UC-21-05 열리는 중 여러 번 눌러도 창 하나": async (t) => {
+    "UC-21-05 열리는 중 여러 번 눌러도 다이얼로그 하나": async (t) => {
       await t.open()
       // 열리는 0.3초 안에 — 느린 엔진에서도 같은 때에
       await t.$("@a").evaluate((root) => {
@@ -251,7 +254,7 @@ export default {
       })
       await dialog(t).waitFor()
       t.eq(await opens(t, "a"), "1", "open 1회")
-      t.eq(await dialog(t).count(), 1, "창 하나")
+      t.eq(await dialog(t).count(), 1, "다이얼로그 하나")
     },
     "포커스는 한 번만 옴 · 그사이 사람이 옮긴 포커스를 빼앗지 않음(05 56 · 102 — giveFocusBack 한 길)":
       async (t) => {
@@ -259,7 +262,7 @@ export default {
           ["pick-13529", "detail"],
           ["dismiss", "button"],
         ])
-          for (const when of ["창이 빠지자마자", "온 바로 뒤"]) {
+          for (const when of ["다이얼로그가 빠지자마자", "온 바로 뒤"]) {
             await t.open()
             await btn(t, "a").click()
             await dialog(t).waitFor()
@@ -332,12 +335,12 @@ export default {
       await t.wait(400)
       t.eq((await value(t, "a")).zip, "04524", "마지막 것")
     },
-    "UC-21-06 · 07 거절 — 두 칸이 풀림 · 안내(role status) · 다시 잠기지 않음 · 손으로 적어 냄":
+    "UC-21-06 · 07 거절 — 두 필드가 풀림 · 안내(role status) · 다시 잠기지 않음 · 손으로 적어 냄":
       async (t) => {
         // 데모의 불러오기 흉내 0.3초(setTimeout) — 쥔 시계로(실제 시간 0.6초로 검사하면 부하에서 타이머가 늦어 안내가 비었다)
         await t.openHeld({ theme: "web" })
         const st = t.page.locator('[data-testid="fails"] [role="status"]')
-        t.eq(await st.count(), 1, "늘 있는 자리")
+        t.eq(await st.count(), 1, "늘 있는 영역")
         t.eq(await st.textContent(), "", "처음은 빔")
         await btn(t, "fails").click()
         await t.tick(300)
@@ -400,7 +403,9 @@ export default {
         )
         t.eq(await opens(t, "a"), "0", "포커스만으로 열리지 않음")
       },
-    "UC-21-09 오류가 두 줄이어도 버튼과 칸의 위가 같음(세 밀도)": async (t) => {
+    "UC-21-09 오류가 두 줄이어도 버튼과 필드의 위가 같음(세 밀도)": async (
+      t
+    ) => {
       for (const density of DENSITIES)
         for (const id of ["a", "long", "s-error"]) {
           await t.open({ density })
@@ -443,7 +448,7 @@ export default {
           await failedShown(t, id)
           const z = await t.rect(box(id, "zip"))
           const s = await t.rect(`[data-testid="${id}"] .kui-address-failed`)
-          t.eq(s.y >= z.bottom, below, `${id} 안내 자리`)
+          t.eq(s.y >= z.bottom, below, `${id} 안내 위치`)
           if (!below) t.near(s.y, z.y, 0.1, `${id} 안내의 위`)
           const w = await t.rect(`@${id}`)
           t.ok(s.right <= w.right + 0.5, `${id} 넘침`)
@@ -486,36 +491,37 @@ export default {
           "잠김"
         )
       },
-    "05 20-27 비활성 · 읽기 전용 · 저장 중에는 창이 열리지 않음": async (t) => {
-      await t.open({ theme: "web" })
-      for (const id of ["s-disabled", "s-readonly", "s-pending"]) {
-        await input(t, id, "zip").click({ force: true })
-        await btn(t, id).click({ force: true })
-        if (id !== "s-disabled") {
-          await input(t, id, "zip").focus()
-          await t.page.keyboard.press("Enter")
+    "05 20-27 비활성 · 읽기 전용 · 저장 중에는 다이얼로그가 열리지 않음":
+      async (t) => {
+        await t.open({ theme: "web" })
+        for (const id of ["s-disabled", "s-readonly", "s-pending"]) {
+          await input(t, id, "zip").click({ force: true })
+          await btn(t, id).click({ force: true })
+          if (id !== "s-disabled") {
+            await input(t, id, "zip").focus()
+            await t.page.keyboard.press("Enter")
+          }
+          await t.wait(450)
+          t.eq(await opens(t, id), "0", `${id} 다이얼로그`)
         }
-        await t.wait(450)
-        t.eq(await opens(t, id), "0", `${id} 창`)
-      }
-      t.ok(await input(t, "s-disabled", "zip").isDisabled(), "비활성")
-      t.eq(
-        await input(t, "s-readonly", "detail").evaluate((x) => x.readOnly),
-        true,
-        "읽기 전용 상세"
-      )
-      t.eq(
-        await btn(t, "s-pending").isDisabled(),
-        false,
-        "저장 중 버튼은 모양 그대로"
-      )
-      t.eq(
-        await t.css('[data-testid="s-pending"] .kui-button', "opacity"),
-        "1",
-        "흐리지 않음"
-      )
-    },
-    "강제 색상 — 잠긴 칸의 테두리": Object.assign(
+        t.ok(await input(t, "s-disabled", "zip").isDisabled(), "비활성")
+        t.eq(
+          await input(t, "s-readonly", "detail").evaluate((x) => x.readOnly),
+          true,
+          "읽기 전용 상세"
+        )
+        t.eq(
+          await btn(t, "s-pending").isDisabled(),
+          false,
+          "저장 중 버튼은 모양 그대로"
+        )
+        t.eq(
+          await t.css('[data-testid="s-pending"] .kui-button', "opacity"),
+          "1",
+          "흐리지 않음"
+        )
+      },
+    "강제 색상 — 잠긴 필드의 테두리": Object.assign(
       async (t) => {
         if (t.engine === "webkit") return
         await t.open()
@@ -524,7 +530,7 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
-    "UC-21-13 · 05 20-5 하이드레이션 전 — 잠긴 칸 누름은 아무 일 없고 상세 주소의 글은 남음":
+    "UC-21-13 · 05 20-5 하이드레이션 전 — 잠긴 필드 클릭은 아무 일 없고 상세 주소의 글은 남음":
       async (t) => {
         await beforeHydration(t, "address-fields", async () => {
           await input(t, "early", "zip").click()
@@ -537,7 +543,7 @@ export default {
           { zip: "", address: "", detail: "5층" },
           "값"
         )
-        t.eq(await opens(t, "early"), "0", "창 없음")
+        t.eq(await opens(t, "early"), "0", "다이얼로그 없음")
       },
   },
 }

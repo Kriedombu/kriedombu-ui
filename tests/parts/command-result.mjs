@@ -17,7 +17,7 @@ export default [
   {
     slug: "command-result",
     tests: {
-      "W2 D2 66 실패의 다시 시도는 얇은 버튼(sm) — 높이 --kui-c-h-sm(촘촘 28) · 옆 여백 --kui-c-px-sm · 1 Button의 sm과 같음 · 세 밀도 · 자리 이름은 넘긴 command-retry(D8 후속)":
+      "W2 D2 66 실패의 다시 시도는 얇은 버튼(sm) — 높이 --kui-c-h-sm(촘촘 28) · 옆 여백 --kui-c-px-sm · 1 Button의 sm과 같음 · 세 밀도 · 슬롯 이름은 전달한 command-retry(D8 후속)":
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
             await t.open({ density: d })
@@ -42,7 +42,7 @@ export default [
             )
           }
         },
-      "성공 — 65 성공 꼴로 같은 자리에 남음(저절로 사라지지 않음)": async (
+      "성공 — 65 성공 variant로 같은 위치에 남음(저절로 사라지지 않음)": async (
         t
       ) => {
         await t.open()
@@ -53,7 +53,7 @@ export default [
         await t.wait(5000)
         t.eq(await a.count(), 1, "5초 뒤에도 남음")
       },
-      "읽기 — polite · atomic 자리 하나 · 안쪽 역할 없음 · 같은 글도 다시":
+      "읽기 — polite · atomic 라이브 리전 하나 · 안쪽 역할 없음 · 같은 글도 다시":
         async (t) => {
           await t.open()
           const s = t.$("@slot")
@@ -74,7 +74,7 @@ export default [
               )
               .count(),
             0,
-            "안쪽 읽는 자리 0"
+            "안쪽 라이브 리전 0"
           )
           // 같은 글을 다시 — 슬롯의 내용이 바뀌어야(다시 그려져야) 읽힌다
           await t.page.evaluate(() => {
@@ -90,12 +90,14 @@ export default [
           t.eq(await t.page.evaluate(() => window.__n), 1, "한 번 다시 그림")
           t.eq(await active(t), "ok", "포커스는 버튼에 그대로")
         },
-      "focus — 자리로 포커스 · 그때는 live를 꺼 포커스로만 읽힘": async (t) => {
+      "focus — 영역으로 포커스 · 그때는 live를 꺼 포커스로만 읽힘": async (
+        t
+      ) => {
         await t.open()
         await t.$("@cancel-OR-1").focus()
         await t.page.keyboard.press("Enter")
         await t.wait(300)
-        t.eq(await active(t), "slot", "자리")
+        t.eq(await active(t), "slot", "영역")
         t.eq(await t.$("@slot").getAttribute("aria-live"), "off", "포커스로만")
         t.eq(
           await t.$("@slot").evaluate((el) => {
@@ -125,8 +127,8 @@ export default [
         async (t) => {
           await t.open()
           const tab = (id) => t.$(`@${id}`).getAttribute("tabindex")
-          t.eq(await tab("slot"), null, "빈 자리")
-          t.eq(await tab("initial"), null, "미리 채운 자리")
+          t.eq(await tab("slot"), null, "빈 영역")
+          t.eq(await tab("initial"), null, "미리 채운 영역")
           await t.$("@ok").click()
           t.eq(await tab("slot"), null, "포커스를 옮기지 않는 결과")
           await t.$("@cancel-OR-1").focus()
@@ -136,7 +138,7 @@ export default [
             null,
             { timeout: WAIT_MS }
           )
-          t.eq(await tab("slot"), "-1", "포커스를 옮긴 자리")
+          t.eq(await tab("slot"), "-1", "포커스를 옮긴 영역")
           // 포커스가 있는 채로 비움(사람의 클릭은 포커스를 옮기므로 스크립트로)
           await t.$("@empty").evaluate((el) => el.click())
           await t.$('[data-testid="slot"][data-empty]').waitFor({
@@ -154,7 +156,7 @@ export default [
             { timeout: WAIT_MS }
           )
         },
-      "focus — 확인 창이 닫힌 뒤에 옮김": async (t) => {
+      "focus — 확인 다이얼로그가 닫힌 뒤에 옮김": async (t) => {
         await t.open()
         // 다이얼로그 컴포넌트(56)가 닫히기 전이라 같은 data-slot의 조각을 띄웠다 지운다
         await t.page.evaluate(() => {
@@ -231,7 +233,7 @@ export default [
           .catch(() => {})
         t.eq(await text(t), "다시 처리했습니다", "새 결과")
       },
-      "reload: true(G11) — 시스템이 그린 「화면 새로고침」 하나(sm · 다시 시도 없음 · 자리 이름 command-reload) · 누르면 질의 · 조각 그대로 문서째 다시 엶":
+      "reload: true(G11) — 시스템이 그린 「화면 새로고침」 하나(sm · 다시 시도 없음 · 슬롯 이름 command-reload) · 누르면 질의 · 조각 그대로 문서째 다시 엶":
         async (t) => {
           await t.open({ k: "1" })
           await t.page.evaluate(() => {
@@ -286,7 +288,7 @@ export default [
               .locator('[data-testid="slot"] [data-slot="alert"]')
               .count(),
             0,
-            "결과 자리가 빔"
+            "결과 영역이 빔"
           )
         },
       "잇따라 둘 — 뒤의 것 하나만": async (t) => {
@@ -301,7 +303,7 @@ export default [
         )
         t.eq(await text(t), "뒤의 결과", "뒤의 것")
       },
-      "빈 자리 — 높이와 여백 0 · display:none 아님": async (t) => {
+      "빈 영역 — 높이와 여백 0 · display:none 아님": async (t) => {
         await t.open()
         t.ok((await t.css("@slot", "display")) !== "none", "숨기지 않음")
         t.eq(await t.css("@slot", "position"), "absolute", "흐름에서 빠짐")
@@ -317,9 +319,9 @@ export default [
         await t.$("@ok").click()
         t.ok((await top(t, "@after-slot")) > y, "결과가 자리를 가짐")
         await t.$("@empty").click()
-        t.eq(await top(t, "@after-slot"), y, "처음 자리")
+        t.eq(await top(t, "@after-slot"), y, "처음 위치")
       },
-      "자리 둘 — 제 자리에만 · id · 포커스": async (t) => {
+      "영역 둘 — 제 영역에만 · id · 포커스": async (t) => {
         await t.open()
         await t.$("@to-a").click()
         t.eq(await text(t, "slot-a"), "위 슬롯의 결과", "위")
@@ -334,7 +336,7 @@ export default [
         await t.$("@to-b").click()
         await t.wait(250)
         t.eq(await text(t, "slot-b"), "아래 슬롯의 결과", "아래")
-        t.eq(await active(t), "slot-b", "그 자리로 포커스")
+        t.eq(await active(t), "slot-b", "그 영역으로 포커스")
         t.eq(await text(t, "slot-a"), "위 슬롯의 결과", "위는 그대로")
       },
       "initial — 처음부터 보이고 포커스를 빼앗지 않음 · 새로고침하면 빔":
@@ -370,7 +372,7 @@ export default [
             t.eq(
               [await top(t, "@after-line"), await top(t, "@after-badge")],
               a,
-              `${density} 아래 자리`
+              `${density} 아래 위치`
             )
             t.eq(
               await t

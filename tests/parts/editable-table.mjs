@@ -66,17 +66,17 @@ export default [
           t.eq(
             await css(t, '[data-testid="live"] th', "fontWeight"),
             "500",
-            "머리 500(05 30-30)"
+            "헤더 500(05 30-30)"
           )
           t.eq(
             await css(t, '[data-testid="live"] th', "color"),
             await t.token('[data-testid="live"]', "muted"),
-            "머리 muted"
+            "헤더 muted"
           )
           t.eq(
             await css(t, cell("live", "r1", "수량"), "textAlign"),
             "end",
-            "수 칸 오른쪽"
+            "수 셀 오른쪽"
           )
         },
       "글자마다 onChange · 떠날 때 onCommit 한 번 · Enter는 확정만(폼 제출 0) · 같은 값은 부르지 않음 · Enter 뒤 떠남은 다시 부르지 않음(UC-115-01 · 03 · 05 30-25)":
@@ -159,7 +159,7 @@ export default [
             "× 아이콘"
           )
         },
-      "주의 — 테두리 warning 옅은 글 + 바탕 옅은 칸 · 메시지가 생겨도 열 너비 그대로 · 다른 칸은 위 정렬(UC-115-06)":
+      "주의 — 테두리 warning 옅은 글 + 바탕 소프트 배경 · 메시지가 생겨도 열 너비 그대로 · 다른 셀은 위 정렬(UC-115-06)":
         async (t) => {
           await t.open({ theme: "web" })
           // r3은 주의가 걸린 채 시작 — 5.00 → 3.00이면 메시지가 사라진다(합계 60 → 36은 같은 너비이라 열 너비는 메시지만 본다)
@@ -178,7 +178,7 @@ export default [
           t.eq(
             (await t.rect(cell("live", "r3", "품목"))).y,
             otherY,
-            "다른 칸 위 정렬"
+            "다른 셀 위 정렬"
           )
           t.eq(
             await css(t, p, "borderTopColor"),
@@ -191,7 +191,7 @@ export default [
             "바탕"
           )
         },
-      "Tab은 칸마다 왼쪽 → 오른쪽 · 다음 줄 · 읽기 칸은 건너뜀(7줄 × 4칸 = 28 · UC-115-02)":
+      "Tab은 셀마다 왼쪽 → 오른쪽 · 다음 행 · 읽기 셀은 건너뜀(7행 × 4셀 = 28 · UC-115-02)":
         async (t) => {
           await t.open()
           const first = cell("live", "r1", "품목")
@@ -210,15 +210,15 @@ export default [
             seen.push(inside)
             await t.page.keyboard.press("Tab")
           }
-          t.eq(seen.length, 28, "칸 수")
+          t.eq(seen.length, 28, "셀 수")
           t.eq(
             seen.slice(0, 5),
             ["r1:0", "r1:1", "r1:2", "r1:3", "r2:0"],
             "차례"
           )
-          t.ok(!seen.some((s) => s.endsWith(":4")), "읽기 칸 없음")
+          t.ok(!seen.some((s) => s.endsWith(":4")), "읽기 셀 없음")
         },
-      "줄 저장 — 저장 중 · 저장함(muted · role=status) · 실패(× · role=alert) · 다시 시도 → 저장함(UC-115-07 · 08)":
+      "행 저장 — 저장 중 · 저장함(muted · role=status) · 실패(× · role=alert) · 다시 시도 → 저장함(UC-115-07 · 08)":
         async (t) => {
           await t.open()
           const a = cell("live", "r1", "품목")
@@ -266,7 +266,7 @@ export default [
           )
           t.eq(await t.page.locator(alert).count(), 0, "실패 걷힘")
         },
-      "칸 이름 「{줄} {열}」 · 표 이름 caption · 메시지 id가 겹치지 않음(UC-115-07)":
+      "셀 이름 「{행} {열}」 · 표 이름 caption · 메시지 id가 겹치지 않음(UC-115-07)":
         async (t) => {
           await t.open()
           t.eq(
@@ -279,7 +279,7 @@ export default [
               .locator(cell("live", "r2", "수량"))
               .getAttribute("aria-label"),
             "Paper box 수량",
-            "칸 이름"
+            "셀 이름"
           )
           const ids = await t.page
             .locator('[data-slot="editable-table"] [id]')
@@ -302,7 +302,7 @@ export default [
         })
         t.eq(count(await log(t, "live"), "commit r7"), 0, "조합 중")
       },
-      "선택 칸 — 고르면 확정 · 행 끝 버튼과 마지막 칸 Enter가 onSubmitRow(05 30-25 · 30-29)":
+      "선택 셀 — 고르면 확정 · 행 끝 버튼과 마지막 셀 Enter가 onSubmitRow(05 30-25 · 30-29)":
         async (t) => {
           await t.open()
           const trig =
@@ -318,7 +318,7 @@ export default [
           const last = cell("row", "r2", "단가")
           await t.page.locator(last).click()
           await t.page.keyboard.press("Enter")
-          t.ok((await log(t, "row")).includes("submit r2"), "마지막 칸 Enter")
+          t.ok((await log(t, "row")).includes("submit r2"), "마지막 셀 Enter")
           await t.page
             .locator('[data-testid="row"] tr[data-row-id="r3"]')
             .getByRole("button", { name: "Label roll 저장" })
@@ -329,7 +329,7 @@ export default [
           t.eq(
             count(await log(t, "row"), "submit r2"),
             1,
-            "마지막이 아닌 칸은 줄 저장 아님"
+            "마지막이 아닌 셀은 행 저장 아님"
           )
         },
       "읽기 전용은 Tab이 닿고 surface-secondary · 비활성은 0.5이고 안 닿음 · 표 전체 비활성(UC-115-11 · 05 30-24)":
@@ -379,7 +379,7 @@ export default [
             "0줄"
           )
         },
-      "입력 창 안 — 바뀐 칸의 Esc는 되돌리고 창은 열림 · 안 바뀌었으면 창이 닫힘(05 30-26)":
+      "입력 창 안 — 바뀐 셀의 Esc는 되돌리고 창은 열림 · 안 바뀌었으면 창이 닫힘(05 30-26)":
         async (t) => {
           await t.open()
           await hydrated(t, '[data-testid="open-dialog"]')
@@ -399,7 +399,7 @@ export default [
           await t.page.keyboard.press("Escape")
           await t.page.locator(input).waitFor({ state: "detached" })
         },
-      "360 — 표 안에서 넘김 · 쪽 넘침 0 · 인쇄에서 입력은 글로(UC-115-10 · 05 30-18)":
+      "360 — 표 안에서 넘김 · 페이지 넘침 0 · 인쇄에서 입력은 글로(UC-115-10 · 05 30-18)":
         async (t) => {
           for (const w of [360, 320]) {
             await t.page.setViewportSize({ width: w, height: 800 })

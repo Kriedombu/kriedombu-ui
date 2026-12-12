@@ -18,7 +18,7 @@ import { readShaList } from "./lib/visual-shots.mjs"
 
 const list = readShaList()
 if (!list?.판) {
-  console.error(`기준 목록에 판이 없다: ${SHA_FILE}`)
+  console.error(`기준 목록에 커밋이 없다: ${SHA_FILE}`)
   process.exit(2)
 }
 const dir = path.resolve(
@@ -44,7 +44,7 @@ if (!existsSync(path.join(dir, "package.json"))) {
   })
   const x = extractTar(null, dir, { input: tar })
   if (x.status) {
-    console.error(`판 ${list.판.slice(0, 7)}을 풀지 못했다`)
+    console.error(`커밋 ${list.판.slice(0, 7)}을 풀지 못했다`)
     process.exit(1)
   }
 }
@@ -62,7 +62,7 @@ if (process.env.VISUAL_RESTORE_KEEP !== "1")
   rmSync(dir, { recursive: true, force: true })
 console.log(
   code
-    ? `복원: 판 ${list.판.slice(0, 7)}에서 찍은 그림이 목록과 다른 것이 있다(위) — 그 줄은 캐시에 넣지 않았다`
-    : `복원: 판 ${list.판.slice(0, 7)}의 그림을 캐시에 넣었다`
+    ? `복원: 커밋 ${list.판.slice(0, 7)}에서 찍은 그림이 목록과 다른 것이 있다(위) — 그 항목은 캐시에 넣지 않았다`
+    : `복원: 커밋 ${list.판.slice(0, 7)}의 그림을 캐시에 넣었다`
 )
 process.exit(code)

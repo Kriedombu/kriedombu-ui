@@ -49,8 +49,8 @@ export default function Page() {
           ))}
         </div>
       </div>
-      <Panel title="겹친 판">
-        <Panel title="안쪽 판">안쪽</Panel>
+      <Panel title="겹친 패널">
+        <Panel title="안쪽 패널">안쪽</Panel>
       </Panel>
     </div>
   )

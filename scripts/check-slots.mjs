@@ -109,11 +109,11 @@ if (!spreads) {
 }
 if (bad.length) {
   console.error(
-    `자리 이름 검사 실패 ${bad.length}건 — 받은 속성을 펼친 뒤에 data-slot을 적어 부르는 쪽이 넘긴 이름을 덮는다. domProps(받은 것, "이름")으로 준다`
+    `슬롯 이름 검사 실패 ${bad.length}건 — 받은 속성을 펼친 뒤에 data-slot을 적어 호출하는 쪽이 전달한 이름을 덮어쓴다. domProps(받은 것, "이름")으로 준다`
   )
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 console.log(
-  `자리 이름 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 받은 속성을 펼친 자리 ${spreads} · 따로 적은 data-slot ${slotted}곳 모두 그 앞이거나 받은 속성이 없는 자리`
+  `슬롯 이름 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 받은 속성을 펼친 곳 ${spreads} · 따로 적은 data-slot ${slotted}곳 모두 그 앞이거나 받은 속성이 없는 곳`
 )

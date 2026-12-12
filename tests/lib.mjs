@@ -138,7 +138,7 @@ export const injectLate = async (ctx) => {
       if (document.head) put()
       else addEventListener("DOMContentLoaded", put)
     }, anim)
-  // LATE_SCROLL=1: 문서 스크롤을 부드럽게(html scroll-behavior: smooth) — 포커스 · 클릭이 건 문서 스크롤이 여러 그림 템플릿에 걸쳐 늦게 끝남(앱이 부드러운 굴림을 켠 패턴).
+  // LATE_SCROLL=1: 문서 스크롤을 부드럽게(html scroll-behavior: smooth) — 포커스 · 클릭이 건 문서 스크롤이 여러 프레임에 걸쳐 늦게 끝남(앱이 부드러운 굴림을 켠 패턴).
   // 클릭 · 포커스 바로 뒤 scrollY를 한 번 읽는 패턴은 굴림이 시작도 안 한 값을 읽어 놓친다 — 멈춘 뒤(t.settledScroll) 읽는 테스트가 옛 패턴(결함 F7 되돌림)에서 실패여야 한다(2026-12-08)
   if (process.env.LATE_SCROLL)
     await ctx.addInitScript(() => {
@@ -306,9 +306,9 @@ export const busyBeside = async (t, sel, what, placement = "start") => {
 }
 
 /**
- * 페이지 안에서 그림 템플릿을 돌며 「조건이 될 때까지 다시 읽는다」(Playwright web-first assertion · expect.poll과 같은 생각 — 시각을 세지 않는다).
- * 읽은 열쇠가 그림 템플릿 o.frames 번 잇달아 같고 o.kind의 조건이 맞으면 값을 돌려주고, o.timeout(ms)을 넘으면 실패한다(조용히 통과하지 않는다).
- * 시계를 심은 페이지(page.clock)에서도 진짜 그림 템플릿 · 진짜 시각으로 돈다(__pwClock.builtins — 심은 시계는 requestAnimationFrame · Date를 바꾼다).
+ * 페이지 안에서 프레임을 돌며 「조건이 될 때까지 다시 읽는다」(Playwright web-first assertion · expect.poll과 같은 생각 — 시각을 세지 않는다).
+ * 읽은 열쇠가 프레임 o.frames 번 잇달아 같고 o.kind의 조건이 맞으면 값을 돌려주고, o.timeout(ms)을 넘으면 실패한다(조용히 통과하지 않는다).
+ * 시계를 심은 페이지(page.clock)에서도 진짜 프레임 · 진짜 시각으로 돈다(__pwClock.builtins — 심은 시계는 requestAnimationFrame · Date를 바꾼다).
  * locator.evaluate(fn, o)로 호출하면 a가 그 요소, page.evaluate(fn, o)로 호출하면 a가 o다(페이지 안으로 보내는 함수라 바깥 이름을 쓰지 않는다).
  * waitForFunction에 약속을 돌려주는 판정을 전달하지 않는다 — 약속 자체가 참으로 셈해 그 약속이 false로 풀려도 다시 검사하지 않고 끝난다(playwright-core coreBundle waitForFunctionExpression)
  */
@@ -376,7 +376,7 @@ const settleInPage = (a, b) => {
       value: v,
     }
   }
-  // 그림 템플릿이 아예 돌지 않으면(파이어폭스 rAF가 풀리지 않는 사례 — Mozilla 1937118 · Playwright 30399) 시간 초과를 tick 안에서만 세면
+  // 프레임이 아예 돌지 않으면(파이어폭스 rAF가 풀리지 않는 사례 — Mozilla 1937118 · Playwright 30399) 시간 초과를 tick 안에서만 세면
   // 영원히 기다린다(page.evaluate에는 시간 제한이 없다). 그래서 setTimeout 대비로 끝을 한 번 더 검사한다 — 멈춤을 이름 있는 실패로
   const later = B?.setTimeout ?? setTimeout
   return new Promise((resolve, reject) => {
@@ -396,7 +396,7 @@ const settleInPage = (a, b) => {
       () =>
         fail(
           new Error(
-            `${o.what} — ${o.timeout}ms 안에 멈추지 않음(그림 템플릿이 돌지 않음 · rAF ${ticks}번 · ${o.kind})`
+            `${o.what} — ${o.timeout}ms 안에 멈추지 않음(프레임이 돌지 않음 · rAF ${ticks}번 · ${o.kind})`
           )
         ),
       o.timeout + 1000
@@ -470,7 +470,7 @@ export const foldMotion = (page, sel, at = 75) =>
 
 /**
  * 전환 붙잡기 — 페이지 안에서 steps를 차례로 누르고(element.click) 누를 때마다 새로 생긴 target(과 그 가상 요소)의 prop 전환을 길이의 at 몫(0-1) 지점에 둔다.
- * 「누른 뒤 몇 템플릿 지나 읽은 값」을 고정 여유와 견주면 클릭 · 템플릿 · 읽기 사이의 실제 시간만큼 더 가 있어 부하에서 한도를 넘는다
+ * 「누른 뒤 몇 프레임 지나 읽은 값」을 고정 여유와 견주면 클릭 · 템플릿 · 읽기 사이의 실제 시간만큼 더 가 있어 부하에서 한도를 넘는다
  * (79 stepper 지연 주입 「이전 — 줄어드는 중」 · 여유 0.01 = 60초 전환의 0.6초 · 크로미움 동시 4에서 실패 2026-12-04).
  * 모두 한 일감 안에서 돈다 — 그동안 문서 시계가 가지 않아 앞 전환은 둔 지점 그대로이고, 다음 클릭의 새 전환은 그 값에서 시작한다
  * (CSS Transitions — 바뀌기 전 값 = 지금 모션의 값). 앞 전환을 멈춰(pause) 두면 파이어폭스는 되돌아가는 전환을 0에서 시작했다(10번에 4 · 2026-12-04) —
@@ -598,7 +598,7 @@ export async function openReady(
  * 너비를 바꾼 뒤 크기가 멈출 때까지 — 컴포넌트가 ResizeObserver로 측정한 너비를 상태에 넣고(차트 useBox · ButtonGroup · SplitPane …) React가 다시 그린다.
  * 그 그림은 ResizeObserver 알림(그림 갱신 단계) 뒤 React 스케줄러의 일감(MessageChannel)에서 나와, 느린 기계에서는 「바꾼 뒤 120ms」 안에 오지 않는다
  * (2026-12-04 스팀덱 webkit screen-7 상태 warn — 320에서 차트 svg가 아직 앞 너비 331). 반복마다 ① 내 MessageChannel 일감 하나(컴포넌트 알림이 건
- * React 일감 뒤 — 같은 일감 줄은 먼저 건 것이 먼저) ② 그림 템플릿 둘(그 그림의 크기 바뀜이 내 관찰자에 닿음)을 돌고, 한 반복 동안 크기 알림이 없으면 끝.
+ * React 일감 뒤 — 같은 일감 줄은 먼저 건 것이 먼저) ② 두 프레임(그 그림의 크기 바뀜이 내 관찰자에 닿음)을 돌고, 한 반복 동안 크기 알림이 없으면 끝.
  * 관찰자는 문서 · [data-slot] · svg(만든 차례로 알림 — 컴포넌트의 관찰자가 먼저 돎). 시각을 세지 않는다(상한 o.timeout에서 이름 있는 실패)
  * o.moving === "skip"(페이지 열기): 제 몸에 도는 모션(CSS 전환 · 키프레임 · Web Animations — getAnimations()의 playState "running")이 있는 요소의
  * 크기 알림은 세지 않는다. 그 바뀜은 ResizeObserver가 건 다시 그림이 아니라 모션이다 — 열기가 모션 끝까지 기다리면 처음 그림을 늦춰 검사하는 테스트
@@ -609,14 +609,14 @@ export async function openReady(
  * 쥔 시계를 ms 옮기고, 그 사이 돈 타이머가 건 다시 그림이 끝날 때까지 — 가짜 시계를 옮기는 곳은 이것 하나(t.tick · 판정 표 「시계」 · check:test-waits ㉘).
  * 타이머 콜백의 상태 바뀜은 React 스케줄러가 MessageChannel 일감으로 그린다 — 이 일감은 가짜 시계 밖이라 runFor가 돌아올 때 아직 그려지지 않았을 수 있다.
  * 옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 — +301에 「」 17/20 · 실제 0.5초 뒤 13/13 「감」 2026-12-10).
- * 그래서 내 MessageChannel 일감(React 일감 뒤 — 같은 줄은 건 차례대로) → 진짜 그림 템플릿 → 다시 일감(그림 뒤 효과가 건 일감)을 돈다. 시각을 세지 않는다
+ * 그래서 내 MessageChannel 일감(React 일감 뒤 — 같은 줄은 건 차례대로) → 진짜 프레임 → 다시 일감(그림 뒤 효과가 건 일감)을 돈다. 시각을 세지 않는다
  * 근거: Playwright Clock(https://playwright.dev/docs/clock) · HTML 일감 차례(https://html.spec.whatwg.org/multipage/web-messaging.html#message-ports)
  */
 export async function clockRun(page, ms) {
   await page.clock.runFor(ms)
   await page.evaluate(renderFlushedInPage)
 }
-/** 브라우저 안 — MessageChannel 일감 · 진짜 그림 템플릿 · 일감(쥔 시계의 requestAnimationFrame은 멈춰 있어 원래 것을 쓴다) */
+/** 브라우저 안 — MessageChannel 일감 · 진짜 프레임 · 일감(쥔 시계의 requestAnimationFrame은 멈춰 있어 원래 것을 쓴다) */
 export function renderFlushedInPage() {
   const B = globalThis.__pwClock?.builtins
   const raf = B?.requestAnimationFrame ?? requestAnimationFrame.bind(window)
@@ -877,7 +877,7 @@ export function guardPage(page) {
       // Playwright 클라이언트는 주 템플릿 이동을 framenavigated(세는 곳)로 먼저 내보낸 뒤 기다림을 푼다(패턴: 누른 뒤 사건이 늦게 와 거짓 실패 1/1470 · 2026-12-08)
       if (already && page.__kuiNav === page.__kuiBase)
         throw new Fail(
-          `waitForURL(${String(url)}) — 쪽을 연 뒤 아직 옮기지 않았는데 지금 주소 ${page.url()}가 이미 맞아 기다림이 아무것도 재지 않는다(바뀐 값을 고르는 식으로)`
+          `waitForURL(${String(url)}) — 페이지를 연 뒤 아직 옮기지 않았는데 지금 주소 ${page.url()}가 이미 맞아 기다림이 아무것도 검사하지 않는다(바뀐 값을 고르는 식으로)`
         )
     }
     const r = await rawUrl(url, opts)
@@ -904,11 +904,11 @@ export const hydratedEl = async (page, sel, timeout = WAIT_MS) => {
  * 앱이 미룬 포커스 이동이 끝날 때까지 — 키보드로 치기 전에(t.type · typeInto · 판정 표 침 · 키). check:test-waits ⑭가 직접 치기를 막는다.
  * 앱 · 컴포넌트는 포커스를 setTimeout(0) · requestAnimationFrame(두 겹까지)으로 미룬다(focusFirstError · refocus · Alert · segment-field).
  * 그 전에 치기 시작하면 치는 도중 포커스가 첫 세그먼트로 돌아가 글이 갈린다(stats-toolbar/시1 끝 필드 「1125.11.26」 — 부하에서 1번 ·
- * 데모 기록: 낸 때 1055ms → 치기 시작 1081 → 데모의 포커스 1105. 포커스를 한 템플릿 늦춘 주입 20번에 2번 실패 2026-12-03).
- * 브라우저 안에서 setTimeout 0 → rAF → rAF를 기다리면 그 앞에 걸린 콜백이 차례상 먼저 돈다 — 실제 시간을 세지 않는다(부하로 그림 템플릿이 늦어도
+ * 데모 기록: 낸 때 1055ms → 치기 시작 1081 → 데모의 포커스 1105. 포커스를 한 프레임 늦춘 주입 20번에 2번 실패 2026-12-03).
+ * 브라우저 안에서 setTimeout 0 → rAF → rAF를 기다리면 그 앞에 걸린 콜백이 차례상 먼저 돈다 — 실제 시간을 세지 않는다(부하로 프레임이 늦어도
  * 차례는 같다). 심은 시계(page.clock)가 흐르는 동안(install · setFixedTime — 페이지의 타이머 · rAF가 가짜여도 흐름)도 같은 가짜 타이머 차례라 같다.
  * 테스트가 시계를 멈췄으면(pauseAt 뒤 resume 전) 앱의 미룬 일도 시계를 옮길 때만 돈다 — 그때는 기다리지 않는다(기다리면 멈춘 시계에 걸려 끝나지 않음).
- * 하이드레이션 전(React 키가 없음)에도 그림 템플릿을 기다리지 않는다 — 앱 코드가 돌지 않고, 웹킷은 그동안 rAF를 돌리지 않을 수 있다.
+ * 하이드레이션 전(React 키가 없음)에도 프레임을 기다리지 않는다 — 앱 코드가 돌지 않고, 웹킷은 그동안 rAF를 돌리지 않을 수 있다.
  * 근거: 키는 그때 포커스 있는 요소로 간다 — 치기 전에 포커스가 자리 잡아야 한다(Playwright 입력 안내 「pressSequentially」 · toBeFocused)
  */
 export const focusSettled = (page) => {
@@ -917,8 +917,8 @@ export const focusSettled = (page) => {
     .evaluate(
       () =>
         new Promise((done) => {
-          // 하이드레이션 전(React가 아직 손대지 않음)에는 앱 코드가 돌지 않아 미룬 포커스도 없다 — 그림 템플릿을 기다리지 않는다.
-          // 웹킷은 스크립트를 붙잡아 둔 동안 그림 템플릿을 돌리지 않아 rAF가 오지 않는다(캔버스 보기 헤더에서 측정 — otp-field 「하이드레이션 전에 친 번호」 멈춤 2026-12-03)
+          // 하이드레이션 전(React가 아직 손대지 않음)에는 앱 코드가 돌지 않아 미룬 포커스도 없다 — 프레임을 기다리지 않는다.
+          // 웹킷은 스크립트를 붙잡아 둔 동안 프레임을 돌리지 않아 rAF가 오지 않는다(캔버스 보기 헤더에서 측정 — otp-field 「하이드레이션 전에 친 번호」 멈춤 2026-12-03)
           const el = document.querySelector("main") ?? document.body
           const live = Object.keys(el ?? {}).some((k) =>
             k.startsWith("__react")
@@ -1116,10 +1116,10 @@ export function tools({ page, engine, base, slug, path }) {
   const what = (target) =>
     target && typeof target === "object" ? String(target) : (target ?? "문서")
   /**
-   * 상자가 비지 않고(empty: true면 비어도 됨) 그림 템플릿 frames(기본 2) 동안 같으며, 그 요소나 감싼 것에 도는 모션이 없을 때의 위치(화면 기준).
-   * 들어오는 모션(다이얼로그 · 드로어 · 툴팁 · 메뉴 패널 · 바)의 첫 템플릿 값을 「다 들어온 값」으로 측정하지 않게 한다.
+   * 상자가 비지 않고(empty: true면 비어도 됨) 프레임 frames(기본 2) 동안 같으며, 그 요소나 감싼 것에 도는 모션이 없을 때의 위치(화면 기준).
+   * 들어오는 모션(다이얼로그 · 드로어 · 툴팁 · 메뉴 패널 · 바)의 첫 프레임 값을 「다 들어온 값」으로 측정하지 않게 한다.
    * 파이어폭스는 scaleY(0)인 막대의 상자를 svg 원점의 0×0으로 준다(측정 2026-11-29 · chart-bars) — 그래서 「비지 않음」이 기본.
-   * 파이어폭스는 셀 포커스의 스크롤을 다음 그림 템플릿에 한다 — 포커스 뒤에는 frames 3
+   * 파이어폭스는 셀 포커스의 스크롤을 다음 프레임에 한다 — 포커스 뒤에는 frames 3
    */
   const box = (target, { timeout = WAIT_MS, frames = 2, empty = false } = {}) =>
     settle(target, { kind: "box", timeout, frames, empty, what: what(target) })
@@ -1140,7 +1140,7 @@ export function tools({ page, engine, base, slug, path }) {
       return page.keyboard.type(text, opts)
     },
     /**
-     * 그 요소(와 감싼 것)의 모션이 끝나고 위치가 그림 템플릿 frames(기본 2) 동안 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 측정하던 불안정).
+     * 그 요소(와 감싼 것)의 모션이 끝나고 위치가 프레임 frames(기본 2) 동안 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 측정하던 불안정).
      * t.box와 같은 판정에 상자가 비어도 된다. 「:focus」는 포커스 있는 것(Tab 뒤 브라우저 · 웹킷 보정의 밀기가 끝날 때까지)
      */
     still: async (target, opts = {}) => {
@@ -1159,7 +1159,7 @@ export function tools({ page, engine, base, slug, path }) {
       await loc.evaluate(
         (el, th) =>
           new Promise((done) => {
-            // 알림 뒤 그 요소 안(감싼 그림 레이어 포함)의 모션이 다 끝날 때까지 그림 템플릿마다 본다
+            // 알림 뒤 그 요소 안(감싼 그림 레이어 포함)의 모션이 다 끝날 때까지 프레임마다 본다
             const quiet = () =>
               el
                 .getAnimations({ subtree: true })
@@ -1180,7 +1180,7 @@ export function tools({ page, engine, base, slug, path }) {
       )
       await box(loc, { empty: true })
     },
-    /** 그림 템플릿 n개가 지날 때까지(기본 2) — 「다음 그림 템플릿에 하는 일」 뒤에 */
+    /** 프레임 n개가 지날 때까지(기본 2) — 「다음 프레임에 하는 일」 뒤에 */
     frames: (n = 2) =>
       settle(null, {
         kind: "frames",
@@ -1189,14 +1189,14 @@ export function tools({ page, engine, base, slug, path }) {
         what: "템플릿",
       }),
     /**
-     * 브라우저가 스스로 거는 스크롤(선택 · 포커스 · 붙임 · 부드러운 굴림)이 끝난 뒤의 { top, left } — 그림 템플릿 frames(기본 2) 동안 같을 때.
-     * target이 없으면 문서. 파이어폭스는 select() 뒤 다음 그림 템플릿에 선택 끝을 보이게 굴린다(잼 2026-11-29 · text-area UC-14-05)
+     * 브라우저가 스스로 거는 스크롤(선택 · 포커스 · 붙임 · 부드러운 굴림)이 끝난 뒤의 { top, left } — 프레임 frames(기본 2) 동안 같을 때.
+     * target이 없으면 문서. 파이어폭스는 select() 뒤 다음 프레임에 선택 끝을 보이게 굴린다(잼 2026-11-29 · text-area UC-14-05)
      */
     settledScroll: (target, { timeout = WAIT_MS, frames = 2 } = {}) =>
       settle(target, { kind: "scroll", timeout, frames, what: what(target) }),
     /**
      * 문서를 y로 내리고(y가 null이면 내리지 않고) 스크롤 · 헤더가 멈출 때까지 — 헤더(80)가 줄어드는 모션(0.2초 — 그동안 아래 내용이 16 올라감)이
-     * 끝나고 문서 스크롤이 그림 템플릿 frames 동안 같을 때. scrolled가 참 · 거짓이면 헤더의 얇아짐 표시가 그렇게 될 때까지도.
+     * 끝나고 문서 스크롤이 프레임 frames 동안 같을 때. scrolled가 참 · 거짓이면 헤더의 얇아짐 표시가 그렇게 될 때까지도.
      * 움직이는 동안 누르면 Playwright가 「자리 안 정함」으로 다시 시도하며 문서를 맨 위로 굴린다(부하에서 측정)
      */
     scrolledTo: async (y, { scrolled, timeout = WAIT_MS, frames = 2 } = {}) => {
@@ -1215,7 +1215,7 @@ export function tools({ page, engine, base, slug, path }) {
      * (setTimeout · setInterval · Date · requestAnimationFrame)는 t.tick(ms)로만 간다. 앱 타이머의 앞 · 뒤(툴팁 지연 200 · 저장 흉내 500 ·
      * 디바운스 300)를 실제 시간(t.wait)으로 검사하면 부하에서 테스트 쪽 시간이 늘어 경계를 넘는다(tooltip 「200 앞」 · 판정 quantity-field/동1 2026-12-01).
      * 근거: Playwright Clock(https://playwright.dev/docs/clock) — 「pauseAt 뒤에는 runFor · fastForward를 부르기 전에 타이머가 돌지 않는다」.
-     * CSS 모션(전환 · 키프레임 · Web Animations)은 이 시계 밖이다 — 그 끝은 t.still · settle로 기다린다. 테스트 도구의 기다림(t.box 등)은 진짜 그림 템플릿으로 돈다
+     * CSS 모션(전환 · 키프레임 · Web Animations)은 이 시계 밖이다 — 그 끝은 t.still · settle로 기다린다. 테스트 도구의 기다림(t.box 등)은 진짜 프레임으로 돈다
      */
     openHeld: async (query = {}, time = CLOCK_T0) => {
       await page.clock.install({ time: new Date(time) })

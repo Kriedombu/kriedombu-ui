@@ -105,7 +105,7 @@ export default {
         t.eq(
           await t.$("@pending").getAttribute("role"),
           "status",
-          "자리는 늘 있음"
+          "라이브 리전은 늘 있음"
         )
         t.eq(await t.$("@pending").getAttribute("data-pending"), null, "끝남")
       },
@@ -150,7 +150,7 @@ export default {
       await t.wait(200)
       t.eq(await len(t), before + 1, "검색어는 쌓지 않음")
     },
-    "UC-101-06 한글 조합 — 조합 중에도 칸의 글로 0.3초 뒤 한 번 · 조합 끝의 같은 값은 다시 안 보냄":
+    "UC-101-06 한글 조합 — 조합 중에도 필드의 글로 0.3초 뒤 한 번 · 조합 끝의 같은 값은 다시 안 보냄":
       async (t) => {
         // 디바운스 300은 앱의 setTimeout — 쥔 시계로(실제 0.45초 뒤 한 번 읽으면 부하에서 알림 앞을 읽는다)
         await startHeld(t)
@@ -199,7 +199,7 @@ export default {
         await t.wait(500)
         t.eq(await instant(t), ["커피"], "또 안 나감")
       },
-    "UC-101-08 칸에 포커스가 있으면 밖 검색어가 덮지 않음 · 떠나 있으면 주소 값":
+    "UC-101-08 필드에 포커스가 있으면 밖 검색어가 덮지 않음 · 떠나 있으면 주소 값":
       async (t) => {
         await start(t)
         await t.$("@outside-q").click()
@@ -222,7 +222,7 @@ export default {
           "포커스 그대로"
         )
       },
-    "UC-101-09 하이드레이션 전에 친 「원두」 — 붙은 직후 칸에 남고 그 값으로 검색":
+    "UC-101-09 하이드레이션 전에 친 「원두」 — 하이드레이션 직후 필드에 남고 그 값으로 검색":
       async (t) => {
         const release = await holdScripts(
           t,
@@ -235,7 +235,7 @@ export default {
         t.eq(await q(t).inputValue(), "원두", "글이 남음")
         await urlHas(t, /q=원두/)
       },
-    "UC-101-10 받은 줄이 전부면 브라우저에서 거름(서버 0) · 아니면 서버에 한 번":
+    "UC-101-10 받은 행이 전부면 브라우저에서 거름(서버 0) · 아니면 서버에 한 번":
       async (t) => {
         await start(t, "?status=done")
         const rsc = countRsc(t.page)
@@ -252,7 +252,7 @@ export default {
         const shown = await rows(t)
         t.ok(
           shown.length > 0 && shown.every((r) => /원두/.test(r)),
-          `거른 줄 ${shown}`
+          `거른 행 ${shown}`
         )
         // 전부가 아님 — 서버
         await start(t)
@@ -284,7 +284,7 @@ export default {
         },
         { context: { javaScriptEnabled: false } }
       ),
-    "UC-101-13 검색 칸 종류 — 검색어가 있을 때만 다시 거름 · 칸만 바꾸면 주소 그대로":
+    "UC-101-13 검색 필드 종류 — 검색어가 있을 때만 다시 거름 · 필드만 바꾸면 주소 그대로":
       async (t) => {
         await start(t)
         await pick(t, "field", "주문번호").click()
@@ -316,7 +316,7 @@ export default {
       const shown = await rows(t)
       t.ok(
         shown.length === 6 && shown.every((r) => /완료/.test(r)),
-        `줄 ${shown.length}`
+        `행 ${shown.length}`
       )
     },
     "Esc · 지움 — Esc는 비우고 바로 · 다 지우면 0.3초 뒤 검색어가 빠짐": async (

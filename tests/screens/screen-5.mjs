@@ -23,7 +23,7 @@ export default {
   path: "/screens/admin/settings",
   tests: {
     ...stateTests(),
-    "W2 판정 5-1 칸 너비 — 담당자 이름 · 연락처 1/2(한 줄) · 회사 상호 · 사업자등록번호 1/2(한 줄 — 1/4는 구역 카드 안 107에 「123-45-67890」이 넘침) · 비밀번호 1/1 · 주소 1/1(칸 자리가 400 아래면 1/1 · 20 0-1)":
+    "W2 판정 5-1 필드 너비 — 담당자 이름 · 연락처 1/2(한 줄) · 회사 상호 · 사업자등록번호 1/2(한 줄 — 1/4는 섹션 카드 안 107에 「123-45-67890」이 넘침) · 비밀번호 1/1 · 주소 1/1(필드 슬롯이 400 아래면 1/1 · 20 0-1)":
       async (t) => {
         await begin(t)
         for (const w of [1280, 360]) {
@@ -65,7 +65,7 @@ export default {
               t.eq(
                 Math.abs(got[1].top - got[0].top) < 0.5,
                 got[0].slot >= 400,
-                `${w} ${id} 두 칸 ${got[0].slot >= 400 ? "한 줄" : "세로(400 아래)"}`
+                `${w} ${id} 두 필드 ${got[0].slot >= 400 ? "한 줄" : "세로(400 아래)"}`
               )
           }
         }
@@ -87,7 +87,7 @@ export default {
           "한 열"
         )
       },
-    "UC-화면5-02 · 70 테스트 담당자 「수정」 — 그 카드만 높이가 바뀌고(칸 둘이 한 줄이면 줄어듦 · W2 판정 5-1) 옆 카드의 높이와 자리 그대로 · 나머지 「수정」 잠김":
+    "UC-화면5-02 · 70 테스트 담당자 「수정」 — 그 카드만 높이가 바뀌고(필드 둘이 한 줄이면 줄어듦 · W2 판정 5-1) 옆 카드의 높이와 위치 그대로 · 나머지 「수정」 잠김":
       async (t) => {
         await begin(t)
         await t.open()
@@ -103,14 +103,14 @@ export default {
         t.eq(await box(t, sec("company")), before, "옆 카드 그대로")
         t.ok(await edit(t, "company").isDisabled(), "잠김")
       },
-    "UC-화면5-03 비밀번호 — 처음엔 가린 값 한 줄, 「수정」을 누르면 칸 · 「수정」 높이 28(촘촘)":
+    "UC-화면5-03 비밀번호 — 처음엔 가린 값 한 줄, 「수정」을 누르면 필드 · 「수정」 높이 28(촘촘)":
       async (t) => {
         await begin(t)
         await t.open()
         t.eq(
           await t.page.locator(`${sec("password")} input`).count(),
           0,
-          "칸 없음"
+          "필드 없음"
         )
         t.eq(
           await t.page.locator(`${sec("password")} .kui-hidden-value`).count(),
@@ -125,7 +125,7 @@ export default {
             .locator(`${sec("password")} input[type="password"]`)
             .count(),
           2,
-          "칸 둘"
+          "필드 둘"
         )
       },
     "UC-화면5-04 빈(전화 없음) — 「—」 · 읽는 글 「값 없음」": async (t) => {
@@ -134,7 +134,7 @@ export default {
       const v = await t.$(sec("manager")).textContent()
       t.ok(v.includes("—") && v.includes("값 없음"), v)
     },
-    "UC-화면5-05 · 06 저장 — 너비 그대로 · 두 번 눌러도 토스트 하나 · 보기 꼴 · 포커스는 그 「수정」":
+    "UC-화면5-05 · 06 저장 — 너비 그대로 · 두 번 눌러도 토스트 하나 · 보기 형태 · 포커스는 그 「수정」":
       async (t) => {
         await begin(t)
         await t.open()
@@ -179,7 +179,7 @@ export default {
             document.activeElement.dataset.slot === "section-edit"
         )
       },
-    "UC-화면5-07 거절 — 구역 안 알림 · 값 그대로 · 글은 「저장」 그대로":
+    "UC-화면5-07 거절 — 섹션 안 알림 · 값 그대로 · 글은 「저장」 그대로":
       async (t) => {
         await begin(t)
         await t.open({ state: "reject" })
@@ -188,7 +188,7 @@ export default {
           (
             await t.$(`${sec("company")} [role="alert"]`).textContent()
           ).includes("정산 기간"),
-          "구역 안"
+          "섹션 안"
         )
         t.eq(
           (await saveBtn(t, "company").textContent()).trim(),
@@ -203,7 +203,7 @@ export default {
           "값 그대로"
         )
       },
-    "UC-화면5-08 오류 — 첫 오류 칸에 포커스": async (t) => {
+    "UC-화면5-08 오류 — 첫 오류 필드에 포커스": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, `${sec("manager")} [data-slot="section-edit"]`)
@@ -230,14 +230,14 @@ export default {
       await t.page.locator('[data-leave="screen"]').first().waitFor()
       t.ok(t.page.url().includes("/settings"), "머무름")
     },
-    "UC-화면5-13 · 05 60·70-28 알림 스위치 — 바로 저장 · 실패하면 되돌림 + 토스트 · 구역과 상관없이 눌림":
+    "UC-화면5-13 · 05 60·70-28 알림 스위치 — 바로 저장 · 실패하면 되돌림 + 토스트 · 섹션과 상관없이 눌림":
       async (t) => {
         await begin(t)
         await t.open()
         const sw = t.page.locator('[data-testid="notify-ad"] input')
         await hydrated(t, '[data-testid="notify-ad"] input')
         await edit(t, "manager").click()
-        // 섹션이 열리며 첫 필드에 포커스가 간다 — 파이어폭스는 그 스크롤을 다음 그림 템플릿에 해, 위치를 측정한 뒤 옮겨 간 스위치를 헛누를 수 있다. 멈춘 뒤 누른다
+        // 섹션이 열리며 첫 필드에 포커스가 간다 — 파이어폭스는 그 스크롤을 다음 프레임에 해, 위치를 측정한 뒤 옮겨 간 스위치를 헛누를 수 있다. 멈춘 뒤 누른다
         await t.still('[data-testid="notify-ad"]', { frames: 3 })
         await t.$('[data-testid="notify-ad"] label').click()
         await t.page
@@ -281,7 +281,7 @@ export default {
         t.eq(
           await t.page.locator('[data-slot="editable-section"]').count(),
           9,
-          "구역 아홉"
+          "섹션 아홉"
         )
       },
     "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),

@@ -88,4 +88,4 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 | 셀, 슬롯 | cell, slot | 그리드나 나눔의 한 위치 |
 | variant | variant | 같은 컴포넌트의 모양 종류(`cardVariant` 등) |
 | 밴드 | band | 화면 너비 끝까지 닿는 가로 영역(헤더 밴드, 첫 화면 밴드) |
-| 억제 목록 | escape-hatch ledger | 린트를 이유와 함께 억제한 위치(`kui-allow`)의 목록과 수 |
+| 억제 목록 | suppression list | 린트를 이유와 함께 억제한 위치(`kui-allow`)의 목록과 수 |

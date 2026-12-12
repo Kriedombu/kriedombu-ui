@@ -16,7 +16,7 @@ const scrollDown = async (t) => {
   // 스크롤 · 헤더가 멈춘 뒤의 위치
   await t.scrolledTo(null)
   const y = await scrollY(t)
-  t.ok(y >= 800, `내린 자리 ${y}`)
+  t.ok(y >= 800, `내린 위치 ${y}`)
   return y
 }
 
@@ -56,7 +56,7 @@ export default {
       },
       { context: { reducedMotion: "no-preference" } }
     ),
-    "UC-107-03 · 04 내린 채 다른 경로로 → 맨 위 · 뒤로 → 전 자리": async (
+    "UC-107-03 · 04 내린 채 다른 경로로 → 맨 위 · 뒤로 → 전 위치": async (
       t
     ) => {
       await start(t)
@@ -76,7 +76,7 @@ export default {
         y,
         { timeout: WAIT_MS }
       )
-      t.near(await scrollY(t), y, 2, "뒤로는 전 자리")
+      t.near(await scrollY(t), y, 2, "뒤로는 전 위치")
     },
     "해시 뒤로(경로 그대로) 다음의 다른 경로 → 맨 위": async (t) => {
       // 뒤로 · 앞으로 표시(popstate)를 경로가 바뀐 그림에서만 지우면, 경로가 바뀌지 않는 popstate(해시 뒤로 · 그림 전에 되돌아온 뒤로)의
@@ -108,14 +108,14 @@ export default {
       await t.page.waitForURL(/#scroll-end$/)
       await t.wait(300)
       const atHash = await scrollY(t)
-      t.ok(atHash > y, `해시 — 그 자리로(${atHash})`)
+      t.ok(atHash > y, `해시 — 그 위치로(${atHash})`)
       // 해시 주소로 들어온 첫 렌더 — 맨 위로 되돌리지 않는다
       await t.page.goto(`${t.base}/parts/reduced-motion#scroll-end`, {
         waitUntil: "load",
       })
       await hydrated(t, '[data-testid="to-other"]')
       await t.wait(300)
-      t.ok((await scrollY(t)) > 800, "첫 렌더의 해시 자리")
+      t.ok((await scrollY(t)) > 800, "첫 렌더의 해시 위치")
     },
   },
 }

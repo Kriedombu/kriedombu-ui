@@ -333,13 +333,13 @@ import { ListPage } from "kriedombu-ui"
 />`,
   },
   "document-page": {
-    when: "화면 높이를 다 쓰는 작업 영역(문서 검토 · 작성) — 위 줄(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
+    when: "화면 높이를 다 쓰는 작업 영역(문서 검토 · 작성) — 헤더 행(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
     avoid: "글을 읽기만 하는 화면은 DetailPage",
     props: [
       {
         name: "bar",
         of: "DocumentPage",
-        note: "위 줄 — 뒤로(back) · 제목(h1 · 한 줄 말줄임) · 앞뒤 이동(pager)",
+        note: "헤더 행 — 뒤로(back) · 제목(h1 · 한 줄 말줄임) · 앞뒤 이동(pager)",
       },
       {
         name: "width",
@@ -348,7 +348,7 @@ import { ListPage } from "kriedombu-ui"
       },
     ],
     propsNote:
-      "영역이 위 줄 · 본문 둘뿐이라 속성 둘 — 본문은 children(SplitPane)",
+      "영역이 헤더 행 · 본문 둘뿐이라 속성 둘 — 본문은 children(SplitPane)",
     code: `import { DocumentPage, SplitPane } from "kriedombu-ui"
 
 <DocumentPage bar={{ back: { href: "/list", label: "목록" }, title: "AP-001" }}>

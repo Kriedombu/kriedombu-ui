@@ -271,7 +271,7 @@ export default function StickyBarDemo() {
           style={{ height: 240, overflowY: "auto" }}
           tabIndex={0}
           role="region"
-          aria-label="저장 템플릿"
+          aria-label="저장 바 스크롤 영역"
         >
           {bar !== "save" && <Save position="sticky" />}
         </div>

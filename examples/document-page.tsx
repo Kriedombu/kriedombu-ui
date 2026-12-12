@@ -22,7 +22,7 @@ export default function ContractReviewPage() {
         pager: { total: 3, value: 1, prevHref: null, nextHref: `${PATH}?n=2` },
       }}
     >
-      <SplitPane label="문서와 검토 칸 사이">
+      <SplitPane label="문서와 검토 영역 사이">
         <Prose>
           <h2>제1조 목적</h2>
           <p>

@@ -53,13 +53,13 @@ const suites = [
   {
     slug: "form-dialog",
     tests: {
-      "열고 저장 — 역할 · 이름 · 처음 포커스 첫 칸 · 취소 → 저장 · 한 번 · 안내 없이 닫힘(UC-57-01)":
+      "열고 저장 — 역할 · 이름 · 처음 포커스 첫 필드 · 취소 → 저장 · 한 번 · 안내 없이 닫힘(UC-57-01)":
         async (t) => {
           await t.open({ theme: "web" })
           await open(t, "form")
           const n = await named(t, DLG)
           t.eq([n.role, n.name], ["dialog", "담당자 정보"], "역할 · 이름")
-          t.eq(await focus(t), "form-name", "첫 칸")
+          t.eq(await focus(t), "form-name", "첫 필드")
           const c = await t.rect(CAN)
           const a = await t.rect(SAVE)
           t.ok(c.right <= a.x, "취소 → 저장")
@@ -125,7 +125,7 @@ const suites = [
           await focusIs(t, "form", k)
         }
       },
-      "바꿈 — 넷 다 안내 · 글 · 그림 · 색 · 계속 입력이면 값과 마지막 칸(UC-57-03 · 04)":
+      "바꿈 — 넷 다 안내 · 글 · 그림 · 색 · 계속 입력이면 값과 마지막 필드(UC-57-03 · 04)":
         async (t) => {
           await t.open({ theme: "web" })
           for (const [k, go] of Object.entries(WAYS)) {
@@ -157,7 +157,7 @@ const suites = [
               await t.token(GO, "action"),
               "action"
             )
-            t.eq(await count(t, S), 1, "입력 창도 그대로")
+            t.eq(await count(t, S), 1, "폼 다이얼로그도 그대로")
             await t.$(STAY).click()
             await gone(t, "confirm-dialog")
             t.eq(
@@ -165,7 +165,7 @@ const suites = [
               "두 번째 칸",
               `${k} 값 그대로`
             )
-            await focusIs(t, "form-memo", `${k} 마지막 칸`)
+            await focusIs(t, "form-memo", `${k} 마지막 필드`)
             t.eq(await isCovered(t), true, "표지는 켜진 채(UC-가-09)")
             await go(t)
             await asked(t)
@@ -180,7 +180,7 @@ const suites = [
             await gone(t, S)
           }
         },
-      "안내가 겹친 채 — Esc · 바깥은 둘 다 그대로 · Tab은 위 창 버튼 둘(UC-가-10)":
+      "안내가 겹친 채 — Esc · 바깥은 둘 다 그대로 · Tab은 위 다이얼로그 버튼 둘(UC-가-10)":
         async (t) => {
           await t.open()
           await open(t, "form")
@@ -237,7 +237,7 @@ const suites = [
           await busyBeside(t, SAVE, "저장 중 end", "end")
           t.ok(/저장 중/.test(await t.$(SAVE).innerText()), "저장 중")
         },
-      "처리 중 — 넷 다 잠김 · 한 번 · 너비 그대로 · 칸은 읽기 전용(모양 그대로) · 포커스 그대로(UC-57-06 · 05 50-5)":
+      "처리 중 — 넷 다 잠김 · 한 번 · 너비 그대로 · 필드는 읽기 전용(모양 그대로) · 포커스 그대로(UC-57-06 · 05 50-5)":
         async (t) => {
           // 데모의 저장 흉내 1.2초(setTimeout) — 쥔 시계로. 클릭 · 치기 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 다이얼로그가 닫힌다
           await t.openHeld()
@@ -286,14 +286,14 @@ const suites = [
           t.eq(await num(t, "slow-saved"), "박서준", "저장")
           await focusIsHeld(t, "slow")
         },
-      "칸 오류 — 첫 오류 칸(DOM 순서)으로 · 값 보존 · 이어짐 · 알림 없음(UC-57-07)":
+      "필드 오류 — 첫 오류 필드(DOM 순서)으로 · 값 보존 · 이어짐 · 알림 없음(UC-57-07)":
         async (t) => {
           await t.open()
           await open(t, "form")
           await t.$("@form-name").fill("")
           await t.$("@form-memo").fill("x")
           await t.$(SAVE).click()
-          await focusIs(t, "form-name", "첫 칸")
+          await focusIs(t, "form-name", "첫 필드")
           t.eq(await num(t, "form-n"), "0", "저장하지 않음")
           t.eq(await t.$("@form-memo").inputValue(), "x", "값 보존")
           t.eq(
@@ -308,7 +308,7 @@ const suites = [
           )
           await t.$("@form-name").fill("박서준")
           await t.$(SAVE).click()
-          await focusIs(t, "form-memo", "남은 칸")
+          await focusIs(t, "form-memo", "남은 필드")
         },
       "거절 · 끊김 — 열린 채 · 값 보존 · 본문 끝 알림 한 번 · 다시 누르면 다시(UC-57-08)":
         async (t) => {
@@ -374,7 +374,7 @@ const suites = [
           await t.page.keyboard.press("Escape")
           await asked(t)
         },
-      "한 줄 칸 Enter는 제출 · 여러 줄은 줄바꿈(UC-57-12)": async (t) => {
+      "한 줄 필드 Enter는 제출 · 여러 줄은 줄바꿈(UC-57-12)": async (t) => {
         await t.open()
         await open(t, "form")
         await t.$("@form-memo").focus()
@@ -388,7 +388,7 @@ const suites = [
         await gone(t, S)
         t.eq(await num(t, "form-n"), "1", "제출 한 번")
       },
-      "안내 창 — form · 아래 버튼 없음 · 처음 포커스 창 · Esc · 바깥 · ×(UC-57-11)":
+      "안내 다이얼로그 — form · 아래 버튼 없음 · 처음 포커스 다이얼로그 · Esc · 바깥 · ×(UC-57-11)":
         async (t) => {
           await t.open()
           for (const [k, go] of Object.entries(WAYS)) {
@@ -400,7 +400,7 @@ const suites = [
               0,
               "아래 버튼 없음"
             )
-            t.eq(await focus(t), "info-dialog", "포커스 창")
+            t.eq(await focus(t), "info-dialog", "포커스 다이얼로그")
             const n = await named(t, DLG)
             t.eq([n.role, n.name], ["dialog", "배송비 기준"], "이름")
             await go(t)
@@ -417,17 +417,17 @@ const suites = [
           await gone(t, S)
           await focusIs(t, "info-footer")
         },
-      "바깥에서 연 창 — 첫 칸 · 닫으면 연 버튼": async (t) => {
+      "바깥에서 연 다이얼로그 — 첫 필드 · 닫으면 연 버튼": async (t) => {
         await t.open()
         for (let i = 0; i < 2; i++) {
           await open(t, "outside")
-          t.eq(await focus(t), "outside-name", "첫 칸")
+          t.eq(await focus(t), "outside-name", "첫 필드")
           await t.page.keyboard.press("Escape")
           await gone(t, S)
           await focusIs(t, "outside")
         }
       },
-      "Tab은 창 안에서만 — × 포함": async (t) => {
+      "Tab은 다이얼로그 안에서만 — × 포함": async (t) => {
         await t.open()
         await open(t, "outside")
         const seen = new Set()
@@ -441,28 +441,27 @@ const suites = [
           "도는 것"
         )
       },
-      "너비 360 · 320 — 가운데 창 · 같은 너비 버튼 · × 28(UC-57-10)": async (
-        t
-      ) => {
-        for (const w of [360, 320]) {
-          await t.page.setViewportSize({ width: w, height: 800 })
-          await t.open()
-          await open(t, "form")
-          t.eq(await t.overflow(), 0, `${w} 넘침`)
-          t.eq(await count(t, "bottom-sheet"), 0, "시트 아님")
-          const d = await t.rect(DLG)
-          t.near(d.x + d.w / 2, w / 2, 1, "가운데")
-          t.near(d.y + d.h / 2, 400, 2, "세로 가운데")
-          t.near(
-            (await t.rect(SAVE)).w,
-            (await t.rect(CAN)).w,
-            0.6,
-            "같은 너비"
-          )
-          t.eq((await t.rect(X)).w, 28, "×")
-        }
-      },
-      "칸 30 · 긴 글 — 본문만 스크롤 · 머리와 버튼이 보임 · ×와 안 겹침 · 넘침 0(UC-57-14)":
+      "너비 360 · 320 — 가운데 다이얼로그 · 같은 너비 버튼 · × 28(UC-57-10)":
+        async (t) => {
+          for (const w of [360, 320]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            await open(t, "form")
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+            t.eq(await count(t, "bottom-sheet"), 0, "시트 아님")
+            const d = await t.rect(DLG)
+            t.near(d.x + d.w / 2, w / 2, 1, "가운데")
+            t.near(d.y + d.h / 2, 400, 2, "세로 가운데")
+            t.near(
+              (await t.rect(SAVE)).w,
+              (await t.rect(CAN)).w,
+              0.6,
+              "같은 너비"
+            )
+            t.eq((await t.rect(X)).w, 28, "×")
+          }
+        },
+      "필드 30 · 긴 글 — 본문만 스크롤 · 헤더와 버튼이 보임 · ×와 안 겹침 · 넘침 0(UC-57-14)":
         async (t) => {
           for (const [w, d] of [
             [1280, "compact"],
@@ -497,7 +496,7 @@ const suites = [
             t.ok(await t.$("@extra").isVisible(), "footer")
           }
         },
-      "칸 사이 — 밀도의 --k": async (t) => {
+      "필드 사이 — 밀도의 --k": async (t) => {
         for (const [d, k] of Object.entries(K)) {
           await t.open({ density: d })
           await open(t, "form")
@@ -508,7 +507,7 @@ const suites = [
           t.near(b.y - a.bottom, k, 0.6, d)
         }
       },
-      "구역의 밀도를 물려받음": async (t) => {
+      "스코프의 밀도를 물려받음": async (t) => {
         await t.open({ density: "compact" })
         await open(t, "scoped")
         t.eq(
@@ -542,14 +541,14 @@ const suites = [
           t.eq(
             [...seen].sort(),
             ["confirm-action", "confirm-cancel"],
-            "위 창만"
+            "위 다이얼로그만"
           )
           await t.$(`${ask} [data-slot="confirm-cancel"]`).click()
           await gone(t, "confirm-dialog")
           t.eq(path(t), "/parts/form-dialog", "주소")
           t.eq(await t.$("@form-memo").inputValue(), "초안", "값")
-          t.eq(await count(t, S), 1, "창")
-          await focusIs(t, "form-memo", "마지막 칸")
+          t.eq(await count(t, S), 1, "다이얼로그")
+          await focusIs(t, "form-memo", "마지막 필드")
           await t.page.evaluate(() => history.back())
           await t.page.locator(ask).waitFor()
           await t.$(`${ask} [data-slot="confirm-action"]`).click()
@@ -557,24 +556,23 @@ const suites = [
           await gone(t, S)
           t.eq(await isCovered(t), false, "표지")
         },
-      "창의 안내가 떠 있을 때 뒤로 가기 — 안내가 겹치지 않음(05 50-6)": async (
-        t
-      ) => {
-        await comeFrom(t, "form-dialog")
-        await open(t, "form")
-        await t.$("@form-memo").fill("초안")
-        await t.page.keyboard.press("Escape")
-        await asked(t)
-        await t.page.evaluate(() => history.back())
-        await t.wait(400)
-        t.eq(await count(t, "confirm-dialog"), 1, "하나")
-        t.eq(path(t), "/parts/form-dialog", "주소")
-        await t.$(GO).click()
-        await gone(t, S)
-        await t.wait(400)
-        await t.page.evaluate(() => history.back())
-        await t.page.waitForURL(`${t.base}/`)
-      },
+      "다이얼로그의 안내가 떠 있을 때 뒤로 가기 — 안내가 겹치지 않음(05 50-6)":
+        async (t) => {
+          await comeFrom(t, "form-dialog")
+          await open(t, "form")
+          await t.$("@form-memo").fill("초안")
+          await t.page.keyboard.press("Escape")
+          await asked(t)
+          await t.page.evaluate(() => history.back())
+          await t.wait(400)
+          t.eq(await count(t, "confirm-dialog"), 1, "하나")
+          t.eq(path(t), "/parts/form-dialog", "주소")
+          await t.$(GO).click()
+          await gone(t, S)
+          await t.wait(400)
+          await t.page.evaluate(() => history.back())
+          await t.page.waitForURL(`${t.base}/`)
+        },
       "처리 중 뒤로 가기는 막음(05 50-6)": async (t) => {
         await comeFrom(t, "form-dialog")
         await open(t, "slow")
@@ -609,12 +607,12 @@ const suites = [
         await t.page.keyboard.press("Escape")
         await asked(t)
       }),
-      "열린 채 axe — 처리 중 · 거절 · 안내 창": openAxe(async (t) => {
+      "열린 채 axe — 처리 중 · 거절 · 안내 다이얼로그": openAxe(async (t) => {
         await open(t, "reject")
         await t.$(SAVE).click()
         await t.page.locator(`${DLG} [data-slot="alert"]`).waitFor()
       }),
-      "열린 채 axe — 안내 창": openAxe((t) => open(t, "info")),
+      "열린 채 axe — 안내 다이얼로그": openAxe((t) => open(t, "info")),
       "터치로 — 열고 ×로 닫음": Object.assign(
         async (t) => {
           await t.open()

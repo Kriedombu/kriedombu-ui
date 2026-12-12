@@ -56,7 +56,7 @@ export function Tooltip({
   const anchor = useRef<HTMLSpanElement>(null)
   const trigger = useRef<Element | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  /** 포커스로 미뤄 둔 열기(그림 템플릿 둘) — 닫힘(포커스 떠남 · Esc · 클릭)이 지운다. 안 지우면 Esc로 닫은 뒤 앞 포커스의 열기가 다시 연다(79 stepper · 부하 40회에 1) */
+  /** 포커스로 미뤄 둔 열기(두 프레임) — 닫힘(포커스 떠남 · Esc · 클릭)이 지운다. 안 지우면 Esc로 닫은 뒤 앞 포커스의 열기가 다시 연다(79 stepper · 부하 40회에 1) */
   const frame = useRef(0)
   const [isOpen, setOpen] = useState(false)
   const [skip, setSkip] = useState(false)
@@ -86,8 +86,8 @@ export function Tooltip({
     timer.current = setTimeout(close, GRACE_MS)
   }, [stop, close])
   /**
-   * 키보드 포커스로 열기 — 포커스가 건 스크롤이 지난 뒤(두 번째 그림 템플릿)에 연다. 그 사이의 닫힘은 이 열기를 지운다(stop).
-   * 「두 템플릿이면 스크롤이 끝난다」는 가정이 아니다 — 연 뒤에 온 스크롤로 닫히면 scrolled가 다시 호출한다(UC-63-06 「닫혀 버리지 않음」)
+   * 키보드 포커스로 열기 — 포커스가 건 스크롤이 지난 뒤(두 번째 프레임)에 연다. 그 사이의 닫힘은 이 열기를 지운다(stop).
+   * 「두 프레임이면 스크롤이 끝난다」는 가정이 아니다 — 연 뒤에 온 스크롤로 닫히면 scrolled가 다시 호출한다(UC-63-06 「닫혀 버리지 않음」)
    */
   const openByFocus = useCallback(
     (el: Element, { inView = false } = {}) => {
@@ -116,7 +116,7 @@ export function Tooltip({
   /**
    * 열린 동안 트리거 둘레의 스크롤 — react-aria useCloseOnScroll이 호출한다(트리거의 조상이면 어떤 스크롤이든 · 연 뒤부터 들음).
    * 키보드 포커스가 아직 트리거에 있으면 닫았다가 스크롤이 지난 뒤 그 위치에 다시 연다 — 부하 걸린 리눅스 webkit에서 포커스가 건
-   * 문서 스크롤이 두 템플릿 뒤에 와 열린 툴팁이 닫힌 채 남았다(게이트 9fd15b84e36d tooltip UC-63-10).
+   * 문서 스크롤이 두 프레임 뒤에 와 열린 툴팁이 닫힌 채 남았다(게이트 9fd15b84e36d tooltip UC-63-10).
    * 마우스로 연 것 · 포커스가 떠난 것 · 트리거가 화면 밖으로 간 것은 그대로 닫는다
    */
   const scrolled = useCallback(() => {

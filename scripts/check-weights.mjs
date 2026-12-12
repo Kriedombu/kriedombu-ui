@@ -22,10 +22,10 @@ import { openReady } from "../tests/lib.mjs"
 
 const PLACES = [
   {
-    place: "제목 · 묶음 제목",
+    place: "제목 · 그룹 제목",
     tier: "공통",
     basis:
-      "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418 · 30:200 42-2 저장 실패 「제목 + 글」(데모 복원-A.jsx:297 `<b>`) · 40:160 51 divided 펼침 묶음의 머리 글 --b 600(W2 판정 2-2 · 2026-11-30 「p0001봤는데 괜찮네.」 — 화면3 상품정보 · 반송반품 · 문의 묶음 제목) · 40 89 표지 글의 제목 700(D9 결정 115 — 색 자리표시 위 책 · 자료 표지 이름) · 디스플레이 스케일 제목 700(결정 161 G5 · G4-9 — 첫 화면 밴드 제목 · PageHead display) · 푸터 열 제목 h2 600(결정 161 G1-5 다 — GOV.UK footer navigation)",
+      "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418 · 30:200 42-2 저장 실패 「제목 + 글」(데모 복원-A.jsx:297 `<b>`) · 40:160 51 divided 펼침 그룹의 헤더 글 --b 600(W2 판정 2-2 · 2026-11-30 「p0001봤는데 괜찮네.」 — 화면3 상품정보 · 반송반품 · 문의 그룹 제목) · 40 89 표지 글의 제목 700(D9 결정 115 — 색 자리 표시자 위 책 · 자료 표지 이름) · 디스플레이 스케일 제목 700(결정 161 G5 · G4-9 — 첫 화면 밴드 제목 · PageHead display) · 푸터 열 제목 h2 600(결정 161 G1-5 다 — GOV.UK footer navigation)",
     sel: [
       ".kui-page-title",
       // DocumentPage 위 줄 제목(h1 — D10 ④ · 1B · 2A 검토 화면의 문서 제목)
@@ -104,7 +104,7 @@ const PLACES = [
     place: "메뉴 고른 항목 · 이름 줄",
     tier: "공통",
     basis:
-      "05 50-10 · 05 「62」 「이름 줄 600」 · 60 81 접힘 하위 판 머리(우리 Menu 판의 이름 줄 꼴 — W2 판정 11)",
+      "05 50-10 · 05 「62」 「이름 줄 600」 · 60 81 접힘 하위 패널 헤더(우리 Menu 패널의 이름 줄 형태 — W2 판정 11)",
     sel: [
       '.kui-menu-item[data-selected="true"] .kui-menu-label',
       ".kui-menu-header",
@@ -112,7 +112,7 @@ const PLACES = [
     ],
   },
   {
-    place: "선택한 칩 꼴 · 필터 지금 것",
+    place: "선택한 칩 형태 · 필터 지금 것",
     tier: "공통",
     // 37 적용된 필터 칩(.kui-chip[data-on])은 500으로 바뀌어 뺌 — W2 판정 1(docs/W2-판정.md:11 · 10:723)
     basis: "05 10-27(10:803 sel + sel-border + 600) · 05 10-28",
@@ -164,7 +164,7 @@ const PLACES = [
     place: "로고 글(셸 템플릿 — SiteFrame · AdminFrame가 그림)",
     tier: "데모",
     basis:
-      "D10 ④ 셸 템플릿이 앱의 로고 줄을 맡음 — 데모 데모.jsx:78 · 179 헤더 `<b>` · 복원-B.css:15 `.rvb-logo`(80r) · :49 `.rvb-lg a` 600(81r) · W2 판정 7(웹 셸 로고 14/20 · 600 — 81 로고 줄과 같은 값)",
+      "D10 ④ 셸 템플릿이 앱의 로고 행을 맡음 — 데모 데모.jsx:78 · 179 헤더 `<b>` · 복원-B.css:15 `.rvb-logo`(80r) · :49 `.rvb-lg a` 600(81r) · W2 판정 7(웹 셸 로고 14/20 · 600 — 81 로고 행과 같은 값)",
     sel: [".kui-site-brand", ".kui-admin-brand"],
   },
   {
@@ -180,7 +180,7 @@ const PLACES = [
       "매출r 큰 값(앱이 구성한 글 — 데모 앱은 data-slot=demo-sales-figure로 표시)",
     tier: "사람이 정함",
     basis:
-      "30:405 「큰 값 --t 600」 · UC-매출r-01 · 05 「사람이 정한 것」 매출r 큰 값 굵기(2026-11-27 물음 창) — 84 · 52의 700과 따로",
+      "30:405 「큰 값 --t 600」 · UC-매출r-01 · 05 「사람이 정한 것」 매출r 큰 값 굵기(2026-11-27 질문 다이얼로그) — 84 · 52의 700과 따로",
     app: true,
     sel: ['[data-slot="demo-sales-figure"]'],
   },
@@ -231,7 +231,7 @@ for (const f of walk(DIR, /\.css$/))
       if (p) used.add(part)
       else
         bad.push(
-          `① CSS ${f}:${d.line} ${part} { font-weight: ${d.value} } — 00-공통 3 · 05의 자리가 아님`
+          `① CSS ${f}:${d.line} ${part} { font-weight: ${d.value} } — 00-공통 3 · 05의 위치가 아님`
         )
     }
   }
@@ -258,7 +258,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
         .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
     })
     const slugs = all.filter((s) => !only || only.includes(s))
-    if (!slugs.length) throw new Error("데모 쪽이 없다")
+    if (!slugs.length) throw new Error("데모 페이지가 없다")
     const placeSel = PLACES.map((p) => ({
       place: p.place,
       sel: p.sel
@@ -348,7 +348,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
     await closeWithin(browser)
     for (const f of seen.values())
       bad.push(
-        `② 그려진 쪽 [${f.slot || "슬롯 없음"}] ${f.tag}${f.cls ? "." + f.cls : ""} ${f.w} 「${f.text}」 — ${f.slugs.slice(0, 4).join(" · ")}${f.slugs.length > 4 ? ` 외 ${f.slugs.length - 4}` : ""}`
+        `② 그려진 페이지 [${f.slot || "슬롯 없음"}] ${f.tag}${f.cls ? "." + f.cls : ""} ${f.w} 「${f.text}」 — ${f.slugs.slice(0, 4).join(" · ")}${f.slugs.length > 4 ? ` 외 ${f.slugs.length - 4}` : ""}`
       )
   } catch (e) {
     // 목차 단위가 넘거나 페이지가 없음 — 이름 있는 실패 한 줄로
@@ -361,7 +361,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
 const tiers = PLACES.filter((p) => p.tier !== "공통")
   .map((p) => `${p.place}(${p.tier})`)
   .join(" · ")
-const tail = `CSS 굵은 규칙 ${rules}${process.env.WEIGHTS_STATIC !== "1" ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 컴포넌트 명세 · 데모만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
+const tail = `CSS 굵은 규칙 ${rules}${process.env.WEIGHTS_STATIC !== "1" ? ` · 그려진 페이지 ${pages}페이지 굵은 글 ${boldSeen}` : " · 그려진 페이지 건너뜀(WEIGHTS_STATIC=1)"} · 컴포넌트 명세 · 데모만이 근거인 위치(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 위치 ${unused.join(" · ")}` : ""}`
 if (bad.length) {
   console.error(`굵은 글 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)

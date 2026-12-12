@@ -49,7 +49,7 @@ export default {
   slug: "parts-index",
   path: "/",
   tests: {
-    "결정 104 ② 앱 공용 표시 — 레지스트리 entry가 있는 줄(101 · 103 · 104 · 105)만 「앱 공용 · 진입점」 태그 · 그 컴포넌트 쪽 머리에 진입점 한 줄":
+    "결정 104 ② 앱 공용 표시 — 레지스트리 entry가 있는 행(101 · 103 · 104 · 105)만 「앱 공용 · 진입점」 태그 · 그 컴포넌트 페이지 헤더에 진입점 한 줄":
       async (t) => {
         const want = Object.fromEntries(
           parts()
@@ -83,7 +83,7 @@ export default {
           await t.page.goto(`${t.base}/parts/${slug}`)
           t.ok(
             (await t.$("@part-entry").textContent()).includes(entry),
-            `${slug} 쪽 머리`
+            `${slug} 페이지 헤더`
           )
         }
         // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(클릭 · 표시 없음)
@@ -91,34 +91,33 @@ export default {
         t.eq(
           await t.page.locator('[data-testid="part-entry"]').count(),
           0,
-          "다른 쪽에는 없음"
+          "다른 페이지에는 없음"
         )
       },
-    "D2 층 다섯 — 순서 · 층 머리(이름 · 한 줄 뜻 · 수 · 판정 안 됨 수)": async (
-      t
-    ) => {
-      await t.open()
-      const secs = await read(t)
-      t.eq(
-        secs.map((s) => s.layer),
-        LAYERS.map((l) => l.name),
-        "층 묶음 순서"
-      )
-      for (const [i, l] of LAYERS.entries()) {
-        const s = secs[i]
-        const mine = ROWS.filter((r) => r.layer === l.name)
-        const left = mine.filter((r) => statusOf(r.slug) === "판정 안 됨")
-        t.eq(s.h2, `${i + 1}. ${l.name} (${l.en})`, `${l.name} 머리`)
-        t.eq(s.meaning, l.meaning, `${l.name} 뜻`)
+    "D2 단계 다섯 — 순서 · 단계 헤더(이름 · 한 줄 뜻 · 수 · 판정 안 됨 수)":
+      async (t) => {
+        await t.open()
+        const secs = await read(t)
         t.eq(
-          s.count,
-          `${mine.length}개 · 판정 안 됨 ${left.length}개`,
-          `${l.name} 수`
+          secs.map((s) => s.layer),
+          LAYERS.map((l) => l.name),
+          "단계 그룹 순서"
         )
-        t.ok(mine.length > 0, `${l.name}에 쪽이 없다`)
-      }
-    },
-    "D2 모든 쪽이 한 층에만 — 빠진 것 0 · 두 층 0 · 레지스트리의 층과 같음":
+        for (const [i, l] of LAYERS.entries()) {
+          const s = secs[i]
+          const mine = ROWS.filter((r) => r.layer === l.name)
+          const left = mine.filter((r) => statusOf(r.slug) === "판정 안 됨")
+          t.eq(s.h2, `${i + 1}. ${l.name} (${l.en})`, `${l.name} 헤더`)
+          t.eq(s.meaning, l.meaning, `${l.name} 뜻`)
+          t.eq(
+            s.count,
+            `${mine.length}개 · 판정 안 됨 ${left.length}개`,
+            `${l.name} 수`
+          )
+          t.ok(mine.length > 0, `${l.name}에 페이지가 없다`)
+        }
+      },
+    "D2 모든 페이지가 한 단계에만 — 빠진 것 0 · 두 단계 0 · 레지스트리의 단계와 같음":
       async (t) => {
         await t.open()
         const secs = await read(t)
@@ -133,19 +132,19 @@ export default {
         const extra = [...seen.keys()].filter(
           (s) => !ROWS.some((r) => r.slug === s)
         )
-        t.eq(missing, [], "빠진 쪽")
-        t.eq(twice, [], "두 번 나온 쪽")
-        t.eq(extra, [], "레지스트리에 없는 쪽")
+        t.eq(missing, [], "빠진 페이지")
+        t.eq(twice, [], "두 번 나온 페이지")
+        t.eq(extra, [], "레지스트리에 없는 페이지")
         const wrong = ROWS.filter((r) => seen.get(r.slug)?.[0] !== r.layer).map(
           (r) => `${r.slug}: ${seen.get(r.slug)?.[0]} ≠ ${r.layer}`
         )
-        t.eq(wrong, [], "층이 레지스트리와 다름")
+        t.eq(wrong, [], "단계가 레지스트리와 다름")
         // 공통 테스트 · 굵은 글 · 카드 너비 · 강조색 검사가 모으는 링크 — 컴포넌트는 /parts/<slug> 하나씩 · 화면은 data-screen
         const all = secs.flatMap((s) => s.rows)
         t.eq(
           all.filter((r) => r.links !== 1).map((r) => r.slug),
           [],
-          "줄마다 링크 하나"
+          "행마다 링크 하나"
         )
         for (const r of ROWS) {
           const got = all.find((x) => x.slug === r.slug)
@@ -161,7 +160,7 @@ export default {
           "컴포넌트 링크가 두 번 나옴"
         )
       },
-    "D2 W2 판정 표시 = docs/W2-컴포넌트판정.json — 줄마다 상태 · 전체 수":
+    "D2 W2 판정 표시 = docs/W2-컴포넌트판정.json — 행마다 상태 · 전체 수":
       async (t) => {
         await t.open()
         const secs = await read(t)
@@ -185,7 +184,7 @@ export default {
           "전체 수"
         )
       },
-    "D2 링크가 다 열림 — 줄의 주소마다 400 미만": async (t) => {
+    "D2 링크가 다 열림 — 행의 주소마다 400 미만": async (t) => {
       await t.open()
       const hrefs = await t.page
         .locator("li[data-slug] a[href]")
@@ -204,10 +203,10 @@ export default {
       await t.page.waitForURL((u) => u.pathname === to.split("?")[0])
       t.ok(
         (await t.page.locator("h1").first().textContent()).length > 0,
-        "연 쪽에 제목이 없다"
+        "연 페이지에 제목이 없다"
       )
     },
-    "D2 사용법 세 줄 — 층 순서 · 「컴포넌트이름 좋음」 · 「컴포넌트이름 다시 — 이유」":
+    "D2 사용법 세 줄 — 단계 순서 · 「컴포넌트이름 좋음」 · 「컴포넌트이름 다시 — 이유」":
       async (t) => {
         await t.open()
         const lines = await t.page
@@ -216,7 +215,7 @@ export default {
         t.eq(lines.length, 3, "사용법 줄 수")
         t.ok(
           lines[0].includes(LAYERS.map((l) => l.name).join(" → ")),
-          `층 순서: ${lines[0]}`
+          `단계 순서: ${lines[0]}`
         )
         t.ok(lines[1].includes("「컴포넌트 이름 좋음」"), `좋음: ${lines[1]}`)
         t.ok(
@@ -230,7 +229,7 @@ export default {
               document.querySelector("h1").nextElementSibling?.dataset.testid
           ),
           "how-to",
-          "사용법 자리"
+          "사용법 영역"
         )
       },
   },

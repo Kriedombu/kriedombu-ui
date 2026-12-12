@@ -105,7 +105,7 @@ const bgMove = (t, sel, pseudo = null) =>
 const segmented = {
   slug: "segmented-control",
   tests: {
-    "05 20-5 하이드레이션 전에 누른 칸 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐 · 마감은 받지 않음":
+    "05 20-5 하이드레이션 전에 누른 항목 — 하이드레이션 직후 받음 · onChange 한 번 · 그 값에서 이어짐 · 마감은 받지 않음":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
         const on = (sel) => t.$(sel).isChecked()
@@ -136,14 +136,14 @@ const segmented = {
         await t.$(item("early-u", 1)).click()
         t.ok(
           !(await on('[data-testid="early-u"] input[value="q"]')),
-          "조절 안 됨 — 이어짐(앞 칸 꺼짐)"
+          "조절 안 됨 — 이어짐(앞 항목 꺼짐)"
         )
         t.ok(
           await on('[data-testid="early-u"] input[value="m"]'),
-          "조절 안 됨 — 이어짐(새 칸 켜짐)"
+          "조절 안 됨 — 이어짐(새 항목 켜짐)"
         )
       },
-    "UC-35-01 누르면 흰 칸(segment) + 선 · 다른 글 muted · onChange 1 · 너비 변화 0":
+    "UC-35-01 누르면 흰 항목(segment) + 선 · 다른 글 muted · onChange 1 · 너비 변화 0":
       async (t) => {
         for (const mode of ["light", "dark"]) {
           await t.open({ theme: "web", mode })
@@ -157,7 +157,7 @@ const segmented = {
           t.eq(
             await t.css(item("base", 1), "background-color"),
             await t.token("@base", "segment"),
-            `${mode} 칸`
+            `${mode} 항목`
           )
           t.eq(
             await t.css(item("base", 1), "border-top-color"),
@@ -181,7 +181,7 @@ const segmented = {
           )
           t.eq(await t.rect(frame("base")), f, "템플릿 상자")
           for (const i of [0, 1, 2])
-            t.eq((await t.rect(item("base", i))).w, w[i], `칸 ${i}`)
+            t.eq((await t.rect(item("base", i))).w, w[i], `항목 ${i}`)
         }
       },
     "UC-35-02 다시 눌러도 그대로 · onChange 0": async (t) => {
@@ -208,11 +208,11 @@ const segmented = {
       await t.page.keyboard.press("Tab")
       t.ok(!(await inside(t, "base")), "나감")
       await t.page.keyboard.press("Shift+Tab")
-      t.ok(await isFocus(t, input("base", 1)), "고른 칸으로")
+      t.ok(await isFocus(t, input("base", 1)), "고른 항목으로")
       t.eq(await t.css(item("base", 1), "outline-width"), "2px", "고리")
       t.eq(await t.css(item("base", 1), "outline-offset"), "2px", "띄움")
     },
-    "UC-35-04 안 고른 묶음 — 첫 칸에 포커스 · Space로 선택 · 비활성 건너뜀":
+    "UC-35-04 안 고른 그룹 — 첫 항목에 포커스 · Space로 선택 · 비활성 건너뜀":
       async (t) => {
         await t.open()
         await t.$(input("none")).focus()
@@ -221,9 +221,9 @@ const segmented = {
         t.eq(await t.$("@none-value").textContent(), "ko", "Space")
         await t.page.keyboard.press("ArrowRight")
         t.eq(await t.$("@none-value").textContent(), "ja", "비활성 건너뜀")
-        t.eq(await fade(t, item("none", 1)), 0.5, "비활성 칸")
+        t.eq(await fade(t, item("none", 1)), 0.5, "비활성 항목")
       },
-    "UC-35-05 역할 radiogroup · 이름 · 점수 칸 이름": async (t) => {
+    "UC-35-05 역할 radiogroup · 이름 · 점수 항목 이름": async (t) => {
       await t.open()
       t.ok(/radiogroup "기간"/.test(await t.aria("@base")), "이름")
       t.ok(/radio "1주" \[checked\]/.test(await t.aria("@base")), "checked")
@@ -320,7 +320,7 @@ const segmented = {
           "템플릿"
         )
       },
-    "UC-35-11 거절 — 첫 칸에 포커스 · 오류가 도움말 자리 · 이어짐": async (
+    "UC-35-11 거절 — 첫 항목에 포커스 · 오류가 도움말 위치 · 이어짐": async (
       t
     ) => {
       await t.open()
@@ -375,20 +375,20 @@ const segmented = {
       await t.page.waitForURL(/period=/)
       t.eq(new URL(t.page.url()).searchParams.get("period"), "w", "값")
     }),
-    "UC-35-13 밀도 — 템플릿이 옆 버튼과 같은 높이 · 칸은 4 작음 · 글 x 500":
+    "UC-35-13 밀도 — 템플릿이 옆 버튼과 같은 높이 · 항목은 4 작음 · 글 x 500":
       async (t) => {
         for (const [d, h] of DENS) {
           await t.open({ density: d })
           t.eq((await t.rect(frame("base"))).h, h, `${d} 템플릿`)
           t.eq((await t.rect("@btn")).h, h, `${d} 버튼`)
-          t.eq((await t.rect(item("base"))).h, h - 4, `${d} 칸`)
+          t.eq((await t.rect(item("base"))).h, h - 4, `${d} 항목`)
           t.eq(
             await t.css(item("base"), "font-size"),
             d === "compact" ? "12px" : "14px",
             `${d} 글`
           )
           t.eq(await t.css(item("base"), "font-weight"), "500", `${d} 굵기`)
-          t.eq((await t.rect(item("score"))).h, h, `${d} 점수 칸`)
+          t.eq((await t.rect(item("score"))).h, h, `${d} 점수 항목`)
         }
       },
     "보기 0개는 글": async (t) => {
@@ -450,7 +450,7 @@ const filterChips = {
         t.eq(
           await t.css(x("state", 1), "background-color", "::after"),
           "rgba(0, 0, 0, 0)",
-          "누르는 자리 24는 바탕 없음"
+          "터치 영역 24는 바탕 없음"
         )
         t.eq(
           await t.css(chip("state", 1), "background-color"),
@@ -505,7 +505,7 @@ const filterChips = {
       await t.page.waitForURL(/cond=$/)
       t.eq(await t.page.locator('[data-testid="link"] li a').count(), 0, "모두")
     }),
-    "UC-37-03 상태 꼴 — Tab 한 번 · 방향키 · Delete · Backspace · 포커스 · 다 풀면 검색 칸":
+    "UC-37-03 상태 variant — Tab 한 번 · 방향키 · Delete · Backspace · 포커스 · 다 풀면 검색 필드":
       async (t) => {
         await t.open()
         await t.$("@search").focus()
@@ -530,10 +530,12 @@ const filterChips = {
         t.ok(await isFocus(t, chip("state", 0)), "끝 칩이면 남은 칩")
         await t.page.keyboard.press("Delete")
         await t.wait(200)
-        t.ok(await isFocus(t, "@search"), "다 풀면 검색 칸")
+        t.ok(await isFocus(t, "@search"), "다 풀면 검색 필드")
       },
-    "05 10-29 검색 칸이 없으면 결과 수 자리 · 같은 칩은 한 번만": async (t) => {
-      // 데모 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 포커스(두 그림 템플릿 rAF) — 쥔 시계로. 세 번 클릭이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
+    "05 10-29 검색 필드가 없으면 결과 수 영역 · 같은 칩은 한 번만": async (
+      t
+    ) => {
+      // 데모 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 포커스(두 프레임 rAF) — 쥔 시계로. 세 번 클릭이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
       await t.openHeld()
       await t.dbl(t.$(x("slow", 0)))
       await t.$(x("slow", 0)).click()
@@ -545,7 +547,7 @@ const filterChips = {
       await t.tick(700)
       await chipsAre(t, "slow", [])
       t.eq(await chips(t, "slow"), [], "다 풂")
-      // 그린 뒤의 포커스 옮김(두 그림 템플릿)
+      // 그린 뒤의 포커스 옮김(두 프레임)
       await t.tick(50)
       await t.page
         .waitForFunction(
@@ -558,7 +560,7 @@ const filterChips = {
         .catch(() => {})
       t.ok(
         await isFocus(t, '[data-testid="slow"] .kui-chips-result'),
-        "결과 수 자리"
+        "결과 수 영역"
       )
     },
     "UC-37-04 링크 꼴 — 칩마다 Tab · Enter": async (t) => {
@@ -606,7 +608,7 @@ const filterChips = {
       t.eq(
         await t.page.locator('[data-testid="state"] [role="status"]').count(),
         1,
-        "읽는 자리 하나"
+        "라이브 리전 하나"
       )
     },
     "UC-37-07 0개면 칩 · 라벨 · 초기화 없음 · 줄 32 남음 · 목록 위치 변화 0":
@@ -649,7 +651,7 @@ const filterChips = {
         await t.open()
         const w = (await t.rect(clear("state"))).w
         await t.$(clear("state")).focus()
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         await t.page.keyboard.press("Enter")
         await t.wait(150)
@@ -707,7 +709,7 @@ const filterChips = {
       t.eq(await chips(t, "state"), ["묶음 할인"], "둘 다 풀림")
       t.eq(await t.$("@state-log").textContent(), "stock,box", "한 번씩")
     },
-    "UC-37-09 · 결정 188 더블클릭이면 첫 칩만 — 둘째 누름은 그 자리로 올라온 칩에 닿지 않음":
+    "UC-37-09 · 결정 188 더블클릭이면 첫 칩만 — 두 번째 클릭은 같은 위치로 올라온 칩에 닿지 않음":
       async (t) => {
         // 쥔 시계 — 두 클릭 사이 performance.now가 0이라 부하에서도 같은 더블클릭(실제 시간이면 두 번째 클릭이 500ms를 넘어 둘 다 풀릴 수 있다)
         await t.openHeld()
@@ -810,7 +812,7 @@ const filterChips = {
           "다크 바탕 없음"
         )
       },
-    "W2 판정 1 × 쪽 — 보이는 거리 = 칩 끝 → 글 · 누르는 자리 24 이상(상태 꼴 · 링크 꼴 · 세 밀도 · 10:738)":
+    "W2 판정 1 × 쪽 — 보이는 거리 = 칩 끝 → 글 · 터치 영역 24 이상(상태 variant · 링크 variant · 세 밀도 · 10:738)":
       async (t) => {
         for (const [d] of DENS) {
           await t.open({ density: d })
@@ -877,7 +879,7 @@ const filterChips = {
             t.near(m.ink[1], 7, 0.1, `${d} ${id} × 그림 높이 7`)
             t.ok(
               m.box[0] >= 24 && m.box[1] >= 24,
-              `${d} ${id} 누르는 자리 ${m.box.join(" × ")} ≥ 24`
+              `${d} ${id} 터치 영역 ${m.box.join(" × ")} ≥ 24`
             )
             t.eq(m.edges, [true, true, true, true], `${d} ${id} 네 쪽 11`)
           }
@@ -952,7 +954,7 @@ const filterChips = {
               getComputedStyle(e, "::after").width,
             ]),
           ["15px", "24px"],
-          "× 원 15 · 누르는 자리 24"
+          "× 원 15 · 터치 영역 24"
         )
       }),
     "05 70-7 링크 꼴은 기록을 더하지 않는다 — 풀기 · 초기화 · 실행 취소":
@@ -973,7 +975,7 @@ const filterChips = {
         await t.page.goBack()
         t.eq(new URL(t.page.url()).pathname, "/icon.svg", "뒤로")
       },
-    "UC-37-14 뒤로 · 새로고침 — 주소의 조건대로(기록을 더하는 꼴)": async (
+    "UC-37-14 뒤로 · 새로고침 — 주소의 조건대로(기록을 더하는 패턴)": async (
       t
     ) => {
       await t.open({ history: "push" })
@@ -994,7 +996,7 @@ const filterChips = {
 const tabs = {
   slug: "status-tabs",
   tests: {
-    "UC-38-01 누르면 이동 · 선택 꼴이 옮겨지고 이웃이 안 밀림 · 수는 글 안":
+    "UC-38-01 누르면 이동 · 선택 형태가 옮겨지고 이웃이 안 밀림 · 수는 글 안":
       async (t) => {
         await t.open({ theme: "web" })
         const xs = async () => {
@@ -1019,7 +1021,7 @@ const tabs = {
         await t.page.mouse.move(0, 0)
         // 글자 배열의 반올림(0.1 아래) 말고는 밀리지 않는다
         for (const [i, [bx, bw]] of (await xs()).entries()) {
-          t.near(bx, a[i][0], 0.3, `이웃 ${i} 자리`)
+          t.near(bx, a[i][0], 0.3, `이웃 ${i} 위치`)
           t.near(bw, a[i][1], 0.3, `이웃 ${i} 너비`)
         }
         t.eq(
@@ -1059,7 +1061,7 @@ const tabs = {
           "지금 것"
         )
       },
-    "UC-38-04 보던 자리에 머문다": async (t) => {
+    "UC-38-04 보던 위치에 머문다": async (t) => {
       await t.open()
       await t.page.evaluate(() => window.scrollTo(0, 500))
       await t.wait(100)
@@ -1120,7 +1122,7 @@ const tabs = {
       await t.page.goBack()
       t.eq(new URL(t.page.url()).pathname, "/icon.svg", "뒤로")
     },
-    "UC-38-06 뒤로 · 새로고침 — 선택이 주소와 맞음(기록을 더하는 꼴)": async (
+    "UC-38-06 뒤로 · 새로고침 — 선택이 주소와 맞음(기록을 더하는 패턴)": async (
       t
     ) => {
       await t.open({ history: "push" })
@@ -1191,7 +1193,7 @@ const tabs = {
       t.eq(await t.css(chip("live", 1), "outline-width"), "2px", "고리")
       t.eq(await t.css(chip("live", 1), "outline-offset"), "2px", "띄움")
     },
-    "UC-38-10 단위 묶음과 기간 묶음 사이에 세로 구분선(95)": async (t) => {
+    "UC-38-10 단위 그룹과 기간 그룹 사이에 세로 구분선(95)": async (t) => {
       await t.open()
       const [u, d, p] = await t
         .$("@groups")
@@ -1203,7 +1205,7 @@ const tabs = {
         )
       t.eq([u[0], d[0], p[0]], ["g-unit", "g-divider", "g-period"], "차례")
       t.eq([d[1].width, d[1].height], [1, 16], "선 1 × 16")
-      t.ok(d[1].left >= u[1].right && d[1].right <= p[1].left, "두 묶음 사이")
+      t.ok(d[1].left >= u[1].right && d[1].right <= p[1].left, "두 그룹 사이")
       t.near(
         d[1].top + d[1].height / 2,
         u[1].top + u[1].height / 2,
@@ -1240,7 +1242,7 @@ const tabs = {
         )
       }
     },
-    "UC-38-13 한 줄(wrap={false}) — 줄을 안 바꿈 · 막대 높이 안 · 제 안 가로 스크롤 · Tab으로 끝 칩까지 — 가려지지 않음(WCAG 2.4.11 AA) · 위아래 포커스 테두리가 안 잘림(D10 F3)":
+    "UC-38-13 한 줄(wrap={false}) — 줄을 안 바꿈 · 바 높이 안 · 제 안 가로 스크롤 · Tab으로 끝 칩까지 — 가려지지 않음(WCAG 2.4.11 AA) · 위아래 포커스 테두리가 안 잘림(D10 F3)":
       async (t) => {
         for (const w of [360, 1280]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -1256,14 +1258,14 @@ const tabs = {
           )
           t.ok(
             nav.y >= bar.y - 0.5 && nav.y + nav.h <= bar.y + bar.h + 0.5,
-            `${w} 막대 안 nav ${nav.y}–${nav.y + nav.h} · 막대 ${bar.y}–${bar.y + bar.h}`
+            `${w} 바 안 nav ${nav.y}–${nav.y + nav.h} · 바 ${bar.y}–${bar.y + bar.h}`
           )
           const row = '[data-testid="oneline"] .kui-chip-row'
           const [sw, cw] = await t
             .$(row)
             .evaluate((e) => [e.scrollWidth, e.clientWidth])
           t.ok(sw > cw, `${w} 제 안 스크롤 ${sw} > ${cw}`)
-          t.eq(await t.overflow(), 0, `${w} 쪽 넘침`)
+          t.eq(await t.overflow(), 0, `${w} 페이지 넘침`)
           // Tab으로 끝 칩까지 — 가로는 일부라도 보임(WCAG 2.4.11 AA 「모두 가려지지 않음」 — Chromium · Firefox는 일부 보이면 스크롤하지 않음 · 모두 보임은 2.4.12 AAA) ·
           // 위아래는 둘레 4(테두리 2 + 떨어짐 2)가 칩 줄 안(스크롤 컨테이너가 세로도 자름)
           const box0 = await t
@@ -1276,7 +1278,7 @@ const tabs = {
           await t.$(chip("oneline", 0)).focus()
           for (let i = 1; i < 7; i++) await tab(t)
           t.ok(await isFocus(t, chip("oneline", 6)), `${w} 끝 칩 포커스`)
-          // 포커스가 건 칩 줄 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 칩 줄 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           const box = await t.$(row).evaluate((e) => {
             const r = e.getBoundingClientRect()

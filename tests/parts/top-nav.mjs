@@ -68,7 +68,7 @@ export default {
           "200ms"
         )
       },
-    "D8 후속 얇아지고 되돌아와도 scrollY 그대로 — 흐름 안 높이(헤더 + 아래 바깥 여백)가 늘 같아 스크롤 고정(CSS Scroll Anchoring)이 자리를 당기지 않음":
+    "D8 후속 얇아지고 되돌아와도 scrollY 그대로 — 흐름 안 높이(헤더 + 아래 바깥 여백)가 늘 같아 스크롤 고정(CSS Scroll Anchoring)이 위치를 당기지 않음":
       async (t) => {
         await t.open()
         /** 문서 흐름 안에서 헤더가 차지하는 높이 */
@@ -263,7 +263,7 @@ export default {
           "99+"
         )
       },
-    "드로어 — 375에서 메뉴 버튼 · 왼쪽 288(85%) · 줄 --row-h + 4 · 사이 0 · 지금 줄은 81과 같은 꼴(D10 ①) · 링크를 누르면 이동하고 닫힘":
+    "드로어 — 375에서 메뉴 버튼 · 왼쪽 288(85%) · 행 --row-h + 4 · 사이 0 · 지금 행은 81과 같은 형태(D10 ①) · 링크를 누르면 이동하고 닫힘":
       async (t) => {
         await t.page.setViewportSize({ width: 375, height: 800 })
         await t.open()
@@ -285,9 +285,9 @@ export default {
             .nth(0)
             .evaluate((e) => getComputedStyle(e).borderBottomColor),
           "rgba(0, 0, 0, 0)",
-          "지금 줄은 구분선 감춤"
+          "지금 행은 구분선 숨김"
         )
-        t.eq(await rows.nth(0).getAttribute("aria-current"), "page", "지금 줄")
+        t.eq(await rows.nth(0).getAttribute("aria-current"), "page", "지금 행")
         // 지금 항목 = 81 사이드바의 지금 위치와 같은 형태(D10 ①): 바탕 nav-active · 글 accent-soft-foreground · 시작 쪽 2px accent 밴드(위아래 8 안쪽) · 굵은 글
         const cur = await rows.nth(0).evaluate((e) => {
           const cs = getComputedStyle(e)
@@ -331,12 +331,12 @@ export default {
             getComputedStyle(e).backgroundColor,
             getComputedStyle(e, "::before").content,
           ])
-        t.eq(other, ["rgba(0, 0, 0, 0)", "none"], "다른 줄은 바탕 · 밴드 없음")
+        t.eq(other, ["rgba(0, 0, 0, 0)", "none"], "다른 행은 바탕 · 밴드 없음")
         await rows.nth(1).click()
         await t.page.waitForURL("**/parts/top-nav?tab=quote")
         await dlg.waitFor({ state: "detached" })
       },
-    "드로어 — Esc · 바깥 · ×에 닫히고 포커스는 메뉴 버튼 · 이름 열기 · 닫기 · 드로어 머리":
+    "드로어 — Esc · 바깥 · ×에 닫히고 포커스는 메뉴 버튼 · 이름 열기 · 닫기 · 드로어 헤더":
       async (t) => {
         await t.page.setViewportSize({ width: 375, height: 800 })
         await t.open()
@@ -357,7 +357,7 @@ export default {
           )
         }
       },
-    "드로어 — 모드 줄은 열린 채 바뀜 · 폼을 보내면 닫힘": async (t) => {
+    "드로어 — 모드 행은 열린 채 바뀜 · 폼을 보내면 닫힘": async (t) => {
       await t.page.setViewportSize({ width: 375, height: 800 })
       await t.open()
       await t.page.getByRole("button", { name: "메뉴 열기" }).click()
@@ -375,7 +375,7 @@ export default {
       await dlg.getByRole("button", { name: "검색" }).click()
       await dlg.waitFor({ state: "detached" })
     },
-    "--kui-header-h가 실제 높이 · 아래까지 내린 채 열어도 얇은 꼴": async (
+    "--kui-header-h가 실제 높이 · 아래까지 내린 채 열어도 얇은 형태": async (
       t
     ) => {
       await t.open()
@@ -429,7 +429,7 @@ export default {
         await t.$("@b-13").focus()
         for (let i = 0; i < 14; i++) {
           await tab(t, "Shift+")
-          // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 위치
+          // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 프레임)가 끝난 뒤의 위치
           await t.still(":focus", { frames: 3 })
           const r = await t.page.evaluate(() => {
             const el = document.activeElement
@@ -453,7 +453,7 @@ export default {
           true,
           "표시"
         )
-        // 끌었다면 포커스 다음 그림 템플릿(page-vars)에 — 그 템플릿이 지나고 스크롤이 멈춘 위치
+        // 끌었다면 포커스 다음 프레임(page-vars)에 — 그 프레임이 지나고 스크롤이 멈춘 위치
         await t.frames(2)
         t.near((await t.settledScroll()).top, y0, 1, "끌지 않음")
         // Tab으로 헤더에 들어와도 같다
@@ -507,7 +507,7 @@ export default {
       await t.wait(400)
       t.eq(await axe(t.page, '[role="dialog"]'), "", "드로어")
     },
-    "D6 서버 컴포넌트가 이름(NavDrawerRow)으로 만든 드로어 줄 — 서버 응답 200 · 점 붙은 NavDrawer.Row 줄과 같은 꼴 · 누르면 이동":
+    "D6 서버 컴포넌트가 이름(NavDrawerRow)으로 만든 드로어 행 — 서버 응답 200 · 점 붙은 NavDrawer.Row 행과 같은 형태 · 누르면 이동":
       async (t) => {
         const res = await t.page.request.get(`${t.base}/parts/top-nav`)
         t.eq(res.status(), 200, "서버 응답")
@@ -528,8 +528,8 @@ export default {
             })
           )
         )
-        t.eq(named, dotted, "같은 꼴")
-        t.eq(named.cls, "kui-nav-row", "줄 클래스")
+        t.eq(named, dotted, "같은 형태")
+        t.eq(named.cls, "kui-nav-row", "행 클래스")
         await dlg.getByRole("link", { name: "견적함", exact: true }).click()
         await t.page.waitForURL("**/parts/top-nav?quote=1")
       },

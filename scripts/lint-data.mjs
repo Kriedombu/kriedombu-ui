@@ -50,7 +50,7 @@ for (const n of surfacesOf(components)) {
   const s = slotOf(n)
   if (!slots.has(s))
     fail.push(
-      `서피스 컴포넌트 ${n}의 자리 이름 ${s}가 components/에 없다(domProps(…, "${s}"))`
+      `서피스 컴포넌트 ${n}의 슬롯 이름 ${s}가 components/에 없다(domProps(…, "${s}"))`
     )
   surfaces[n] = s
 }
@@ -108,10 +108,10 @@ for (const [n, f] of Object.entries(ASSEMBLY_FIELDS).sort(([a], [b]) =>
   if (!allowedIn.length && !mustNotContain.length) continue
   const s = slotOfPart(n)
   if (!slots.has(s))
-    fail.push(`컴포지션 필드 ${n}의 자리 이름 ${s}가 components/에 없다`)
+    fail.push(`컴포지션 필드 ${n}의 슬롯 이름 ${s}가 components/에 없다`)
   for (const x of [...allowedIn, ...mustNotContain])
     if (!slots.has(x))
-      fail.push(`컴포지션 필드 ${n} — 자리 이름 ${x}가 components/에 없다`)
+      fail.push(`컴포지션 필드 ${n} — 슬롯 이름 ${x}가 components/에 없다`)
   const row = (placement[s] ??= {
     names: [],
     allowedIn: [],
@@ -153,5 +153,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `컴포지션 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 컴포넌트 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 그림자 ${json.shadows.length} · 서피스 ${Object.keys(surfaces).length} · 자리 규칙 ${Object.keys(placement).length}`
+  `컴포지션 검사 데이터 ${process.argv.includes("--check") ? "같음" : "씀"} — 컴포넌트 ${components.length} · 역할 ${json.roles.length} · 슬롯 ${json.slots.length} · 그림자 ${json.shadows.length} · 서피스 ${Object.keys(surfaces).length} · 위치 규칙 ${Object.keys(placement).length}`
 )

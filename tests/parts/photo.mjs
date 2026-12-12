@@ -84,7 +84,7 @@ export default [
             t.near(q.h, q.w * 1.25, 0.5, "4:5")
           }
         },
-      "UC-89-02 · 08 없음 — 자리표시 33%(최대 64) · 깨진 그림 0 · 이름 그대로 · src 빈 글도 없음":
+      "UC-89-02 · 08 없음 — 플레이스홀더 33%(최대 64) · 깨진 그림 0 · 이름 그대로 · src 빈 글도 없음":
         async (t) => {
           await t.open()
           t.eq(await state(t, "none"), "none", "data-photo")
@@ -118,7 +118,7 @@ export default [
             "앱의 분류 그림"
           )
         },
-      "UC-89-03 · 07 404 — failed · 자리표시 · 크기 그대로 · 이름 「— 불러오지 못했습니다」":
+      "UC-89-03 · 07 404 — failed · 플레이스홀더 · 크기 그대로 · 이름 「— 불러오지 못했습니다」":
         async (t) => {
           await t.open()
           const a = await t.rect("@fail")
@@ -142,17 +142,18 @@ export default [
             "장식은 실패도 숨김"
           )
         },
-      "UC-89-04 하이드레이션 전에 깨진 주소 — 붙은 뒤 자리표시": async (t) => {
-        await t.open()
-        await waitState(t, "early", "failed")
-        t.eq(
-          await t.page
-            .locator('[data-testid="early"] .kui-photo-fallback')
-            .count(),
-          1,
-          "자리표시"
-        )
-      },
+      "UC-89-04 하이드레이션 전에 깨진 주소 — 하이드레이션 후 플레이스홀더":
+        async (t) => {
+          await t.open()
+          await waitState(t, "early", "failed")
+          t.eq(
+            await t.page
+              .locator('[data-testid="early"] .kui-photo-fallback')
+              .count(),
+            1,
+            "플레이스홀더"
+          )
+        },
       "UC-89-05 깨진 뒤 주소를 바꾸면 다시 시도해 보임": async (t) => {
         await t.open()
         await waitState(t, "swap", "failed")
@@ -166,7 +167,7 @@ export default [
         )
         t.eq(await t.$("@swap").getAttribute("role"), null, "역할 없음")
       },
-      "UC-89-09 64 너비의 「이미지 준비 중」이 칸 안": async (t) => {
+      "UC-89-09 64 너비의 「이미지 준비 중」이 영역 안": async (t) => {
         for (const density of ["compact", "regular", "roomy"]) {
           await t.open({ density })
           const box = await t.rect("@text64")
@@ -176,7 +177,7 @@ export default [
               tx.right <= box.right + 0.5 &&
               tx.y >= box.y - 0.5 &&
               tx.bottom <= box.bottom + 0.5,
-            `${density} 글이 칸 안 ${JSON.stringify([box, tx])}`
+            `${density} 글이 영역 안 ${JSON.stringify([box, tx])}`
           )
           t.eq(
             await t.css('[data-testid="text64"] .kui-photo-text', "font-size"),
@@ -189,7 +190,7 @@ export default [
           )
         }
       },
-      "UC-89-10 받는 중은 자리 바탕만 · 온 뒤 자리 변화 0": async (t) => {
+      "UC-89-10 받는 중은 영역 바탕만 · 온 뒤 위치 변화 0": async (t) => {
         let release
         const gate = new Promise((r) => (release = r))
         await t.page.route("**/kui-slow/**", async (route) => {
@@ -203,7 +204,7 @@ export default [
             .locator('[data-testid="slow"] .kui-photo-fallback')
             .count(),
           0,
-          "자리 그림 없음"
+          "플레이스홀더 그림 없음"
         )
         t.eq(
           await t.css('[data-testid="slow"] img', "color"),
@@ -213,7 +214,7 @@ export default [
         const a = await t.rect("@slow")
         release()
         await waitState(t, "slow", "image")
-        t.eq(await t.rect("@slow"), a, "자리 변화")
+        t.eq(await t.rect("@slow"), a, "위치 변화")
       },
       "UC-89-11 eager · lazy · 우선순위": async (t) => {
         await t.open()
@@ -224,7 +225,7 @@ export default [
         t.eq(await at("priority", "fetchpriority"), "high", "우선 high")
         t.eq(await at("lazy", "fetchpriority"), null, "기본 우선 없음")
       },
-      "UC-89-12 다크 — 자리 바탕이 쪽과 갈림 · 깨진 그림 0": async (t) => {
+      "UC-89-12 다크 — 영역 바탕이 페이지와 갈림 · 깨진 그림 0": async (t) => {
         for (const mode of ["light", "dark"]) {
           await t.open({ mode })
           await waitState(t, "fail", "failed")
@@ -234,7 +235,7 @@ export default [
               .backgroundColor,
             getComputedStyle(document.body).backgroundColor,
           ])
-          t.ok(ph !== page, `${mode} 바탕 ${ph} · 쪽 ${page}`)
+          t.ok(ph !== page, `${mode} 바탕 ${ph} · 페이지 ${page}`)
           await t.page.waitForTimeout(300)
           t.eq(await brokenImgs(t), 0, `${mode} 깨진 그림`)
         }
@@ -252,7 +253,7 @@ export default [
           t.near(r.h, r.w * h, 0.5, `${id} 높이`)
         }
       },
-      "UC-89-14 색 자리표시 — 시드 여섯이 색 여섯 · 같은 시드 같은 색 · 값 = 테마 역할(라이트 · 다크 · 다크 구역) · 글 대비 4.5 이상(D9)":
+      "UC-89-14 색 플레이스홀더 — 시드 여섯이 색 여섯 · 같은 시드 같은 색 · 값 = 테마 역할(라이트 · 다크 · 다크 스코프) · 글 대비 4.5 이상(D9)":
         async (t) => {
           for (const mode of ["light", "dark"]) {
             await t.open({ mode })
@@ -299,15 +300,15 @@ export default [
           t.eq(
             await t.css(fb("tone-3"), "background-color"),
             toneOf("dark", 3),
-            "다크 구역 바탕"
+            "다크 스코프 바탕"
           )
           t.eq(
             await t.css(fb("tone-4"), "background-color"),
             toneOf("light", 4),
-            "구역 밖은 라이트"
+            "스코프 밖은 라이트"
           )
         },
-      "UC-89-15 표지 글 — 칸 안 · 크기는 칸의 짧은 변 비례 · 제목 네 줄 · 보조 글 한 줄 · 보조 글이 없어도 제목 자리 같음 · 짧은 변 120 아래는 글 감춤(D9 · 결함 F11)":
+      "UC-89-15 표지 글 — 영역 안 · 크기는 영역의 짧은 변 비례 · 제목 네 줄 · 보조 글 한 줄 · 보조 글이 없어도 제목 위치 같음 · 짧은 변 120 아래는 글 숨김(D9 · 결함 F11)":
         async (t) => {
           for (const density of ["compact", "roomy"]) {
             await t.open({ density })
@@ -322,7 +323,7 @@ export default [
                     r.right <= box.right + 0.5 &&
                     r.y >= box.y - 0.5 &&
                     r.bottom <= box.bottom + 0.5,
-                  `${density} ${id} ${part} 칸 안 ${JSON.stringify([box, r])}`
+                  `${density} ${id} ${part} 영역 안 ${JSON.stringify([box, r])}`
                 )
               }
               t.near(
@@ -342,7 +343,7 @@ export default [
             t.ok(
               (await t.rect(wide)).h >
                 parseFloat(await t.css(wide, "line-height")) * 3.5,
-              `${density} 가로 칸 긴 제목도 네 줄`
+              `${density} 가로 영역 긴 제목도 네 줄`
             )
             for (const part of ["title", "sub"])
               t.eq(
@@ -351,13 +352,13 @@ export default [
                   "display"
                 ),
                 "none",
-                `${density} 64 칸 ${part} 감춤`
+                `${density} 64 영역 ${part} 숨김`
               )
             const rule = await t.rect('[data-testid="tone-64"] .kui-cover-rule')
             const small = await t.rect("@tone-64")
             t.ok(
               rule.w > 0 && rule.right <= small.right + 0.5,
-              `${density} 64 칸 위 선은 남음`
+              `${density} 64 영역 위 선은 남음`
             )
             const title = '[data-testid="tone-long"] .kui-cover-title'
             const lh = parseFloat(await t.css(title, "line-height"))
@@ -378,11 +379,11 @@ export default [
               await y("tone-same"),
               await y("tone-1"),
               0.5,
-              `${density} 보조 글 없이도 제목 자리`
+              `${density} 보조 글 없이도 제목 위치`
             )
           }
         },
-      "UC-89-16 색 자리표시의 접근성 · 상태 — 장식은 숨김 · 이름은 그림 하나 · 받지 못하면 「— 불러오지 못했습니다」 · 사진이 오면 사진(D9)":
+      "UC-89-16 색 플레이스홀더의 접근성 · 상태 — 장식은 숨김 · 이름은 그림 하나 · 받지 못하면 「— 불러오지 못했습니다」 · 사진이 오면 사진(D9)":
         async (t) => {
           await t.open()
           t.eq(await t.$("@tone-1").getAttribute("aria-hidden"), "true", "장식")
@@ -408,16 +409,16 @@ export default [
               .locator('[data-testid="tone-plain"] .kui-cover')
               .count(),
             0,
-            "표지 글 없으면 색 칸만"
+            "표지 글 없으면 색 영역만"
           )
           await waitState(t, "tone-image", "image")
           t.eq(
             await t.page.locator(fb("tone-image")).count(),
             0,
-            "사진이 오면 자리표시 없음"
+            "사진이 오면 플레이스홀더 없음"
           )
         },
-      "UC-89-17 줄무늬 사진 자리 — 줄 surface-tertiary · 바탕 surface-secondary · 글은 가운데 · 받지 못해도 줄무늬(D9)":
+      "UC-89-17 줄무늬 이미지 영역 — 줄 surface-tertiary · 바탕 surface-secondary · 글은 가운데 · 받지 못해도 줄무늬(D9)":
         async (t) => {
           for (const mode of ["light", "dark"]) {
             await t.open({ mode })
@@ -469,7 +470,7 @@ export default [
             )
           }
         },
-      "D10 ① ratio fill — 부모 칸을 너비 · 높이 모두 채움 · radius none radius 0 · 기본 radius는 그대로 · 바깥 배치만(색 · 자리표시 그대로)":
+      "D10 ① ratio fill — 부모 셀을 너비 · 높이 모두 채움 · radius none radius 0 · 기본 radius는 그대로 · 바깥 배치만(색 · 플레이스홀더 그대로)":
         async (t) => {
           for (const density of ["compact", "roomy"]) {
             await t.open({ density })
@@ -487,8 +488,8 @@ export default [
                 ratio: el.dataset.ratio,
               }
             })
-            t.near(cell.h, cell.ph, 0.5, `${density} 그리드 칸 높이`)
-            t.near(cell.right, cell.pr, 0.5, `${density} 칸 오른쪽 끝까지`)
+            t.near(cell.h, cell.ph, 0.5, `${density} 그리드 셀 높이`)
+            t.near(cell.right, cell.pr, 0.5, `${density} 셀 오른쪽 끝까지`)
             t.eq(cell.radius, "0px", `${density} radius none`)
             t.eq(cell.ratio, "fill", `${density} data-ratio`)
             // 높이를 준 부모(240 × 120 · 160 × 96)
@@ -502,7 +503,7 @@ export default [
             }
             await waitState(t, "fill-photo", "image")
             const img = await t.rect('[data-testid="fill-photo"] img')
-            t.near(img.h, 120, 0.5, `${density} 사진도 칸 높이`)
+            t.near(img.h, 120, 0.5, `${density} 사진도 셀 높이`)
             // 기본 radius = photo(카드 radius × 0.75) — fill이어도 모양은 그대로
             const r = await t
               .$("@fill-photo")
@@ -521,11 +522,11 @@ export default [
             t.eq(
               await t.$(fb("fill-tone")).getAttribute("data-placeholder"),
               "tone",
-              `${density} 자리표시 그대로`
+              `${density} 플레이스홀더 그대로`
             )
           }
         },
-      "05 40-19 자바스크립트가 꺼지면 alt 글과 자리 바탕": Object.assign(
+      "05 40-19 자바스크립트가 꺼지면 alt 글과 영역 바탕": Object.assign(
         async (t) => {
           // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/photo`, { waitUntil: "load" })
@@ -535,7 +536,7 @@ export default [
           t.eq(
             await t.css("@fail", "background-color"),
             await t.token("@fail", "surface-secondary"),
-            "자리 바탕"
+            "영역 바탕"
           )
         },
         { context: { javaScriptEnabled: false } }

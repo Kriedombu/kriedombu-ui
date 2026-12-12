@@ -29,7 +29,7 @@ const MARK = "{/*@*/}"
 /** page.tsx의 표시 위치에 JSX를 넣고, head가 있으면 파일 맨 위에 붙인다 · extra는 더할 파일 */
 function inject({ jsx = "", head = "", extra = {}, css = "" } = {}) {
   const f = base()
-  assert.ok(f[PAGE].includes(MARK), "고정 입력에 표시 자리가 없다")
+  assert.ok(f[PAGE].includes(MARK), "고정 입력에 표시 위치가 없다")
   f[PAGE] = head + f[PAGE].replace(MARK, jsx)
   Object.assign(f, extra)
   if (css) f["app/globals.css"] += css
@@ -231,7 +231,7 @@ test("1 직접 만든 서피스 — 주입", () => {
   )
 })
 
-test("2 날 HeroUI import — 주입", () => {
+test("2 직접 HeroUI import — 주입", () => {
   const chip = {
     head: `import { Chip } from "@heroui/react"\n`,
     jsx: `<Chip>칩</Chip>`,

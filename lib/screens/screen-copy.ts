@@ -125,7 +125,7 @@ export const screenCopy = {
     },
     errors: {
       name: "받는 분을 입력해 주십시오.",
-      phone: "연락처를 010-0000-0000 꼴로 입력해 주십시오.",
+      phone: "연락처를 010-0000-0000 형식으로 입력해 주십시오.",
       detail: "상세 주소를 입력해 주십시오.",
       pay: "결제 방법을 선택해 주십시오.",
     },
@@ -230,7 +230,7 @@ export const screenCopy = {
       detail: "잠시 뒤 다시 시도해 주십시오.",
     },
     approvedActivity: "주문을 승인했습니다",
-    errors: { phone: "연락처를 010-0000-0000 꼴로 입력해 주십시오." },
+    errors: { phone: "연락처를 010-0000-0000 형식으로 입력해 주십시오." },
     reject: {
       code: "ALREADY_PROCESSED",
       title: "이미 처리된 주문입니다",
@@ -256,7 +256,7 @@ export const screenCopy = {
     basic: "기본 정보",
     name: "상품 이름",
     code: "상품 코드",
-    codeHelp: "KD-00000 꼴입니다.",
+    codeHelp: "KD-00000 형식입니다.",
     category: "분류",
     categories: [
       { value: "box", label: "박스" },
@@ -279,7 +279,7 @@ export const screenCopy = {
     layoutOne: "한 열",
     errors: {
       name: "상품 이름을 입력해 주십시오.",
-      code: "상품 코드를 KD-00000 꼴로 입력해 주십시오.",
+      code: "상품 코드를 KD-00000 형식으로 입력해 주십시오.",
       price: "판매가를 입력해 주십시오.",
     },
     failed: {
@@ -337,8 +337,8 @@ export const screenCopy = {
     saved: (s: string) => `${s} 정보를 저장했습니다`,
     errors: {
       name: "이름을 입력해 주십시오.",
-      phone: "연락처를 010-0000-0000 꼴로 입력해 주십시오.",
-      bizNo: "사업자등록번호를 000-00-00000 꼴로 입력해 주십시오.",
+      phone: "연락처를 010-0000-0000 형식으로 입력해 주십시오.",
+      bizNo: "사업자등록번호를 000-00-00000 형식으로 입력해 주십시오.",
       current: "지금 비밀번호가 맞지 않습니다.",
       next: "영문과 숫자를 섞어 8자 이상 입력해 주십시오.",
       address: "주소를 입력해 주십시오.",
@@ -381,7 +381,7 @@ export const screenCopy = {
     goNext: "대시보드로 이동",
     errors: {
       email: "메일을 입력해 주십시오.",
-      emailFormat: "메일을 name@example.com 꼴로 입력해 주십시오.",
+      emailFormat: "메일을 name@example.com 형식으로 입력해 주십시오.",
       password: "비밀번호를 입력해 주십시오.",
       wrong: "메일이나 비밀번호가 맞지 않습니다.",
     },
@@ -438,9 +438,9 @@ export const screenCopy = {
     errorTitle: "대시보드를 불러오지 못했습니다",
     reject: {
       code: "CHART_FAILED",
-      title: "일부 판을 불러오지 못했습니다",
+      title: "일부 패널을 불러오지 못했습니다",
       detail:
-        "월 매출 판만 다시 시도해 주십시오. 다른 판은 그대로 볼 수 있습니다.",
+        "월 매출 패널만 다시 시도해 주십시오. 다른 패널은 그대로 볼 수 있습니다.",
     },
     warn: {
       title: "매출이 30분 늦게 반영됩니다",

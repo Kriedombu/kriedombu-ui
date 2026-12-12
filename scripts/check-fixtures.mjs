@@ -84,9 +84,9 @@ const productName = (i) => A.product(i).name
 for (const [i, o] of D.orders.entries()) {
   const names = [productName(i), productName(i + 3)]
   if (o.lines.some((l, k) => l.name !== names[k]))
-    fail(`${o.id}: 주문 줄의 상품 이름이 상품 생성 함수와 다르다`)
+    fail(`${o.id}: 주문 항목의 상품 이름이 상품 생성 함수와 다르다`)
   const sum = o.lines.reduce((a, l) => a + l.qty * l.price, 0)
-  if (o.amount !== sum) fail(`${o.id}: 금액 ${o.amount} ≠ 줄의 합 ${sum}`)
+  if (o.amount !== sum) fail(`${o.id}: 금액 ${o.amount} ≠ 항목의 합 ${sum}`)
   // 거래명세서는 그 주문의 것 — 이름 · 받는 파일 이름(결정 97 뒤 data URI로 내려줌 — 05)에 주문 번호(숫자)가 든다
   const no = o.id.replace(/^\D+/, "")
   if (o.file && !(o.file.href.includes(no) && o.file.name.includes(no)))
@@ -94,7 +94,7 @@ for (const [i, o] of D.orders.entries()) {
       `${o.id}: 파일(${o.file.name} · ${o.file.href})에 주문 번호 ${no}가 없다`
     )
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date))
-    fail(`${o.id}: 날짜 ${o.date}가 ISO 날이 아니다`)
+    fail(`${o.id}: 날짜 ${o.date}가 ISO 날짜가 아니다`)
   for (const a of o.activity)
     if (Number.isNaN(Date.parse(a.at)))
       fail(`${o.id}: 활동 시각 ${a.at}를 읽을 수 없다`)
@@ -102,7 +102,7 @@ for (const [i, o] of D.orders.entries()) {
 // 날짜 글은 목에 두지 않는다 — 화면이 패키지 dateText로 만든다(결정 161 ④). 목은 ISO 날만
 for (const ap of D.applications)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(ap.date))
-    fail(`${ap.id}: 날짜 ${ap.date}가 ISO 날이 아니다`)
+    fail(`${ap.id}: 날짜 ${ap.date}가 ISO 날짜가 아니다`)
 for (const c of D.comments)
   if (Number.isNaN(Date.parse(c.at)))
     fail(`${c.id}: 의견 시각 ${c.at}를 읽을 수 없다`)
@@ -110,7 +110,7 @@ for (const t of D.reports) {
   const cols = new Set(t.columns.map((c) => c.id))
   for (const r of t.rows)
     for (const k of Object.keys(r))
-      if (!cols.has(k)) fail(`보고서 ${t.id}: 줄의 칸 ${k}가 헤더에 없다`)
+      if (!cols.has(k)) fail(`보고서 ${t.id}: 행의 셀 ${k}가 헤더에 없다`)
 }
 
 // ── 3. 모양 값이 모두 나오는가(types.ts의 합 타입) ───────────────
@@ -157,10 +157,12 @@ const PAGE_ORDERS = 10 // listOrders 기본 페이지 크기
 const stories = {
   "화면1 — 새 상품이 있다": D.products.some((p) => p.isNew),
   "화면1 — 새 상품이 아닌 것도 있다": D.products.some((p) => !p.isNew),
-  "화면1 — 상품이 한 쪽을 넘는다(넘김)": D.products.length > PAGE_PRODUCTS,
+  "화면1 — 상품이 한 페이지를 넘는다(페이지네이션)":
+    D.products.length > PAGE_PRODUCTS,
   "화면3 — 사진이 많은 상품(갤러리 넘김)": D.products.some((p) => p.photos > 4),
   "화면3 — 사진이 적은 상품": D.products.some((p) => p.photos <= 4),
-  "화면2 — 주문이 한 쪽을 넘는다(넘김)": D.orders.length > PAGE_ORDERS,
+  "화면2 — 주문이 한 페이지를 넘는다(페이지네이션)":
+    D.orders.length > PAGE_ORDERS,
   "상세r — 메모 있는 주문 · 없는 주문":
     D.orders.some((o) => o.memo) && D.orders.some((o) => !o.memo),
   "상세r — 파일 없는 주문 · 있는 주문":
@@ -169,11 +171,11 @@ const stories = {
     D.applications.some((a) => a.memo) && D.applications.some((a) => !a.memo),
   "1B — 의견이 있다": D.comments.length > 0 && D.doc.length > 0,
   "등록r — 사진이 있다(대표 · 순서 바꿈)": D.photos.length >= 2,
-  "5A — 빈 값 칸이 있는 표(환불 없음)": D.reports.some((t) =>
+  "5A — 빈 값 셀이 있는 표(환불 없음)": D.reports.some((t) =>
     t.rows.some((r) => Object.values(r).some((v) => v === ""))
   ),
-  "5A — 넓은 표(칸 열 넘게)": D.reports.some((t) => t.columns.length > 10),
-  "5A — 많음 상태의 표는 줄이 는다": D.reportsMany.some(
+  "5A — 넓은 표(열 10개 넘게)": D.reports.some((t) => t.columns.length > 10),
+  "5A — 많음 상태의 표는 행이 는다": D.reportsMany.some(
     (t) => t.rows.length >= 40
   ),
   "긴 문자열 — 한글 60자 · 영문 한 낱말 60자":

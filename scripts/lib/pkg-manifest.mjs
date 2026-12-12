@@ -54,7 +54,7 @@ export function packedManifest(pkg, dist) {
     const v = pkg.dependencies?.[name]
     if (!v)
       throw new Error(
-        `묶음 실패 — dist가 부르는 ${name}이 dependencies · peerDependencies 어디에도 없다`
+        `패키지 파일 실패 — dist가 import하는 ${name}이 dependencies · peerDependencies 어디에도 없다`
       )
     deps[name] = v
   }

@@ -305,7 +305,7 @@ export default [
             ["on-retry-block", "outline"],
           ]) {
             const r = t.$(`[data-testid="${id}"] [data-error-retry]`)
-            t.eq(await r.getAttribute("data-variant"), v, `${id} 꼴`)
+            t.eq(await r.getAttribute("data-variant"), v, `${id} variant`)
             t.eq(
               await t
                 .$(`[data-testid="${id}"] .kui-error-actions > :last-child`)

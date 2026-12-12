@@ -6,7 +6,7 @@
 //      크기 0인 그림(⑨ — 세로 flex 안 mx-auto 래퍼는 위반 · 너비 있는 래퍼 · 숨은 템플릿은 통과) · 잘린 글(⑩ — 모자란 컨테이너의 걸친 줄 · 낮은 템플릿 밖 표지 글은 위반,
 //      말줄임 · 꼭 맞는 줄 제한 · 스크롤 컨테이너 · 화면 읽기 전용 · 모두 가려진 줄 · 담는 블록이 바깥인 absolute · 좁은 줄 높이는 통과) ·
 //      transform(누락 기능 F14 — 기운 표지 안 줄 제한 글은 통과 · 기운 상자 안 넘친 글 · 상자 안에서 밀려난 줄은 위반 · translate 밴드의 주요 액션은 밴드에 대어 계산 ·
-//      기운 0 너비 그림 템플릿은 위반) · 크기 0인 컨테이너(누락 기능 F15 — self-start · w-fit 래퍼 안 패널은 위반, 늘인 래퍼 · 숨은 패널 · 빈 컨테이너 · 높이 있는 size 봉쇄는 통과)
+//      기운 0 너비 이미지 영역은 위반) · 크기 0인 컨테이너(누락 기능 F15 — self-start · w-fit 래퍼 안 패널은 위반, 늘인 래퍼 · 숨은 패널 · 빈 컨테이너 · 높이 있는 size 봉쇄는 통과)
 //  나. bin render — 작은 HTTP 서버의 깨끗한 페이지 0 · 걸린 페이지 1 · 닿지 않는 주소 1
 //  다. 샘플 화면(데모 레지스트리 app/(sample)/_sample/registry.ts의 모든 화면) — 빌드한 앱(pnpm build:review 뒤 · next start)에서 위반 0.
 //      kui가 그린 페이지에서 오탐이 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
@@ -50,12 +50,12 @@ const doc = (body, style = css()) =>
   `<!doctype html><html lang="ko"><head><style>${style}</style></head><body>${body}</body></html>`
 const PANEL = (inner = "", extra = "", style = "") =>
   `<section data-slot="panel" class="s ${extra}"${style ? ` style="${style}"` : ""}><h2>판</h2>${inner}</section>`
-/** 그림 템플릿(Photo 루트 형태 — data-slot · data-photo · 비율만 있고 너비는 감싸는 쪽) */
+/** 이미지 영역(Photo 루트 형태 — data-slot · data-photo · 비율만 있고 너비는 감싸는 쪽) */
 const PHOTO = (style = "") =>
   `<div data-slot="photo" data-photo="none" role="img" aria-label="표지" style="display:block;width:100%;aspect-ratio:2/3;${style}"></div>`
 /** 패널 루트의 크기 봉쇄(card.css .kui-panel — container: kui / inline-size) */
 const CQ = "container:kui/inline-size"
-/** 표지 그림 템플릿(Photo 자리 표시자 형태 — 비율 템플릿 잘라 냄 · .kui-cover size 봉쇄 · .kui-cover-in 잘라 냄 · 네 줄 제한 제목 · 말줄임 보조 글). tilt는 래퍼의 기울기 */
+/** 표지 이미지 영역(Photo 자리 표시자 형태 — 이미지 영역 잘라 냄 · .kui-cover size 봉쇄 · .kui-cover-in 잘라 냄 · 네 줄 제한 제목 · 말줄임 보조 글). tilt는 래퍼의 기울기 */
 const COVER = (tilt) =>
   `<div style="grid-column:1;grid-row:1;width:128px;${tilt}"><div data-slot="photo" role="img" aria-label="표지" style="position:relative;display:block;width:100%;aspect-ratio:2/3;overflow:hidden;background:#ddd"><span style="position:absolute;inset:0;container:kui-cover/size"><span style="box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:4cqmin;height:100%;padding:9cqmin;overflow:hidden"><span class="kui-cover-title" style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:10cqmin;line-height:1.3;overflow-wrap:anywhere">${"가나다라 마바사아 자차카타파하 ".repeat(6)}</span><span style="display:block;min-height:1lh;overflow:hidden;font-size:7cqmin;line-height:1.3;white-space:nowrap;text-overflow:ellipsis">보조 글</span></span></span></div></div>`
 /** 여러 줄로 꺾이는 글 */
@@ -67,7 +67,7 @@ const BTN = (n, v = "primary") =>
     (_, i) => `<button data-variant="${v}">버튼${i}</button>`
   ).join("")
 
-/** 상품 카드(ProductCard 형태 — 루트 data-slot · variant · 그림 템플릿 비율) */
+/** 상품 카드(ProductCard 형태 — 루트 data-slot · variant · 이미지 영역 비율) */
 const PRODUCT = (ratio, orientation = "vertical") =>
   `<article data-slot="product-card" data-orientation="${orientation}" data-ratio="${ratio}"><a href="/p">상품</a></article>`
 
@@ -77,7 +77,7 @@ const ICON_BTN = (label, v = "outline") =>
 
 // [이름, HTML, 기대(종류 → 위반 글 형식 · 없으면 0)]
 const CASES = [
-  ["깨끗한 쪽", doc(PANEL(BTN(1)) + PANEL(BTN(1, "secondary"))), []],
+  ["깨끗한 페이지", doc(PANEL(BTN(1)) + PANEL(BTN(1, "secondary"))), []],
   [
     "kui 서피스 안 kui 서피스",
     doc(PANEL(PANEL())),
@@ -105,7 +105,7 @@ const CASES = [
     [],
   ],
   [
-    "상자를 그리지 않는 서피스 이름의 래퍼(filter-panel · list-panel) · 꼴이 outline인 kui 버튼(HeroUI 클래스 button--primary)",
+    "상자를 그리지 않는 서피스 이름의 래퍼(filter-panel · list-panel) · variant가 outline인 kui 버튼(HeroUI 클래스 button--primary)",
     doc(
       `<div data-slot="filter-panel">${PANEL()}</div>` +
         PANEL(
@@ -143,7 +143,7 @@ const CASES = [
   ["주요 액션 셋", doc(PANEL(BTN(3))), [/주 동작 3개\(페이지\)/]],
   // D10 F5 — 스크롤 컨테이너가 잘라 낸 버튼은 세지 않음(한 장씩 보이는 Rail 배너 — 슬라이드를 모두 DOM에 둠) · 엿보이는 장은 셈 · 문서 아래쪽은 셈
   [
-    "스크롤 칸 밖 — 한 장씩 보이는 배너 4장(장마다 주요 액션 1)은 1 · 문서 아래쪽 주요 액션은 셈",
+    "스크롤 영역 밖 — 한 장씩 보이는 배너 4장(장마다 주요 액션 1)은 1 · 문서 아래쪽 주요 액션은 셈",
     doc(
       `<div style="display:flex;overflow-x:auto;width:400px">${Array.from(
         { length: 4 },
@@ -153,7 +153,7 @@ const CASES = [
     [],
   ],
   [
-    "스크롤 칸 안 엿보이는 장도 셈 — 40% 너비 3장이 보이면 3",
+    "스크롤 영역 안 엿보이는 장도 셈 — 40% 너비 3장이 보이면 3",
     doc(
       `<div style="display:flex;overflow:hidden;width:400px">${Array.from(
         { length: 5 },
@@ -163,7 +163,7 @@ const CASES = [
     [/주 동작 3개\(페이지\)/],
   ],
   [
-    "대화 창은 따로 — 쪽 2 · 창 2는 통과, 창 3은 위반",
+    "다이얼로그는 따로 — 페이지 2 · 다이얼로그 2는 통과, 다이얼로그 3은 위반",
     doc(
       PANEL(BTN(2)) +
         `<div role="dialog" aria-label="확인">${BTN(2)}</div>` +
@@ -172,7 +172,7 @@ const CASES = [
     [/주 동작 3개\(다이얼로그 2\(지우기\)\)/],
   ],
   [
-    "자리 — 셸 안 페이지 템플릿 · 셸 없는 템플릿 안 가운데 한 장은 통과(컴포지션 필드 allowedIn)",
+    "위치 — 셸 안 페이지 템플릿 · 셸 없는 템플릿 안 가운데 한 장은 통과(컴포지션 필드 allowedIn)",
     doc(
       `<div data-slot="shell"><main><div data-slot="list-page">${PANEL()}</div></main></div>` +
         `<main data-slot="plain-frame"><div data-slot="focus-page">${PANEL()}</div></main>`
@@ -180,7 +180,7 @@ const CASES = [
     [],
   ],
   [
-    "자리 — 셸 밖 페이지 템플릿 · PlainFrame 밖 FocusPage · 템플릿 안 템플릿(컴포지션 필드 allowedIn · mustNotContain)",
+    "위치 — 셸 밖 페이지 템플릿 · PlainFrame 밖 FocusPage · 템플릿 안 템플릿(컴포지션 필드 allowedIn · mustNotContain)",
     doc(
       `<div data-slot="list-page">${PANEL()}</div>` +
         `<div data-slot="shell"><div data-slot="focus-page"></div></div>` +
@@ -191,7 +191,7 @@ const CASES = [
     ],
   ],
   [
-    "상위 이동 — 머리 상위 링크만이면 통과(웹 셸 · 규칙 4.7 · 결정 147)",
+    "상위 이동 — 헤더 상위 링크만이면 통과(웹 셸 · 규칙 4.7 · 결정 147)",
     doc(
       `<div data-slot="page-head"><div data-slot="page-parent"><a href="/l">목록</a></div><h1>상세</h1></div>${PANEL()}`
     ),
@@ -205,7 +205,7 @@ const CASES = [
     [],
   ],
   [
-    "상위 이동 둘 — 현재 위치 + 머리 상위 링크(숨은 현재 위치는 셈하지 않음)",
+    "상위 이동 둘 — 현재 위치 + 헤더 상위 링크(숨은 현재 위치는 셈하지 않음)",
     doc(
       `<nav data-slot="breadcrumb"><a href="/">홈</a></nav><nav data-slot="breadcrumb" hidden><a href="/">홈</a></nav>` +
         `<div data-slot="page-head"><div data-slot="page-parent"><a href="/l">목록</a></div><h1>상세</h1></div>${PANEL()}`
@@ -216,7 +216,7 @@ const CASES = [
   ],
   // ⑦ 액션 바 아이콘(결정 161 G3-2) — 헤더 액션 영역 한 줄에서 글 앞 아이콘을 섞지 않음 · 「더보기」(page-more)와 숨은 버튼은 셈하지 않음
   [
-    "액션 바 아이콘 — 모두 있음 · 모두 없음 · 「더보기」와 숨은 버튼은 셈하지 않음 · 줄이 다르면 따로",
+    "액션 바 아이콘 — 모두 있음 · 모두 없음 · 「더보기」와 숨은 버튼은 셈하지 않음 · 액션 바가 다르면 따로",
     doc(
       `<div data-slot="page-actions">${ICON_BTN("복제")}<button class="kui-button" data-slot="page-more"><span>더보기</span><span class="kui-button-icon">v</span></button><span style="display:none"><button class="kui-button"><span>숨음</span></button></span>${ICON_BTN("초대")}</div>` +
         `<div data-slot="page-actions"><button class="kui-button" data-variant="outline"><span>인쇄</span></button></div>` +
@@ -233,7 +233,7 @@ const CASES = [
   ],
   // ⑧ 상품 사진 비율 하나(기초 5 · 결정 161 ④) — 보이는 세로 상품 카드의 data-ratio가 한 가지. 가로 variant · 숨은 카드는 세지 않음
   [
-    "사진 비율 — 두 그리드가 같은 비율 · 가로 꼴 1:1 섞임 · 숨은 다른 비율은 통과",
+    "사진 비율 — 두 그리드가 같은 비율 · 가로 형태 1:1 섞임 · 숨은 다른 비율은 통과",
     doc(
       `<ul data-slot="card-grid">${PRODUCT("4:5")}${PRODUCT("4:5")}</ul>` +
         `<ul data-slot="card-grid">${PRODUCT("4:5")}</ul>` +
@@ -253,9 +253,9 @@ const CASES = [
     ),
     [/상품 사진 비율 2가지 — 1:1\(카드 2\) · 4:5\(카드 2\)/],
   ],
-  // ⑨ 크기 0인 그림(누락 기능 F9) — 세로 flex 패널 안 mx-auto 래퍼는 내용 너비(0)로 줄어 비율만 있는 그림 템플릿이 0×0. 너비 있는 래퍼 · 숨은 템플릿은 통과
+  // ⑨ 크기 0인 그림(누락 기능 F9) — 세로 flex 패널 안 mx-auto 래퍼는 내용 너비(0)로 줄어 비율만 있는 이미지 영역이 0×0. 너비 있는 래퍼 · 숨은 이미지 영역은 통과
   [
-    "크기 0인 그림 아님 — 너비 있는 래퍼 · 숨은 그림 템플릿 · 펼친 flex 칸",
+    "크기 0인 그림 아님 — 너비 있는 래퍼 · 숨은 이미지 영역 · 펼친 flex 항목",
     doc(
       PANEL(
         `<div style="margin:0 auto;width:144px">${PHOTO()}</div><div hidden>${PHOTO()}</div><div style="display:flex">${PHOTO("flex:1")}</div>`,
@@ -266,7 +266,7 @@ const CASES = [
     [],
   ],
   [
-    "크기 0인 그림 — 세로 flex 판 안 mx-auto max-w 래퍼(웹 d-l1 상세)",
+    "크기 0인 그림 — 세로 flex 패널 안 mx-auto max-w 래퍼(웹 d-l1 상세)",
     doc(
       PANEL(
         `<div style="margin:0 auto;max-width:144px">${PHOTO()}</div>`,
@@ -279,7 +279,7 @@ const CASES = [
   // ⑩ 잘린 글(누락 기능 F13) — 잘라 내는 상자에 걸쳐 일부만 보이는 줄. 말줄임 · 꼭 맞는 줄 제한 · 스크롤 컨테이너 · 화면 읽기 전용 · 모두 가려진 줄 ·
   // 담는 블록이 바깥인 absolute · 줄 높이보다 큰 글자 상자는 통과
   [
-    "잘린 글 아님 — 말줄임(템플릿 안 말줄임 줄도) · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 접힌 칸 · absolute 담는 블록 · 좁은 줄 높이",
+    "잘린 글 아님 — 말줄임(템플릿 안 말줄임 줄도) · 꼭 맞는 줄 제한 · 스크롤 영역 · 화면 읽기 전용 · 접힌 영역 · absolute 담는 블록 · 좁은 줄 높이",
     doc(
       PANEL(
         `<p style="width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${LONG}</p>` +
@@ -296,7 +296,7 @@ const CASES = [
     [],
   ],
   [
-    "잘린 글 — 높이가 모자란 칸의 셋째 줄",
+    "잘린 글 — 높이가 모자란 영역의 셋째 줄",
     doc(
       PANEL(
         `<div style="width:120px;height:60px;overflow:hidden"><p style="margin:0;line-height:24px">${LONG}</p></div>`
@@ -305,7 +305,7 @@ const CASES = [
     [/잘린 글 1 — “가나다라 마바사아 자차카타파하…” p\(panel\) — 아래/],
   ],
   [
-    "잘린 글 — 낮은 그림 템플릿(16:9) 밖으로 나간 네 줄 표지 글(웹 /kit/placeholder · 누락 기능 F11)",
+    "잘린 글 — 낮은 이미지 영역(16:9) 밖으로 나간 네 줄 표지 글(웹 /kit/placeholder · 누락 기능 F11)",
     doc(
       PANEL(
         `<div style="position:relative;width:160px;aspect-ratio:16/9;overflow:hidden"><span style="position:absolute;inset:0;padding:14px;display:flex;flex-direction:column"><span class="kui-cover-title" style="flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:16px;line-height:1.3">${LONG}</span></span></div>`
@@ -338,7 +338,7 @@ const CASES = [
     ],
   ],
   [
-    "주요 액션 — translate로 넘기는 밴드는 밴드 상자에 대어 셈(40% 너비 5장을 -560px 밀면 보이는 2장 · 누락 기능 F14 같은 꼴 ②)",
+    "주요 액션 — translate로 슬라이드하는 밴드는 밴드 상자에 대어 셈(40% 너비 5장을 -560px 밀면 보이는 2장 · 누락 기능 F14 같은 패턴 ②)",
     doc(
       `<div style="overflow:hidden;width:400px"><div style="display:flex;transform:translateX(-560px)">${Array.from(
         { length: 5 },
@@ -348,13 +348,13 @@ const CASES = [
     [],
   ],
   [
-    "크기 0인 그림 — 기운 그림 템플릿(화면의 축 맞춘 상자는 0이 아님 · 누락 기능 F14 같은 꼴 ⑨)",
+    "크기 0인 그림 — 기운 이미지 영역(화면의 축 맞춘 상자는 0이 아님 · 누락 기능 F14 같은 패턴 ⑨)",
     doc(PANEL(PHOTO("width:0;aspect-ratio:auto;height:100px;rotate:45deg"))),
     [/크기 0인 그림 1 — photo\(표지\) 0×100/],
   ],
   // 누락 기능 F15 — 크기 컨테인먼트 컨테이너(Panel 루트 container: kui / inline-size)은 제 내용으로 너비를 정하지 않아 내용 너비 래퍼 안에서 너비 0
   [
-    "크기 0인 칸 아님 — 늘인 래퍼 · w-full 래퍼 안 판 · 숨은 판 · 빈 크기 컨테인먼트 칸 · 높이 있는 size 봉쇄 칸",
+    "크기 0인 칸 아님 — 늘인 래퍼 · w-full 래퍼 안 패널 · 숨은 패널 · 빈 크기 컨테인먼트 칸 · 높이 있는 size 봉쇄 칸",
     doc(
       `<div style="display:flex;flex-direction:column;width:320px">` +
         `<div>${PANEL("", "", CQ)}</div>` +
@@ -367,7 +367,7 @@ const CASES = [
     [],
   ],
   [
-    "크기 0인 칸 — 세로 flex 안 self-start 래퍼 · w-fit 래퍼 안 판(웹 d-l3 신청 칸 · 누락 기능 F15)",
+    "크기 0인 칸 — 세로 flex 안 self-start 래퍼 · w-fit 래퍼 안 패널(웹 d-l3 신청 칸 · 누락 기능 F15)",
     doc(
       `<div style="display:flex;flex-direction:column;width:320px">` +
         `<div style="align-self:flex-start">${PANEL("<p>신청</p>", "", CQ)}</div>` +
@@ -458,7 +458,7 @@ async function cliRound() {
     await runUnit("나. bin render", LIMIT, async () => {
       const ok = await bin([`${base}/ok`])
       if (ok.status !== 0 || !/통과/.test(ok.out))
-        fails.push(`나. 깨끗한 쪽이 0이 아니다 — ${ok.status} ${ok.out}`)
+        fails.push(`나. 깨끗한 페이지가 0이 아니다 — ${ok.status} ${ok.out}`)
       const bad = await bin([`${base}/ok`, `${base}/bad`])
       if (
         bad.status !== 1 ||
@@ -466,7 +466,7 @@ async function cliRound() {
         !/주요 액션 3개/.test(bad.out)
       )
         fails.push(
-          `나. 걸린 쪽이 1 · 두 갈래가 아니다 — ${bad.status} ${bad.out}`
+          `나. 걸린 페이지가 1 · 두 종류가 아니다 — ${bad.status} ${bad.out}`
         )
       const off = await bin([`${base}/ok`, "--max-primary", "0"])
       if (off.status !== 1)
@@ -533,5 +533,5 @@ if (fails.length) {
   process.exit(1)
 }
 console.log(
-  `렌더 검사 도우미 통과 — 고정 쪽 ${CASES.length}${REPEAT > 1 ? ` × ${REPEAT}벌 동시` : ""} · bin render 4 · 샘플 화면 ${real}${process.env.RENDER_REAL === "0" ? "(건너뜀)" : ""} · ${Math.round((Date.now() - t0) / 1000)}초`
+  `렌더 검사 도우미 통과 — 고정 페이지 ${CASES.length}${REPEAT > 1 ? ` × ${REPEAT}회 동시` : ""} · bin render 4 · 샘플 화면 ${real}${process.env.RENDER_REAL === "0" ? "(건너뜀)" : ""} · ${Math.round((Date.now() - t0) / 1000)}초`
 )

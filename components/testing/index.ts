@@ -9,16 +9,16 @@
 //      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 템플릿 앱 바의 뒤로(document-back)는 세지 않는다(작업 화면의 따로 된 이동)
 //   ⑦ 액션 바 아이콘 — 헤더 액션 슬롯(page-actions) 한 줄에서 글 앞 아이콘이 있는 버튼과 없는 버튼을 섞지 않음(
 //      Carbon Button 「showing an icon for each button in a button group or showing no icons」). 「더보기」(page-more — 글 + 꺾쇠)는 세지 않는다
-//   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 그림 템플릿 비율(data-ratio)이 한 가지(기초 5
+//   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 이미지 영역 비율(data-ratio)이 한 가지(기초 5
 //      「사진 비율은 한 화면에서 하나」). 형은 그리드 하나 = 비율 하나(CardGrid photoRatio)까지만 지킨다 —
-//      그리드가 둘이거나 그리드 밖 카드(ratio)가 섞이면 여기서 검사한다. 가로 variant(줄 썸네일)는 그림 템플릿을 비율로 고르지 않아 세지 않는다
-//   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 그림 템플릿(Photo 루트 data-slot="photo" · 사진 관리 항목 data-photo)의 너비 또는 높이가 1px 아래(
-//      웹 d-l1 상세: 세로 flex 패널 안 `mx-auto max-w-36` 래퍼가 교차축 auto 여백이라 내용 너비 0으로 줄고, 제 너비가 없는 비율 템플릿이 0×0 → 빈 막대) ·
+//      그리드가 둘이거나 그리드 밖 카드(ratio)가 섞이면 여기서 검사한다. 가로 variant(줄 썸네일)는 이미지 영역을 비율로 고르지 않아 세지 않는다
+//   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 이미지 영역(Photo 루트 data-slot="photo" · 사진 관리 항목 data-photo)의 너비 또는 높이가 1px 아래(
+//      웹 d-l1 상세: 세로 flex 패널 안 `mx-auto max-w-36` 래퍼가 교차축 auto 여백이라 내용 너비 0으로 줄고, 제 너비가 없는 이미지 영역이 0×0 → 빈 막대) ·
 //      크기 0인 컨테이너 — 보이는 크기 컨테인먼트 컨테이너(계산된 container-type이 inline-size · size — Panel 등 컴포넌트 루트)에 글이나 자식이 있는데 내용 상자 너비(size면
 //      높이도)이 1px 아래(웹 d-l3 신청 영역: 크기 컨테인먼트는 제 내용으로 너비를 정하지 않아 — CSS Containment 3 「size containment」 — 내용 너비
-//      래퍼(self-start · items-start · w-fit) 안에서 여백만 남고 글이 한 자씩 세로로 섬). 그림 템플릿 · 이미 걸린 컨테이너 안쪽은 다시 세지 않는다
+//      래퍼(self-start · items-start · w-fit) 안에서 여백만 남고 글이 한 자씩 세로로 섬). 이미지 영역 · 이미 걸린 컨테이너 안쪽은 다시 세지 않는다
 //   ⑩ 잘린 글 — 글이 보이다 만다: 글 줄이 잘라 내는(overflow hidden · clip) 조상 상자에 걸쳐 일부만 보이면 위반(웹 /kit/placeholder 16:9
-//      표지 글이 그림 템플릿 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 측정한다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
+//      표지 글이 이미지 영역 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 측정한다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
 //      임계값 1px. 스크롤 컨테이너(overflow auto · scroll — 그 축은 내려 보면 보임) · position: fixed 바깥 · 화면 읽기 전용 숨김(clip · clip-path · 1px 상자)은
 //      검사하지 않는다. 말줄임(text-overflow: ellipsis · -webkit-line-clamp)으로 접힌 요소는 그 상자 안의 접힘이라 그 요소의 내용 상자를 조상에 대고 측정한다.
 //      줄이 모두 가려진 것(슬라이드 컨테이너 밖 장 · 닫힌 접힘)은 보이지 않는 것으로 세지 않는다 — 주요 액션 ②의 clippedOut과 같은 판단(Playwright 공개 자료에
@@ -65,9 +65,9 @@ export type RenderReport = {
   placement: string[]
   /** 보이는 상위 이동 — 현재 위치(breadcrumb) 수 · 헤더 상위 링크(page-parent) 수 */
   upward: { breadcrumb: number; parent: number }
-  /** 보이는 세로 상품 카드의 그림 템플릿 비율 → 카드 수 */
+  /** 보이는 세로 상품 카드의 이미지 영역 비율 → 카드 수 */
   photoRatios: Record<string, number>
-  /** 보이는데 크기가 0인 그림 템플릿 「슬롯 이름 너비×높이」 */
+  /** 보이는데 크기가 0인 이미지 영역 「슬롯 이름 너비×높이」 */
   zeroPhotos: string[]
   /** 보이는데 내용 너비(size 봉쇄면 높이도)가 0인 크기 컨테인먼트 컨테이너 「슬롯 이름 — 내용 너비 n」 */
   zeroBoxes: string[]
@@ -472,10 +472,10 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (mixed.length)
       violations.push(
-        `액션 바 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 줄의 액션은 모두 icon을 주거나 모두 뺍니다(인쇄 그림은 템플릿이 줄을 따름)`
+        `액션 바 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 액션 바의 액션은 모두 icon을 주거나 모두 뺍니다(인쇄 그림은 템플릿이 액션 바를 따름)`
       )
 
-    // ⑧ 상품 사진 비율 하나 — 보이는 세로 상품 카드의 그림 템플릿 비율(카드가 data-ratio로 냄 — 그리드 photoRatio · 카드 ratio · 기본 1:1)
+    // ⑧ 상품 사진 비율 하나 — 보이는 세로 상품 카드의 이미지 영역 비율(카드가 data-ratio로 냄 — 그리드 photoRatio · 카드 ratio · 기본 1:1)
     const photoRatios: Record<string, number> = {}
     for (const el of document.querySelectorAll(
       '[data-slot="product-card"][data-orientation="vertical"]'
@@ -499,13 +499,13 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       violations.push(
         `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 헤더 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 전달하지 않습니다(목록 쿼리는 SetCrumb parentHref · 규칙 4.7)`
       )
-    // ⑨ 크기 0인 그림 — 보이는 그림 템플릿(체크: display · content-visibility · visibility)의 너비 · 높이
+    // ⑨ 크기 0인 그림 — 보이는 이미지 영역(체크: display · content-visibility · visibility)의 너비 · 높이
     const seen = (el: Element) =>
       typeof el.checkVisibility === "function"
         ? el.checkVisibility({ visibilityProperty: true })
         : shown(el)
     const zeroPhotos: string[] = []
-    /** 이미 걸린 그림 템플릿 · 컨테이너 — 그 안쪽은 다시 세지 않는다 */
+    /** 이미 걸린 이미지 영역 · 컨테이너 — 그 안쪽은 다시 세지 않는다 */
     const zeroAt: Element[] = []
     for (const el of document.querySelectorAll(
       '[data-slot="photo"],[data-photo]'
@@ -522,7 +522,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (zeroPhotos.length)
       violations.push(
-        `크기 0인 그림 ${zeroPhotos.length} — ${[...new Set(zeroPhotos)].join(" · ")}. 그림 템플릿(Photo)은 너비를 감싸는 영역에서 받고 높이는 비율이 정합니다 — 세로 flex 안의 mx-auto 래퍼 · 너비 없는 래퍼는 내용 너비(0)로 줄어듭니다: 래퍼에 너비를 주거나 Row · Split의 영역에 둡니다`
+        `크기 0인 그림 ${zeroPhotos.length} — ${[...new Set(zeroPhotos)].join(" · ")}. 이미지 영역(Photo)은 너비를 감싸는 영역에서 받고 높이는 비율이 정합니다 — 세로 flex 안의 mx-auto 래퍼 · 너비 없는 래퍼는 내용 너비(0)로 줄어듭니다: 래퍼에 너비를 주거나 Row · Split의 영역에 둡니다`
       )
     // ⑨ 크기 0인 컨테이너 — 크기 컨테인먼트 컨테이너(container-type inline-size · size)의 내용 상자(테두리 · 안쪽 여백을 뺀 레이아웃 너비 · size면 높이도)
     const zeroBoxes: string[] = []

@@ -56,7 +56,7 @@ test("분위수 · 분포 — 선형 보간(type 7)", () => {
   assert.equal(dist([]).n, 0)
 })
 
-test("회차 순서 — 시드가 같으면 같고, 바퀴마다 조건 여섯이 한 번씩", () => {
+test("회차 순서 — 시드가 같으면 같고, 반복마다 조건 여섯이 한 번씩", () => {
   const ids = ["S0", "S1", "S2", "S3", "S4", "S5"]
   const a = makeOrder(ids, 3, 20261204)
   assert.deepEqual(a, makeOrder(ids, 3, 20261204))
@@ -77,7 +77,7 @@ test("회차 순서 — 시드가 같으면 같고, 바퀴마다 조건 여섯�
   assert.deepEqual(b.slice(0, 18), a)
 })
 
-test("가짜 결과 ① 직접 만든 카드 많은 것 — 정적 지표가 직접 만든 서피스 · 날 색 · 날 HeroUI · 겹침을 센다", () => {
+test("가짜 결과 ① 직접 만든 카드 많은 것 — 정적 지표가 직접 만든 서피스 · 하드코딩 색 · HeroUI 직접 import · 겹침을 센다", () => {
   const m = st(path.join(FIXTURES, "hand-cards"))
   assert.equal(m.handSurface.count, 4)
   assert.equal(m.handSurface.card, 4)
@@ -103,7 +103,7 @@ test("가짜 결과 ② kui만 쓴 것 — 정적 지표가 모두 0이고 kui J
   assert.ok(m.jsxBySource.kui >= 10, `kui JSX ${m.jsxBySource.kui}`)
 })
 
-test("위반 주입(정적) — kui만 쓴 것에 직접 만든 카드 · 날 색 · 날 HeroUI를 하나씩 넣으면 1 오르고, 빼면 0", () => {
+test("위반 주입(정적) — kui만 쓴 것에 직접 만든 카드 · 하드코딩 색 · HeroUI 직접 import를 하나씩 넣으면 1 오르고, 빼면 0", () => {
   const dir = copyFixture("kui-only")
   try {
     const file = path.join(dir, PAGE)
@@ -211,7 +211,7 @@ test("ESLint 결과 셈 — 규칙별 · kui/* · 파싱 오류", () => {
   assert.equal(c.byRule["(파싱)"], 1)
 })
 
-test("과제 주소 파일 — 라우트 묶음 (이름) 폴더를 건너뛰고 찾는다", () => {
+test("과제 주소 파일 — 라우트 그룹 (이름) 폴더를 건너뛰고 찾는다", () => {
   const dir = tmp()
   try {
     mkdirSync(path.join(dir, "app/(admin)/orders/overview"), {
@@ -324,7 +324,7 @@ const fakes = ["hand-cards", "kui-only"].map((n) =>
   path.join(path.dirname(PATHS.packs), "fake", n, "measure.json")
 )
 test(
-  "요약 — 가짜 결과 둘을 두 조건의 회차로 두면 조건 칸에 그 값이 나온다",
+  "요약 — 가짜 결과 둘을 두 조건의 회차로 두면 조건 열에 그 값이 나온다",
   {
     skip:
       !fakes.every((f) => existsSync(f)) &&

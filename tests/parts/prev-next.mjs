@@ -21,7 +21,7 @@ export default {
         t.eq(await t.$("@log").textContent(), "4", "onChange")
         for (let i = 0; i < 6; i++) await next.click()
         t.eq(await of(t, "pn"), "10 / 12", "두 자리")
-        t.near((await next.boundingBox()).x, x0, 0.5, "자리 그대로")
+        t.near((await next.boundingBox()).x, x0, 0.5, "위치 그대로")
         const c = '[data-testid="pn"] .kui-prev-next-of'
         t.ok((await t.rect(c)).w >= 64, "최소 64")
         t.eq(
@@ -79,7 +79,7 @@ export default {
           "status 아님"
         )
       },
-    "링크 꼴 — 없는 쪽은 자리만 남기고 감춤(Tab · 읽기에서 빠짐) · 다음은 링크":
+    "링크 스타일 — 없는 쪽은 영역만 남기고 숨김(Tab · 읽기에서 빠짐) · 다음은 링크":
       async (t) => {
         await t.open()
         const nav = t.page.locator('[data-testid="link-first"]')
@@ -100,7 +100,7 @@ export default {
         const first = await t.rect(
           '[data-testid="link-first"] .kui-prev-next-of'
         )
-        t.near(first.x, mid.x, 0.5, "가운데 글 자리 그대로")
+        t.near(first.x, mid.x, 0.5, "가운데 글 위치 그대로")
         t.eq(
           await t.page
             .locator('[data-testid="link-mid"]')

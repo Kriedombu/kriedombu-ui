@@ -236,7 +236,7 @@ for (const p of P) {
     }
     if (!own.has(pr.of) && !imported.has(pr.of))
       fail(
-        `${where} — 속성의 주인 ${pr.of}이 이 컴포넌트 줄(${p.name})에도 코드 예의 import에도 없다`
+        `${where} — 속성의 주인 ${pr.of}이 이 컴포넌트 항목(${p.name})에도 코드 예의 import에도 없다`
       )
     if (!hasProp(pr.of, pr.name))
       fail(`${where} — ${pr.of}에 속성 ${pr.name}이 없다(계약)`)
@@ -266,19 +266,19 @@ for (const t of tokenRows)
 const layerNames = layers().map((l) => l.name)
 const rows = [...P, ...S]
 for (const [layer, list] of Object.entries(guide.LAYER_SAMPLES)) {
-  if (!layerNames.includes(layer)) fail(`가이드 대표 데모 — 없는 층 ${layer}`)
+  if (!layerNames.includes(layer)) fail(`가이드 대표 데모 — 없는 단계 ${layer}`)
   for (const slug of list) {
     const r = rows.find((x) => x.slug === slug)
     if (!r) fail(`가이드 대표 데모 ${layer} — 레지스트리에 없는 ${slug}`)
     else if (r.layer !== layer)
       fail(
-        `가이드 대표 데모 ${slug} — 레지스트리의 층은 ${r.layer}(적은 층 ${layer})`
+        `가이드 대표 데모 ${slug} — 레지스트리의 단계는 ${r.layer}(적은 단계 ${layer})`
       )
   }
 }
 for (const l of layerNames)
   if (!guide.LAYER_SAMPLES[l]?.length)
-    fail(`가이드 대표 데모 — 층 ${l}에 데모가 없다`)
+    fail(`가이드 대표 데모 — 단계 ${l}에 데모가 없다`)
 for (const c of guide.INSTALL) {
   const where = `가이드 사용법 ${c.id}`
   if (c.kind === "js") checkCode(where, c.code)
@@ -320,7 +320,7 @@ const pinsOf = (text) =>
 const readmePins = pinsOf(README)
 if (!readmePins.length)
   fail(
-    "패키지 문서(README · docs/)에 설치 줄(kriedombu-ui@github:…#v<판>)이 없다"
+    "패키지 문서(README · docs/)에 설치 줄(kriedombu-ui@github:…#v<버전>)이 없다"
   )
 for (const [where, pins] of [
   ["패키지 문서(README · docs/)", readmePins],
@@ -343,7 +343,7 @@ const topLog = /^## \[(\d+\.\d+\.\d+[^\]]*)\]/m.exec(
 )?.[1]
 if (topLog !== PKG_VERSION)
   fail(
-    `CHANGELOG.md 맨 위 판 절이 ${topLog ?? "(없음)"} — package.json version ${PKG_VERSION}의 절(「## [${PKG_VERSION}](…) — 날짜」)을 맨 위에 쓴다`
+    `CHANGELOG.md 맨 위 버전 섹션이 ${topLog ?? "(없음)"} — package.json version ${PKG_VERSION}의 섹션(「## [${PKG_VERSION}](…) — 날짜」)을 맨 위에 쓴다`
   )
 
 // ⑦ 코드 블록(121 CodeBlock — D4 사용자 말 2026-12-01 「복사 버튼 우측 상단」 · 「어떤 언어인지 좌측 상단」)
@@ -661,7 +661,7 @@ for (const r of pick) {
     )
   if (!screenPaths.has(r.example))
     fail(
-      `템플릿 선택 ${r.name}의 예제 페이지 ${r.example}가 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts — 예제 페이지 줄)에 없다`
+      `템플릿 선택 ${r.name}의 예제 페이지 ${r.example}가 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts — 예제 페이지 항목)에 없다`
     )
   if (!r.samples?.length) fail(`템플릿 선택 ${r.name}에 샘플 화면이 없다`)
   for (const p of r.samples ?? [])
@@ -672,16 +672,16 @@ for (const r of pick) {
   const kindHead = r.kind === "셸" ? "Shell frames" : "Page frames"
   if (!new RegExp(`^\\| \`${r.name}\` \\|`, "m").test(tplTable(kindHead)))
     fail(
-      `docs/templates.md 「${kindHead}」 표에 ${r.name} 줄이 없다(가이드 갈래 ${r.kind})`
+      `docs/templates.md 「${kindHead}」 표에 ${r.name} 행이 없다(가이드 종류 ${r.kind})`
     )
   if (!TPL_DOC.includes(exampleRow(r)))
     fail(
-      `docs/templates.md 예제 페이지 표의 ${r.name} 줄이 가이드(예제 페이지 · 파일 · 샘플 화면)와 다르다 — 이 줄로: ${exampleRow(r)}`
+      `docs/templates.md 예제 페이지 표의 ${r.name} 행이 가이드(예제 페이지 · 파일 · 샘플 화면)와 다르다 — 이 행으로: ${exampleRow(r)}`
     )
 }
 if (!/no-page-skeleton/.test(TPL_DOC))
   fail(
-    "docs/templates.md에 템플릿 밖 뼈대를 막는 린트(no-page-skeleton) 안내가 없다"
+    "docs/templates.md에 템플릿 밖 페이지 레이아웃을 막는 린트(no-page-skeleton) 안내가 없다"
   )
 const tplGuide =
   readFileSync(ASSEMBLY_FILE, "utf8").match(
@@ -713,7 +713,7 @@ const ruleRows = new Set(
   [...CHECKS_DOC.matchAll(/^\| `(no-[a-z-]+)` \|/gm)].map((m) => m[1])
 )
 for (const r of RULE_NAMES)
-  if (!ruleRows.has(r)) fail(`docs/checks.md 규칙 표에 ${r} 줄이 없다`)
+  if (!ruleRows.has(r)) fail(`docs/checks.md 규칙 표에 ${r} 행이 없다`)
 for (const r of ruleRows)
   if (!RULE_NAMES.includes(r))
     fail(`docs/checks.md 규칙 표의 ${r}는 원본 규칙(RULES)에 없다`)

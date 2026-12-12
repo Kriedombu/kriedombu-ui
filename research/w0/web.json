@@ -7434,7 +7434,7 @@
  },
  {
   "name": "ProductThumb",
-  "ko": "사진 템플릿",
+  "ko": "이미지 영역",
   "group": "사진",
   "files": [
    "components/product/product-card.tsx:21"
@@ -7464,7 +7464,7 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "정사각 그림 템플릿",
+  "generic": "정사각 이미지 영역",
   "rulings": [],
   "zero_use": false,
   "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"

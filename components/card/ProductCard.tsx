@@ -11,8 +11,8 @@
 // 웹 보일러플레이트 ItemCard에서 가져옴: photo 대신 이미지 영역 media(아무 그림 — 89 시드 색 플레이스홀더 등) · 위 글 eyebrow · 설명 description(두 줄) ·
 //   가로 형태 orientation="horizontal"(그림 열 96 왼쪽 · 글 오른쪽 · 두 형태 모두 안쪽 여백 둘레 — flush의 「사진 위 끝까지」는 세로에서만)
 //   세로 이미지 영역은 템플릿 · 가로는 두 열(그림 열 · 글 열 — 글 열 위 링크 글 · 아래 값 영역)(D9 사용자 판정 2026-12-02)
-// 그림 템플릿 비율(계산은 product-ratio.ts): 그리드 하나가 정함 — 94 CardGrid photoRatio(기본 1:1 · PhotoRatio 여섯) · 그리드 밖 카드는 ratio.
-//   세로 템플릿은 사진 · media 모두 그 비율이고 카드 너비를 다 씀(세로로 긴 2:3 · 3:4도 — 길면 그리드 size로 카드 너비를 줄임). 넣은 그림의 제 비율이 다르면 템플릿이 이김 · 개발 경고.
+// 이미지 영역 비율(계산은 product-ratio.ts): 그리드 하나가 정함 — 94 CardGrid photoRatio(기본 1:1 · PhotoRatio 여섯) · 그리드 밖 카드는 ratio.
+//   세로 이미지 영역은 사진 · media 모두 그 비율이고 카드 너비를 다 씀(세로로 긴 2:3 · 3:4도 — 길면 그리드 size로 카드 너비를 줄임). 넣은 그림의 제 비율이 다르면 이미지 영역이 이김 · 개발 경고.
 //   가로 형태는 그리드 비율을 따르지 않음 — media는 안 그림 비율 그대로 · 사진 종류는 카드 제 비율(근거: Shopify Dawn 섹션 image_ratio · Carbon AspectRatio 열거형 기본 1x1)
 // 배지 위치(웹 보일러플레이트에서 가로 형태 배지가 eyebrow를 가림): 사진 위에 겹치는 것은 세로 형태의 photo(글 없는 상품 사진)일 때만.
 //   media(무엇이 그려질지 카드가 모름 — 시드 색 플레이스홀더의 제목 등)와 가로 형태(그림 열 96 — 배지가 그림 너비를 거의 다 씀)은 그림 밖 값 영역의 값 다음 줄 —
@@ -83,7 +83,7 @@ export type ProductCardProps = DomProps &
     action?: ReactNode
     /** variant — flush 사진 위 끝까지(기본) · inset 안쪽 여백 둘레. 94 CardGrid 안에서는 적지 않는다(그리드 cardVariant를 따름) */
     variant?: ProductCardVariant
-    /** 그림 템플릿 비율(사진 · media 모두 · 기본 1:1) — 그리드 밖 카드만 적는다. 94 CardGrid 안에서는 그리드 photoRatio가 정한다(다르게 적으면 그리드가 이김 · 개발 경고).
+    /** 이미지 영역 비율(사진 · media 모두 · 기본 1:1) — 그리드 밖 카드만 적는다. 94 CardGrid 안에서는 그리드 photoRatio가 정한다(다르게 적으면 그리드가 이김 · 개발 경고).
      *  가로 형태는 사진 종류만 이 비율(media는 안 그림 비율 그대로) */
     ratio?: PhotoRatio
     /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(리스트) — 그리드 밖 카드만 적는다. 94 CardGrid 안에서는 그리드 orientation이 정한다(다르게 적으면 그리드가 이김 · 개발 경고) */
@@ -115,7 +115,7 @@ export function ProductCard({
     "ProductCard",
     ownOrientation
   )
-  // 그림 템플릿 비율 — 세로는 그리드 → 카드 → 1:1 · 가로는 카드 → 1:1
+  // 이미지 영역 비율 — 세로는 그리드 → 카드 → 1:1 · 가로는 카드 → 1:1
   const ratioIn = {
     orientation,
     grid: useGridPhotoRatio(),
@@ -129,7 +129,7 @@ export function ProductCard({
     if (process.env.NODE_ENV === "production") return
     if (gridWarning) console.warn(gridWarning)
     if (orientationWarning) console.warn(orientationWarning)
-    // 세로 템플릿에 넣은 그림의 제 비율(안 비율 템플릿 110 · 89의 data-ratio)이 템플릿과 다르면 — 템플릿이 이김(card.css)
+    // 세로 이미지 영역에 넣은 그림의 제 비율(안 이미지 영역 110 · 89의 data-ratio)이 이미지 영역과 다르면 — 이미지 영역이 이김(card.css)
     if (!vertical) return
     const inner = mediaRef.current
       ?.querySelector(":scope > .kui-aspect")
@@ -144,7 +144,7 @@ export function ProductCard({
     variant !== fromGrid
   )
     console.warn(
-      `ProductCard: 꼴 「${variant}」이 그리드 꼴 「${fromGrid}」과 다릅니다 — 그리드 안에서는 CardGrid cardVariant로 고릅니다(그리드 틈이 꼴을 따름)`
+      `ProductCard: variant 「${variant}」가 그리드 variant 「${fromGrid}」와 다릅니다 — 그리드 안에서는 CardGrid cardVariant로 고릅니다(그리드 틈이 variant를 따름)`
     )
   const shape = variant ?? fromGrid ?? "flush"
   const Heading = `h${headingLevel}` as const

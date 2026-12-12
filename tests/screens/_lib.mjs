@@ -305,8 +305,8 @@ export const fieldWidth = (t, scope, label) =>
 
 /** 필드 너비가 부모(영역) 안쪽 너비의 1/1 · 1/2 · 1/4인지 — 틈 --k를 넣고 계산 · 영역이 400 아래면 1/1(20 0-1 · W2 판정 5-1) */
 export function checkWidth(t, f, want, at) {
-  t.ok(f, `${at} 칸이 있음`)
-  t.eq(f.width, want, `${at} 칸 너비 속성`)
+  t.ok(f, `${at} 필드가 있음`)
+  t.eq(f.width, want, `${at} 필드 너비 속성`)
   const w =
     f.slot < 400
       ? f.slot
@@ -315,6 +315,6 @@ export function checkWidth(t, f, want, at) {
         : want === "quarter"
           ? (f.slot - 3 * f.k) / 4
           : f.slot
-  t.near(f.w, w, 0.5, `${at} 너비(자리 ${f.slot} · ${want})`)
-  t.ok(f.over <= 0, `${at} 값이 칸 안(넘침 ${f.over})`)
+  t.near(f.w, w, 0.5, `${at} 너비(슬롯 ${f.slot} · ${want})`)
+  t.ok(f.over <= 0, `${at} 값이 필드 안(넘침 ${f.over})`)
 }

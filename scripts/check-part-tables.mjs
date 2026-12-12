@@ -13,7 +13,7 @@ import { parts } from "./lib/paths.mjs"
 import { folderOf, SHA_FILE } from "./lib/visual.mjs"
 
 const all = parts()
-if (!all.length) throw new Error("컴포넌트 목록을 읽지 못함 — 0쪽")
+if (!all.length) throw new Error("컴포넌트 목록을 읽지 못함 — 0페이지")
 const slugs = all.map((p) => p.slug)
 const errors = []
 
@@ -41,5 +41,5 @@ if (errors.length) {
   process.exit(1)
 }
 console.log(
-  `컴포넌트 표 덮음 검사 통과 — 컴포넌트 쪽 ${slugs.length} · 판정 표 ${table.줄.length}줄(쪽마다 갈래 넷) · 그림 기준 ${folders.size}쪽`
+  `컴포넌트 표 덮음 검사 통과 — 컴포넌트 페이지 ${slugs.length} · 판정 표 ${table.줄.length}행(페이지마다 종류 넷) · 그림 기준 ${folders.size}페이지`
 )

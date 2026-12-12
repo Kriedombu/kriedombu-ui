@@ -667,7 +667,7 @@
   .kui-pager-item.kui-pager-item {
     display: inline-flex;
   }
-  /* 숨은 글(kui-sr-only)의 위치 — 넘김 템플릿 밖으로 문서를 넓히지 않게 */
+  /* 숨은 글(kui-sr-only)의 위치 — 스크롤 컨테이너 밖으로 문서를 넓히지 않게 */
   .kui-pager-link {
     position: relative;
     display: inline-flex;
@@ -1315,7 +1315,7 @@
   .kui-line-adjusted:empty {
     display: none;
   }
-  /* 숨은 글(kui-sr-only)의 위치를 이 안에 — 넘김 템플릿 밖으로 문서를 넓히지 않게 */
+  /* 숨은 글(kui-sr-only)의 위치를 이 안에 — 스크롤 컨테이너 밖으로 문서를 넓히지 않게 */
   .kui-line-amount {
     position: relative;
     margin: 0;

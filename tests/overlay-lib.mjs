@@ -113,7 +113,7 @@ export async function focusIs(t, want, what = "포커스") {
   t.eq(got, want, what)
 }
 /**
- * focusIs의 쥔 시계 버전(t.openHeld) — 다이얼로그가 닫힌 뒤 포커스를 돌려주는 일(react-aria FocusScope · 그림 템플릿 rAF)이 쥔 시계 안이라
+ * focusIs의 쥔 시계 버전(t.openHeld) — 다이얼로그가 닫힌 뒤 포커스를 돌려주는 일(react-aria FocusScope · 프레임 rAF)이 쥔 시계 안이라
  * 기다리는 동안 앱 시계를 한 템플릿(16ms)씩 옮긴다. 상한은 실제 시각(WAIT_MS). read로 포커스의 다른 값(aria-label 등)을 읽을 수 있다
  */
 export async function focusIsHeld(t, want, what = "포커스", read = focus) {

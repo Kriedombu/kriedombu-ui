@@ -99,7 +99,7 @@ export default function StatusTabsDemo() {
       <Section
         id="one-line"
         title="한 줄 — wrap={false} · 높이 40 바에서 제 안 가로 스크롤"
-        note="줄을 바꾸지 않습니다. 넘친 칩은 칩 줄 안에서 가로로 밀어 봅니다(Tab으로 옮기면 보이는 위치로 밀림)"
+        note="줄을 바꾸지 않습니다. 넘친 칩은 칩 행 안에서 가로로 밀어 봅니다(Tab으로 옮기면 보이는 위치로 밀림)"
       >
         <div
           data-testid="bar"

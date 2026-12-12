@@ -62,7 +62,7 @@ const routesOk = (m) =>
 export const ROWS = [
   [
     "handSurface",
-    "1 직접 만든 서피스(날 요소)",
+    "1 직접 만든 서피스(네이티브 요소)",
     (m) => m.static.handSurface.count,
   ],
   [
@@ -72,7 +72,7 @@ export const ROWS = [
   ],
   [
     "heroImports",
-    "2 날 HeroUI import 문",
+    "2 HeroUI 직접 import 문",
     (m) => m.static.heroImports.statements,
   ],
   ["handParts", "3 직접 만든 대응 컴포넌트", (m) => m.static.handParts.count],
@@ -203,9 +203,9 @@ export function summarize() {
     blank,
   }
 
-  let md = `# D10 ⑥ 컴포지션 비교 — 요약(${plan?.reps ?? "?"}바퀴)\n\n`
+  let md = `# D10 ⑥ 컴포지션 비교 — 요약(${plan?.reps ?? "?"}회)\n\n`
   md += `- 만든 때 ${out.madeAt} · 끝난 회차 ${out.done} / ${out.planned ?? "?"} · 과제 글 sha256 ${plan?.taskSha256?.slice(0, 12) ?? "—"}\n`
-  md += `- 칸 = 중앙값 [사분위 1 – 3] (최소 – 최대) · 회차별 값은 「회차별」 절. 재는 도구는 모든 조건에 S5(계약 · kuiLint · checkRender)\n- 「—」 = 확인 못 함(재기 실패 · 값 없음 — 0으로 세지 않음)\n\n`
+  md += `- 셀 = 중앙값 [사분위 1 – 3] (최소 – 최대) · 회차별 값은 「회차별」 섹션. 측정 도구는 모든 조건에 S5(계약 · kuiLint · checkRender)\n- 「—」 = 확인 못 함(측정 실패 · 값 없음 — 0으로 세지 않음)\n\n`
   md += `## 조건별 분포\n\n| 지표 | ${CONDITIONS.map((c) => c.id).join(" | ")} |\n|---|${CONDITIONS.map(() => "---").join("|")}|\n`
   for (const [key, label] of ROWS)
     md += `| ${label} | ${CONDITIONS.map((c) => {
@@ -215,7 +215,7 @@ export function summarize() {
         ? `${fmt(d.median)} [${fmt(d.q1)} – ${fmt(d.q3)}] (${fmt(d.min)} – ${fmt(d.max)})${missing ? ` · 확인 못 함 ${missing}회` : ""}`
         : "—"
     }).join(" | ")} |\n`
-  md += `\n## 기준선 대비(정적 지표 · 조건 칸은 중앙값 · 괄호는 빈 앱 원본 값)\n\n`
+  md += `\n## 기준선 대비(정적 지표 · 조건 열은 중앙값 · 괄호는 빈 앱 원본 값)\n\n`
   md += `| 지표 | ${baseline.targets.map((t) => t.key).join(" | ")} | ${CONDITIONS.map((c) => c.id).join(" | ")} |\n|---|${[...baseline.targets, ...CONDITIONS].map(() => "---").join("|")}|\n`
   for (const [key, label, get] of BASE_ROWS)
     md += `| ${label} | ${baseline.targets

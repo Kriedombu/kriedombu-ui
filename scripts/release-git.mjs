@@ -51,7 +51,7 @@ const topLog = /^## \[(\d+\.\d+\.\d+[^\]]*)\]/m.exec(
 )?.[1]
 if (topLog !== pkg.version)
   die(
-    `CHANGELOG.md 맨 위 판 절이 ${topLog ?? "(없음)"} — package.json ${pkg.version}의 절을 먼저 쓴다`
+    `CHANGELOG.md 맨 위 버전 섹션이 ${topLog ?? "(없음)"} — package.json ${pkg.version}의 섹션을 먼저 쓴다`
   )
 if (git(["status", "--porcelain"])) die("작업 트리가 깨끗하지 않다(커밋 뒤에)")
 const branch = git(["branch", "--show-current"])
@@ -64,7 +64,7 @@ if (branch !== "master") {
   const [major, minor] = pkg.version.split(".")
   if (`${major}.${minor}` !== `${line[1]}.${line[2]}`)
     die(
-      `유지 줄기 ${branch}에서는 ${line[1]}.${line[2]}.* 판만 — package.json은 ${pkg.version}`
+      `유지 줄기 ${branch}에서는 ${line[1]}.${line[2]}.* 버전만 — package.json은 ${pkg.version}`
     )
 }
 if (git(["tag", "--list", tag])) die(`${tag}가 이미 있다(이 컴퓨터)`)
@@ -78,9 +78,9 @@ try {
   // ① 패키지 파일 — prepack이 dist를 다시 만들고 .pnpmfile.mjs가 package.json을 줄인다
   sh("pnpm", ["pack", "--pack-destination", tmp], { stdio: "pipe" })
   const tgz = fs.readdirSync(tmp).find((f) => f.endsWith(".tgz"))
-  if (!tgz) die("묶음 tgz가 없다")
+  if (!tgz) die("패키지 tgz가 없다")
   const untar = extractTar(path.join(tmp, tgz), tmp, { gzip: true })
-  if (untar.status !== 0) die(`묶음을 풀지 못했다 — ${untar.stderr}`)
+  if (untar.status !== 0) die(`패키지 파일을 풀지 못했다 — ${untar.stderr}`)
   const pack = path.join(tmp, "package")
   const walk = (d) =>
     fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
@@ -117,7 +117,7 @@ try {
       "commit",
       "-q",
       "-m",
-      `release: ${pkg.name} ${tag}\n\n묶음(pnpm pack)만 — ${branch} ${head}에서 만듦 · scripts/release-git.mjs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`,
+      `release: ${pkg.name} ${tag}\n\n패키지 파일(pnpm pack)만 — ${branch} ${head}에서 만듦 · scripts/release-git.mjs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`,
     ],
     { cwd: wt }
   )
@@ -128,14 +128,14 @@ try {
   // ③ 확인 — 태그 트리의 파일 목록 · 내용이 패키지 파일과 같은가
   const inTag = git(["ls-tree", "-r", "--name-only", tag]).split("\n").sort()
   if (JSON.stringify(inTag) !== JSON.stringify(files))
-    die(`태그 트리 ≠ 묶음(${inTag.length} ↔ ${files.length})`)
+    die(`태그 트리 ≠ 패키지 파일(${inTag.length} ↔ ${files.length})`)
   for (const f of files) {
     const a = execFileSync("git", ["show", `${tag}:${f}`], { cwd: root })
     if (!a.equals(fs.readFileSync(path.join(pack, f))))
-      die(`태그의 ${f}가 묶음과 다르다`)
+      die(`태그의 ${f}가 패키지 파일과 다르다`)
   }
   console.log(
-    `판 만듦 — ${tag} · release ${git(["rev-parse", "--short", "release"])} · 파일 ${files.length}(묶음과 바이트까지 같음) · ${branch} ${head}`
+    `버전 만듦 — ${tag} · release ${git(["rev-parse", "--short", "release"])} · 파일 ${files.length}(패키지 파일과 바이트까지 같음) · ${branch} ${head}`
   )
   if (push) {
     git(["push", "origin", "release"])

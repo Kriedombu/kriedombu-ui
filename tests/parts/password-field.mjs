@@ -15,7 +15,7 @@ const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 export default {
   slug: "password-field",
   tests: {
-    "UC-24-01 · 03 누르면 보임 · 이름은 그대로 · 눌림만 바뀜 · 칸 너비와 값 그대로":
+    "UC-24-01 · 03 누르면 보임 · 이름은 그대로 · 눌림만 바뀜 · 필드 너비와 값 그대로":
       async (t) => {
         await t.open()
         const el = control(t, "pw")
@@ -80,11 +80,11 @@ export default {
         await b.click()
         t.ok(
           !(await active(control(t, "pw"))),
-          "마우스로 눌러도 칸으로 튀지 않음"
+          "마우스로 눌러도 필드로 튀지 않음"
         )
         t.eq(await t.$("@out").textContent(), "secret12|0|0", "제출 0")
       },
-    "UC-24-04 다른 칸으로 갔다 와도 보임 그대로": async (t) => {
+    "UC-24-04 다른 필드로 갔다 와도 보임 그대로": async (t) => {
       await t.open()
       await btn(t, "pw").click()
       await control(t, "login").focus()
@@ -113,7 +113,7 @@ export default {
       })
       t.eq(await t.$("@out").textContent(), "filled-by-manager|1|0", "채운 값")
     },
-    "UC-24-06 로그인 처리 중 비활성(칸 · 버튼) · 실패해도 값이 남음": async (
+    "UC-24-06 로그인 처리 중 비활성(필드 · 버튼) · 실패해도 값이 남음": async (
       t
     ) => {
       // 데모의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 측정하면 부하에서 0.1초 앞 · 1초 뒤가 어긋난다)
@@ -122,7 +122,7 @@ export default {
       await el.fill("secret12")
       await t.$("@go").click()
       await t.tick(100)
-      t.ok(await el.isDisabled(), "칸")
+      t.ok(await el.isDisabled(), "필드")
       t.ok(await btn(t, "login").isDisabled(), "버튼")
       await t.tick(900)
       await t.page
@@ -156,7 +156,7 @@ export default {
         t.ok(await btn(t, "s-disabled").isDisabled(), "비활성 버튼")
         t.ok(await btn(t, "s-disabled-invalid").isDisabled(), "비활성 + 오류")
       },
-    "UC-24-08 긴 비밀번호 · 360 · 320 · 세 밀도 — 버튼 24 · 칸 안 · 가리지 않음":
+    "UC-24-08 긴 비밀번호 · 360 · 320 · 세 밀도 — 버튼 24 · 필드 안 · 가리지 않음":
       async (t) => {
         for (const w of [360, 320])
           for (const [d, h] of [
@@ -183,7 +183,7 @@ export default {
             )
           }
       },
-    "UC-24-09 빈 채 냄 — 별표 없이 필수로 읽히고 첫 오류 칸 포커스 · 한 번":
+    "UC-24-09 빈 채 냄 — 별표 없이 필수로 읽히고 첫 오류 필드 포커스 · 한 번":
       async (t) => {
         await t.open()
         await spyLive(t, "login")

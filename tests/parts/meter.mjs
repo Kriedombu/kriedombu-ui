@@ -41,7 +41,7 @@ export default [
   {
     slug: "meter",
     tests: {
-      "정원 7 / 30 — 이름 왼쪽 · 값 오른쪽 · 막대 8 · radius 4 · 채움 23%":
+      "정원 7 / 30 — 이름 왼쪽 · 값 오른쪽 · 바 8 · radius 4 · 채움 23%":
         async (t) => {
           for (const [density, k, b] of [
             ["compact", `${K.compact}px`, "14px"],
@@ -59,7 +59,7 @@ export default [
             const value = await t.rect(
               '[data-testid="seats"] .kui-progress-value'
             )
-            t.eq(track.h, 8, "막대 8")
+            t.eq(track.h, 8, "바 8")
             t.eq(
               await t.css(
                 '[data-testid="seats"] .kui-progress-track',
@@ -142,7 +142,7 @@ export default [
           )
         }
       },
-      "넘침 · 음수 — 값은 자르고 준 글은 그대로 · 막대가 템플릿을 넘지 않음":
+      "넘침 · 음수 — 값은 자르고 준 글은 그대로 · 바가 템플릿을 넘지 않음":
         async (t) => {
           await t.open()
           const over = await meter(t, "over")
@@ -198,7 +198,7 @@ export default [
               )
               .count(),
             0,
-            "읽는 자리 없음"
+            "라이브 리전 없음"
           )
         },
       "지연 주입 — 처음 그림은 0에서 차오르는 중(W2 D2 73)": async (t) => {
@@ -217,7 +217,7 @@ export default [
           )
           await t.open()
           t.near(await shareNow(t, "seats"), 23.33, 0.5, "처음은 바로")
-          // 모션 붙잡기 — 전환을 길이의 2% 지점에 멈춰 읽는다. 몇 템플릿 뒤 읽으면 클릭부터의 실제 시간만큼 더 차서(빠른 시작 곡선 — 부하 1.4초쯤이면 한도 0.3을 넘음)
+          // 모션 붙잡기 — 전환을 길이의 2% 지점에 멈춰 읽는다. 몇 프레임 뒤 읽으면 클릭부터의 실제 시간만큼 더 차서(빠른 시작 곡선 — 부하 1.4초쯤이면 한도 0.3을 넘음)
           // 시각에 매인다(79 stepper와 같은 패턴 · 2026-12-04 훑기 — tests/lib.mjs holdTransition)
           const [add] = await holdTransition(t.page, {
             target: '[data-testid="seats"] .kui-progress-fill',

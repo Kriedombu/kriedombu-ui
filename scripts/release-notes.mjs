@@ -39,14 +39,14 @@ const cmp = (a, b) => {
     fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8")
   )
   if (!sections.length) {
-    console.error("CHANGELOG.md에 판 절(「## [x.y.z]」)이 없다")
+    console.error("CHANGELOG.md에 버전 섹션(「## [x.y.z]」)이 없다")
     process.exit(1)
   }
   const want = args.includes("--all")
     ? sections.map((s) => s.version)
     : args.map((a) => a.replace(/^v/, ""))
   if (!want.length) {
-    console.error("사용법: pnpm release:notes v<판>… | --all")
+    console.error("사용법: pnpm release:notes v<버전>… | --all")
     process.exit(1)
   }
   const top = sections

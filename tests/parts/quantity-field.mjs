@@ -33,7 +33,7 @@ export default {
           await t.open({ density: d })
           const box = '[data-testid="ten"] .kui-box'
           const a = await t.rect(box)
-          t.eq([a.w, a.h], [w, h], `${d} 칸`)
+          t.eq([a.w, a.h], [w, h], `${d} 필드`)
           const b = await inc(t, "ten").boundingBox()
           t.eq([b.width, b.height], [h, h - 2], `${d} 버튼`)
           await inc(t, "ten").hover()
@@ -51,10 +51,10 @@ export default {
           await dec(t, "ten").click()
           t.eq(await log(t, "ten"), "15|20|15", `${d} 알림`)
           t.eq(await note(t, "ten"), "", `${d} 글 없음`)
-          t.eq(await t.rect(box), a, `${d} 칸 그대로`)
+          t.eq(await t.rect(box), a, `${d} 필드 그대로`)
         }
       },
-    "UC-16-02 최소면 −꺼짐 · 값이 없으면 −꺼짐, +는 최소 · 자리글 「수량」":
+    "UC-16-02 최소면 −꺼짐 · 값이 없으면 −꺼짐, +는 최소 · 자리 표시자 「수량」":
       async (t) => {
         await t.open()
         t.ok(await off(dec(t, "ten")), "최소")
@@ -62,7 +62,7 @@ export default {
         t.eq(
           await control(t, "none").getAttribute("placeholder"),
           "수량",
-          "자리글"
+          "자리 표시자"
         )
         await inc(t, "none").click()
         t.eq(await log(t, "none"), "10", "+는 최소")
@@ -283,7 +283,7 @@ export default {
         await t.page.keyboard.press("ArrowUp")
         t.eq(await control(t, "s-readonly").inputValue(), "5", "읽기 전용 값")
       },
-    "UC-16-08 이름 — 칸 · −/+ · 최소의 이유 · 감춘 라벨 · label만 준 꼴":
+    "UC-16-08 이름 — 필드 · −/+ · 최소의 이유 · 숨긴 라벨 · label만 준 꼴":
       async (t) => {
         await t.open()
         t.ok(
@@ -324,7 +324,7 @@ export default {
           "보이는 라벨"
         )
         const lb = await t.rect('[data-testid="ten"] label')
-        t.ok(lb.w <= 1 && lb.h <= 1, "감춘 라벨은 자리를 차지하지 않음")
+        t.ok(lb.w <= 1 && lb.h <= 1, "숨긴 라벨은 자리를 차지하지 않음")
         t.eq(
           await t.$('[data-testid="ten"] .kui-qty-hint').textContent(),
           "최소 10묶음 · 5묶음 단위",
@@ -397,7 +397,7 @@ export default {
           )
           .catch(() => {})
         t.eq(await t.$("@saved").textContent(), "6", "저장된 값")
-        t.eq(await el.inputValue(), "6", "칸")
+        t.eq(await el.inputValue(), "6", "필드")
         await el.focus()
         await el.evaluate((x) => x.select())
         await t.type("9")

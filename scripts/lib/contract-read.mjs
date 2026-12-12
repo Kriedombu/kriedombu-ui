@@ -57,7 +57,7 @@ export function entries(kinds, file) {
     }
   }
   if (!out["kriedombu-ui"]?.size)
-    throw new Error("계약에서 진입점 이름을 읽지 못했다 — 꼴이 바뀌었는가")
+    throw new Error("계약에서 진입점 이름을 읽지 못했다 — 형식이 바뀌었는가")
   return out
 }
 
@@ -105,7 +105,7 @@ export function members(file) {
   }
   if (Object.keys(out).length < 10)
     throw new Error(
-      "계약에서 컴포넌트 · 훅 · 함수를 읽지 못했다 — 꼴이 바뀌었는가"
+      "계약에서 컴포넌트 · 훅 · 함수를 읽지 못했다 — 형식이 바뀌었는가"
     )
   return out
 }
@@ -138,6 +138,6 @@ export function roles(file) {
       out.add(m[1])
     }
   if (!out.size)
-    throw new Error("계약에서 색 역할 이름을 읽지 못했다 — 꼴이 바뀌었는가")
+    throw new Error("계약에서 색 역할 이름을 읽지 못했다 — 형식이 바뀌었는가")
   return out
 }

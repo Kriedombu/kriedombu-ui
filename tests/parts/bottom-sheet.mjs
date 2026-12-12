@@ -32,7 +32,7 @@ const suites = [
           await open(t, "filter")
           const n = await named(t, DLG)
           t.eq([n.role, n.name], ["dialog", "필터"], "역할 · 이름")
-          t.eq(await focus(t), "drawer-dialog", "처음 포커스 창")
+          t.eq(await focus(t), "drawer-dialog", "처음 포커스 다이얼로그")
           const d = await t.rect(DLG)
           t.near(d.bottom, 800, 0.5, "아래")
           t.near(d.w, 360, 0.5, "너비")
@@ -98,7 +98,7 @@ const suites = [
         await gone(t, S)
         await focusIs(t, "filter")
       }),
-      "본문 · 버튼 · 칸에서 시작한 끌기는 닫지 않고 본문은 스크롤됨(UC-59-03)":
+      "본문 · 버튼 · 필드에서 시작한 끌기는 닫지 않고 본문은 스크롤됨(UC-59-03)":
         onPhone(async (t) => {
           await t.open()
           await open(t, "long")
@@ -210,7 +210,7 @@ const suites = [
           await t.open()
           await open(t, "filter")
           await t.$("@filter-q").focus()
-          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           await t.page.setViewportSize({ width: 360, height: 360 })
           await t.wait(300)
@@ -220,8 +220,8 @@ const suites = [
           t.ok(d.y >= -0.5, "위로 안 넘침")
           t.eq(await count(t, S), 1, "닫히지 않음")
         }),
-      "입력 창 · 확인 창은 휴대폰에서도 시트가 아님(UC-59-09)": onPhone(
-        async (t) => {
+      "입력 다이얼로그 · 확인 다이얼로그는 휴대폰에서도 시트가 아님(UC-59-09)":
+        onPhone(async (t) => {
           await t.open()
           for (const [id, slot] of [
             ["confirm", "confirm-dialog"],
@@ -238,8 +238,7 @@ const suites = [
               .click()
             await gone(t, slot)
           }
-        }
-      ),
+        }),
       "밀도 · radius · 다크 · 동작 줄이기(UC-59-10)": onPhone(async (t) => {
         await t.page.emulateMedia({ reducedMotion: "reduce" })
         await t.open({ density: "compact", radius: "base", theme: "web" })
@@ -280,7 +279,7 @@ const suites = [
       }),
       "열린 채 axe": openAxe((t) => open(t, "filter")),
       "열린 채 axe — 긴 본문": openAxe((t) => open(t, "long")),
-      "터치로 — 열고 손잡이 · × · 눌리는 자리 24": onPhone(
+      "터치로 — 열고 손잡이 · × · 터치 영역 24": onPhone(
         async (t) => {
           await t.open()
           await t.$("@filter").tap()
@@ -297,6 +296,6 @@ const suites = [
 
 // 끌기 테스트는 혼자 돈다(overlay-lib alone)
 for (const [k, f] of Object.entries(suites[0].tests))
-  if (["손잡이로 끌기", "본문 · 버튼 · 칸에서"].some((x) => k.startsWith(x)))
+  if (["손잡이로 끌기", "본문 · 버튼 · 필드에서"].some((x) => k.startsWith(x)))
     suites[0].tests[k] = Object.assign((t, x) => alone(() => f(t, x)), f)
 export default suites

@@ -142,10 +142,10 @@ for (const file of ROOTS.flatMap((r) => walk(r))) {
 }
 
 if (bad.length) {
-  console.error(`날 입력 칸 너비 검사 실패 ${bad.length}건`)
+  console.error(`네이티브 입력 칸 너비 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 console.log(
-  `날 입력 칸 너비 검사 통과 — ${ROOTS.join(" · ")} 날 input · textarea · select ${seen}곳 모두 너비를 묶음`
+  `네이티브 입력 칸 너비 검사 통과 — ${ROOTS.join(" · ")} 네이티브 input · textarea · select ${seen}곳 모두 너비를 묶음`
 )

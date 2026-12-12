@@ -69,7 +69,7 @@ export const entry = (v) =>
 export const parseEntry = (s) => {
   if (s === "안 보임") return { 안보임: true }
   const m = s.match(/^(\d+) (\d+)x(\d+) ([0-9a-f]{64})$/)
-  if (!m) throw new Error(`목록 줄 꼴이 아님: ${s}`)
+  if (!m) throw new Error(`목록 줄 형식이 아님: ${s}`)
   return { 바이트: +m[1], w: +m[2], h: +m[3], sha256: m[4] }
 }
 
@@ -191,7 +191,7 @@ export async function shootAll({
       done++
       if (done % 25 === 0 || done === jobs.length)
         log(
-          `  찍음 ${done}/${jobs.length}쪽 · ${((Date.now() - t0) / 1000).toFixed(0)}초`
+          `  찍음 ${done}/${jobs.length}페이지 · ${((Date.now() - t0) / 1000).toFixed(0)}초`
         )
       return r
     })

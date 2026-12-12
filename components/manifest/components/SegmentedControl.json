@@ -163,7 +163,7 @@
       "defaultValue": {
         "value": "\"auto\""
       },
-      "description": "score면 1-10 점수 칸(좁으면 두 줄)"
+      "description": "score면 1-10 점수 세그먼트(좁으면 두 줄)"
     }
   },
   "passthrough": [

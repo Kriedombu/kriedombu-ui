@@ -64,7 +64,7 @@ try {
       .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
   })
   const slugs = all.filter((s) => !only || only.includes(s))
-  if (!slugs.length) throw new Error("데모 쪽이 없다")
+  if (!slugs.length) throw new Error("데모 페이지가 없다")
   // 페이지 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 페이지 이름으로 실패
   const one = async (own, slug) => {
     const page = await newPage(own)
@@ -131,7 +131,7 @@ try {
         const m = MIN(g.size, g.P, g.orientation)
         const GAP = GAPS[g.card]
         if (GAP === undefined) {
-          bad.push(`${at} — 카드 꼴 「${g.card}」을 모름`)
+          bad.push(`${at} — 카드 variant 「${g.card}」를 모름`)
           continue
         }
         const n = Math.max(
@@ -145,13 +145,13 @@ try {
         const off = g.widths.filter((x) => Math.abs(x - w) > 0.5)
         if (off.length)
           bad.push(
-            `${at} — 칸 너비 ${off.map((x) => x.toFixed(1)).join(" · ")} ≠ ${w.toFixed(1)}(최소 ${m} · ${n}열)`
+            `${at} — 열 너비 ${off.map((x) => x.toFixed(1)).join(" · ")} ≠ ${w.toFixed(1)}(최소 ${m} · ${n}열)`
           )
         if (g.items > 1 && Math.abs(g.gap - GAP) > 0.01)
           bad.push(`${at} — 열 사이 ${g.gap} ≠ ${GAP}`)
         if (g.fill.length)
           bad.push(
-            `${at} — 칸을 채우지 않은 카드 ${g.fill.length}장(차 ${g.fill.map((d) => d.toFixed(1)).join(" · ")})`
+            `${at} — 열을 채우지 않은 카드 ${g.fill.length}장(차 ${g.fill.map((d) => d.toFixed(1)).join(" · ")})`
           )
       }
     }
@@ -171,9 +171,9 @@ if (!measured) bad.unshift("잰 그리드가 없다(데모에 CardGrid가 있는
 if (bad.length) {
   console.error(`카드 너비 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
-  console.error(`잰 그리드 ${measured}번 · 쪽 ${pagesWith.join(" · ")}`)
+  console.error(`측정한 그리드 ${measured}번 · 페이지 ${pagesWith.join(" · ")}`)
   process.exit(1)
 }
 console.log(
-  `카드 너비 검사 통과 — 부모 ${PARENTS.join(" · ")} × 그리드 · 잰 번 ${measured} · 쪽 ${pagesWith.join(" · ")}`
+  `카드 너비 검사 통과 — 부모 ${PARENTS.join(" · ")} × 그리드 · 측정 횟수 ${measured} · 페이지 ${pagesWith.join(" · ")}`
 )

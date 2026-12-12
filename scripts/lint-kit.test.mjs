@@ -279,7 +279,7 @@ const CASES = [
   ],
 ]
 
-test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
+test("① 깨끗한 페이지는 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
   const base = await lint(page("<Button>저장</Button>"))
   assert.deepEqual(kui(base), {})
   for (const [rule, jsx, head = "", jsx2] of CASES) {
@@ -403,7 +403,7 @@ test("① 허용 — 모양 없는 컴포넌트 · 토큰 너비 · 역할 색 �
 
 // ①-구멍 오탐(결정 161 ④) — 새 규칙 · 넓힌 규칙이 정상 패턴을 잡지 않는다: 타이포그래피 스케일 · 줄 높이 토큰 · 토큰 열 너비 · 그리드 없는 grid ·
 // 다른 위치(relative · fixed 아님) · 링크 아닌 요소의 밑줄 · TextLink · 템플릿 헤더 · h2 · 내용 있는 Panel · 이름만 제목 · 컨텍스트 패널(…·…)
-test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () => {
+test("①-구멍 오탐 — 비슷하지만 정상인 패턴은 0", async () => {
   for (const [jsx, head = ""] of [
     [`<h2>절</h2>`],
     [
@@ -498,7 +498,7 @@ test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () =>
 // ①-직접 만든 날짜(결정 161 ④ · 누락 기능 G9 구멍 · 결정 162 G19 짧은 날짜 구멍 — 패키지 날짜 글 자르기 · ISO 글 조각 이어 붙임): 닫은 목록(HAND_DATE_PATHS)마다 1 ·
 // 비슷한 정상 패턴(HAND_DATE_CLEAN — 버전 번호 · + 1 · get 하나 · 개수 글 · 하이픈 공백 · 패키지 날짜 함수 · 짧은 형식 이어 붙임 · 앞뒤 줄임 · 날짜 아닌 글 자르기)은 0.
 // 조사 문서가 걱정한 「정규식 짐작이라 헛 빨강」을 정상 패턴 목록으로 검사함
-test("①-직접 만든 날짜 손 셈 날짜 길 목록마다 1 · 비슷한 정상 꼴 0", async () => {
+test("①-직접 만든 날짜 계산 날짜 길 목록마다 1 · 비슷한 정상 패턴 0", async () => {
   for (const p of HAND_DATE_PATHS)
     assert.deepEqual(
       kui(await lint(page(p.example, p.head))),
@@ -509,7 +509,7 @@ test("①-직접 만든 날짜 손 셈 날짜 길 목록마다 1 · 비슷한 �
     assert.deepEqual(
       kui(await lint(page(p.example, p.head))),
       {},
-      `헛 빨강 ${p.what} — ${p.example}`
+      `오탐 ${p.what} — ${p.example}`
     )
   // 한 식에 길이 겹쳐도 하나(이어 붙임 안의 getMonth() + 1)
   assert.deepEqual(
@@ -536,7 +536,7 @@ test("①-직접 만든 날짜 손 셈 날짜 길 목록마다 1 · 비슷한 �
 
 test("① 억제 — 이유 있으면 0 · 이유 없으면 규칙 그대로 + no-suppression", async () => {
   const withWhy = page(
-    `{/* kui-allow no-arbitrary-width: 로그인 판 400 */}\n      <div className="max-w-[400px]" />`
+    `{/* kui-allow no-arbitrary-width: 로그인 패널 400 */}\n      <div className="max-w-[400px]" />`
   )
   assert.deepEqual(kui(await lint(withWhy)), {})
   const noWhy = page(
@@ -564,7 +564,7 @@ test("② eslint-disable로 끄지 못한다(noInlineConfig) — 규칙 1 + 억�
 })
 
 // 결함 F8: 앱 컴포넌트에 전달한 class(className · *ClassName — 상수 포함)도 둘 다 직접 만든 서피스로 셈(kui 컴포넌트만 1′ 덧칠)
-test("③ 린트 수 = 컴포지션 측정 스크립트 수(같은 자료) — 섞은 쪽 하나", async () => {
+test("③ 린트 수 = 컴포지션 측정 스크립트 수(같은 자료) — 섞은 페이지 하나", async () => {
   const code = `import { Chip } from "@heroui/react"
 import { Button, Panel } from "kriedombu-ui"
 import Link from "next/link"
@@ -595,7 +595,7 @@ export default function P() {
     m.handSurface.count,
     "직접 만든 서피스"
   )
-  assert.equal(by["kui/no-raw-colors"] ?? 0, m.offTheme.count, "날 색")
+  assert.equal(by["kui/no-raw-colors"] ?? 0, m.offTheme.count, "하드코딩 색")
   assert.equal(
     by["kui/no-arbitrary-width"] ?? 0,
     m.arbitraryWidth.count,
@@ -681,7 +681,7 @@ test("④ bin check — 깨끗한 폴더 0 · 오버라이드 1 · 이유 없는
   )
 })
 
-test("④ bin check — 루트(<html>)에만 묶인 테마 블록 빨강 · 생성 테마 · 구역 꼴 · 짝 규칙 · 이유 있는 억제는 0(누락 기능 G12-6)", async () => {
+test("④ bin check — 루트(<html>)에만 묶인 테마 블록 실패 · 생성 테마 · 스코프 형식 · 짝 규칙 · 이유 있는 억제는 0(누락 기능 G12-6)", async () => {
   const { createTheme, themeToCss } =
     await import("../components/theme/create-theme.ts")
   const dir = mkdtempSync(path.join(os.tmpdir(), "kui-theme-root-"))
@@ -722,7 +722,7 @@ test("④ bin check — 루트(<html>)에만 묶인 테마 블록 빨강 · 생�
         themeToCss(t, { name: "x" }),
         `html[data-theme="dark"] { --surface: #111111; --link: #93b6ff; }`,
         `[data-subtree-theme][data-theme="dark"] { --surface: #111111; --link: #93b6ff; }`,
-        `/* kui-allow theme-root: 인쇄 전용 쪽 — 구역 없음 */`,
+        `/* kui-allow theme-root: 인쇄 전용 페이지 — 스코프 없음 */`,
         `:root[data-print] { --surface: #fefefe; }`,
         "",
       ].join("\n")
@@ -1026,7 +1026,7 @@ function fakeNextApp(render) {
   return dir
 }
 
-test("④ hook stop · appServer — render.env를 훅이 띄우는 next build · next start에 함께 넘김 · 꼴이 틀리면 막음(결정 159 · 어드민 D11)", async () => {
+test("④ hook stop · appServer — render.env를 훅이 띄우는 next build · next start에 함께 넘김 · 형식이 틀리면 막음(결정 159 · 어드민 D11)", async () => {
   const dirs = []
   try {
     // 직접 — 빌드와 시작이 같은 환경을 받는다

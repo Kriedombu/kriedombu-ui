@@ -47,7 +47,7 @@ const PAGES = share(
 const unknown = ITEMS.filter((i) => !["4", "12", "14", "27"].includes(i))
 if (unknown.length || !PAGES.length) {
   console.error(
-    `점검 목록 컴포넌트 몫 실패 — 잴 것이 없다(ITEMS ${unknown.join(" · ") || "-"} · 페이지 ${PAGES.length})`
+    `점검 목록 컴포넌트 몫 실패 — 검사할 것이 없다(ITEMS ${unknown.join(" · ") || "-"} · 페이지 ${PAGES.length})`
   )
   process.exit(1)
 }
@@ -405,10 +405,10 @@ try {
 
 if (failures.length) {
   console.error(
-    `점검 목록 컴포넌트 몫 실패 ${failures.length}건(페이지 ${PAGES.length}${process.env.BROWSER_PART ? ` · 몫 ${process.env.BROWSER_PART}` : ""})\n- ${failures.join("\n- ")}`
+    `점검 목록 컴포넌트 몫 실패 ${failures.length}건(페이지 ${PAGES.length}${process.env.BROWSER_PART ? ` · 샤드 ${process.env.BROWSER_PART}` : ""})\n- ${failures.join("\n- ")}`
   )
   process.exit(1)
 }
 console.log(
-  `점검 목록 컴포넌트 몫 통과 — 페이지 ${PAGES.length}${process.env.BROWSER_PART ? `(몫 ${process.env.BROWSER_PART})` : ""} · ④ 새 탭 링크 ${counts["4"]}(링크 없는 페이지 ${counts["4-none"]}) · ⑫ 확대 200% ${counts["12a"]} · 글자만 200% ${counts["12b"]} · ⑭ 자바스크립트 끔 ${counts["14"]} · C-027 ① 칸 밖 넘침 ${counts["27"]}(너비 × 밀도)`
+  `점검 목록 컴포넌트 몫 통과 — 페이지 ${PAGES.length}${process.env.BROWSER_PART ? `(샤드 ${process.env.BROWSER_PART})` : ""} · ④ 새 탭 링크 ${counts["4"]}(링크 없는 페이지 ${counts["4-none"]}) · ⑫ 확대 200% ${counts["12a"]} · 글자만 200% ${counts["12b"]} · ⑭ 자바스크립트 끔 ${counts["14"]} · C-027 ① 칸 밖 넘침 ${counts["27"]}(너비 × 밀도)`
 )

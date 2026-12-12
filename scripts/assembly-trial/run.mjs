@@ -103,7 +103,7 @@ function loadPlan() {
       p.runs.forEach((r, i) => {
         if (runs[i]?.id !== r.id || runs[i]?.cond !== r.cond)
           throw new Error(
-            `바퀴 늘림 — ${i + 1}번째 회차가 ${r.id} ≠ ${runs[i]?.id}. 시드 · 조건 목록이 계획과 다르다`
+            `반복 늘림 — ${i + 1}번째 회차가 ${r.id} ≠ ${runs[i]?.id}. 시드 · 조건 목록이 계획과 다르다`
           )
       })
       p.extended = [
@@ -212,7 +212,7 @@ async function runOne(run, plan) {
     JSON.stringify(meta, null, 2) + "\n"
   )
   say(
-    `${run.id}: 시작(조건 ${run.cond} · 바퀴 ${run.rep}) — 상한 ${LIMITS.minutes}분`
+    `${run.id}: 시작(조건 ${run.cond} · 반복 ${run.rep}) — 상한 ${LIMITS.minutes}분`
   )
   const t0 = Date.now()
   const child = spawn(CLAUDE_BIN, args, {
@@ -364,7 +364,7 @@ async function main(argv) {
     console.table(p.runs)
     return 0
   }
-  say(`컴포지션 비교 실험 — 자리 ${TRIAL_DIR}`)
+  say(`컴포지션 비교 실험 — 위치 ${TRIAL_DIR}`)
   say("준비 확인(묶음 · 빈 앱 · 확인) — 빠진 것만 만든다")
   prepareAll()
   const plan = loadPlan()

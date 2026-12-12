@@ -30,8 +30,8 @@ export default function DocumentPageDemo() {
     <>
       <Section
         id="full"
-        title="full — 부모 768부터 화면 높이 템플릿(위 줄 + 남은 높이)"
-        note="위 줄: 뒤로 · 제목 한 줄(말줄임) · 앞뒤 이동(PrevNext). 본문은 남은 높이를 채움(94 SplitPane)"
+        title="full — 부모 768부터 화면 높이 템플릿(헤더 행 + 남은 높이)"
+        note="헤더 행: 뒤로 · 제목 한 줄(말줄임) · 앞뒤 이동(PrevNext). 본문은 남은 높이를 채움(94 SplitPane)"
       >
         <DocumentPage
           data-testid="doc-full"

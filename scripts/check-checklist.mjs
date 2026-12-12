@@ -97,12 +97,12 @@ function resolve(ref, where) {
     const r = judgement.get(ref.판정)
     const at = jLines.findIndex((l) => l.includes(`"id": "${ref.판정}"`))
     if (!r || at < 0) {
-      fail(`${where} — 판정 줄 ${ref.판정}이 ${jFile}에 없음`)
+      fail(`${where} — 판정 행 ${ref.판정}이 ${jFile}에 없음`)
       return null
     }
     if (/^(해당 없음|결정 97로 뺌)/.test(r.기대))
       fail(
-        `${where} — 판정 줄 ${ref.판정}은 「${r.기대.slice(0, 12)}…」라 잰 것이 아님`
+        `${where} — 판정 행 ${ref.판정}은 「${r.기대.slice(0, 12)}…」라 검사한 것이 아님`
       )
     return {
       글: `check:judgement ${ref.판정} 「${r.요청.slice(0, 40)}」`,
@@ -118,7 +118,7 @@ function resolve(ref, where) {
     }
     return { 글: ref.단계, 자리: `${ref.파일}:${at + 1}` }
   }
-  fail(`${where} — 잰 것의 꼴을 모름 ${JSON.stringify(ref)}`)
+  fail(`${where} — 검사한 것의 형식을 모름 ${JSON.stringify(ref)}`)
   return null
 }
 
@@ -138,9 +138,9 @@ const rows = [
 const known = new Set(rows.map((r) => r.slug))
 for (const s of Object.keys(data.줄))
   if (!known.has(s))
-    fail(`줄 ${s} — 컴포넌트 목록 · 샘플 화면 레지스트리에 없음`)
+    fail(`행 ${s} — 컴포넌트 목록 · 샘플 화면 레지스트리에 없음`)
 for (const r of rows)
-  if (!data.줄[r.slug]) fail(`줄 ${r.slug}(${r.label}) — 표에 없음`)
+  if (!data.줄[r.slug]) fail(`행 ${r.slug}(${r.label}) — 표에 없음`)
 
 // ── ② · ③ 셀 ──
 const items = data.항목
@@ -157,11 +157,11 @@ for (const r of rows) {
     const where = `${r.slug} 항목 ${it.번호}`
     const base = own[it.번호] ?? it.기본?.[r.kind]
     if (!base) {
-      fail(`${where} — 칸이 없음(줄에도 항목 기본에도)`)
+      fail(`${where} — 셀이 없음(행에도 항목 기본에도)`)
       return null
     }
     const cell = { ...base }
-    if (!KINDS.includes(cell.칸)) fail(`${where} — 갈래 「${cell.칸}」`)
+    if (!KINDS.includes(cell.칸)) fail(`${where} — 종류 「${cell.칸}」`)
     if (cell.칸 !== "검사" && !cell.이유)
       fail(`${where} — ${cell.칸}의 이유가 없음`)
     if (cell.칸 === "결정 97" && it.갈래 === "컴포넌트 품질")
@@ -202,7 +202,7 @@ for (const t of tests.values()) {
     )
     if (!cited)
       fail(
-        `${t.slug} 항목 ${n} — 테스트 「${t.name}」(${t.file}:${t.line})이 표에 없음(칸은 ${c?.칸 ?? "없음"}) — 칸에 더하거나 「빼는테스트」에 이유`
+        `${t.slug} 항목 ${n} — 테스트 「${t.name}」(${t.file}:${t.line})이 표에 없음(셀은 ${c?.칸 ?? "없음"}) — 셀에 더하거나 「빼는테스트」에 이유`
       )
   }
 }
@@ -217,7 +217,7 @@ const clock = (data.시계 ?? []).map((c, i) => {
   )
   const tested = (c.재는 ?? []).map((x) => resolve(x, where)).filter(Boolean)
   if (c["재는 쪽"] === "컴포넌트" && !code.filter(Boolean).length)
-    fail(`${where} — 컴포넌트가 재는 값인데 코드 자리가 없음`)
+    fail(`${where} — 컴포넌트가 검사하는 값인데 코드 위치가 없음`)
   if (!tested.length) fail(`${where} — 그 값을 재는 테스트가 없음`)
   return { ...c, 코드자리: code.filter(Boolean), 잰: tested }
 })
@@ -241,16 +241,16 @@ md.push(
   "# 브라우저 점검 표 — 컴포넌트 · 샘플 화면마다 17항목",
   "",
   "- 프로젝트: `kriedombu-ui` · `/Users/clarko/Documents/외주/kriedombu-ui`",
-  `- 원본: \`${DATA}\` — 이 문서는 \`node scripts/check-checklist.mjs --write\`가 만든다(손으로 고치지 않는다). \`pnpm check:checklist\`가 표와 실물(테스트 · 판정 줄 · 게이트 단계 · 컴포넌트 목록 · 샘플 화면 레지스트리)을 대조한다`,
+  `- 원본: \`${DATA}\` — 이 문서는 \`node scripts/check-checklist.mjs --write\`가 만든다(손으로 고치지 않는다). \`pnpm check:checklist\`가 표와 실물(테스트 · 판정 행 · 게이트 단계 · 컴포넌트 목록 · 샘플 화면 레지스트리)을 대조한다`,
   ...data.원문.map((l) => `- 원문: ${l}`),
-  "- 칸: **검** = 재는 검사가 있다(파일:줄) · **없음** = 해당 없음(이유) · **97** = 결정 97로 뺌(앱 쪽 · 이유) · **W2** = 사람 몫 — W2 손 테스트(검 · W2는 자동 몫과 사람 몫이 함께)",
-  "- W7: 이 표의 칸에는 없다 — 「배포 뒤」 다섯 줄과 「W7 배포 전 엔진 셋으로 한 번」은 맨 아래 「더하는 것」",
+  "- 셀: **검** = 검사가 있다(파일:줄) · **없음** = 해당 없음(이유) · **97** = 결정 97로 뺌(앱 쪽 · 이유) · **W2** = 사람이 할 일 — W2 수동 테스트(검 · W2는 자동 검사와 사람이 할 일이 함께)",
+  "- W7: 이 표의 셀에는 없다 — 「배포 뒤」 다섯 행과 「W7 배포 전 엔진 셋으로 한 번」은 맨 아래 「더하는 것」",
   ""
 )
 md.push(
   "## 1. 항목 17(원문 그대로)",
   "",
-  "| # | 상황 | 깨지는 모습 | 보는 방법 | 원문 | 갈래 |",
+  "| # | 상황 | 깨지는 모습 | 보는 방법 | 원문 | 종류 |",
   "| --- | --- | --- | --- | --- | --- |"
 )
 for (const it of items)
@@ -259,13 +259,13 @@ for (const it of items)
   )
 md.push(
   "",
-  "갈래 — 컴포넌트 품질: 모든 줄에서 재거나 이유로 해당 없음 · 앱 쪽: 서버 · 로그인 · 앱 흐름이라 결정 97로 뺌 · 섞임: 컴포넌트가 맡는 몫은 재고 앱 흐름 몫은 결정 97 · 사람: W2 손 테스트",
+  "종류 — 컴포넌트 품질: 모든 행에서 검사하거나 이유로 해당 없음 · 앱 쪽: 서버 · 로그인 · 앱 흐름이라 결정 97로 뺌 · 섞임: 컴포넌트가 맡는 부분은 검사하고 앱 흐름 부분은 결정 97 · 사람: W2 수동 테스트",
   "",
   "## 2. 셈",
   "",
-  `줄 ${rows.length}(컴포넌트 페이지 ${rows.filter((r) => r.kind === "컴포넌트").length} · 샘플 화면 · 템플릿 ${rows.filter((r) => r.kind === "화면").length}) × 항목 17 = 칸 ${rows.length * 17}`,
+  `행 ${rows.length}(컴포넌트 페이지 ${rows.filter((r) => r.kind === "컴포넌트").length} · 샘플 화면 · 템플릿 ${rows.filter((r) => r.kind === "화면").length}) × 항목 17 = 셀 ${rows.length * 17}`,
   "",
-  "| # | 검사 | 해당 없음 | 결정 97로 뺌 | W2(갈래) | 사람 몫이 있는 칸(W2 손 테스트) |",
+  "| # | 검사 | 해당 없음 | 결정 97로 뺌 | W2(종류) | 사람이 할 일이 있는 셀(W2 수동 테스트) |",
   "| --- | --- | --- | --- | --- | --- |"
 )
 const tot = { 검사: 0, "해당 없음": 0, "결정 97": 0, W2: 0, 사람: 0 }
@@ -283,7 +283,7 @@ md.push(
 md.push(
   "## 3. 한눈 표",
   "",
-  `| 줄 | ${items.map((i) => i.번호).join(" | ")} |`,
+  `| 행 | ${items.map((i) => i.번호).join(" | ")} |`,
   `| --- | ${items.map(() => "---").join(" | ")} |`
 )
 for (const r of rows)
@@ -298,7 +298,7 @@ for (const it of items) {
   md.push(
     `### ${it.번호}. ${it.상황}`,
     "",
-    `보는 방법(원문): ${it["보는 방법"]} · 갈래: ${it.갈래}${it.사람 ? ` · 사람 몫: ${it.사람}` : ""}`,
+    `보는 방법(원문): ${it["보는 방법"]} · 종류: ${it.갈래}${it.사람 ? ` · 사람이 할 일: ${it.사람}` : ""}`,
     ""
   )
   const by = { 검사: [], "해당 없음": new Map(), "결정 97": new Map(), W2: [] }
@@ -325,7 +325,7 @@ for (const it of items) {
     for (const [r, c] of by.W2)
       md.push(
         `- ${r.label} \`${r.slug}\` — ${c.이유}`,
-        ...c.잰.map((z) => `  - 자동 몫: ${refText(z)}`)
+        ...c.잰.map((z) => `  - 자동 검사: ${refText(z)}`)
       )
     md.push("")
   }
@@ -339,7 +339,7 @@ for (const it of items) {
 md.push(
   "## 5. 더하는 것 — 「로그인을 붙이면」 · 「배포 뒤」 · W7 배포 전",
   "",
-  "| 원문 | 무엇 | 칸 | 이유 · 언제 |",
+  "| 원문 | 무엇 | 셀 | 이유 · 언제 |",
   "| --- | --- | --- | --- |"
 )
 for (const x of data.더하는것)
@@ -348,7 +348,7 @@ md.push(
   "",
   "## 6. 빼는 테스트 — 항목 낱말이 들었지만 그 항목을 재는 테스트가 아닌 것",
   "",
-  "| 항목 | 쪽 | 테스트 | 이유 |",
+  "| 항목 | 페이지 | 테스트 | 이유 |",
   "| --- | --- | --- | --- |"
 )
 for (const x of data.빼는테스트 ?? []) {
@@ -374,7 +374,7 @@ cmd.push(
   "",
   "## 표",
   "",
-  "| # | 컴포넌트 | 값 | 재는 쪽 | 시계 | 근거 명세 | 코드 | 재는 테스트 |",
+  "| # | 컴포넌트 | 값 | 검사하는 쪽 | 시계 | 근거 명세 | 코드 | 검사하는 테스트 |",
   "| --- | --- | --- | --- | --- | --- | --- | --- |"
 )
 clock.forEach((c, i) =>
@@ -411,5 +411,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `점검 표 검사 통과 — 줄 ${rows.length} × 항목 17 · 검사 ${tot.검사} · 해당 없음 ${tot["해당 없음"]} · 결정 97 ${tot["결정 97"]} · W2 ${tot.W2}(사람 몫 칸 ${tot.사람}) · 시계 ${clock.length}줄${WRITE ? " — 문서를 다시 씀" : ""}`
+  `점검 표 검사 통과 — 행 ${rows.length} × 항목 17 · 검사 ${tot.검사} · 해당 없음 ${tot["해당 없음"]} · 결정 97 ${tot["결정 97"]} · W2 ${tot.W2}(사람이 할 일 셀 ${tot.사람}) · 시계 ${clock.length}행${WRITE ? " — 문서를 다시 씀" : ""}`
 )

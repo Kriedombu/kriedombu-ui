@@ -127,11 +127,11 @@ function resolve(ev, root) {
     }
     if (ver !== h[2])
       return {
-        err: `HeroUI 판이 다르다 — 근거 ${h[2]} · 설치 ${ver ?? "없음"}`,
+        err: `HeroUI 버전이 다르다 — 근거 ${h[2]} · 설치 ${ver ?? "없음"}`,
       }
     return { file: path.join(pkgDir, h[3]), n, kind: "heroui" }
   }
-  return { err: `근거 자리가 데모 · 명세 · HeroUI가 아니다 — ${ev}` }
+  return { err: `근거 위치가 데모 · 명세 · HeroUI가 아니다 — ${ev}` }
 }
 
 /** 위치 하나의 근거를 본다 — 어긋나면 글, 맞으면 null. kind는 결과 계산에 쓴다 */

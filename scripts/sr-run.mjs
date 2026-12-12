@@ -106,7 +106,7 @@ writeFileSync(
   JSON.stringify(summary, null, 1) + "\n"
 )
 console.log(
-  `낭독 기록 ${READER} — 쪽 ${summary.pages} · 끝까지 ${summary.ended} · 되풀이 ${summary.repeated.length} · 멈춤 ${summary.stalled.length} · 상한 ${summary.limit.length} · 걸음 ${summary.steps} · ${Math.round(summary.ms / 1000)}초 · 테스트 종료 ${tested}`
+  `낭독 기록 ${READER} — 페이지 ${summary.pages} · 끝까지 ${summary.ended} · 되풀이 ${summary.repeated.length} · 멈춤 ${summary.stalled.length} · 상한 ${summary.limit.length} · 걸음 ${summary.steps} · ${Math.round(summary.ms / 1000)}초 · 테스트 종료 ${tested}`
 )
 // 끝 알림 — 맥 · 리눅스만(Windows는 사람이 더블클릭한 .bat이 알린다)
 const notify = path.join(os.homedir(), ".claude/hooks/notify-done.sh")

@@ -1135,7 +1135,7 @@ export const HAND_DATE_PATHS = [
     head: `const d = new Date(0)\n`,
   },
   {
-    what: "한국어 날짜 글 템플릿(「${m}월 ${d}일」 · 「${y}년 ${m}월」 · 「${h}시 ${m}분」)",
+    what: "한국어 날짜 글 형식(「${m}월 ${d}일」 · 「${y}년 ${m}월」 · 「${h}시 ${m}분」)",
     example: "<p>{`${m}월 ${n}일`}</p>",
     head: `const m = 1\nconst n = 2\n`,
   },
@@ -1225,7 +1225,7 @@ function dateGetterCalls(n: N, depth = 0): number {
   }
   return c
 }
-/** 한국어 날짜 글 템플릿 — 식 뒤 「년 · 월 · 시」 + 식 뒤 「월 · 일 · 분」 */
+/** 한국어 날짜 글 형식 — 식 뒤 「년 · 월 · 시」 + 식 뒤 「월 · 일 · 분」 */
 const KO_DATE_FRAME =
   /\u0001\s*년\s*\u0001\s*월|\u0001\s*월\s*\u0001\s*일|\u0001\s*시\s*\u0001\s*분/
 const isLit = (n: N, v: string) => n?.type === "Literal" && n.value === v
@@ -1291,7 +1291,7 @@ const noHandDate: Rule.RuleModule = {
               node.quasis[i].value.cooked ?? node.quasis[i].value.raw
             )
         )
-        if (KO_DATE_FRAME.test(frame)) what = "한국어 날짜 글 템플릿"
+        if (KO_DATE_FRAME.test(frame)) what = "한국어 날짜 글 형식"
         else if (pieces) what = "ISO 날짜 글 조각 이어 붙임"
         else if (
           node.expressions.reduce(

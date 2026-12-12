@@ -51,6 +51,6 @@ for (const f of files) {
   glued += hits.size
 }
 console.log(
-  `붙은 곳 ${glued} · 견준 쪽 ${pages}${missing.length ? ` · 끔 기록이 없는 쪽 ${missing.length}(${missing.join(", ")})` : ""}`
+  `붙은 곳 ${glued} · 견준 페이지 ${pages}${missing.length ? ` · 끔 기록이 없는 페이지 ${missing.length}(${missing.join(", ")})` : ""}`
 )
 process.exit(pages ? 0 : 1)

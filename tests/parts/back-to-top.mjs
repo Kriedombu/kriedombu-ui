@@ -58,7 +58,7 @@ export default {
       await to(t, 0)
       t.eq(await count(t), 0, "다시 맨 위")
     },
-    "모양 — 정사각 · radius --c-r · 선 border · 바탕 surface · 층 30 · 그림자":
+    "모양 — 정사각 · radius --c-r · 선 border · 바탕 surface · 레이어 30 · 그림자":
       async (t) => {
         for (const [d, h, r] of [
           ["compact", 32, "6px"],
@@ -82,7 +82,7 @@ export default {
               await t.token(BTN, "surface"),
               `${d} ${mode} 바탕`
             )
-            t.eq(await t.css(BTT, "z-index"), "30", "층")
+            t.eq(await t.css(BTT, "z-index"), "30", "레이어")
             t.ok(/0px 2px 8px/.test(await t.css(BTN, "box-shadow")), "그림자")
           }
       },
@@ -186,7 +186,7 @@ export default {
         }, how)
         await t.$(BTN).click()
         const at = await settled(t)
-        t.ok(at > 30, `${how} 멈춘 자리 ${at}`)
+        t.ok(at > 30, `${how} 멈춘 위치 ${at}`)
       }
     },
     "동작 줄이기 — 바로": Object.assign(
@@ -198,7 +198,7 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "두 번 빠르게 · 동작 줄이기 — 버튼이 바로 사라져도 둘째 누름은 아래 본문에 닿지 않음 · 포커스는 본문(UC-10-14 · 결정 186)":
+    "두 번 빠르게 · 동작 줄이기 — 버튼이 바로 사라져도 두 번째 클릭은 아래 본문에 닿지 않음 · 포커스는 본문(UC-10-14 · 결정 186)":
       Object.assign(
         async (t) => {
           // 동작 줄이기면 첫 클릭에 바로 맨 위 → 버튼이 문서에서 빠진다 → 같은 위치 두 번째 클릭이 그 아래 본문에 떨어진다(고스트 클릭).
@@ -239,7 +239,7 @@ export default {
       t.eq(await top(t), 0, "맨 위")
       t.ok(await mainFocused(t), "포커스")
     },
-    "토스트 · 아래 막대 위로 8 비킴 · 사라지면 내려옴 · 다른 세로 줄은 비키지 않음":
+    "토스트 · 하단 바 위로 8 비킴 · 사라지면 내려옴 · 다른 세로 줄은 비키지 않음":
       async (t) => {
         const add = (name, css) =>
           t.page.evaluate(
@@ -275,7 +275,7 @@ export default {
           await clear()
           await floor("토스트가 사라진 뒤")
           await add("bar", "left:0;right:0;bottom:0;height:72px")
-          t.near(await gap(), 8, 1, `${w} 막대`)
+          t.near(await gap(), 8, 1, `${w} 하단 바`)
           await clear()
           await add("bar", "left:0;width:40px;bottom:0;height:72px")
           await floor("다른 세로 줄")
@@ -318,7 +318,7 @@ export default {
       const gap = (await t.rect("@late")).y - (await t.rect(BTN)).bottom
       t.near(gap, 8, 1, "늦게 온 토스트")
     },
-    "창이 열리면 감추고 닫으면 다시 · 토스트만이면 남음": async (t) => {
+    "다이얼로그가 열리면 숨기고 닫으면 다시 · 토스트만이면 남음": async (t) => {
       await down(t)
       await t.page.evaluate(() => {
         document.documentElement.dataset.kuiOverlay = ""
@@ -413,7 +413,7 @@ export default {
       if ((await y(t)) <= 900) await to(t, 2200)
       await t.page.locator(BTN).waitFor()
     },
-    "구역 밀도를 물려받음 · 320 넘침 0 · 인쇄에서 사라짐": async (t) => {
+    "스코프 밀도를 물려받음 · 320 넘침 0 · 인쇄에서 사라짐": async (t) => {
       await t.page.setViewportSize({ width: 320, height: 700 })
       await t.open({ density: "roomy" })
       await to(t, 2200)

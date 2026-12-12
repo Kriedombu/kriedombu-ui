@@ -25,7 +25,7 @@ export default {
   path: "/screens/login",
   tests: {
     ...stateTests(),
-    "W2 판정 4 — 판 위 이름: 고리 24(테두리 5 · accent) + 이름 20/28 · 700 · 고리↔글 8 · 패널과 사이 16":
+    "W2 판정 4 — 패널 위 이름: 고리 24(테두리 5 · accent) + 이름 20/28 · 700 · 고리↔글 8 · 패널과 사이 16":
       async (t) => {
         await begin(t)
         await t.open()
@@ -70,7 +70,7 @@ export default {
         const p = await box(t, PANEL)
         t.near(p.y - (n.y + n.height), 16, 0.5, "패널과 사이 16")
       },
-    "UC-화면6-01 1280 · 375 — 가운데 판 하나 최대 400 · 바깥 --gut · 칸 사이 --k · primary 버튼 꽉 참 · 별표 없음":
+    "UC-화면6-01 1280 · 375 — 가운데 패널 하나 최대 400 · 바깥 --gut · 필드 사이 --k · primary 버튼 꽉 참 · 별표 없음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -95,7 +95,7 @@ export default {
         const gap = await t.page
           .locator(`${PANEL} form`)
           .evaluate((e) => getComputedStyle(e).rowGap)
-        t.eq(gap, `${K.compact}px`, "칸 사이 --k(촘촘)")
+        t.eq(gap, `${K.compact}px`, "필드 사이 --k(촘촘)")
       },
     "UC-화면6-02 둘로 나눔 — 부모 760부터 반반, 759는 위아래": async (t) => {
       await begin(t)
@@ -112,7 +112,7 @@ export default {
         "위아래"
       )
     },
-    "UC-화면6-03 빈 칸으로 Enter — 제출할 때 검사 · 첫 오류 칸 포커스 · 치는 동안은 오류 없음":
+    "UC-화면6-03 빈 필드로 Enter — 제출할 때 검사 · 첫 오류 필드 포커스 · 치는 동안은 오류 없음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -131,10 +131,10 @@ export default {
         )
         t.ok(
           (await t.page.locator('[aria-invalid="true"]').count()) >= 2,
-          "두 칸 오류"
+          "두 필드 오류"
         )
       },
-    "UC-화면6-04 거절 — 폼 위 알림(남은 시도) 한 번 · 두 칸 오류 · 첫 칸 포커스 · 적은 값 그대로":
+    "UC-화면6-04 거절 — 폼 위 알림(남은 시도) 한 번 · 두 필드 오류 · 첫 필드 포커스 · 적은 값 그대로":
       async (t) => {
         await begin(t)
         await t.open()
@@ -161,7 +161,7 @@ export default {
           "값 그대로"
         )
       },
-    "UC-화면6-05 처리 중 — 칸과 버튼 잠김 · 너비 그대로": async (t) => {
+    "UC-화면6-05 처리 중 — 필드와 버튼 잠김 · 너비 그대로": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, BTN)
@@ -180,7 +180,7 @@ export default {
               i.getAttribute("aria-disabled") === "true" ||
               i.closest("[data-pending]") !== null
           ),
-        "칸 잠김"
+        "필드 잠김"
       )
       t.near((await box(t, BTN)).width, w, 0.5, "너비 그대로")
     },
@@ -224,7 +224,7 @@ export default {
       await t.open({ state: "forbidden" })
       await t.page.locator('[role="alert"]', { hasText: "막힌 계정" }).waitFor()
     },
-    "UC-화면6-09 긴 문자열 320 · 폰 세로 스크롤 0 · 오류 글이 떠도 판 위쪽이 화면 안":
+    "UC-화면6-09 긴 문자열 320 · 폰 세로 스크롤 0 · 오류 글이 떠도 패널 위쪽이 화면 안":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize({ width: 375, height: 667 })
@@ -240,7 +240,7 @@ export default {
               )
             ) || 0
         )
-        t.ok(y <= top + 1, `세로 스크롤 ${y}(검토 막대 ${top})`)
+        t.ok(y <= top + 1, `세로 스크롤 ${y}(검토 바 ${top})`)
         await t.page.setViewportSize({ width: 320, height: 667 })
         await t.open({ state: "long" })
         await t.page.locator('[role="alert"]').first().waitFor()
@@ -248,7 +248,7 @@ export default {
         const p = await t.page
           .locator(PANEL)
           .evaluate((e) => e.getBoundingClientRect().top + scrollY)
-        t.ok(p >= 0, "판 위쪽이 화면 밖으로 나가지 않음")
+        t.ok(p >= 0, "패널 위쪽이 화면 밖으로 나가지 않음")
       },
     "UC-화면6-11 하이드레이션 전에 자동 완성 + 유지 체크 + 로그인 — 아무 일 없음 · 붙은 뒤 글과 체크가 남음":
       async (t) => {

@@ -79,7 +79,7 @@ function Line({
   )
   if (!item.href) {
     if (process.env.NODE_ENV !== "production")
-      console.warn(`FilterPanel: 「${text}」 줄에 href가 없습니다`)
+      console.warn(`FilterPanel: 「${text}」 항목에 href가 없습니다`)
     return (
       <span
         className="kui-filter-line"

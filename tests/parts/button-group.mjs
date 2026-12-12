@@ -10,7 +10,7 @@ const kids = (t, id) =>
 export default {
   slug: "button-group",
   tests: {
-    "자리 — 끝 정렬이 기본 · 시작 정렬 · 사이 8 · 세 밀도 같은 높이": async (
+    "위치 — 끝 정렬이 기본 · 시작 정렬 · 사이 8 · 세 밀도 같은 높이": async (
       t
     ) => {
       for (const [d, h] of [
@@ -44,7 +44,7 @@ export default {
       await t.page.keyboard.press("Shift+Tab")
       t.eq(await t.focused(), "end-cancel", "첫째")
     },
-    "칸 안의 Enter는 제출 버튼": async (t) => {
+    "필드 안의 Enter는 제출 버튼": async (t) => {
       await t.open()
       await t.$("@field").focus()
       await t.page.keyboard.press("Enter")
@@ -123,7 +123,7 @@ export default {
         t.ok((await kids(t, "two-481"))[0].w < 100, "481 글 길이")
         t.ok((await kids(t, "one-481"))[0].w < 100, "481 하나")
       },
-    "나눈 칸에 안 들어가면 한 열 · 순서 그대로 · 한 줄 글": async (t) => {
+    "나눈 열에 안 들어가면 한 열 · 순서 그대로 · 한 줄 글": async (t) => {
       await t.open()
       const [a, b] = await kids(t, "long-360")
       t.ok(b.y >= a.y + a.h, "쌓임")

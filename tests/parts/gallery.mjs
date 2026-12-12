@@ -260,7 +260,7 @@ export default {
             await picker.getAttribute("aria-label"),
           ],
           ["group", "표시할 이미지 선택"],
-          "작은 사진 묶음 — 이름 붙은 group"
+          "작은 사진 그룹 — 이름 붙은 group"
         )
         t.eq(
           await t.page
@@ -353,12 +353,12 @@ export default {
       t.eq(
         await t.$(q("g0", '[data-slot="photo"]')).getAttribute("aria-label"),
         "이중골 택배 박스 A-12",
-        "0장은 자리표시 한 장 · 이름 그대로"
+        "0장은 플레이스홀더 한 장 · 이름 그대로"
       )
       t.eq(
         await t.$(q("g0", '[data-slot="photo"]')).getAttribute("data-photo"),
         "none",
-        "자리표시"
+        "플레이스홀더"
       )
       t.eq(
         await t.page.locator(q("gsame", ".kui-gallery-thumb")).count(),
@@ -393,7 +393,7 @@ export default {
         t.eq(await t.overflow(), 0, `${w} 넘침`)
       }
     },
-    "UC-90-11 셋째가 깨짐 — 그 장과 작은 사진에 자리표시 · 나머지는 넘어감":
+    "UC-90-11 셋째가 깨짐 — 그 장과 작은 사진에 플레이스홀더 · 나머지는 넘어감":
       async (t) => {
         await t.open()
         await thumb(t, "g5", 2).click()

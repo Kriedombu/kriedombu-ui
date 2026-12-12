@@ -57,7 +57,7 @@ export async function spyLive(t, id) {
 }
 export const liveLog = (t) => t.page.evaluate(() => window.__live)
 /**
- * 라이브 리전에 글이 들어올 때까지 본 뒤 그림 템플릿 둘을 더 지나(같은 글이 또 들어오는지) 모은 글.
+ * 라이브 리전에 글이 들어올 때까지 본 뒤 두 프레임을 더 지나(같은 글이 또 들어오는지) 모은 글.
  * 쥔 시계(t.openHeld)에서 t.tick으로 SETTLE 150(use-field-live)을 지난 뒤에 쓴다 — 실제 0.4-0.5초 뒤 한 번 읽으면 부하에서 SETTLE 앞을 읽는다
  */
 export const liveSaid = async (t) => {

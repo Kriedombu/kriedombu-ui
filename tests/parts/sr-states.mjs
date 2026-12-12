@@ -15,14 +15,14 @@ export default [
             t,
             '.select:not([data-invalid="true"]) .kui-select-trigger'
           )
-          t.ok(!/입력 오류/.test(ok), `오류 없는 칸 ${ok.slice(0, 80)}`)
+          t.ok(!/입력 오류/.test(ok), `오류 없는 필드 ${ok.slice(0, 80)}`)
         },
     },
   },
   {
     slug: "file-field",
     tests: {
-      "B2 비어 있는 필수 파일 칸은 첫 화면에 aria-invalid=false — Chromium이 「입력 오류」로 내보내지 않게(결정 174 B2)":
+      "B2 비어 있는 필수 파일 필드는 첫 화면에 aria-invalid=false — Chromium이 「입력 오류」로 내보내지 않게(결정 174 B2)":
         async (t) => {
           await t.open()
           const input = t.page.locator('[data-testid="a"] input[type="file"]')
@@ -66,7 +66,7 @@ export default [
   {
     slug: "filter",
     tests: {
-      "B5 체크 줄은 켜짐 · 꺼짐을 말한다 — aria-current와 같은 말(결정 174 B5)":
+      "B5 체크 항목은 켜짐 · 꺼짐을 말한다 — aria-current와 같은 말(결정 174 B5)":
         async (t) => {
           await t.open()
           const rows = await t.page
@@ -77,7 +77,7 @@ export default [
                 e.querySelector(":scope > .kui-sr-only")?.textContent ?? "",
               ])
             )
-          t.ok(rows.length > 0, "체크 줄 있음")
+          t.ok(rows.length > 0, "체크 항목 있음")
           t.ok(
             rows.every(([on, said]) => said === (on ? "선택됨" : "선택 안 됨")),
             `상태 말 ${JSON.stringify(rows.slice(0, 4))}`
@@ -117,7 +117,7 @@ export default [
   {
     slug: "data-table",
     tests: {
-      "B8 · B9 · E2 머리 칸 — 정렬 설명에 열 이름 · 고르기 열 이름 「선택」 · 정렬 못 하는 머리에 onclick 없음(결정 174)":
+      "B8 · B9 · E2 헤더 셀 — 정렬 설명에 열 이름 · 고르기 열 이름 「선택」 · 정렬 못 하는 헤더에 onclick 없음(결정 174)":
         async (t) => {
           await t.open()
           t.eq(
@@ -136,11 +136,11 @@ export default [
           t.eq(
             heads.filter(([sort, click]) => !sort && click).length,
             0,
-            "정렬 못 하는 머리에 onclick 없음"
+            "정렬 못 하는 헤더에 onclick 없음"
           )
           t.ok(
             heads.some(([sort, click]) => sort && click),
-            "정렬하는 머리는 그대로(재는 법이 맞음)"
+            "정렬하는 헤더는 그대로(검사 방법이 맞음)"
           )
           const said = await t.page
             .locator("table[aria-describedby]")
@@ -179,25 +179,25 @@ export default [
   {
     slug: "product-card",
     tests: {
-      "C2 머리말(eyebrow)이 링크 앞 시각적으로 숨긴 텍스트로도 읽힌다(결정 174 C2)":
+      "C2 eyebrow가 링크 앞 시각적으로 숨긴 텍스트로도 읽힌다(결정 174 C2)":
         async (t) => {
           await t.open()
           const said = await t.page
             .locator(".kui-sr-only", { hasText: "포장재" })
             .count()
-          t.ok(said > 0, "감춘 머리말 있음")
+          t.ok(said > 0, "숨긴 eyebrow 있음")
         },
     },
   },
   {
     slug: "otp-field",
     tests: {
-      "C5 칸 묶음은 감춘다 — 숨은 입력 하나만 읽힌다(결정 174 C5)": async (
+      "C5 칸 그룹은 숨긴다 — 숨은 입력 하나만 읽힌다(결정 174 C5)": async (
         t
       ) => {
         await t.open()
         const g = t.page.locator('[data-testid="four"] .kui-otp-group')
-        t.eq(await g.getAttribute("aria-hidden"), "true", "칸 묶음 감춤")
+        t.eq(await g.getAttribute("aria-hidden"), "true", "칸 그룹 숨김")
       },
     },
   },
@@ -221,7 +221,7 @@ export default [
   {
     slug: "line-card",
     tests: {
-      "C10 줄 그림은 감춘다 — 이름을 두 번 듣지 않게(결정 174 C10)": async (
+      "C10 줄 그림은 숨긴다 — 이름을 두 번 듣지 않게(결정 174 C10)": async (
         t
       ) => {
         await t.open()
@@ -239,7 +239,7 @@ export default [
   {
     slug: "file-field",
     tests: {
-      "C12 아무것도 고르지 않은 칸은 「선택된 파일 없음」을 설명에 걸지 않는다(결정 174 C12)":
+      "C12 아무것도 고르지 않은 필드는 「선택된 파일 없음」을 설명에 걸지 않는다(결정 174 C12)":
         async (t) => {
           await t.open()
           const input = t.page.locator('[data-testid="a"] input[type="file"]')
@@ -260,13 +260,13 @@ export default [
   {
     slug: "alert",
     tests: {
-      "C13 · N3 알림은 종류를 제목 맨 앞에서 말한다 — 그림만으로 알리지 않게 · 아이콘 칸에 두면 앞 알림에 붙어 읽힘(결정 174 C13 · 182 N3)":
+      "C13 · N3 얼럿은 종류를 제목 맨 앞에서 말한다 — 그림만으로 알리지 않게 · 아이콘 슬롯에 두면 앞 얼럿에 붙어 읽힘(결정 174 C13 · 182 N3)":
         async (t) => {
           await t.open()
           t.eq(
             await t.page.locator(".kui-alert-icon .kui-sr-only").count(),
             0,
-            "아이콘 칸에 종류 글 없음"
+            "아이콘 슬롯에 종류 글 없음"
           )
           const kinds = await t.page
             .locator(".kui-alert-title > .kui-sr-only:first-child")
@@ -287,7 +287,7 @@ export default [
   {
     slug: "count-badge",
     tests: {
-      "C14 줄 안 배지는 개수를 시각적으로 숨긴 텍스트로 말한다(결정 174 C14)":
+      "C14 행 안 배지는 개수를 시각적으로 숨긴 텍스트로 말한다(결정 174 C14)":
         async (t) => {
           await t.open()
           const said = await t.page
@@ -307,29 +307,28 @@ export default [
   {
     slug: "address-fields",
     tests: {
-      "C15 검색 창을 여는 주소 칸은 aria-haspopup=dialog(결정 174 C15)": async (
-        t
-      ) => {
-        await t.open()
-        t.ok(
-          (await t.page.locator('input[aria-haspopup="dialog"]').count()) > 0,
-          "창 열림 알림"
-        )
-      },
+      "C15 검색 다이얼로그를 여는 주소 필드는 aria-haspopup=dialog(결정 174 C15)":
+        async (t) => {
+          await t.open()
+          t.ok(
+            (await t.page.locator('input[aria-haspopup="dialog"]').count()) > 0,
+            "다이얼로그 열림 알림"
+          )
+        },
     },
   },
   {
     slug: "filter",
     tests: {
-      "D3 필터 줄 안 검색 칸은 검색 구역을 또 만들지 않는다(결정 174 D3)":
+      "D3 필터 바 안 검색 필드는 검색 영역을 또 만들지 않는다(결정 174 D3)":
         async (t) => {
           await t.open()
           const bar = t.page.locator('[data-testid="bar"]')
-          t.eq(await bar.getAttribute("role"), "search", "바깥 검색 구역")
+          t.eq(await bar.getAttribute("role"), "search", "바깥 검색 영역")
           t.eq(
             await bar.locator('[role="search"], form[aria-label]').count(),
             0,
-            "안쪽 구역 없음"
+            "안쪽 영역 없음"
           )
         },
     },
@@ -337,17 +336,17 @@ export default [
   {
     slug: "list-panel",
     tests: {
-      "D3 목록 판 툴바 안 검색 칸은 같은 이름 구역을 또 만들지 않는다(결정 174 D3)":
+      "D3 목록 패널 툴바 안 검색 필드는 같은 이름 영역을 또 만들지 않는다(결정 174 D3)":
         async (t) => {
           await t.open()
           const tools = t.page.locator(
             '[data-testid="panel"] .kui-listing-tools'
           )
-          t.eq(await tools.getAttribute("role"), "search", "바깥 검색 구역")
+          t.eq(await tools.getAttribute("role"), "search", "바깥 검색 영역")
           t.eq(
             await tools.locator('[role="search"], form[aria-label]').count(),
             0,
-            "안쪽 구역 없음"
+            "안쪽 영역 없음"
           )
         },
     },
@@ -366,7 +365,7 @@ export default [
             .locator('[data-testid="summary"]')
             .getAttribute("aria-labelledby"),
           await h.getAttribute("id"),
-          "묶음 이름 = 제목"
+          "그룹 이름 = 제목"
         )
       },
     },
@@ -374,7 +373,7 @@ export default [
   {
     slug: "chart-bars",
     tests: {
-      "D6 막대 값은 감춘 자료 표로 닿는다(결정 174 D6)": async (t) => {
+      "D6 막대 값은 숨긴 데이터 표로 닿는다(결정 174 D6)": async (t) => {
         await t.open()
         const table = t.page.locator(
           '[data-testid="weeks"] [data-slot="chart-data"] table'
@@ -384,11 +383,11 @@ export default [
           "주간 매출(12주)",
           "표 제목 = 그림 제목"
         )
-        t.eq(await table.locator("tbody tr").count(), 12, "막대마다 한 줄")
+        t.eq(await table.locator("tbody tr").count(), 12, "막대마다 한 행")
         t.eq(
           await table.locator("th[scope=row]").count(),
           12,
-          "줄 머리 = 막대 이름"
+          "행 헤더 = 막대 이름"
         )
       },
     },

@@ -190,7 +190,7 @@ export default {
           "밑줄"
         )
       },
-    "지금 자리 — isCurrent가 앞섬(오류 단계) · 없으면 없음 · 둘이면 첫 것만":
+    "지금 위치 — isCurrent가 앞섬(오류 단계) · 없으면 없음 · 둘이면 첫 것만":
       async (t) => {
         await t.open()
         t.eq(
@@ -311,7 +311,7 @@ export default {
       await slowBar(t)
       await t.open()
       t.eq(await fillNow(t, 4), 0, "처음 — 빔")
-      // 모션 붙잡기 — 다음 · 이전을 한 일감 안에서 누르고 전환을 길이의 비율 지점에 둬 읽는다. 예전에는 몇 템플릿 뒤 읽은 「늘어남」과 「줄어듦」을
+      // 모션 붙잡기 — 다음 · 이전을 한 일감 안에서 누르고 전환을 길이의 비율 지점에 둬 읽는다. 예전에는 몇 프레임 뒤 읽은 「늘어남」과 「줄어듦」을
       // 여유 0.01로 견줬는데 두 클릭 사이의 실제 시간만큼 더 차 있어 부하(크로미움 동시 4)에서 실패였다(0.029 · 2026-12-04 — tests/lib.mjs holdTransition)
       const [next, prev] = await holdTransition(t.page, {
         target: '[data-testid="move"] > li:nth-child(4) .kui-step-bar',
@@ -367,7 +367,7 @@ export default {
     "자바스크립트 없이 같은 그림(서버 HTML)": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/stepper`)
       const html = await res.text()
-      t.ok(html.includes('aria-current="step"'), "지금 자리")
+      t.ok(html.includes('aria-current="step"'), "지금 위치")
       t.ok(html.includes('data-state="error"'), "상태")
     },
     "긴 이름 — 320 넘침 0": async (t) => {

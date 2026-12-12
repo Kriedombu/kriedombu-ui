@@ -134,7 +134,7 @@ for (const b of cssBlocks("components/styles/tokens.css"))
 const PAIRS = [
   ["본문 글자", "--foreground", "--background", 4.5],
   ["보조 글자", "--muted", "--background", 4.5],
-  ["보조 글자 · 회색 칸", "--muted", "--surface-secondary", 4.5],
+  ["보조 글자 · 보조 서피스", "--muted", "--surface-secondary", 4.5],
   ["링크", "--link", "--background", 4.5],
   ["강조 버튼 글자", "--accent-foreground", "--accent", 4.5],
   ["강조 버튼 글자 · 올렸을 때", "--accent-foreground", "--accent-hover", 4.5],
@@ -149,8 +149,8 @@ const PAIRS = [
   ["고른 토글 칸", "--accent", "--background", 3],
   // 강조색을 글자로 쓸 때만(보일러플레이트: 로고 · 드로어의 지금 있는 곳 · 아이콘 버튼) — 이 레포에서 그렇게 쓰는 곳이 없으면 이유를 찍고 건너뛴다(아래 ACCENT_TEXT)
   ["강조색 글자", "--accent", "--background", 4.5, "accent-text"],
-  ["강조색 글자 · 띄운 칸", "--accent", "--overlay", 4.5, "accent-text"],
-  ["링크 · 띄운 칸", "--link", "--overlay", 4.5],
+  ["강조색 글자 · 오버레이", "--accent", "--overlay", 4.5, "accent-text"],
+  ["링크 · 오버레이", "--link", "--overlay", 4.5],
   ["포커스 링", "--focus", "--background", 3],
   ["위험색 글자", "--danger", "--background", 4.5],
   ["본문 글자 · 카드", "--foreground", "--surface", 4.5],
@@ -158,9 +158,9 @@ const PAIRS = [
   ["링크 · 카드", "--link", "--surface", 4.5],
   ["회색 칸 글자", "--foreground", "--default", 4.5],
   ["회색 칩 글자", "--default-foreground", "--default", 4.5],
-  ["옅은 칸 글자", "--foreground", "--panel", 4.5],
-  ["옅은 칸 보조 글자", "--muted", "--panel", 4.5],
-  ["옅은 칸 링크", "--link", "--panel", 4.5],
+  ["패널 글자", "--foreground", "--panel", 4.5],
+  ["패널 보조 글자", "--muted", "--panel", 4.5],
+  ["패널 링크", "--link", "--panel", 4.5],
   ["옅은 밴드 글자", "--foreground", "--band", 4.5],
   ["옅은 밴드 보조 글자", "--muted", "--band", 4.5],
   // 지금 위치(81 사이드바 · 80 드로어 지금 항목 — D10 ① 결정 122): 바탕 nav-active 위 accent-soft-foreground 글(아이콘도 같은 색)
@@ -178,11 +178,11 @@ const PAIRS = [
     4.5,
   ],
   // 보일러플레이트 「자리표시 글자」 → 89 Photo · 110 AspectRatio 자리 표시자(.kui-aspect — 회색 영역 위 보조 글)
-  ["자리표시 그림 글자(89 · 110)", "--muted", "--surface-secondary", 4.5],
+  ["자리 표시자 그림 글자(89 · 110)", "--muted", "--surface-secondary", 4.5],
   // 명세 01-테마 대비 쌍(generate.ts measure) 가운데 위에 없는 것
   ["본문 · 페이지 바탕", "--foreground", "--page", 4.5],
-  ["보조 글 · 선택한 줄", "--muted", "--sel", 4.5],
-  ["링크 · 선택한 줄", "--link", "--sel", 4.5],
+  ["보조 글 · 선택한 행", "--muted", "--sel", 4.5],
+  ["링크 · 선택한 행", "--link", "--sel", 4.5],
   ["진행 글", "--info-foreground", "--info-soft", 4.5],
   ["삭제 버튼 글", "--danger-fill-foreground", "--danger-fill", 4.5],
   [
@@ -199,11 +199,11 @@ const PAIRS = [
   // X-foreground는 X 위
   ["성공 칸 글자", "--success-foreground", "--success", 4.5],
   ["주의 칸 글자", "--warning-foreground", "--warning", 4.5],
-  ["옅은 회색 칸 글자", "--default-soft-foreground", "--default-soft", 4.5],
+  ["회색 소프트 배경 글자", "--default-soft-foreground", "--default-soft", 4.5],
   ["입력 칸 글자", "--field-foreground", "--field-background", 4.5],
   // 89 시드 색 자리 표시자(D9 결정 115) — 자리 표시자 글은 제 바탕 위(placeholder-n-foreground는 placeholder-n 위)
   ...[1, 2, 3, 4, 5, 6].map((n) => [
-    `시드 색 자리표시 ${n} 글(89)`,
+    `시드 색 자리 표시자 ${n} 글(89)`,
     `--placeholder-${n}-foreground`,
     `--placeholder-${n}`,
     4.5,
@@ -384,7 +384,7 @@ try {
   })
   for (const [scopeName, id, extra] of SCOPES)
     for (const mode of MODES)
-      await unit(`${scopeName} · ${mode} · 89 자리표시`, async () => {
+      await unit(`${scopeName} · ${mode} · 89 자리 표시자`, async () => {
         const r = await photo.evaluate(
           ({ cells, id, mode, extraCss }) => {
             const html = document.documentElement
@@ -461,7 +461,7 @@ try {
               if (!fb || !icon || !svg || Boolean(text) !== hasText)
                 return {
                   cid,
-                  missing: `자리표시 조각(그림 ${Boolean(svg)} · 글 ${Boolean(text)} — 글은 ${hasText}여야)`,
+                  missing: `자리 표시자 조각(그림 ${Boolean(svg)} · 글 ${Boolean(text)} — 글은 ${hasText}여야)`,
                 }
               const back = getComputedStyle(box).backgroundColor
               const backRgb = paint([pageBack], [back])
@@ -470,27 +470,35 @@ try {
                 const v = role(box, name)
                 if (got !== v) out.roles.push(`${what} ${got} ≠ ${name} ${v}`)
               }
-              want("자리 바탕", back, "--surface-secondary")
-              want("자리 색", getComputedStyle(fb).color, "--muted")
-              want("자리 그림 선", getComputedStyle(svg).stroke, "--muted")
+              want("자리 표시자 바탕", back, "--surface-secondary")
+              want("자리 표시자 색", getComputedStyle(fb).color, "--muted")
+              want(
+                "자리 표시자 그림 선",
+                getComputedStyle(svg).stroke,
+                "--muted"
+              )
               const iconRgb = paint(
                 [pageBack],
                 [back],
                 [getComputedStyle(svg).stroke, opacityOf(svg)]
               )
               out.ratios.push([
-                "자리 그림(흐림 겹침)",
+                "자리 표시자 그림(흐림 겹침)",
                 ratio(iconRgb, backRgb),
                 3,
               ])
               if (text) {
-                want("자리 글", getComputedStyle(text).color, "--muted")
+                want("자리 표시자 글", getComputedStyle(text).color, "--muted")
                 const textRgb = paint(
                   [pageBack],
                   [back],
                   [getComputedStyle(text).color, opacityOf(text)]
                 )
-                out.ratios.push(["자리 글", ratio(textRgb, backRgb), 4.5])
+                out.ratios.push([
+                  "자리 표시자 글",
+                  ratio(textRgb, backRgb),
+                  4.5,
+                ])
               }
               out.same = backRgb.join() === pageRgb.join()
               out.back = `rgb(${backRgb.join(",")})`
@@ -504,12 +512,12 @@ try {
             extraCss: extra ? readFileSync(extra, "utf8") : null,
           }
         )
-        const where = `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · 89 자리표시`
+        const where = `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · 89 자리 표시자`
         for (const c of r) {
           photoCells++
           if (c.missing) {
             failures.push(
-              `${where} ${c.cid}: 잴 칸이 없다 — ${c.missing}(${PHOTO_PATH} 데모)`
+              `${where} ${c.cid}: 측정할 칸이 없다 — ${c.missing}(${PHOTO_PATH} 데모)`
             )
             continue
           }
@@ -522,7 +530,7 @@ try {
               )
           if (c.same)
             failures.push(
-              `${where} ${c.cid}: 자리 바탕 ${c.back}이 페이지 바탕과 같다 — 자리표시가 페이지에 묻힌다`
+              `${where} ${c.cid}: 자리 표시자 바탕 ${c.back}이 페이지 바탕과 같다 — 자리 표시자가 페이지에 묻힌다`
             )
         }
       })
@@ -545,5 +553,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `토큰 검사 통과 — 대비 ${MEASURED.length}쌍(대상 없음 ${SKIPPED.length}) × 범위 ${SCOPES.length}(${SCOPES.map(([n]) => n.split("(")[0]).join(" · ")}) × 모드 ${MODES.length}(라이트 · 다크) · 다크 블록 ${darkBlocks}벌이 라이트 색을 모두 다시 정함 · 크기 토큰에 색 없음 · @theme 이름공간 ${CSS_FILES.length}파일 · 89 자리표시 ${PHOTO_CELLS.length}칸 × 범위 × 모드 = ${photoCells}번(역할 변수 · 글 4.5 · 그림 3 · 페이지와 갈림)`
+  `토큰 검사 통과 — 대비 ${MEASURED.length}쌍(대상 없음 ${SKIPPED.length}) × 범위 ${SCOPES.length}(${SCOPES.map(([n]) => n.split("(")[0]).join(" · ")}) × 모드 ${MODES.length}(라이트 · 다크) · 다크 블록 ${darkBlocks}개가 라이트 색을 모두 다시 정함 · 크기 토큰에 색 없음 · @theme 이름공간 ${CSS_FILES.length}파일 · 89 자리 표시자 ${PHOTO_CELLS.length}칸 × 범위 × 모드 = ${photoCells}번(역할 변수 · 글 4.5 · 그림 3 · 페이지와 갈림)`
 )

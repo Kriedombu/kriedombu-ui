@@ -201,7 +201,7 @@ async function act(t, step) {
     await hydrated(el)
     return el
   }
-  // 누름 · 올림 · 포커스 — 화면 밖이면 먼저 굴리고 그 스크롤이 끝난 뒤에. Playwright는 누르기 직전에 굴리는데 그 스크롤 사건은 누른 뒤의 그림 템플릿에 온다 —
+  // 누름 · 올림 · 포커스 — 화면 밖이면 먼저 굴리고 그 스크롤이 끝난 뒤에. Playwright는 누르기 직전에 굴리는데 그 스크롤 사건은 누른 뒤의 프레임에 온다 —
   //   패널 · 툴팁은 트리거 둘레가 스크롤되면 닫히므로(react-aria useCloseOnScroll) 열린 지 0.16초 만에 사라진다. 빠른 기계는 닫히기 전에 읽어
   //   통과였다(combo-box/가2 2026-12-12 · 주입 SLOWMO=500 옛 패턴 늘 실패)
   const inView = async (s) => {
@@ -410,7 +410,7 @@ export function checkShape(table, parts, cover = parts) {
     else if (ids.has(r.id)) errors.push(`id 겹침 — ${r.id}`)
     ids.add(r.id)
     if (!GROUPS.includes(r.갈래))
-      errors.push(`${where} — 모르는 갈래 ${r.갈래}`)
+      errors.push(`${where} — 모르는 그룹 ${r.갈래}`)
     if (!r.컴포넌트?.쪽 || !r.컴포넌트?.번호 || !r.컴포넌트?.이름)
       errors.push(`${where} — 컴포넌트(번호 · 이름 · 쪽) 빠짐`)
     for (const k of ["요청", "기대", "근거"])
@@ -437,7 +437,7 @@ export function checkShape(table, parts, cover = parts) {
       const quick = steps.some((s) => "두번" in s || "연타" in s)
       if (!held && (quick || presses.some((p, i) => presses.indexOf(p) !== i)))
         errors.push(
-          `${where} — 같은 곳을 여러 번 누르는 동시 요청 줄: 시계를 심거나(시각 + 하기 「시계」) 창값 · 막대쥠으로 잡거나, 시간과 무관하면 「시계무관: 이유」`
+          `${where} — 같은 곳을 여러 번 누르는 동시 요청 행: 시계를 심거나(시각 + 하기 「시계」) 창값 · 막대쥠으로 잡거나, 시간과 무관하면 「시계무관: 이유」`
         )
     }
   }
@@ -445,9 +445,9 @@ export function checkShape(table, parts, cover = parts) {
   for (const slug of cover)
     for (const g of GROUPS)
       if (!table.줄.some((r) => r.컴포넌트?.쪽 === slug && r.갈래 === g))
-        errors.push(`${slug} × ${g} — 줄 없음(해당 없으면 「해당없음」 줄)`)
+        errors.push(`${slug} × ${g} — 행 없음(해당 없으면 「해당없음」 행)`)
   for (const r of table.줄)
     if (r.컴포넌트?.쪽 && !parts.includes(r.컴포넌트.쪽))
-      errors.push(`${r.id} — 컴포넌트 쪽 ${r.컴포넌트.쪽}이 등록표에 없음`)
+      errors.push(`${r.id} — 컴포넌트 페이지 ${r.컴포넌트.쪽}이 등록표에 없음`)
   return errors
 }

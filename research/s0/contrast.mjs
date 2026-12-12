@@ -18,9 +18,9 @@ const measure = () => {
     const c = getComputedStyle(e), big = parseFloat(c.fontSize) >= 24 || (parseFloat(c.fontSize) >= 18.66 && +c.fontWeight >= 700), bg = bgOf(e), fg = over(rgb(c.color), bg)
     const cls = e.closest(".button") ? "버튼 " + [...e.closest(".button").classList].find((x) => /--(primary|secondary|outline|ghost|danger)/.test(x))?.split("--")[1] : e.closest(".chip") ? "칩 " + [...e.closest(".chip").classList].find((x) => /--(success|warning|danger|accent|default)/.test(x))?.split("--")[1] : e.closest(".err") ? "오류 글" : e.closest(".x,.description,.label,th") ? "보조 글" : "본문 · 제목"
     put(cls, big ? 3 : 4.5, fg, bg) }
-  for (const e of document.querySelectorAll(".input")) { const c = getComputedStyle(e); put("입력 글", 4.5, over(rgb(c.color), bgOf(e)), bgOf(e)); const pb = bgOf(e.parentElement); put(e.dataset.invalid ? "입력 경계(오류 · 테두리 또는 테)" : "입력 경계", 3, over(rgb(e.dataset.invalid ? c.outlineColor === "rgba(0, 0, 0, 0)" ? c.borderTopColor : c.borderTopColor : c.borderTopColor), pb), pb); const pl = getComputedStyle(e, "::placeholder"); if (e.placeholder) put("자리표시 글", 4.5, over(rgb(pl.color), bgOf(e)), bgOf(e)) }
+  for (const e of document.querySelectorAll(".input")) { const c = getComputedStyle(e); put("입력 글", 4.5, over(rgb(c.color), bgOf(e)), bgOf(e)); const pb = bgOf(e.parentElement); put(e.dataset.invalid ? "입력 경계(오류 · 테두리 또는 테)" : "입력 경계", 3, over(rgb(e.dataset.invalid ? c.outlineColor === "rgba(0, 0, 0, 0)" ? c.borderTopColor : c.borderTopColor : c.borderTopColor), pb), pb); const pl = getComputedStyle(e, "::placeholder"); if (e.placeholder) put("자리 표시자 글", 4.5, over(rgb(pl.color), bgOf(e)), bgOf(e)) }
   const pg = bgOf(document.body), v = (n) => rgb(getComputedStyle(Object.assign(document.body.appendChild(document.createElement("i")), { style: `color:var(${n})` })).color)
-  put("포커스 링(쪽)", 3, over(v("--focus"), pg), pg); put("강조 · 링크 글(쪽)", 4.5, over(v("--link"), pg), pg); put("버튼 올림", 4.5, v("--action-foreground"), over(v("--action-hover"), pg))
+  put("포커스 링(페이지)", 3, over(v("--focus"), pg), pg); put("강조 · 링크 글(페이지)", 4.5, over(v("--link"), pg), pg); put("버튼 올림", 4.5, v("--action-foreground"), over(v("--action-hover"), pg))
   return [...res.values()]
 }
 for (const tm of ["web-light", "web-dark", "admin-light", "admin-dark"]) { const all = new Map()

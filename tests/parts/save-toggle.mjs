@@ -33,7 +33,7 @@ export default {
         t.eq(await t.$("@log").textContent(), "true,false", "끔")
         t.eq(await t.rect(btn("off")), a, "끈 상자")
       },
-    "색 — 바탕 surface · 선 lite → sel-border · 올림 press · 하트 link · 하트가 판과 3:1":
+    "색 — 바탕 surface · 선 lite → sel-border · 올림 press · 하트 link · 하트가 패널과 3:1":
       async (t) => {
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {
@@ -202,13 +202,13 @@ export default {
       t.eq(await t.css(btn("disabled"), "opacity"), "0.5", "비활성")
       t.eq(await t.$("@locked").textContent(), "0", "onChange")
     },
-    "카드 안 360 · 320 — 넘침 0 · 눌리는 자리 24 이상": async (t) => {
+    "카드 안 360 · 320 — 넘침 0 · 터치 영역 24 이상": async (t) => {
       for (const w of [360, 320]) {
         await t.page.setViewportSize({ width: w, height: 800 })
         await t.open()
         t.eq(await t.overflow(), 0, `${w}`)
         const r = await t.rect(btn("card"))
-        t.ok(r.h >= 24 && r.w >= 24, "자리")
+        t.ok(r.h >= 24 && r.w >= 24, "터치 영역")
       }
     },
     "밀도마다 높이": async (t) => {

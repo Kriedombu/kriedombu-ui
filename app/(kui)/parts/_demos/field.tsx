@@ -358,7 +358,7 @@ export default function FieldDemo() {
       </Section>
       <Section
         id="width"
-        title="칸 너비 — 부모의 1/1 · 1/2 · 1/4 · 부모 400 아래 1/1(W2 판정 5-1)"
+        title="필드 너비 — 부모의 1/1 · 1/2 · 1/4 · 부모 400 아래 1/1(W2 판정 5-1)"
       >
         <div data-testid="width-box">
           <Field data-testid="w-full" label="꽉 참(기본 1/1)" />
@@ -413,7 +413,7 @@ export default function FieldDemo() {
       </Section>
       <Section
         id="width-grid"
-        title="폼 섹션(FormSection) — 이어진 1/2 · 1/4는 한 줄에 나란히 · 섹션 400 아래는 모두 1/1"
+        title="폼 섹션(FormSection) — 이어진 1/2 · 1/4는 한 행에 나란히 · 섹션 400 아래는 모두 1/1"
       >
         <FormSection data-testid="width-grid">
           <Field data-testid="g-h1" label="1/2 가" width="half" />

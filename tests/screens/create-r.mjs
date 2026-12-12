@@ -26,7 +26,7 @@ export default {
   path: "/screens/admin/products/new",
   tests: {
     ...stateTests(),
-    "W2 판정 5-1 칸 너비 — 상품 이름 1/2 · 상품 코드 1/4 · 분류 1/4(한 줄) · 설명 1/1 · 판매가 1/4(사이드-영역이 400 아래면 1/1) · 20 0-1":
+    "W2 판정 5-1 필드 너비 — 상품 이름 1/2 · 상품 코드 1/4 · 분류 1/4(한 줄) · 설명 1/1 · 판매가 1/4(사이드-영역이 400 아래면 1/1) · 20 0-1":
       async (t) => {
         await begin(t)
         for (const [w, layout] of [
@@ -53,7 +53,7 @@ export default {
               Math.abs(got[label].top - got["상품 이름"].top) < 0.5,
               one,
               // 틀리면 측정값을 함께 — 스팀덱 chromium에서 한 번 틀렸고(2026-12-03) 맥 · 리눅스 Docker(arm64 · amd64 · 부하)에서는 재현 못 함
-              `${at} ${label} ${one ? "이름과 한 줄" : "아래 줄(묶음 400 아래)"} (위 ${got[label].top} · 이름 위 ${got["상품 이름"].top} · 묶음 ${got["상품 이름"].slot} · 너비 ${got[label].w} · 쪽 너비 ${await t.page.evaluate(() => document.documentElement.clientWidth)})`
+              `${at} ${label} ${one ? "이름과 한 줄" : "아래 줄(그룹 400 아래)"} (위 ${got[label].top} · 이름 위 ${got["상품 이름"].top} · 그룹 ${got["상품 이름"].slot} · 너비 ${got[label].w} · 페이지 너비 ${await t.page.evaluate(() => document.documentElement.clientWidth)})`
             )
           checkWidth(
             t,
@@ -63,7 +63,7 @@ export default {
           )
         }
       },
-    "UC-등록r-01 두 열(기본) — 머리 오른쪽 [취소][저장] · 본문 + 사이드 영역(부모 800) · 칸은 묶음 400부터 한 줄(이름 1/2 · 코드 1/4 · 분류 1/4)":
+    "UC-등록r-01 두 열(기본) — 머리 오른쪽 [취소][저장] · 본문 + 사이드 영역(부모 800) · 필드는 그룹 400부터 한 줄(이름 1/2 · 코드 1/4 · 분류 1/4)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -94,7 +94,7 @@ export default {
         t.ok(
           (await box(t, 'input[name="code"]')).y >
             (await box(t, 'input[name="name"]')).y,
-          "399 한 칸씩"
+          "399 한 필드씩"
         )
       },
     "UC-등록r-02 · 05 70-5 한 열 560 — 버튼이 맨 아래 왼쪽, 보조 왼쪽 · 주 오른쪽":
@@ -116,7 +116,7 @@ export default {
           "차례"
         )
       },
-    "UC-등록r-03 오류(칸 둘) — 요약(116)에 포커스 · 항목을 누르면 그 칸":
+    "UC-등록r-03 오류(필드 둘) — 요약(116)에 포커스 · 항목을 누르면 그 필드":
       async (t) => {
         await begin(t)
         await t.open()
@@ -134,7 +134,7 @@ export default {
           () => document.activeElement?.getAttribute("name") === "code"
         )
       },
-    "UC-등록r-04 거절(이미 쓰는 코드) — 요약 자리 아래 65 알림 · 값 그대로 · 두 번 읽지 않음":
+    "UC-등록r-04 거절(이미 쓰는 코드) — 요약 위치 아래 65 알림 · 값 그대로 · 두 번 읽지 않음":
       async (t) => {
         await begin(t)
         await t.open()
@@ -202,7 +202,7 @@ export default {
         t.ok(mark.includes("*"), `별표 ${mark}`)
         t.ok(await t.$(SAVE).isEnabled(), "저장 켜짐")
       },
-    "UC-등록r-09 많음(오류 12) · 긴 문자열 320 — 요약 줄바꿈 · 넘침 0 · 머리 버튼 꽉 참":
+    "UC-등록r-09 많음(오류 12) · 긴 문자열 320 — 요약 줄바꿈 · 넘침 0 · 헤더 버튼 꽉 참":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize({ width: 320, height: 800 })

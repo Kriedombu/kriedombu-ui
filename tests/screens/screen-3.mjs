@@ -23,7 +23,7 @@ export default {
   path: "/screens/products/p0001",
   tests: {
     ...stateTests(),
-    "W2 판정 2 — 신상품 표시가 상세에도(재고 적음과 같은 자리 · 꼴 — 값 바로 아래 배지 줄)":
+    "W2 판정 2 — 신상품 표시가 상세에도(재고 적음과 같은 위치 · 형태 — 값 바로 아래 배지 행)":
       async (t) => {
         await begin(t)
         for (const [id, want] of [
@@ -37,7 +37,7 @@ export default {
           })
           const row = t.page.locator('[data-testid="detail-badges"]')
           if (!want.length) {
-            t.eq(await row.count(), 0, `${id} 배지 줄 없음`)
+            t.eq(await row.count(), 0, `${id} 배지 행 없음`)
             continue
           }
           t.eq(
@@ -56,7 +56,7 @@ export default {
           )
         }
       },
-    "UC-화면3-01 부모 759 · 760 — 760부터 반반 · 오른쪽 최대 448, 759는 한 칸":
+    "UC-화면3-01 부모 759 · 760 — 760부터 반반 · 오른쪽 최대 448, 759는 한 열":
       async (t) => {
         await begin(t)
         await t.open()
@@ -70,7 +70,7 @@ export default {
         )
         await atParent(t, SPLIT, 759)
         const [c, d] = await cells(t)
-        t.ok(d.top >= c.bottom, "한 칸")
+        t.ok(d.top >= c.bottom, "한 열")
         t.near(d.top - c.bottom, 24, 1, "사이 24")
       },
     "UC-화면3-02 아래로 내림 — 사진이 헤더 + --sec 아래에 붙어 따라오고 밑에 숨지 않음(템플릿 mainSticky — 결정 162 G17-2)":
@@ -128,19 +128,19 @@ export default {
         const gb = await box(t, g)
         t.near(d.right, gb.x + gb.width, 1, "꽉 참")
       },
-    "UC-화면3-04 아래 내용 — 버튼 밑 펼치는 카드, 첫 칸만 열림 · 탭 없음":
+    "UC-화면3-04 아래 내용 — 버튼 밑 펼치는 카드, 첫 항목만 열림 · 탭 없음":
       async (t) => {
         await begin(t)
         await t.open()
         const open = await t.page
           .locator(`${SPLIT} details`)
           .evaluateAll((d) => d.map((x) => x.open))
-        t.eq(open, [true, false, false], "첫 칸만")
+        t.eq(open, [true, false, false], "첫 항목만")
         t.eq(await t.page.locator('[role="tablist"]').count(), 0, "탭 없음")
         const btn = await box(t, '[data-testid="cart"]')
         t.ok((await box(t, `${SPLIT} details`)).y > btn.y, "버튼 밑")
       },
-    "W2 판정 2-2 펼침 묶음 — 줄만(테두리 · 바탕 없음 · 묶음 사이 선 · 머리 600) · 상품 정보는 상세r 꼴(44 lined)":
+    "W2 판정 2-2 펼침 그룹 — 줄만(테두리 · 바탕 없음 · 그룹 사이 선 · 헤더 600) · 상품 정보는 상세r 형태(44 lined)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -182,7 +182,7 @@ export default {
             .locator(".kui-faq-title")
             .evaluateAll((a) => a.map((e) => getComputedStyle(e).fontWeight)),
           ["600", "600", "600"],
-          "머리 600"
+          "헤더 600"
         )
         t.eq(
           await t
@@ -198,7 +198,7 @@ export default {
               ]
             }),
           ["0px", "rgba(0, 0, 0, 0)", "0px", sep],
-          "lined — 테두리 · 이름 칸 바탕 없음 · 줄 사이 separator"
+          "lined — 테두리 · 이름 셀 바탕 없음 · 행 사이 separator"
         )
       },
     "W2 판정 2-2 펼침 모션 — 높이 · 투명도 · 꺾쇠 150ms(75ms 지점이 처음과 끝 사이) · 접을 때도":
@@ -277,7 +277,7 @@ export default {
         )
         t.ok((await a.boundingBox()).height >= 24, "혼자 선 24")
       },
-    "UC-화면3-07 · 11 담기 — 처리 중 너비 그대로 · 두 번 빠르게 눌러도 한 번 · 토스트 · 자리 변화 0":
+    "UC-화면3-07 · 11 담기 — 처리 중 너비 그대로 · 두 번 빠르게 눌러도 한 번 · 토스트 · 위치 변화 0":
       async (t) => {
         await begin(t)
         await t.open()
@@ -310,7 +310,7 @@ export default {
           1,
           "두 번 눌러도 토스트 하나"
         )
-        t.near((await box(t, `${SPLIT} details`)).y, y0, 0.5, "자리 그대로")
+        t.near((await box(t, `${SPLIT} details`)).y, y0, 0.5, "위치 그대로")
       },
     "UC-화면3-08 거절 · 손님 · 품절 — 버튼 밑 알림 · 누르면 로그인 안내 · 84 자리 글과 버튼 막힘":
       async (t) => {
@@ -388,20 +388,19 @@ export default {
           "자르지 않음"
         )
       },
-    "UC-화면3-12 · 05 60·70-25 펼친 카드 둘 → 새로고침 — 첫 칸만 열림": async (
-      t
-    ) => {
-      await begin(t)
-      await t.open()
-      await hydrated(t, `${SPLIT} summary`)
-      await t.page.locator(`${SPLIT} summary`).nth(1).click()
-      await t.page.locator(`${SPLIT} summary`).nth(2).click()
-      await t.page.reload()
-      const open = await t.page
-        .locator(`${SPLIT} details`)
-        .evaluateAll((d) => d.map((x) => x.open))
-      t.eq(open, [true, false, false], "첫 칸만")
-    },
+    "UC-화면3-12 · 05 60·70-25 펼친 카드 둘 → 새로고침 — 첫 항목만 열림":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, `${SPLIT} summary`)
+        await t.page.locator(`${SPLIT} summary`).nth(1).click()
+        await t.page.locator(`${SPLIT} summary`).nth(2).click()
+        await t.page.reload()
+        const open = await t.page
+          .locator(`${SPLIT} details`)
+          .evaluateAll((d) => d.map((x) => x.open))
+        t.eq(open, [true, false, false], "첫 항목만")
+      },
     "UC-화면3-13 Tab — 사진 넘김 → 수량 → 버튼 둘 → 펼치는 카드": async (t) => {
       await begin(t)
       await t.open()

@@ -19,7 +19,7 @@ export default {
   path: "/screens/admin",
   tests: {
     ...stateTests(),
-    "UC-화면7-01 타일 — 부모 559 · 560 · 899 · 900에서 1 · 2 · 2 · 4열(한 판을 선으로 나눔)":
+    "UC-화면7-01 타일 — 부모 559 · 560 · 899 · 900에서 1 · 2 · 2 · 4열(한 패널을 선으로 나눔)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -34,7 +34,7 @@ export default {
           t.eq(await columnsOf(t, cells), n, `부모 ${w}`)
         }
       },
-    "UC-화면7-02 매출 칸 부모 639 · 640 → 1 · 2칸, 차트 + 할 일 부모 799 · 800 → 한 열 · 1fr + 320":
+    "UC-화면7-02 매출 영역 부모 639 · 640 → 1 · 2열, 차트 + 할 일 부모 799 · 800 → 한 열 · 1fr + 320":
       async (t) => {
         await begin(t)
         await t.open()
@@ -74,7 +74,7 @@ export default {
       ]
       t.ok(s.y < tiles.y, "타일 위")
     },
-    "UC-화면7-04 로딩 — 뼈대(읽는 글 하나)": async (t) => {
+    "UC-화면7-04 로딩 — 스켈레톤(읽는 글 하나)": async (t) => {
       await begin(t)
       await t.open({ state: "loading" })
       t.ok(
@@ -88,7 +88,7 @@ export default {
         "읽는 글"
       )
     },
-    "UC-화면7-05 성공 — 할 일 머리 → 타일 → 매출 → 차트 + 할 일 · 막대는 강조색":
+    "UC-화면7-05 성공 — 할 일 헤더 → 타일 → 매출 → 차트 + 할 일 · 막대는 강조색":
       async (t) => {
         await begin(t)
         await t.open()
@@ -109,7 +109,7 @@ export default {
           "남은 수(승인 대기 5 + 출고 준비 5 + 문의 3)"
         )
       },
-    "UC-화면7-06 차트만 실패(거절 상태) — 그 판 안에 오류 · 다른 판은 보임":
+    "UC-화면7-06 차트만 실패(거절 상태) — 그 패널 안에 오류 · 다른 패널은 보임":
       async (t) => {
         await begin(t)
         await t.open({ state: "reject" })
@@ -118,10 +118,10 @@ export default {
             .locator('[data-testid="chart"] [data-slot="error-state"]')
             .count(),
           1,
-          "차트 판 안 오류"
+          "차트 패널 안 오류"
         )
-        t.ok(await t.$('[data-testid="sales"]').isVisible(), "매출 판")
-        t.ok(await t.$('[data-testid="todo"]').isVisible(), "할 일 판")
+        t.ok(await t.$('[data-testid="sales"]').isVisible(), "매출 패널")
+        t.ok(await t.$('[data-testid="todo"]').isVisible(), "할 일 패널")
         t.eq(
           await t.page
             .locator('[role="alert"]')
@@ -146,7 +146,7 @@ export default {
         )
       }
     },
-    "UC-화면7-09 타일 · 할 일 줄을 Tab으로 보이는 차례대로 · Enter로 그 목록":
+    "UC-화면7-09 타일 · 할 일 항목을 Tab으로 보이는 차례대로 · Enter로 그 목록":
       async (t) => {
         await begin(t)
         await t.open()
@@ -212,7 +212,7 @@ export default {
         t.near(side.width, 256, 1, "사이드바 256")
         t.ok(vw >= 800 + 256, `화면 ${vw}에서 두 열`)
       },
-    "템플릿공통-05 · 12 랜드마크 — main#main 하나 · h1 하나 · 판 이름이 서로 다름 · 상단 바 층 40 · 높이 헤더와 같은 식(촘촘)":
+    "템플릿공통-05 · 12 랜드마크 — main#main 하나 · h1 하나 · 패널 이름이 서로 다름 · 상단 바 레이어 40 · 높이 헤더와 같은 식(촘촘)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -237,9 +237,13 @@ export default {
                 .join(" ")
           )
         )
-        t.eq(new Set(names).size, names.length, `판 이름 ${names.join(" · ")}`)
+        t.eq(
+          new Set(names).size,
+          names.length,
+          `패널 이름 ${names.join(" · ")}`
+        )
         const bar = '[data-slot="top-bar"]'
-        t.eq(await t.css(bar, "z-index"), "40", "층")
+        t.eq(await t.css(bar, "z-index"), "40", "레이어")
         t.eq(await t.css(bar, "height"), `${headerH()}px`, "높이")
         await setLook(t.page, { density: "regular" })
         t.eq(await t.css(bar, "height"), "68px", "보통")
@@ -283,7 +287,7 @@ export default {
           "같은 문서(Next 이동)"
         )
       },
-    "W2 판정 7 · 11 · 3-2 — 사이드바 로고 줄 60(상단 바와 같음) · 고리 24 + 14/20 600 · 접으면 고리만 · 접힌 채 하위 판으로 다른 화면 이동":
+    "W2 판정 7 · 11 · 3-2 — 사이드바 로고 행 60(상단 바와 같음) · 고리 24 + 14/20 600 · 접으면 고리만 · 접힌 채 하위 패널로 다른 화면 이동":
       async (t) => {
         await begin(t)
         await t.open()
@@ -302,7 +306,7 @@ export default {
             r(name).left - r(ring).right,
           ]
         })
-        t.eq(m.slice(0, 3), [60, [24, 24], ["14px", "20px", "600"]], "로고 줄")
+        t.eq(m.slice(0, 3), [60, [24, 24], ["14px", "20px", "600"]], "로고 행")
         t.near(m[3], 12, 0.5, "고리↔글 12")
         await t.page
           .locator('[data-slot="side-nav-rail-toggle"] button')

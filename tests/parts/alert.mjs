@@ -169,7 +169,7 @@ export default [
         await t.$("@reload").click()
         t.eq(await t.$("@reloads").textContent(), "1", "한 번")
       },
-      "목록 — 앞 점 없음 · 줄 사이 4 · 0이면 없음 · 100": async (t) => {
+      "목록 — 앞 점 없음 · 항목 사이 4 · 0이면 없음 · 100": async (t) => {
         await t.open()
         t.eq(await t.css("@list", "list-style-type"), "none", "앞 점")
         t.eq(await t.css("@list", "row-gap"), "4px", "사이 4")
@@ -213,35 +213,35 @@ export default [
           "앱의 이름"
         )
       },
-      "제거 뒤 포커스 — 첫 → 다음, 마지막 → 앞, 다 지우면 묶음": async (t) => {
+      "제거 뒤 포커스 — 첫 → 다음, 마지막 → 앞, 다 지우면 그룹": async (t) => {
         await t.open()
         await btn(t, "rej", 0).focus()
         await t.page.keyboard.press("Enter")
         await t.wait(600)
-        t.eq(await focusName(t), "『폴리 봉투(대)』 품목 제거", "다음 줄")
+        t.eq(await focusName(t), "『폴리 봉투(대)』 품목 제거", "다음 항목")
         await btn(t, "rej", 1).focus()
         await t.page.keyboard.press("Space")
         await t.wait(600)
-        t.eq(await focusName(t), "『폴리 봉투(대)』 품목 제거", "앞 줄")
+        t.eq(await focusName(t), "『폴리 봉투(대)』 품목 제거", "앞 항목")
         await t.page.keyboard.press("Enter")
         await t.wait(600)
-        t.eq(await focusName(t), "alert-rejects", "묶음")
-        t.eq(await t.css("@rej", "outline-width"), "2px", "묶음의 고리")
+        t.eq(await focusName(t), "alert-rejects", "그룹")
+        t.eq(await t.css("@rej", "outline-width"), "2px", "그룹의 고리")
       },
-      "가운데 줄 제거 → 그 자리의 다음 줄": async (t) => {
+      "가운데 항목 제거 → 같은 위치의 다음 항목": async (t) => {
         await t.open()
         await btn(t, "rej", 1).focus()
         await t.page.keyboard.press("Enter")
         await t.wait(100)
-        t.eq(await focusName(t), "『감열 라벨지』 품목 제거", "다음 줄")
+        t.eq(await focusName(t), "『감열 라벨지』 품목 제거", "다음 항목")
       },
-      "마지막을 지워 알림째 사라지면 앱의 묶음으로": async (t) => {
+      "마지막을 지워 알림째 사라지면 앱의 그룹으로": async (t) => {
         await t.open()
         for (let i = 0; i < 3; i++) {
           await btn(t, "vanish", 0).click()
           await t.wait(650)
         }
-        t.eq(await focusName(t), "담기 결과", "앱의 묶음")
+        t.eq(await focusName(t), "담기 결과", "앱의 그룹")
         t.eq(await t.page.locator('[data-testid="vanish"]').count(), 0, "없음")
       },
       "모두 제거 — 글의 n · 한 번 · 없으면 버튼 없음": async (t) => {
@@ -263,7 +263,7 @@ export default [
           await t.wait(150)
           t.eq(await t.$(`@${id}-all`).textContent(), "1", `${n} 한 번`)
           t.eq(await names(t, id), [], `${n} 비움`)
-          if (n === 100) t.eq(await focusName(t), "alert-rejects", `${n} 묶음`)
+          if (n === 100) t.eq(await focusName(t), "alert-rejects", `${n} 그룹`)
         }
         t.eq(
           await t.page
@@ -273,7 +273,9 @@ export default [
           "없음"
         )
       },
-      "빠르게 두 번 눌러도 누른 줄만 — 밀려 올라온 줄은 그대로": async (t) => {
+      "빠르게 두 번 눌러도 누른 항목만 — 밀려 올라온 항목은 그대로": async (
+        t
+      ) => {
         // 0.5초 막음은 performance.now로 측정한다(Alert.tsx AGAIN_MS) — 쥔 시계로. 실제 시간이면 부하에서 두 클릭 사이가 0.5초를 넘어
         // 밀려 올라온 항목까지 지웠다(DOUBLE_GAP=600 옛 패턴 「cb0,pb1 ≠ cb0」). 「뒤에는 됨」은 시계를 0.6초 옮긴 뒤
         await t.openHeld()
@@ -296,7 +298,7 @@ export default [
         const y = await top()
         await t.$("@form-ok").click()
         await t.wait(300)
-        t.eq(await top(), y, "성공 뒤 자리")
+        t.eq(await top(), y, "성공 뒤 위치")
         t.eq(
           await t.page
             .locator('[data-demo="form"] [data-slot="alert"]')

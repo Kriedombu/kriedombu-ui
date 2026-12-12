@@ -27,7 +27,7 @@ const inBar = (t) =>
     const a = document.activeElement
     return `${a?.closest('[data-slot="sticky-bar-item"]')?.dataset.testid ?? ""}/${a?.dataset.slot ?? ""}`
   })
-/** 펼침 · 접음 · 너비 바꿈 뒤 고정 바가 멈출 때까지 — 접는 영역의 모션이 끝나고 바 상자가 그림 템플릿 둘 동안 같을 때(시각을 세지 않는다) */
+/** 펼침 · 접음 · 너비 바꿈 뒤 고정 바가 멈출 때까지 — 접는 영역의 모션이 끝나고 바 상자가 두 프레임 동안 같을 때(시각을 세지 않는다) */
 const steady = async (t) => {
   await t.still(FOLD)
   await t.still(BAR)
@@ -97,7 +97,7 @@ export default [
             "위 그림자"
           )
           t.eq(await t.css(BAR, "padding-left"), "16px", "--gut")
-          t.eq(await t.css(BAR, "z-index"), "30", "층")
+          t.eq(await t.css(BAR, "z-index"), "30", "레이어")
         },
       "펼침 · 접음 — Enter · Space · inert · 읽는 글 · 이름 잇기(UC-60-02)":
         async (t) => {
@@ -146,14 +146,14 @@ export default [
             t.near((await t.rect(BAR)).h, h0, 0.6, `${d} 같은 높이`)
           }
         },
-      "키보드 포커스가 막대에 가리면 올림 · 막대 위에 온전히 보임(UC-60-03)":
+      "키보드 포커스가 고정 바에 가리면 올림 · 고정 바 위에 온전히 보임(UC-60-03)":
         async (t) => {
           await t.page.setViewportSize({ width: 1280, height: 700 })
           await t.open()
           await t.$(qty("q0")).focus()
           for (let i = 0; i < 24; i++) {
             await t.page.keyboard.press("Tab")
-            // 브라우저의 포커스 스크롤 · 고정 바 위로 올림(page-vars — 포커스 다음 그림 템플릿)이 끝난 뒤의 위치
+            // 브라우저의 포커스 스크롤 · 고정 바 위로 올림(page-vars — 포커스 다음 프레임)이 끝난 뒤의 위치
             await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const a = document.activeElement
@@ -192,7 +192,7 @@ export default [
         },
         { context: { hasTouch: true, viewport: { width: 400, height: 700 } } }
       ),
-      "줄 제거 — 다음(없으면 앞) 줄의 같은 버튼 · 마지막이면 막대 밖 마지막 칸(UC-60-05)":
+      "항목 제거 — 다음(없으면 앞) 항목의 같은 버튼 · 마지막이면 고정 바 밖 마지막 필드(UC-60-05)":
         async (t) => {
           await t.open()
           // 수량 필드 안의 버튼(늘림)에서 나왔으면 그 필드의 입력으로 돌아온다
@@ -202,21 +202,21 @@ export default [
           await rm("box").focus()
           await t.page.keyboard.press("Enter")
           await t.wait(150)
-          t.eq(await inBar(t), "item-tape/sticky-bar-remove", "다음 줄")
+          t.eq(await inBar(t), "item-tape/sticky-bar-remove", "다음 항목")
           await t.wait(500)
           await t.page.keyboard.press("Tab")
           await rm("bag").focus()
           await t.page.keyboard.press("Enter")
           await t.wait(150)
-          t.eq(await inBar(t), "item-tape/sticky-bar-remove", "앞 줄")
+          t.eq(await inBar(t), "item-tape/sticky-bar-remove", "앞 항목")
           await t.wait(500)
           await t.page.keyboard.press("Enter")
           await t.page.locator(BAR).waitFor({ state: "detached" })
-          await qtyFocused(t, "q3", "수량 칸의 입력")
+          await qtyFocused(t, "q3", "수량 필드의 입력")
           t.eq(await num(t, "hidden"), "1", "onHidden")
           t.eq(await floatH(t), 0, "높이를 지움")
         },
-      "두 번 누름이 다음 줄까지 제거하지 않음": async (t) => {
+      "두 번 클릭이 다음 항목까지 제거하지 않음": async (t) => {
         // 0.5초 막음은 performance.now로 측정한다(StickyBar.tsx AGAIN_MS) — 쥔 시계로(두 클릭 사이가 부하에서 0.5초를 넘어도 막음 안)
         await t.openHeld()
         await t.dbl(
@@ -226,10 +226,10 @@ export default [
         t.eq(
           await t.page.locator(`${BAR} [data-slot="sticky-bar-item"]`).count(),
           2,
-          "한 줄만"
+          "한 항목만"
         )
       },
-      "막대 밖 칸이 없었으면 본문 · returnFocus가 있으면 그것(UC-60-05)":
+      "고정 바 밖 필드가 없었으면 본문 · returnFocus가 있으면 그것(UC-60-05)":
         async (t) => {
           for (const [q, want] of [
             [{}, "main"],
@@ -241,7 +241,7 @@ export default [
             await focusIs(t, want)
           }
         },
-      "전체 비우기 — muted · 올리면 위험 글 · 확인 창 뒤 막대 밖 칸(UC-60-06)":
+      "전체 비우기 — muted · 올리면 위험 글 · 확인 다이얼로그 뒤 고정 바 밖 필드(UC-60-06)":
         async (t) => {
           await t.open({ theme: "web" })
           await t.$(qty("q2")).focus()
@@ -268,7 +268,7 @@ export default [
           await shown(t, "confirm-dialog")
           await t.$('[data-slot="confirm-action"]').click()
           await gone(t, "confirm-dialog")
-          await qtyFocused(t, "q2", "비우면 막대 밖 칸")
+          await qtyFocused(t, "q2", "비우면 고정 바 밖 필드")
         },
       "처리 중 — 한 번 · 누른 것만 처리 중 · 다른 버튼 비활성 · 너비 그대로(UC-60-07)":
         async (t) => {
@@ -298,25 +298,24 @@ export default [
             .catch(() => {})
           t.eq(await t.$("@cart").isDisabled(), false, "풀림")
         },
-      "거절 — 늘 있는 polite 자리에서 · 안쪽 role=alert 0(UC-60-08)": async (
-        t
-      ) => {
-        await t.open()
-        const N = `${BAR} .kui-sticky-notice`
-        t.eq(await t.$(N).getAttribute("aria-live"), "polite", "자리")
-        t.eq((await t.css(N, "display")) !== "none", true, "숨기지 않음")
-        const h = (await t.rect(N)).h
-        t.eq(h, 0, "빈 자리 0")
-        await t.$("@quote").click()
-        await t.page.locator(`${N} [data-slot="alert"]`).waitFor()
-        t.eq(
-          await t.page
-            .locator(`${N} [role="alert"], ${N} [role="status"]`)
-            .count(),
-          0,
-          "두 번 읽지 않음"
-        )
-      },
+      "거절 — 늘 있는 polite 라이브 리전에서 · 안쪽 role=alert 0(UC-60-08)":
+        async (t) => {
+          await t.open()
+          const N = `${BAR} .kui-sticky-notice`
+          t.eq(await t.$(N).getAttribute("aria-live"), "polite", "라이브 리전")
+          t.eq((await t.css(N, "display")) !== "none", true, "숨기지 않음")
+          const h = (await t.rect(N)).h
+          t.eq(h, 0, "빈 라이브 리전 0")
+          await t.$("@quote").click()
+          await t.page.locator(`${N} [data-slot="alert"]`).waitFor()
+          t.eq(
+            await t.page
+              .locator(`${N} [role="alert"], ${N} [role="status"]`)
+              .count(),
+            0,
+            "두 번 읽지 않음"
+          )
+        },
       "−/+ 이름 · 최소면 이유가 이름에 · 눌러도 그대로 · 포커스를 받음(UC-60-09)":
         async (t) => {
           await t.open()
@@ -376,7 +375,7 @@ export default [
               t.eq(
                 await t.$(BAR).evaluate((e) => e.scrollWidth - e.clientWidth),
                 0,
-                `${at} 막대 넘침`
+                `${at} 고정 바 넘침`
               )
               const l = await t.rect(`${BAR} .kui-sticky-list`)
               t.ok(l.h <= 240.5 && l.h <= 245.5, `${at} 목록 ${l.h}`)
@@ -406,7 +405,7 @@ export default [
             "툴팁 전체 글"
           )
         },
-      "−/+ 높이는 --c-h − 4 · 눌리는 자리 24(UC-60-10)": async (t) => {
+      "−/+ 높이는 --c-h − 4 · 터치 영역 24(UC-60-10)": async (t) => {
         for (const [d, h] of [
           ["compact", 28],
           ["regular", 36],
@@ -432,7 +431,7 @@ export default [
           "두 칸"
         )
       },
-      "저장 막대 — 0이면 없음 · 1 · 100 · 나타날 때 한 번 읽음 · 테두리와 radius(UC-60-11 · 05 50-8)":
+      "저장 바 — 0이면 없음 · 1 · 100 · 나타날 때 한 번 읽음 · 테두리와 radius(UC-60-11 · 05 50-8)":
         async (t) => {
           await t.open({ bar: "save", radius: "base", density: "compact" })
           const B = '[data-testid="save"]'
@@ -468,20 +467,20 @@ export default [
             await bottomH(t),
             vh - (await t.rect(B)).y,
             1.1,
-            "아래 막대 몫 = 띄움 + 막대"
+            "하단 바 높이 = 띄움 + 바"
           )
           await t.$("@changed-0").click()
           await t.page.locator(B).waitFor({ state: "detached" })
           t.eq(await st.textContent(), "", "비움")
           t.eq(await bottomH(t), 0, "사라지면 0")
         },
-      "막대 높이를 문서에 · 아래 막대 몫과 html 아래 여백이 같은 높이 · 접으면 따라감(UC-60-12 · G14)":
+      "바 높이를 문서에 · 하단 바 높이와 html 아래 여백이 같은 높이 · 접으면 따라감(UC-60-12 · G14)":
         async (t) => {
           await t.open()
           t.eq(
             await t.page.locator('[data-slot="sticky-bar-space"]').count(),
             0,
-            "자리 div 없음 — 여백은 html 한 곳"
+            "스페이서 div 없음 — 여백은 html 한 곳"
           )
           const same = async (at) => {
             const h = (await t.rect(BAR)).h
@@ -528,11 +527,11 @@ export default [
         )
         t.eq(await floatH(t), 0, "문서에는 안 적음")
         await t.$(F).focus()
-        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+        // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
         for (let i = 0; i < 11; i++) {
           await t.page.keyboard.press("Tab")
-          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
+          // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 프레임에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
           const bottom = await t.page.evaluate(
             () => document.activeElement.getBoundingClientRect().bottom
@@ -606,33 +605,34 @@ export default [
         await t.$(T).click()
         t.eq(await t.$(T).getAttribute("aria-expanded"), "true", "펼침")
       },
-      "확인 창이 열리면 막대 위에 뜸 · 토스트는 막대 위로": async (t) => {
-        await t.open()
-        await openBy(t, "cart", "toast").catch(() => {})
-        const toast = t.page.locator('[data-slot="toast"]').first()
-        await toast.waitFor()
-        await t.open()
-        await t.$(`${BAR} [data-slot="sticky-bar-clear"]`).click()
-        await shown(t, "confirm-dialog")
-        const z = await t.page.evaluate(() => {
-          const b = document
-            .querySelector('[data-testid="bar"]')
-            .getBoundingClientRect()
-          return Boolean(
-            document
-              .elementFromPoint(b.x + 20, b.y + 10)
-              ?.closest(".kui-backdrop")
-          )
-        })
-        t.eq(z, true, "가림막이 위")
-      },
+      "확인 다이얼로그가 열리면 고정 바 위에 뜸 · 토스트는 고정 바 위로":
+        async (t) => {
+          await t.open()
+          await openBy(t, "cart", "toast").catch(() => {})
+          const toast = t.page.locator('[data-slot="toast"]').first()
+          await toast.waitFor()
+          await t.open()
+          await t.$(`${BAR} [data-slot="sticky-bar-clear"]`).click()
+          await shown(t, "confirm-dialog")
+          const z = await t.page.evaluate(() => {
+            const b = document
+              .querySelector('[data-testid="bar"]')
+              .getBoundingClientRect()
+            return Boolean(
+              document
+                .elementFromPoint(b.x + 20, b.y + 10)
+                ?.closest(".kui-backdrop")
+            )
+          })
+          t.eq(z, true, "가림막이 위")
+        },
       "열린 채 axe — 펼침 · 거절 알림": openAxe(async (t) => {
         await t.$("@quote").click()
         await t.page
           .locator(`${BAR} .kui-sticky-notice [data-slot="alert"]`)
           .waitFor()
       }),
-      "열린 채 axe — 저장 막대": openAxe(async (t) => {
+      "열린 채 axe — 저장 바": openAxe(async (t) => {
         await t.$("@changed-3").click()
       }),
       "인쇄에서 감춤": async (t) => {
@@ -647,7 +647,7 @@ export default [
     slug: "sticky-bar",
     path: "/frame-demo/plain-frame",
     tests: {
-      "짧은 쪽 FocusPage 옆 고정 막대 — 헛 스크롤 없음 · 화면 높이가 막대만큼 줆(G14-1)":
+      "짧은 페이지 FocusPage 옆 고정 바 — 헛 스크롤 없음 · 화면 높이가 고정 바만큼 줆(G14-1)":
         async (t) => {
           await t.page.setViewportSize({ width: 360, height: 800 })
           await t.open({ bottom: "bar" })
@@ -662,31 +662,27 @@ export default [
           t.ok(m.room <= 0.5, `헛 스크롤 ${m.room}px`)
           t.ok(
             m.grid <= (await t.rect(BAR)).y + 0.5,
-            "화면 높이 템플릿 아래 끝이 막대 위"
+            "화면 높이 템플릿 아래 끝이 고정 바 위"
           )
         },
-      "앱 막대 + 저장 막대 — 쌓아 올림 · 몫은 합 · 헛 스크롤 없음(G14-2)":
-        async (t) => {
-          await t.page.setViewportSize({ width: 360, height: 800 })
-          await t.open({ bottom: "two" })
-          const app = await t.rect("@app-bar")
-          const save = await t.rect(BAR)
-          const vh = await t.page.evaluate(() => window.innerHeight)
-          t.near(app.bottom, vh, 0.6, "앱 막대는 맨 아래")
-          t.ok(save.bottom <= app.y + 0.5, "저장 막대는 앱 막대 위")
-          t.ok(save.bottom < app.y - 0.5, "띄움을 두고")
-          t.near(await bottomH(t), vh - save.y, 1.1, "--kui-bottom-h = 합")
-          t.near(
-            await floatH(t),
-            vh - save.y,
-            1.1,
-            "--kui-float-h = 맨 위 윗변"
-          )
-          const room = await t.page.evaluate(
-            () => document.documentElement.scrollHeight - window.innerHeight
-          )
-          t.ok(room <= 0.5, `헛 스크롤 ${room}px`)
-        },
+      "앱 바 + 저장 바 — 쌓아 올림 · 높이는 합 · 헛 스크롤 없음(G14-2)": async (
+        t
+      ) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open({ bottom: "two" })
+        const app = await t.rect("@app-bar")
+        const save = await t.rect(BAR)
+        const vh = await t.page.evaluate(() => window.innerHeight)
+        t.near(app.bottom, vh, 0.6, "앱 바는 맨 아래")
+        t.ok(save.bottom <= app.y + 0.5, "저장 바는 앱 바 위")
+        t.ok(save.bottom < app.y - 0.5, "띄움을 두고")
+        t.near(await bottomH(t), vh - save.y, 1.1, "--kui-bottom-h = 합")
+        t.near(await floatH(t), vh - save.y, 1.1, "--kui-float-h = 맨 위 윗변")
+        const room = await t.page.evaluate(
+          () => document.documentElement.scrollHeight - window.innerHeight
+        )
+        t.ok(room <= 0.5, `헛 스크롤 ${room}px`)
+      },
     },
   },
 ]

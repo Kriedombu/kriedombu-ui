@@ -20,7 +20,7 @@ export default {
   path: "/screens/checkout",
   tests: {
     ...stateTests(),
-    "UC-화면4-01 wide 880 가운데 · 부모 800부터 1fr + 320, 799는 요약 판이 맨 아래 · 양쪽 바깥 여백":
+    "UC-화면4-01 wide 880 가운데 · 부모 800부터 1fr + 320, 799는 요약 패널이 맨 아래 · 양쪽 바깥 여백":
       async (t) => {
         await begin(t)
         await t.open()
@@ -60,7 +60,7 @@ export default {
         "요약이 아래"
       )
     },
-    "UC-화면4-03 요약 판 primary 버튼 — 판에 꽉 참": async (t) => {
+    "UC-화면4-03 요약 패널 primary 버튼 — 패널에 꽉 참": async (t) => {
       await begin(t)
       await t.open()
       const p = await t.page.locator(SUM).evaluate((e) => {
@@ -112,7 +112,7 @@ export default {
           "폼 위"
         )
       },
-    "UC-화면4-08 오류(칸 셋) — 첫 오류 칸에 포커스 · 116 요약 없음": async (
+    "UC-화면4-08 오류(필드 셋) — 첫 오류 필드에 포커스 · 116 요약 없음": async (
       t
     ) => {
       await begin(t)
@@ -133,7 +133,7 @@ export default {
       )
       t.ok(
         (await t.page.locator('[aria-invalid="true"]').count()) >= 3,
-        "칸 셋"
+        "필드 셋"
       )
     },
     "UC-화면4-13 · 05 60·70-26 적다가 떠남 — 이탈 확인(61)": async (t) => {

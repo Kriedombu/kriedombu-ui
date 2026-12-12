@@ -80,11 +80,11 @@ try {
     "export const SCREENS: ScreenEntry[] = []\n"
   )
   if (empty === registry)
-    throw new Error(`${REGISTRY}의 SCREENS를 비우지 못했다 — 꼴이 바뀌었는가`)
+    throw new Error(`${REGISTRY}의 SCREENS를 비우지 못했다 — 형식이 바뀌었는가`)
   mkdirSync(path.dirname(path.join(dir, REGISTRY)), { recursive: true })
   writeFileSync(path.join(dir, REGISTRY), empty)
   if (removed.length < 4)
-    throw new Error(`지운 곳이 ${removed.length} — 샘플 화면 자리가 바뀌었는가`)
+    throw new Error(`지운 곳이 ${removed.length} — 샘플 화면 위치가 바뀌었는가`)
 
   const steps = [
     ["next typegen", bin("next"), ["typegen"]],
@@ -120,7 +120,7 @@ try {
 
 if (failures.length) {
   console.error(
-    `파생 테스트 실패 — 샘플 화면을 지운 빈 데모 앱이 깨진다(패키지 · 컴포넌트 목록 · 검토 막대가 샘플 화면 · 데모 데이터를 부른다 — 목록은 SAMPLE_SCREENS)\n- ${failures.join("\n- ")}`
+    `파생 테스트 실패 — 샘플 화면을 지운 빈 데모 앱이 깨진다(패키지 · 컴포넌트 목록 · 검토 바가 샘플 화면 · 데모 데이터를 import한다 — 목록은 SAMPLE_SCREENS)\n- ${failures.join("\n- ")}`
   )
   process.exit(1)
 }

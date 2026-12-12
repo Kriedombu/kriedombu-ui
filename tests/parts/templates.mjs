@@ -307,7 +307,7 @@ function heroShape(t, a, where, { media = true } = {}) {
       a.textRight + a.gut - a.main.x,
       a.main.w * 0.6,
       1,
-      `${where} 글 칸 = 쪽 열의 60%`
+      `${where} 글 영역 = 페이지 열의 60%`
     )
     if (!media) {
       t.eq(a.media, null, `${where} 그림 없음`)
@@ -317,7 +317,7 @@ function heroShape(t, a, where, { media = true } = {}) {
       a.media.left - a.main.x,
       a.main.w * 0.6,
       1,
-      `${where} 그림 시작 = 쪽 열 60% 자리`
+      `${where} 그림 시작 = 페이지 열 60% 위치`
     )
     t.near(a.media.right, a.hero.right, 0.5, `${where} 그림 끝 = 밴드 끝(G4-8)`)
     t.near(a.media.top, a.hero.top, 0.5, `${where} 그림 위 = 밴드 위`)
@@ -386,7 +386,7 @@ function bandShape(t, a, where) {
     `${where} 밴드 위아래 = 템플릿 값 --sec(G4-7 · ${a.sec})`
   )
   t.eq(a.inBand, 1, `${where} h1은 밴드 안 하나`)
-  t.eq(a.h1s, 1, `${where} 쪽 안 h1 하나`)
+  t.eq(a.h1s, 1, `${where} 페이지 안 h1 하나`)
   t.ok(a.bodyTop >= a.band.bottom - 0.5, `${where} 본문은 밴드 아래`)
   if (!a.hidden) t.near(a.title.x, a.main.x, 0.5, `${where} 제목 = 본문 시작선`)
   if (a.link) {
@@ -428,7 +428,7 @@ const followAt = (t, sel) =>
         head,
       }
     })
-/** 표시(data-follow)가 v가 될 때까지 — 길이 측정은 ResizeObserver 다음 그림 템플릿에 돈다(observeSize) */
+/** 표시(data-follow)가 v가 될 때까지 — 길이 측정은 ResizeObserver 다음 프레임에 돈다(observeSize) */
 const followIs = (t, sel, v) =>
   t.page.waitForFunction(
     ([s, want]) =>
@@ -451,7 +451,7 @@ const shown = (t, sel) =>
 // 테스트 이름은 글자 그대로 적는다 — 점검 표(check:checklist)가 이름으로 행을 찾는다
 const regionOrder = (order) => async (t) => {
   await t.open()
-  t.eq(await t.page.locator("main").count(), 1, "컴포넌트 쪽 main 하나")
+  t.eq(await t.page.locator("main").count(), 1, "컴포넌트 페이지 main 하나")
   const f = await inFrame(t)
   const marks = await landmarks(f)
   t.eq(
@@ -488,7 +488,7 @@ const skipLink = async (t) => {
           )?.dataset.slot
       ),
     "skip-link",
-    "첫 포커스 자리"
+    "첫 포커스 위치"
   )
   const hidden = await a.boundingBox()
   t.ok(hidden && hidden.width <= 1 && hidden.height <= 1, "포커스 전 감춤")
@@ -507,10 +507,10 @@ const siteFrame = {
   slug: "site-frame",
   tests: {
     "site-frame 본문 건너뛰기 링크(결정 174 D4)": skipLink,
-    "site-frame 영역 순서 header → main → footer — main 하나 · id=main · 컴포넌트 쪽 main도 하나":
+    "site-frame 영역 순서 header → main → footer — main 하나 · id=main · 컴포넌트 페이지 main도 하나":
       regionOrder(["header", "main", "footer"]),
     "site-frame 너비 360 — 템플릿 안 가로 넘침 0": narrowNoOverflow,
-    "site-frame 로고 글 14/20 · 600(W2 판정 7 — 81 로고 줄과 같은 값) · 좁으면 가로 메뉴 대신 드로어 버튼":
+    "site-frame 로고 글 14/20 · 600(W2 판정 7 — 81 로고 행과 같은 값) · 좁으면 가로 메뉴 대신 드로어 버튼":
       async (t) => {
         await t.open()
         const f = await inFrame(t)
@@ -582,7 +582,7 @@ const siteSlots = {
   slug: "site-frame",
   path: "/frame-demo/site-frame",
   tests: {
-    "site-frame 헤더 자리 순서(결정 161 G1-1) — 로고 → 메뉴 → 검색 → 아이콘 링크 → 모드 → 주요 액션 → 계정 · 1280 · 1024 드로어 버튼 없음 · 가로 넘침 0":
+    "site-frame 헤더 슬롯 순서(결정 161 G1-1) — 로고 → 메뉴 → 검색 → 아이콘 링크 → 모드 → 주요 액션 → 계정 · 1280 · 1024 드로어 버튼 없음 · 가로 넘침 0":
       async (t) => {
         for (const width of [1280, 1024]) {
           await t.page.setViewportSize({ width, height: 800 })
@@ -613,7 +613,7 @@ const siteSlots = {
         await t.page.setViewportSize({ width: 1023, height: 800 })
         await t.open()
         let at = await slotsAt(t)
-        t.eq(at.search, null, "1023 검색 칸 숨음")
+        t.eq(at.search, null, "1023 검색 필드 숨음")
         t.ok(at.searchOpen != null, "1023 돋보기 버튼")
         t.eq(
           [at.nav, at.theme, at.account],
@@ -650,7 +650,7 @@ const siteSlots = {
           t.eq(rows[0][1], "견적 요청", `${width} 주요 액션 바 글`)
         }
       },
-    "site-frame 검색 돋보기 → 위 드로어(결정 161 G1-2) — 360 버튼 이름 = 검색 이름 · 위 끝 화면 너비 · 칸에 포커스 · 보내면 드로어가 닫히고 결과 주소 q · Esc는 버튼으로":
+    "site-frame 검색 돋보기 → 위 드로어(결정 161 G1-2) — 360 버튼 이름 = 검색 이름 · 위 끝 화면 너비 · 필드에 포커스 · 보내면 드로어가 닫히고 결과 주소 q · Esc는 버튼으로":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
@@ -665,7 +665,7 @@ const siteSlots = {
         t.eq(
           await form.getAttribute("aria-label"),
           "상품 검색",
-          "검색 구역 이름"
+          "검색 영역 이름"
         )
         await t.page.waitForFunction(
           () =>
@@ -684,7 +684,7 @@ const siteSlots = {
         await gone(t, "drawer")
         await focusIs(t, "site-search-open", "Esc 뒤 포커스")
       },
-    "site-frame 계정 메뉴(결정 161 G1-4) — 1280 헤더자 32 + 이름 · 이름 「사용자 메뉴: 김담당」 · Enter로 열면 첫 항목 · 두 묶음 · Esc는 버튼으로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
+    "site-frame 계정 메뉴(결정 161 G1-4) — 1280 헤더자 32 + 이름 · 이름 「사용자 메뉴: 김담당」 · Enter로 열면 첫 항목 · 두 그룹 · Esc는 버튼으로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 800 })
         await t.open()
@@ -717,7 +717,7 @@ const siteSlots = {
           ["내 계정", "주문 내역", "로그아웃"],
           "항목"
         )
-        t.eq(await menuGroups(t).then((g) => g.length), 2, "두 묶음(구분선)")
+        t.eq(await menuGroups(t).then((g) => g.length), 2, "두 그룹(구분선)")
         t.eq(await activeText(t), "내 계정", "첫 항목 포커스")
         await t.page.keyboard.press("Escape")
         await menuClosed(t)
@@ -778,7 +778,7 @@ const siteSlots = {
         t.ok(after.strip <= 0, `밴드가 화면 위로 사라짐(${after.strip})`)
         t.near(after.head, 0, 0.5, "헤더는 화면 위에 붙음")
       },
-    "site-frame 푸터(결정 161 G1-5) — 여러 열 → 로고 줄 → 글 줄 → 하단 메뉴 · 열 제목 h2 · 1280 열 나란히 · 360 한 열 · 짧은 쪽은 셸이 화면을 채워 푸터가 화면 아래":
+    "site-frame 푸터(결정 161 G1-5) — 여러 열 → 로고 행 → 글 행 → 하단 메뉴 · 열 제목 h2 · 1280 열 나란히 · 360 한 열 · 짧은 페이지는 셸이 화면을 채워 푸터가 화면 아래":
       async (t) => {
         for (const width of [1280, 360]) {
           await t.page.setViewportSize({ width, height: 900 })
@@ -809,13 +809,13 @@ const siteSlots = {
           t.eq(f.heads, ["쇼핑", "고객 지원"], `${width} 열 제목 h2`)
           if (width === 1280) {
             t.near(f.groups[0], f.groups[1], 0.5, "1280 열 나란히")
-            t.eq(f.doc, f.vh, "1280 짧은 쪽 — 스크롤 없음")
+            t.eq(f.doc, f.vh, "1280 짧은 페이지 — 스크롤 없음")
             t.near(f.bottom, f.vh, 0.5, "1280 푸터 아래 끝 = 화면 아래")
           } else t.ok(f.groups[1] > f.groups[0], "360 한 열씩")
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
-    "site-frame 새 자리 없이(shell=bare · 결정 161 G1) — 검색 · 주요 액션 · 계정 · 위 밴드 · 푸터 열 · 로고 줄 없음 · 360 드로어 아래 그룹은 모드 줄만":
+    "site-frame 새 슬롯 없이(shell=bare · 결정 161 G1) — 검색 · 주요 액션 · 계정 · 위 밴드 · 푸터 열 · 로고 행 없음 · 360 드로어 아래 그룹은 모드 행만":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open({ shell: "bare" })
@@ -832,7 +832,7 @@ const siteSlots = {
             ].map((s) => document.querySelectorAll(`[data-slot="${s}"]`).length)
           ),
           [0, 0, 0, 0, 0, 0, 0],
-          "새 자리 없음"
+          "새 슬롯 없음"
         )
         await openNavDrawer(t)
         t.eq(
@@ -848,10 +848,10 @@ const adminFrame = {
   slug: "admin-frame",
   tests: {
     "admin-frame 본문 건너뛰기 링크(결정 174 D4)": skipLink,
-    "admin-frame 영역 순서 nav → header → main — main 하나 · id=main · 컴포넌트 쪽 main도 하나(사이드 내비게이션은 aside가 아닌 nav — 결정 174 D2)":
+    "admin-frame 영역 순서 nav → header → main — main 하나 · id=main · 컴포넌트 페이지 main도 하나(사이드 내비게이션은 aside가 아닌 nav — 결정 174 D2)":
       regionOrder(["nav", "header", "main"]),
     "admin-frame 너비 360 — 템플릿 안 가로 넘침 0": narrowNoOverflow,
-    "admin-frame 상단 바 높이 = 헤더와 같은 식(토큰 c-h · gut · k의 합 — 잰 값끼리 비교) · 인쇄에서 빠지는 자리(data-slot top-bar)":
+    "admin-frame 상단 바 높이 = 헤더와 같은 식(토큰 c-h · gut · k의 합 — 측정한 값끼리 비교) · 인쇄에서 빠지는 영역(data-slot top-bar)":
       async (t) => {
         await t.open()
         const f = await inFrame(t)
@@ -933,7 +933,7 @@ const adminSlots = {
   slug: "admin-frame",
   path: "/frame-demo/admin-frame",
   tests: {
-    "admin-frame 사용자 메뉴(결정 161 G2-1 · 2 · 4) — 1280 사람 줄이 메뉴 버튼 · 이름 「사용자 메뉴: 김담당 관리자」 · Enter로 열면 첫 항목 · 메뉴는 버튼 위 · 두 묶음(구분선) · 로그아웃도 보통 글 · Esc는 버튼으로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
+    "admin-frame 사용자 메뉴(결정 161 G2-1 · 2 · 4) — 1280 사람 줄이 메뉴 버튼 · 이름 「사용자 메뉴: 김담당 관리자」 · Enter로 열면 첫 항목 · 메뉴는 버튼 위 · 두 그룹(구분선) · 로그아웃도 보통 글 · Esc는 버튼으로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 800 })
         await t.open()
@@ -966,7 +966,7 @@ const adminSlots = {
           [null, null],
           "글 색 — 위험 없음(G2-2)"
         )
-        t.eq(await menuGroups(t).then((g) => g.length), 2, "두 묶음(구분선)")
+        t.eq(await menuGroups(t).then((g) => g.length), 2, "두 그룹(구분선)")
         t.ok(
           await t.page
             .locator(`${MENU} [role^="menuitem"]`, { hasText: "내 계정" })
@@ -992,7 +992,7 @@ const adminSlots = {
         )
         t.ok(true, "로그아웃 누름")
       },
-    "admin-frame 접힌 막대 사용자 버튼(결정 161 G2-3) — 얼굴 32만 막대 가운데(이름 · 보조는 숨은 글) · 올리면 이름 툴팁(describedby 없음) · 눌러 메뉴 · axe 0":
+    "admin-frame 접힌 사이드바 사용자 버튼(결정 161 G2-3) — 얼굴 32만 사이드바 가운데(이름 · 보조는 숨은 글) · 올리면 이름 툴팁(describedby 없음) · 눌러 메뉴 · axe 0":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 800 })
         await t.open()
@@ -1017,7 +1017,7 @@ const adminSlots = {
           }
         }, AF.user)
         t.eq(face.av, [32, 32], "얼굴 32")
-        t.ok(face.inside, "막대 안")
+        t.ok(face.inside, "사이드바 안")
         t.near(face.mid, 0, 0.5, "얼굴 가운데(W2 판정 3-2)")
         t.ok(face.text[0] <= 1 && face.text[1] <= 1, "이름 · 보조는 숨은 글")
         t.eq(
@@ -1054,7 +1054,7 @@ const adminSlots = {
           "누르면 툴팁 닫힘"
         )
       },
-    "admin-frame 접힘 기억(결정 161 G2-1 — 앱 몫 쿠키) — 접으면 앱이 쿠키에 적고 다시 열면 서버 HTML부터 접힘 · 360 드로어 판은 펼친 꼴(이름 보임 · 툴팁 없음)":
+    "admin-frame 접힘 기억(결정 161 G2-1 — 앱이 맡는 쿠키) — 접으면 앱이 쿠키에 적고 다시 열면 서버 HTML부터 접힘 · 360 드로어 패널은 펼친 형태(이름 보임 · 툴팁 없음)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 800 })
         await t.open()
@@ -1108,7 +1108,7 @@ const adminSlots = {
         await hydrated(t, AF.side)
         t.eq(await currentLinks(t), ["보고서"], "앱이 정함")
       },
-    "admin-frame 결함 F7 ⓑ 밴드 없음 · 문서 아래 여백 52(앱의 아래 고정 막대 40 + 12 — 어드민 앱 꼴) — 1280×900 긴 본문: 사이드바 아래 끝 = 막대 위(860) · 맨 위와 300 내린 자리에서 사용자 메뉴 버튼에 누름 · 포커스 + Enter · Tab으로 닿아도 문서 그대로":
+    "admin-frame 결함 F7 ⓑ 밴드 없음 · 문서 아래 여백 52(앱의 하단 고정 바 40 + 12 — 어드민 앱 형태) — 1280×900 긴 본문: 사이드바 아래 끝 = 고정 바 위(860) · 맨 위와 300 내린 위치에서 사용자 메뉴 버튼 클릭 · 포커스 + Enter · Tab으로 닿아도 문서 그대로":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open({ bottom: "app", shell: "long" })
@@ -1120,7 +1120,7 @@ const adminSlots = {
         )
         await scrollAt(t, 0)
         const g = await sideGeo(t)
-        t.near(g.bottom, g.vh - 40, 0.5, "막대 아래 끝 = 앱 막대 위")
+        t.near(g.bottom, g.vh - 40, 0.5, "사이드바 아래 끝 = 앱 바 위")
         t.ok(
           g.btn > g.vh - 52,
           `버튼 아래 끝 ${g.btn}이 아래 여백 밴드(${g.vh - 52} 아래) 안 — 재는 경우가 맞음`
@@ -1134,7 +1134,7 @@ const adminSlots = {
         await userStill(t, 0, "맨 위")
         await userStill(t, 300, "300 내림")
       },
-    "admin-frame 결함 F7 같은 꼴(붙은 상단 바) — 300 내린 뒤 사이드바 끝에서 Tab으로 상단 바에 들어오거나 상단 바 링크에 포커스를 줘도 문서 그대로(위 여백 72가 sticky 바를 「가려졌다」고 봄 — 고치기 전 크로미움 맨 위까지 300 · 웹킷 58)":
+    "admin-frame 결함 F7 같은 패턴(붙은 상단 바) — 300 내린 뒤 사이드바 끝에서 Tab으로 상단 바에 들어오거나 상단 바 링크에 포커스를 줘도 문서 그대로(위 여백 72가 sticky 바를 「가려졌다」고 봄 — 고치기 전 크로미움 맨 위까지 300 · 웹킷 58)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 800 })
         await t.open({ shell: "long" })
@@ -1177,7 +1177,7 @@ const adminSlots = {
 
 // ── 붙은 사이드바 · 상단 바 안 포커스가 문서를 밀지 않음(결함 F7 — 검사한 경우 둘 · 같은 패턴 훑기에서 나온 상단 바) ──
 // 붙은 영역은 문서를 밀어도 위치가 그대로라, 브라우저가 그 안 포커스를 「가려졌다」(scroll-padding 밴드 안 · 화면 밖)고 보면 헛되이 문서를 민다.
-// 측정하는 값은 길마다 스크롤이 멈춘 뒤(t.settledScroll — 웹킷 · 파이어폭스는 포커스 스크롤을 다음 그림 템플릿에 함 · 부드러운 굴림이면 여러 템플릿)
+// 측정하는 값은 길마다 스크롤이 멈춘 뒤(t.settledScroll — 웹킷 · 파이어폭스는 포커스 스크롤을 다음 프레임에 함 · 부드러운 굴림이면 여러 프레임)
 const USER_WAYS = ["누름", "포커스 + Enter", "Tab"]
 /** 사용자 메뉴 버튼에 닿는 길 — 클릭은 크로미움 locator.click · 파이어폭스 · 웹킷은 좌표 클릭(두 엔진의 Playwright 클릭은 요소가 아니라 상자로
  *  스크롤해 scroll-margin을 보지 않는다 — 웹킷 4 · 파이어폭스 가운데로 374를 측정함 2026-12-08. 사람의 클릭은 화면 안 버튼을 스크롤하지 않음 — 세 엔진 0) */
@@ -1252,7 +1252,7 @@ const adminBand = {
   slug: "admin-frame",
   path: "/screens/admin/orders",
   tests: {
-    "admin-frame 결함 F7 ⓐ 템플릿 위 흐름 속 밴드(데모 검토 막대 → --kui-top-h) — 1280×720 첫 화면에서 사이드바 = 밴드 아래 ~ 화면 아래(사용자 메뉴 버튼이 화면 안) · 밴드를 반 · 다 내려도 막대 아래 끝 = 화면 아래 · 첫 화면에서 버튼에 누름 · 포커스 + Enter · Tab으로 닿아도 문서 그대로":
+    "admin-frame 결함 F7 ⓐ 템플릿 위 흐름 속 밴드(데모 검토 바 → --kui-top-h) — 1280×720 첫 화면에서 사이드바 = 밴드 아래 ~ 화면 아래(사용자 메뉴 버튼이 화면 안) · 밴드를 반 · 다 내려도 사이드바 아래 끝 = 화면 아래 · 첫 화면에서 버튼 클릭 · 포커스 + Enter · Tab으로 닿아도 문서 그대로":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 720 })
         await t.open()
@@ -1269,14 +1269,19 @@ const adminBand = {
         await scrollAt(t, 0)
         const g = await sideGeo(t)
         t.ok(g.band > 0, `밴드 ${g.band}`)
-        t.near(g.top, g.band, 0.5, "막대 위 = 밴드 아래")
-        t.near(g.bottom, g.vh, 0.5, "막대 아래 끝 = 화면 아래")
+        t.near(g.top, g.band, 0.5, "사이드바 위 = 밴드 아래")
+        t.near(g.bottom, g.vh, 0.5, "사이드바 아래 끝 = 화면 아래")
         t.ok(g.btn <= g.vh, `버튼 아래 끝 ${g.btn} ≤ 화면 ${g.vh}`)
         for (const y of [Math.round(g.band / 2), g.band]) {
           await scrollAt(t, y)
           const h = await sideGeo(t)
-          t.near(h.bottom, h.vh, 0.5, `${y} 내림 — 막대 아래 끝 = 화면 아래`)
-          t.near(h.top, Math.max(0, g.band - y), 0.5, `${y} 내림 — 막대 위`)
+          t.near(
+            h.bottom,
+            h.vh,
+            0.5,
+            `${y} 내림 — 사이드바 아래 끝 = 화면 아래`
+          )
+          t.near(h.top, Math.max(0, g.band - y), 0.5, `${y} 내림 — 사이드바 위`)
         }
         await userStill(t, 0, "첫 화면")
       },
@@ -1286,7 +1291,7 @@ const adminBand = {
 const plainFrame = {
   slug: "plain-frame",
   tests: {
-    "plain-frame 영역 순서 main — main 하나 · id=main · 컴포넌트 쪽 main도 하나":
+    "plain-frame 영역 순서 main — main 하나 · id=main · 컴포넌트 페이지 main도 하나":
       regionOrder(["main"]),
     "plain-frame 너비 360 — 템플릿 안 가로 넘침 0": narrowNoOverflow,
   },
@@ -1297,7 +1302,7 @@ const listPage = {
   tests: {
     "list-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("lp-parent", "lp-basic", "내 계정"),
-    "list-page 머리(h1 · 건수) → 본문 · 주요 액션은 링크 버튼 하나 · 너비 page 1200":
+    "list-page 헤더(h1 · 건수) → 본문 · 주요 액션은 링크 버튼 하나 · 너비 page 1200":
       async (t) => {
         await t.page.setViewportSize({ width: 1440, height: 900 })
         await t.open()
@@ -1329,22 +1334,26 @@ const listPage = {
         )
         t.ok(/link "상품 등록"/.test(await a.ariaSnapshot()), "이름 = 글")
       },
-    "list-page 필터 칸 — 넓으면 칸이 보이고 드로어 버튼 자리는 숨음, 360은 거꾸로":
+    "list-page 필터 영역 — 넓으면 영역이 보이고 드로어 버튼 영역은 숨음, 360은 거꾸로":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
-        t.eq(await shown(t, '[data-testid="lp-filter-aside"]'), true, "넓음 칸")
+        t.eq(
+          await shown(t, '[data-testid="lp-filter-aside"]'),
+          true,
+          "넓음 영역"
+        )
         t.eq(await shown(t, '[data-testid="lp-toggle"]'), false, "넓음 버튼")
         const aside = await t.page
           .locator('[data-testid="lp-filter-aside"]')
           .evaluate((e) => [e.tagName, e.getAttribute("aria-label")])
-        t.eq(aside, ["ASIDE", "필터"], "칸은 이름 있는 aside")
+        t.eq(aside, ["ASIDE", "필터"], "영역은 이름 있는 aside")
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
         t.eq(await shown(t, '[data-testid="lp-toggle"]'), true, "좁음 버튼")
         t.eq(await t.overflow(), 0, "넘침")
       },
-    "list-page 밴드 머리(header.band · 결정 161 G4) · 필터 칸 — 밴드는 필터 칸 위 · 필터 칸과 결과는 밴드 아래에서 나뉨(1280 · 360)":
+    "list-page 밴드 헤더(header.band · 결정 161 G4) · 필터 영역 — 밴드는 필터 영역 위 · 필터 영역과 결과는 밴드 아래에서 나뉨(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
           await t.page.setViewportSize({ width, height: 900 })
@@ -1353,20 +1362,20 @@ const listPage = {
           bandShape(t, a, `${width}`)
           if (width === 1280) {
             const f = await box(t, '[data-demo="band"] .kui-list-filter')
-            t.ok(f.y >= a.band.bottom - 0.5, "필터 칸은 밴드 아래")
+            t.ok(f.y >= a.band.bottom - 0.5, "필터 영역은 밴드 아래")
             const m = await box(t, '[data-demo="band"] [data-slot="page-main"]')
-            t.ok(f.x + f.w <= m.x, "필터 칸은 결과 왼쪽")
+            t.ok(f.x + f.w <= m.x, "필터 영역은 결과 왼쪽")
             t.near(
               f.x,
               a.main.x,
               0.5,
-              "필터 칸 = 본문 시작선(밴드 안 제목과 같은 선)"
+              "필터 영역 = 본문 시작선(밴드 안 제목과 같은 선)"
             )
           }
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
-    "list-page 불러오는 중 — 템플릿이 뼈대 묶음(aria-busy · 읽는 글 하나)":
+    "list-page 불러오는 중 — 템플릿이 스켈레톤 그룹(aria-busy · 읽는 글 하나)":
       async (t) => {
         await t.open()
         const g = t.page.locator('[data-testid="lp-sk"]')
@@ -1402,7 +1411,7 @@ const detailPage = {
           "사이드 영역 없음"
         )
       },
-    "detail-page 사이드 영역 머리(headerAt aside · 결정 162 G16-1 · 2) — 1280 제목 h1은 사이드 영역 맨 위 하나(두 칸 위 헤더 행 없음 · 사진 옆) · 360 한 열은 사진 → 제목 → 구매 칸 · 넘침 0":
+    "detail-page 사이드 영역 헤더(headerAt aside · 결정 162 G16-1 · 2) — 1280 제목 h1은 사이드 영역 맨 위 하나(두 열 위 헤더 행 없음 · 사진 옆) · 360 한 열은 사진 → 제목 → 구매 영역 · 넘침 0":
       async (t) => {
         const at = () =>
           t.page.locator('[data-testid="dp-aside-head"]').evaluate((p) => {
@@ -1433,20 +1442,20 @@ const detailPage = {
         const w = await at()
         t.eq(w.h1s, 1, "h1 하나")
         t.ok(w.inAside, "제목은 사이드 영역 안")
-        t.eq(w.first, "page-head", "사이드 영역 맨 위 = 머리(83 PageHead)")
-        t.ok(!w.topHead, "두 칸 위 헤더 행 없음")
+        t.eq(w.first, "page-head", "사이드 영역 맨 위 = 헤더(83 PageHead)")
+        t.ok(!w.topHead, "두 열 위 헤더 행 없음")
         t.near(w.title.top, w.aside.top, 0.5, "제목 위 = 사이드 영역 위")
         t.near(w.title.top, w.photo.top, 0.5, "사진 옆(같은 위)")
-        t.ok(w.buy.top >= w.title.bottom - 0.5, "구매 칸은 제목 아래")
+        t.ok(w.buy.top >= w.title.bottom - 0.5, "구매 영역은 제목 아래")
         t.ok(w.afterPhoto, "DOM 순서 사진 → 제목(읽는 순서)")
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
         const n = await at()
         t.ok(n.title.top >= n.photo.bottom - 0.5, "360 사진 → 제목(G16-2 나)")
-        t.ok(n.buy.top >= n.title.bottom - 0.5, "360 제목 → 구매 칸")
+        t.ok(n.buy.top >= n.title.bottom - 0.5, "360 제목 → 구매 영역")
         t.eq(await t.overflow(), 0, "360 넘침")
       },
-    "detail-page 사이드 영역 따라옴(asideSticky · 결정 161 G7-2 · 3 · UC-54-02) — 1280 두 열에서 내리면 사이드 영역이 자리째 헤더 아래 --sec(촘촘 24 · 보통 32 · 넉넉 40)에 붙음 · 헤더가 얇아지면 따라감 · 판에는 따라옴 없음":
+    "detail-page 사이드 영역 sticky(asideSticky · 결정 161 G7-2 · 3 · UC-54-02) — 1280 두 열에서 내리면 사이드 영역이 자리째 헤더 아래 --sec(촘촘 24 · 보통 32 · 넉넉 40)에 붙음 · 헤더가 얇아지면 따라감 · 패널에는 sticky 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         const A = ASIDE("dp-sticky")
@@ -1458,7 +1467,7 @@ const detailPage = {
           await t.open({ density: d })
           const a0 = await followAt(t, A)
           t.eq(a0.follow, "on", `${d} 표지`)
-          t.eq(a0.position, "sticky", `${d} 사이드 영역 자리가 따라옴`)
+          t.eq(a0.position, "sticky", `${d} 사이드 영역이 sticky`)
           t.eq(a0.sec, sec, `${d} 위 틈 = --sec`)
           await t.scrolledTo((await docTop(t, A)) + 600)
           const a = await followAt(t, A)
@@ -1469,7 +1478,7 @@ const detailPage = {
             (await t.page
               .locator(`${A} [data-slot="summary-panel"]`)
               .evaluate((e) => getComputedStyle(e).position)) !== "sticky",
-            `${d} 안의 판은 붙지 않음(사이드 영역 자리째 따라옴)`
+            `${d} 안의 패널은 붙지 않음(사이드 영역째 sticky)`
           )
         }
         await t.page.evaluate(() =>
@@ -1478,7 +1487,7 @@ const detailPage = {
         const thin = await followAt(t, A)
         t.near(thin.y, 40 + thin.sec, 0.5, "얇아진 헤더 아래")
       },
-    "detail-page 사이드 영역 따라옴 — 길면 따라오지 않음(G7-4 · D-16) · 잣대는 --kui-screen-h − 헤더 − 틈이라 아래 고정 막대가 생겨 넘치면 풀리고 걷으면 다시 따라옴(G7-7 · 9)":
+    "detail-page 사이드 영역 sticky — 길면 sticky가 아님(G7-4 · D-16) · 기준은 --kui-screen-h − 헤더 − 틈이라 하단 고정 바가 생겨 넘치면 풀리고 걷으면 다시 sticky(G7-7 · 9)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -1506,13 +1515,13 @@ const detailPage = {
         await followIs(t, A, "tall")
         t.ok(
           (await followAt(t, A)).position !== "sticky",
-          `막대 ${bar} — 풀림(막대가 사이드 영역 아래를 덮지 않게)`
+          `고정 바 ${bar} — 풀림(고정 바가 사이드 영역 아래를 덮지 않게)`
         )
         await t.page.evaluate(() =>
           document.documentElement.style.removeProperty("--kui-bottom-h")
         )
         await followIs(t, A, "on")
-        t.eq((await followAt(t, A)).position, "sticky", "막대를 걷으면 다시")
+        t.eq((await followAt(t, A)).position, "sticky", "고정 바를 걷으면 다시")
         await t.page.setViewportSize({ width: 1280, height: 2400 })
         await followIs(t, T, "on")
         t.eq(
@@ -1521,7 +1530,7 @@ const detailPage = {
           "화면이 길어지면 긴 사이드 영역도 따라옴"
         )
       },
-    "detail-page 본문 칸 따라옴(mainSticky · 결정 162 G17-1 · 2 · 3 · 4) — 1280 내리면 사진 칸이 헤더 + --sec에 붙음 · 긴 구매 칸은 풀림(칸마다 따로) · 사진 칸이 쓸 수 있는 높이보다 길어지면 풀리고 줄면 다시 · 360 한 열은 따라오지 않음":
+    "detail-page 본문 영역 sticky(mainSticky · 결정 162 G17-1 · 2 · 3 · 4) — 1280 내리면 사진 영역이 헤더 + --sec에 붙음 · 긴 구매 영역은 풀림(영역마다 따로) · 사진 영역이 쓸 수 있는 높이보다 길어지면 풀리고 줄면 다시 · 360 한 열은 sticky가 아님":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         const M = MAIN("dp-sticky-main")
@@ -1532,11 +1541,11 @@ const detailPage = {
         ]) {
           await t.open({ density: d })
           const m0 = await followAt(t, M)
-          t.eq(m0.follow, "on", `${d} 본문 칸 표지`)
-          t.eq(m0.position, "sticky", `${d} 본문 칸 자리가 따라옴`)
+          t.eq(m0.follow, "on", `${d} 본문 영역 표시`)
+          t.eq(m0.position, "sticky", `${d} 본문 영역이 sticky`)
           t.eq(m0.sec, sec, `${d} 위 틈 = --sec(사이드 영역과 같음 · G17-2)`)
           const a0 = await followAt(t, A)
-          t.eq(a0.follow, "tall", `${d} 긴 구매 칸은 풀림(G17-4)`)
+          t.eq(a0.follow, "tall", `${d} 긴 구매 영역은 풀림(G17-4)`)
           await t.scrolledTo((await docTop(t, M)) + 600)
           const m = await followAt(t, M)
           t.near(m.y, m.head + m.sec, 0.5, `${d} 헤더 + --sec 아래`)
@@ -1551,13 +1560,13 @@ const detailPage = {
         await followIs(t, M, "tall")
         t.ok(
           (await followAt(t, M)).position !== "sticky",
-          "긴 본문 칸은 따라오지 않음"
+          "긴 본문 영역은 sticky가 아님"
         )
         await t.page.evaluate(() =>
           document.getElementById("dp-sm-grow").remove()
         )
         await followIs(t, M, "on")
-        t.eq((await followAt(t, M)).position, "sticky", "줄면 다시 따라옴")
+        t.eq((await followAt(t, M)).position, "sticky", "줄면 다시 sticky")
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
         t.ok(
@@ -1566,7 +1575,7 @@ const detailPage = {
         )
         t.eq(await t.overflow(), 0, "360 넘침")
       },
-    "detail-page 사이드 영역 따라옴 — 반반(half) 구매 칸은 부모 760부터(G7-5 · 쪽 800 = 부모 768에서 두 칸 · 따라옴) · 360 한 열은 본문 아래 · 따라오지 않음(G7-6 · UC-54-03) · 높이 480 아래 화면은 풂(C34)":
+    "detail-page 사이드 영역 sticky — 반반(half) 구매 영역은 부모 760부터(G7-5 · 페이지 800 = 부모 768에서 두 열 · sticky) · 360 한 열은 본문 아래 · sticky가 아님(G7-6 · UC-54-03) · 높이 480 아래 화면은 풂(C34)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -1574,7 +1583,7 @@ const detailPage = {
         const pw = await box(t, '[data-testid="dp-sticky-half"] .kui-grid-box')
         t.ok(pw.w >= 760 && pw.w < 800, `부모 ${pw.w}(760 이상 800 아래)`)
         const h = await followAt(t, H)
-        t.eq(h.position, "sticky", "반반 구매 칸 따라옴")
+        t.eq(h.position, "sticky", "반반 구매 영역 sticky")
         const hm = await box(t, MAIN("dp-sticky-half"))
         t.ok(h.y < hm.y + hm.h, "본문 옆(나란히)")
         await t.page.setViewportSize({ width: 360, height: 800 })
@@ -1591,7 +1600,7 @@ const detailPage = {
         const low = await followAt(t, ASIDE("dp-sticky-half"))
         t.ok(low.position !== "sticky", "높이 470 — 풂")
       },
-    "detail-page 밴드 머리(header.band · 결정 161 G4-7) — 상위 링크 · 제목 · 상태 · 번호 · 액션이 밴드 안 · 위아래 --sec · 본문 · 사이드 영역은 밴드 아래 · 불러오는 중에도 밴드 자리와 상위 링크(1280 · 360)":
+    "detail-page 밴드 헤더(header.band · 결정 161 G4-7) — 상위 링크 · 제목 · 상태 · 번호 · 액션이 밴드 안 · 위아래 --sec · 본문 · 사이드 영역은 밴드 아래 · 불러오는 중에도 밴드 영역과 상위 링크(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
           await t.page.setViewportSize({ width, height: 900 })
@@ -1624,7 +1633,7 @@ const detailPage = {
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
-    "detail-page 영역 순서 머리 → 알림 → 본문 · 액션은 [인쇄 보조][승인 주]":
+    "detail-page 영역 순서 헤더 → 얼럿 → 본문 · 액션은 [인쇄 보조][승인 주]":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -1637,7 +1646,7 @@ const detailPage = {
           t,
           '[data-testid="dp-320"] [data-slot="page-main"]'
         )
-        t.ok(head.y < note.y && note.y < main.y, "머리 → 알림 → 본문")
+        t.ok(head.y < note.y && note.y < main.y, "헤더 → 얼럿 → 본문")
         const btns = await t.page
           .locator(
             '[data-testid="dp-320"] [data-slot="button-group"] .kui-button:visible'
@@ -1746,7 +1755,7 @@ const detailPage = {
         await t.page.keyboard.press("Escape")
         await menuClosed(t)
       },
-    "detail-page 「더보기」 메뉴 키보드(360) — Enter로 엶 · 이름 · 섹션(이름 붙은 메뉴 → 버튼 → 위험 맨 아래) · Esc는 연 버튼으로 · 고르면 onAction · 위험은 확인 창 → 닫히면 연 버튼으로 포커스":
+    "detail-page 「더보기」 메뉴 키보드(360) — Enter로 엶 · 이름 · 섹션(이름 붙은 메뉴 → 버튼 → 위험 맨 아래) · Esc는 연 버튼으로 · 고르면 onAction · 위험은 확인 다이얼로그 → 닫히면 연 버튼으로 포커스":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
@@ -1767,7 +1776,7 @@ const detailPage = {
         t.eq(
           (await menuGroups(t))[0],
           "역할 변경",
-          "이름 붙은 메뉴는 제 묶음(이름 = 메뉴 이름)"
+          "이름 붙은 메뉴는 제 그룹(이름 = 메뉴 이름)"
         )
         await t.page.keyboard.press("Escape")
         await menuClosed(t)
@@ -1794,13 +1803,13 @@ const detailPage = {
         t.eq(
           (await named(t, '[data-slot="confirm-dialog"]')).name,
           "「김담당」을 비활성화할까요?",
-          "확인 창"
+          "확인 다이얼로그"
         )
         await t.page.locator('[data-slot="confirm-cancel"]').click()
         await gone(t, "confirm-dialog")
         await focusIs(t, "page-more", "닫히면 연 버튼(더보기)으로")
       },
-    "detail-page 위험(G3-4) · 메뉴 버튼 처리 중(1280) — 삭제는 테두리 + 위험 글 · 확인 창이 닫히면 삭제로 포커스 · 상태 메뉴를 고르면 처리 중 뒤 배지가 바뀜":
+    "detail-page 위험(G3-4) · 메뉴 버튼 처리 중(1280) — 삭제는 테두리 + 위험 글 · 확인 다이얼로그가 닫히면 삭제로 포커스 · 상태 메뉴를 고르면 처리 중 뒤 배지가 바뀜":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -1847,7 +1856,7 @@ const detailPage = {
         )
         t.ok(true, "처리 중 → 완료")
       },
-    "detail-page 머리 글줄(G3-7 · 8) — 360 긴 이메일 meta는 칸 안에서 끊음(글 그대로 · 머리 넘침 0) · 배지는 앱이 준 뜻 있는 아이콘":
+    "detail-page 헤더 글줄(G3-7 · 8) — 360 긴 이메일 meta는 칸 안에서 끊음(글 그대로 · 헤더 넘침 0) · 배지는 앱이 준 뜻 있는 아이콘":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
@@ -1872,13 +1881,13 @@ const detailPage = {
           "글 그대로(자르지 않음)"
         )
         t.ok(m.lines >= 2, `칸 안에서 끊음(${m.lines}줄)`)
-        t.eq([m.over, m.subOver], [0, 0], "머리 · 글줄 넘침 0")
+        t.eq([m.over, m.subOver], [0, 0], "헤더 · 글줄 넘침 0")
         t.eq(
           [m.lucide, m.hidden],
           [true, "true"],
           "배지 아이콘 = 앱 아이콘 · 읽지 않음"
         )
-        t.eq(await t.overflow(), 0, "쪽 넘침")
+        t.eq(await t.overflow(), 0, "페이지 넘침")
       },
     "detail-page 열린 「더보기」(360) — 네 테마 axe 0": openAxe(async (t) => {
       await t.page.setViewportSize({ width: 360, height: 800 })
@@ -1912,7 +1921,7 @@ const formPage = {
   tests: {
     "form-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("fp-two", "fp-center", "상품 목록", false),
-    "form-page two — 머리 오른쪽 [취소][저장] · 저장은 type submit · 사이드 영역 320 · 사이드 영역 따라옴(asideSticky)":
+    "form-page two — 머리 오른쪽 [취소][저장] · 저장은 type submit · 사이드 영역 320 · 사이드 영역 sticky(asideSticky)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -1970,7 +1979,7 @@ const formPage = {
         )
         t.near(r[0].w, r[1].w, 1, "같은 너비 두 칸")
       },
-    "form-page 밴드 머리(header.band · 결정 161 G4) · 한 열 가운데 — 밴드 안 머리도 본문 열(560)과 같은 왼쪽 선 · 버튼은 맨 아래 그대로(1280 · 360)":
+    "form-page 밴드 헤더(header.band · 결정 161 G4) · 한 열 가운데 — 밴드 안 헤더도 본문 열(560)과 같은 왼쪽 선 · 버튼은 맨 아래 그대로(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
           await t.page.setViewportSize({ width, height: 900 })
@@ -2018,7 +2027,7 @@ const overviewPage = {
   tests: {
     "overview-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("op-parent", "op-basic", "홈"),
-    "overview-page 머리 → 알림 → 판 · 판 사이 --sec": async (t) => {
+    "overview-page 헤더 → 얼럿 → 패널 · 패널 사이 --sec": async (t) => {
       await t.page.setViewportSize({ width: 1280, height: 900 })
       await t.open()
       const head = await box(t, '[data-testid="op-basic"] h1')
@@ -2026,7 +2035,7 @@ const overviewPage = {
         t,
         '[data-testid="op-basic"] [data-slot="page-notice"]'
       )
-      t.ok(head.y < note.y, "머리 → 알림")
+      t.ok(head.y < note.y, "헤더 → 얼럿")
       t.eq(
         await t.css(
           '[data-testid="op-basic"] [data-slot="page-main"]',
@@ -2035,7 +2044,7 @@ const overviewPage = {
         await t.page
           .locator('[data-testid="op-basic"]')
           .evaluate((e) => getComputedStyle(e).rowGap),
-        "판 사이 = 템플릿 영역 사이(--sec)"
+        "패널 사이 = 템플릿 영역 사이(--sec)"
       )
     },
     "overview-page 첫 화면 밴드(결정 161 G4-2 · 3 · 4 · 5 · 6 · 9) — 1280 · 360 밴드 너비 760부터 글 60 : 그림 40 · 그림은 끝 쪽 밴드 끝까지 · 아래는 글 아래 16:9 · 글 = 본문 시작선 · 바탕 accent-soft · 위아래 64 · 제목 디스플레이 스케일 · 넘침 0":
@@ -2066,13 +2075,13 @@ const overviewPage = {
               a.buttons[1].x + a.buttons[1].w - a.buttons[0].x,
               a.textRight - a.textLeft,
               0.5,
-              "360 버튼 그룹 = 글 칸 너비"
+              "360 버튼 그룹 = 글 영역 너비"
             )
           }
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
-    "overview-page 첫 화면 밴드 표지 글(hero.eyebrow · 결정 162 G22-1 · 2 · 3) — h1 밖 위 · --kui-x 보조 텍스트 색 · 제목과 사이 4 · 제목 글에 들지 않음 · 없으면 자리 없음(1280 · 360)":
+    "overview-page 첫 화면 밴드 eyebrow(hero.eyebrow · 결정 162 G22-1 · 2 · 3) — h1 밖 위 · --kui-x 보조 텍스트 색 · 제목과 사이 4 · 제목 글에 들지 않음 · 없으면 자리 없음(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
           await t.page.setViewportSize({ width, height: 900 })
@@ -2121,7 +2130,7 @@ const overviewPage = {
               .locator('[data-slot="page-eyebrow"]')
               .count(),
             0,
-            `${width} 표지 글이 없으면 자리 없음`
+            `${width} eyebrow가 없으면 자리 없음`
           )
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
@@ -2182,7 +2191,7 @@ const overviewPage = {
         })
         t.eq(sizes, ["16px", "18px", "20px"], "밀도마다 16 · 18 · 20")
       },
-    "overview-page 밴드 머리(header.band · 결정 161 G4-1 · 5 · 7) — 밴드 위아래 --sec · 제목 · 상위 링크 = 본문 시작선 · 링크는 둘레 글 색(1280 · 360)":
+    "overview-page 밴드 헤더(header.band · 결정 161 G4-1 · 5 · 7) — 밴드 위아래 --sec · 제목 · 상위 링크 = 본문 시작선 · 링크는 둘레 글 색(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
           await t.page.setViewportSize({ width, height: 900 })
@@ -2190,10 +2199,10 @@ const overviewPage = {
           bandShape(t, await bandAt(section(t, "band")), `${width}`)
         }
       },
-    "overview-page 첫 화면 밴드 · 밴드 머리 — 네 테마 axe 0": openAxe(
+    "overview-page 첫 화면 밴드 · 밴드 헤더 — 네 테마 axe 0": openAxe(
       async () => {}
     ),
-    "overview-page 머리 없이 불러오는 중 — 제목 위치 뼈대(40%)가 본문 위 · h1 없음":
+    "overview-page 헤더 없이 불러오는 중 — 제목 위치 스켈레톤(40%)가 본문 위 · h1 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -2214,7 +2223,7 @@ const overviewPage = {
 const listDetailPage = {
   slug: "list-detail-page",
   tests: {
-    "list-detail-page 1280 — 목록 1fr + 상세 400 · 목록 칸은 Tab에 섬 · 빈 목록은 상세 칸 없음":
+    "list-detail-page 1280 — 목록 1fr + 상세 400 · 목록 영역은 Tab에 섬 · 빈 목록은 상세 영역 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -2233,10 +2242,10 @@ const listDetailPage = {
             .locator('[data-testid="ld-empty"] [data-slot="list-detail-panel"]')
             .count(),
           0,
-          "빈 목록 상세 칸 없음"
+          "빈 목록 상세 영역 없음"
         )
       },
-    "list-detail-page 360 — 한 번에 하나(고른 줄 없음: 머리 · 목록 / showDetail: 상세만)":
+    "list-detail-page 360 — 한 번에 하나(고른 항목 없음: 헤더 · 목록 / showDetail: 상세만)":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
@@ -2286,7 +2295,7 @@ const documentPage = {
           })
         t.ok(title, "긴 제목 한 줄")
       },
-    "document-page 뒤로 — 앱 바 꼴: 같은 줄 맨 앞 · 너비와 상관없이 왼쪽 화살표만(이름 · 툴팁은 상위 화면 이름) · 버튼 상자는 시작 끝선 · 당기지 않음(결정 146 · 156)":
+    "document-page 뒤로 — 앱 바 형태: 같은 줄 맨 앞 · 너비와 상관없이 왼쪽 화살표만(이름 · 툴팁은 상위 화면 이름) · 버튼 상자는 시작 끝선 · 당기지 않음(결정 146 · 156)":
       async (t) => {
         const bar = '[data-testid="doc-full"] [data-slot="document-bar"]'
         const names = []
@@ -2358,7 +2367,7 @@ const focusHeadAt = (t, id) =>
 const focusPage = {
   slug: "focus-page",
   tests: {
-    "focus-page center — 한 열 최대 400 · 가운데 · 로고 줄(top)과 판 사이 16":
+    "focus-page center — 한 열 최대 400 · 가운데 · 로고 행(top)과 패널 사이 16":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -2373,13 +2382,13 @@ const focusPage = {
         const p = await box(t, FOCUS_PANEL("fo-center"))
         t.near(p.y - (n.y + n.h), 16, 0.5, "사이 16")
       },
-    "focus-page 머리(결정 162 G15-1 · 2 · 3) — 판 안 맨 위 h1 하나 · 제목 --kui-t 700 · 설명 --kui-x 보조 텍스트 색 · 사이 --kui-k · 머리 → 폼 --kui-k":
+    "focus-page 헤더(결정 162 G15-1 · 2 · 3) — 패널 안 맨 위 h1 하나 · 제목 --kui-t 700 · 설명 --kui-x 보조 텍스트 색 · 사이 --kui-k · 헤더 → 폼 --kui-k":
       async (t) => {
         for (const width of [1280, 360]) {
           await t.page.setViewportSize({ width, height: 900 })
           await t.open()
           const a = await focusHeadAt(t, "fo-center")
-          t.ok(a.first, `${width} 머리는 판 안 맨 위`)
+          t.ok(a.first, `${width} 헤더는 패널 안 맨 위`)
           t.eq(a.h1s, 1, `${width} h1 하나`)
           t.eq(
             a.title,
@@ -2388,11 +2397,11 @@ const focusPage = {
           )
           t.eq(a.sub, [...a.x, a.t[2]], `${width} 설명 --kui-x 보조 텍스트 색`)
           t.near(a.gap, a.k, 0.5, `${width} 제목 ↔ 설명 --kui-k(${a.k})`)
-          t.near(a.toForm, a.k, 0.5, `${width} 머리 ↔ 폼 --kui-k`)
+          t.near(a.toForm, a.k, 0.5, `${width} 헤더 ↔ 폼 --kui-k`)
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
-    "focus-page 알림(notice · 결정 162 G15-1 · 결정 148) — 판 밖 위 · 로고 행 → 얼럿 → 패널 사이 16 · 판 안에 알림 없음":
+    "focus-page 얼럿(notice · 결정 162 G15-1 · 결정 148) — 패널 밖 위 · 로고 행 → 얼럿 → 패널 사이 16 · 패널 안에 얼럿 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -2413,7 +2422,7 @@ const focusPage = {
           })
         t.eq(at.order, ["P", "page-notice", "panel"], "로고 행 → 얼럿 → 패널")
         for (const g of at.gaps) t.near(g, 16, 0.5, "사이 16")
-        t.eq(at.inPanel, 0, "판 안 알림 없음")
+        t.eq(at.inPanel, 0, "패널 안 얼럿 없음")
       },
     "focus-page split — 넓으면 소개 왼쪽 · 360은 위아래": async (t) => {
       await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -2457,7 +2466,7 @@ const bandInFrame = {
   slug: "detail-page",
   path: "/frame-demo/site-frame",
   tests: {
-    "detail-page 셸 안 밴드 머리(결정 161 G4-7) — 1920 · 360 밴드가 화면 끝에서 끝까지 · 위아래 --sec · 제목 = 본문 시작선 · 가로 넘침 0":
+    "detail-page 셸 안 밴드 헤더(결정 161 G4-7) — 1920 · 360 밴드가 화면 끝에서 끝까지 · 위아래 --sec · 제목 = 본문 시작선 · 가로 넘침 0":
       async (t) => {
         for (const width of [1920, 360]) {
           await t.page.setViewportSize({ width, height: 900 })

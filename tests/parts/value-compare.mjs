@@ -10,7 +10,7 @@ export default [
   {
     slug: "value-compare",
     tests: {
-      "머리 · 다름은 주의 배지(느낌표) + 오른쪽 600 · 같음은 무채(아이콘 없음) · 한쪽 없음 「—」 + 있는 값만 600(UC-117-01 · 04)":
+      "헤더 · 다름은 주의 배지(느낌표) + 오른쪽 600 · 같음은 무채(아이콘 없음) · 한쪽 없음 「—」 + 있는 값만 600(UC-117-01 · 04)":
         async (t) => {
           await t.open()
           t.eq(
@@ -24,12 +24,12 @@ export default [
           t.eq(
             await css(t, '[data-testid="conflict"] thead th', "fontWeight"),
             "500",
-            "머리 500(05 30-30)"
+            "헤더 500(05 30-30)"
           )
           t.eq(
             await css(t, '[data-testid="conflict"] thead th', "color"),
             await t.token('[data-testid="conflict"]', "muted"),
-            "머리 muted"
+            "헤더 muted"
           )
           t.eq(
             await css(
@@ -117,12 +117,12 @@ export default [
           t.eq(
             await css(t, `${row("conflict", 0)} td`, "borderBottomColor"),
             await t.token('[data-testid="conflict"]', "separator"),
-            "줄 사이 separator"
+            "행 사이 separator"
           )
           t.eq(
             await css(t, `${row("conflict", 0)} td`, "paddingLeft"),
             "12px",
-            "칸 여백 12"
+            "셀 여백 12"
           )
           t.eq(
             await css(t, `${row("conflict", 0)} td`, "verticalAlign"),
@@ -130,7 +130,7 @@ export default [
             "위 정렬"
           )
         },
-      "읽기 — 표 이름 · 행 머리 th scope · 다름이 글로(UC-117-02)": async (
+      "읽기 — 표 이름 · 행 헤더 th scope · 다름이 글로(UC-117-02)": async (
         t
       ) => {
         await t.open()
@@ -175,7 +175,7 @@ export default [
           "오른쪽 600"
         )
       },
-      "showSame false — 같은 줄 빠지고 차례 그대로 · 모두 같으면 빈 글(UC-117-05 · 05 30-14)":
+      "showSame false — 같은 행 빠지고 차례 그대로 · 모두 같으면 빈 글(UC-117-05 · 05 30-14)":
         async (t) => {
           await t.open()
           t.eq(

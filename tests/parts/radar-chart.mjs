@@ -98,7 +98,7 @@ export default {
         "이름"
       )
     },
-    "UC-99-03 포커스 자리 없음": async (t) => {
+    "UC-99-03 포커스 위치 없음": async (t) => {
       await t.open()
       t.eq(
         await t.page
@@ -241,7 +241,7 @@ export default {
         await t.page.waitForFunction(() =>
           document.getAnimations().every((a) => a.playState !== "running")
         )
-        t.eq(await rows.count(), 6, "여섯 줄")
+        t.eq(await rows.count(), 6, "여섯 행")
         const [fill, track] = [
           await rows.nth(0).locator(".kui-axis-fill").boundingBox(),
           await rows.nth(0).locator(".kui-axis-track").boundingBox(),
@@ -319,7 +319,7 @@ export default {
           )
         for (const [nr, vl, vr, rr] of boxes) {
           t.ok(nr <= vl + 0.5, `${w} 이름 · 값 겹침`)
-          t.ok(vr <= rr + 0.5, `${w} 값이 줄 안`)
+          t.ok(vr <= rr + 0.5, `${w} 값이 행 안`)
         }
         t.eq(await t.overflow(), 0, `${w} 넘침`)
       }

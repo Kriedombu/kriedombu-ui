@@ -21,7 +21,7 @@ const open = async (t, id) => {
 }
 const closed = async (t) => {
   await t.page.locator(panel).waitFor({ state: "detached", timeout: WAIT_MS })
-  // 포커스가 필드로 돌아오는 그림 템플릿
+  // 포커스가 필드로 돌아오는 프레임
   await t.wait(80)
 }
 const focusIs = (t, sel) =>
@@ -63,7 +63,9 @@ const reduced = (f) =>
 const select = {
   slug: "select",
   tests: {
-    "열자마자 고름 — 판이 커지는 모션이 없어 쪽 스크롤이 그대로": async (t) => {
+    "열자마자 고름 — 패널이 커지는 모션이 없어 페이지 스크롤이 그대로": async (
+      t
+    ) => {
       await t.open()
       await t.page.evaluate(() => window.scrollTo(0, 20))
       await t.$(trig("base")).focus()
@@ -87,10 +89,14 @@ const select = {
       await closed(t)
       t.eq(await t.page.evaluate(() => scrollY), sy, "스크롤")
     },
-    "UC-31-01 빈 칸 → 셋째 보기 → 글 · onChange 1 · 다시 열면 체크(바탕 없음)":
+    "UC-31-01 빈 필드 → 셋째 보기 → 글 · onChange 1 · 다시 열면 체크(바탕 없음)":
       async (t) => {
         await t.open({ theme: "web" })
-        t.eq(await t.$(text("base")).textContent(), "선택해 주십시오", "자리글")
+        t.eq(
+          await t.$(text("base")).textContent(),
+          "선택해 주십시오",
+          "자리 표시자"
+        )
         t.eq(
           await t.css(text("base"), "color"),
           await t.token("@base", "field-placeholder"),
@@ -102,7 +108,7 @@ const select = {
         t.eq(await t.$(text("base")).textContent(), "인천", "글")
         t.eq(await t.$("@base-value").textContent(), "incheon", "값")
         t.eq(await t.$("@base-count").textContent(), "1", "onChange")
-        t.ok(await focusIs(t, trig("base")), "포커스는 칸")
+        t.ok(await focusIs(t, trig("base")), "포커스는 필드")
         await t.page.mouse.move(0, 0)
         await open(t, "base")
         t.eq(
@@ -113,7 +119,7 @@ const select = {
         t.eq(
           await t.css(`${opt(0)} >> .kui-option-check`, "visibility"),
           "hidden",
-          "다른 줄"
+          "다른 항목"
         )
         const o = await t.rect(opt(3))
         const c = await t.rect(`${opt(3)} >> .kui-option-check`)
@@ -122,7 +128,7 @@ const select = {
         t.eq(
           await t.css(opt(3), "background-color"),
           "rgba(0, 0, 0, 0)",
-          "고른 줄 바탕 없음"
+          "고른 항목 바탕 없음"
         )
         t.eq(
           await t.css(opt(4), "background-color"),
@@ -130,7 +136,7 @@ const select = {
           "올림"
         )
       },
-    "UC-31-02 Space로 엶 · End · Home · 글자 · Enter 고르고 닫힘 · 포커스 칸":
+    "UC-31-02 Space로 엶 · End · Home · 글자 · Enter 고르고 닫힘 · 포커스 필드":
       async (t) => {
         await t.open()
         for (const k of ["Enter", "Space", "ArrowDown", "ArrowUp"]) {
@@ -138,7 +144,7 @@ const select = {
           await t.page.keyboard.press(k)
           await t.page.locator(panel).waitFor({ timeout: WAIT_MS })
           await t.wait(150)
-          t.ok(await line(t), `${k}로 열리고 줄에 포커스`)
+          t.ok(await line(t), `${k}로 열리고 항목에 포커스`)
           await t.page.keyboard.press("Escape")
           await closed(t)
         }
@@ -168,7 +174,7 @@ const select = {
         await t.page.keyboard.press("Escape")
         await closed(t)
       },
-    "UC-31-03 Esc · 바깥 — 값 그대로 · 포커스는 칸": async (t) => {
+    "UC-31-03 Esc · 바깥 — 값 그대로 · 포커스는 필드": async (t) => {
       await t.open()
       await open(t, "base")
       await t.page.keyboard.press("ArrowDown")
@@ -183,7 +189,7 @@ const select = {
       await t.wait(100)
       t.ok(await focusIs(t, trig("base")), "바깥 포커스")
     },
-    "Tab은 판을 닫고 다음 필드": async (t) => {
+    "Tab은 패널을 닫고 다음 필드": async (t) => {
       await t.open()
       await t.$(trig("base")).focus()
       await t.page.keyboard.press("Enter")
@@ -235,7 +241,7 @@ const select = {
           .evaluate((el) => el.setAttribute("aria-required", "true"))
         t.eq(await run(), 1, "aria-required를 붙이면 axe에 걸림")
       },
-    "UC-31-05 「정하지 않음」 — 맨 위 · onChange(null) · 다시 고름 · 처음 null은 자리글":
+    "UC-31-05 「정하지 않음」 — 맨 위 · onChange(null) · 다시 고름 · 처음 null은 자리 표시자":
       async (t) => {
         await t.open()
         t.eq(await t.$(text("inco")).textContent(), "선택해 주십시오", "처음")
@@ -263,21 +269,20 @@ const select = {
         t.eq(
           await t.css(`${opt(0)} >> .kui-option-check`, "visibility"),
           "visible",
-          "그 줄에 체크"
+          "그 항목에 체크"
         )
         await t.$(opt(2)).click()
         await closed(t)
         t.eq(await t.$("@inco-last").textContent(), "cif", "다시")
       },
-    "처음 null에서 「정하지 않음」을 고르면 칸에 글(값은 그대로 null)": async (
-      t
-    ) => {
-      await t.open()
-      await open(t, "inco")
-      await t.$(opt(0)).click()
-      await closed(t)
-      t.eq(await t.$(text("inco")).textContent(), "정하지 않음", "글")
-    },
+    "처음 null에서 「정하지 않음」을 고르면 필드에 글(값은 그대로 null)":
+      async (t) => {
+        await t.open()
+        await open(t, "inco")
+        await t.$(opt(0)).click()
+        await closed(t)
+        t.eq(await t.$(text("inco")).textContent(), "정하지 않음", "글")
+      },
     "UC-31-06 거절 — 선 danger · 글 시작 맞춤 · 도움말 감춤 · 포커스": async (
       t
     ) => {
@@ -349,7 +354,7 @@ const select = {
           "주의 선"
         )
       },
-    "UC-31-08 긴 보기 — 판이 화면 안 · 줄바꿈 · 칸 너비 이상 · 320": async (
+    "UC-31-08 긴 보기 — 패널이 화면 안 · 줄바꿈 · 필드 너비 이상 · 320": async (
       t
     ) => {
       for (const w of [1280, 360, 320]) {
@@ -359,40 +364,43 @@ const select = {
         const p = await t.rect(panel)
         const f = await t.rect(trig("long"))
         t.ok(p.x >= 0 && p.right <= w, `${w} 화면 안 ${p.x}-${p.right}`)
-        t.ok(p.w >= f.w - 0.5, `${w} 칸 너비 이상`)
+        t.ok(p.w >= f.w - 0.5, `${w} 필드 너비 이상`)
         t.ok((await t.rect(opt(0))).h > 40, `${w} 줄바꿈`)
         t.eq(await t.overflow(), 0, `${w} 넘침`)
         t.eq(
           await t.$(opt(0)).evaluate((el) => el.scrollWidth - el.clientWidth),
           0,
-          `${w} 줄 안 넘침`
+          `${w} 항목 안 넘침`
         )
       }
     },
-    "UC-31-09 보기 0개는 글 · 200개는 판 안 스크롤 · 없는 값은 자리글": async (
-      t
-    ) => {
-      await t.open()
-      await open(t, "none")
-      t.ok(/항목이 없습니다/.test(await t.$(panel).innerText()), "0개")
-      await t.page.keyboard.press("Escape")
-      await closed(t)
-      await open(t, "many")
-      const p = await t.rect(panel)
-      t.ok(p.y >= 0 && p.bottom <= 900, "화면 안")
-      t.ok(
-        await t
-          .$(panel)
-          .evaluate((el) => el.scrollHeight > el.clientHeight + 100),
-        "스크롤"
-      )
-      await t.page.keyboard.press("End")
-      await t.wait(100)
-      t.eq(await line(t), "200번 거래처", "끝")
-      await t.page.keyboard.press("Escape")
-      await closed(t)
-      t.eq(await t.$(text("ghost")).textContent(), "선택해 주십시오", "없는 값")
-    },
+    "UC-31-09 보기 0개는 글 · 200개는 패널 안 스크롤 · 없는 값은 자리 표시자":
+      async (t) => {
+        await t.open()
+        await open(t, "none")
+        t.ok(/항목이 없습니다/.test(await t.$(panel).innerText()), "0개")
+        await t.page.keyboard.press("Escape")
+        await closed(t)
+        await open(t, "many")
+        const p = await t.rect(panel)
+        t.ok(p.y >= 0 && p.bottom <= 900, "화면 안")
+        t.ok(
+          await t
+            .$(panel)
+            .evaluate((el) => el.scrollHeight > el.clientHeight + 100),
+          "스크롤"
+        )
+        await t.page.keyboard.press("End")
+        await t.wait(100)
+        t.eq(await line(t), "200번 거래처", "끝")
+        await t.page.keyboard.press("Escape")
+        await closed(t)
+        t.eq(
+          await t.$(text("ghost")).textContent(),
+          "선택해 주십시오",
+          "없는 값"
+        )
+      },
     "UC-31-10 SortMenu — 이름 · 값 · 체크 · 너비는 글 길이 · 아래가 안 밀림":
       async (t) => {
         await t.open()
@@ -445,7 +453,7 @@ const select = {
           await t.open({ density: d })
           t.eq((await t.rect("@sort")).h, h, `${d} 높이`)
           t.eq((await t.rect("@sort-chip")).h, 32, `${d} 칩 옆`)
-          t.eq((await t.rect(trig("fit-chip"))).h, 32, `${d} 칩 옆 칸`)
+          t.eq((await t.rect(trig("fit-chip"))).h, 32, `${d} 칩 옆 필드`)
         }
         t.ok(
           /^정렬 — 정렬 변경$/.test(
@@ -462,7 +470,7 @@ const select = {
       t.eq(await t.$("@base-count").textContent(), "0", "onChange")
       t.eq(await t.$("@base-value").textContent(), "null", "값")
     },
-    "UC-31-12 밀도 — 높이 · 글 · 세로 가운데 · 옆 버튼과 같음 · 판도 구역의 밀도":
+    "UC-31-12 밀도 — 높이 · 글 · 세로 가운데 · 옆 버튼과 같음 · 패널도 스코프의 밀도":
       async (t) => {
         for (const [d, h, fs] of DENS) {
           await t.open({ density: d })
@@ -478,16 +486,16 @@ const select = {
         t.eq(
           await t.$(panel).getAttribute("data-density"),
           "roomy",
-          "판의 밀도"
+          "패널의 밀도"
         )
-        t.eq((await t.rect(opt(0))).h, 48, "보기 줄 48")
-        t.ok((await t.css(panel, "box-shadow")) !== "none", "판의 그림자")
+        t.eq((await t.rect(opt(0))).h, 48, "보기 항목 48")
+        t.ok((await t.css(panel, "box-shadow")) !== "none", "패널의 그림자")
         await t.page.keyboard.press("Escape")
         await closed(t)
         await t.$("@sort-roomy").click()
         await t.page.getByRole("menu").waitFor()
         await t.still('[role="menu"]')
-        t.eq((await t.rect(".kui-menu-item")).h, 48, "정렬 메뉴 줄 48")
+        t.eq((await t.rect(".kui-menu-item")).h, 48, "정렬 메뉴 항목 48")
       },
     "UC-31-13 폼 값은 value · 처음 값 · 폼 동작": async (t) => {
       await t.open()
@@ -568,17 +576,17 @@ const select = {
       )
       t.ok(parseFloat(d) < 0.001, d)
     }),
-    "UC-31-14 강제 색상 — 선과 지금 줄이 보임": forced(async (t) => {
+    "UC-31-14 강제 색상 — 선과 지금 항목이 보임": forced(async (t) => {
       await t.open()
       t.eq(await t.css(trig("base"), "border-top-width"), "1px", "선")
       await t.$(trig("base")).focus()
       await t.page.keyboard.press("ArrowDown")
       await t.wait(250)
-      t.eq(await t.css(opt(0), "outline-width"), "2px", "지금 줄")
+      t.eq(await t.css(opt(0), "outline-width"), "2px", "지금 항목")
     }),
     "긴 글 — 360 · 320 · 세 밀도 넘침 0": noOverflow,
-    "열린 판 axe 0 — 네 테마": openAxe((t) => open(t, "inco")),
-    "빈 판 axe 0 — 네 테마": openAxe((t) => open(t, "none")),
+    "열린 패널 axe 0 — 네 테마": openAxe((t) => open(t, "inco")),
+    "빈 패널 axe 0 — 네 테마": openAxe((t) => open(t, "none")),
     "열린 정렬 메뉴 axe 0 — 네 테마": openAxe(async (t) => {
       await t.$("@sort").click()
       await t.page.getByRole("menu").waitFor()
@@ -589,7 +597,7 @@ const select = {
 const multi = {
   slug: "multi-select",
   tests: {
-    "열린 판 axe 0 — 네 테마": openAxe((t) => open(t, "cut")),
+    "열린 패널 axe 0 — 네 테마": openAxe((t) => open(t, "cut")),
     "UC-33-01 둘을 골라도 열린 채 · 체크 둘 · 쉼표로 이은 글": async (t) => {
       await t.open()
       await open(t, "base")
@@ -609,18 +617,22 @@ const multi = {
       )
       t.eq(await t.$("@base-count").textContent(), "2", "onChange")
     },
-    "UC-33-02 다 끄면 자리글 · 빈 목록": async (t) => {
+    "UC-33-02 다 끄면 자리 표시자 · 빈 목록": async (t) => {
       await t.open()
       await open(t, "base")
       await t.$(opt(0)).click()
       await t.$(opt(0)).click()
-      t.eq(await t.$(text("base")).textContent(), "선택해 주십시오", "자리글")
+      t.eq(
+        await t.$(text("base")).textContent(),
+        "선택해 주십시오",
+        "자리 표시자"
+      )
       t.eq(await t.$("@base-value").textContent(), "", "값")
     },
-    "UC-33-03 다섯 — 한 줄 말줄임 · 칸 너비 그대로 · 올림과 포커스에 툴팁":
+    "UC-33-03 다섯 — 한 줄 말줄임 · 필드 너비 그대로 · 올림과 포커스에 툴팁":
       async (t) => {
         await t.open()
-        t.eq((await t.rect(trig("cut"))).w, 160, "칸 너비")
+        t.eq((await t.rect(trig("cut"))).w, 160, "필드 너비")
         t.ok(
           await t
             .$(text("cut"))
@@ -689,7 +701,7 @@ const multi = {
         t.ok(await focusIs(t, trig("base")), "포커스")
         t.eq(await t.$("@base-value").textContent(), "ready", "값 유지")
       },
-    "05 10-20 열린 채 Tab은 판을 닫고 다음 필드": async (t) => {
+    "05 10-20 열린 채 Tab은 패널을 닫고 다음 필드": async (t) => {
       await t.open()
       await t.$(trig("base")).focus()
       await t.page.keyboard.press("Enter")
@@ -702,7 +714,7 @@ const multi = {
       t.eq(await t.focused(), "after", "다음 필드")
       t.eq(await t.$("@base-value").textContent(), "wait", "값 유지")
     },
-    "UC-33-05 잘려도 전체 글이 읽힘 · aria-multiselectable · 줄마다 선택":
+    "UC-33-05 잘려도 전체 글이 읽힘 · aria-multiselectable · 항목마다 선택":
       async (t) => {
         await t.open()
         t.ok(
@@ -721,10 +733,10 @@ const multi = {
               els.map((e) => e.getAttribute("aria-selected")).join(",")
             ),
           "true,true,true,true,false,true",
-          "줄마다"
+          "항목마다"
         )
       },
-    "UC-33-06 거절 — 선 · 글 · 이 칸에 포커스 · 별표 안 읽힘": async (t) => {
+    "UC-33-06 거절 — 선 · 글 · 이 필드에 포커스 · 별표 안 읽힘": async (t) => {
       await t.open()
       t.ok(!/\*/.test(await name(t, "req")), "별표")
       t.ok(/받을 상태 필수/.test(await name(t, "req")), "필수")
@@ -779,7 +791,7 @@ const multi = {
       await t.page.waitForURL(/state=/)
       t.eq(new URL(t.page.url()).searchParams.getAll("state"), ["wait"], "값")
     }),
-    "UC-33-09 같은 줄을 빠르게 두 번 — 켰다 꺼짐 · 열린 채": async (t) => {
+    "UC-33-09 같은 항목을 빠르게 두 번 — 켰다 꺼짐 · 열린 채": async (t) => {
       await t.open()
       await open(t, "base")
       // 시계무관: 같은 항목을 누를 때마다 켜고 끈다(여러 고르기 · 패널은 열린 채) — 사이와 무관
@@ -787,11 +799,13 @@ const multi = {
       t.eq(await t.$("@base-value").textContent(), "", "값")
       t.eq(await t.page.locator(panel).count(), 1, "열린 채")
     },
-    "UC-33-10 360 · 320 — 판이 화면 안 · 줄바꿈 · 칸은 말줄임": async (t) => {
+    "UC-33-10 360 · 320 — 패널이 화면 안 · 줄바꿈 · 필드는 말줄임": async (
+      t
+    ) => {
       for (const w of [360, 320]) {
         await t.page.setViewportSize({ width: w, height: 700 })
         await t.open()
-        t.eq((await t.rect(trig("long"))).h, 32, `${w} 칸 한 줄`)
+        t.eq((await t.rect(trig("long"))).h, 32, `${w} 필드 한 줄`)
         await open(t, "long")
         const p = await t.rect(panel)
         t.ok(p.x >= 0 && p.right <= w, `${w} 화면 안`)
@@ -799,7 +813,7 @@ const multi = {
         t.eq(await t.overflow(), 0, `${w} 넘침`)
       }
     },
-    "UC-33-11 보기 0개 · 읽기 전용 · 저장 중 · 비활성 · 밀도 · 구역의 밀도":
+    "UC-33-11 보기 0개 · 읽기 전용 · 저장 중 · 비활성 · 밀도 · 스코프의 밀도":
       async (t) => {
         await t.open({ density: "compact" })
         await open(t, "none")
@@ -819,7 +833,7 @@ const multi = {
         )
         t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
         await open(t, "roomy")
-        t.eq((await t.rect(opt(0))).h, 48, "판의 밀도")
+        t.eq((await t.rect(opt(0))).h, 48, "패널의 밀도")
         for (const [d, h] of DENS) {
           await t.open({ density: d })
           t.eq((await t.rect(trig("base"))).h, h, d)

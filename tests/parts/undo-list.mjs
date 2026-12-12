@@ -26,7 +26,7 @@ export default [
           const y = (await t.rect(item("list", 1))).y
           await t.dbl(t.page.locator(del("list", "친환경 완충재")))
           await t.page.locator(undoBtn("list", "친환경 완충재")).waitFor()
-          t.eq((await t.rect(item("list", 1))).y, y, "그 자리")
+          t.eq((await t.rect(item("list", 1))).y, y, "같은 위치")
           t.eq(
             await t.page
               .locator(`${item("list", 1)} .kui-undo-text`)
@@ -61,7 +61,7 @@ export default [
             "알림 바탕"
           )
         },
-      "실행 취소 — 같은 자리 · onUndo 한 번 · 「복원했습니다」 · 포커스는 살린 줄의 삭제(UC-43-02 · 05 30-15)":
+      "실행 취소 — 같은 위치 · onUndo 한 번 · 「복원했습니다」 · 포커스는 살린 항목의 삭제(UC-43-02 · 05 30-15)":
         async (t) => {
           // 0.5초 막음은 performance.now로 측정한다 — 쥔 시계로(두 번 클릭 사이가 부하에서 0.5초를 넘으면 두 번째 클릭이 다시 지운다)
           await t.openHeld()
@@ -88,7 +88,7 @@ export default [
           )
           t.eq(await status(t, "list"), "복원했습니다", "한 번 읽음")
         },
-      "둘을 연달아 — 줄마다 따로 남고 다음 삭제가 앞 것을 지우지 않음 · 둘 다 복원(UC-43-03 · 05 30-19)":
+      "둘을 연달아 — 항목마다 따로 남고 다음 삭제가 앞 것을 지우지 않음 · 둘 다 복원(UC-43-03 · 05 30-19)":
         async (t) => {
           await t.open()
           await hydrated(t, del("list", "이중골 택배 박스"))
@@ -151,7 +151,7 @@ export default [
           "남음"
         )
       },
-      "서버가 거절하면 되살아나고 포커스는 그 줄의 삭제(UC-43-08)": async (
+      "서버가 거절하면 되살아나고 포커스는 그 항목의 삭제(UC-43-08)": async (
         t
       ) => {
         await t.open()
@@ -211,17 +211,17 @@ export default [
           "올림 foreground"
         )
       },
-      "grid — 칸 아래 버튼 · 360 · 320 넘침 0(UC-43-10)": async (t) => {
+      "grid — 셀 아래 버튼 · 360 · 320 넘침 0(UC-43-10)": async (t) => {
         await t.open()
         const c = await t.rect(`${item("grid", 0)} .kui-undo-content`)
         const b = await t.rect(del("grid", "이중골 택배 박스"))
-        t.ok(b.y >= c.bottom - 0.5, "버튼은 칸 아래")
+        t.ok(b.y >= c.bottom - 0.5, "버튼은 셀 아래")
         await t.page.locator(del("grid", "이중골 택배 박스")).click()
         await t.page.locator(undoBtn("grid", "이중골 택배 박스")).waitFor()
         t.eq(
           await t.page.locator(`${item("grid", 0)}`).getAttribute("data-gone"),
           "",
-          "grid도 그 칸 자리"
+          "grid도 그 셀 위치"
         )
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
