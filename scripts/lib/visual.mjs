@@ -54,7 +54,7 @@ if (
   )
   process.exit(2)
 }
-// 기본 자리가 OS 임시 폴더로 돌아가면 재시동 · 매일 청소에 승인 기준 그림이 지워진다(scripts/lib/cache-dir.mjs) — 환경 변수로 일부러 준 것만 허용
+// 기본 자리가 OS 임시 폴더로 돌아가면 재시동 · 매일 청소에 승인 기준 이미지가 지워진다(scripts/lib/cache-dir.mjs) — 환경 변수로 일부러 준 것만 허용
 if (
   (!process.env.VISUAL_BASE && underTmp(BASE_CACHE)) ||
   (!process.env.VISUAL_TMP && underTmp(RUN_DIR))
