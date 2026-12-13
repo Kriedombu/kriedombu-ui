@@ -82,10 +82,7 @@ export default function StepperDemo() {
           />
         </div>
       </Section>
-      <Section
-        id="move"
-        title="지금 단계가 옮겨 감 — 바가 늘고 줆 0.3초(W2 D2 79)"
-      >
+      <Section id="move" title="지금 단계가 옮겨 감 — 바가 늘고 줆 0.3초">
         <Stepper data-testid="move" label="옮기는 진행 단계" steps={moving} />
         <div className="demo-row">
           <Button

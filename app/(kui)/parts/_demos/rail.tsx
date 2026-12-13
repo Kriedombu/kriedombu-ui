@@ -325,7 +325,7 @@ export default function RailDemo() {
       </Section>
       <Section
         id="fold"
-        title="접힌 안(너비 0)에서 시작 — 접고 펼침 150ms(51 펼침과 같은 모션 · W2 D2 91)"
+        title="접힌 안(너비 0)에서 시작 — 접고 펼침 150ms(51 펼침과 같은 모션)"
       >
         <Button
           variant="outline"

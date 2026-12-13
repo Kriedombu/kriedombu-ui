@@ -254,7 +254,7 @@
     padding: 0;
     list-style: none;
   }
-  /* 78 세로 — 옆 영역 목차(가이드 D4-1 · Carbon 문서 셸 왼쪽 목차 패턴). 한 줄에 하나 · 항목 사이 4 · 항목 안 8/12 · 글은 본문 색 · 밑줄 없음.
+  /* 78 세로 — 옆 영역 목차(Carbon 문서 셸 왼쪽 목차 패턴). 한 줄에 하나 · 항목 사이 4 · 항목 안 8/12 · 글은 본문 색 · 밑줄 없음.
      지금 섹션(aria-current="location")은 81 사이드 내비게이션의 지금 위치와 같은 역할 — 바탕 nav-active · 글 accent-soft-foreground(--link는
      nav-active 위 4.39로 AA에 못 미침 — 81과 같은 이유) · 왼쪽 밴드 2 accent(81 밴드와 같은 너비) */
   .kui-anchor-nav[data-orientation="vertical"] .kui-anchor-list {
@@ -413,11 +413,11 @@
       var(--kui-ease-out-css);
   }
   /* 얇아진 만큼(안쪽 높이 차 = --kui-gut) 아래 바깥 여백을 같은 시간 · 곡선으로 더한다 — 문서 흐름 안의 높이가 늘 같아 아래 내용이 밀리지 않는다.
-     밀리면 브라우저의 스크롤 고정(CSS Scroll Anchoring — W3C css-scroll-anchoring)이 아래 내용을 붙잡고 scrollY를 고쳤다(사용하는 앱 실측 240 → 224 · D8 후속).
+     밀리면 브라우저의 스크롤 고정(CSS Scroll Anchoring — W3C css-scroll-anchoring)이 아래 내용을 붙잡고 scrollY를 고쳤다(사용하는 앱 실측 240 → 224).
      고정을 끄지 않고 이유(붙은 헤더의 흐름 안 높이 변화)를 없앤다 — 셸 전체의 고정을 끄면 뒤로 가기에서 파이어폭스가 위치를 복원하지 못했다(화면1 UC-10 300 → 22).
      보이는 모양은 그대로 — 여백은 붙은 헤더 뒤(위로 지나간 영역)에 있어 64 넘게 내린 동안 보이지 않는다 */
   .kui-site-header[data-scrolled] {
-    /* kui-allow outer-margin: 형제 사이 간격이 아니라 얇아진 높이를 문서 흐름에 되돌리는 값 — 붙은 헤더 뒤에 있어 보이지 않고, 없으면 스크롤 고정이 scrollY를 고친다(D8 후속) */
+    /* kui-allow outer-margin: 형제 사이 간격이 아니라 얇아진 높이를 문서 흐름에 되돌리는 값 — 붙은 헤더 뒤에 있어 보이지 않고, 없으면 스크롤 고정이 scrollY를 고친다 */
     margin-bottom: var(--kui-gut);
   }
   /* 헤더 안에 포커스가 들어올 때 — 붙은 헤더는 늘 보이는데 위 여백(scroll-padding-top)이 「가려졌다」고 보고 화면을 끌어올린다(크롬 실측 500 → 50).

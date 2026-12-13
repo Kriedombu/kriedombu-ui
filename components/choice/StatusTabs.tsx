@@ -1,6 +1,6 @@
 // 상태 필터 링크(명세 38) — 원본 대런 웹 query-chips.tsx · 어드민 stats-view.tsx. 주소를 바꾸는 링크라 자바스크립트 없이도 된다
 // variant 둘: 줄바꿈(기본) · 한 줄(wrap={false} — 넘치면 칩 줄이 제 안에서 가로로 스크롤. 높이가 정해진 바 · 좁은 헤더 행. Material 3 scrollable tabs).
-// 한 줄 variant가 없어 높이 40 바에서 줄을 바꿔 위아래로 넘쳤다(D10 F3 — 어드민 검토 바)
+// 한 줄 variant가 없어 높이 40 바에서 줄을 바꿔 위아래로 넘쳤다
 import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 

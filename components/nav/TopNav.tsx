@@ -6,7 +6,7 @@
 //   아래 1px separator 선은 내리기 전에도 늘
 //   측정한 높이를 --kui-header-h(114)에 적고, 안에 포커스가 있는 동안 <html data-focus-in-header>(108).
 //   얇아진 만큼(--kui-gut) 아래 바깥 여백을 같은 모션으로 더해 문서 흐름 안의 높이는 그대로 — 아래 내용이 밀리지 않아 브라우저 스크롤 고정이
-//   scrollY를 고치지 않는다(D8 후속 · nav.css 80)
+//   scrollY를 고치지 않는다(nav.css 80)
 // - NavLinks · NavDrawer: wideFrom(768 · 1024)부터 가로 메뉴, 그 아래는 메뉴 버튼 + 왼쪽 드로어(58). 너비는 셸을 감싼 컨테이너(Shell)로 측정한다
 //   지금 위치는 굵은 글 + 아래 2px(가로) · 바탕 nav-active + 글 accent-soft-foreground + 시작 쪽 2px accent 밴드 + 굵은 글(드로어 — 81 사이드바와 같은 형태). 굵어져도 너비는 그대로(굵은 글을 같은 셀에 숨겨 너비를 잡음)
 // - HeaderIconLink: 아이콘 + 겹친 수(70 CountBadge.Anchor) — 이름은 「장바구니 4개」. isWideOnly면 1024 아래에서 접힌다
@@ -257,7 +257,7 @@ export function NavDrawerRow({
   )
 }
 
-// 점 붙은 이름(NavDrawer.Row)은 클라이언트 컴포넌트 안에서만 — 서버 컴포넌트는 NavDrawerRow(D6 · check:exports)
+// 점 붙은 이름(NavDrawer.Row)은 클라이언트 컴포넌트 안에서만 — 서버 컴포넌트는 NavDrawerRow(check:exports)
 export const NavDrawer = Object.assign(NavDrawerRoot, { Row: NavDrawerRow })
 
 export type HeaderIconLinkProps = DomProps & {

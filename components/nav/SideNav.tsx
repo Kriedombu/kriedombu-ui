@@ -92,7 +92,7 @@ const hrefsOf = (groups: readonly SideNavGroup[]) =>
 
 export type SideNavRootProps = SideNavProps & { children: ReactNode }
 
-/** 루트 — 사이드바 · 메뉴 버튼 · 접기 버튼이 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로 — D6) */
+/** 루트 — 사이드바 · 메뉴 버튼 · 접기 버튼이 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로) */
 export function SideNavRoot({ children, ...props }: SideNavRootProps) {
   const { isRail, defaultIsRail = false, onRailChange, current, items } = props
   const [own, setOwn] = useState(defaultIsRail)
@@ -644,7 +644,7 @@ export function SideNavRailToggle(rest: DomProps) {
 }
 
 // 점 붙은 이름(SideNav.Root)은 클라이언트 컴포넌트 안에서만 — "use client" 파일의 내보낸 값은 서버에서 참조 하나라
-// 속성(.Root)이 없다. 서버 컴포넌트는 이름 내보내기(SideNavRoot · SideNavTrigger · SideNavRailToggle)로 import한다(D6 · check:exports)
+// 속성(.Root)이 없다. 서버 컴포넌트는 이름 내보내기(SideNavRoot · SideNavTrigger · SideNavRailToggle)로 import한다(check:exports)
 export const SideNav = Object.assign(SideNavBase, {
   Root: SideNavRoot,
   Trigger: SideNavTrigger,

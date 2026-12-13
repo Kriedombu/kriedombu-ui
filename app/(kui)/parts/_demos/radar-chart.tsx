@@ -37,7 +37,7 @@ export default function RadarDemo() {
       </Section>
       <Section
         id="change"
-        title="처음 보일 때 · 값이 바뀔 때 영역이 가운데에서 펼쳐짐 0.42초(W2 D2 99)"
+        title="처음 보일 때 · 값이 바뀔 때 영역이 가운데에서 펼쳐짐 0.42초"
       >
         <RadarChange />
       </Section>

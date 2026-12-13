@@ -2,7 +2,7 @@
 //   check [폴더 · 파일…] [--max-allow n]  오버라이드 검사(components/lint/overrides.ts) · 루트에만 묶인 테마 블록(components/lint/theme-root.ts) · 억제 주석 장부 · Pretendard 버전
 //   render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]  그린 페이지 검사(kriedombu-ui/testing checkRender) — 앱의 playwright로.
 //               --setup: 검사 전에 한 번 호출하는 setup 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …) — 로그인 뒤 화면을 검사한다.
-//               같은 브라우저 컨텍스트이라 준비가 남긴 쿠키 · 저장소가 이어진다(Playwright 인증 문서의 setup 패턴 · D10 F4). 준비가 실패하면 검사하지 못함
+//               같은 브라우저 컨텍스트이라 준비가 남긴 쿠키 · 저장소가 이어진다(Playwright 인증 문서의 setup 패턴). 준비가 실패하면 검사하지 못함
 //   hook lint   Claude Code PostToolUse — 고친 파일 하나에 앱의 ESLint(kriedombu-ui/eslint 포함 · 앱 설정 그대로) · 오버라이드 검사(검사할 폴더 checkDirs 안 파일만 — hook stop과 같은 설명). 걸리면 종료 2(표준 오류가 에이전트에게)
 //   hook stop   Claude Code Stop — check 전체 · render(package.json "kriedombu-ui".render.paths 또는 KUI_RENDER_URLS · setup 모듈 render.setup). 걸리면 종료 2(끝내지 못함)
 //               검사할 서버는 이 앱의 것만(appServer — 떠 있는 이 앱의 next dev(.next/dev/lock) · 없으면 next build → 빈 포트 next start).

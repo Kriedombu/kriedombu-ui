@@ -46,7 +46,7 @@
     padding-block: var(--kui-sec);
     background: var(--accent-soft);
   }
-  /* 밴드 안 상위 링크는 둘레 글 색 — --link가 accent-soft 위 4.39(웹 라이트 · AA 못 미침)라 /guide 헤더 패널과 같은 tone inherit 패턴(권고-기록 2026-12-01 D4) · 밑줄은 그대로 */
+  /* 밴드 안 상위 링크는 둘레 글 색 — --link가 accent-soft 위 4.39(웹 라이트 · AA 못 미침)라 /guide 헤더 패널과 같은 tone inherit 패턴 · 밑줄은 그대로 */
   .kui-page-band .kui-page-parent .kui-back-link {
     color: inherit;
   }

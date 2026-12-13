@@ -103,7 +103,7 @@ export function Sheet({
   const overlay = useOverlay({
     trigger,
     isOpen,
-    // 처음 그림 뒤 트리거가 보일 때만 연다 — 너비마다 다른 드로어가 있을 때 숨긴 쪽이 열리지 않게(backlog 49)
+    // 처음 그림 뒤 트리거가 보일 때만 연다 — 너비마다 다른 드로어가 있을 때 숨긴 쪽이 열리지 않게
     defaultOpen: trigger ? false : defaultOpen,
     onOpenChange,
     fallback: firstNavLink,

@@ -5,7 +5,7 @@
   "import": "import { SideNavRoot } from \"kriedombu-ui\"",
   "summary": "어드민 왼쪽 사이드바 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
   "avoid": "웹 헤더 메뉴는 NavLinks · NavDrawer · 점 표기(SideNav.Root)는 서버 컴포넌트에서 undefined — 이름 SideNavRoot · SideNavTrigger · SideNavRailToggle로(서버에서도 됨)",
-  "description": "루트 — 사이드바 · 메뉴 버튼 · 접기 버튼이 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로 — D6)",
+  "description": "루트 — 사이드바 · 메뉴 버튼 · 접기 버튼이 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로)",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",

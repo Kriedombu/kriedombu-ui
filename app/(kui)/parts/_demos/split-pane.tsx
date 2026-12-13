@@ -79,7 +79,7 @@ export default function SplitPaneDemo() {
       </Section>
       <Section
         id="narrow"
-        title="부모 768 → 767 — 위아래로 이어지기만(아래 고정 이동 버튼 그룹 없음 — W2 판정 3-1)"
+        title="부모 768 → 767 — 위아래로 이어지기만(아래 고정 이동 버튼 그룹 없음)"
       >
         <Button
           variant="outline"

@@ -138,7 +138,7 @@ const active = () => {
 let warnedNoGuard = false
 
 export function requestLeave(go: () => void) {
-  // 안내 다이얼로그가 없는 앱에서 이동이 막히지 않게 — 개발 때는 루트에 다이얼로그가 없다고 알린다(D8 후속 · admin-web 보고)
+  // 안내 다이얼로그가 없는 앱에서 이동이 막히지 않게 — 개발 때는 루트에 다이얼로그가 없다고 알린다
   if (anyDirty() && !listeners.size && !warnedNoGuard) {
     warnedNoGuard = true
     if (process.env.NODE_ENV !== "production")

@@ -312,7 +312,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     // kui Button은 variant와 상관없이 HeroUI 클래스 button--primary를 단다 — data-variant가 있으면 그것만 본다(샘플 화면 대조 2026-12-03).
     // 클래스는 data-variant가 없는 버튼(HeroUI를 바로 쓴 것)에만
     // 잘려 안 보이는 버튼은 세지 않는다 — overflow가 visible이 아닌 조상(스크롤 컨테이너 · 잘라 냄)의 보이는 상자와 겹치는 곳이 1px 아래면 안 보임.
-    // 한 장씩 보이는 Rail itemSize="full" 배너는 항목을 모두 DOM에 둔다(D5) — 장마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨(D10 F5 · 웹 /presets/d-l1 · /kit/rail).
+    // 한 장씩 보이는 Rail itemSize="full" 배너는 항목을 모두 DOM에 둔다 — 장마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨.
     // 문서 스크롤(html · body)은 자르지 않는다(아래로 내리면 보임) · position: fixed는 조상의 잘라 냄을 벗어나므로 거기서 멈춘다
     // transform이 버튼과 자르는 상자 사이에 있으면 그 상자의 좌표계에서 하나씩 댄다(머리 주석)
     const clippedOut = (el: Element) => {

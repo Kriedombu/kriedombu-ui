@@ -113,7 +113,7 @@ export const SURFACE_REPLACES = {
   패널: `${handReplaces("서피스")}(바탕 · radius · 여백은 시스템이 정함)`,
 } as const
 
-/** 하드코딩 글자 크기 class 대신 쓸 것 — D14에서 Text · Heading이 생기면 이 글만 바꾼다(결정 후보 · 사용자 2026-12-03 승인 「날 글자 크기 class를 잡아 대신 쓸 것을 알리는 규칙」) */
+/** 하드코딩 글자 크기 class 대신 쓸 것 — Text · Heading이 생기면 이 글만 바꾼다 */
 export const FONT_SIZE_REPLACES =
   "페이지 헤더 PageHead · 섹션 제목 SectionHead · 긴 글 Prose — 그 밖의 글은 타이포그래피 스케일 var(--kui-t) · var(--kui-s) · var(--kui-b) · var(--kui-x)(밀도마다 값이 바뀐다)"
 /** 하드코딩 줄 높이 · 자간 대신 쓸 것 — 타이포그래피 스케일의 짝 */
@@ -225,7 +225,7 @@ export function radiusOf(util: string): string | null {
 }
 const isPadding = (u: string) => /^p[xytrblse]?-./.test(u)
 /** 테두리 너비 — border(-방향)(-너비) · ring(-너비) · inset-ring(-너비). 너비 0(border-0 · ring-0)은 테두리가 없다.
- *  ring은 box-shadow로 그리는 테두리라 카드 테두리와 같다(D10 F1 — 웹 직접 만든 카드 `shadow-surface ring-1`을 놓침) */
+ *  ring은 box-shadow로 그리는 테두리라 카드 테두리와 같다(직접 만든 카드 `shadow-surface ring-1`을 놓친 적이 있다) */
 const isBorderWidth = (u: string) => {
   const m = u.match(
     /^(?:border(?:-[xytrblse])?|ring|inset-ring)(?:-(\d+(?:\.\d+)?|\[[^\]]*px\]|\(length:[^)]*\)))?$/
@@ -234,7 +234,7 @@ const isBorderWidth = (u: string) => {
 }
 /** 그림자 — shadow · inset-shadow 뒤 이름이 테마 그림자 이름(shadows — kui-names.json · HeroUI 테마 surface · field · overlay)이면 그림자, 아니면
  *  색(역할 · 팔레트 · 낱말 색 · 색 임의 값)이 아니고 none이 아닐 때 그림자. Tailwind 4는 `shadow-이름`을 테마 --shadow-이름이 있으면 그림자로 먼저 읽는다 —
- *  색 역할과 이름이 겹쳐도(surface) 그림자다. 크기 이름(sm · lg …) 닫은 목록은 웹 직접 만든 카드 `bg-surface p-5 shadow-surface`를 놓쳤다(D10 F1) */
+ *  색 역할과 이름이 겹쳐도(surface) 그림자다. 크기 이름(sm · lg …) 닫은 목록은 웹 직접 만든 카드 `bg-surface p-5 shadow-surface`를 놓쳤다 */
 const isShadow = (
   u: string,
   roles: ReadonlySet<string>,

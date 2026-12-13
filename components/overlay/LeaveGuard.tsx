@@ -1,7 +1,7 @@
 "use client"
 
 // 61 이탈 확인 다이얼로그 — 앱 루트에 하나. 폼은 useLeaveGuard(behavior), 저장소는 behavior/leave-guard-store.ts
-// 이 다이얼로그가 없으면 useLeaveGuard만으로는 묻지 않고 옮긴다(admin-web D8 보고 — README 설치 섹션에 항목이 없었다). 개발 때는 저장소가 알린다
+// 이 다이얼로그가 없으면 useLeaveGuard만으로는 묻지 않고 옮긴다. 개발 때는 저장소가 알린다
 import { useEffect, useSyncExternalStore } from "react"
 
 import {

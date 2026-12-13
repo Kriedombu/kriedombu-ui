@@ -193,18 +193,33 @@ for (const f of tracked.filter(
           )
     })
 }
-// ⑦ 내부 기록 번호(term-map RECORD_NO) — 패키지 글에만. 앱 개발자는 결정 · 단계 · 회차 기록을 볼 수 없다
+// ⑦ 내부 기록 번호(term-map RECORD_NO) — 패키지 글과 컴포넌트 페이지(app/(kui))의 보이는 글. 앱 개발자는 결정 · 단계 · 회차 기록을 볼 수 없다.
+//   컴포넌트 페이지는 사이트에 그려지는 글만 본다 — 주석 줄(// · * · /* · {/*로 시작)과 줄 끝 // 주석은 뺀다
+const isKuiPage = (f) => f.startsWith("app/(kui)/") && /\.(tsx?|mjs)$/.test(f)
+const shown = (line) => {
+  const t = line.trim()
+  if (/^(\/\/|\*|\/\*|\{\/\*)/.test(t)) return ""
+  return line
+    .replace(/\{?\/\*.*?\*\/\}?/g, "")
+    .replace(/(^|\s)\/\/(?!\S*["'`]).*$/, "")
+}
+// 가이드의 근거 문서 표는 레포 안 문서를 출처로 보이는 기능이다 — 컴포넌트 페이지에서는 한글 이름 문서 정규식만 뺀다
+const RECORD_KUI = RECORD_NO.filter((re) => !re.source.startsWith("docs"))
 let recordFiles = 0
-for (const f of tracked.filter((f) => exists(f) && isPkg(f))) {
+for (const f of tracked.filter(
+  (f) => exists(f) && (isPkg(f) || isKuiPage(f))
+)) {
   recordFiles++
+  const kui = isKuiPage(f)
   readFileSync(path.join(root, f), "utf8")
     .split("\n")
-    .forEach((line, i) => {
-      for (const re of RECORD_NO) {
+    .forEach((raw, i) => {
+      const line = kui ? shown(raw) : raw
+      for (const re of kui ? RECORD_KUI : RECORD_NO) {
         const m = line.match(re)
         if (m)
           failures.push(
-            `${f}:${i + 1} 「${line.trim().slice(0, 60)}」 — 내부 기록 번호 「${m[0]}」는 패키지 글에 두지 않습니다(결정 200)`
+            `${f}:${i + 1} 「${line.trim().slice(0, 60)}」 — 내부 기록 번호 「${m[0]}」는 패키지 글 · 컴포넌트 페이지에 두지 않습니다(결정 200)`
           )
       }
     })

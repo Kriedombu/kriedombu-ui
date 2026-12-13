@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 110 이미지 영역 비율 — 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9(D9). 너비는 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
+  /* 110 이미지 영역 비율 — 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9. 너비는 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
   .kui-aspect {
     position: relative;
     display: block;
@@ -99,7 +99,7 @@
     line-height: var(--kui-x-lh);
     overflow-wrap: anywhere;
   }
-  /* 89 시드 색 자리 표시자(D9) — Radix Avatar soft variant: 바탕 3단 · 글 12단(높은 대비). 값은 테마의 역할 --placeholder-n · --placeholder-n-foreground(components/theme/placeholder.ts) */
+  /* 89 시드 색 자리 표시자 — Radix Avatar soft variant: 바탕 3단 · 글 12단(높은 대비). 값은 테마의 역할 --placeholder-n · --placeholder-n-foreground(components/theme/placeholder.ts) */
   .kui-photo-fallback[data-placeholder="tone"] {
     display: block;
     background: var(--_tone);
@@ -182,7 +182,7 @@
       display: none;
     }
   }
-  /* 89 줄무늬 사진 자리 표시자(D9) — 135° 줄 14 · 틈 14(웹 보일러플레이트 PhotoPlaceholder). 색은 역할: 줄 surface-tertiary · 바탕 템플릿의 surface-secondary */
+  /* 89 줄무늬 사진 자리 표시자 — 135° 줄 14 · 틈 14(웹 보일러플레이트 PhotoPlaceholder). 색은 역할: 줄 surface-tertiary · 바탕 템플릿의 surface-secondary */
   .kui-photo-fallback[data-placeholder="stripes"] {
     background: repeating-linear-gradient(
       135deg,
@@ -410,7 +410,7 @@
     cursor: default;
     background: var(--_bg);
   }
-  /* 앞뒤 화살표(controls="sides" · D9) — 행 양 끝 위에 겹침. 형태는 90 Gallery 화살표(바탕 surface 90% · 선 border · 끝에서 8 · 세로 가운데) */
+  /* 앞뒤 화살표(controls="sides") — 행 양 끝 위에 겹침. 형태는 90 Gallery 화살표(바탕 surface 90% · 선 border · 끝에서 8 · 세로 가운데) */
   .kui-rail-track {
     position: relative;
     min-width: 0;

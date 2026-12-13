@@ -144,7 +144,7 @@ export default function LinkCardDemo() {
       </Section>
       <Section
         id="media"
-        title="이미지 영역 · 위 글(D9) — 세로: 그림이 위 · 양옆 끝까지"
+        title="이미지 영역 · 위 글 — 세로: 그림이 위 · 양옆 끝까지"
         note="media에 89 Photo(장식 — alt 빈 글) · 위 글은 제목 위. 링크 이름은 카드 안 글 전체(위 글 · 제목 · 보조 글)"
       >
         <CardGrid size="md">
@@ -199,7 +199,7 @@ export default function LinkCardDemo() {
       </Section>
       <Section
         id="horizontal"
-        title="가로(D9) — 그림 왼쪽 96 · 글 오른쪽 · 위 맞춤"
+        title="가로 — 그림 왼쪽 96 · 글 오른쪽 · 위 맞춤"
       >
         <div
           style={{ display: "grid", gap: 12, maxWidth: 560 }}

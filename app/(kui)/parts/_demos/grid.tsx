@@ -76,7 +76,7 @@ export default function GridDemo() {
       ))}
       <Section
         id="card-variant"
-        title="카드 variant와 그리드 gap — flush 열 16 · 행 max(--card-p, 16) · inset 그 0.75(W2 판정 4-3)"
+        title="카드 variant와 그리드 gap — flush 열 16 · 행 max(--card-p, 16) · inset 그 0.75"
       >
         <div style={{ display: "grid", gap: 24 }}>
           {(["flush", "inset"] as const).map((v) => (
@@ -259,7 +259,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="split-filter"
-        title="Split filter — 왼쪽 필터 열 208 + 32 · 열 오른쪽 세로선 · 759는 왼쪽 열 숨김(W2 판정 3-3) · 드로어 버튼 슬롯 FilterToggle은 그 너비에서만"
+        title="Split filter — 왼쪽 필터 열 208 + 32 · 열 오른쪽 세로선 · 759는 왼쪽 열 숨김 · 드로어 버튼 슬롯 FilterToggle은 그 너비에서만"
       >
         <Wide label="왼쪽 필터 영역">
           {[759, 760].map((w) => (

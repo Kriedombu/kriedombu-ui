@@ -311,7 +311,7 @@ export default function PhotoDemo() {
             overflow: "hidden",
           }}
         >
-          <p style={{ margin: 0, padding: 16 }}>첫 UI 문구 영역</p>
+          <p style={{ margin: 0, padding: 16 }}>첫 화면 텍스트 영역</p>
           <Photo
             data-testid="fill-none"
             src={null}
