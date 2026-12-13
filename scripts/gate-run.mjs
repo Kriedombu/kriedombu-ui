@@ -27,6 +27,8 @@ import path from "node:path"
 
 import { cmdArgs } from "../bin/platform.mjs"
 
+import { userCache } from "./lib/cache-dir.mjs"
+
 const REPO = path.resolve(import.meta.dirname, "..")
 
 /** 게이트 단계 — package.json "gate"(또는 key — "gate:fast")의 `pnpm <이름>` 줄 */
@@ -139,10 +141,7 @@ async function main() {
     cwd: REPO,
     encoding: "utf8",
   }).stdout.trim()
-  const cacheRoot =
-    process.platform === "darwin"
-      ? path.join(os.homedir(), "Library/Caches/kriedombu-ui/gate-run")
-      : path.join(os.homedir(), ".cache/kriedombu-ui/gate-run")
+  const cacheRoot = userCache("gate-run")
   const OUT = path.join(cacheRoot, `${commit}-${part}`)
   mkdirSync(path.join(OUT, "logs"), { recursive: true })
   const statePath = path.join(OUT, "state.json")

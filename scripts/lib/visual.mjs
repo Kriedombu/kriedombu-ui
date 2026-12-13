@@ -26,23 +26,24 @@
 // - 마우스는 움직이지 않는다(올림 · 포커스 상태가 섞이지 않게)
 // - 주소: /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로 + 너비 CSS(위)
 import { createHash } from "node:crypto"
-import os from "node:os"
 import path from "node:path"
+
+import { underTmp, userCache } from "./cache-dir.mjs"
 
 export const REPO = path.resolve(import.meta.dirname, "../..")
 export const BASE_DIR = path.join(REPO, "research/기준-이미지")
 /** 커밋하는 sha256 목록 — 승인한 요소 스크린샷의 경로 · 바이트 수 · 너비 × 높이 · sha256 */
 export const SHA_FILE = path.join(BASE_DIR, "기준.sha256.json")
-/** 기준 PNG 캐시(레포 밖) — 파일 이름이 sha256이라 버전이 섞이지 않고 worktree끼리 함께 쓴다. VISUAL_BASE로 바꾼다 */
+/** 기준 PNG 캐시(레포 밖 · 사용자 캐시 폴더 — OS 임시 폴더는 3일 지난 파일을 지운다) — 파일 이름이 sha256이라 버전이 섞이지 않고 worktree끼리 함께 쓴다. VISUAL_BASE로 바꾼다 */
 export const BASE_CACHE = path.resolve(
-  process.env.VISUAL_BASE ?? path.join(os.tmpdir(), "kriedombu-ui-visual-base")
+  process.env.VISUAL_BASE ?? userCache("visual-base")
 )
-/** 이번 회차의 그림 · 차이 그림 · 결과.json 위치(레포 밖 · worktree마다 다름 — 다른 worktree의 회차가 지우지 않게). VISUAL_TMP로 바꾼다 */
+/** 이번 회차의 그림 · 차이 그림 · 결과.json 위치(레포 밖 · 사용자 캐시 폴더 — 승인을 며칠 기다릴 수 있다 · worktree마다 다름 — 다른 worktree의 회차가 지우지 않게).
+ *  check:visual은 시작할 때 이 폴더를 비운다 — 승인 전 회차를 남기려면 VISUAL_TMP로 다른 폴더를 준다 */
 export const RUN_DIR = path.resolve(
   process.env.VISUAL_TMP ??
-    path.join(
-      os.tmpdir(),
-      `kriedombu-ui-visual-${createHash("sha256").update(REPO).digest("hex").slice(0, 12)}`
+    userCache(
+      `visual-run-${createHash("sha256").update(REPO).digest("hex").slice(0, 12)}`
     )
 )
 if (
@@ -50,6 +51,16 @@ if (
 ) {
   console.error(
     `그림 캐시 · 회차 폴더는 레포 밖에 둔다 — ${BASE_CACHE} · ${RUN_DIR}`
+  )
+  process.exit(2)
+}
+// 기본 자리가 OS 임시 폴더로 돌아가면 재시동 · 매일 청소에 승인 기준 그림이 지워진다(scripts/lib/cache-dir.mjs) — 환경 변수로 일부러 준 것만 허용
+if (
+  (!process.env.VISUAL_BASE && underTmp(BASE_CACHE)) ||
+  (!process.env.VISUAL_TMP && underTmp(RUN_DIR))
+) {
+  console.error(
+    `그림 캐시 · 회차 폴더의 기본 자리는 OS 임시 폴더가 아니다(3일 지난 파일을 지움) — ${BASE_CACHE} · ${RUN_DIR}`
   )
   process.exit(2)
 }

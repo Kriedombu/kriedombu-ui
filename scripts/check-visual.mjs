@@ -11,7 +11,7 @@
 //      - 보임이 갈림(한쪽만 「안 보임」) → 넘음 · 목록에 없는 조각 → 「새 조각」 · 목록에 있는데 안 찍힘 → 「없어진 조각」(둘 다 실패 — 승인하면 목록에 들어가고 빠진다)
 //   좁히기(한 명령이 길면 샤드로): PARTS=<slug,…> · VISUAL_PART=<k>/<n>(컴포넌트 페이지 목록의 코드 예) · THEME · WIDTH · RADIUS · COMBOS=<처음>-<끝>(16 조합 순서) ·
 //   VISUAL_JOBS=<n>(한 브라우저 안 동시 페이지 수 · 기본 4). 샤드로 돌리면 이번에 찍은 조합 × 페이지의 항목만 대조한다
-//   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual-<레포 경로 해시>)에 이번 그림(바뀐 것 · 새것 — VISUAL_KEEP=all이면 모두) · 차이 그림 · 결과.json을 남긴다 —
+//   VISUAL_TMP(기본 사용자 캐시 폴더/kriedombu-ui/visual-run-<레포 경로 해시> — scripts/lib/cache-dir.mjs)에 이번 그림(바뀐 것 · 새것 — VISUAL_KEEP=all이면 모두) · 차이 그림 · 결과.json을 남긴다 —
 //   돌 때마다 그 폴더를 비우므로 샤드로 나눠 돌리며 나중에 승인할 것은 샤드마다 VISUAL_TMP를 달리 준다
 // - 실패(1): 넘음 · 기준 이미지 없음 · 새 조각 · 없어진 조각 · 찍기 실패 · 페이지 오류 · 기준 목록 없음. 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
 import { execFileSync } from "node:child_process"
