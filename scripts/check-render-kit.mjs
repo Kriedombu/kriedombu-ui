@@ -121,7 +121,7 @@ const CASES = [
         `<button class="button--primary">가</button><button class="button--primary">나</button><button class="button--primary">다</button>`
       )
     ),
-    [/주 동작 3개\(페이지\)/],
+    [/주요 액션 3개\(페이지\)/],
   ],
   [
     "empty-state block은 서피스",
@@ -140,7 +140,7 @@ const CASES = [
     doc(PANEL() + PANEL("", "s12")),
     [/서피스 radius 값 2가지 — 8px\(panel\) · 12px\(panel\)/],
   ],
-  ["주요 액션 셋", doc(PANEL(BTN(3))), [/주 동작 3개\(페이지\)/]],
+  ["주요 액션 셋", doc(PANEL(BTN(3))), [/주요 액션 3개\(페이지\)/]],
   // D10 F5 — 스크롤 컨테이너가 잘라 낸 버튼은 세지 않음(한 장씩 보이는 Rail 배너 — 슬라이드를 모두 DOM에 둠) · 엿보이는 장은 셈 · 문서 아래쪽은 셈
   [
     "스크롤 영역 밖 — 한 장씩 보이는 배너 4장(장마다 주요 액션 1)은 1 · 문서 아래쪽 주요 액션은 셈",
@@ -160,7 +160,7 @@ const CASES = [
         (_, i) => `<div style="flex:0 0 40%">장 ${i}${BTN(1)}</div>`
       ).join("")}</div>`
     ),
-    [/주 동작 3개\(페이지\)/],
+    [/주요 액션 3개\(페이지\)/],
   ],
   [
     "다이얼로그는 따로 — 페이지 2 · 다이얼로그 2는 통과, 다이얼로그 3은 위반",
@@ -169,7 +169,7 @@ const CASES = [
         `<div role="dialog" aria-label="확인">${BTN(2)}</div>` +
         `<div role="alertdialog" aria-label="지우기">${BTN(3)}</div>`
     ),
-    [/주 동작 3개\(다이얼로그 2\(지우기\)\)/],
+    [/주요 액션 3개\(다이얼로그 2\(지우기\)\)/],
   ],
   [
     "위치 — 셸 안 페이지 템플릿 · 셸 없는 템플릿 안 가운데 한 장은 통과(컴포지션 필드 allowedIn)",
@@ -229,7 +229,7 @@ const CASES = [
     doc(
       `<div data-slot="page-actions"><button class="kui-button" data-variant="outline"><span>복제</span></button>${ICON_BTN("초대")}</div>${PANEL()}`
     ),
-    [/액션 줄 아이콘 섞임 1 — 1개 없음\(복제\)/],
+    [/액션 바 아이콘 섞임 1 — 1개 없음\(복제\)/],
   ],
   // ⑧ 상품 사진 비율 하나(기초 5 · 결정 161 ④) — 보이는 세로 상품 카드의 data-ratio가 한 가지. 가로 variant · 숨은 카드는 세지 않음
   [
@@ -374,7 +374,7 @@ const CASES = [
         `<div style="width:fit-content">${PANEL("<p>신청</p>", "", CQ)}</div>` +
         `</div>`
     ),
-    [/크기 0인 칸 2 — panel 내용 너비 0\./],
+    [/크기 0인 컨테이너 2 — panel 내용 너비 0\./],
   ],
   [
     "글꼴을 불러오지 못함",

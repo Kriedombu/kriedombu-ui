@@ -555,7 +555,7 @@ export default [
       ) => {
         await t.open({ theme: "web" })
         const s = '[data-testid="busy"]'
-        t.ok(/2단계 중 1단계 · \d+초 지남/.test(await t.$(s).innerText()), "글")
+        t.ok(/2단계 중 1단계 · \d+초 경과/.test(await t.$(s).innerText()), "글")
         t.eq(
           await t.page.locator(`${s} [role="status"]`).count(),
           1,

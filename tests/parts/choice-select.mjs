@@ -208,7 +208,7 @@ const select = {
           /button "선택해 주십시오 바이어 필수"/.test(await name(t, "req")),
           `이름 ${await name(t, "req")}`
         )
-        t.ok(/라벨 없는 칸 필수/.test(await name(t, "aria")), "aria-label")
+        t.ok(/라벨 없는 필드 필수/.test(await name(t, "aria")), "aria-label")
         t.ok(!/\*/.test(await name(t, "star")), "별표 안 읽힘")
         t.eq(
           await t.css(

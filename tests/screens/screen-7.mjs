@@ -125,7 +125,7 @@ export default {
         t.eq(
           await t.page
             .locator('[role="alert"]')
-            .filter({ hasText: "일부 판을" })
+            .filter({ hasText: "일부 패널을" })
             .count(),
           1,
           "알림 한 번"

@@ -542,7 +542,8 @@ export default function GuidePage() {
                   <p className="m-0 text-sm">쓰지 않을 때: {r.not}</p>
                   <p className="m-0 text-sm">
                     예제 페이지:{" "}
-                    <TextLink href={r.example}>{r.example}</TextLink> · 파일{" "}
+                    <TextLink href={r.example}>{r.example}</TextLink>
+                    {" · 파일 "}
                     <code>{`kriedombu-ui/${r.file}`}</code>
                   </p>
                   <p className="m-0 text-sm">

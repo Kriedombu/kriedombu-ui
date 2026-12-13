@@ -245,7 +245,7 @@ export default {
       },
     "서버 필드 오류 — 그 필드에 포커스 · 알림 0": async (t) => {
       await start(t)
-      await answer(t, "칸 오류").click()
+      await answer(t, "필드 오류").click()
       await fill(t)
       await t.$("@save").click()
       await t.page.waitForFunction(

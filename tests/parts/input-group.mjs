@@ -108,7 +108,11 @@ export default {
       )
       const name = await axName(t, el)
       if (name !== null) t.eq(name, "홈페이지 https://", "이름(브라우저)")
-      t.eq(await described(el), "kg / 아래 글은 칸의 안쪽에 맞춥니다.", "설명")
+      t.eq(
+        await described(el),
+        "kg / 아래 글은 필드의 안쪽에 맞춥니다.",
+        "설명"
+      )
       t.eq(
         await control(t, "aria").getAttribute("aria-label"),
         "https:// 홈페이지",

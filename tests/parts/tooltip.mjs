@@ -180,7 +180,7 @@ export default [
           await t.page.mouse.move(...(await at(t, "side-bottom")))
           await t.page.waitForFunction(() =>
             [...document.querySelectorAll('[role="tooltip"]')].some((e) =>
-              /bottom 자리/.test(e.textContent)
+              /bottom 위치/.test(e.textContent)
             )
           )
           await t.wait(150)

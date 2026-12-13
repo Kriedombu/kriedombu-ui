@@ -459,7 +459,7 @@ export default [
           const id = await input.getAttribute("aria-describedby")
           t.ok(id, "이어짐")
           t.ok(
-            /같은 글을 입력해 주십시오/.test(
+            /같은 내용을 입력해 주십시오/.test(
               await input.evaluate((e) =>
                 e
                   .getAttribute("aria-describedby")
