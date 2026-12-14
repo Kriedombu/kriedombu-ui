@@ -35,7 +35,7 @@ export const PREVIEWS: Record<
   string,
   { frame: PvFrame; load: () => Promise<{ default: () => React.ReactNode }> }
 > = {
-${ks.map((k) => `  ${JSON.stringify(k)}: {\n    frame: ${JSON.stringify(frameOf(k))},\n    load: () => import(${JSON.stringify("./" + k)}),\n  },`).join("\n")}
+${ks.map((k) => `  ${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: {\n    frame: ${JSON.stringify(frameOf(k))},\n    load: () => import(${JSON.stringify("./" + k)}),\n  },`).join("\n")}
 }
 `
 }
