@@ -24,7 +24,9 @@
 //     컴포넌트 몸통 없이 적은 훅)과 컴포넌트 자기 페이지 사용법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
 //  ⑮ useSearchParams를 호출하는 코드 예는 Suspense 경계를 보인다(D10 ⑥ 고침 2 — 정적 경로의 next build 실패를 가르치지 않게)
 //  ⑯ 설치 줄의 버전 태그(#v<버전>)가 package.json version과 같다 — 패키지 문서 · 가이드(결정 167) · CHANGELOG 맨 위 버전 섹션도 같다(결정 196)
-//  ⑰ 컴포지션 린트 규칙 목록 = 원본 RULES(components/lint/rules.ts) — docs/checks.md 「### N rules」의 N · 표 행 이름 · 가이드 lint 안내의 「규칙 N」과 규칙 이름(결정 198 ③ — 직접 적은 수가 규칙을 더할 때마다 어긋났다)
+//  ⑰ 컴포지션 린트 규칙 목록 = 원본 RULES(components/lint/rules.ts) — docs/checks.md 「### N rules」의 N · 표 행 이름 · 가이드 lint 안내의 「규칙 N」과 규칙 이름(결정 198 ③ — 직접 적은 수가 규칙을 더할 때마다 어긋났다) ·
+//     패키지 문서 어디든 「N규칙」 · 「| 컴포지션 린트 규칙 | N |」(결정 208)
+//  ⑱ docs/intro.md Scale 표의 「데모 앱 컴포넌트 목록」 · 「템플릿 / 예제 페이지」 행 = 레지스트리 · examples/examples.json에서 센 수(결정 208)
 // 환경: USAGE_FILE · GUIDE_FILE · DOCS_FILE(문서 세트 대신 파일 하나) · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 테스트용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 사용법 블록 · 가이드 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -36,7 +38,7 @@ import { compileSnippets, packageOf } from "./lib/compile-snippets.mjs"
 import { lintSnippets } from "./lib/lint-snippets.mjs"
 import { entries, members, tokenNames } from "./lib/contract-read.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
-import { readDocs, setupSection, SETUP_DOC } from "./lib/docs.mjs"
+import { DOC_FILES, readDocs, setupSection, SETUP_DOC } from "./lib/docs.mjs"
 import { RULES } from "../components/lint/rules.ts"
 
 const root = path.resolve(import.meta.dirname, "..")
@@ -728,6 +730,48 @@ else {
   for (const r of RULE_NAMES)
     if (!new RegExp(`\\(${r}\\b`).test(lintNote))
       fail(`가이드 lint 안내에 규칙 ${r}의 설명(「(${r} …」)이 없다`)
+}
+// ⑰ 이어서 — 패키지 문서(README · docs 10) 어디든 손으로 적은 규칙 수(「N규칙」 · 「| 컴포지션 린트 규칙 | N |」) = RULES 수
+// (결정 208 — checks.md 제목만 보다가 intro.md · checks.md 표 · ai-agents.md에 16이 남았다)
+let ruleCounts = 0
+for (const doc of DOC_FILES) {
+  const text = readDocs(root, doc)
+  for (const m of text.matchAll(
+    /(\d+)\s?규칙|컴포지션 린트 규칙 \| (\d+) \|/g
+  )) {
+    ruleCounts++
+    if (Number(m[1] ?? m[2]) !== RULE_NAMES.length)
+      fail(
+        `${doc} 「${m[0]}」 — 원본 규칙은 ${RULE_NAMES.length}개(components/lint/rules.ts RULES)`
+      )
+  }
+}
+if (!process.env.DOCS_FILE && ruleCounts === 0)
+  fail("패키지 문서에서 규칙 수 표기를 하나도 못 찾음 — 찾는 패턴이 낡았음")
+
+// ⑱ docs/intro.md 「Scale」 표의 셀 수 있는 행 = 코드에서 센 수(결정 208 — 예제 페이지 10 ↔ 실제 7)
+// 데모 앱 컴포넌트 목록(레지스트리 · 단계별 — 0인 단계는 뺌) · 템플릿 / 예제 페이지(examples/examples.json frames · pages)
+{
+  const intro = readDocs(root, process.env.INTRO_FILE ?? "docs/intro.md")
+  const P = parts()
+  const byLayer = layers()
+    .map((l) => [l.name, P.filter((p) => p.layer === l.name).length])
+    .filter(([, n]) => n > 0)
+    .map(([name, n]) => `${name} ${n}`)
+    .join(", ")
+  const ex = JSON.parse(
+    readFileSync(path.resolve(root, "examples/examples.json"), "utf8")
+  )
+  const pages = ex.pages.length
+  const frames = ex.frames.length
+  for (const want of [
+    `| 데모 앱 컴포넌트 목록 | ${P.length} (${byLayer}) |`,
+    `| 템플릿 / 예제 페이지 | ${pages + frames} (셸 ${frames}, 페이지 ${pages}) / ${pages} |`,
+  ])
+    if (!intro.includes(want))
+      fail(
+        `docs/intro.md Scale 표에 「${want}」가 없다 — 코드에서 센 수와 다름`
+      )
 }
 
 if (failures.length) {

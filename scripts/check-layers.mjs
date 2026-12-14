@@ -9,8 +9,9 @@
 //  ⑦ 템플릿의 컨테이너 쿼리 이름(components/styles/templates.css의 container)은 kui가 아니다 — 컴포넌트가 쓰는 이름 kui를 템플릿이 가지면
 //     안쪽 컴포넌트의 @container kui 쿼리가 템플릿 너비를 측정한다(D10 ④ 데모 3A 너비 360에서 패널 버튼이 꽉 참으로 바뀐 것)
 //  ⑧ 패키지 컴포넌트 · 템플릿의 뒤로 주소(`back`이 든 href 식)는 BackButton으로만 그린다(규칙 4.7 「뒤로 자리」 · 결정 139) — COMPONENTS_DIR로 바꿈(위반 주입)
+//  ⑨ 데모 앱 코드(app/)의 컴포넌트 페이지 링크(「"/parts/<slug>」 · 쇼케이스 칸 slug="…")는 레지스트리 slug — 없는 slug는 404(결정 208)
 //  ⑤ docs/W2-컴포넌트판정.json — 열쇠가 모두 레지스트리의 slug · status는 좋음 · 다시 · 판정 안 됨 · date는 YYYY-MM-DD · 좋음 · 다시는 ref · words가 있음
-import { readdirSync, readFileSync } from "node:fs"
+import { globSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 
 import { judgements, layers, parts, screens } from "./lib/paths.mjs"
@@ -145,6 +146,28 @@ if (backHrefs === 0)
   failures.push(
     `${COMP_DIR} — 뒤로 주소를 받는 요소를 하나도 못 찾음(PageHead · DocumentPage가 있어야 함 — 찾는 패턴이 낡았음)`
   )
+// ⑨ 데모 앱 코드의 컴포넌트 페이지 링크 — 따옴표 · 백틱 바로 뒤의 `/parts/<slug>`와 쇼케이스 칸의 `slug="…"` — 는 레지스트리 slug다
+// (결정 208 — 쇼케이스 갤러리 progress-bar · donut-chart가 404였음). LAYERS_APP_DIR로 바꿈(위반 주입)
+const APP_DIR = process.env.LAYERS_APP_DIR ?? "app"
+const knownSlugs = new Set(P.map((p) => p.slug))
+let partLinks = 0
+for (const f of globSync(`${APP_DIR}/**/*.{ts,tsx}`)) {
+  const src = readFileSync(f, "utf8")
+  for (const m of src.matchAll(
+    /["'`]\/parts\/([a-z0-9-]+)\b|\bslug="([a-z0-9-]+)"/g
+  )) {
+    const slug = m[1] ?? m[2]
+    partLinks++
+    if (!knownSlugs.has(slug))
+      failures.push(
+        `${f} — 컴포넌트 페이지 링크 slug 「${slug}」가 레지스트리에 없다(404)`
+      )
+  }
+}
+if (partLinks === 0)
+  failures.push(
+    `${APP_DIR} — 컴포넌트 페이지 링크를 하나도 못 찾음(찾는 패턴이 낡았음)`
+  )
 // ⑤
 const J = judgements()
 const STATUS = ["좋음", "다시", "판정 안 됨"]
@@ -168,5 +191,5 @@ if (failures.length) {
 const by = names.map((n) => `${n} ${rows.filter((r) => r.layer === n).length}`)
 const good = Object.values(J).filter((j) => j.status === "좋음").length
 console.log(
-  `단계 검사 통과 — ${rows.length}행(컴포넌트 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}행(좋음 ${good}) · 뒤로 주소 ${backHrefs}곳 BackButton`
+  `단계 검사 통과 — ${rows.length}행(컴포넌트 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}행(좋음 ${good}) · 뒤로 주소 ${backHrefs}곳 BackButton · 컴포넌트 페이지 링크 ${partLinks}곳`
 )

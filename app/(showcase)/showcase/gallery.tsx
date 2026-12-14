@@ -230,7 +230,7 @@ const FEEDBACK = (
         <Tag>정기 주문</Tag>
       </Row>
     </Tile>
-    <Tile name="ProgressBar · Meter" slug="progress-bar">
+    <Tile name="ProgressBar · Meter" slug="progress">
       <Stack gap="item">
         <ProgressBar label="파일 업로드" value={40} />
         <Meter
@@ -249,7 +249,7 @@ const DATA = (
     <Tile name="DataTable" slug="data-table">
       <DataTable label="최근 주문" columns={COLUMNS} rows={ORDERS} />
     </Tile>
-    <Tile name="DonutChart" slug="donut-chart">
+    <Tile name="DonutChart" slug="chart-area-donut">
       <DonutChart
         data={[
           { id: "card", label: "카드", value: 62 },
