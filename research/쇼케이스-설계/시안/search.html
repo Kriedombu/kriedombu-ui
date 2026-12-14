@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko" data-kui-theme="seed-8" data-density="regular" data-radius="base">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검색 — 시안</title>
+<link rel="stylesheet" href="../../../components/styles/tokens.css">
+<link rel="stylesheet" href="../../../components/themes/darren-web.css">
+<link rel="stylesheet" href="../../../app/_themes/seeds.css">
+<link rel="stylesheet" href="시안.css">
+</head>
+<body data-theme="light">
+<script>
+  const q = new URLSearchParams(location.search)
+  if (q.has("dark")) document.body.dataset.theme = "dark"
+  addEventListener("DOMContentLoaded", () => {
+    if (q.has("dark")) for (const img of document.querySelectorAll("img[data-dark]")) img.src = img.dataset.dark
+    if (!q.has("drawer")) document.querySelector(".drawer")?.remove()
+    for (const img of document.querySelectorAll("img.n2")) {
+      const fit = () => (img.style.width = (img.naturalWidth / 2) * Number(img.dataset.scale ?? 1) + "px")
+      img.complete ? fit() : img.addEventListener("load", fit)
+    }
+  })
+</script>
+<header class="hd">
+  <a class="brand" href="home.html"><span class="mark" aria-hidden="true"></span>kriedombu-ui<span class="ver">v0.9.1</span></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="#">시작하기</a><a href="#">파운데이션</a><a href="components.html">컴포넌트</a><a href="#">패턴</a><a href="#">템플릿</a><a href="#">가이드라인</a></nav>
+  <div class="tools">
+    <div class="sf w"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>문서 검색</span><kbd>⌘K</kbd></div>
+    <span class="ib m-only" aria-label="문서 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <span class="ib d-only" aria-label="미리보기 설정" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+    <span class="ib" aria-label="다크 모드로 변경"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
+    <span class="ib d-only" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+    <span class="ib m-only" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+  </div>
+</header>
+<div class="drawer" aria-label="메뉴">
+  <a href="#">시작하기</a><a href="#">파운데이션</a><a href="#">컴포넌트</a><a href="#">패턴</a><a href="#">템플릿</a><a href="#">가이드라인</a>
+  <div class="grp2"><h2>미리보기 설정</h2>
+    <label class="row"><span>테마</span><div class="sel">기본 <span aria-hidden="true">▾</span></div></label>
+    <div class="row"><span>밀도</span><div class="seg"><i>촘촘</i><b>보통</b><i>넉넉</i></div></div>
+    <div class="row"><span>radius</span><div class="seg"><b>기본</b><i>크게</i></div></div>
+    <p class="hint" style="font-size:12px;color:var(--muted);margin:0">미리보기 상자에만 닿습니다.</p>
+  </div>
+  <div class="grp2"><a href="#">GitHub</a></div>
+</div>
+<div class="docs wide">
+  <aside class="side" aria-label="컴포넌트">
+  <a class="gl" href="components.html" >컴포넌트 개요</a>
+  <div class="grp"><div>▾ 버튼 <small>12</small></div><a href="button.html">Button</a><a href="#">ButtonLink</a><a href="#">IconButton</a><a href="#">ButtonGroup</a><a href="#">ToggleButton</a><a href="#">SaveToggle</a><a href="#">CopyButton</a><a href="#">PrintButton</a><a href="#">BackButton</a><a href="#">BackToTop</a><a href="#">ThemeToggle</a><a href="#">BusyMark</a></div><div class="grp"><div>▸ 선택 <small>11</small></div></div><div class="grp"><div>▸ 입력 <small>18</small></div></div><div class="grp"><div>▸ 다이얼로그와 시트 <small>8</small></div></div><div class="grp"><div>▸ 알림 <small>6</small></div></div><div class="grp"><div>▸ 상태 표시 <small>6</small></div></div><div class="grp"><div>▸ 표와 목록 <small>13</small></div></div><div class="grp"><div>▸ 카드와 패널 <small>8</small></div></div><div class="grp"><div>▸ 사진 <small>5</small></div></div><div class="grp"><div>▸ 차트 <small>3</small></div></div><div class="grp"><div>▸ 배치 <small>6</small></div></div><div class="grp"><div>▸ 이동 <small>9</small></div></div><div class="grp"><div>▸ 글과 값 <small>10</small></div></div><div class="grp"><div>▸ 화면 없는 동작 <small>9</small></div></div><div class="grp"><div>▸ 상세 값 <small>1</small></div></div>
+</aside>
+  <main class="main">
+    <h1 class="h1d">「Dialog」 검색 결과</h1>
+    <p class="summary">8건 — 결과는 문서 안 위치로 바로 갑니다.</p>
+    <div class="res-h"><span class="chip" aria-current="true">모두 8</span><span class="chip">컴포넌트 7</span><span class="chip">시작하기 1</span></div>
+    <h2 class="h3d">컴포넌트</h2>
+    <ul class="res"><li><span class="where">/components/form-frame</span><a class="ttl" href="#">FormFrame <span style="color:var(--muted);font-weight:500">폼 템플릿 · 그룹</span></a><span class="snip">저장하는 폼 하나의 템플릿 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹</span></li><li><span class="where">/components/confirm-dialog</span><a class="ttl" href="#">Confirm<mark>Dialog</mark> <span style="color:var(--muted);font-weight:500">확인 다이얼로그</span></a><span class="snip">되돌릴 수 없거나 크게 바꾸는 일 전에 물을 때 — 삭제 · 취소 · 입금 확인</span></li><li><span class="where">/components/form-dialog</span><a class="ttl" href="#">Form<mark>Dialog</mark> <span style="color:var(--muted);font-weight:500">입력 다이얼로그 · 안내 다이얼로그</span></a><span class="snip">다이얼로그 안에서 필드 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)</span></li><li><span class="where">/components/bottom-sheet</span><a class="ttl" href="#">BottomSheet <span style="color:var(--muted);font-weight:500">bottom sheet</span></a><span class="snip">휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개</span></li><li><span class="where">/components/menu</span><a class="ttl" href="#">Popover · Menu <span style="color:var(--muted);font-weight:500">popover · 메뉴</span></a><span class="snip">Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)</span></li><li><span class="where">/components/undo-list</span><a class="ttl" href="#">UndoList <span style="color:var(--muted);font-weight:500">지우고 실행 취소하는 목록</span></a><span class="snip">복원할 수 있는 삭제 — 묻지 않고 삭제한 뒤 바로 실행 취소</span></li><li><span class="where">/components/editable-table</span><a class="ttl" href="#">EditableTable <span style="color:var(--muted);font-weight:500">표 안에서 고치는 셀</span></a><span class="snip">여러 행 · 여러 셀을 표에서 함께 고칠 때 — 품목 · 가격</span></li></ul>
+    <h2 class="h3d">문서</h2>
+    <ul class="res"><li><span class="where">시작하기 › /get-started#system-overview</span><a class="ttl" href="#">System overview</a><span class="snip">… 유기체  화면의 한 덩어리  DataTable, Confirm<mark>Dialog</mark>, SideNav …</span></li></ul>
+  </main>
+</div>
+<div class="wf-note">시안 · 검색 결과 — 실제 매니페스트 · 문서에서 찾음</div>
+</body></html>

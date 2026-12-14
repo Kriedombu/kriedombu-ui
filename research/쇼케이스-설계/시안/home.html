@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko" data-kui-theme="seed-8" data-density="regular" data-radius="base">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개요 — 시안</title>
+<link rel="stylesheet" href="../../../components/styles/tokens.css">
+<link rel="stylesheet" href="../../../components/themes/darren-web.css">
+<link rel="stylesheet" href="../../../app/_themes/seeds.css">
+<link rel="stylesheet" href="시안.css">
+</head>
+<body data-theme="light">
+<script>
+  const q = new URLSearchParams(location.search)
+  if (q.has("dark")) document.body.dataset.theme = "dark"
+  addEventListener("DOMContentLoaded", () => {
+    if (q.has("dark")) for (const img of document.querySelectorAll("img[data-dark]")) img.src = img.dataset.dark
+    if (!q.has("drawer")) document.querySelector(".drawer")?.remove()
+    for (const img of document.querySelectorAll("img.n2")) {
+      const fit = () => (img.style.width = (img.naturalWidth / 2) * Number(img.dataset.scale ?? 1) + "px")
+      img.complete ? fit() : img.addEventListener("load", fit)
+    }
+  })
+</script>
+<header class="hd">
+  <a class="brand" href="home.html"><span class="mark" aria-hidden="true"></span>kriedombu-ui<span class="ver">v0.9.1</span></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="#">시작하기</a><a href="#">파운데이션</a><a href="components.html">컴포넌트</a><a href="#">패턴</a><a href="#">템플릿</a><a href="#">가이드라인</a></nav>
+  <div class="tools">
+    <div class="sf w"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>문서 검색</span><kbd>⌘K</kbd></div>
+    <span class="ib m-only" aria-label="문서 검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <span class="ib d-only" aria-label="미리보기 설정" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+    <span class="ib" aria-label="다크 모드로 변경"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
+    <span class="ib d-only" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></span>
+    <span class="ib m-only" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+  </div>
+</header>
+<div class="drawer" aria-label="메뉴">
+  <a href="#">시작하기</a><a href="#">파운데이션</a><a href="#">컴포넌트</a><a href="#">패턴</a><a href="#">템플릿</a><a href="#">가이드라인</a>
+  <div class="grp2"><h2>미리보기 설정</h2>
+    <label class="row"><span>테마</span><div class="sel">기본 <span aria-hidden="true">▾</span></div></label>
+    <div class="row"><span>밀도</span><div class="seg"><i>촘촘</i><b>보통</b><i>넉넉</i></div></div>
+    <div class="row"><span>radius</span><div class="seg"><b>기본</b><i>크게</i></div></div>
+    <p class="hint" style="font-size:12px;color:var(--muted);margin:0">미리보기 상자에만 닿습니다.</p>
+  </div>
+  <div class="grp2"><a href="#">GitHub</a></div>
+</div>
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <p class="eyebrow">kriedombu-ui 디자인 시스템</p>
+      <h1 class="h1x">웹과 어드민이 함께 쓰는<br>React 디자인 시스템</h1>
+      <p class="lead">값은 Radix Themes, 쓰는 규칙은 Carbon, 동작은 WAI-ARIA APG를 따릅니다. 접근성은 WCAG 2.2 AA를 지킵니다. 화면은 색 · 밀도 · 배치만 고릅니다.</p>
+      <div class="cta"><span class="btn p">시작하기</span><a class="btn o" href="components.html">컴포넌트 보기</a></div>
+      <div class="install"><code>pnpm add kriedombu-ui</code><span class="cp">복사</span></div>
+    </div>
+    <div class="figwrap"><div class="fig" aria-label="컴포넌트 조각과 이름">
+      <div class="piece"><div class="clip"><img class="n2" data-scale="0.85" src="../캡처/조각/field.png" alt=""></div><span class="tag"><i>1</i>Field</span></div><div class="piece"><div class="clip"><img class="n2" data-scale="0.85" src="../캡처/조각/segmented-control.png" alt=""></div><span class="tag"><i>2</i>SegmentedControl</span></div><div class="piece"><div class="clip"><img class="n2" data-scale="0.85" src="../캡처/조각/button.png" alt=""></div><span class="tag"><i>3</i>Button</span></div>
+    </div><p class="fig-note">주석 그림 — 실제 컴포넌트를 찍은 조각에 이름을 붙임(구현 때는 중립 문구 예제에서 찍은 그림 한 장)</p></div>
+  </div></section>
+
+  <div class="wrap">
+    <section class="sec"><h2 class="h2x">시스템 구성</h2><p class="sub">여섯 영역으로 나뉩니다.</p>
+      <div class="tiles"><a class="card" href="#"><div class="media"><svg viewBox="0 0 160 100"><rect x="10" y="14" width="140" height="72" rx="8" fill="var(--background)" stroke="var(--border)"/><rect x="10" y="14" width="140" height="14" rx="8" fill="var(--surface-tertiary)"/><text x="22" y="50" font-size="10" fill="var(--accent)" font-family="monospace">$ pnpm add</text><rect x="22" y="58" width="80" height="5" rx="2" fill="var(--border)"/><rect x="22" y="68" width="56" height="5" rx="2" fill="var(--border)"/></svg></div><div class="body"><div class="t">시작하기</div><div class="d">설치 · 테마 적용 · 검사 도구 · AI 에이전트</div><div class="n">6페이지</div></div></a><a class="card" href="#"><div class="media"><svg viewBox="0 0 160 100"><circle cx="38" cy="38" r="16" fill="var(--accent)"/><circle cx="66" cy="38" r="16" fill="var(--accent-soft)" stroke="var(--border)"/><circle cx="94" cy="38" r="16" fill="var(--foreground)"/><text x="22" y="86" font-size="26" font-weight="700" fill="var(--foreground)">Aa</text><rect x="70" y="70" width="70" height="4" rx="2" fill="var(--border)"/><rect x="70" y="80" width="48" height="4" rx="2" fill="var(--border)"/></svg></div><div class="body"><div class="t">파운데이션</div><div class="d">색 · 타이포그래피 · 간격 · radius · 밀도 · 모션</div><div class="n">색 역할 84 · 토큰 172</div></div></a><a class="card" href="components.html"><div class="media"><svg viewBox="0 0 160 100"><rect x="16" y="18" width="62" height="24" rx="6" fill="var(--accent)"/><rect x="86" y="18" width="58" height="24" rx="6" fill="var(--background)" stroke="var(--control-line)"/><rect x="16" y="54" width="128" height="24" rx="6" fill="var(--background)" stroke="var(--control-line)"/><rect x="112" y="60" width="24" height="12" rx="6" fill="var(--accent)"/></svg></div><div class="body"><div class="t">컴포넌트</div><div class="d">기능별로 묶은 React 컴포넌트</div><div class="n">기능 그룹 15 · 125개</div></div></a><a class="card" href="#"><div class="media"><svg viewBox="0 0 160 100"><rect x="14" y="14" width="40" height="32" rx="5" fill="var(--background)" stroke="var(--border)"/><rect x="60" y="14" width="40" height="32" rx="5" fill="var(--background)" stroke="var(--border)"/><rect x="106" y="14" width="40" height="32" rx="5" fill="var(--background)" stroke="var(--border)"/><rect x="14" y="54" width="86" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--border)"/><rect x="106" y="54" width="40" height="32" rx="5" fill="var(--background)" stroke="var(--border)"/></svg></div><div class="body"><div class="t">패턴</div><div class="d">간격 · 카드 그리드 · 열 나눔 · 폼 · 목록과 필터</div><div class="n">컴포지션 린트 17규칙</div></div></a><a class="card" href="#"><div class="media"><svg viewBox="0 0 160 100"><rect x="12" y="10" width="136" height="80" rx="6" fill="var(--background)" stroke="var(--border)"/><rect x="12" y="10" width="136" height="14" rx="6" fill="var(--surface-tertiary)"/><rect x="20" y="32" width="30" height="50" rx="3" fill="var(--surface-secondary)"/><rect x="58" y="32" width="82" height="10" rx="3" fill="var(--accent-soft)"/><rect x="58" y="48" width="82" height="34" rx="3" fill="var(--surface-secondary)"/></svg></div><div class="body"><div class="t">템플릿</div><div class="d">셸과 페이지 템플릿 — 화면의 뼈대</div><div class="n">셸 3 · 페이지 7</div></div></a><a class="card" href="#"><div class="media"><svg viewBox="0 0 160 100"><circle cx="50" cy="50" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><path d="m38 50 8 8 16-16" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="34" width="52" height="5" rx="2" fill="var(--border)"/><rect x="90" y="46" width="40" height="5" rx="2" fill="var(--border)"/><rect x="90" y="58" width="46" height="5" rx="2" fill="var(--border)"/></svg></div><div class="body"><div class="t">가이드라인</div><div class="d">접근성 · 설계 원칙 · 문구 · 기여</div><div class="n">WCAG 2.2 AA</div></div></a></div>
+    </section>
+    <section class="sec"><h2 class="h2x">누가 쓰나요</h2><p class="sub">하는 일에 맞는 곳에서 시작합니다.</p>
+      <div class="tiles three">
+        <a class="card" href="#"><div class="body"><div class="t">앱 개발자</div><div class="d">설치부터 첫 화면까지 여섯 단계 — PostCSS · 앱 CSS · 루트 레이아웃 · 오류 화면</div><div class="n">시작하기 → 설치</div></div></a>
+        <a class="card" href="#"><div class="body"><div class="t">AI 에이전트</div><div class="d">컴포넌트 매니페스트 · 예제 페이지 · 앱 AGENTS.md · 컴포지션 린트로 화면을 조합</div><div class="n">시작하기 → AI 에이전트</div></div></a>
+        <a class="card" href="#"><div class="body"><div class="t">기여자</div><div class="d">새 컴포넌트를 두는 자리 · 검사 · 버전 올리기</div><div class="n">가이드라인 → 기여</div></div></a>
+      </div>
+    </section>
+    <section class="sec"><h2 class="h2x">원칙</h2><p class="sub">이 시스템이 결정을 내리는 방법입니다.</p>
+      <div class="principles">
+        <div><div class="no">01</div><h3>시스템이 정하고 화면이 따릅니다</h3><p>화면이 고르는 것은 색 값 · 밀도 하나 · 배치 셋뿐입니다. 컴포넌트 모양을 화면에서 덮어쓰지 않습니다.</p></div>
+        <div><div class="no">02</div><h3>지어내지 않고 레퍼런스에서 고릅니다</h3><p>값 = Radix Themes · 쓰는 규칙 = Carbon · 동작 = WAI-ARIA APG · 토큰 형식 = DTCG 2025.10.</p></div>
+        <div><div class="no">03</div><h3>모양은 사람이 판정합니다</h3><p>컴포넌트마다 사람이 보고 판정한 기록이 있고, 그림 기준과 검사가 그 판정을 지킵니다.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="showcase"><div class="wrap">
+    <div class="head"><h2>활용 사례</h2><a class="cp" href="#">모두 보기 →</a></div>
+    <p>이 시스템으로 만든 예시 화면입니다. 실제 서비스가 아닙니다.</p>
+    <div class="thumbs"><a class="thumb" href="#"><img src="../캡처/조각/ex-list-page.png" alt=""><span>상품 목록 <small style="color:var(--muted);font-weight:500">· list-page</small></span></a><a class="thumb" href="#"><img src="../캡처/조각/ex-form-page.png" alt=""><span>주문서 <small style="color:var(--muted);font-weight:500">· form-page</small></span></a><a class="thumb" href="#"><img src="../캡처/조각/ex-detail-page.png" alt=""><span>주문 상세 <small style="color:var(--muted);font-weight:500">· detail-page</small></span></a><a class="thumb" href="#"><img src="../캡처/조각/ex-overview-page.png" alt=""><span>대시보드 <small style="color:var(--muted);font-weight:500">· overview-page</small></span></a></div>
+  </div></section>
+</main>
+<footer class="ft"><div class="wrap"><span>kriedombu-ui v0.9.1</span><a href="#">변경 기록</a><a href="#">GitHub</a></div></footer>
+<div class="wf-note">시안 · 홈</div>
+</body></html>

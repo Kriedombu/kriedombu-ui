@@ -95,13 +95,20 @@ export function parts() {
     .filter((n) => files.includes(`${n}.ts`))
     .flatMap((n) => {
       const src = readFileSync(path.join(PART_DIR, `${n}.ts`), "utf8")
-      const group = src.match(/const group = "([^"]+)"/)?.[1]
+      // 그룹 — 파일 하나에 한 그룹(const group = "…")이거나, 항목마다 group: "…" · group: 상수(const notice = "알림")
+      const consts = Object.fromEntries(
+        [...src.matchAll(/^const (\w+) = "([^"]+)"/gm)].map((m) => [m[1], m[2]])
+      )
+      const groupOf = (body) => {
+        const v = body.match(/\bgroup:\s*(?:"([^"]+)"|(\w+))/)
+        return v ? (v[1] ?? consts[v[2]]) : consts.group
+      }
       return [...src.matchAll(/\{([^{}]*\bslug:[^{}]*)\}/g)].map((m) => ({
         no: str(m[1], "no"),
         slug: str(m[1], "slug"),
         name: str(m[1], "name"),
         title: str(m[1], "title"),
-        group,
+        group: groupOf(m[1]),
         layer: str(m[1], "layer"),
         // 앱 공용 진입점(결정 104 ②) — 있으면 「kriedombu-ui/app · kriedombu-ui/app/next」 형식
         entry: str(m[1], "entry"),
@@ -113,6 +120,11 @@ export function parts() {
   if (!all.length)
     throw new Error(
       `${PART_DIR}에서 컴포넌트 항목을 읽지 못했다 — 목차 형식이 바뀌었는가`
+    )
+  const noGroup = all.filter((p) => !p.group)
+  if (noGroup.length)
+    throw new Error(
+      `${PART_DIR}에서 그룹을 읽지 못한 항목 ${noGroup.length} — ${noGroup.map((p) => p.slug).join(" · ")}(그룹 형식이 바뀌었는가)`
     )
   const want = only("PARTS")
   if (want?.includes("none")) return []
