@@ -192,6 +192,15 @@ async function start() {
       bad.push("/ 의 미리보기 iframe이 링크(a) 안에 있음")
     if (p === "/guide" && !html.includes('href="/#examples"'))
       bad.push("/guide 에 쇼케이스 헤더가 없음")
+    // 결정 207 — 컴포넌트 상세도 쇼케이스 셸 · 위치(Breadcrumb — 그룹 단계는 목록 필터 주소) · 보기 막대
+    if (p === "/parts/button") {
+      if (!html.includes('href="/#examples"'))
+        bad.push("/parts/button 에 쇼케이스 헤더가 없음")
+      if (!html.includes('href="/parts?group='))
+        bad.push("/parts/button 에 위치 표시(Breadcrumb)가 없음")
+      if (!html.includes("보기 설정"))
+        bad.push("/parts/button 에 보기 막대가 없음")
+    }
     // 결정 206 — /parts 는 쇼케이스 셸 안 목록(주소 조건으로 거른 결과 수) · rewrite 경로가 아님
     //   (rewrite면 x-nextjs-rewritten-query가 비어 soft navigation이 조건을 바꿔도 목록이 그대로였다)
     if (p.startsWith("/parts") && !p.startsWith("/parts/")) {
