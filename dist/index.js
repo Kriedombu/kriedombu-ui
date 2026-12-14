@@ -1,4 +1,4 @@
-// kriedombu-ui — 컴포넌트와 동작의 내보내기(이름으로만). 묶음마다 자기 index.ts만 고친다
+// kriedombu-ui — 컴포넌트와 동작의 내보내기(이름으로만). 폴더마다 자기 index.ts만 고친다
 export * from "./behavior/index.js";
 export * from "./button/index.js";
 export * from "./card/index.js";

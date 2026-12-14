@@ -7,14 +7,14 @@ export function cleanValue(v, where) {
         throw new Error(`${where}: 값은 0 이상의 수여야 합니다 — ${v}`);
     return 0;
 }
-/** 눈금 — 칸 크기는 max/count 이상인 1 · 2 · 2.5 · 5 × 10ⁿ 가운데 가장 작은 것, 칸 수는 max를 덮을 만큼 */
+/** 눈금 — 간격은 max/count 이상인 1 · 2 · 2.5 · 5 × 10ⁿ 가운데 가장 작은 것, 간격 수는 max를 덮을 만큼 */
 export function niceTicks(max, count = 4, integer = false) {
     if (max <= 0)
         return Array.from({ length: count + 1 }, (_, i) => i);
     const raw = max / count;
     const p = 10 ** Math.floor(Math.log10(raw));
     const found = [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= raw);
-    // 셈(건수)은 소수 눈금을 두지 않는다
+    // 개수(건수)는 소수 눈금을 두지 않는다
     const step = integer ? Math.max(1, Math.ceil(found)) : found;
     const k = Math.max(2, Math.ceil(max / step));
     return Array.from({ length: k + 1 }, (_, i) => +(i * step).toPrecision(12));

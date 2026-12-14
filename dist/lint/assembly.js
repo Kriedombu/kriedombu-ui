@@ -106,7 +106,7 @@ export const PAGE_SKELETON = (() => {
 })();
 /** 템플릿 선택(docs/templates.md 템플릿 선택 한 줄) — 메시지 끝에 붙인다 */
 export const TEMPLATE_GUIDE = "여러 객체면 ListPage, 한 객체면 DetailPage, 입력이면 FormPage, 패널 여럿이면 OverviewPage, 목록 옆 상세면 ListDetailPage, 문서 + 패널이면 DocumentPage, 셸 밖 한 가지 일이면 FocusPage";
-/** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(CLDR 49가 서버 · 브라우저 글을 갈랐다) */
+/** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(CLDR 49가 서버 · 브라우저 글을 서로 다르게 만들었다) */
 export const DATE_REPLACES = "dateText · dateRangeText · dateTimeText · timeText(kriedombu-ui)";
 /** 억제 주석(Builder.io 「에이전트는 eslint-disable · as any · 테스트 지우기로 검사를 피한다」) */
 export const SUPPRESSION = /eslint-disable(?:-next-line|-line)?|@ts-ignore|@ts-expect-error|@ts-nocheck|stylelint-disable(?:-next-line|-line)?/g;
@@ -204,7 +204,7 @@ const isFill = (u, roles) => {
     return roles.has(m[1]) || TW_PALETTE_RE.test(u);
 };
 /** 클래스 목록 → 서피스 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 너비 또는 shadow) + 안쪽 여백 · 필: 그 가운데 radius가 rounded-full뿐 ·
- *  판: 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 패널 바탕(SURFACE_FILL) + 여백 · 채움: 테두리 · 그림자 없이 rounded + 그 밖의 배경색 + 여백 */
+ *  패널: 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 패널 바탕(SURFACE_FILL) + 여백 · 채움: 테두리 · 그림자 없이 rounded + 그 밖의 배경색 + 여백 */
 export function surfaceOf(classes, roles = new Set(), shadows = new Set()) {
     const u = classes.map(utilityOf);
     const radii = u
@@ -320,14 +320,14 @@ export function negativeOffsetOf(token) {
 }
 /** 이름이 그림 컴포넌트인가 — Photo · 이름이 Photo로 끝나는 앱 컴포넌트(CoverPhoto …) */
 export const isPhotoName = (name) => /Photo$/.test(name);
-/** 직접 만든 진행 바 대신 쓸 것(컴포지션 필드 replaces.hand 「막대」) */
-export const METER_REPLACES = `${handReplaces("진행 바")} — 양 · 한도가 있는 값(쓴 몫 · 지난 기간)은 Meter, 일의 진행(올리기 · 단계)은 ProgressBar(접근 가능한 이름 · 값 텍스트 · 채움 색은 컴포넌트가 — 라벨을 숨기려면 Meter hideLabel)`;
+/** 직접 만든 진행 바 대신 쓸 것(컴포지션 필드 replaces.hand 「진행 바」) */
+export const METER_REPLACES = `${handReplaces("진행 바")} — 양 · 한도가 있는 값(사용량 · 지난 기간)은 Meter, 일의 진행(올리기 · 단계)은 ProgressBar(접근 가능한 이름 · 값 텍스트 · 채움 색은 컴포넌트가 — 라벨을 숨기려면 Meter hideLabel)`;
 /** 그림을 패널 밖으로 오버랩한 직접 만든 배치 대신 쓸 것 */
 export const OVERLAP_REPLACES = "그림은 패널 안에 둡니다 — Panel 안 Row(시작 열에 Photo · 너비는 열이), 그림이 주인공인 카드는 ProductCard · LinkCard의 이미지 영역. 음수 위치로 패널 밖에 오버랩하면 패널의 여백 · radius · 쌓임을 시스템이 모릅니다";
 /** 페이지 제목(네이티브 h1) 대신 쓸 것 — 템플릿이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
 export const H1_REPLACES = '페이지 템플릿의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden · 상세 사이드 영역 맨 위 제목은 DetailPage headerAt="aside") · 가운데 한 페이지 FocusPage header.title(패널 안 맨 위) · 첫 화면 밴드 OverviewPage hero.title · DocumentPage bar.title';
 /** 직접 만든 그리드 대신 쓸 것 */
-export const GRID_REPLACES = '카드 줄은 CardGrid(열 수 · 카드 너비는 시스템 · 그림 비율 photoRatio · 카드 variant cardVariant · 그림 + 글 가로 줄 카드 목록은 orientation="horizontal"), 열 나눔은 Columns · Split · SplitPane — 주 + 보조(2 : 1) 열은 Split aside(사이드 영역 320 · 256 — 비율 열은 두지 않음), 좁은 그림 + 글([11rem_1fr] 같은 왼쪽(시작) 좁은 열)은 Split aside asideAt="start"';
+export const GRID_REPLACES = '카드 줄은 CardGrid(열 수 · 카드 너비는 시스템 · 그림 비율 photoRatio · 카드 variant cardVariant · 그림 + 글 가로 카드 목록은 orientation="horizontal"), 열 나눔은 Columns · Split · SplitPane — 주 + 보조(2 : 1) 열은 Split aside(사이드 영역 320 · 256 — 비율 열은 두지 않음), 좁은 그림 + 글([11rem_1fr] 같은 왼쪽(시작) 좁은 열)은 Split aside asideAt="start"';
 /** 직접 만든 sticky 대신 쓸 것 */
 export const STICKY_REPLACES = "상세 · 폼 사이드 영역은 DetailPage · FormPage asideSticky, 상세 본문 열(사진 열)은 DetailPage mainSticky, 하단 고정 바는 StickyBar, 헤더는 셸 템플릿 SiteFrame · AdminFrame";
 /** 직접 만든 링크 스타일 대신 쓸 것 */

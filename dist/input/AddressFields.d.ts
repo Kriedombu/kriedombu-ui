@@ -6,9 +6,9 @@ export type AddressValue = {
     detail: string;
 };
 export type Postcode = {
-    /** 잠긴 필드에 포커스가 오면 — 창을 미리 로드해 둔다 */
+    /** 잠긴 필드에 포커스가 오면 — 다이얼로그를 미리 로드해 둔다 */
     preload?: () => void;
-    /** 창이 뜨면 이행, 로드하지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
+    /** 다이얼로그가 뜨면 이행, 로드하지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
     open: (done: (zip: string, address: string) => void, closed: () => void) => Promise<void>;
 };
 export type AddressFieldsProps = DomProps & {
@@ -40,7 +40,7 @@ export type AddressFieldsProps = DomProps & {
     isRequired?: boolean;
     isDisabled?: boolean;
     isReadOnly?: boolean;
-    /** 저장 중 — 모양 그대로, 창이 열리지 않는다 */
+    /** 저장 중 — 모양 그대로, 다이얼로그가 열리지 않는다 */
     isPending?: boolean;
 };
 export declare function AddressFields({ value: controlled, defaultValue, onChange, postcode, addressOpensSearch, errors, names, form, addressLabel, maxLengths, isRequired, isDisabled, isReadOnly, isPending, ...rest }: AddressFieldsProps): import("react").JSX.Element;

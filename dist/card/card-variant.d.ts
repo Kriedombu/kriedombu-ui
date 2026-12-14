@@ -2,9 +2,9 @@ import { type ReactNode } from "react";
 import type { PhotoRatio } from "../photo/AspectRatio.tsx";
 /** flush 옅은 테두리 · 사진은 위 끝까지(안쪽 여백은 글 쪽만) · inset 옅은 테두리 · 안쪽 여백 둘레 · 사진도 안쪽 */
 export type ProductCardVariant = "flush" | "inset";
-/** vertical 그림 위 · 글 아래 · horizontal 그림 왼쪽 · 글 오른쪽(줄 카드) */
+/** vertical 그림 위 · 글 아래 · horizontal 그림 왼쪽 · 글 오른쪽(가로 카드) */
 export type CardOrientation = "vertical" | "horizontal";
-/** CardGrid가 칸을 감싼다 — 서버 컴포넌트에서도 그린다 */
+/** CardGrid가 셀을 감싼다 — 서버 컴포넌트에서도 그린다 */
 export declare function ProductCardScope({ variant, ratio, orientation, children, }: {
     variant: ProductCardVariant | undefined;
     ratio: PhotoRatio | undefined;

@@ -624,7 +624,7 @@
     }
   }
 
-  /* ── 41 Pagination — 루트가 kui 컨테이너. 칸 최소 너비 · 높이 --c-h · 글 --c-fs 500 · 둥근 칸(필) · 사이 4 — 어드민 그대로 */
+  /* ── 41 Pagination — 루트가 kui 컨테이너. 항목 최소 너비 · 높이 --c-h · 글 --c-fs 500 · 둥근 항목(필) · 사이 4 — 어드민 그대로 */
   .kui-pager-box {
     container: kui / inline-size;
     width: 100%;
@@ -1550,7 +1550,7 @@
     }
   }
 
-  /* ── 화면2r ListPanel — 툴바 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 224-320(36 FilterBar와 같은 규칙 — 부모 400 아래 꽉) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
+  /* ── 화면2r ListPanel — 툴바 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 224-320(36 FilterBar와 같은 규칙 — 부모 400 아래 꽉) · 정렬 오른쪽 끝. 조건 행 최소 32 */
   .kui-listing {
     container: kui / inline-size;
     display: flex;

@@ -50,7 +50,7 @@ export function FilterChips({ items, getRemoveHref, clearHref, undoHref, replace
         setKept({ total, allTotal });
     const count = isLoading ? kept.total : total;
     const all = isLoading ? kept.allTotal : allTotal;
-    // 푼 뒤의 포커스 — 상태 꼴은 그 위치의 칩, 링크 꼴은 첫 링크, 다 풀었으면 검색 필드 → 결과 수
+    // 푼 뒤의 포커스 — 상태 형태는 그 위치의 칩, 링크 형태는 첫 링크, 다 풀었으면 검색 필드 → 결과 수
     const pending = useRef(null);
     const asked = useRef(new Set());
     useEffect(() => {
@@ -118,7 +118,7 @@ function StateChip({ item }) {
     const id = useId();
     const [textRef, isCut] = useCut(item.label);
     return (_jsxs(Tag, { id: item.key, textValue: item.label, className: "kui-chip", "data-on": "", 
-        // 칩(줄)이 포커스를 받으므로 툴팁은 칩을 감싼다
+        // 칩(행)이 포커스를 받으므로 툴팁은 칩을 감싼다
         render: (p) => (_jsx(Tooltip, { content: item.label, describes: false, isDisabled: !isCut, children: _jsx("div", { ...p }) })), children: [_jsx("span", { ref: textRef, className: "kui-chip-text", children: item.label }), _jsx("span", { id: id, hidden: true, children: copy.removeOne(item.label) }), _jsx(Tag.RemoveButton, { className: "kui-chip-x", "aria-label": copy.removeOne(item.label), "aria-labelledby": id, excludeFromTabOrder: true, children: _jsx(X, { size: 7, viewBox: X_BOX, "aria-hidden": "true" }) })] }));
 }
 function LinkChip({ item, href, replace, onPress, }) {

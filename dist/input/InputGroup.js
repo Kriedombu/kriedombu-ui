@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 입력 앞뒤 붙임(명세 109) — 13 · 15 · 24의 상자. 글이면 보조 텍스트(길면 부모의 40%까지 · 말줄임 · 툴팁), 버튼면 포커스가 입력으로 튀지 않게 막는다
+// 입력 앞뒤 붙임(명세 109) — 13 · 15 · 24의 상자. 글이면 보조 텍스트(길면 부모의 40%까지 · 말줄임 · 툴팁), 버튼이면 포커스가 입력으로 튀지 않게 막는다
 import { InputGroup as HeroInputGroup } from "@heroui/react";
 import { domProps } from "../core/dom-props.js";
 import { Truncate } from "../text/Truncate.js";

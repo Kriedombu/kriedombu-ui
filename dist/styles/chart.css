@@ -112,7 +112,7 @@
     height: var(--kui-space-2);
     border-radius: 2px;
   }
-  /* 범례 — 글 + 값 + 몫. 색 점은 장식 */
+  /* 범례 — 글 + 값 + 비율. 색 점은 장식 */
   .kui-chart-legend {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));

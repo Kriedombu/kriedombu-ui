@@ -27,7 +27,7 @@ export function DialogLife({ onElement, }) {
     useEffect(() => () => clearAnnouncer("assertive"), []);
     return _jsx("span", { ref: ref, hidden: true });
 }
-/** × — 28 정사각. 닫는 것은 창의 컨텍스트(slot="close")가 한다 */
+/** × — 28 정사각. 닫는 것은 다이얼로그의 컨텍스트(slot="close")가 한다 */
 export function DialogX({ label, isDisabled, }) {
     return (_jsx(CloseButton, { slot: "close", "data-slot": "dialog-close", "aria-label": label, isDisabled: isDisabled, className: "kui-dialog-x", children: _jsx(X, { size: 16, "aria-hidden": "true" }) }));
 }

@@ -12,7 +12,7 @@ export type TruncateProps = DomProps & {
     isFocusable?: boolean;
 };
 export declare function Truncate({ children, lines, maxWidth, title, isFocusable, ...rest }: TruncateProps): import("react").JSX.Element;
-/** 넘치는 낱말을 칸 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
+/** 넘치는 낱말을 영역 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
 export declare function Wrap({ children, ...rest }: DomProps & {
     children: ReactNode;
 }): import("react").JSX.Element;

@@ -1,6 +1,6 @@
 import { type RefObject } from "react";
 export type PageVar = "--kui-header-h" | "--kui-float-h" | "--kui-top-h" | "--kui-bottom-h";
-/** 장부 한 항목 — 높이 · (하단 바) 패키지 바인가 · 아래 몫이 바뀌면 호출할 것 */
+/** 장부 한 항목 — 높이 · (하단 바) 패키지 바인가 · 아래 오프셋이 바뀌면 호출할 것 */
 type Entry = {
     h: number;
     above?: boolean;

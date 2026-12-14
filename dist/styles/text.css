@@ -144,7 +144,7 @@
     max-width: 100%;
   }
 
-  /* 디스플레이 스케일 — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
+  /* 디스플레이 스케일 — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 높이 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
      kui 컨테이너 1024 아래에서 한 단계 내린다(Radix Heading 반응형 size — 임계값마다 단계 · Primer 「Switch to title.large on narrow viewports」 — 유동 vw 없음 · WCAG F94).
      첫 화면 밴드(OverviewPage hero) 안의 .kui-display-hero는 밴드 너비(컨테이너 쿼리 kui-hero)로 측정한다 — 글 영역(kui)은 밴드의 60%라 1024에 닿지 않는다.
      닫힌 패턴: 히어로 제목 · 배너 eyebrow = .kui-display-hero(8 → 9) · PageHead size="display" = .kui-display-head(7 → 8)만 쓴다.
@@ -165,7 +165,7 @@
     line-height: var(--kui-display-7-lh);
     letter-spacing: var(--kui-display-7-ls);
   }
-  /* 표시 헤더의 상위 링크 아래 — 위 .kui-page-parent와 같은 계산(링크 잉크 → 제목 잉크)을 디스플레이 스케일 줄의 반 여백으로 */
+  /* 표시 헤더의 상위 링크 아래 — 위 .kui-page-parent와 같은 계산(링크 잉크 → 제목 잉크)을 디스플레이 스케일의 하프 레딩(half-leading)으로 */
   .kui-page-head[data-size="display"] > .kui-page-parent {
     padding-block-end: calc(
       var(--kui-space-3) - (var(--kui-display-7-lh) - var(--kui-display-7)) / 2
@@ -528,7 +528,7 @@
     }
   }
 
-  /* 119 인용 — 왼쪽 줄 3 --lite, 안 여백 12, 아래 줄 --x 보조 텍스트 위 4 · 사이 8 */
+  /* 119 인용 — 왼쪽 테두리 3 --lite, 안 여백 12, 아래 줄 --x 보조 텍스트 위 4 · 사이 8 */
   .kui-quote {
     margin: 0;
     min-width: 0;

@@ -4,7 +4,7 @@ export type SegmentOption = {
     value: string;
     label: ReactNode;
     isDisabled?: boolean;
-    /** 읽는 이름 — 점수 칸은 「내 점수 8」처럼 */
+    /** 읽는 이름 — 점수 세그먼트는 「내 점수 8」처럼 */
     "aria-label"?: string;
 };
 export type SegmentedControlProps = ChoiceFieldProps & {
@@ -15,7 +15,7 @@ export type SegmentedControlProps = ChoiceFieldProps & {
     onChange?: (value: string | null) => void;
     /** 같은 너비로 채움 */
     fullWidth?: boolean;
-    /** score는 10칸 — 부모 400 이하에서 다섯씩 두 줄 */
+    /** score는 세그먼트 10개 — 부모 400 이하에서 다섯씩 두 줄 */
     scale?: "auto" | "score";
 };
 export declare function SegmentedControl({ options, value, defaultValue, onChange, fullWidth, scale, ...props }: SegmentedControlProps): import("react").JSX.Element;

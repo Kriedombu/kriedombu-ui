@@ -10,7 +10,7 @@ export type LineCardListProps = DomProps & {
     label: string;
     lines: readonly LineCardLine[];
     renderLine: (line: LineCardLine) => ReactNode;
-    /** false(또는 던짐)면 항목을 남기고 실패 줄을 보인다 */
+    /** false(또는 던짐)면 항목을 남기고 실패 메시지를 보인다 */
     onRemove: (id: string) => Promise<Result> | Result;
     /** false(또는 던짐)면 복원하지 않고 실패를 얼럿에 보인다(05 30-17) */
     onUndo: (id: string) => Promise<Result> | Result;
@@ -38,7 +38,7 @@ export type LineCardProps = DomProps & {
         tone: "warning" | "danger";
         text: ReactNode;
     };
-    /** 저장 실패 줄 — 다시 시도는 실패한 그 값을 다시 보낸다 */
+    /** 저장 실패 메시지 — 다시 시도는 실패한 그 값을 다시 보낸다 */
     error?: {
         title: ReactNode;
         text?: ReactNode;

@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { counter, graphemes, isNativeCount, } from "../core/count-text.js";
 /**
  * 한도를 넘긴 글에서 새로 들어온 쪽만 줄인다 — 앞에 있던 글은 자르지 않는다.
- * 줄일 때는 보이는 글자(글자 묶음) 하나씩 — 이은 그림 글자(👍🏽 · 👨‍👩‍👧 · 🇰🇷) · 풀어 쓴 한글을 중간에서 자르지 않는다
+ * 줄일 때는 보이는 글자(grapheme cluster) 하나씩 — 이모지 시퀀스(👍🏽 · 👨‍👩‍👧 · 🇰🇷) · 풀어 쓴 한글을 중간에서 자르지 않는다
  */
 export function clampInserted(prev, next, max, count) {
     let head = 0;
@@ -17,7 +17,7 @@ export function clampInserted(prev, next, max, count) {
         tail++;
     const a = next.slice(0, head);
     const z = next.slice(next.length - tail);
-    // 앞 · 뒤 같은 자리가 대리 쌍 한가운데면 한 칸 물린다(코드 포인트 경계)
+    // 앞 · 뒤 같은 위치가 대리 쌍 한가운데면 한 칸 물린다(코드 포인트 경계)
     if (head > 0 && /[\uD800-\uDBFF]/.test(next[head - 1] ?? ""))
         head--;
     if (tail > 0 && /[\uDC00-\uDFFF]/.test(next[next.length - tail] ?? ""))
@@ -44,7 +44,7 @@ export function useFieldText({ value, defaultValue = "", onChange, inputRef, max
             count(next) <= count(prev))
             return next;
         const r = clampInserted(prev, next, maxLength, count);
-        // 막힌 글자 때문에 글자 자리가 끝으로 튀지 않게
+        // 막힌 글자 때문에 캐럿 위치가 끝으로 튀지 않게
         queueMicrotask(() => {
             const el = inputRef.current;
             if (el && document.activeElement === el)

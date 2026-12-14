@@ -52,7 +52,7 @@ export declare const RUNTIME_DATE_PATHS: readonly [{
     readonly ref: "react-aria-components DateSegment(segment.text)";
     readonly example: "<DateSegment segment={s} />";
 }];
-/** 직접 계산한 날짜 · 시각 글의 길 — 닫은 목록. 정규식 짐작이 아니라 식의 패턴으로 본다(헛 실패를 줄임 — 테스트가 정상 패턴 0을 함께 검사함).
+/** 직접 계산한 날짜 · 시각 글의 길 — 닫은 목록. 정규식 짐작이 아니라 식의 패턴으로 본다(오탐(false positive)을 줄임 — 테스트가 정상 패턴 0을 함께 검사함).
  *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 실패를 확인하는 위반 패턴 · clean은 걸리지 않아야 하는 비슷한 패턴 */
 export declare const HAND_DATE_PATHS: readonly [{
     readonly what: "월 계산 getMonth() + 1";

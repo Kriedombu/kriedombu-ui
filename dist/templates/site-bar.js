@@ -5,7 +5,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 //  - 메뉴 · 모드 · 계정은 navWideFrom(768 · 1024) 아래 드로어로(모드는 드로어 항목 · 계정은 드로어 안 같은 메뉴 버튼 — 어드민 사이드바 드로어의 사용자 메뉴와 같은 패턴)
 //  - 검색은 컨테이너 1024 아래 돋보기 버튼 → 위 드로어(사용하는 앱 기본 프리셋 · Primer SubdomainNavBar.Search · Atlassian Search 아이콘)
 //  - 주요 액션은 컨테이너 640부터 헤더에, 그 아래는 드로어 항목 — 드로어 항목은 헤더에서 숨긴 것만(같은 액션이 두 번 보이지 않게)
-// 계정은 헤더자 + 이름 메뉴 버튼(Polaris TopBar.UserMenu · APG Menu Button — 링크 항목 + 동작 항목)
+// 계정은 이니셜 + 이름 메뉴 버튼(Polaris TopBar.UserMenu · APG Menu Button — 링크 항목 + 동작 항목)
 import { Search as SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState, } from "react";
 import { useRouter } from "react-aria/private/utils/openLink";

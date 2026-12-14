@@ -45,7 +45,7 @@ export type LegendProps = DomProps & {
     activeIndex?: number | null;
     onActiveChange?: (i: number | null) => void;
 };
-/** 범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 칸이 고른다 */
+/** 범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 데이터 포인트를 고른다 */
 export declare function Legend({ rows, label, activeIndex, onActiveChange, ...rest }: LegendProps): import("react").JSX.Element;
 export type TipRow = {
     color: string;

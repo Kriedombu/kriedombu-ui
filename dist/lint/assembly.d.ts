@@ -45,7 +45,7 @@ export declare const WIDTH_REPLACES = "\uD15C\uD50C\uB9BF\uC758 \uC5F4\uAC70\uD6
 export declare const PAGE_SKELETON: Readonly<Record<string, string>>;
 /** 템플릿 선택(docs/templates.md 템플릿 선택 한 줄) — 메시지 끝에 붙인다 */
 export declare const TEMPLATE_GUIDE = "\uC5EC\uB7EC \uAC1D\uCCB4\uBA74 ListPage, \uD55C \uAC1D\uCCB4\uBA74 DetailPage, \uC785\uB825\uC774\uBA74 FormPage, \uD328\uB110 \uC5EC\uB7FF\uC774\uBA74 OverviewPage, \uBAA9\uB85D \uC606 \uC0C1\uC138\uBA74 ListDetailPage, \uBB38\uC11C + \uD328\uB110\uC774\uBA74 DocumentPage, \uC178 \uBC16 \uD55C \uAC00\uC9C0 \uC77C\uC774\uBA74 FocusPage";
-/** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(CLDR 49가 서버 · 브라우저 글을 갈랐다) */
+/** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(CLDR 49가 서버 · 브라우저 글을 서로 다르게 만들었다) */
 export declare const DATE_REPLACES = "dateText \u00B7 dateRangeText \u00B7 dateTimeText \u00B7 timeText(kriedombu-ui)";
 /** 억제 주석(Builder.io 「에이전트는 eslint-disable · as any · 테스트 지우기로 검사를 피한다」) */
 export declare const SUPPRESSION: RegExp;
@@ -75,7 +75,7 @@ export declare function radiusOf(util: string): string | null;
 export declare const SURFACE_FILL: RegExp;
 export type SurfaceKind = "카드" | "필" | "패널" | "채움";
 /** 클래스 목록 → 서피스 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 너비 또는 shadow) + 안쪽 여백 · 필: 그 가운데 radius가 rounded-full뿐 ·
- *  판: 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 패널 바탕(SURFACE_FILL) + 여백 · 채움: 테두리 · 그림자 없이 rounded + 그 밖의 배경색 + 여백 */
+ *  패널: 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 패널 바탕(SURFACE_FILL) + 여백 · 채움: 테두리 · 그림자 없이 rounded + 그 밖의 배경색 + 여백 */
 export declare function surfaceOf(classes: readonly string[], roles?: ReadonlySet<string>, shadows?: ReadonlySet<string>): {
     kind: SurfaceKind;
     radii: string[];
@@ -104,14 +104,14 @@ export declare function meterTrackOf(classes: readonly string[]): string[] | nul
 export declare function negativeOffsetOf(token: string): string | null;
 /** 이름이 그림 컴포넌트인가 — Photo · 이름이 Photo로 끝나는 앱 컴포넌트(CoverPhoto …) */
 export declare const isPhotoName: (name: string) => boolean;
-/** 직접 만든 진행 바 대신 쓸 것(컴포지션 필드 replaces.hand 「막대」) */
+/** 직접 만든 진행 바 대신 쓸 것(컴포지션 필드 replaces.hand 「진행 바」) */
 export declare const METER_REPLACES: string;
 /** 그림을 패널 밖으로 오버랩한 직접 만든 배치 대신 쓸 것 */
 export declare const OVERLAP_REPLACES = "\uADF8\uB9BC\uC740 \uD328\uB110 \uC548\uC5D0 \uB461\uB2C8\uB2E4 \u2014 Panel \uC548 Row(\uC2DC\uC791 \uC5F4\uC5D0 Photo \u00B7 \uB108\uBE44\uB294 \uC5F4\uC774), \uADF8\uB9BC\uC774 \uC8FC\uC778\uACF5\uC778 \uCE74\uB4DC\uB294 ProductCard \u00B7 LinkCard\uC758 \uC774\uBBF8\uC9C0 \uC601\uC5ED. \uC74C\uC218 \uC704\uCE58\uB85C \uD328\uB110 \uBC16\uC5D0 \uC624\uBC84\uB7A9\uD558\uBA74 \uD328\uB110\uC758 \uC5EC\uBC31 \u00B7 radius \u00B7 \uC313\uC784\uC744 \uC2DC\uC2A4\uD15C\uC774 \uBAA8\uB985\uB2C8\uB2E4";
 /** 페이지 제목(네이티브 h1) 대신 쓸 것 — 템플릿이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
 export declare const H1_REPLACES = "\uD398\uC774\uC9C0 \uD15C\uD50C\uB9BF\uC758 header.title(ListPage \u00B7 DetailPage \u00B7 FormPage \u00B7 OverviewPage \u00B7 ListDetailPage \u2014 \uBCF4\uC774\uC9C0 \uC54A\uB294 \uC81C\uBAA9\uC740 header.isHidden \u00B7 \uC0C1\uC138 \uC0AC\uC774\uB4DC \uC601\uC5ED \uB9E8 \uC704 \uC81C\uBAA9\uC740 DetailPage headerAt=\"aside\") \u00B7 \uAC00\uC6B4\uB370 \uD55C \uD398\uC774\uC9C0 FocusPage header.title(\uD328\uB110 \uC548 \uB9E8 \uC704) \u00B7 \uCCAB \uD654\uBA74 \uBC34\uB4DC OverviewPage hero.title \u00B7 DocumentPage bar.title";
 /** 직접 만든 그리드 대신 쓸 것 */
-export declare const GRID_REPLACES = "\uCE74\uB4DC \uC904\uC740 CardGrid(\uC5F4 \uC218 \u00B7 \uCE74\uB4DC \uB108\uBE44\uB294 \uC2DC\uC2A4\uD15C \u00B7 \uADF8\uB9BC \uBE44\uC728 photoRatio \u00B7 \uCE74\uB4DC variant cardVariant \u00B7 \uADF8\uB9BC + \uAE00 \uAC00\uB85C \uC904 \uCE74\uB4DC \uBAA9\uB85D\uC740 orientation=\"horizontal\"), \uC5F4 \uB098\uB214\uC740 Columns \u00B7 Split \u00B7 SplitPane \u2014 \uC8FC + \uBCF4\uC870(2 : 1) \uC5F4\uC740 Split aside(\uC0AC\uC774\uB4DC \uC601\uC5ED 320 \u00B7 256 \u2014 \uBE44\uC728 \uC5F4\uC740 \uB450\uC9C0 \uC54A\uC74C), \uC881\uC740 \uADF8\uB9BC + \uAE00([11rem_1fr] \uAC19\uC740 \uC67C\uCABD(\uC2DC\uC791) \uC881\uC740 \uC5F4)\uC740 Split aside asideAt=\"start\"";
+export declare const GRID_REPLACES = "\uCE74\uB4DC \uC904\uC740 CardGrid(\uC5F4 \uC218 \u00B7 \uCE74\uB4DC \uB108\uBE44\uB294 \uC2DC\uC2A4\uD15C \u00B7 \uADF8\uB9BC \uBE44\uC728 photoRatio \u00B7 \uCE74\uB4DC variant cardVariant \u00B7 \uADF8\uB9BC + \uAE00 \uAC00\uB85C \uCE74\uB4DC \uBAA9\uB85D\uC740 orientation=\"horizontal\"), \uC5F4 \uB098\uB214\uC740 Columns \u00B7 Split \u00B7 SplitPane \u2014 \uC8FC + \uBCF4\uC870(2 : 1) \uC5F4\uC740 Split aside(\uC0AC\uC774\uB4DC \uC601\uC5ED 320 \u00B7 256 \u2014 \uBE44\uC728 \uC5F4\uC740 \uB450\uC9C0 \uC54A\uC74C), \uC881\uC740 \uADF8\uB9BC + \uAE00([11rem_1fr] \uAC19\uC740 \uC67C\uCABD(\uC2DC\uC791) \uC881\uC740 \uC5F4)\uC740 Split aside asideAt=\"start\"";
 /** 직접 만든 sticky 대신 쓸 것 */
 export declare const STICKY_REPLACES = "\uC0C1\uC138 \u00B7 \uD3FC \uC0AC\uC774\uB4DC \uC601\uC5ED\uC740 DetailPage \u00B7 FormPage asideSticky, \uC0C1\uC138 \uBCF8\uBB38 \uC5F4(\uC0AC\uC9C4 \uC5F4)\uC740 DetailPage mainSticky, \uD558\uB2E8 \uACE0\uC815 \uBC14\uB294 StickyBar, \uD5E4\uB354\uB294 \uC178 \uD15C\uD50C\uB9BF SiteFrame \u00B7 AdminFrame";
 /** 직접 만든 링크 스타일 대신 쓸 것 */

@@ -41,7 +41,7 @@ function FormContent({ children, footer, onSubmit, isPending, pendingLabel, spin
         el.querySelector(FIELD)?.focus();
     }, []);
     const submit = async (e) => {
-        // 안에서 연 다른 창의 폼이 낸 것은 이 폼의 일이 아니다(포털도 React 나무로 올라온다)
+        // 안에서 연 다른 다이얼로그의 폼이 낸 것은 이 폼의 일이 아니다(포털도 React 트리로 올라온다)
         if (e.target !== e.currentTarget)
             return;
         e.preventDefault();

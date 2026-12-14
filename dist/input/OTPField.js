@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 인증번호 필드(명세 25) — 실제 입력은 하나(input-otp), 보이는 자리는 여섯. 숫자만 받고 빈칸 · 하이픈 · 글자는 버린다(05 20-31)
+// 인증번호 필드(명세 25) — 실제 입력은 하나(input-otp), 보이는 슬롯은 여섯. 숫자만 받고 빈칸 · 하이픈 · 글자는 버린다(05 20-31)
 import { InputOTP } from "@heroui/react";
 import { useId, useRef, useState } from "react";
 import { domProps } from "../core/dom-props.js";
@@ -23,7 +23,7 @@ export function OTPField({ label, description, errorMessage, isRequired = false,
     const { live } = useFieldLive(rootRef, noteId, Boolean(errorMessage));
     const hasNote = Boolean(errorMessage || description);
     const change = (raw) => {
-        // 확인 중에는 자리가 바뀌지 않는다
+        // 확인 중에는 슬롯이 바뀌지 않는다
         if (isPending || isDisabled)
             return;
         const next = digits(raw, maxLength);
@@ -40,6 +40,6 @@ export function OTPField({ label, description, errorMessage, isRequired = false,
                 }, "data-slot": undefined, "data-focus-target": "", "aria-label": ariaLabel, "aria-labelledby": rest["aria-labelledby"], "aria-required": isRequired || undefined, "aria-invalid": isInvalid || undefined, "aria-describedby": [hasNote && noteId, domProps(rest)["aria-describedby"]]
                     .filter(Boolean)
                     .join(" ") || undefined, className: "kui-otp-box", inputClassName: "kui-otp-input", children: _jsx(InputOTP.Group
-                // 칸은 그림만 — 값은 아래 입력 칸이 읽는다(같은 숫자를 두 번 듣지 않게)
+                // 슬롯은 그림만 — 값은 아래 입력 칸이 읽는다(같은 숫자를 두 번 듣지 않게)
                 , { "aria-hidden": "true", className: "kui-otp-group", style: { "--kui-otp-n": maxLength }, children: Array.from({ length: maxLength }, (_, i) => (_jsx(InputOTP.Slot, { index: i, className: "kui-otp-slot" }, i))) }) }), _jsx(FieldNote, { id: noteId, description: description, errorMessage: errorMessage, isInvalid: isInvalid, isDisabled: isDisabled }), _jsx(FieldLive, { children: live })] }));
 }

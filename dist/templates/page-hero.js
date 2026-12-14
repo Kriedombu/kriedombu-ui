@@ -1,8 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 첫 화면 밴드(OverviewPage hero · 안쪽 도우미 — 내보내지 않음). 앱은 글 · 주소 · 그림 주소만 주고, 밴드 · 글 영역 · 그림 영역 · 쌓기는 템플릿이 그린다
+// 첫 화면 밴드(OverviewPage hero · 안쪽 도우미 — 내보내지 않음). 앱은 글 · 주소 · 그림 주소만 주고, 밴드 · 글 영역 · 그림 영역 · 스택은 템플릿이 그린다
 // 슬롯은 템플릿의 닫힌 슬롯 · 넓으면 글 60 : 그림 40(Polaris MediaCard) · 좁으면 그림을 글 아래 16:9로 화면 끝에서 끝까지 ·
 //   나란히 시작은 밴드 760(Split half 임계값) · 바탕 accent-soft · 위아래 64(Radix Section 3 — --kui-space-9) · 1584 위에서도 그림은 화면 끝까지 · 제목은 디스플레이 스케일
-// 배치: 이름 줄 그리드(Mulligan 「Layout Breakouts」 · Comeau 「Full-Bleed」 · Powell left-only) — 글은 페이지 열에 서고(Carbon 「type never hangs」) 그림만 끝 쪽
+// 배치: 이름 붙은 그리드 라인(named grid lines)(Mulligan 「Layout Breakouts」 · Comeau 「Full-Bleed」 · Powell left-only) — 글은 페이지 열에 서고(Carbon 「type never hangs」) 그림만 끝 쪽
 //   화면 끝(full-end)까지 번진다. 셸 main이 이미 화면 너비이라 100vw를 쓰지 않는다. 글 영역은 Container(full)라 본문 Container와 같은 왼쪽 선 · 이름 kui 컨테이너를 연다
 //   (안의 버튼 그룹이 글 영역 너비로 바뀜 — 부모 480 아래 꽉 참). 디스플레이 스케일 임계값은 밴드 너비(kui-hero 1024)로 측정한다
 // eyebrow: 닫힌 글 데이터 · h1 밖 위(페이지 제목은 핵심 문장 그대로) · --kui-x 보조 텍스트 색 · 제목과 사이 4

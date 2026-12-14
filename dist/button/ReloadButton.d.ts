@@ -1,6 +1,6 @@
 import { type DomProps } from "../core/dom-props.ts";
 export type ReloadButtonProps = DomProps & {
-    /** md 버튼 높이 · sm 얇은 버튼 — 결과 창(66)은 sm(RetryButton과 같은 위치 · 같은 크기) */
+    /** md 버튼 높이 · sm 얇은 버튼 — 명령 결과 영역(66)은 sm(RetryButton과 같은 위치 · 같은 크기) */
     size?: "md" | "sm";
 };
 /**

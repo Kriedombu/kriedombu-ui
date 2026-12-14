@@ -41,7 +41,7 @@ export declare const fieldState: (p: FieldCommonProps) => {
     "data-pending-field": true | undefined;
 };
 /** 라벨 뒤에 읽기만 하는 글 — 버튼 · 그룹 역할처럼 aria-required · aria-readonly를 못 쓰거나 스크린 리더가 말하지 않는 자리.
- *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 그룹 · 날짜 · 시각 조각 · 버튼)의 읽기 전용을 말하지 않는다 */
+ *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 그룹 · 날짜 · 시각 세그먼트 · 버튼)의 읽기 전용을 말하지 않는다 */
 export declare function SaidLabel({ children, said, }: {
     children: ReactNode;
     said: string;

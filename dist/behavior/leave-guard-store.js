@@ -132,7 +132,7 @@ export function requestLeave(go) {
     if (anyDirty() && !listeners.size && !warnedNoGuard) {
         warnedNoGuard = true;
         if (process.env.NODE_ENV !== "production")
-            console.error("kriedombu-ui: useLeaveGuard가 바뀐 것을 알렸지만 <LeaveGuard />가 없습니다. 앱 루트에 한 번 두십시오(docs/getting-started.md 5절).");
+            console.error("kriedombu-ui: useLeaveGuard가 바뀐 것을 알렸지만 <LeaveGuard />가 없습니다. 앱 루트에 한 번 두십시오(docs/getting-started.md 섹션 5).");
     }
     if (!anyDirty() || !listeners.size)
         return go();

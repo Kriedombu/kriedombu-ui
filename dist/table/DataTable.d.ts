@@ -18,7 +18,7 @@ export type DataTableProps<T extends {
     rowMenu?: (row: T) => ReactNode;
     /** 행 이름 — 선택 · 행 메뉴가 있으면 필수(05 30-5) */
     rowName?: (row: T) => string;
-    /** 줄이 없을 때 — 기본 67 */
+    /** 행이 없을 때 — 기본 67 */
     empty?: ReactNode;
     isLoading?: boolean;
     /** 스켈레톤 행 수 — 페이지 크기를 전달한다(대런 10) */

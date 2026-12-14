@@ -328,9 +328,9 @@ export declare const ko: {
     };
     splitPane: {
         label: string;
-        /** 끌기를 대신하는 버튼 그룹 — 막대와 다른 이름 */
+        /** 끌기를 대신하는 버튼 그룹 — 스플리터와 다른 이름 */
         tools: (name: string) => string;
-        /** 막대 값 텍스트(aria-valuetext) — 앞 칸 이름 + 몫 */
+        /** 스플리터 값 텍스트(aria-valuetext) — 앞 패널 이름 + 비율 */
         value: (pane: string, v: number) => string;
         startPane: string;
         start: string;
@@ -356,7 +356,7 @@ export declare const ko: {
     };
     rail: {
         fallback: string;
-        /** 포커스 받는 가로 스크롤 줄의 이름 */
+        /** 포커스 받는 가로 스크롤 목록의 이름 */
         list: (name: string) => string;
         prev: (name: string) => string;
         next: (name: string) => string;

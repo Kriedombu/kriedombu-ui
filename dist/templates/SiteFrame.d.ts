@@ -52,7 +52,7 @@ export type SiteFrameProps = DomProps & {
     search?: SiteFrameSearch;
     /** 주요 액션 — solid 버튼 하나(컨테이너 640부터 헤더, 아래는 드로어 항목) */
     action?: SiteFrameAction;
-    /** 계정 메뉴(로그인한 때) — 헤더자 + 이름 메뉴 버튼 */
+    /** 계정 메뉴(로그인한 때) — 이니셜 + 이름 메뉴 버튼 */
     account?: SiteFrameAccount;
     /** 헤더 위 밴드 — 붙은 헤더 밖, 내리면 사라짐 */
     top?: SiteFrameTop;

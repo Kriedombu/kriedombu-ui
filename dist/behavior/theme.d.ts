@@ -17,5 +17,5 @@ export declare function applyMode(config: ThemeConfig, mode?: ModeChoice): void;
 export declare function chooseMode(config: ThemeConfig, mode: ModeChoice): void;
 /** 이 탭 · 다른 탭 · 기기 설정이 바뀔 때 */
 export declare function subscribeMode(config: ThemeConfig, onChange: () => void): () => void;
-/** 머리 인라인 스크립트의 글 — 그리기 전에 홀로 돈다. CSP에는 이 글의 해시를 넣는다 */
+/** head 인라인 스크립트의 글 — 그리기 전에 홀로 돈다. CSP에는 이 글의 해시를 넣는다 */
 export declare function createThemeScript({ storageKey, colors }: ThemeConfig): string;

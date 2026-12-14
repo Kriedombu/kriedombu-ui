@@ -1,7 +1,7 @@
 "use client";
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 97 막대 — 인라인 SVG, 너비를 측정해 픽셀로 그린다(새 의존성 없음). 대런 어드민 charts/svg.tsx:234-376 · 복원-D:181-183
-// 가로 그리드만 점선 3 3(0은 실선) · 위만 둥근 막대 5 · 막대 너비 칸의 0.6(최대 28) · 라벨은 뒤에서부터 솎음 · 고르면 밴드 + 나머지 0.4
+// 가로 그리드만 점선 3 3(0은 실선) · 위만 둥근 막대 5 · 막대 너비는 카테고리 너비의 0.6(최대 28) · 라벨은 뒤에서부터 솎음 · 고르면 밴드 + 나머지 0.4
 import { useId, useRef } from "react";
 import { domProps } from "../core/dom-props.js";
 import { barPath, cleanValue, comma, niceTicks, textWidth, } from "./chart-math.js";

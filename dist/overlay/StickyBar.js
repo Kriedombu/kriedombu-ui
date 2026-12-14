@@ -48,8 +48,8 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
     const open = isExpanded ?? own;
     const hasDetail = flat(detail).length > 0;
     // 바 높이를 적는다 — 템플릿 안 sticky는 그 템플릿에, 아니면 페이지 변수 장부(114 usePageVar와 같은 장부)에.
-    //  --kui-float-h(바 윗변 · 키버전 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 포커스와 앵커를 바 위에 둔다.
-    //  고정(fixed)이면 쉬는 높이(바 + 띄움 — 키버전 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
+    //  --kui-float-h(바 윗변 · 가상 키보드 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 포커스와 앵커를 바 위에 둔다.
+    //  고정(fixed)이면 쉬는 높이(바 + 띄움 — 가상 키보드 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
     //  문서 끝 여백은 html padding-bottom 한 곳(WCAG C43). 앱 바가 아래에 있으면 그 위로 쌓인다(--_below)
     useEffect(() => {
         const el = bar.current;
@@ -60,7 +60,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
         let below = 0;
         let lifted = 0;
         const write = () => {
-            // 계산된 bottom = 아래 몫(--_below) + 띄움(--_gap) + 키버전 올림(--_lift)
+            // 계산된 bottom = 아래 오프셋(--_below) + 띄움(--_gap) + 키보드 올림(--_lift)
             const bottom = parseFloat(getComputedStyle(el).bottom) || 0;
             const h = el.offsetHeight;
             const top = Math.ceil(h + bottom);
@@ -90,7 +90,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
                 write();
             })
             : null;
-        // 화면 키판이 올라오면 그 위로(핀치 확대는 세지 않는다)
+        // 화면 키보드가 올라오면 그 위로(핀치 확대는 세지 않는다)
         const vv = window.visualViewport;
         const lift = () => {
             const up = vv && Math.abs(vv.scale - 1) < 0.01

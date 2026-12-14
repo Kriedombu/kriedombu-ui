@@ -8,7 +8,7 @@ export type ListPanelProps = DomProps & {
     toolbar?: ReactNode;
     /** 오른쪽 끝의 정렬(31 SortMenu) */
     sort?: ReactNode;
-    /** 조건 줄(37) — 결과 수는 아래 total · allTotal에서 */
+    /** 조건 행(37) — 결과 수는 아래 total · allTotal에서 */
     conditions?: Omit<FilterChipsProps, "total" | "allTotal" | "unit" | "isLoading">;
     total?: number;
     /** 서버가 주면 「결과 n건 / 전체 n건」 */

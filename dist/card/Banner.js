@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 // 55 Banner — 홍보 패널(block) · 얇은 안내 밴드(strip)(명세 40의 55 · 05 40-18)
 // 원본: 대런 웹 components/site/demo-bar.tsx:20-83(밴드) · components/home/home-sections.tsx:57-92(배너)
-// block 데이터: 제목 위 eyebrow(글 꼴 · Carbon Card eyebrow · Dawn caption) ·
+// block 데이터: 제목 위 eyebrow(텍스트 형태 · Carbon Card eyebrow · Dawn caption) ·
 //   액션 둘까지(primary + secondary — Polaris CalloutCard · MediaCard · Primer · Dawn) · 패널 한 열의 그림(끝 열 글 3 : 그림 2 — Polaris MediaCard · Dawn split).
 //   액션과 패널 전체 링크(href)는 형으로 함께 못 쓴다 — 패널 전체가 <a>면 안에 버튼을 둘 수 없다(HTML a 내용 모형 · MDN).
 //   바탕은 컴포넌트가 고른다: 액션이 있으면 옅은 패널(--sel — primary 버튼이 --action이라 같은 바탕에 묻힘), 없으면 --action. 패널 밖으로 오버랩한 그림 · 최소 높이는 두지 않는다

@@ -30,7 +30,7 @@ Node가 다른 버전이면 pnpm은 경고만 냅니다.
 패키지, 피어 의존성 9개(글꼴 `pretendard` 포함), 코드 예가 쓰는 아이콘, Tailwind PostCSS를 함께 설치합니다.
 
 ```bash
-pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.9.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
+pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.9.1 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3
 ```
 
@@ -41,7 +41,7 @@ pnpm add -D @tailwindcss/postcss@4.3.3
 - **`pretendard`:** 피어 의존성입니다. 앱이 `next/font/local`로 로드하고([5. Root layout](#font-pretendard)), `kriedombu-ui check`가 1.3.9인지 봅니다.
 - 버전마다 바뀐 것은 [변경 기록](../CHANGELOG.md)에 있습니다.
 
-**확인:** `pnpm ls kriedombu-ui`에 `0.9.0`이 나옵니다.
+**확인:** `pnpm ls kriedombu-ui`에 `0.9.1`이 나옵니다.
 
 ## 2. PostCSS
 
@@ -69,7 +69,7 @@ overrides:
 
 하나씩인지는 `npx kriedombu-ui copies`로 확인합니다([명령](./api.md#commands)).
 
-**확인:** `pnpm why react-aria-components`에 1.21.1 한 벌만 나옵니다.
+**확인:** `pnpm why react-aria-components`에 1.21.1 하나만 나옵니다.
 
 ## 4. App CSS
 
@@ -190,7 +190,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 
 루트 레이아웃을 바꿔 그리므로 루트 레이아웃이 하던 일을 스스로 합니다.
 
-- `<html>`, `<body>`, 전역 CSS, 글꼴, `ThemeScript`, `ThemeConfigProvider`를 둡니다. 5절과 같은 `<html>` 속성, 글꼴, `THEME`을 써야 모드, 밀도, radius, 글꼴이 앱과 같습니다.
+- `<html>`, `<body>`, 전역 CSS, 글꼴, `ThemeScript`, `ThemeConfigProvider`를 둡니다. 섹션 5와 같은 `<html>` 속성, 글꼴, `THEME`을 써야 모드, 밀도, radius, 글꼴이 앱과 같습니다.
 - `metadata`를 내보낼 수 없어 `<title>`을 그립니다.
 - `NextRouter`가 없어서 「홈으로」는 네이티브 링크입니다. 누르면 페이지를 새로 불러옵니다.
 
@@ -216,7 +216,7 @@ async function RecentOrders() {
 </Panel>
 ```
 
-- 실패한 패널만 「이 판을 불러오지 못했습니다」와 다시 시도로 바뀝니다. 페이지 헤더와 다른 패널은 그대로입니다.
+- 실패한 패널만 「이 패널을 불러오지 못했습니다」와 다시 시도로 바뀝니다. 페이지 헤더와 다른 패널은 그대로입니다.
 - 경계 안에 `Suspense`가 들어 있습니다. 패널 안의 서버 컴포넌트가 실패할 때 `Suspense`가 없으면 화면은 같아도 응답 코드가 500이 됩니다.
 - `loading`에는 패널을 불러오는 동안 그릴 것을 줍니다. 1초 안은 아무것도 그리지 않고, 1–4초는 `BusyMark`, 4초를 넘기면 `Skeleton`입니다. 시간은 앱이 측정합니다.
 - 오류 제목은 `h3`입니다(패널 제목이 `h2`). 다른 단계면 `level`을 줍니다.

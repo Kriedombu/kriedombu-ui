@@ -31,7 +31,7 @@ export function Truncate({ children, lines = 1, maxWidth, title, isFocusable = t
                 WebkitLineClamp: lines > 1 ? lines : undefined,
             }, "data-lines": lines > 1 ? "many" : "one", tabIndex: hasTip && isFocusable ? 0 : undefined, children: children }) }));
 }
-/** 넘치는 낱말을 칸 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
+/** 넘치는 낱말을 영역 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
 export function Wrap({ children, ...rest }) {
     return (_jsx("span", { ...domProps(rest, "wrap"), className: "kui-wrap", children: children }));
 }

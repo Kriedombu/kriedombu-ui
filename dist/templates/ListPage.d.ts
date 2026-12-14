@@ -9,7 +9,7 @@ export type ListPageProps = DomProps & PageHeadSlots & {
         label: string;
         children: ReactNode;
     };
-    /** 결과(검색 줄 · 걸린 조건 · CardGrid · ListPanel · 페이지 번호) */
+    /** 결과(검색 바 · 걸린 조건 · CardGrid · ListPanel · 페이지 번호) */
     children: ReactNode;
 };
 /** 목록 템플릿 — 왼쪽 필터 영역이 있으면 열마다 위아래 --sec(필터 영역의 세로선이 헤더 아래부터 닿게) */
@@ -18,6 +18,6 @@ export type ListPageFilterToggleProps = DomProps & {
     /** 필터 드로어 버튼(36 FilterDrawer) */
     children: ReactNode;
 };
-/** 왼쪽 필터 영역이 숨는 너비(목록 템플릿 760 아래)에서만 보이는 영역 — 검색 줄 안의 필터 드로어 버튼을 담는다.
+/** 왼쪽 필터 영역이 숨는 너비(목록 템플릿 760 아래)에서만 보이는 영역 — 검색 바 안의 필터 드로어 버튼을 담는다.
  *  94 FilterToggle과 같은 것(목록 템플릿 밖 Split filter에도 쓰는 이름) — 컨테이너 쿼리 kui-filter 하나로 필터 영역과 함께 바뀐다 */
 export declare function ListPageFilterToggle({ children, ...rest }: ListPageFilterToggleProps): import("react").JSX.Element;

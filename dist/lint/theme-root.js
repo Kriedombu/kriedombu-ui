@@ -1,6 +1,6 @@
 // 루트에만 묶인 테마 블록 검사 — 앱이 돌리는 `kriedombu-ui check`(bin/check.mjs)가 호출한다. 파일을 읽지 않는다(bin이 읽어 전달).
 // 원인 패턴: 테마 블록(색 역할 --accent … 을 적은 CSS 규칙)이 모드 표시를 <html>에서만 읽는다(`:root[data-theme="dark"]` · `html.dark` · `:root` 뿐인 목록) —
-//   Scope mode · 포털 루트가 제 data-theme를 적어도 그 값을 받을 규칙이 없어, 스코프 안은 HeroUI 기본 다크와 쪽 값이 섞인다.
+//   Scope mode · 포털 루트가 제 data-theme를 적어도 그 값을 받을 규칙이 없어, 스코프 안은 HeroUI 기본 다크와 페이지 값이 섞인다.
 // 맞는 패턴: 같은 목록에 스코프 패턴(어느 요소에나 맞는 `[data-theme="dark"]` · `루트 [data-theme="dark"]` · `.dark`)이 함께 있음 — themeToCss(테마, { root })가 내는 패턴 ·
 //   또는 같은 파일에 같은 모드의 스코프 패턴 규칙이 그 블록의 역할을 같은 값으로 모두 적음(Atlassian 산출물의 html + subtree 두 규칙 패턴).
 // 억제: 그 규칙 줄 또는 윗줄 `kui-allow theme-root: 이유`(장부에 셈)

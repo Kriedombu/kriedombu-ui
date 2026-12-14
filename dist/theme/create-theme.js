@@ -2,7 +2,7 @@
 import { generate, measure, } from "./generate.js";
 import { INVERSE_ROLES, inverseRoles } from "./inverse.js";
 const HEX = /^#[0-9a-f]{6}$/i;
-/** 시드 색 하나로 라이트 · 다크 한 벌을 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
+/** 시드 색 하나로 라이트 · 다크 한 세트를 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
 export function createTheme(options) {
     const { seed, info, ink, allow = {} } = options;
     if (!HEX.test(seed))
@@ -126,7 +126,7 @@ export function themeToCss(theme, options = {}) {
     ].filter(Boolean);
     // 이름 없는 테마: 라이트 :root · [data-theme="light"], 다크 [data-theme="dark"] — 모드 표시가 붙은 요소 자신에 거는 패턴이라 겹친 스코프도 가장 가까운 표시를 따른다.
     // 루트(root): 같은 값을 루트와 그 아래 스코프 두 형식으로(Atlassian html + subtree 패턴) — 루트에만 묶으면 Scope mode · 포털이 받지 못한다.
-    // 이름 테마: 조상의 다크 표시를 읽는 패턴은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 스코프(MDN @scope 「scoping proximity」의 결함 패턴)
+    // 이름 테마: 조상의 다크 표시를 읽는 패턴은 라이트 표시를 단 요소를 거른다 — 다크 스코프 안 라이트 스코프(MDN @scope 「scoping proximity」의 결함 패턴)
     const light = rooted
         ? `${root},\n${root}[data-theme="light"],\n${root} [data-theme="light"]`
         : `${root},\n${scope}[data-theme="light"],\n${scope} [data-theme="light"]`;

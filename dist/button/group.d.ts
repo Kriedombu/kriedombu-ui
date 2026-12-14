@@ -14,6 +14,6 @@ export declare function useGroupItem(own: {
     isPending?: boolean;
     isDisabled?: boolean;
 };
-/** 링크 — 줄이 처리 중이면 늘 잠긴다(05 10-4) */
+/** 링크 — 그룹이 처리 중이면 늘 잠긴다(05 10-4) */
 export declare const useGroupLocked: () => boolean;
 export {};

@@ -1,7 +1,7 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 // 주소 필드(명세 21) — 우편번호 + 주소(잠긴 필드, 검색으로 채움) + 상세 주소. 대런 웹 address-fields.tsx · postcode-button.tsx
-//  - 우편번호 창은 앱이 넣는다(패키지는 어떤 서비스도 호출하지 않는다)
+//  - 우편번호 다이얼로그는 앱이 넣는다(패키지는 어떤 서비스도 호출하지 않는다)
 //  - 잠긴 필드는 비활성이 아니라 읽기 전용 — 비활성이면 보낼 값에서 빠진다
 import { Input } from "@heroui/react";
 import { Search } from "lucide-react";
@@ -17,8 +17,8 @@ import { useRenderState } from "../core/render-state.js";
 const EMPTY = { zip: "", address: "", detail: "" };
 const NAMES = { zip: "zip", address: "address", detail: "detail" };
 /**
- * 앱의 창이 사라진 다음 포커스를 한 번 준다 — 창 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
- * 기다리는 창은 이 필드를 담지 않은 맨 위 창(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
+ * 앱의 다이얼로그가 사라진 다음 포커스를 한 번 준다 — 다이얼로그 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
+ * 기다리는 다이얼로그는 이 필드를 담지 않은 맨 위 다이얼로그(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
  */
 function afterDialogs(root, opener, target) {
     const open = [
@@ -53,7 +53,7 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
     if ((hidden.zip !== undefined && errors.zip !== hidden.zip) ||
         (hidden.address !== undefined && errors.address !== hidden.address))
         setHidden({});
-    // 창이 떠 있는 동안 적은 상세 주소를 잃지 않게 — 답이 올 때의 값에 더한다
+    // 다이얼로그가 떠 있는 동안 적은 상세 주소를 잃지 않게 — 답이 올 때의 값에 더한다
     const latest = useRef({ value, onChange });
     useEffect(() => {
         latest.current = { value, onChange };
@@ -72,7 +72,7 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
             return;
         opening.current = true;
         setPhase("opening");
-        // 늦게 온 답은 마지막에 연 창의 것만 받는다
+        // 늦게 온 답은 마지막에 연 다이얼로그의 것만 받는다
         const mine = ++turn.current;
         const opener = document.activeElement;
         try {
@@ -107,7 +107,7 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
                 void find();
             },
             onFocus: () => postcode.preload?.(),
-            // 누르면 검색 창이 열린다고 알린다(ARIA 1.2 textbox의 aria-haspopup)
+            // 누르면 검색 다이얼로그가 열린다고 알린다(ARIA 1.2 textbox의 aria-haspopup)
             "aria-haspopup": "dialog",
         }
         : undefined;

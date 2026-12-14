@@ -7,7 +7,7 @@ import { AriaRouter } from "../behavior/aria-router.js";
 import { leaveTo, setNavigate, } from "../behavior/leave-guard-store.js";
 /**
  * Next 앱의 루트에 한 번 — 링크 · 이동 · 이탈 확인을 Next 라우터로 잇는다
- * @root 앱 루트에 한 번 — docs/getting-started.md 5절(check:usage ⑪)
+ * @root 앱 루트에 한 번 — docs/getting-started.md 섹션 5(check:usage ⑪)
  */
 export function NextRouter({ children, locale, timeZone, }) {
     const router = useRouter();

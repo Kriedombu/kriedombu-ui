@@ -25,13 +25,13 @@ export type SiteFrameAction = {
     label: string;
     href: string;
 };
-/** 계정 슬롯(로그인한 때) — 헤더자(그림이 있으면 얼굴) + 이름 메뉴 버튼. 항목은 그룹 배열(그룹 사이 구분선).
+/** 계정 슬롯(로그인한 때) — 이니셜(그림이 있으면 얼굴) + 이름 메뉴 버튼. 항목은 그룹 배열(그룹 사이 구분선).
  *  로그인 전에는 전달하지 않는다(로그인은 메뉴 nav 항목이나 action으로) */
 export type SiteFrameAccount = {
     name: string;
     /** 이름 아래 보조 글(드로어 항목 · 접근 가능한 이름) — 역할 · 회사 */
     description?: string;
-    /** 얼굴 그림 주소 — 없으면 헤더자 */
+    /** 얼굴 그림 주소 — 없으면 이니셜 */
     avatar?: string;
     /** 메뉴 항목 그룹 — 링크(href)와 press(onPress — 로그아웃)을 섞을 수 있다 */
     items: readonly UserMenuGroup[];

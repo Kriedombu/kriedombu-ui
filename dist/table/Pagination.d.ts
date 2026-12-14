@@ -28,6 +28,6 @@ export type PaginationProps = DomProps & {
     sizeParam?: string;
     onSizeChange?: (size: number) => void;
 };
-/** 보일 번호 — 처음 · 끝 · 지금 앞뒤 siblings. 한 칸만 비면 그 번호, 더 비면 줄임 */
+/** 보일 번호 — 처음 · 끝 · 지금 앞뒤 siblings. 한 칸만 비면 그 번호, 더 비면 줄임표(ellipsis) */
 export declare function pageWindow(page: number, count: number, siblings?: number): (number | "gap")[];
 export declare function Pagination({ page: rawPage, size, total, path, query, pageParam, hrefFor, label, unit, siblings, onNavigate, scrollTargetId, pageSizes, sizeParam, onSizeChange, ...rest }: PaginationProps): import("react").JSX.Element | null;

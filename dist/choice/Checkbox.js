@@ -51,7 +51,7 @@ export function CheckboxGroup({ options, value, defaultValue = NONE, onChange, c
 function CheckOption({ option, isTarget, }) {
     const inputRef = useInputAttrs({ isTarget });
     return (_jsx(HeroCheckbox, { value: option.value, isDisabled: option.isDisabled, 
-        // 그룹에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 popover가 뜨고 aria-required가 빠진다
+        // 그룹에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 기본 검증 메시지가 뜨고 aria-required가 빠진다
         validationBehavior: "aria", 
         // 필수는 그룹 이름이 말한다 — 낱개가 그룹의 isRequired를 물려받지 않게
         isRequired: false, inputRef: inputRef, className: "kui-choice", children: _jsxs(HeroCheckbox.Content, { className: "kui-choice-row", children: [_jsx(Box, {}), _jsxs("span", { className: "kui-choice-text", children: [_jsx("span", { children: option.label }), option.help && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-choice-help", children: option.help })] }))] })] }) }));

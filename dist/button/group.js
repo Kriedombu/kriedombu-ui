@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
-// 버튼 그룹(4)이 안의 버튼에게 알리는 것 — 줄이 처리 중이면 primary 버튼은 처리 중, 나머지는 잠금
+// 버튼 그룹(4)이 안의 버튼에게 알리는 것 — 그룹이 처리 중이면 primary 버튼은 처리 중, 나머지는 잠금
 import { createContext, useContext } from "react";
 const GroupItemContext = createContext(null);
 export function GroupItemProvider({ isPending, isMain, children, }) {
@@ -15,5 +15,5 @@ export function useGroupItem(own) {
         ? { ...own, isPending: true }
         : { isPending: false, isDisabled: true };
 }
-/** 링크 — 줄이 처리 중이면 늘 잠긴다(05 10-4) */
+/** 링크 — 그룹이 처리 중이면 늘 잠긴다(05 10-4) */
 export const useGroupLocked = () => useContext(GroupItemContext)?.isPending ?? false;

@@ -26,7 +26,7 @@ export function LineCardList({ label, lines, renderLine, onRemove, onUndo, busyI
     const working = useRef(new Set());
     const focusTo = useRef(null);
     const root = useRef(null);
-    // 그린 뒤 포커스 — 줄이 빠지거나 돌아온 다음
+    // 그린 뒤 포커스 — 항목이 빠지거나 돌아온 다음
     useEffect(() => {
         const to = focusTo.current;
         if (!to)

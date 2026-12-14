@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 import type { PageHeader } from "./types.ts";
-/** 가운데 한 장 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다 */
+/** 가운데 패널 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다 */
 export type FocusPageHeader = Pick<PageHeader, "title" | "description" | "isHidden">;
 export type FocusPageProps = DomProps & {
     /** 페이지 제목 — 주면 템플릿이 패널(48 Panel)을 그리고 패널 안 맨 위에 h1(--kui-t 700) · 설명(--kui-x 보조 텍스트 색)을 둔다. 보이지 않는 제목은 isHidden.
@@ -25,5 +25,5 @@ export type FocusPageProps = DomProps & {
         children: ReactNode;
     };
 });
-/** 가운데 한 장 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다 */
+/** 가운데 패널 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다 */
 export declare function FocusPage({ layout, aside, header, top, notice, children, ...rest }: FocusPageProps): import("react").JSX.Element;

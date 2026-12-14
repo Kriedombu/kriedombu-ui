@@ -5,13 +5,13 @@ export type RailProps = DomProps & {
     /** 기본 2 */
     headingLevel?: 2 | 3 | 4;
     description?: ReactNode;
-    /** 제목 줄 오른쪽(「모두 보기」 링크) */
+    /** 제목 행 오른쪽(「모두 보기」 링크) */
     action?: ReactNode;
     /** 버튼 이름 앞말 — 없으면 글 제목, 그것도 없으면 「슬라이드」 */
     label?: string;
-    /** 이전 · 다음 위치 — header 제목 줄 오른쪽 · footer 줄 아래(이전 · 점 · 다음) · sides 줄 양 끝 위에 겹침 */
+    /** 이전 · 다음 위치 — header 제목 행 오른쪽 · footer 목록 아래(이전 · 점 · 다음) · sides 목록 양 끝 위에 겹침 */
     controls?: "header" | "footer" | "sides";
-    /** 항목 너비 — sm 160 · md 200 · lg 240 · full 줄 너비 전체(한 항목씩 — 배너) */
+    /** 항목 너비 — sm 160 · md 200 · lg 240 · full 목록 너비 전체(한 항목씩 — 배너) */
     itemSize?: "sm" | "md" | "lg" | "full";
     /** 이전 · 다음 버튼(기본 켬 — 터치에서는 점만) */
     hasControls?: boolean;

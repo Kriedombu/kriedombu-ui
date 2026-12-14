@@ -33,7 +33,7 @@ export function ChartData({ rows, }) {
     const frame = useChartFrame("ChartData");
     return (_jsx("div", { "data-slot": "chart-data", className: "kui-sr-block", children: _jsxs("table", { children: [_jsx("caption", { children: frame.title }), _jsx("tbody", { children: rows.map((r, i) => (_jsxs("tr", { children: [_jsx("th", { scope: "row", children: r.label }), _jsx("td", { children: r.value })] }, `${r.label}-${i}`))) })] }) }));
 }
-/** 범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 칸이 고른다 */
+/** 범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 데이터 포인트를 고른다 */
 export function Legend({ rows, label, activeIndex, onActiveChange, ...rest }) {
     return (_jsx("ul", { ...domProps(rest, "chart-legend"), "aria-label": label, className: "kui-chart-legend", children: rows.map((r, i) => (_jsxs("li", { "data-on": activeIndex === i || undefined, onPointerEnter: () => onActiveChange?.(i), onPointerLeave: () => onActiveChange?.(null), children: [_jsx("i", { "aria-hidden": "true", className: "kui-chart-swatch", style: { background: r.color ?? TONE_FILL[r.tone ?? "accent"] } }), _jsx("span", { className: "kui-chart-legend-label", children: r.label }), _jsx("b", { className: "kui-chart-legend-value", children: typeof r.value === "number" ? comma(r.value) : r.value }), r.share !== undefined && (_jsxs("span", { className: "kui-chart-legend-share", children: [r.share, "%"] }))] }, `${r.label}-${i}`))) }));
 }

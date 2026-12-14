@@ -12,7 +12,7 @@ export type ChoiceCardOption = {
 };
 type Common = ChoiceFieldProps & {
     options: readonly ChoiceCardOption[];
-    /** 한 줄에 놓을 칸 — "auto"(기본 · 카드 최소 240 · 들어가는 만큼) · 1(늘 하나) · 2(놓인 영역 640 이상에서 둘 · 좁으면 하나 — RadioGroup · Checkbox와 같음) */
+    /** 한 행에 놓을 카드 수 — "auto"(기본 · 카드 최소 240 · 들어가는 만큼) · 1(늘 하나) · 2(놓인 영역 640 이상에서 둘 · 좁으면 하나 — RadioGroup · Checkbox와 같음) */
     columns?: 1 | 2 | "auto";
 };
 export type ChoiceCardProps = Common & ({

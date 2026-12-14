@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 56 · 57 다이얼로그 — HeroUI의 화면 너비 여백(sm:) · 크기 · 아래 붙음을 오버라이드한다. 그림자는 한 벌 역할 */
+  /* 56 · 57 다이얼로그 — HeroUI의 화면 너비 여백(sm:) · 크기 · 아래 붙음을 오버라이드한다. 그림자는 역할 하나 */
   .kui-backdrop {
     container: kui / inline-size;
     background: var(--backdrop);
@@ -264,7 +264,7 @@
   }
 
   /* 60 하단 고정 바 — 그림자는 데모의 값(만든 쪽 · Radix에 없음) */
-  /* 아래 몫(--_below) — 화면 아래에 먼저 sticky 바(앱 바)의 쉬는 높이 합. 컴포넌트가 적는다(쌓아 올림) */
+  /* 아래 오프셋(--_below) — 화면 아래에 먼저 sticky 바(앱 바)의 쉬는 높이 합. 컴포넌트가 적는다(쌓아 올림) */
   .kui-sticky {
     --_below: 0px;
     --_lift: 0px;

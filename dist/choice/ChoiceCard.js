@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 고르는 칸(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 이유) · 어드민 audience-field.tsx
+// 선택 카드(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 이유) · 어드민 audience-field.tsx
 import { Checkbox as HeroCheckbox, CheckboxGroup as HeroCheckboxGroup, Description, Radio, RadioGroup as HeroRadioGroup, } from "@heroui/react";
 import { Check } from "lucide-react";
 import { useRef } from "react";
@@ -49,7 +49,7 @@ function Many({ options, value, defaultValue = NONE, onChange, columns = "auto",
         !f.isDisabled &&
         options.some((o) => o.value === v && !o.isDisabled));
     return (_jsxs(HeroCheckboxGroup, { ...domProps(f.rest, "choice-card"), ...f.state, className: "kui-choice-group", value: [...picked], onChange: (next) => {
-            // 막힌 칸은 켜짐도 꺼짐도 바뀌지 않는다
+            // 막힌 카드는 켜짐도 꺼짐도 바뀌지 않는다
             if (locked.every((k) => next.includes(k) === picked.includes(k)))
                 setPicked(next);
         }, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps }), _jsx(Cards, { options: options, boxRef: box, columns: columns, children: (o) => (_jsx(ManyCard, { option: o, isTarget: o.value === first }, o.value)) }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));

@@ -67,7 +67,7 @@
     cursor: default;
   }
   /* 터치 영역(label)은 행 전체 — 루트(.kui-choice · .kui-switch)가 보기를 왼쪽에 모아도(align-items: flex-start) 이 행만은 루트 너비를 채운다.
-     글 너비만 눌리던 결함(사용하는 앱 실측 줄 528 · 라벨 92). 근거: WAI-ARIA APG Radio Group · Checkbox(라벨을 눌러도 고름) ·
+     글 너비만 눌리던 결함(사용하는 앱 실측 행 너비 528 · 라벨 92). 근거: WAI-ARIA APG Radio Group · Checkbox(라벨을 눌러도 고름) ·
      WCAG 2.2 2.5.8(터치 영역). 겉모양은 그대로 — 글이 꺾이는 너비는 전과 같은 루트 너비(max-width 100%) */
   .kui-choice-row {
     position: relative;
@@ -189,7 +189,7 @@
     padding-inline-start: 28px;
   }
 
-  /* ── 30 고르는 칸 */
+  /* ── 30 선택 항목(카드형) */
   .kui-choice-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
@@ -1057,7 +1057,7 @@
     }
   }
 
-  /* ── 37 적용된 필터 · 38 상태 링크 — 줄 32 · 38 칩 32(세 밀도 같음) · 37 칩 24 */
+  /* ── 37 적용된 필터 · 38 상태 링크 — 행 32 · 38 칩 32(세 밀도 같음) · 37 칩 24 */
   .kui-chips {
     display: flex;
     flex-wrap: wrap;
@@ -1138,8 +1138,8 @@
       background: transparent;
     }
   }
-  /* 37 링크 칩 — 칩 전체가 「이 필터 빼기」 링크라 × 쪽 올림 없이 칩 전체에 일반 버튼(1 outline · ghost)의 올림 · 누름 · 전환.
-     올림 hover · 누름 sel = button.css outline · ghost의 --_bg-hover · --_bg-press. 전환 = 버튼이 HeroUI .button에서 받는 그대로
+  /* 37 링크 칩 — 칩 전체가 「이 필터 빼기」 링크라 × 쪽 올림 없이 칩 전체에 일반 버튼(1 outline · ghost)의 hover · press · 전환.
+     hover · press sel = button.css outline · ghost의 --_bg-hover · --_bg-press. 전환 = 버튼이 HeroUI .button에서 받는 그대로
      (heroui styles button.css 11-14: 바탕 · 그림자 100ms cubic-bezier(0, 0, 0.2, 1) — transform 250ms는 버튼도 transform: none이라 움직이지 않음).
      동작 줄이기는 base.css가 0.01ms로 */
   a.kui-chip[data-on] {
@@ -1155,7 +1155,7 @@
   a.kui-chip[data-on]:active {
     background: var(--sel);
   }
-  /* 38 지금 것 — 옅은 강조 바탕(accent-soft) · 강조 선(accent) · 600. 중립(sel + sel-border)은 회색이라 다른 칩과 갈리지 않았다
+  /* 38 지금 것 — 옅은 강조 바탕(accent-soft) · 강조 선(accent) · 600. 중립(sel + sel-border)은 회색이라 다른 칩과 구별되지 않았다
      (사용자 판정 2026-12-07 「회색 말고 배경색은 옅은 포인트컬러, 테두리도 포인트컬러」). 글은 본문색 그대로 */
   .kui-chip[aria-current="page"] {
     border-color: var(--accent);
@@ -1216,7 +1216,7 @@
     content: none;
   }
   /* 터치 영역 24 × 24 — × 열 가운데(00-공통 9 · WCAG 2.5.8). HeroUI touch-target(tag.css 94-102)과 같은 법이고,
-     그쪽 translate(-50% -50%)는 inset과 겹쳐 위치를 옮기므로 지운다(시안 4차에서 잼 — 터치 영역이 7.8로 줄었음). 올림 바탕은 이 영역에(선 안쪽 22 — 칩 선을 덮지 않음) */
+     그쪽 translate(-50% -50%)는 inset과 겹쳐 위치를 옮기므로 지운다(시안 4차에서 잼 — 터치 영역이 7.8로 줄었음). hover 바탕은 이 영역에(선 안쪽 22 — 칩 선을 덮지 않음) */
   .kui-chip .kui-chip-x::after {
     content: "";
     position: absolute;

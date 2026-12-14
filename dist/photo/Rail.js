@@ -1,13 +1,13 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 91 슬라이드(가로 스크롤 줄) — 가로 스크롤 스냅 + 이전 · 다음 버튼 + 점. 대런 웹 components/kit/rail.tsx:35-270
+// 91 슬라이드(가로 스크롤 목록) — 가로 스크롤 스냅 + 이전 · 다음 버튼 + 점. 대런 웹 components/kit/rail.tsx:35-270
 // 자동으로 슬라이드하지 않는다(WCAG 2.2.2) · 버튼은 한 화면씩 · 끝에 닿은 버튼은 aria-disabled(포커스가 남는다) · 다 들어가면 버튼 · 점을 그리지 않는다
 // 터치 = (hover: none)에서는 점만(점이 없으면 버튼) · 점은 20까지, 넘으면 「n / m」(05 40-21)
 // 항목 너비(itemSize): sm 160(데모 91) · md 200 · lg 240(94 CardGrid md · lg의 640 이상 최소 너비) — 고정 너비이라 끝 항목이 잘려 보여 넘길 것이 있음을 알림
-//   (Material 3 Carousel 「uncontained」) · full = 한 항목이 줄 너비 전체(배너 — 사이 0 · 한 번에 한 항목씩 멈춤 scroll-snap-stop)
-// 앞뒤 화살표(controls="sides"): 줄 양 끝 위에 겹친 이전 · 다음(90 Gallery의 화살표 형태 그대로). 차례는 이전 → 다음 → 줄(헤더 버튼과 같음).
+//   (Material 3 Carousel 「uncontained」) · full = 한 항목이 목록 너비 전체(배너 — 사이 0 · 한 번에 한 항목씩 멈춤 scroll-snap-stop)
+// 앞뒤 화살표(controls="sides"): 목록 양 끝 위에 겹친 이전 · 다음(90 Gallery의 화살표 형태 그대로). 차례는 이전 → 다음 → 목록(헤더 버튼과 같음).
 //   끝에 닿은 쪽은 aria-disabled로 포커스는 남기고, 포커스가 없으면 숨긴다(항목을 가리지 않게)
-// 역할: 제목으로 이름 붙은 region(section) + 포커스 받는 목록(이름 rail.list). 항목이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 줄이라
+// 역할: 제목으로 이름 붙은 region(section) + 포커스 받는 목록(이름 rail.list). 항목이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 행이라
 //   APG Carousel(슬라이드 group · roledescription)을 쓰지 않는다 — 캐러셀이라 밝히고 슬라이드 역할을 빠뜨리던 패턴을 제거
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Children, useCallback, useEffect, useId, useRef, useState, } from "react";
@@ -51,7 +51,7 @@ export function Rail({ title, headingLevel = 2, description, action, label, cont
             return;
         return observeSize(el, measure);
     }, [measure]);
-    // 항목 수가 바뀌면 다시 측정한다(줄 너비는 그대로라 관찰이 호출하지 않는다)
+    // 항목 수가 바뀌면 다시 측정한다(목록 너비는 그대로라 관찰이 호출하지 않는다)
     useEffect(measure, [measure, items.length]);
     if (!items.length)
         return null;
@@ -75,6 +75,6 @@ export function Rail({ title, headingLevel = 2, description, action, label, cont
     const dots = hasDots && many ? (view.pages <= MAX_DOTS ? (_jsx("div", { role: "group", "aria-label": copy.rail.pages(name), "data-slot": "rail-dots", className: "kui-rail-dots", children: Array.from({ length: view.pages }, (_, i) => (_jsx("button", { type: "button", "aria-label": copy.rail.page(i + 1), "aria-current": i === view.page ? "true" : undefined, className: "kui-rail-dot", onClick: () => go(i), children: _jsx("span", { className: "kui-rail-mark", "aria-hidden": "true" }) }, i))) })) : (_jsxs("p", { "data-slot": "rail-count", className: "kui-rail-count", children: [_jsx("span", { className: "kui-sr-only", children: copy.rail.pages(name) }), view.page + 1, " / ", view.pages] }))) : null;
     const list = (_jsx("ul", { id: `${id}-list`, ref: ref, tabIndex: 0, "aria-label": copy.rail.list(name), onScroll: measure, className: "kui-rail-list", "data-slot": "rail-list", children: items.map((child, i) => (_jsx("li", { className: "kui-rail-item", children: child }, i))) }));
     return (_jsxs("section", { ...domProps(rest, "rail"), "aria-labelledby": `${id}-title`, "data-controls": controls, "data-item-size": itemSize, "data-touch-buttons": !hasDots || undefined, className: "kui-rail", children: [_jsxs("div", { className: "kui-rail-head", children: [_jsxs("div", { className: "kui-rail-intro", children: [_jsx(H, { id: `${id}-title`, className: "kui-rail-title", children: title }), description && (_jsx("div", { className: "kui-rail-description", children: description }))] }), (action || (controls === "header" && showButtons)) && (_jsxs("div", { className: "kui-rail-controls", "data-slot": "rail-controls", children: [action, controls === "header" && showButtons && (_jsxs("span", { className: "kui-rail-buttons", children: [prev, next] }))] }))] }), controls === "sides" ? (
-            // 화살표가 줄 앞 — Tab이 이전 → 다음 → 줄(카드를 다 지나야 다음에 닿지 않게)
+            // 화살표가 목록 앞 — Tab이 이전 → 다음 → 목록(카드를 다 지나야 다음에 닿지 않게)
             _jsxs("div", { className: "kui-rail-track", "data-slot": "rail-track", children: [showButtons && (_jsxs("span", { className: "kui-rail-buttons", children: [prev, next] })), list] })) : (list), controls === "footer" && many && (showButtons || dots) ? (_jsxs("div", { className: "kui-rail-foot", "data-slot": "rail-foot", children: [showButtons && _jsx("span", { className: "kui-rail-buttons", children: prev }), dots, showButtons && _jsx("span", { className: "kui-rail-buttons", children: next })] })) : (dots)] }));
 }

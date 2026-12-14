@@ -1,4 +1,4 @@
-/** 직접 만든 형태의 종류 — 측정기 PART_CATEGORIES(이름 패턴)와 린트 직접 만든 서피스 안내가 같은 종류를 쓴다. 막대: 직접 만든 진행 바(린트 no-hand-meter) */
+/** 직접 만든 형태의 종류 — 측정기 PART_CATEGORIES(이름 패턴)와 린트 직접 만든 서피스 안내가 같은 종류를 쓴다. 진행 바: 직접 만든 진행 바(린트 no-hand-meter) */
 export type HandKind = "카드" | "서피스" | "칩" | "통계 타일" | "안내" | "진행 바";
 export type AssemblyField = {
     replaces?: {

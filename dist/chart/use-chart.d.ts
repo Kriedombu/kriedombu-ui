@@ -6,11 +6,11 @@ export declare function useBox(ref: RefObject<HTMLElement | null>): {
     family: string;
     fonts: number;
 };
-/** 고른 칸 — 제어됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 포커스가 오면 마지막 칸 */
+/** 고른 데이터 포인트 — 제어됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 포커스가 오면 마지막 데이터 포인트 */
 export declare function useActive(n: number, activeIndex?: number | null, onActiveChange?: (i: number | null) => void): {
     active: number | null;
     set: (v: number | null) => void;
-    /** 포인터가 칸 i 위로 — 칸이 바뀔 때만 고른다 */
+    /** 포인터가 데이터 포인트 i 위로 — 데이터 포인트가 바뀔 때만 고른다 */
     hover: (i: number | null) => void;
     press: (i: number | null) => void;
     leave: () => void;

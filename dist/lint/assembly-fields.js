@@ -70,7 +70,7 @@ export const ASSEMBLY_FIELDS = {
     SkeletonGroup: { replaces: { heroui: ["Skeleton"] } },
     Disclosure: { replaces: { heroui: ["Disclosure"] } },
     DisclosureGroup: { replaces: { heroui: ["Disclosure", "Accordion"] } },
-    // ── 덮는 창 ──
+    // ── 오버레이 ──
     Drawer: { replaces: { heroui: ["Drawer", "useOverlayState"] } },
     BottomSheet: { replaces: { heroui: ["Drawer"] } },
     FilterDrawer: { replaces: { heroui: ["Drawer"] } },

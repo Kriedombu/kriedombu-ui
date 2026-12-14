@@ -1,7 +1,7 @@
 "use client";
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 98 영역 차트 — 97과 같은 템플릿 · 너비 측정 · 키 · 툴팁. 대런 어드민 charts/svg.tsx:379-528
-// 선 2 accent + 위에서 아래로 옅어지는 칠(0.28 → 0) · 점은 고른 칸에만(점이 하나면 점만 — 05 40-34)
+// 선 2 accent + 위에서 아래로 옅어지는 칠(0.28 → 0) · 점은 고른 데이터 포인트에만(점이 하나면 점만 — 05 40-34)
 import { useId, useRef } from "react";
 import { domProps } from "../core/dom-props.js";
 import { cleanValue, comma, monotone, niceTicks, textWidth, } from "./chart-math.js";

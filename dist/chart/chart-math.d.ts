@@ -1,6 +1,6 @@
 /** 값 — 음수 · NaN은 개발 때 던지고 운영에서는 0(05 40-32) */
 export declare function cleanValue(v: number, where: string): number;
-/** 눈금 — 칸 크기는 max/count 이상인 1 · 2 · 2.5 · 5 × 10ⁿ 가운데 가장 작은 것, 칸 수는 max를 덮을 만큼 */
+/** 눈금 — 간격은 max/count 이상인 1 · 2 · 2.5 · 5 × 10ⁿ 가운데 가장 작은 것, 간격 수는 max를 덮을 만큼 */
 export declare function niceTicks(max: number, count?: number, integer?: boolean): number[];
 /** 위만 둥근 막대(바닥은 각지게) */
 export declare function barPath(x: number, y: number, w: number, h: number, r: number): string;

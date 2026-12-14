@@ -7,7 +7,7 @@ export type ListProps = DomProps & {
     variant?: "plain" | "card" | "flush";
     /** 차례가 뜻이 있으면 ol */
     isOrdered?: boolean;
-    /** 줄이 없을 때(05 30-14) — 기본 67 line */
+    /** 항목이 없을 때(05 30-14) — 기본 67 line */
     empty?: ReactNode;
     children?: ReactNode;
 };

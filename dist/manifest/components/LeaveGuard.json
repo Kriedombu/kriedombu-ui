@@ -8,7 +8,7 @@
   "description": "",
   "jsDocTags": {
     "root": [
-      "앱 루트에 하나 — 없으면 useLeaveGuard의 떠날 때 다이얼로그가 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪)"
+      "앱 루트에 하나 — 없으면 useLeaveGuard의 떠날 때 다이얼로그가 뜨지 않는다(docs/getting-started.md 섹션 5 · check:usage ⑪)"
     ]
   },
   "layer": "유기체",

@@ -6,13 +6,13 @@ export type FilterChip = {
 };
 export type FilterChipsProps = DomProps & {
     items: readonly FilterChip[];
-    /** 있으면 링크 꼴 — 그 조건만 뺀 주소 */
+    /** 있으면 링크 형태 — 그 조건만 뺀 주소 */
     getRemoveHref?: (key: string) => string;
-    /** 링크 꼴 — 조건을 모두 뺀 주소 */
+    /** 링크 형태 — 조건을 모두 뺀 주소 */
     clearHref?: string;
-    /** 링크 꼴 — 초기화 앞의 주소. 없으면 누를 때의 주소를 기억한다 */
+    /** 링크 형태 — 초기화 앞의 주소. 없으면 누를 때의 주소를 기억한다 */
     undoHref?: string;
-    /** 링크 꼴 — 기록을 더하지 않고 바꾼다(05 70-7). 뒤로 가기로 앞 조건에 가게 하려면 `false` */
+    /** 링크 형태 — 기록을 더하지 않고 바꾼다(05 70-7). 뒤로 가기로 앞 조건에 가게 하려면 `false` */
     replace?: boolean;
     onRemove?: (keys: string[]) => void;
     onClear?: () => void;

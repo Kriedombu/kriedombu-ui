@@ -255,7 +255,7 @@ function core(seed0, mode, off) {
     set("accent-soft-foreground", ink);
     set("accent-soft-hover", A[3]);
     set("nav-active", soft);
-    // 시맨틱 색 — R2 강조와 삭제 칸이 가까우면 삭제 칸만 짙게
+    // 시맨틱 색 — R2 강조와 삭제 채움색이 가까우면 삭제 채움색만 짙게
     const S = structuredClone(STATUS[mode]);
     let dangerFill = S.danger[0];
     let dangerOn = S.danger[1];
@@ -281,7 +281,7 @@ function core(seed0, mode, off) {
         }
         dangerFill = best;
         dangerOn = contrast("#ffffff", best) >= 4.5 ? "#ffffff" : "#18181b";
-        notes.push("R2 삭제 버튼의 칸을 강조와 10 이상 갈리게 짙게(오류 선 · 오류 글은 그대로)");
+        notes.push("R2 삭제 버튼의 채움색을 강조와 10 이상 구별되게 짙게(오류 선 · 오류 글은 그대로)");
     }
     const kinds = Object.keys(KIND);
     for (const k of kinds) {
@@ -348,7 +348,7 @@ export function measure(R, mode, ctx) {
         ["hover", "page", "올린 색과 페이지 바탕", 2],
         ["hover", "surface", "올린 색과 패널", 2],
         ["hover", "surface-secondary", "올린 색과 보조 서피스", 2],
-        ["sel", "page", "선택한 칸과 페이지 바탕", 2],
+        ["sel", "page", "선택한 항목과 페이지 바탕", 2],
         ["press", "page", "누르는 카드와 페이지 바탕", 1.2],
         ["surface-secondary", "page", "표 헤더와 페이지 바탕", 1.5],
     ];
@@ -405,7 +405,7 @@ export function measure(R, mode, ctx) {
             ]);
         if (dark && distance(card, page) < 3.5)
             P.push([
-                "면이 안 갈림",
+                "서피스가 구별되지 않음",
                 `패널과 페이지 바탕 ${distance(card, page).toFixed(1)}`,
             ]);
     }

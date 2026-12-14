@@ -1,12 +1,12 @@
 "use client";
 // 114 페이지 변수 — 떠 있는 것의 높이를 <html>에 적는다(명세 40의 114 · 05 40-37). 포커스 · 앵커 · sticky 패널이 가리지 않게
 //  - --kui-header-h: 헤더(80)가 측정한 높이. 적는 이가 둘이면 큰 것
-//  - --kui-float-h: 하단 바(60) · SplitPane의 이동 버튼 그룹 — 바 윗변이 화면 아래에서 얼마나 떨어졌나(키버전 올림 포함).
+//  - --kui-float-h: 하단 바(60) · SplitPane의 이동 버튼 그룹 — 바 윗변이 화면 아래에서 얼마나 떨어졌나(가상 키보드 올림 포함).
 //    scroll-padding · 토스트가 읽는다. 쌓인 바는 맨 위 것의 윗변이라 합이 아니라 큰 것, 둘이면 개발 때 경고
 //  - --kui-top-h: 셸 밖 최소 높이에서 빼는 위 밴드(55 strip) + 앱의 검토 바 — 둘 다 쌓이므로 합
-//  - --kui-bottom-h: 화면 아래에 고정한 바의 쉬는 높이(바 + 띄움 · 키버전 올림 뺌). 쌓이므로 합.
+//  - --kui-bottom-h: 화면 아래에 고정한 바의 쉬는 높이(바 + 띄움 · 가상 키보드 올림 뺌). 쌓이므로 합.
 //    --kui-screen-h가 이만큼 줄고(tokens.css) 문서 끝 여백은 html padding-bottom 한 곳(base.css — WCAG C43 · EUI EuiBottomBar 패턴).
-//    쌓는 차례: 앱 바(usePageVar)가 아래부터 적은 차례로, 패키지 바(StickyBar)는 그 위 — 패키지 바는 아래 몫을 --_below로 받는다
+//    쌓는 차례: 앱 바(usePageVar)가 아래부터 적은 차례로, 패키지 바(StickyBar)는 그 위 — 패키지 바는 아래 오프셋을 --_below로 받는다
 // 지우면(바가 사라지면) 기본값(CSS의 4rem · 0px)으로 돌아간다
 // 헤더 · 하단 바가 있는 동안 키보드 포커스가 그 뒤에 가리면 문서를 민다(108 — 웹킷 보정)
 import { useEffect } from "react";
@@ -40,7 +40,7 @@ function write(name) {
         root.removeProperty(name);
     if (name !== "--kui-bottom-h")
         return;
-    // 쌓기 — 앱 바가 아래부터 적은 차례로, 패키지 바는 그 위
+    // 스택 순서 — 앱 바가 아래부터 적은 차례로, 패키지 바는 그 위
     const es = [...writers[name].values()];
     let at = 0;
     for (const e of [
@@ -96,8 +96,8 @@ function isPinned(el) {
     return false;
 }
 /** 108 — Tab 포커스가 붙은 헤더 · 하단 바에 가리면 문서를 민다(WCAG 2.4.11).
- *  html의 scroll-padding(108 CSS)이 하는 일인데 웹킷은 Tab 포커스의 스크롤에 그 값을 쓰지 않는다(잼 2026-11-27 — 2A 점수 칸).
- *  다른 엔진은 이미 보이는 위치라 아무 일도 하지 않는다. 화면보다 큰 칸은 위쪽이 보이게 */
+ *  html의 scroll-padding(108 CSS)이 하는 일인데 웹킷은 Tab 포커스의 스크롤에 그 값을 쓰지 않는다(측정 2026-11-27 — 2A 점수 칸).
+ *  다른 엔진은 이미 보이는 위치라 아무 일도 하지 않는다. 화면보다 큰 요소는 위쪽이 보이게 */
 function reveal(el) {
     if (document.activeElement !== el)
         return;

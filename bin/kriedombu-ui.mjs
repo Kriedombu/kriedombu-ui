@@ -81,7 +81,7 @@ function copies(dir) {
     "kriedombu-ui",
     "@heroui/react",
     "react-aria-components",
-    // RouterProvider · useRouter · 알림 영역의 컨텍스트가 여기 있다
+    // RouterProvider · useRouter · 토스트 영역의 컨텍스트가 여기 있다
     "react-aria",
     "react",
     "react-dom",

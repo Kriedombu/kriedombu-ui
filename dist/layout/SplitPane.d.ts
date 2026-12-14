@@ -13,7 +13,7 @@ export type SplitPaneProps = DomProps & {
     onRatioChange?: (ratio: number) => void;
     /** 영역의 최소 너비(px) */
     minSize?: number;
-    /** 막대의 이름 */
+    /** 스플리터의 이름 */
     label?: string;
     /** 두 영역의 이름(앞 둘) — 영역이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 버튼은 없다 */
     sections?: readonly SplitPaneSection[];

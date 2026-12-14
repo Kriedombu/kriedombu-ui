@@ -4,7 +4,7 @@ import { type OverlayProps } from "./use-overlay.ts";
 export type SheetProps = DomProps & Omit<OverlayProps, "trigger"> & {
     /** 여는 버튼 하나(Button · IconButton). 없으면 isOpen · onOpenChange */
     trigger?: ReactElement;
-    /** 창의 이름 */
+    /** 다이얼로그의 이름 */
     title: string;
     children: ReactNode;
     /** 아래 버튼 — 초기화 → 보기. 닫는 버튼은 slot="close" */

@@ -69,7 +69,7 @@ export function subscribeMode(config, onChange) {
         media?.removeEventListener("change", onChange);
     };
 }
-/** 머리 인라인 스크립트의 글 — 그리기 전에 홀로 돈다. CSP에는 이 글의 해시를 넣는다 */
+/** head 인라인 스크립트의 글 — 그리기 전에 홀로 돈다. CSP에는 이 글의 해시를 넣는다 */
 export function createThemeScript({ storageKey, colors }) {
     return `(function(){var m;try{m=localStorage.getItem(${JSON.stringify(storageKey)})}catch(e){}var p=m==="dark"||m==="light";var t=m==="dark"||(!p&&window.matchMedia&&window.matchMedia(${JSON.stringify(DARK)}).matches)?"dark":"light";var h=document.documentElement;h.setAttribute("data-theme",t);h.classList.remove(t==="dark"?"light":"dark");h.classList.add(t);h.style.colorScheme=t;h.setAttribute("data-theme-mode",p?m:"system");var c=${JSON.stringify(colors)};document.querySelectorAll('meta[name="theme-color"]').forEach(function(e){e.setAttribute("content",c[p?t:(e.getAttribute("media")||"").indexOf("dark")>=0?"dark":"light"])})})()`;
 }

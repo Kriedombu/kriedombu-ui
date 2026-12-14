@@ -23,7 +23,7 @@ export type Theme = {
     problems: Record<Mode, [string, string][]>;
     allowed: Record<string, string>;
 };
-/** 시드 색 하나로 라이트 · 다크 한 벌을 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
+/** 시드 색 하나로 라이트 · 다크 한 세트를 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
 export declare function createTheme(options: CreateThemeOptions): Theme;
 export type CssOptions = {
     /** 한 앱에 테마를 여럿 둘 때의 이름 — data-kui-theme="이름" 안에만 건다 */

@@ -44,7 +44,7 @@ function Timer({ id, ms, timers, sync, }) {
 }
 const NO_TOASTS = [];
 const appDefaults = () => typeof document === "undefined" ? undefined : document.documentElement.dataset;
-/** @root 앱 루트에 하나 — 없으면 notify의 토스트가 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
+/** @root 앱 루트에 하나 — 없으면 notify의 토스트가 뜨지 않는다(docs/getting-started.md 섹션 5 · check:usage ⑪) */
 export function Toaster(props) {
     const id = useId();
     const first = useSyncExternalStore(subscribeToasters, firstToaster, () => undefined);

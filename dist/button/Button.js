@@ -34,7 +34,7 @@ export function Button({ children, variant = "primary", tone, size = "md", fullW
     ];
     const button = (_jsxs(HeroButton, { ...domProps(rest, "button"), ...buttonAttrs({ variant, tone, size, fullWidth }), "data-pending-label": showPendingLabel ? "" : undefined, ...(gated ? { "aria-disabled": true, "data-gate": "" } : {}), ref: ref, className: "kui-button", type: type, name: name, value: value, form: form, formAction: formAction, isDisabled: isDisabled, isPending: isPending, onPress: onPress, autoFocus: autoFocus, slot: slot, children: [startIcon && (_jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: startIcon })), _jsx(StableLabel, { labels: all, children: shown }), endIcon && (_jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: endIcon })), isPending && !showPendingLabel && (_jsxs(_Fragment, { children: [_jsx(BusyDot, {}), _jsx("span", { className: "kui-sr-only", children: busy })] }))] }));
     // react-aria는 처리 중인 제출 버튼을 type="button"으로 바꾼다 — 필드가 하나인 폼은 그래도 Enter로 제출된다(HTML 암묵 제출).
-    // 꺼진 제출 버튼이 폼의 기본 버튼면 막힌다.
+    // 꺼진 제출 버튼이 폼의 기본 버튼이면 막힌다.
     // 트리 구조는 늘 같게 둔다 — 처리 중에 구조가 바뀌면 버튼이 다시 붙어 포커스가 body로 빠진다(파이어폭스 · 다이얼로그 57에서 측정)
     return (_jsxs(_Fragment, { children: [isPending && type === "submit" && (_jsx("button", { type: "submit", form: form, disabled: true, hidden: true })), button] }));
 }
