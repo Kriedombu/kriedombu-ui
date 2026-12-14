@@ -1,4 +1,0 @@
-.b10 .cg{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}.v10{display:grid;gap:16px;justify-items:start}.v10 .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.vb .chev{margin-inline:-6px}.vb .chev.dn{margin-inline:-4px}
-.vc .chev{margin-inline:-6px}.vc .chev.dn{margin-inline:-4px}.vc .button:has(.chev){gap:4px}
-.vd .chev{margin-inline:-6px}.vd .chev.dn{margin-inline:-4px}.vd .button:has(.chev){gap:4px}.vd .lead{padding-inline-start:calc(var(--c-px) - 4px)}.vd .trail{padding-inline-end:calc(var(--c-px) - 4px)}

@@ -14,8 +14,6 @@ const eslintConfig = defineConfig([
     files: [
       "app/**/*.{ts,tsx}",
       "components/**/*.{ts,tsx}",
-      "hooks/**/*.{ts,tsx}",
-      "lib/sample/**/*.{ts,tsx}",
       "lib/site.ts",
       "lib/utils.ts",
     ],
@@ -69,7 +67,6 @@ const eslintConfig = defineConfig([
     files: [
       "app/**/*.{ts,tsx}",
       "components/**/*.{ts,tsx}",
-      "hooks/**/*.{ts,tsx}",
       "lib/**/*.{ts,tsx}",
     ],
     // 길 목록은 앱 컴포지션 린트와 한 곳(components/lint/rules.ts RUNTIME_DATE_PATHS — D10 ⑥ 고침 3: 직접 둔 사본 둘이 toLocaleString을 놓쳤음)
