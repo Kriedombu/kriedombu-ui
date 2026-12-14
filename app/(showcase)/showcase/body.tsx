@@ -4,9 +4,11 @@ import { type ReactNode, useState } from "react"
 
 import {
   BottomSheet,
+  BulletList,
   Button,
   ButtonLink,
   CardGrid,
+  DetailList,
   Field,
   LinkCard,
   Panel,
@@ -136,6 +138,14 @@ export function ShowcaseBody({
                 가이드
               </ButtonLink>
             </Row>
+            <BulletList
+              items={[
+                "값은 Radix Themes · 쓰는 규칙은 Carbon · 동작은 WAI-ARIA APG",
+                "접근성 WCAG 2.2 AA — axe와 키보드 테스트",
+                "chromium · firefox · webkit에서 같은 테스트",
+                "토큰 형식은 DTCG 2025.10",
+              ]}
+            />
           </Stack>
         </div>
         <div className="lg:col-span-5">
@@ -161,27 +171,23 @@ export function ShowcaseBody({
                   <Button>주문하기</Button>
                 </Stack>
               </Panel>
-              <StatTiles
-                label="구성"
-                tiles={[
-                  { id: "parts", label: "컴포넌트", value: counts.parts },
-                  {
-                    id: "page-templates",
-                    label: "페이지 템플릿",
-                    value: counts.pageTemplates,
-                  },
-                  {
-                    id: "frame-templates",
-                    label: "셸 템플릿",
-                    value: counts.frameTemplates,
-                  },
-                  {
-                    id: "examples",
-                    label: "예제 페이지",
-                    value: counts.examples,
-                  },
-                ]}
-              />
+              {/* 규모 — StatTiles는 이 칸(5) 너비에서 한 열로 쌓여 소개 줄이 길어진다 → 이름 · 값 목록 */}
+              <Panel title="규모" headingLevel={2}>
+                <DetailList
+                  items={[
+                    { label: "컴포넌트", value: `${counts.parts}개` },
+                    {
+                      label: "페이지 템플릿",
+                      value: `${counts.pageTemplates}개`,
+                    },
+                    {
+                      label: "셸 템플릿",
+                      value: `${counts.frameTemplates}개`,
+                    },
+                    { label: "예제 페이지", value: `${counts.examples}개` },
+                  ]}
+                />
+              </Panel>
             </Stack>
           )}
         </div>
