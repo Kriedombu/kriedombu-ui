@@ -36,7 +36,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "도움말 — 필드 아래 글 자리. 오류 · 주의 글이 있으면 그 글이 대신 나온다"
     },
     "errorMessage": {
       "required": false,
@@ -49,7 +50,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "주의 글 — 오류가 없을 때만 도움말 자리에 경고 아이콘과 나온다. 필드는 오류 상태가 되지 않음"
     },
     "isRequired": {
       "required": false,
@@ -146,7 +148,8 @@
       "required": false,
       "tsType": {
         "name": "(value: string[]) => void"
-      }
+      },
+      "description": "켠 값 목록이 바뀔 때 새 배열 — 하이드레이션 전에 누른 보기는 붙은 직후 받는다. 읽기 전용 · 저장 중에는 바뀌지 않음"
     },
     "columns": {
       "required": false,

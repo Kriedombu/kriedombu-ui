@@ -44,7 +44,8 @@
       },
       "defaultValue": {
         "value": "null"
-      }
+      },
+      "description": "글 앞 그림(14 · 장식 — 읽지 않음) — 없으면(null) 글만"
     }
   },
   "passthrough": [

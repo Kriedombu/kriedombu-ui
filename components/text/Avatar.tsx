@@ -57,6 +57,7 @@ export function Avatar({
 }
 
 export type PersonProps = DomProps & {
+  /** 사람 이름 — 글로 한 번 읽히고, 아바타의 첫 글자로도 쓴다(아바타는 읽지 않음) */
   name: string
   src?: string
   /** 이름 아래 보조 글 */

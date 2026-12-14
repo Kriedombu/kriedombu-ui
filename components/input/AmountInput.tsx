@@ -19,6 +19,7 @@ export type AmountInputProps = DomProps &
     /** 비면 null. 수가 아니면 onChange에 NaN */
     value?: number | null
     defaultValue?: number | null
+    /** 칠 때마다 읽은 수 — 비면 null, 수로 읽지 못하면(음수 · 소수 자리 · 자리 넘침) NaN이고 필드에 오류 글이 나온다 */
     onChange?: (v: number | null) => void
     /** 뒤 단위(「원」) */
     unit?: string
@@ -28,6 +29,7 @@ export type AmountInputProps = DomProps &
     groupOnBlur?: boolean
     /** 정수 자리(소수 필드는 소수까지 합쳐 15자리) */
     maxDigits?: number
+    /** 빈 필드의 안내 글 */
     placeholder?: string
     inputRef?: Ref<HTMLInputElement>
   }

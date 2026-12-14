@@ -38,19 +38,22 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "항목 이름 — href가 있으면 링크"
     },
     "href": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "주면 이름이 그 주소로 가는 앱 링크"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 아래 보조 글"
     },
     "mark": {
       "required": false,
@@ -63,7 +66,8 @@
       "required": false,
       "tsType": {
         "name": "{ tone: \"warning\" | \"danger\"; text: ReactNode }"
-      }
+      },
+      "description": "이름 아래 안내 한 줄 — tone(warning · danger) 아이콘과 글. danger면 항목 전체가 문제 상태(data-bad)"
     },
     "error": {
       "required": false,

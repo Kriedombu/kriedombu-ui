@@ -25,7 +25,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 — 이름 · 값 목록의 dt(값은 value)"
     },
     "value": {
       "required": false,

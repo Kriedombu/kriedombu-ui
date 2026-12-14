@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "패널 제목 — 제목(headingLevel, 기본 h2)이자 영역(aside) 이름"
     },
     "headingLevel": {
       "required": false,

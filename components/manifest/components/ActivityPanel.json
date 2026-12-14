@@ -24,7 +24,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "카드 제목(headingLevel, 기본 h3) — 없으면 「활동」"
     },
     "headingLevel": {
       "required": false,

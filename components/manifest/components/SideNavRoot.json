@@ -25,7 +25,8 @@
       "required": true,
       "tsType": {
         "name": "readonly SideNavGroup[]"
-      }
+      },
+      "description": "메뉴 그룹 목록 — 그룹마다 제목(있으면 묶음 이름)과 항목, 항목에 children이 있으면 펼치는 그룹"
     },
     "isRail": {
       "required": false,

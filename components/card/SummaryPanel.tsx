@@ -14,6 +14,7 @@ import { Avatar } from "../text/Avatar.tsx"
 import { InAsideProvider, PanelFrame, type HeadingLevel } from "./Panel.tsx"
 
 export type SummaryPanelProps = DomProps & {
+  /** 패널 제목 — 제목(headingLevel, 기본 h2)이자 영역(aside) 이름 */
   title: ReactNode
   headingLevel?: HeadingLevel
   /** 제목 아래 번호 등 */
@@ -82,6 +83,7 @@ export type Activity = {
 }
 
 export type ActivityPanelProps = DomProps & {
+  /** 카드 제목(headingLevel, 기본 h3) — 없으면 「활동」 */
   title?: string
   headingLevel?: HeadingLevel
   /** 최근 것부터 */

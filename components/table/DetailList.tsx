@@ -10,6 +10,7 @@ import { EmptyState } from "../notice/EmptyState.tsx"
 import { TableText } from "./table-text.tsx"
 
 export type DetailItem = {
+  /** 이름 — 이름 · 값 목록의 dt(값은 value) */
   label: ReactNode
   /** null · undefined · 빈 글이면 「—」 */
   value?: ReactNode

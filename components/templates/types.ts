@@ -135,6 +135,7 @@ export type UserMenuGroup = readonly UserMenuItem[]
 
 /** 헤더 · 액션을 받는 템플릿의 공통 속성 */
 export type PageHeadSlots = {
+  /** 화면 헤더(h1 줄) — 제목 · 설명 · 상태 · 상위 링크를 데이터로. 없으면 헤더 행이 없고, isHidden이면 숨은 h1만, band면 템플릿 맨 위 밴드에 */
   header?: PageHeader
   primaryAction?: PageAction
   secondaryActions?: readonly SecondaryAction[]

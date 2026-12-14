@@ -25,7 +25,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "갈 주소 — 미리 불러오기(prefetch) 없는 앱 링크"
     },
     "children": {
       "required": true,

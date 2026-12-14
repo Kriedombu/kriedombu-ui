@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "갈 주소 — 그림 링크(AppLink)"
     },
     "label": {
       "required": true,

@@ -32,7 +32,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "제목 아래 보조 글(문단) — 필드 위에 나온다"
     },
     "requiredMark": {
       "required": false,

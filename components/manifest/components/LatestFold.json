@@ -47,7 +47,8 @@
       "required": true,
       "tsType": {
         "name": "readonly LatestFoldItem[]"
-      }
+      },
+      "description": "펼치면 보이는 목록 — latest와 같은 href는 빠지고, 남는 것이 없으면 펼치기 버튼이 없다"
     },
     "more": {
       "required": false,

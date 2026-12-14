@@ -40,7 +40,8 @@
       "required": false,
       "tsType": {
         "name": "(v: AddressValue) => void"
-      }
+      },
+      "description": "우편번호 · 주소 · 상세 주소 가운데 하나가 바뀔 때 세 칸을 함께 담은 새 값 — 검색 다이얼로그에서 고르면 우편번호 · 주소가 한 번에"
     },
     "postcode": {
       "required": true,

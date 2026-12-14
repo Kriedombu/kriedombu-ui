@@ -21,6 +21,7 @@ export type BankFieldProps = DomProps & {
   banks: readonly string[]
   value?: BankValue
   defaultValue?: BankValue
+  /** 은행을 고르거나 기타 이름을 칠 때 — 둘을 함께 담은 새 값 */
   onChange?: (value: BankValue) => void
   /** 기타 이름의 길이 상한(앱 — 대런 계약은 30자에서 접두어를 뺀 26) */
   otherMaxLength?: number

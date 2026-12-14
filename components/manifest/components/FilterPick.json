@@ -54,7 +54,8 @@
       "required": false,
       "tsType": {
         "name": "(value: string | null) => void"
-      }
+      },
+      "description": "고르거나 풀 때 — 고른 값, 해제면 null. 고르면 패널이 바로 닫히고, 같은 값이면 부르지 않음"
     },
     "clearable": {
       "required": false,

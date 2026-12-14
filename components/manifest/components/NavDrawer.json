@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "readonly NavItem[]"
-      }
+      },
+      "description": "메뉴 항목 — 지금 주소에 맞는 항목이 현재 페이지(aria-current=\"page\")"
     },
     "current": {
       "required": false,

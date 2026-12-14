@@ -69,6 +69,7 @@ export type EditableTableProps = DomProps & {
   onSubmitRow?: (rowId: string) => void
   isReadOnly?: boolean
   isDisabled?: boolean
+  /** 행이 0개일 때 표 대신 — 기본 「표시할 항목이 없습니다」 빈 상태(line) */
   empty?: ReactNode
 }
 

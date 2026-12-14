@@ -41,13 +41,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "제목 — 없으면 code 404 · 403 · 500의 기본 제목, 그 밖이면 기본 문구(errorState.unknown)"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "제목 아래 설명 — 없으면 code 404 · 403 · 500의 기본 설명, 그 밖이면 나오지 않음"
     },
     "actions": {
       "required": false,

@@ -295,6 +295,7 @@ function FoldDetails({
 }
 
 export type DisclosureProps = DomProps & {
+  /** 헤더 첫 줄 — 제목(headingLevel) 안 펼치기 버튼의 글이자 이름 */
   title: ReactNode
   /** 둘째 줄(값이 보임) */
   subtitle?: ReactNode
@@ -400,6 +401,7 @@ export type LatestFoldProps = DomProps & {
   headingLevel?: HeadingLevel
   /** 게시일이 가장 늦은 것(앱이 골라 전달) */
   latest: { title: string; href: string }
+  /** 펼치면 보이는 목록 — latest와 같은 href는 빠지고, 남는 것이 없으면 펼치기 버튼이 없다 */
   items: readonly LatestFoldItem[]
   /** 「공지 모두 보기」 */
   more?: { label: string; href: string }

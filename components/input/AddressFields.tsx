@@ -38,6 +38,7 @@ export type Postcode = {
 export type AddressFieldsProps = DomProps & {
   value?: AddressValue
   defaultValue?: AddressValue
+  /** 우편번호 · 주소 · 상세 주소 가운데 하나가 바뀔 때 세 칸을 함께 담은 새 값 — 검색 다이얼로그에서 고르면 우편번호 · 주소가 한 번에 */
   onChange?: (v: AddressValue) => void
   postcode: Postcode
   /** false(회사 주소) — 주소 필드는 눌러도 열리지 않고 Tab에서 빠진다 */

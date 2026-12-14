@@ -80,6 +80,7 @@ export function ProgressBar({
 }
 
 export type BusyNoteProps = DomProps & {
+  /** 진행 중인 일의 글 — 점 아이콘과 함께, 상태 영역(role="status") 안 */
   title: string
   /** 단계 글 — 바뀔 때만 읽힌다 */
   note?: string

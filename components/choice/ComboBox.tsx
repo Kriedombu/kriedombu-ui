@@ -38,6 +38,7 @@ export type ComboBoxProps = ChoiceFieldProps & {
   emptyValue?: string
   /** 맞는 옵션이 없을 때 패널 안 글 */
   emptyText?: string
+  /** 고른 보기가 없을 때 빈 입력 칸의 안내 글 — 고른 보기가 있으면 칸을 비웠을 때 그 이름이 대신 보인다 */
   placeholder?: string
 }
 

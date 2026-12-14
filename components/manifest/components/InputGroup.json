@@ -51,7 +51,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "빈 입력의 안내 글 — children을 주면 쓰지 않음"
     },
     "inputRef": {
       "required": false,
