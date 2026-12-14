@@ -13,7 +13,7 @@ const ROOT = path.join(import.meta.dirname, "..")
 const OUT = process.argv[2] && path.resolve(process.argv[2])
 if (!OUT || !fs.existsSync(path.join(OUT, ".git"))) {
   console.error(
-    "쓰는 법: node scripts/site-export.mjs <공개 레포 작업 폴더(.git이 있는 곳)>"
+    "사용법: node scripts/site-export.mjs <공개 레포 작업 폴더(.git이 있는 곳)>"
   )
   process.exit(2)
 }
@@ -46,7 +46,7 @@ const TEXT = /\.(ts|tsx|mts|mjs|js|json|md|css|txt|yaml|yml|svg)$/
 
 /** 옮기면서 바꾸는 것 — [정규식, 바꿀 글, 걸 파일(없으면 모두)]. 순서대로 */
 const REWRITE = [
-  // 데모 화면 속 견본 글(프로젝트 이름이 아니라 상품 말로 쓰인 자리)
+  // 데모 화면 속 데모 글(프로젝트 이름이 아니라 상품 말로 쓰인 자리)
   [/사케 병/g, "병"],
   [/사케 상세/g, "상품 상세"],
   // 프로젝트 이름
@@ -132,7 +132,7 @@ const site = {
   dependencies: pkg.dependencies,
   devDependencies: pkg.devDependencies,
   packageManager: pkg.packageManager,
-  // Vercel은 범위 꼴(>=26.13.1 <27)을 받지 않고 경고한다 — 주 판 꼴로 적는다
+  // Vercel은 범위 꼴(>=26.13.1 <27)을 받지 않고 경고한다 — 메이저 버전 꼴로 적는다
   engines: { node: "26.x" },
   // 소개 페이지가 「테스트한 버전」을 여기서 읽는다
   peerDependencies: pkg.peerDependencies,
