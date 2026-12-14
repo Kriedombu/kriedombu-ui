@@ -1,7 +1,7 @@
 dist/
 node_modules/
 .next/
-.next-review/
+.next-*/
 .turbo/
 coverage/
 pnpm-lock.yaml

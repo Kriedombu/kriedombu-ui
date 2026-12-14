@@ -31,7 +31,7 @@ research/견본/.ref.json
 /coverage
 # next.js
 /.next/
-/.next-review/
+/.next-*/
 /out/
 # production
 /build

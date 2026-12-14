@@ -44,7 +44,7 @@ const NAMES = JSON.parse(
 )
 const SOURCE = /\.(css|tsx|ts|jsx|js|mjs|cjs|mts|cts)$/
 const SKIP =
-  /(^|\/)(node_modules|\.next|\.next-review|dist|out|build|coverage|\.git)(\/|$)/
+  /(^|\/)(node_modules|\.next(?:-[\w-]+)?|dist|out|build|coverage|\.git)(\/|$)/
 const DEFAULT_DIRS = ["app", "src", "components", "lib", "hooks"]
 
 function filesUnder(root, targets) {

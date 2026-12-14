@@ -53,12 +53,14 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-review/types/**/*.ts",
-    ".next-review/dev/types/**/*.ts"
+    ".next-review/dev/types/**/*.ts",
+    ".next-preview/types/**/*.ts",
+    ".next-preview/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
     ".next/dev",
-    ".next-review",
+    ".next-*",
     ".claude",
     "dist",
     "scripts/fixtures"

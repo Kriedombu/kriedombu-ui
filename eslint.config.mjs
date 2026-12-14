@@ -261,7 +261,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
-    ".next-review/**",
+    ".next-*/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

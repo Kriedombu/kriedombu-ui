@@ -76,11 +76,11 @@ export function declarations(source, file = "") {
   return out
 }
 
-/** 폴더 아래 파일(확장자 정규식) — node_modules · .next · .next-review(검토 서버 빌드) 제외 */
+/** 폴더 아래 파일(확장자 정규식) — node_modules · .next · .next-*(검토 서버 · 공개 미리보기 빌드) 제외 */
 export function walk(
   dir,
   ext,
-  skip = /(^|\/)(node_modules|\.next|\.next-review)(\/|$)/
+  skip = /(^|\/)(node_modules|\.next(?:-[\w-]+)?)(\/|$)/
 ) {
   const files = []
   const go = (d) => {

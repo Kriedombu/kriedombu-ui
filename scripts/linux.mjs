@@ -132,7 +132,7 @@ if (cmd === "sync") {
   }).trim()
   const script = `set -euo pipefail
 cd /work/repo
-find . -mindepth 1 -maxdepth 1 ! -name node_modules ! -name '.next' ! -name '.next-review' -exec rm -rf {} +
+find . -mindepth 1 -maxdepth 1 ! -name node_modules ! -name '.next' ! -name '.next-*' -exec rm -rf {} +
 tar -xf -
 echo "${head}${ref === "HEAD" ? "" : " + 커밋 안 한 고침"}" > .linux-src
 pnpm install --frozen-lockfile --reporter=append-only 2>&1 | tail -3`
