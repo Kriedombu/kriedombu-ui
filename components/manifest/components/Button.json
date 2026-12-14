@@ -40,7 +40,8 @@
       "required": false,
       "tsType": {
         "name": "\"danger\""
-      }
+      },
+      "description": "outline · ghost · text에서 글만 위험색"
     },
     "size": {
       "required": false,
@@ -59,7 +60,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "true 늘 꽉 · narrow 부모 480 이하에서만"
     },
     "isPending": {
       "required": false,
@@ -72,7 +74,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "처리 중에 읽는 글 — 글을 보이지 않는 처리 중(기본)은 보이는 이름 뒤에 붙어 읽힌다(「저장 처리 중」).\n버튼 글의 동사를 되풀이하지 않는다(「저장 저장 중」). showPendingLabel이면 보이는 글"
     },
     "showPendingLabel": {
       "required": false,
@@ -81,7 +84,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "처리 중 글을 보이게(확인 다이얼로그)"
     },
     "spinnerPlacement": {
       "required": false,
@@ -97,7 +101,8 @@
       "required": false,
       "tsType": {
         "name": "readonly ReactNode[]"
-      }
+      },
+      "description": "글이 바뀌는 버튼이 미리 알려 주는 나올 글"
     },
     "startIcon": {
       "required": false,

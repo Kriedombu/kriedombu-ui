@@ -38,7 +38,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "느낌표 · i의 상자를 좁힘(배지 안). 체크 · ×는 그대로"
     }
   },
   "passthrough": [

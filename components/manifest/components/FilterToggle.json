@@ -25,7 +25,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "필터 드로어 버튼(36 FilterDrawer — 놓임은 placement=\"auto\"로 화면 너비에 맞춤)"
     }
   },
   "passthrough": [

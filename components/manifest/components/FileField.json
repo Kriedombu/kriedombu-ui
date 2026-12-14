@@ -39,7 +39,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3)"
     },
     "name": {
       "required": false,
@@ -118,7 +119,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "형식 오류 글에 쓸 이름 — 없으면 accept"
     },
     "maxSize": {
       "required": false,
@@ -141,7 +143,8 @@
       "required": false,
       "tsType": {
         "name": "CurrentFile"
-      }
+      },
+      "description": "이미 업로드한 파일 — 있으면 필수를 채운 것"
     },
     "onFilesChange": {
       "required": false,
@@ -157,7 +160,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "끌어다 놓기"
     }
   },
   "passthrough": [

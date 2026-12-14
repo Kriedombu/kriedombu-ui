@@ -24,13 +24,15 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "사진(89)"
     },
     "code": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "작은 번호(상품 코드)"
     },
     "title": {
       "required": true,
@@ -54,7 +56,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "표시 줄(반품 불가 등)"
     },
     "notice": {
       "required": false,
@@ -66,7 +69,8 @@
       "required": false,
       "tsType": {
         "name": "{ title: ReactNode; text?: ReactNode; onRetry?: () => void }"
-      }
+      },
+      "description": "저장 실패 메시지 — 다시 시도는 실패한 그 값을 다시 보낸다"
     },
     "quantity": {
       "required": false,
@@ -79,7 +83,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "맞춤 안내(정중히 읽음)"
     },
     "amount": {
       "required": false,

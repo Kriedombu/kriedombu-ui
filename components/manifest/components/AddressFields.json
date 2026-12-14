@@ -56,7 +56,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "false(회사 주소) — 주소 필드는 눌러도 열리지 않고 Tab에서 빠진다"
     },
     "errors": {
       "required": false,
@@ -75,7 +76,8 @@
       },
       "defaultValue": {
         "value": "NAMES"
-      }
+      },
+      "description": "폼 이름"
     },
     "form": {
       "required": false,
@@ -87,13 +89,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "주소 필드의 라벨(회사 꼴은 앱의 글)"
     },
     "maxLengths": {
       "required": false,
       "tsType": {
         "name": "{ address?: number; detail?: number }"
-      }
+      },
+      "description": "길이 상한 — 앱"
     },
     "isRequired": {
       "required": false,
@@ -130,7 +134,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 모양 그대로, 다이얼로그가 열리지 않는다"
     }
   },
   "passthrough": [

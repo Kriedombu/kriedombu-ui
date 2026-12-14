@@ -51,7 +51,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "이름 글이 옆에 없을 때 — 그림에 이름(role=img)을 단다"
     }
   },
   "passthrough": [

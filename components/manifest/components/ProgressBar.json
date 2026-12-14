@@ -47,7 +47,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "기본 퍼센트"
     },
     "hideLabel": {
       "required": false,
@@ -65,7 +66,8 @@
       },
       "defaultValue": {
         "value": "\"md\""
-      }
+      },
+      "description": "sm은 행 안(20)의 4"
     }
   },
   "passthrough": [

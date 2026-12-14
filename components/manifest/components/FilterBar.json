@@ -24,13 +24,15 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "검색 영역의 이름 — 「주문 필터」"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "검색 필드 · 필터 버튼들"
     },
     "sort": {
       "required": false,

@@ -31,7 +31,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "범례의 읽는 이름"
     },
     "totalLabel": {
       "required": false,

@@ -45,7 +45,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "설명 아래 — AlertActions · AlertList · AlertRejects"
     },
     "live": {
       "required": false,

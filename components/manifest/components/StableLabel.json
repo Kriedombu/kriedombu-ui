@@ -14,7 +14,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "지금 보이는 글"
     },
     "labels": {
       "required": false,
@@ -23,7 +24,8 @@
       },
       "defaultValue": {
         "value": "[]"
-      }
+      },
+      "description": "나올 수 있는 글 전부"
     }
   },
   "passthrough": [],

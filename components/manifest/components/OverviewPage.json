@@ -34,7 +34,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "본문(패널 · 숫자 타일 · 차트 패널 — 위에서 아래로 --sec)"
     },
     "header": {
       "required": false,

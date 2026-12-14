@@ -34,7 +34,8 @@
       "required": false,
       "tsType": {
         "name": "Keys"
-      }
+      },
+      "description": "펼친 것 — 조절할 때(card · divided는 details의 open)"
     },
     "defaultExpandedKeys": {
       "required": false,
@@ -65,7 +66,8 @@
       },
       "defaultValue": {
         "value": "3"
-      }
+      },
+      "description": "헤더의 제목 단계(line)"
     },
     "aria-label": {
       "required": false,

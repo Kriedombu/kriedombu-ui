@@ -94,7 +94,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3)"
     },
     "name": {
       "required": false,
@@ -131,19 +132,22 @@
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "보이는 한도 — maxLength 없이 주면 넘겨 적고 오류"
     },
     "maxLength": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "한도에서 막는다"
     },
     "countBy": {
       "required": false,
       "tsType": {
         "name": "CountBy"
-      }
+      },
+      "description": "세는 법(서버와 맞출 때) — 보이는 수와 막음이 함께 따른다. \"utf16\"(기본 — 브라우저 maxlength와 같음) ·\n\"codepoint\"(코드 포인트) · \"grapheme\"(보이는 글자 — 👍🏽 · 🇰🇷 · 가족 그림이 1) · 함수"
     },
     "onBlur": {
       "required": false,
@@ -161,7 +165,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "열리며 포커스를 준다 — 다음 프레임에"
     },
     "value": {
       "required": false,
@@ -188,7 +193,8 @@
       },
       "defaultValue": {
         "value": "\"text\""
-      }
+      },
+      "description": "전화는 tel, 이메일은 email(휴대폰 자판). 비밀번호는 24"
     },
     "inputMode": {
       "required": false,
@@ -206,7 +212,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "앞뒤 붙임(109) — 앞의 글은 이름에, 뒤의 글은 설명에 이어진다"
     },
     "suffix": {
       "required": false,

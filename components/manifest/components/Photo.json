@@ -80,25 +80,29 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "tone의 색을 고르는 시드 — 같은 시드는 늘 같은 색. 없으면 표지 제목 → alt"
     },
     "cover": {
       "required": false,
       "tsType": {
         "name": "PhotoCover"
-      }
+      },
+      "description": "tone 영역 위 표지 글"
     },
     "fallbackIcon": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "icon의 앱 분류 그림 — 기본은 상자"
     },
     "fallbackText": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "자리 표시자 글(「이미지 준비 중」) — icon은 그림 아래 · stripes는 가운데"
     },
     "loading": {
       "required": false,
@@ -107,7 +111,8 @@
       },
       "defaultValue": {
         "value": "\"lazy\""
-      }
+      },
+      "description": "첫 행만 eager"
     },
     "isPriority": {
       "required": false,
@@ -116,7 +121,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "가장 큰 첫 렌더만 — fetchPriority=high + eager"
     }
   },
   "passthrough": [

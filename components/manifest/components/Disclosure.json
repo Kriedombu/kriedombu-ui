@@ -30,7 +30,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "둘째 줄(값이 보임)"
     },
     "headingLevel": {
       "required": false,
@@ -72,7 +73,8 @@
       "required": false,
       "tsType": {
         "name": "768 | 1024"
-      }
+      },
+      "description": "부모 너비가 이 값보다 좁을 때만 접는다(05 40-7) — 넓으면 버튼 없이 늘 펼침. 서버는 펼쳐 그린다"
     },
     "children": {
       "required": true,

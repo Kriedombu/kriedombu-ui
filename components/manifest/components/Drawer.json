@@ -49,7 +49,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "다이얼로그의 이름"
     },
     "children": {
       "required": true,
@@ -75,13 +76,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "× 이름"
     },
     "count": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "트리거에 붙는 걸린 조건 수 — 0이면 없음"
     },
     "placement": {
       "required": false,
@@ -100,7 +103,8 @@
       },
       "defaultValue": {
         "value": "\"panel\""
-      }
+      },
+      "description": "menu 288(좁으면 85%) · panel 320(384까지, 화면 85%). top은 너비 100%라 쓰지 않음"
     }
   },
   "passthrough": [

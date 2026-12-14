@@ -48,7 +48,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "이름 — 기본 breadcrumb(「현재 위치」)"
     }
   },
   "passthrough": [

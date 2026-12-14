@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "상품 이름(대체 글)"
     },
     "images": {
       "required": true,
@@ -57,13 +58,15 @@
       },
       "defaultValue": {
         "value": "ACCEPT"
-      }
+      },
+      "description": "받는 형식"
     },
     "acceptLabel": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "형식 글(「JPG · PNG」) — 형식이 틀린 파일의 이유에 쓴다"
     },
     "title": {
       "required": false,
@@ -90,7 +93,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "0장일 때"
     },
     "onUpload": {
       "required": true,
@@ -110,7 +114,8 @@
       "required": true,
       "tsType": {
         "name": "() => Promise<unknown>"
-      }
+      },
+      "description": "새로고침 — 앱이 images · cover를 새로 전달한다"
     }
   },
   "passthrough": [

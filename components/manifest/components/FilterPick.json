@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "버튼 글 · 패널 이름(「{label} 필터」)"
     },
     "options": {
       "required": true,
@@ -37,7 +38,8 @@
       "required": false,
       "tsType": {
         "name": "string | null"
-      }
+      },
+      "description": "고른 값 — null이면 고르지 않음"
     },
     "defaultValue": {
       "required": false,
@@ -61,7 +63,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "패널 아래 「{label} 필터 해제」(값이 있을 때만). false면 다시 골라도 값이 그대로(통계r 기간)"
     },
     "clearLabel": {
       "required": false,

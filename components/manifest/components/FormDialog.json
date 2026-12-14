@@ -68,7 +68,8 @@
       "required": false,
       "tsType": {
         "name": "RefObject<HTMLElement | null>"
-      }
+      },
+      "description": "연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문)"
     },
     "kind": {
       "required": false,

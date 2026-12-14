@@ -91,7 +91,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3)"
     },
     "name": {
       "required": false,
@@ -115,7 +116,8 @@
       "required": false,
       "tsType": {
         "name": "FieldWidth"
-      }
+      },
+      "description": "full 1/1(기본) · half 1/2 · quarter 1/4 — 부모 안쪽 너비 기준. 부모가 400 아래면 1/1. 폼 필드 그룹(FormFrame · FormSection · EditableSection 필드 슬롯) 안에서는 이어진 필드가 한 줄에 나란히"
     },
     "onBlur": {
       "required": false,
@@ -133,13 +135,15 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "열리며 포커스를 준다 — 다음 프레임에"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "number | null"
-      }
+      },
+      "description": "비면 null. 수가 아니면 onChange에 NaN"
     },
     "defaultValue": {
       "required": false,
@@ -190,7 +194,8 @@
       },
       "defaultValue": {
         "value": "TOTAL_DIGITS"
-      }
+      },
+      "description": "정수 자리(소수 필드는 소수까지 합쳐 15자리)"
     },
     "placeholder": {
       "required": false,

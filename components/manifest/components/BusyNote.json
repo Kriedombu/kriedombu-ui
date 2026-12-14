@@ -30,13 +30,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "단계 글 — 바뀔 때만 읽힌다"
     },
     "elapsed": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "지난 시간(초) — 초마다 읽지 않게 보이기만 한다"
     },
     "onAbort": {
       "required": false,
@@ -49,7 +51,8 @@
       "required": false,
       "tsType": {
         "name": "SpinnerPlacement"
-      }
+      },
+      "description": "중단 버튼의 「중단 중」 옆 스피너 위치(1 Button spinnerPlacement)"
     }
   },
   "passthrough": [

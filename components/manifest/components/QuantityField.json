@@ -24,7 +24,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "접근 가능한 이름 — 없으면 itemName으로 만든다(둘 가운데 하나는 필수)"
     },
     "itemName": {
       "required": false,
@@ -40,13 +41,15 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "라벨을 보인다"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "빈 필드는 NaN"
     },
     "defaultValue": {
       "required": false,
@@ -68,7 +71,8 @@
       "required": false,
       "tsType": {
         "name": "(had: boolean) => string | null"
-      }
+      },
+      "description": "필드를 비우고 떠났을 때 — 앞 값은 복원하고 돌려준 글을 보인다(had = 앞 값이 있었는지)"
     },
     "minValue": {
       "required": false,
@@ -121,7 +125,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 모양은 그대로, 값은 바뀌지 않는다"
     },
     "isRequired": {
       "required": false,
@@ -157,7 +162,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "아래 안내 — true면 「최소 n묶음 · n묶음 단위」"
     },
     "placeholder": {
       "required": false,

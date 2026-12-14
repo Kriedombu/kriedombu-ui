@@ -37,13 +37,15 @@
       },
       "defaultValue": {
         "value": "8"
-      }
+      },
+      "description": "이 안으로 올라와야 되돌아온다"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "헤더 한 줄(로고 · 메뉴 · 아이콘 링크 — 앱)"
     }
   },
   "passthrough": [

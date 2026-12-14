@@ -47,7 +47,8 @@
       },
       "defaultValue": {
         "value": "\"both\""
-      }
+      },
+      "description": "오른쪽 끝 열이 붙어 있으면 start — 오른쪽은 바래지 않고 붙은 열의 그림자가 대신한다"
     },
     "label": {
       "required": false,

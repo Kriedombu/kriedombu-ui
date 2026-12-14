@@ -33,7 +33,8 @@
       },
       "defaultValue": {
         "value": "2"
-      }
+      },
+      "description": "기본 h2"
     },
     "description": {
       "required": false,

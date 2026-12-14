@@ -60,7 +60,8 @@
       "required": false,
       "tsType": {
         "name": "(v: number) => void"
-      }
+      },
+      "description": "끌기를 놓았을 때 · 키 한 번마다"
     },
     "minValue": {
       "required": false,
@@ -118,7 +119,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 모양은 그대로, 값은 바뀌지 않는다"
     },
     "name": {
       "required": false,

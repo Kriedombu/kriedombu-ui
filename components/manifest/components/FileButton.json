@@ -33,7 +33,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3)"
     },
     "isDisabled": {
       "required": false,
@@ -100,13 +101,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "형식 오류 글에 쓸 이름 — 없으면 accept"
     },
     "maxSize": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "한 파일 최대 크기(바이트)"
     },
     "buttonLabel": {
       "required": false,
@@ -150,7 +153,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "처리 중에 읽는 글 — 없으면 「{이름} 읽는 중…」"
     }
   },
   "passthrough": [

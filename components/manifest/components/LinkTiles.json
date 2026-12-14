@@ -24,13 +24,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "목록 이름"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "LinkCard layout=\"tile\"들"
     }
   },
   "passthrough": [

@@ -44,7 +44,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "헤더 아래 얼럿 슬롯(Alert · ErrorSummary — 전체 너비)"
     },
     "loading": {
       "required": false,
@@ -74,7 +75,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "결과(검색 바 · 걸린 조건 · CardGrid · ListPanel · 페이지 번호)"
     }
   },
   "passthrough": [

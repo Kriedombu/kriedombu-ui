@@ -24,7 +24,8 @@
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "왼쪽 패널의 비율(0-1) — 조절할 때"
     },
     "defaultRatio": {
       "required": false,
@@ -64,13 +65,15 @@
       "required": false,
       "tsType": {
         "name": "readonly SplitPaneSection[]"
-      }
+      },
+      "description": "두 영역의 이름(앞 둘) — 영역이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 버튼은 없다"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "두 영역"
     }
   },
   "passthrough": [

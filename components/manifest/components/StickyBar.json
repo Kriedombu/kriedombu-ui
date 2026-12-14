@@ -45,13 +45,15 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "설명(부가세 별도 …)"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "버튼 한둘 — 보조 왼쪽 · 주 오른쪽"
     },
     "detail": {
       "required": false,
@@ -64,7 +66,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "헤더 행 글"
     },
     "isExpanded": {
       "required": false,
@@ -101,25 +104,29 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "거절 · 오류(65)"
     },
     "changed": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "저장 바(60+) — 바뀐 곳의 수. 0이면 숨긴다"
     },
     "onHidden": {
       "required": false,
       "tsType": {
         "name": "() => void"
-      }
+      },
+      "description": "바가 사라진 뒤"
     },
     "returnFocus": {
       "required": false,
       "tsType": {
         "name": "RefObject<HTMLElement | null>"
-      }
+      },
+      "description": "바가 사라질 때 포커스 — 없으면 바 밖 마지막 필드, 그것도 없으면 본문"
     }
   },
   "passthrough": [

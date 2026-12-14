@@ -41,7 +41,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "남은 높이를 채우는 본문(SplitPane)"
     }
   },
   "passthrough": [

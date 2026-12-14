@@ -41,13 +41,15 @@
       },
       "defaultValue": {
         "value": "1024"
-      }
+      },
+      "description": "이 너비부터 가로 메뉴(NavLinks와 NavDrawer가 같은 값)"
     },
     "label": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "nav 이름 — 기본 nav.main"
     }
   },
   "passthrough": [

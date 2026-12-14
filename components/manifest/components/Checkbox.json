@@ -24,7 +24,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3)"
     },
     "name": {
       "required": false,
@@ -84,7 +85,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "글 — 클릭 영역. 링크는 밖에 둔다"
     },
     "isSelected": {
       "required": false,
@@ -121,7 +123,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "켜졌을 때 폼에 나갈 값"
     },
     "autoFocus": {
       "required": false,

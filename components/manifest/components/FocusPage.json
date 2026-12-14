@@ -45,7 +45,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "header가 있으면 패널 안 내용(폼 — 제목 아래 사이 --kui-k), 없으면 한 열"
     },
     "layout": {
       "required": false,

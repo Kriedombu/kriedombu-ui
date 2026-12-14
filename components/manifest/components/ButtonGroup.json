@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "적은 순서 = 읽는 순서 = 왼쪽부터. 취소 먼저, primary 버튼 끝"
     },
     "align": {
       "required": false,

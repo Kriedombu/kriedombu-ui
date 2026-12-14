@@ -41,7 +41,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "조건을 바꿔도 보던 위치에 머문다"
     },
     "replace": {
       "required": false,

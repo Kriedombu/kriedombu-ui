@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "DomProps & { name: string; href: string; logo?: ReactNode }"
-      }
+      },
+      "description": "로고 — 이름 · 첫 화면 주소 · 그림(장식)"
     },
     "nav": {
       "required": true,
@@ -37,7 +38,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "드로어 헤더"
     },
     "navWideFrom": {
       "required": false,
@@ -46,7 +48,8 @@
       },
       "defaultValue": {
         "value": "1024"
-      }
+      },
+      "description": "가로 메뉴가 보이기 시작하는 컨테이너 너비(기본 1024). 이 아래는 메뉴 · 모드 · 계정이 드로어로 간다"
     },
     "tools": {
       "required": false,
@@ -55,7 +58,8 @@
       },
       "defaultValue": {
         "value": "[]"
-      }
+      },
+      "description": "헤더 오른쪽 아이콘 링크"
     },
     "themeToggle": {
       "required": false,
@@ -64,7 +68,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "라이트 · 다크 버튼(기본 보임 — 좁으면 드로어 항목)"
     },
     "search": {
       "required": false,
@@ -91,7 +96,8 @@
       "required": false,
       "tsType": {
         "name": "SiteFrameTop"
-      }
+      },
+      "description": "헤더 위 밴드 — 붙은 헤더 밖, 내리면 사라짐"
     },
     "footer": {
       "required": true,
@@ -104,7 +110,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "본문(템플릿 — ListPage · DetailPage …)"
     }
   },
   "passthrough": [

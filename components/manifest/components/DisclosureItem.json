@@ -32,7 +32,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "제목 위 작은 글(분류)"
     },
     "isDisabled": {
       "required": false,

@@ -31,7 +31,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "금액 위 라벨(보조 텍스트 — 강조색 아님, 11A)"
     },
     "note": {
       "required": false,

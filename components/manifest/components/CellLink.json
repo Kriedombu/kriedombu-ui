@@ -31,19 +31,22 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "보이는 글 — 한 줄 말줄임(18rem)"
     },
     "title": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "잘렸을 때 툴팁 글(기본 children). title 속성은 쓰지 않는다(05 30-1)"
     },
     "label": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "행마다 같은 글이면 항목 이름을 넣은 접근 가능한 이름"
     },
     "replace": {
       "required": false,
@@ -52,7 +55,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "기록을 더하지 않고 바꾼다 — 같은 화면 안 조건(05 70-7 · 3A 줄 바꿈). 위치도 지킨다(scroll 없음 — 37 · 38 · 41과 같음). 기본은 기록을 더함(상세로 가는 이름 링크)"
     }
   },
   "passthrough": [

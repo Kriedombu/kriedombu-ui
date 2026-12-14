@@ -43,7 +43,8 @@
       "required": false,
       "tsType": {
         "name": "AvatarSize"
-      }
+      },
+      "description": "기본은 보조 글이 있으면 두 줄 높이(text), 없으면 sm"
     }
   },
   "passthrough": [

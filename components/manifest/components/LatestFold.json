@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "「공지」"
     },
     "headingLevel": {
       "required": false,
@@ -52,7 +53,8 @@
       "required": false,
       "tsType": {
         "name": "{ label: string; href: string }"
-      }
+      },
+      "description": "「공지 모두 보기」"
     }
   },
   "passthrough": [

@@ -34,7 +34,8 @@
       },
       "defaultValue": {
         "value": "1"
-      }
+      },
+      "description": "제목 요소(크기는 size가 정함)"
     },
     "size": {
       "required": false,
@@ -50,31 +51,36 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "제목 위 작은 글"
     },
     "badge": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "제목 옆 — 둘 이상이면 앱이 라벨을 붙인다"
     },
     "originalName": {
       "required": false,
       "tsType": {
         "name": "{ text: string; lang: string }"
-      }
+      },
+      "description": "다른 언어 이름"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "설명 한 줄"
     },
     "meta": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "번호와 날짜(숫자 너비 고정)"
     },
     "parentLink": {
       "required": false,

@@ -52,7 +52,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "메뉴의 이름 — 기본 「정렬」"
     },
     "isDisabled": {
       "required": false,

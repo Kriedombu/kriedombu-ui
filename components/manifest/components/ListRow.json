@@ -31,7 +31,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "이름만 링크(공지) — 올리면 밑줄"
     },
     "title": {
       "required": true,
@@ -60,7 +61,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "오른쪽 값이 열쇠 금액이면 600"
     },
     "note": {
       "required": false,
@@ -87,7 +89,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 앞(「중요」)"
     }
   },
   "passthrough": [

@@ -41,7 +41,8 @@
       },
       "defaultValue": {
         "value": "\"text\""
-      }
+      },
+      "description": "text 글 버튼 · icon 그림만 · row 드로어와 메뉴의 한 항목"
     }
   },
   "passthrough": [

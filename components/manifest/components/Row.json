@@ -27,7 +27,8 @@
       },
       "defaultValue": {
         "value": "\"tight\""
-      }
+      },
+      "description": "사이 — tight 8(기본) · item --k · none · card · section"
     },
     "align": {
       "required": false,

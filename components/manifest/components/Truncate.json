@@ -47,7 +47,8 @@
       "required": false,
       "tsType": {
         "name": "string | null"
-      }
+      },
+      "description": "툴팁 글 — 기본은 children, null이면 툴팁을 달지 않는다(포커스 위치도 없음)"
     },
     "isFocusable": {
       "required": false,

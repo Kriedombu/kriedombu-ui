@@ -163,6 +163,55 @@ function jsDocOf(source, name) {
   return docCache.get(source).get(name) ?? { description: "", tags: {} }
 }
 
+// ── 속성 JSDoc — 컴포넌트 첫 인자 형의 속성마다, 이 레포 원본(node_modules 밖)에 선언된 JSDoc 설명(결정 213).
+//    react-aria · React에서 물려받은 속성의 영어 설명은 넣지 않는다. 사용법 노트(_usage props)가 있으면 그것이 먼저 ──
+let propProgram = null
+const propDocCache = new Map()
+function propDocsOf(sources, source, name) {
+  propProgram ??= ts.createProgram(
+    [...new Set(sources)].map((s) => path.resolve(root, s)),
+    {
+      noEmit: true,
+      skipLibCheck: true,
+      jsx: ts.JsxEmit.ReactJSX,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2022,
+      allowImportingTsExtensions: true,
+    }
+  )
+  const key = `${source}#${name}`
+  if (propDocCache.has(key)) return propDocCache.get(key)
+  const checker = propProgram.getTypeChecker()
+  const sf = propProgram.getSourceFile(path.resolve(root, source))
+  const docs = new Map()
+  const mod = sf && checker.getSymbolAtLocation(sf)
+  const exp =
+    mod && checker.getExportsOfModule(mod).find((s) => s.name === name)
+  if (exp) {
+    const sym =
+      exp.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exp) : exp
+    const p0 = checker
+      .getTypeOfSymbolAtLocation(sym, sf)
+      .getCallSignatures()[0]
+      ?.getParameters()[0]
+    if (p0)
+      for (const pr of checker
+        .getTypeOfSymbolAtLocation(p0, sf)
+        .getProperties()) {
+        const own = (pr.declarations ?? []).some(
+          (d) => !d.getSourceFile().fileName.includes("/node_modules/")
+        )
+        const d = ts
+          .displayPartsToString(pr.getDocumentationComment(checker))
+          .trim()
+        if (own && d) docs.set(pr.name, d)
+      }
+  }
+  propDocCache.set(key, docs)
+  return docs
+}
+
 // ── JSX 조각 — 파일에서 그 컴포넌트가 그려진 요소를 잘라 패키지 import만 다시 붙인다 ──
 const PKG_MODULE = (m) =>
   m === "kriedombu-ui" ||
@@ -647,6 +696,12 @@ for (const name of comps) {
   const notes = Object.fromEntries(
     (u?.props ?? []).filter((p) => p.of === name).map((p) => [p.name, p.note])
   )
+  const srcDocs = propDocsOf(
+    comps.map((n) => C[n].source),
+    c.source,
+    name
+  )
+  for (const [k, d] of srcDocs) if (!notes[k] && c.attributes[k]) notes[k] = d
   const props = Object.fromEntries(
     Object.entries(c.attributes).map(([k, a]) => [
       k,

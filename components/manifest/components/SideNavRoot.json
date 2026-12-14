@@ -31,7 +31,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "56으로 접힘 — 앱이 쿠키에 적어 첫 렌더부터 맞춘다"
     },
     "defaultIsRail": {
       "required": false,
@@ -49,37 +50,43 @@
       "required": false,
       "tsType": {
         "name": "string | null"
-      }
+      },
+      "description": "지금 주소 — 안 주면 지금 주소로 고른다(가장 구체적인 하나)"
     },
     "wideFrom": {
       "required": false,
       "tsType": {
         "name": "768 | 1024"
-      }
+      },
+      "description": "셸을 감싼 컨테이너가 이 너비 아래면 메뉴 버튼 + 드로어"
     },
     "brand": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "로고 행의 이름 — 접히면 숨은 글"
     },
     "logo": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "로고 행의 그림(장식) — 펼침 · 접힘 모두 보임"
     },
     "footer": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "아래 슬롯(사용자 메뉴)"
     },
     "label": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "nav 이름 — 기본 nav.main"
     },
     "children": {
       "required": true,

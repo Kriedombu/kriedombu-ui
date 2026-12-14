@@ -27,7 +27,8 @@
       },
       "defaultValue": {
         "value": "\"page\""
-      }
+      },
+      "description": "페이지 너비 — page 1200(기본) · wide 880 · full"
     },
     "aside": {
       "required": false,
@@ -43,7 +44,8 @@
       },
       "defaultValue": {
         "value": "320"
-      }
+      },
+      "description": "사이드 영역 너비 — 320(기본) · 256 · half(반반 · 사이드 영역 최대 448)"
     },
     "asideSticky": {
       "required": false,
@@ -62,13 +64,15 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "내릴 때 본문 영역(사진 영역)이 통째로 sticky — 사이드 영역이 있는 두 열일 때만 · asideSticky와 같은 위 틈(헤더 + --sec) · 본문 영역이 (화면 − 헤더 − 틈)보다 길면 sticky가 아님"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "본문(패널 · 사진 슬라이드)"
     },
     "header": {
       "required": false,
@@ -82,6 +86,7 @@
       "tsType": {
         "name": "PageAction"
       },
+      "description": "사이드 영역 헤더면 헤더 액션을 받지 않음 — 구매 버튼은 사이드 영역 내용",
       "only": "headerAt=top"
     },
     "secondaryActions": {
@@ -96,13 +101,15 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "헤더 아래 얼럿 슬롯(Alert · ErrorSummary — 전체 너비)"
     },
     "loading": {
       "required": false,
       "tsType": {
         "name": "DomProps & { label: string }"
-      }
+      },
+      "description": "불러오는 중 — 헤더 아래 본문 전체를 스켈레톤 그룹(71 SkeletonGroup — 읽는 글 하나 · 안은 읽지 않음)으로 감싼다. 본문 · 사이드 영역에는 Skeleton을 넣는다. header가 없으면 제목 스켈레톤이 본문 위에 선다"
     },
     "headerAt": {
       "required": false,

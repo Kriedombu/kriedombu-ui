@@ -33,13 +33,15 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "검색 영역과 필드의 접근 가능한 이름(보이지 않음)"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "걸린 검색어"
     },
     "onSearch": {
       "required": false,
@@ -59,7 +61,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "고른 종류(id) — 없으면 안에서 들고 첫 보기로 시작"
     },
     "onFieldChange": {
       "required": false,
@@ -88,7 +91,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "개수 글 — aria-live 영역에"
     },
     "showResult": {
       "required": false,
@@ -121,7 +125,8 @@
       },
       "defaultValue": {
         "value": "\"q\""
-      }
+      },
+      "description": "자바스크립트 없이 GET으로 갈 때"
     },
     "action": {
       "required": false,

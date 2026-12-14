@@ -37,7 +37,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "기본 「담지 못한 품목 n개 제거」"
     }
   },
   "passthrough": [

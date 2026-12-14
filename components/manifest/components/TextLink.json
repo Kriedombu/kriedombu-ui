@@ -40,7 +40,8 @@
       },
       "defaultValue": {
         "value": "\"text\""
-      }
+      },
+      "description": "text 글 링크 · cell 표의 이름 셀 · sub 셀 오른쪽 끝의 작은 링크"
     },
     "tone": {
       "required": false,
@@ -76,7 +77,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "이동 뒤 스크롤 위치(Next의 scroll)"
     },
     "replace": {
       "required": false,

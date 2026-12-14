@@ -2027,7 +2027,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "앱 링크의 이동 뒤 위치(Next의 scroll) — 기본 링크에는 전달하지 않는다"
     },
     "prefetch": {
       "required": false,
@@ -2039,7 +2040,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "기록을 더하지 않고 바꾼다 — 기본 링크에는 전달하지 않는다"
     }
   },
   "passthrough": [],

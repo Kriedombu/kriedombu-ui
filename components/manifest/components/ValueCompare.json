@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "표 이름"
     },
     "items": {
       "required": true,
@@ -64,7 +65,8 @@
       },
       "defaultValue": {
         "value": "\"right\""
-      }
+      },
+      "description": "다름에서 굵게 할 쪽(05 30-31). 한쪽 없음은 있는 값만 600"
     },
     "empty": {
       "required": false,

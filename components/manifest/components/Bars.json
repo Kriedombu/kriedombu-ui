@@ -31,7 +31,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "툴팁의 값 이름"
     },
     "format": {
       "required": false,
@@ -59,7 +60,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "정수 눈금만"
     },
     "activeIndex": {
       "required": false,

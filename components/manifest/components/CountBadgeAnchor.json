@@ -31,19 +31,22 @@
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "넘으면 「{max}+」"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactElement<{ id?: string; \"aria-labelledby\"?: string }>"
-      }
+      },
+      "description": "아이콘 버튼 · 링크 하나"
     },
     "label": {
       "required": false,
       "tsType": {
         "name": "(count: number) => string"
-      }
+      },
+      "description": "이름 뒤에 읽는 글"
     }
   },
   "passthrough": [
