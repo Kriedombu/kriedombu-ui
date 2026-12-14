@@ -54,8 +54,6 @@
     ".next/dev/types/**/*.ts",
     ".next-review/types/**/*.ts",
     ".next-review/dev/types/**/*.ts",
-    ".next-preview/types/**/*.ts",
-    ".next-preview/dev/types/**/*.ts",
     ".next-public/types/**/*.ts",
     ".next-public/dev/types/**/*.ts"
   ],

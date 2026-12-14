@@ -1,12 +1,9 @@
 // 잔재 검사 — 납품물에 템플릿 · 데모 · 옛 UI의 흔적이 남지 않게 한다 (backlog 6 · B23)
-// 모드는 package.json의 name으로 정한다:
-//   템플릿(이 레포, name이 fullstack-boilerplate-user-web) — 안 쓰는 의존성 · 옛 UI(shadcn · Base UI) 흔적 · 무시 파일 끝 줄바꿈 ·
-//     컴포넌트 안쪽 슬롯을 바깥에서 오버라이드하는 선택자(backlog 28)
-//   사용하는 앱(파생 레포, name을 바꾼 뒤) — 위 넷 + 자리 표시자 값 · 데모(/kit)을 가리키는 메뉴 · 자리 표시자 첫 화면 · 데모 데이터 · backlog ·
-//     create-next-app 기본 파비콘 · problem type의 자리 표시자 주소(example.com/problems/)가 남았는지
-//   두 모드 모두 — 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts)과 샘플 화면 파일 · 테스트 · 셸(80 · 81 · 82)이 맞는지
-//     (보일러플레이트의 프리셋 레지스트리 검사를 바꿔 남김 — W1-첫일 5절 5) ·
-//     사용하는 앱에 남는 코드(components · lib/presets · 셸 레이아웃)가 템플릿 전용(데모 · 프리셋 데모)을 import하지 않는지(backlog 31 · B38)
+//   안 쓰는 의존성 · 옛 UI(shadcn · Base UI) 흔적 · 무시 파일 끝 줄바꿈 · 컴포넌트 안쪽 슬롯을 바깥에서 오버라이드하는 선택자(backlog 28) ·
+//   자리 표시자 값 · 데모(/kit)을 가리키는 메뉴 · 자리 표시자 첫 화면 · 데모 데이터 · backlog ·
+//   create-next-app 기본 파비콘 · problem type의 자리 표시자 주소(example.com/problems/)가 남았는지 ·
+//   샘플 화면 레지스트리(app/(sample)/_sample/registry.ts)과 샘플 화면 파일 · 테스트 · 셸(80 · 81 · 82)이 맞는지 ·
+//   남는 코드(components · lib/presets · 셸 레이아웃)가 템플릿 전용(데모 · 프리셋 데모)을 import하지 않는지(backlog 31 · B38)
 // 사용: pnpm check:residue (gate에 들어 있다)
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
@@ -16,7 +13,6 @@ import { TEMPLATE_ONLY } from "./lib/template-only.mjs"
 import { relPath } from "../bin/platform.mjs"
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"))
-const TEMPLATE = pkg.name === "fullstack-boilerplate-user-web"
 const failures = []
 
 const walk = (dir) =>
@@ -258,8 +254,8 @@ for (const f of KEEP) {
     )
 }
 
-// 7. 사용하는 앱에서만 — 템플릿에서 받은 자리 표시자 · 데모 · 대기열이 남았나
-if (!TEMPLATE) {
+// 7. 템플릿에서 받은 자리 표시자 · 데모 · 대기열이 남았나
+{
   const site = existsSync("lib/site.ts") ? read("lib/site.ts") : ""
   if (/사이트 이름|파생 레포에서 교체|회사명/.test(site))
     failures.push("자리 표시자 사이트 값이 남았다 — lib/site.ts")
@@ -294,8 +290,8 @@ if (!TEMPLATE) {
 
 if (failures.length) {
   console.error(
-    `잔재 검사 실패 ${failures.length}건 (${TEMPLATE ? "템플릿" : "사용하는 앱"} 모드)\n- ${failures.join("\n- ")}`
+    `잔재 검사 실패 ${failures.length}건\n- ${failures.join("\n- ")}`
   )
   process.exit(1)
 }
-console.log(`잔재 검사 통과 (${TEMPLATE ? "템플릿" : "사용하는 앱"} 모드)`)
+console.log("잔재 검사 통과")

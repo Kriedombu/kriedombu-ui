@@ -67,7 +67,6 @@
     "review:start": "node scripts/review-server.mjs start",
     "review:stop": "node scripts/review-server.mjs stop",
     "review:status": "node scripts/review-server.mjs status",
-    "preview:share": "node scripts/preview-share.mjs",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
     "format": "prettier --write \"**/*.{ts,tsx,mjs}\"",
