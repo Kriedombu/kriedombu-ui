@@ -28,7 +28,7 @@ function usedParts(slug: string, template: string): string[] {
   return names.filter((n) => n !== template && !LAYOUT.has(n))
 }
 
-/** 공개 미리보기 첫 화면(결정 203) — 일반 빌드에서는 / 가 이 페이지(next.config rewrites) · 검토 모드의 / 는 판정 목차 그대로 */
+/** 공개 미리보기 첫 화면(결정 203 · 204 — 소개는 hero 밴드가 아니라 본문 첫 줄 7:5 · h1은 그 줄의 SectionHead) — 일반 빌드에서는 / 가 이 페이지(next.config rewrites) · 검토 모드의 / 는 판정 목차 그대로 */
 export default function ShowcasePage() {
   const rows = [...PARTS, ...SCREENS]
   const counts: Counts = {
@@ -50,16 +50,7 @@ export default function ShowcasePage() {
     parts: usedParts(p.slug, p.template),
   }))
   return (
-    <OverviewPage
-      width="page"
-      hero={{
-        eyebrow: "React 디자인 시스템",
-        title: "kriedombu-ui",
-        text: "디자인 규칙을 정해 두는 데서 끝나지 않고, 코드로 지키게 하는 디자인 시스템입니다. 아래 컴포넌트는 그림이 아니라 패키지 컴포넌트를 그대로 그린 것입니다.",
-        primaryAction: { label: "컴포넌트 보기", href: "#gallery" },
-        secondaryAction: { label: "가이드", href: "/guide" },
-      }}
-    >
+    <OverviewPage width="page">
       <ShowcaseBody counts={counts} examples={examples} />
     </OverviewPage>
   )

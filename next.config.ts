@@ -52,7 +52,13 @@ const config = (phase: string): NextConfig => ({
       process.env.NEXT_PUBLIC_REVIEW === "1"
     return review
       ? []
-      : { beforeFiles: [{ source: "/", destination: "/showcase" }] }
+      : {
+          beforeFiles: [
+            { source: "/", destination: "/showcase" },
+            // 가이드도 쇼케이스 셸(헤더 · 푸터) 안에서(결정 204)
+            { source: "/guide", destination: "/showcase/guide" },
+          ],
+        }
   },
   // 검토 모드(상태 스위치 · 검토 바 · 목 리셋)를 빌드 때 값으로 박는다 — 정의하지 않으면 서버 번들이 실행 때 env를 읽어
   // 일반 빌드도 실행 env 하나로 다시 켜진다(Next 16.3.4 실측 — components/review/mode.ts). 기본은 꺼짐 "0"

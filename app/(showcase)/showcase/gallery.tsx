@@ -38,7 +38,8 @@ import {
   type Column,
 } from "kriedombu-ui"
 
-/** 컴포넌트 한 칸 — 이름 · 실제 그림 · 자세히(컴포넌트 페이지) */
+/** 컴포넌트 한 칸 — 이름 · 실제 그림 · 자세히(컴포넌트 페이지).
+ * 자세히는 Panel actions(제목 행 — 좁은 칸에서 제목 아래로 떨어짐)가 아니라 그림 아래 끝 정렬 행(결정 204 — Panel은 바꾸지 않음) */
 function Tile({
   name,
   slug,
@@ -49,12 +50,13 @@ function Tile({
   children: ReactNode
 }) {
   return (
-    <Panel
-      title={name}
-      headingLevel={3}
-      actions={<TextLink href={`/parts/${slug}`}>자세히</TextLink>}
-    >
-      {children}
+    <Panel title={name} headingLevel={3}>
+      <Stack gap="item">
+        {children}
+        <Row justify="end">
+          <TextLink href={`/parts/${slug}`}>자세히</TextLink>
+        </Row>
+      </Stack>
     </Panel>
   )
 }

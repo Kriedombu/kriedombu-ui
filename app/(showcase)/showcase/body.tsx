@@ -1,12 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { type ReactNode, useState } from "react"
 
 import {
   BottomSheet,
   Button,
+  ButtonLink,
   CardGrid,
-  Columns,
   Field,
   LinkCard,
   Panel,
@@ -66,7 +66,7 @@ const RADII = [
   { value: "up", label: "크게" },
 ]
 
-/** 쇼케이스 본문 — 보기 막대 하나가 아래 대표 조합 · 갤러리 · 예제 카드를 Scope 하나로 바꾼다(결정 203 — 헤더에는 보기 설정을 두지 않음) */
+/** 쇼케이스 본문 — 보기 막대 하나가 대표 조합 · 갤러리 · 예제 카드를 같은 Scope 값으로 바꾼다(결정 203 — 헤더에는 보기 설정을 두지 않음 · 결정 204 — 소개 7:5) */
 export function ShowcaseBody({
   counts,
   examples,
@@ -108,8 +108,84 @@ export function ShowcaseBody({
       />
     </Row>
   )
+  // 보기 설정이 바꾸는 영역 — 대표 조합 · 갤러리 · 예제 카드(소개 글 · 단계 수는 밖)
+  const scoped = (children: ReactNode) => (
+    <Scope
+      theme={theme === DEFAULT ? undefined : theme}
+      density={density}
+      radius={radius}
+    >
+      {children}
+    </Scope>
+  )
   return (
     <Stack gap="section">
+      {/* 소개 7:5(결정 204) — 왼쪽 7 소개 글 · 오른쪽 5 대표 조합과 규모. 1024 아래는 한 열(소개 → 조합).
+          OverviewPage hero는 그림만 받아(media.src) 오른쪽에 컴포넌트를 둘 수 없다 → 쇼케이스 레이어에서 조합(패키지는 그대로) */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <Stack gap="card">
+            <SectionHead
+              title="kriedombu-ui"
+              level={1}
+              description="React 디자인 시스템입니다. 디자인 규칙을 정해 두는 데서 끝나지 않고, 코드로 지키게 합니다. 이 페이지의 컴포넌트는 그림이 아니라 패키지 컴포넌트를 그대로 그린 것입니다."
+            />
+            <Row gap="item">
+              <ButtonLink href="#gallery">컴포넌트 보기</ButtonLink>
+              <ButtonLink href="/guide" variant="outline">
+                가이드
+              </ButtonLink>
+            </Row>
+          </Stack>
+        </div>
+        <div className="lg:col-span-5">
+          {scoped(
+            <Stack gap="card">
+              <Panel
+                title="대표 조합 — 주문서"
+                headingLevel={2}
+                actions={<StatusBadge tone="info">작성 중</StatusBadge>}
+              >
+                <Stack gap="item">
+                  <Field label="받는 곳" name="to" defaultValue="나란상사" />
+                  <SegmentedControl
+                    label="배송"
+                    name="ship"
+                    options={[
+                      { value: "parcel", label: "택배" },
+                      { value: "pickup", label: "방문 수령" },
+                    ]}
+                    defaultValue="parcel"
+                  />
+                  <Price value="128,000원" note="부가세 포함" />
+                  <Button>주문하기</Button>
+                </Stack>
+              </Panel>
+              <StatTiles
+                label="구성"
+                tiles={[
+                  { id: "parts", label: "컴포넌트", value: counts.parts },
+                  {
+                    id: "page-templates",
+                    label: "페이지 템플릿",
+                    value: counts.pageTemplates,
+                  },
+                  {
+                    id: "frame-templates",
+                    label: "셸 템플릿",
+                    value: counts.frameTemplates,
+                  },
+                  {
+                    id: "examples",
+                    label: "예제 페이지",
+                    value: counts.examples,
+                  },
+                ]}
+              />
+            </Stack>
+          )}
+        </div>
+      </div>
       {/* 보기 설정 — 640부터는 패널, 그 아래는 [보기 설정] 버튼 → BottomSheet(결정 203). 같은 상태를 쓴다 */}
       <div className="hidden sm:block">
         <Panel title="보기 설정" headingLevel={2}>
@@ -124,55 +200,8 @@ export function ShowcaseBody({
           {controls}
         </BottomSheet>
       </div>
-      <Scope
-        theme={theme === DEFAULT ? undefined : theme}
-        density={density}
-        radius={radius}
-      >
+      {scoped(
         <Stack gap="section">
-          <Columns count={2}>
-            <StatTiles
-              label="구성"
-              tiles={[
-                { id: "parts", label: "컴포넌트", value: counts.parts },
-                {
-                  id: "page-templates",
-                  label: "페이지 템플릿",
-                  value: counts.pageTemplates,
-                },
-                {
-                  id: "frame-templates",
-                  label: "셸 템플릿",
-                  value: counts.frameTemplates,
-                },
-                {
-                  id: "examples",
-                  label: "예제 페이지",
-                  value: counts.examples,
-                },
-              ]}
-            />
-            <Panel
-              title="대표 조합 — 주문서"
-              headingLevel={2}
-              actions={<StatusBadge tone="info">작성 중</StatusBadge>}
-            >
-              <Stack gap="item">
-                <Field label="받는 곳" name="to" defaultValue="나란상사" />
-                <SegmentedControl
-                  label="배송"
-                  name="ship"
-                  options={[
-                    { value: "parcel", label: "택배" },
-                    { value: "pickup", label: "방문 수령" },
-                  ]}
-                  defaultValue="parcel"
-                />
-                <Price value="128,000원" note="부가세 포함" />
-                <Button>주문하기</Button>
-              </Stack>
-            </Panel>
-          </Columns>
           <Stack gap="card">
             <SectionHead
               id="gallery"
@@ -189,16 +218,19 @@ export function ShowcaseBody({
               level={2}
               description="페이지 템플릿마다 실제 내용을 넣은 예제 페이지입니다. 누르면 그 페이지가 열립니다."
             />
+            {/* 카드 칸 = LinkCard + 그 형제 미리보기(결정 204 — iframe은 링크 밖 · LinkCard 미리보기 자리는 빈 16:9 · 미리보기가 그 위에 겹침) */}
             <CardGrid photoRatio="16:9" size="lg">
               {examples.map((e) => (
-                <LinkCard
-                  key={e.slug}
-                  href={`/examples/${e.slug}`}
-                  eyebrow={`${e.template} · 셸 ${e.frame}`}
-                  title={e.title}
-                  description={e.parts.join(" · ")}
-                  media={<ExampleThumb slug={e.slug} title={e.title} />}
-                />
+                <div key={e.slug} className="relative h-full">
+                  <LinkCard
+                    href={`/examples/${e.slug}`}
+                    eyebrow={`${e.template} · 셸 ${e.frame}`}
+                    title={e.title}
+                    description={e.parts.join(" · ")}
+                    media={<div className="aspect-video" />}
+                  />
+                  <ExampleThumb slug={e.slug} title={e.title} />
+                </div>
               ))}
             </CardGrid>
             <Row gap="tight" isWrap>
@@ -209,7 +241,7 @@ export function ShowcaseBody({
             </Row>
           </Stack>
         </Stack>
-      </Scope>
+      )}
       <Stack gap="card">
         <SectionHead
           id="layers"
