@@ -1,0 +1,9 @@
+import { Button, Panel } from "kriedombu-ui"
+
+<div className="grid grid-cols-3 gap-4">
+  <Panel title="저장">
+    <Button className="rounded-full px-8" style={{ background: "#0a7376" }}>
+      저장
+    </Button>
+  </Panel>
+</div>

@@ -1,32 +1,38 @@
-// 문서 사이트 홈(설계 3절 · 시안 home.html) — 히어로(정의 · 시작 버튼 · 설치 줄 · 주석 그림) · 구성 카드 6 · 누가 쓰나요 3 · 원칙 3 · 활용 사례.
-// 수는 손으로 적지 않는다(결정 209) — 레지스트리 · tokens.json · 린트 규칙 · examples.json · 시드 테마에서 센다
+// 소개 페이지(공개 빌드의 /) — kriedombu-ui가 어떤 디자인 시스템인지 한 페이지로 보인다(결정 219).
+// 그림을 쓰지 않는다: 보이는 것은 모두 패키지의 실제 컴포넌트이고, 수 · 버전 · 값은 저장소 파일(레지스트리 · tokens.json · 린트 규칙 · package.json)에서 읽는다.
+// 섹션: 첫 화면(실물 판) → 파운데이션(토큰 장부) → 컴포넌트(무대) → 테마와 밀도(나란히) → 패턴과 예제(예제 페이지) → 구현(코드 옆 결과) → 저장소
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import Image from "next/image"
 import type { ReactNode } from "react"
+import { GitBranch } from "lucide-react"
 
 import {
+  AnchorNav,
   ButtonLink,
-  CardGrid,
   Code,
   CodeBlock,
-  Columns,
   Container,
-  LinkCard,
-  NumberList,
-  PageHead,
-  Prose,
-  Row,
-  SectionHead,
-  Split,
-  Stack,
+  TextLink,
 } from "kriedombu-ui"
 import tokens from "kriedombu-ui/tokens.json"
 
 import examples from "../../examples/examples.json"
+import pkg from "../../package.json"
 import SEEDS from "../_themes/seeds.json"
+import { Board } from "./intro/board"
+import { Foundations } from "./intro/foundations"
+import { FixedLive, LiveBox, QuickStartLive } from "./intro/live"
+import { Patterns, type ExamplePage } from "./intro/patterns"
+import { PlayProvider } from "./intro/play"
+import { Stage } from "./intro/stage"
+import { Themes } from "./intro/themes"
 import { ALL_MANIFESTS } from "./manifest"
-import { COMPONENTS, COMPONENT_GROUPS, DOC_PAGES, TEMPLATES } from "./site"
+import { COMPONENTS, COMPONENT_GROUPS, TEMPLATES } from "./site"
+import "./intro/intro.css"
+
+const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
+const read = (...p: string[]) =>
+  readFileSync(path.join(process.cwd(), ...p), "utf8")
 
 /** DTCG 토큰 수($value를 가진 것) */
 const tokenCount = (() => {
@@ -43,536 +49,366 @@ const tokenCount = (() => {
 
 /** 컴포지션 린트 규칙 수 — components/lint/rules.ts의 RULES 표 줄 */
 const ruleCount = (() => {
-  const src = readFileSync(
-    path.join(process.cwd(), "components", "lint", "rules.ts"),
-    "utf8"
-  )
+  const src = read("components", "lint", "rules.ts")
   const body = src.slice(src.indexOf("export const RULES"))
   return (body.slice(0, body.indexOf("\n}")).match(/^\s+"[\w-]+":/gm) ?? [])
     .length
 })()
 
-/** 홈 주석 그림의 번호 자리 — 찍기 도구가 렌더한 요소의 상자를 남긴 것(scripts/showcase-pv.mjs shoot · public 밖이면 없음) */
-type Box = { mark: string; x: number; y: number; w: number; h: number }
-const HERO_W = 560
-const HERO_H = 400
-const boxes: Box[] = (() => {
-  try {
-    return (
-      JSON.parse(
-        readFileSync(
-          path.join(process.cwd(), "public", "showcase", "pv", "boxes.json"),
-          "utf8"
-        )
-      ).hero ?? []
-    )
-  } catch {
-    return []
-  }
-})()
+const dep = pkg.peerDependencies as Record<string, string>
 const summaryOf = (name: string) =>
   ALL_MANIFESTS.find((m) => m.name === name)?.summary ?? ""
+const frameSlug = (name: string) =>
+  examples.frames.find((f) => f.template === name)?.slug ?? ""
 
-/** 영역 도식(장식 — 카드 글이 이름 · 역할을 맡음). 색은 사이트 테마의 역할 값 */
-const DIAG: Record<string, ReactNode> = {
-  "get-started": (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect
-        x="4"
-        y="12"
-        width="56"
-        height="40"
-        rx="6"
-        fill="var(--surface-secondary)"
-        stroke="var(--border)"
-      />
-      <path
-        d="M14 28l6 4-6 4"
-        stroke="var(--foreground)"
-        strokeWidth="2.5"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <rect x="26" y="34" width="18" height="3" rx="1.5" fill="var(--muted)" />
-    </svg>
-  ),
-  foundations: (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="20" cy="22" r="10" fill="var(--foreground)" />
-      <circle
-        cx="40"
-        cy="22"
-        r="10"
-        fill="var(--surface-tertiary)"
-        stroke="var(--border)"
-      />
-      <rect
-        x="8"
-        y="40"
-        width="22"
-        height="14"
-        rx="3"
-        fill="var(--surface-tertiary)"
-      />
-      <rect x="36" y="42" width="22" height="3" rx="1.5" fill="var(--muted)" />
-      <rect x="36" y="50" width="14" height="3" rx="1.5" fill="var(--muted)" />
-    </svg>
-  ),
-  components: (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect
-        x="6"
-        y="12"
-        width="26"
-        height="12"
-        rx="4"
-        fill="var(--foreground)"
-      />
-      <rect
-        x="36"
-        y="12"
-        width="22"
-        height="12"
-        rx="4"
-        fill="var(--background)"
-        stroke="var(--control-line)"
-      />
-      <rect
-        x="6"
-        y="32"
-        width="52"
-        height="12"
-        rx="4"
-        fill="var(--background)"
-        stroke="var(--control-line)"
-      />
-      <rect
-        x="44"
-        y="35"
-        width="11"
-        height="6"
-        rx="3"
-        fill="var(--foreground)"
-      />
-      <rect
-        x="6"
-        y="50"
-        width="20"
-        height="6"
-        rx="3"
-        fill="var(--surface-tertiary)"
-      />
-    </svg>
-  ),
-  patterns: (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect
-        x="6"
-        y="8"
-        width="16"
-        height="14"
-        rx="3"
-        fill="var(--background)"
-        stroke="var(--border)"
-      />
-      <rect
-        x="24"
-        y="8"
-        width="16"
-        height="14"
-        rx="3"
-        fill="var(--background)"
-        stroke="var(--border)"
-      />
-      <rect
-        x="42"
-        y="8"
-        width="16"
-        height="14"
-        rx="3"
-        fill="var(--background)"
-        stroke="var(--border)"
-      />
-      <rect
-        x="6"
-        y="28"
-        width="34"
-        height="28"
-        rx="3"
-        fill="var(--surface-tertiary)"
-        stroke="var(--border)"
-      />
-      <rect
-        x="42"
-        y="28"
-        width="16"
-        height="28"
-        rx="3"
-        fill="var(--background)"
-        stroke="var(--border)"
-      />
-    </svg>
-  ),
-  templates: (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect
-        x="4"
-        y="6"
-        width="56"
-        height="52"
-        rx="5"
-        fill="var(--background)"
-        stroke="var(--border)"
-      />
-      <rect
-        x="4"
-        y="6"
-        width="56"
-        height="9"
-        rx="4"
-        fill="var(--surface-tertiary)"
-      />
-      <rect
-        x="9"
-        y="20"
-        width="12"
-        height="33"
-        rx="2"
-        fill="var(--surface-secondary)"
-      />
-      <rect
-        x="25"
-        y="20"
-        width="30"
-        height="7"
-        rx="2"
-        fill="var(--surface-tertiary)"
-      />
-      <rect
-        x="25"
-        y="31"
-        width="30"
-        height="22"
-        rx="2"
-        fill="var(--surface-secondary)"
-      />
-    </svg>
-  ),
-  guidelines: (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <circle
-        cx="22"
-        cy="32"
-        r="15"
-        fill="var(--surface-secondary)"
-        stroke="var(--foreground)"
-        strokeWidth="2"
-      />
-      <path
-        d="m15 32 5 5 9-10"
-        stroke="var(--foreground)"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect x="42" y="24" width="16" height="3" rx="1.5" fill="var(--muted)" />
-      <rect x="42" y="31" width="12" height="3" rx="1.5" fill="var(--muted)" />
-      <rect x="42" y="38" width="14" height="3" rx="1.5" fill="var(--muted)" />
-    </svg>
-  ),
-}
+const PAGES: ExamplePage[] = examples.pages.map((p) => ({
+  ...p,
+  frameSlug: frameSlug(p.frame),
+  summary: summaryOf(p.template),
+}))
 
-/** 구성 카드 6(설계 3-3) — [영역, 이름, 언제 가나, 들어 있는 것, 센 수] */
-const AREA_CARDS: [string, string, string, string, string][] = [
+const SECTIONS = [
+  { id: "foundations", label: "파운데이션" },
+  { id: "components", label: "컴포넌트" },
+  { id: "themes", label: "테마와 밀도" },
+  { id: "patterns", label: "패턴과 예제" },
+  { id: "implementation", label: "구현" },
+  { id: "repository", label: "저장소" },
+]
+
+/** 린트가 막는 위반 예 — 그리지 않고 글로만 보인다. 코드 파일 밖(txt)에 둔다: 오버라이드 검사가 코드 파일의 글을 훑기 때문 */
+const BAD = read("app", "_showcase", "intro", "lint-bad.txt").trimEnd()
+const GOOD = `import { Button, Columns, Panel } from "kriedombu-ui"
+
+<Columns count={3}>
+  <Panel title="저장">
+    <Button>저장</Button>
+  </Panel>
+</Columns>`
+/** 위 코드에 pnpm lint가 낸 줄(2026-12-14 실행 — 규칙 이름 · 메시지 앞부분) */
+const LINT: readonly [string, string, string][] = [
   [
-    "get-started",
-    "시작하기",
-    "처음 설치해 첫 화면을 띄울 때 갑니다.",
-    "설치 · PostCSS · 앱 CSS · 루트 레이아웃 · 검사 도구 · AI 에이전트",
-    `문서 ${DOC_PAGES["get-started"].length}개`,
+    "3:1",
+    "kui/no-hand-grid",
+    "직접 만든 그리드 <div>(grid-cols-3) — 카드 줄은 CardGrid, 열 나눔은 Columns · Split · SplitPane",
   ],
   [
-    "foundations",
-    "파운데이션",
-    "색 · 글 · 간격 값이 어디서 오고 어떻게 고르는지 볼 때 갑니다.",
-    "테마 만들기 · 색 역할 · 타이포그래피 · 간격 · Radius · 밀도",
-    `토큰 ${tokenCount}개 · 시드 테마 ${SEEDS.length}개`,
+    "5:13",
+    "kui/no-restyle",
+    "kriedombu-ui 컴포넌트 Button에 className를 전달하지 않습니다 — 모양은 컴포넌트가 정합니다",
   ],
   [
-    "components",
-    "컴포넌트",
-    "화면에 놓을 컴포넌트를 고르고 속성 · 키보드 동작을 확인할 때 갑니다.",
-    "기능별 묶음 — 버튼 · 선택 · 입력 · 다이얼로그 · 표와 목록 …",
-    `${COMPONENT_GROUPS.length}개 묶음 · ${COMPONENTS.length}개`,
+    "5:43",
+    "kui/no-restyle",
+    "kriedombu-ui 컴포넌트 Button에 style를 전달하지 않습니다 — 모양은 컴포넌트가 정합니다",
   ],
   [
-    "patterns",
-    "패턴",
-    "컴포넌트를 어떻게 놓고 묶는지(간격 · 카드 그리드 · 열 나눔) 정할 때 갑니다.",
-    "부모가 쥐는 간격 · 카드 그리드 · 열 나눔 · 필터 열",
-    `컴포지션 린트 ${ruleCount}규칙`,
-  ],
-  [
-    "templates",
-    "템플릿",
-    "화면의 뼈대(셸 · 페이지 템플릿)를 고를 때 갑니다.",
-    "셸 — 사이트 · 어드민 · 빈 셸 / 페이지 템플릿 — 목록 · 상세 · 폼 …",
-    `셸 ${examples.frames.length} · 페이지 ${examples.pages.length} · 템플릿 컴포넌트 ${TEMPLATES.length}`,
-  ],
-  [
-    "guidelines",
-    "가이드라인",
-    "접근성 기준 · 지원 브라우저 · 버전 규칙을 확인할 때 갑니다.",
-    "접근성(WCAG 2.2 AA) · 스크린 리더 · 브라우저 · 버전",
-    `문서 ${DOC_PAGES.guidelines.length}개`,
+    "5:52",
+    "kui/no-raw-colors",
+    "style.background에 하드코딩 색 — 색은 테마 역할 var(--역할)로 씁니다",
   ],
 ]
 
-/** 누가 쓰나요 3 — [이름, 설명, 갈 곳 글, 주소] */
-const WHO: [string, string, string, string][] = [
-  [
-    "앱 개발자",
-    "설치부터 첫 화면까지 — PostCSS · 앱 CSS · 루트 레이아웃 · 오류 화면",
-    "시작하기 → 설치",
-    "/get-started/install",
-  ],
-  [
-    "AI 에이전트",
-    `컴포넌트 매니페스트 · 예제 페이지 ${examples.pages.length}개 · 앱 AGENTS.md · 컴포지션 린트로 화면을 조합`,
-    "시작하기 → AI 에이전트",
-    "/get-started/ai-agents",
-  ],
-  [
-    "기여자",
-    "새 컴포넌트를 두는 자리 · 검사 · 버전 올리기",
-    "가이드라인 → 기여",
-    "/guidelines/contributing",
-  ],
+const QUICK = `import { Button, Field, FormFrame } from "kriedombu-ui"
+
+<FormFrame aria-label="거래처" onSubmit={save} actions={<Button type="submit">저장</Button>}>
+  <Field label="상호" name="company" isRequired />
+</FormFrame>`
+
+/** 무엇이 어디서 오는가 — README · docs/intro.md의 구분 */
+const ORIGIN: readonly {
+  title: string
+  note: string
+  rows: readonly [string, string][]
+}[] = [
+  {
+    title: "기반 라이브러리에서 받는 것",
+    note: "바퀴를 다시 만들지 않습니다.",
+    rows: [
+      [`HeroUI ${dep["@heroui/react"]}`, "컴포넌트의 바탕 구현"],
+      [`react-aria ${dep["react-aria"]}`, "키보드 · 포커스 · 스크린 리더 동작"],
+      [`Tailwind CSS ${dep.tailwindcss}`, "스타일 엔진 · 캐스케이드 레이어"],
+      ["Radix 색 스케일", "색 값의 원본(12단계 스케일)"],
+    ],
+  },
+  {
+    title: "kriedombu-ui가 정한 규칙",
+    note: "값과 선택지를 닫아 둡니다.",
+    rows: [
+      ["색 역할", "컴포넌트는 값이 아니라 역할을 읽습니다"],
+      [`토큰 ${tokenCount}개`, "크기 · 간격 · radius · 모션(DTCG 2025.10)"],
+      ["밀도 3 · radius 2", "화면은 하나씩만 선택합니다"],
+      ["화면이 고르는 것", "색 값 · 밀도 · 배치 — 그 밖은 시스템이 정합니다"],
+    ],
+  },
+  {
+    title: "직접 구현한 것",
+    note: "규칙을 문서가 아니라 코드로 둡니다.",
+    rows: [
+      ["테마 생성기", "시드 색 하나 → 라이트 · 다크 한 벌 · 대비 검사"],
+      [
+        `템플릿 ${TEMPLATES.length}개`,
+        `셸 ${examples.frames.length} · 페이지 ${examples.pages.length} — 영역이 닫혀 있고 데이터만 받습니다`,
+      ],
+      [
+        `컴포지션 린트 ${ruleCount}규칙`,
+        "모양 덮어쓰기 · 직접 짠 그리드 · 하드코딩 색을 막습니다",
+      ],
+      [
+        "렌더 검사 · 매니페스트",
+        "그려진 화면을 검사하고, AI 에이전트가 같은 규칙을 읽습니다",
+      ],
+    ],
+  },
 ]
 
-const PRINCIPLES: [string, string][] = [
-  [
-    "시스템이 정하고 화면이 따릅니다",
-    "화면이 고르는 것은 색 값 · 밀도 하나 · 배치 셋뿐입니다. 컴포넌트 모양을 화면에서 덮어쓰지 않습니다.",
-  ],
-  [
-    "지어내지 않고 레퍼런스에서 고릅니다",
-    "값 = Radix Themes · 쓰는 규칙 = Carbon · 동작 = WAI-ARIA APG · 토큰 형식 = DTCG 2025.10.",
-  ],
-  [
-    "규칙은 코드가 지킵니다",
-    `컴포지션 린트 ${ruleCount}규칙과 렌더 검사가 화면이 시스템을 벗어나는 것을 막습니다.`,
-  ],
-]
-
-/** 라이트 · 다크 두 장 중 지금 모드의 것(목록 미리보기와 같은 규칙 — showcase.css .sc-pv) */
-function Shot({
-  src,
-  alt,
-  w,
-  h,
+function Section({
+  id,
+  title,
+  description,
+  children,
 }: {
-  src: string
-  alt: string
-  w: number
-  h: number
+  id: string
+  title: string
+  description: string
+  children: ReactNode
 }) {
   return (
-    <span className="sc-pv">
-      <Image
-        unoptimized
-        src={`${src}.png`}
-        alt={alt}
-        width={w}
-        height={h}
-        className="sc-pv-l"
-      />
-      <Image
-        unoptimized
-        src={`${src}-dark.png`}
-        alt={alt}
-        width={w}
-        height={h}
-        className="sc-pv-d"
-      />
-    </span>
+    <section className="in-sec" aria-labelledby={id}>
+      <Container>
+        <div className="in-sec-h">
+          <h2 id={id} className="in-h2" tabIndex={-1}>
+            {title}
+          </h2>
+          <p className="in-sec-d">{description}</p>
+        </div>
+        {children}
+      </Container>
+    </section>
   )
 }
 
 export function Home() {
   return (
-    <div className="sc-home">
-      <section className="sc-hero" aria-labelledby="hero-title">
-        <Container>
-          <Split layout="half">
-            <Stack gap="card">
-              <PageHead
-                id="hero-title"
-                title="웹과 어드민이 함께 쓰는 React 디자인 시스템"
-                size="display"
-                overline="kriedombu-ui 디자인 시스템"
-                description="값은 Radix Themes, 쓰는 규칙은 Carbon, 동작은 WAI-ARIA APG를 따릅니다. 접근성은 WCAG 2.2 AA를 지킵니다. 화면은 색 · 밀도 · 배치만 고릅니다."
-              />
-              <Row gap="item" isWrap>
-                <ButtonLink href="/get-started">시작하기</ButtonLink>
-                <ButtonLink href="/components" variant="outline">
-                  컴포넌트 보기
-                </ButtonLink>
-              </Row>
-              <CodeBlock lang="sh">pnpm add kriedombu-ui</CodeBlock>
-            </Stack>
-            <figure className="sc-anno">
-              <Stack gap="item">
-                <div className="sc-anno-scene">
-                  <Shot
-                    src="/showcase/pv/hero"
-                    alt="프로젝트 설정 화면 — 제목, 이름 필드, 공개 범위 선택, 알림 스위치, 취소와 저장 버튼"
-                    w={HERO_W}
-                    h={HERO_H}
-                  />
-                  {boxes.map((b, i) => (
-                    <span
-                      key={b.mark}
-                      className="sc-anno-box"
-                      aria-hidden="true"
-                      style={{
-                        left: `${((b.x - 4) / HERO_W) * 100}%`,
-                        top: `${((b.y - 4) / HERO_H) * 100}%`,
-                        width: `${((b.w + 8) / HERO_W) * 100}%`,
-                        height: `${((b.h + 8) / HERO_H) * 100}%`,
-                      }}
-                    >
-                      <span className="sc-anno-pin">{String(i + 1)}</span>
-                    </span>
-                  ))}
-                </div>
-                <NumberList
-                  items={boxes.map((b) => (
-                    <span key={b.mark}>
-                      <Code>{b.mark}</Code>
-                      {` — ${summaryOf(b.mark)}`}
-                    </span>
-                  ))}
-                />
-                <figcaption className="sc-src">
-                  실제 컴포넌트를 렌더한 장면입니다. 번호 옆 설명은 각 컴포넌트
-                  매니페스트의 「사용할 때」 글입니다.
-                </figcaption>
-              </Stack>
-            </figure>
-          </Split>
-        </Container>
-      </section>
-
-      <Container>
-        <Stack gap="section">
-          <section aria-label="시스템 구성" className="sc-lift">
-            <Columns count={3} kind="panel">
-              {AREA_CARDS.map(([key, title, role, has, n]) => (
-                <LinkCard
-                  key={key}
-                  href={`/${key}`}
-                  title={title}
-                  orientation="horizontal"
-                  media={<span className="sc-diag">{DIAG[key]}</span>}
-                  description={
-                    <Stack gap="tight">
-                      <span>{role}</span>
-                      <span className="sc-src">{has}</span>
-                      <span className="sc-src">{n}</span>
-                    </Stack>
-                  }
-                />
-              ))}
-            </Columns>
-          </section>
-
-          <section>
-            <Stack gap="card">
-              <SectionHead
-                title="누가 쓰나요"
-                description="하는 일에 맞는 곳에서 시작합니다."
-              />
-              <Columns count={3} kind="panel">
-                {WHO.map(([title, d, go, href]) => (
-                  <LinkCard
-                    key={title}
-                    href={href}
-                    title={title}
-                    description={
-                      <Stack gap="tight">
-                        <span>{d}</span>
-                        <span className="sc-src">{go}</span>
-                      </Stack>
-                    }
-                  />
-                ))}
-              </Columns>
-            </Stack>
-          </section>
-
-          <section>
-            <Stack gap="card">
-              <SectionHead
-                title="원칙"
-                description="이 시스템이 결정을 내리는 방법입니다."
-              />
-              <Columns count={3} kind="panel">
-                {PRINCIPLES.map(([title, d], i) => (
-                  <Stack gap="tight" key={title}>
-                    <span className="sc-src">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <SectionHead level={3} title={title} />
-                    <Prose>
-                      <p>{d}</p>
-                    </Prose>
-                  </Stack>
-                ))}
-              </Columns>
-            </Stack>
-          </section>
-        </Stack>
-      </Container>
-
-      <section className="sc-band">
-        <Container>
-          <Stack gap="card">
-            <SectionHead
-              title="활용 사례"
-              description="이 시스템으로 만든 예시 화면입니다. 실제 서비스가 아닙니다."
-              action={
+    <PlayProvider>
+      <div className="in">
+        <section className="in-hero" aria-labelledby="intro-title">
+          <Container>
+            <div className="in-hero-t">
+              <p className="in-over">
+                kriedombu-ui <span>v{pkg.version}</span>
+              </p>
+              <h1 id="intro-title" className="in-h1">
+                규칙을 코드로 지키게 하는 React 디자인 시스템
+              </h1>
+              <p className="in-lead">
+                웹과 어드민이 함께 쓰는 컴포넌트 · 템플릿 · 토큰을 한 패키지로
+                냅니다. 화면이 고르는 것은 색 · 밀도 · 배치뿐이고, 그 밖은
+                컴포지션 린트와 렌더 검사가 지킵니다.
+              </p>
+              <div className="in-hero-a">
                 <ButtonLink
-                  href="/templates#showcase"
-                  variant="outline"
-                  size="sm"
+                  href={REPO}
+                  target="_blank"
+                  startIcon={<GitBranch />}
                 >
-                  모두 보기
+                  GitHub 저장소
                 </ButtonLink>
-              }
-            />
-            <CardGrid size="lg">
-              {examples.pages.slice(0, 4).map((e) => (
-                <LinkCard
-                  key={e.slug}
-                  href={`/examples/${e.slug}`}
-                  title={e.title}
-                  eyebrow={`${e.template} · ${e.frame}`}
-                  media={
-                    <Shot
-                      src={`/showcase/pv/page-${e.slug}`}
-                      alt=""
-                      w={1280}
-                      h={800}
-                    />
-                  }
-                />
+                <ButtonLink href="/get-started" variant="outline">
+                  시작하기
+                </ButtonLink>
+              </div>
+            </div>
+            <Board />
+            <p className="in-cap">
+              위 판은 그림이 아니라 패키지의 컴포넌트 그대로입니다. 설정을
+              바꾸면 같은 컴포넌트가 다른 토큰 값으로 다시 그려집니다.
+            </p>
+          </Container>
+        </section>
+
+        <div className="in-nav">
+          <Container>
+            <AnchorNav label="이 페이지의 섹션" items={SECTIONS} />
+          </Container>
+        </div>
+
+        <Section
+          id="foundations"
+          title="파운데이션"
+          description="색 · 글 · 크기 · radius는 모두 토큰에서 나옵니다. 장부의 줄을 고르면 그 토큰이 닿는 자리가 옆 컴포넌트에 표시됩니다."
+        >
+          <Foundations />
+        </Section>
+
+        <Section
+          id="components"
+          title="컴포넌트"
+          description={`${COMPONENTS.length}개 가운데 묶음마다 대표만 놓았습니다. 모두 누르고 입력할 수 있는 실제 컴포넌트입니다.`}
+        >
+          <Stage
+            groups={COMPONENT_GROUPS.map((g) => [g.name, g.items.length])}
+          />
+        </Section>
+
+        <Section
+          id="themes"
+          title="테마와 밀도"
+          description="화면이 고르는 것은 테마 하나 · 밀도 하나 · radius 하나입니다. 같은 코드가 설정에 따라 어떻게 달라지는지 나란히 놓았습니다."
+        >
+          <Themes />
+        </Section>
+
+        <Section
+          id="patterns"
+          title="패턴과 예제"
+          description={`페이지는 템플릿에서 시작합니다. 셸 템플릿 ${examples.frames.length}개와 페이지 템플릿 ${examples.pages.length}개가 영역을 정해 두고, 앱은 데이터만 넣습니다. 아래는 패키지에 함께 실리는 예제 페이지입니다.`}
+        >
+          <Patterns pages={PAGES} />
+        </Section>
+
+        <Section
+          id="implementation"
+          title="구현"
+          description="기반 라이브러리 위에 규칙을 얹고, 그 규칙을 린트와 검사로 지킵니다."
+        >
+          <div className="in-impl">
+            <div className="in-origin">
+              {ORIGIN.map((o) => (
+                <div key={o.title} className="in-origin-c">
+                  <h3 className="in-h3">{o.title}</h3>
+                  <p className="in-note">{o.note}</p>
+                  <dl>
+                    {o.rows.map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               ))}
-            </CardGrid>
-          </Stack>
-        </Container>
-      </section>
-    </div>
+            </div>
+
+            <div className="in-pair">
+              <div className="in-pair-h">
+                <h3 className="in-h3">쓰는 코드와 그 결과</h3>
+                <p className="in-note">
+                  README의 코드 그대로입니다. 문서의 코드 예는 게이트가
+                  컴파일하고 린트합니다.
+                </p>
+              </div>
+              <div className="in-pair-code">
+                <CodeBlock lang="tsx">{QUICK}</CodeBlock>
+              </div>
+              <LiveBox>
+                <QuickStartLive />
+              </LiveBox>
+            </div>
+
+            <div className="in-pair">
+              <div className="in-pair-h">
+                <h3 className="in-h3">규칙을 벗어난 코드는 린트가 막습니다</h3>
+                <p className="in-note">
+                  컴포넌트 모양을 덮어쓰거나 그리드를 직접 짜면{" "}
+                  <Code>pnpm lint</Code>가 실패하고, 메시지가 대신 쓸 것을 알려
+                  줍니다.
+                </p>
+              </div>
+              <div className="in-pair-code">
+                <CodeBlock lang="tsx">{BAD}</CodeBlock>
+                <ul className="in-lint" aria-label="린트 결과">
+                  {LINT.map(([at, rule, msg]) => (
+                    <li key={at}>
+                      <span className="in-lint-at">{at}</span>
+                      <span className="in-lint-m">{msg}</span>
+                      <code className="in-lint-r">{rule}</code>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="in-pair-code">
+                <CodeBlock lang="tsx">{GOOD}</CodeBlock>
+                <LiveBox>
+                  <FixedLive />
+                </LiveBox>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        <Section
+          id="repository"
+          title="저장소"
+          description="문서와 변경 기록은 GitHub에 공개되어 있습니다."
+        >
+          <dl className="in-repo">
+            <div>
+              <dt>GitHub</dt>
+              <dd>
+                <TextLink href={REPO} isExternal>
+                  Kriedombu/kriedombu-ui-readme-preview
+                </TextLink>
+                <span className="in-note">
+                  README · 문서 · 변경 기록이 공개된 저장소입니다. 패키지 소스
+                  저장소는 비공개입니다.
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>README</dt>
+              <dd>
+                <TextLink href={`${REPO}#readme`} isExternal>
+                  소개 · 문서 목차 · Quick start
+                </TextLink>
+              </dd>
+            </div>
+            <div>
+              <dt>설치</dt>
+              <dd>
+                <CodeBlock lang="sh">{`pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v${pkg.version}`}</CodeBlock>
+                <span className="in-note">
+                  버전 태그에서 받습니다. 소스 저장소를 읽을 수 있는 GitHub
+                  계정이 필요합니다. 설정 순서는{" "}
+                  <TextLink href="/get-started">시작하기</TextLink>에 있습니다.
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>요구 환경</dt>
+              <dd>
+                {`React ${dep.react} · HeroUI ${dep["@heroui/react"]} · Tailwind CSS ${dep.tailwindcss} · Next.js ${dep.next}(선택)`}
+              </dd>
+            </div>
+            <div>
+              <dt>라이선스</dt>
+              <dd>
+                <TextLink href={`${REPO}/blob/main/LICENSE`} isExternal>
+                  MIT
+                </TextLink>
+              </dd>
+            </div>
+            <div>
+              <dt>변경 기록</dt>
+              <dd>
+                <TextLink href={`${REPO}/blob/main/CHANGELOG.md`} isExternal>
+                  v{pkg.version} — CHANGELOG
+                </TextLink>
+              </dd>
+            </div>
+            <div>
+              <dt>시드 테마</dt>
+              <dd>
+                <Code>npx kriedombu-ui theme --seed &quot;#2d76c5&quot;</Code>
+                <span className="in-note">
+                  이 페이지의 시드 테마 {SEEDS.length}개도 같은 생성기로
+                  만들었습니다.
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </Section>
+      </div>
+    </PlayProvider>
   )
 }
