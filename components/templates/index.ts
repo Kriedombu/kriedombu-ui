@@ -32,6 +32,9 @@ export {
   type SiteFrameFooterGroup,
   type SiteFrameProps,
   type SiteFrameSearch,
+  type SiteFrameSettingGroup,
+  type SiteFrameSettingOption,
+  type SiteFrameSettings,
   type SiteFrameTool,
   type SiteFrameTop,
 } from "./SiteFrame.tsx"

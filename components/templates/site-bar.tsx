@@ -1,6 +1,6 @@
 "use client"
 
-// 웹 셸 헤더 한 줄(SiteFrame 안쪽). 슬롯 순서는 템플릿이 고정한다: 로고 → 메뉴 → 빈칸 → 검색 → 아이콘 링크 → 모드 → 주요 액션 → 계정 → 드로어 버튼
+// 웹 셸 헤더 한 줄(SiteFrame 안쪽). 슬롯 순서는 템플릿이 고정한다: 로고 → 메뉴 → 빈칸 → 검색 → 아이콘 링크 → 보기 설정 → 모드 → 주요 액션 → 계정 → 드로어 버튼
 // 좁은 너비 옮김도 템플릿이 한다(Shell 컨테이너 너비 하나로 — Atlassian navigation-system 「container widths」 · Carbon 햄버거 · Material overflow):
 //  - 메뉴 · 모드 · 계정은 navWideFrom(768 · 1024) 아래 드로어로(모드는 드로어 항목 · 계정은 드로어 안 같은 메뉴 버튼 — 어드민 사이드바 드로어의 사용자 메뉴와 같은 패턴)
 //  - 검색은 컨테이너 1024 아래 돋보기 버튼 → 위 드로어(사용하는 앱 기본 프리셋 · Primer SubdomainNavBar.Search · Atlassian Search 아이콘)
@@ -36,6 +36,11 @@ import {
 } from "../nav/TopNav.tsx"
 import { Drawer } from "../overlay/Drawer.tsx"
 import { Avatar, Person } from "../text/Avatar.tsx"
+import {
+  SiteSettingsBody,
+  SiteSettingsButton,
+  type SiteFrameSettings,
+} from "./site-settings.tsx"
 import type { UserMenuGroup } from "./types.ts"
 import { UserMenu } from "./user-menu.tsx"
 
@@ -82,6 +87,7 @@ export type SiteBarProps = {
   tools: readonly SiteFrameTool[]
   themeToggle: boolean
   search?: SiteFrameSearch
+  settings?: SiteFrameSettings
   action?: SiteFrameAction
   account?: SiteFrameAccount
 }
@@ -178,6 +184,7 @@ export function SiteBar({
   tools,
   themeToggle,
   search,
+  settings,
   action,
   account,
 }: SiteBarProps) {
@@ -237,6 +244,15 @@ export function SiteBar({
           count={t.count}
         />
       ))}
+      {settings && (
+        <span
+          className="kui-site-wide"
+          data-wide-from={navWideFrom}
+          data-slot="site-settings-bar"
+        >
+          <SiteSettingsButton settings={settings} />
+        </span>
+      )}
       {themeToggle && (
         <span
           className="kui-site-wide"
@@ -257,7 +273,7 @@ export function SiteBar({
         </span>
       )}
       <NavDrawer items={nav} title={navTitle} wideFrom={navWideFrom}>
-        {(narrow && action) || account || themeToggle ? (
+        {(narrow && action) || account || themeToggle || settings ? (
           <>
             {narrow && action && (
               <NavDrawerRow href={action.href} data-slot="site-action-row">
@@ -266,6 +282,16 @@ export function SiteBar({
             )}
             {account && <AccountMenu account={account} variant="row" />}
             {themeToggle && <ThemeToggle variant="row" />}
+            {settings && (
+              <section
+                aria-label={settings.label}
+                className="kui-site-set-drawer"
+                data-slot="site-settings-row"
+              >
+                <span className="kui-site-set-label">{settings.label}</span>
+                <SiteSettingsBody settings={settings} />
+              </section>
+            )}
           </>
         ) : null}
       </NavDrawer>

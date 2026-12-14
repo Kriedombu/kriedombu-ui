@@ -518,6 +518,9 @@ x-kui:
         - "SiteFrameFooterGroup"
         - "SiteFrameProps"
         - "SiteFrameSearch"
+        - "SiteFrameSettingGroup"
+        - "SiteFrameSettingOption"
+        - "SiteFrameSettings"
         - "SiteFrameTool"
         - "SiteFrameTop"
         - "SkeletonProps"
@@ -3329,6 +3332,7 @@ x-kui:
         tools: { type: "readonly SiteFrameTool[]", required: false, default: "[]" }
         themeToggle: { type: "boolean", required: false, default: "true" }
         search: { type: "SiteFrameSearch", required: false }
+        settings: { type: "SiteFrameSettings", required: false }
         action: { type: "SiteFrameAction", required: false }
         account: { type: "SiteFrameAccount", required: false }
         top: { type: "SiteFrameTop", required: false }

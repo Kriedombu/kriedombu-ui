@@ -873,6 +873,14 @@ export const SITES = [
     "border-radius:50%!important",
   ],
   [
+    "templates.css",
+    ".kui-site-set-swatch",
+    "border-radius",
+    "50%",
+    "research/데모/컴포넌트.css:110",
+    "border-radius:50%!important",
+  ],
+  [
     "choice.css",
     ".kui-choice-dot:empty::before",
     "border-radius",

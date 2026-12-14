@@ -840,6 +840,113 @@ const siteSlots = {
           ["theme-toggle"],
           "드로어 아래 그룹"
         )
+        t.eq(
+          await t.page.locator('[data-slot="site-settings-open"]').count(),
+          0,
+          "보기 설정 없음"
+        )
+      },
+    "site-frame 보기 설정(결정 214) — 1280 아이콘 링크 → 설정 → 모드 순서 · 이름 = label · Enter로 열면 팝오버 안으로 · 묶음 셋(이름 · 설명) · 지금 것 aria-current · 선택지는 주소만 바꿈(기록 그대로 · 스크롤 그대로) · Esc는 버튼으로":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open({ shell: "settings", density: "compact" })
+        const OPEN = '[data-slot="site-settings-open"]'
+        const at = await t.page.evaluate(
+          (sels) =>
+            sels.map((s) =>
+              Math.round(document.querySelector(s).getBoundingClientRect().x)
+            ),
+          [SF.tool, OPEN, SF.theme]
+        )
+        t.ok(at[0] < at[1] && at[1] < at[2], `아이콘 링크 → 설정 → 모드 ${at}`)
+        await hydrated(t, OPEN)
+        t.eq((await named(t, OPEN)).name, "보기 설정", "버튼 이름")
+        await t.page.locator(OPEN).focus()
+        await t.page.keyboard.press("Enter")
+        await shownSlot(t, "site-settings")
+        await settle(t)
+        t.ok(
+          await t.page.evaluate(() =>
+            Boolean(
+              document.activeElement?.closest('[data-slot="popover-panel"]')
+            )
+          ),
+          "포커스가 팝오버 안"
+        )
+        const groups = await t.page.$$eval(
+          '[data-slot="site-settings-group"]',
+          (gs) =>
+            gs.map((g) => [
+              document.getElementById(g.getAttribute("aria-labelledby"))
+                .textContent,
+              Boolean(g.getAttribute("aria-describedby")),
+              [...g.querySelectorAll('[aria-current="true"]')].map(
+                (a) => a.textContent
+              ),
+            ])
+        )
+        t.eq(
+          groups,
+          [
+            ["테마", true, ["기본"]],
+            ["밀도", true, ["촘촘"]],
+            ["radius", true, ["기본"]],
+          ],
+          "묶음 · 설명 · 지금 것"
+        )
+        const before = await t.page.evaluate(() => history.length)
+        await t.page
+          .locator('[data-slot="site-settings"] a', { hasText: "넉넉" })
+          .click()
+        await t.page.waitForFunction(() =>
+          location.search.includes("density=roomy")
+        )
+        await t.page
+          .locator('[data-slot="site-settings"] a[aria-current="true"]', {
+            hasText: "넉넉",
+          })
+          .waitFor()
+        t.eq(
+          await t.page.evaluate(() => history.length),
+          before,
+          "기록을 더하지 않음(replace)"
+        )
+        t.ok(
+          await t.page.locator('[data-slot="site-settings"]').isVisible(),
+          "고른 뒤에도 팝오버가 열려 있음"
+        )
+        await t.page.keyboard.press("Escape")
+        await gone(t, "site-settings")
+        await focusIs(t, "site-settings-open", "Esc 뒤 포커스")
+      },
+    "site-frame 보기 설정 좁은 너비(결정 214) — 1023 헤더 설정 버튼 숨음 · 360 드로어 아래 그룹 모드 → 보기 설정(묶음 셋) · 넘침 0":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1023, height: 800 })
+        await t.open({ shell: "settings" })
+        t.eq(
+          await t.page
+            .locator('[data-slot="site-settings-bar"]')
+            .evaluate((e) => e.getClientRects().length),
+          0,
+          "1023 헤더 설정 버튼 숨음"
+        )
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open({ shell: "settings" })
+        t.eq(await t.overflow(), 0, "360 넘침")
+        await openNavDrawer(t)
+        t.eq(
+          (await drawerRows(t)).map((r) => r[0]),
+          ["theme-toggle", "site-settings-row"],
+          "드로어 아래 그룹"
+        )
+        t.eq(
+          await t.page.$$eval(
+            '[data-slot="drawer"] [data-slot="site-settings-group"]',
+            (gs) => gs.length
+          ),
+          3,
+          "드로어 안 묶음 셋"
+        )
       },
   },
 }

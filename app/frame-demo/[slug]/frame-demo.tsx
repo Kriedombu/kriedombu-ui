@@ -5,7 +5,7 @@
 // ?current= — 어드민 지금 위치를 앱이 정함(G2 current) · 접힘 기억은 쿠키(서버 page.tsx가 읽음 · onRailChange가 적음 — 앱이 맡음)
 // ?bottom= · ?body= — 하단 고정 바 사례(결정 161 G14 · check:layout 10): 화면 높이 템플릿(FocusPage · 오류 페이지 · 목록 옆 상세 800+) 옆에
 //   StickyBar(bar) · 앱 바 + 저장 바(two — 스택). 짧은 페이지가 바 높이만큼 헛 스크롤되거나 영역 아래 끝이 바에 가리면 실패
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import { BarChart3, Home, Package, ShoppingCart } from "lucide-react"
 import {
   AdminFrame,
@@ -218,7 +218,83 @@ function SiteBody({ q }: { q: FrameQuery }) {
   return <Body title="웹 셸 템플릿" />
 }
 
+const SETTINGS_LABEL = "보기 설정"
+
 /** 웹 셸 슬롯(결정 161 G1) — 판정한 슬롯 모두. 로그아웃은 press(onPress — 데모는 주소만 바꿈) */
+/** 보기 설정 슬롯 데모(shell=settings · 결정 214) — 선택지 링크는 그 값만 바꾼 이 데모 주소 */
+// 색 점은 시드(app/_themes/seeds.json)의 값 — 데모라 여섯만
+const SET_THEMES = [
+  ["default", "기본", "#5d811e"],
+  ["teal", "청록", "#0a7376"],
+  ["red", "빨강", "#e5484d"],
+  ["amber", "호박", "#ffc53d"],
+  ["violet", "보라", "#6e56cf"],
+  ["slate", "잉크 색", "#202020"],
+] as const
+function siteSettings(set: FrameQuery["set"] = {}) {
+  const cur = {
+    theme: set.theme ?? "default",
+    density: set.density ?? "regular",
+    radius: set.radius ?? "base",
+  }
+  const href = (k: keyof typeof cur, v: string) => {
+    const p = new URLSearchParams({ shell: "settings" })
+    for (const [kk, vv] of Object.entries({ ...cur, [k]: v }))
+      if (vv !== { theme: "default", density: "regular", radius: "base" }[kk])
+        p.set(kk, vv)
+    return HERE("site-frame", `?${p}`)
+  }
+  const opt = (k: keyof typeof cur, v: string, label: string) => ({
+    label,
+    href: href(k, v),
+    isCurrent: cur[k] === v,
+  })
+  return {
+    label: SETTINGS_LABEL,
+    description: "본문 미리보기에만 닿습니다. 헤더 · 푸터는 그대로입니다.",
+    groups: [
+      {
+        label: "테마",
+        description: "강조 · 바탕 · 글 · 선의 색을 바꿉니다.",
+        options: SET_THEMES.map(([v, label, swatch]) => ({
+          ...opt("theme", v, label),
+          swatch,
+        })),
+      },
+      {
+        label: "밀도",
+        description: "컨트롤 높이 · 글 크기 · 안쪽 여백을 함께 바꿉니다.",
+        options: [
+          opt("density", "compact", "촘촘"),
+          opt("density", "regular", "보통"),
+          opt("density", "roomy", "넉넉"),
+        ],
+        detail: "높이 32 · 40 · 48",
+      },
+      {
+        label: "radius",
+        description: "버튼 · 입력 · 카드의 radius를 바꿉니다.",
+        options: [opt("radius", "base", "기본"), opt("radius", "up", "크게")],
+      },
+    ],
+    reset: { label: "기본값으로", href: HERE("site-frame", "?shell=settings") },
+    note: "라이트 · 다크는 헤더의 모드 버튼입니다.",
+  }
+}
+
+/** ?open= — 하이드레이션 뒤 그 버튼을 눌러 연 채로(컴포넌트 페이지 그림 · 슬롯 API에 열림 속성을 더하지 않으려고) */
+function OpenOnLoad({ open }: { open?: FrameQuery["open"] }) {
+  useEffect(() => {
+    if (!open) return
+    // 컴포넌트 안쪽 표지가 아니라 버튼의 접근 가능한 이름(앱이 넘긴 라벨 · 패키지 문구)으로 찾는다
+    const name = open === "settings" ? SETTINGS_LABEL : "메뉴 열기"
+    document
+      .querySelector<HTMLElement>(`header button[aria-label="${name}"]`)
+      ?.click()
+  }, [open])
+  return null
+}
+
 const SITE_ALL = {
   search: {
     action: HERE("site-frame"),
@@ -311,7 +387,7 @@ export function FrameDemo({
   rail?: boolean
 }) {
   if (slug === "site-frame") {
-    const all = q.shell !== "bare"
+    const all = q.shell !== "bare" && q.shell !== "settings"
     return (
       <NextNavLocation>
         <SiteFrame
@@ -332,6 +408,7 @@ export function FrameDemo({
             },
           ]}
           {...(all && { ...SITE_ALL, account: siteAccount() })}
+          {...(q.shell === "settings" && { settings: siteSettings(q.set) })}
           footer={{
             lines: ["데모 상점", "사업자 정보 데모 줄"],
             links: [
@@ -362,6 +439,7 @@ export function FrameDemo({
           }}
         >
           {q.shell === "long" ? <LongBody /> : <SiteBody q={q} />}
+          <OpenOnLoad open={q.open} />
         </SiteFrame>
       </NextNavLocation>
     )

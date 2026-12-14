@@ -1,4 +1,4 @@
-// 템플릿 · 웹 셸(상단 내비게이션 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 모드 → 주요 액션 → 계정 → 드로어) → main → footer
+// 템플릿 · 웹 셸(상단 내비게이션 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 보기 설정 → 모드 → 주요 액션 → 계정 → 드로어) → main → footer
 // 80 StickyHeader · NavLinks · NavDrawer · HeaderIconLink · 82 Footer를 한 페이지 레이아웃으로. 셸만 컨테이너 너비(640 · 768 · 1024)로 바뀐다(Shell 컨테이너로 잼 — 00-공통 8)
 // 랜드마크 순서 = DOM 순서 = Tab 순서: [위 밴드 note] → banner(header) → navigation → main(id="main" · tabIndex -1) → contentinfo(footer)
 // 로고 글은 14/20 · 600 · 고리↔글 12(어드민 사이드바 로고와 같은 값). 앱은 지금 위치 공급자(kriedombu-ui/next NextNavLocation)로 감싼다
@@ -23,7 +23,13 @@ import {
   type SiteFrameSearch,
   type SiteFrameTool,
 } from "./site-bar.tsx"
+import type { SiteFrameSettings } from "./site-settings.tsx"
 
+export type {
+  SiteFrameSettingGroup,
+  SiteFrameSettingOption,
+  SiteFrameSettings,
+} from "./site-settings.tsx"
 export type {
   SiteFrameAccount,
   SiteFrameAction,
@@ -75,6 +81,8 @@ export type SiteFrameProps = DomProps & {
   themeToggle?: boolean
   /** 헤더 검색 — 넓으면 필드, 좁으면 돋보기 → 위 드로어 */
   search?: SiteFrameSearch
+  /** 보기 설정 — 헤더 아이콘 버튼 → 팝오버(좁으면 드로어 안 같은 묶음). 선택지는 주소를 바꾸는 링크(기록을 더하지 않음 · 스크롤 그대로) — 데이터만 받는다 */
+  settings?: SiteFrameSettings
   /** 주요 액션 — solid 버튼 하나(컨테이너 640부터 헤더, 아래는 드로어 항목) */
   action?: SiteFrameAction
   /** 계정 메뉴(로그인한 때) — 이니셜 + 이름 메뉴 버튼 */
@@ -96,6 +104,7 @@ export function SiteFrame({
   tools = [],
   themeToggle = true,
   search,
+  settings,
   action,
   account,
   top,
@@ -126,6 +135,7 @@ export function SiteFrame({
           tools={tools}
           themeToggle={themeToggle}
           search={search}
+          settings={settings}
           action={action}
           account={account}
         />

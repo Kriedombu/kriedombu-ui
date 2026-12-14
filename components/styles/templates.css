@@ -445,6 +445,98 @@
       display: none;
     }
   }
+  /* 보기 설정(SiteFrame settings). 팝오버(320 — 62 Popover 값) · 드로어 안이 같은 본문.
+     묶음 사이 16 · 묶음 안 4(이름 → 설명 → 선택지 → 값 설명). 선택지 넷까지는 35 세그먼트 값, 다섯부터는 두 열 필터 링크 줄 값 */
+  .kui-site-set {
+    display: grid;
+    gap: var(--kui-space-4);
+    min-width: 0;
+  }
+  .kui-site-set-scope,
+  .kui-site-set-desc,
+  .kui-site-set-detail,
+  .kui-site-set-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-site-set-group {
+    display: grid;
+    gap: var(--kui-space-1);
+    min-width: 0;
+  }
+  .kui-site-set-label {
+    color: var(--foreground);
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+  }
+  .kui-site-set-row,
+  .kui-site-set-list {
+    margin: var(--kui-space-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-site-set-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .kui-site-set-li {
+    display: flex;
+    min-width: 0;
+  }
+  .kui-site-set-li > * {
+    flex: 1 1 0%;
+  }
+  .kui-site-set-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--kui-space-1);
+  }
+  a.kui-site-set-seg {
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    a.kui-site-set-seg:hover {
+      color: var(--foreground);
+    }
+  }
+  a.kui-site-set-seg:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-site-set-line {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-site-set-swatch {
+    flex: none;
+    box-sizing: border-box;
+    width: var(--kui-space-3);
+    height: var(--kui-space-3);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+  }
+  .kui-site-set-text {
+    min-width: 0;
+  }
+  .kui-site-set-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kui-space-2);
+  }
+  /* 드로어 안 — 메뉴 항목 아래 구분선 뒤 같은 본문 */
+  .kui-site-set-drawer {
+    display: grid;
+    gap: var(--kui-space-2);
+    padding: var(--kui-space-4) var(--kui-i-px) 0;
+    border-top: 1px solid var(--separator);
+  }
   /* 계정 버튼 — 이니셜 32(88 Avatar md · 사용자 메뉴 크기) + 이름. 긴 이름은 한 줄 말줄임(이름 전체는 접근 가능한 이름에) */
   .kui-site-account {
     display: inline-flex;

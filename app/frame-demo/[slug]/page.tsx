@@ -14,6 +14,7 @@ import {
   FRAME_SLUGS,
   type FrameQuery,
   type FrameSlug,
+  FRAME_SET,
 } from "./slugs"
 
 type Props = {
@@ -39,6 +40,12 @@ export default async function FrameDemoPage({ params, searchParams }: Props) {
     body: FRAME_BODIES.find((v) => v === one("body")),
     shell: FRAME_SHELLS.find((v) => v === one("shell")),
     current: FRAME_CURRENTS.find((v) => v === one("current")),
+    open: (["settings", "drawer"] as const).find((v) => v === one("open")),
+    set: {
+      theme: FRAME_SET.theme.find((v) => v === one("theme")),
+      density: FRAME_SET.density.find((v) => v === one("density")),
+      radius: FRAME_SET.radius.find((v) => v === one("radius")),
+    },
   }
   const rail =
     slug === "admin-frame" &&

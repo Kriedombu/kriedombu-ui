@@ -78,6 +78,13 @@
       },
       "description": "헤더 검색 데이터(action 결과 주소 — 질의 없이 · label · placeholder · name) — 영역 1024부터 넓은 필드, 아래는 돋보기 → 위 드로어"
     },
+    "settings": {
+      "required": false,
+      "tsType": {
+        "name": "SiteFrameSettings"
+      },
+      "description": "보기 설정 — 헤더 아이콘 버튼 → 팝오버(좁으면 드로어 안 같은 묶음). 선택지는 주소를 바꾸는 링크(기록을 더하지 않음 · 스크롤 그대로) — 데이터만 받는다"
+    },
     "action": {
       "required": false,
       "tsType": {
