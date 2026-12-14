@@ -2,7 +2,7 @@
 // 개발자가 읽는 글 조각만 뽑는다. 화면 문구(components/copy · lib/screens)와 데모 안에서 흉내 낸 앱 UI 문구 · 코드 예 · 코드 식별자 · 주석은 뺀다
 //   README.md — 코드 울타리(```) 밖 줄에서 인라인 코드(`…`) · 링크 주소를 뺀 글
 //   app/(kui)/guide/data.ts — 속성 title · note · text · label · when · what · part의 글과 글 목록(steps · PART_PICK 등) — code · id · token · word(근거 낱말 — 화면에 안 나옴) 등은 뺌
-//   app/(kui)/guide/*.tsx · app/(kui)/page.tsx · app/(kui)/layout.tsx · app/(kui)/parts/[slug]/*.tsx — JSX 글 · 글 값(className · data-* · id · href 등 코드 값과 형은 뺌)
+//   app/(kui)/guide/*.tsx · app/(kui)/review-index.tsx · app/(kui)/layout.tsx · app/(kui)/parts/[slug]/*.tsx — JSX 글 · 글 값(className · data-* · id · href 등 코드 값과 형은 뺌)
 //   app/(kui)/parts/layers.ts — 단계 뜻(meaning)
 //   app/(kui)/parts/_usage/*.ts — when · avoid · note · propsNote
 //   app/(kui)/parts/_registry/*.ts — title(컴포넌트 목록 제목)
@@ -48,7 +48,7 @@ export function devTextFiles() {
     ...DOC_FILES,
     `${KUI}/guide/data.ts`,
     ...ls(`${KUI}/guide`, /\.tsx$/),
-    `${KUI}/page.tsx`,
+    `${KUI}/review-index.tsx`,
     `${KUI}/layout.tsx`,
     ...ls(`${KUI}/parts/[slug]`, /\.tsx$/),
     `${KUI}/parts/layers.ts`,

@@ -58,7 +58,7 @@ const ROWS: Row[] = [
 ]
 const statusOf = (slug: string): Status => JUDGED[slug]?.status ?? "판정 안 됨"
 
-export default function Page() {
+export function ReviewIndex() {
   const open = ROWS.filter((r) => statusOf(r.slug) === "판정 안 됨").length
   return (
     <>

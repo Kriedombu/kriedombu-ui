@@ -1,0 +1,190 @@
+/* 문서 사이트(쇼케이스 재설계 — 설계 2판)의 화면 CSS — 쇼케이스 전용(패키지 아님 · 설계 10-2). 시안 research/쇼케이스-설계/시안/시안.css에서 옮김.
+   사이트 크롬 = 무채색 바탕(잉크 색 seed-15의 바탕 역할 값) + 청록(seed-8) 강조. 청록은 로고 · 본문 링크 · 주 버튼 · 포커스 고리 · 현재 위치 막대 다섯 자리뿐(설계 2-1).
+   미리보기 상자 안은 사이트 색이 아니라 미리보기 설정의 테마를 따른다(설계 2-3 — Scope가 다시 정함) */
+.sc-site[data-kui-theme="seed-8"],
+html[data-sc-site][data-kui-theme="seed-8"] {
+  --background: #fcfcfc;
+  --page: #fcfcfc;
+  --surface-secondary: #f0f0f0;
+  --surface-tertiary: #e8e8e8;
+  --border: #d9d9d9;
+  --separator: #e0e0e0;
+  --hover: #e8e8e8;
+  --sc-sel: #ececec;
+  --sc-mark: #e4e4e4;
+}
+.sc-site {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+}
+[data-theme="dark"] .sc-site[data-kui-theme="seed-8"],
+html[data-theme="dark"][data-sc-site][data-kui-theme="seed-8"] {
+  --background: #111111;
+  --page: #111111;
+  --surface-secondary: #1c1c1c;
+  --surface-tertiary: #262626;
+  --border: #3a3a3a;
+  --separator: #2c2c2c;
+  --hover: #262626;
+  --sc-sel: #262626;
+  --sc-mark: #3a3a3a;
+}
+
+/* ── 문서 레이아웃: 사이드바 256 · 본문 688 · 목차 200(설계 5-1) ── */
+.sc-docs {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 688px) 200px;
+  gap: 64px;
+  max-width: 1440px;
+  padding: 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.sc-docs[data-wide] {
+  grid-template-columns: 256px minmax(0, 1fr);
+}
+.sc-side {
+  position: sticky;
+  top: var(--kui-header-h);
+  align-self: start;
+  height: calc(100dvh - var(--kui-header-h));
+  overflow: auto;
+  padding: 24px 8px 48px 0;
+  border-right: 1px solid var(--separator);
+  font-size: 14px;
+  line-height: 20px;
+}
+.sc-side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-side details {
+  margin-top: 8px;
+}
+.sc-side summary {
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.sc-side summary::-webkit-details-marker {
+  display: none;
+}
+.sc-side summary::before {
+  content: "▸";
+  width: 14px;
+  color: var(--muted);
+}
+.sc-side details[open] > summary::before {
+  content: "▾";
+}
+.sc-side summary span {
+  flex: 1;
+}
+.sc-side summary small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.sc-side a {
+  display: block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.sc-side details a {
+  padding-left: 28px;
+}
+.sc-side > div a {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.sc-side a:hover {
+  background: var(--hover);
+  color: var(--foreground);
+}
+.sc-side a[aria-current] {
+  background: var(--sc-sel);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.sc-side a:focus-visible,
+.sc-side summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.sc-main {
+  min-width: 0;
+  padding: 32px 0 96px;
+}
+.sc-toc {
+  position: sticky;
+  top: var(--kui-header-h);
+  align-self: start;
+  padding: 32px 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+.sc-toc b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.sc-toc-m {
+  display: none;
+  margin: 0 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.sc-toc-m summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-toc-m summary span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.sc-toc-m nav {
+  padding: 0 14px 10px;
+}
+
+/* ── 글(문서 본문) — 제목은 패키지 PageHead · SectionHead(디스플레이 크기는 앱이 쓰지 않음 — kriedombu-ui check 「사」) ── */
+.sc-p {
+  max-width: var(--kui-prose-max);
+  margin: 0 0 16px;
+}
+
+/* ── 좁은 너비 ── */
+@media (max-width: 1279px) {
+  .sc-docs {
+    grid-template-columns: 256px minmax(0, 1fr);
+  }
+  .sc-toc {
+    display: none;
+  }
+  .sc-toc-m {
+    display: block;
+  }
+}
+@media (max-width: 1023px) {
+  .sc-docs,
+  .sc-docs[data-wide] {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 20px;
+  }
+  .sc-side {
+    display: none;
+  }
+}

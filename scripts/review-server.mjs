@@ -3,6 +3,7 @@
 //   pnpm review:start  — 검토 빌드(NEXT_PUBLIC_REVIEW=1)를 .next-review에 만들고 http://localhost:3210 에 띄운다(떠 있으면 끄고 새로)
 //   pnpm review:stop   — 끈다
 //   pnpm review:status — 떠 있는지 · 어느 커밋을 빌드했는지
+//   REVIEW_PUBLIC=1 pnpm review:start|stop — 공개 빌드(.next-public · 포트 3240)
 // 빌드 폴더를 .next와 나눈다(next.config.ts distDir ← KUI_DIST_DIR): 게이트 · 검사의 빌드가 .next를 덮어써도 이 서버는 제 번들만 내보낸다.
 //   예전 결함: review.command 서버와 검사 빌드가 .next 하나를 같이 써서, 사용자가 고친 뒤 화면을 옛 것으로 봄(2026-12-02 D9 판정).
 // 서버는 제 프로세스 그룹(detached)으로 떠서 이 명령이 끝나도 남는다 — 끄는 길은 review:stop 하나(pid 파일의 그룹만 끈다 · 남의 프로세스는 건드리지 않음).
@@ -15,8 +16,10 @@ import path from "node:path"
 import { cmdArgs, killTree } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
-const DIST = ".next-review"
-const PORT = Number(process.env.REVIEW_PORT ?? 3210)
+// REVIEW_PUBLIC=1 — 공개 빌드(문서 사이트 · 리다이렉트 켬)를 .next-public에 만들어 3240에 띄운다(공개 미리보기 터널 없이 화면만 볼 때 · 검토 서버와 나란히)
+const PUBLIC = process.env.REVIEW_PUBLIC === "1"
+const DIST = PUBLIC ? ".next-public" : ".next-review"
+const PORT = Number(process.env.REVIEW_PORT ?? (PUBLIC ? 3240 : 3210))
 const dir = path.join(root, DIST)
 const pidFile = path.join(dir, "server.pid")
 const logFile = path.join(dir, "server.log")
@@ -69,7 +72,11 @@ async function start() {
     )
     process.exit(2)
   }
-  const env = { ...process.env, KUI_DIST_DIR: DIST, NEXT_PUBLIC_REVIEW: "1" }
+  const env = {
+    ...process.env,
+    KUI_DIST_DIR: DIST,
+    NEXT_PUBLIC_REVIEW: PUBLIC ? "0" : "1",
+  }
   const head = execFileSync("git", ["rev-parse", "--short", "HEAD"], {
     cwd: root,
     encoding: "utf8",

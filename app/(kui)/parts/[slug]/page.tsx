@@ -2,21 +2,11 @@ import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { notFound } from "next/navigation"
 
-import {
-  Breadcrumb,
-  Scope,
-  type Density,
-  type Radius,
-  type ThemeMode,
-} from "kriedombu-ui"
-
-import { REVIEW_MODE } from "../../../_review/mode"
-import { partsHref } from "../../../(showcase)/parts/path"
+import { Scope, type Density, type Radius, type ThemeMode } from "kriedombu-ui"
 
 import { PARTS } from "../registry"
 import { USAGE } from "../usage"
 import { UsageBlock } from "./usage-block"
-import { PartViewBar } from "../../../_showcase/view-bar"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -38,27 +28,8 @@ export default async function PartPage({ params, searchParams }: Props) {
   // 캔버스 보기(canvas) — 컴포넌트 테스트가 요청 헤더 x-kui-view: canvas로 요청하면 사용법 블록 없이 데모만(Storybook이 테스트를 docs가 아닌
   // story canvas — iframe.html?viewMode=story — 에서 도는 것과 같은 나눔). 주소는 그대로. 블록은 tests/parts/usage.mjs가 docs 보기에서 검사한다
   const canvas = (await headers()).get("x-kui-view") === "canvas"
-  // 공개 빌드(공개 미리보기)에서만 위치(Breadcrumb)와 보기 막대 — 검토 빌드 · 개발 서버의 상세는 그대로(결정 207 · 테스트 · 그림 기준)
-  const query = Object.fromEntries(
-    Object.entries(sp).flatMap(([k, v]) => {
-      const x = one(v)
-      return x ? [[k, x]] : []
-    })
-  )
   return (
     <>
-      {!REVIEW_MODE && (
-        <div className="mb-3">
-          <Breadcrumb
-            items={[
-              { label: "홈", href: "/" },
-              { label: "컴포넌트", href: partsHref({}) },
-              { label: part.group, href: partsHref({ group: part.group }) },
-              { label: part.name },
-            ]}
-          />
-        </div>
-      )}
       <h1 className="text-xl font-bold">
         {`${part.no} ${part.name} — ${part.title}`}
       </h1>
@@ -67,11 +38,6 @@ export default async function PartPage({ params, searchParams }: Props) {
           앱 공용 — <code>{part.entry}</code>에서 import합니다(디자인 시스템
           진입점 kriedombu-ui에는 없음)
         </p>
-      )}
-      {!REVIEW_MODE && (
-        <div className="mt-3">
-          <PartViewBar path={`/parts/${part.slug}`} query={query} />
-        </div>
       )}
       {!canvas && USAGE[part.slug] && (
         <UsageBlock layer={part.layer} usage={USAGE[part.slug]} />

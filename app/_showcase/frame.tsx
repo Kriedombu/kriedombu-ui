@@ -1,42 +1,171 @@
-import type { ReactNode } from "react"
+"use client"
+
+import { Suspense, useEffect, useState, type ReactNode } from "react"
+import { usePathname, useSearchParams } from "next/navigation"
 import { GitBranch } from "lucide-react"
 
-import { SiteFrame } from "kriedombu-ui"
+import {
+  SiteFrame,
+  type SiteFrameSectionNav,
+  type SiteFrameSettings,
+} from "kriedombu-ui"
 import { NextNavLocation } from "kriedombu-ui/next"
 
-import pkg from "../../package.json"
-import { PARTS_PATH } from "../(showcase)/parts/path"
+import SEEDS from "../_themes/seeds.json"
+import type { AreaKey } from "./site"
 
-/** 공개 미리보기 쇼케이스의 셸(결정 202 · 203 · 207) — 헤더(로고 · 메뉴 · GitHub) · 푸터. 보기 설정(테마 · 모드 · 밀도 · radius)은 본문 보기 막대에만 둔다.
- * (showcase) 레이아웃과, 공개 빌드의 (kui) 레이아웃(컴포넌트 상세 /parts/<slug>)이 함께 쓴다 */
+/** 문서 사이트(쇼케이스 재설계 — 설계 2판 6절)의 셸 — 헤더(로고 → 주 메뉴 여섯 → 문서 검색 → 미리보기 설정 → 모드 → GitHub) · 푸터.
+ * 미리보기 설정(테마 · 밀도 · radius)은 주소(?theme · ?density · ?radius)를 바꾸는 링크 — 문서 안 미리보기 상자만 따른다(설계 6-2).
+ * 좁으면 영역 문서 목록이 드로어 안으로(sectionNav). 영역 · 사이트맵은 서버(./site.ts)가 만들어 넘긴다 */
 const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
-const NAV = [
-  { href: "/", label: "개요" },
-  { href: PARTS_PATH, label: "컴포넌트" },
-  { href: "/#examples", label: "템플릿 · 예제" },
-  { href: "/guide", label: "가이드" },
-]
 const TOOLS = [{ href: REPO, label: "GitHub", icon: <GitBranch /> }]
-const FOOTER = {
-  lines: [
-    `kriedombu-ui v${pkg.version} · 접근성 WCAG 2.2 AA 테스트 · chromium · firefox · webkit 테스트`,
-  ],
-  links: [
-    { href: REPO, label: "GitHub" },
-    { href: `${REPO}/blob/main/CHANGELOG.md`, label: "변경 기록" },
-  ],
+
+/** 미리보기 설정 값 — 기본값은 주소에서 뺀다 */
+const BASE = { theme: "default", density: "regular", radius: "base" } as const
+type Key = keyof typeof BASE
+/** 테마 색 점 — 기본 · 웹은 대런 웹 강조색, 어드민은 대런 어드민 강조색(components/themes), 시드는 app/_themes/seeds.json */
+const THEMES = [
+  { value: "default", label: "기본", swatch: "#5d811e" },
+  { value: "web", label: "웹", swatch: "#5d811e" },
+  { value: "admin", label: "어드민", swatch: "#56771c" },
+  ...SEEDS.map((s) => ({ value: s.id, label: s.name, swatch: s.seed })),
+]
+const DENSITIES = [
+  { value: "compact", label: "촘촘" },
+  { value: "regular", label: "보통" },
+  { value: "roomy", label: "넉넉" },
+]
+const RADII = [
+  { value: "base", label: "기본" },
+  { value: "up", label: "한 단계 둥글게" },
+]
+
+function settingsFor(pathname: string, search: string): SiteFrameSettings {
+  const now = new URLSearchParams(search)
+  const value = (k: Key) => now.get(k) ?? BASE[k]
+  const href = (k: Key, v: string) => {
+    const next = new URLSearchParams(search)
+    if (v === BASE[k]) next.delete(k)
+    else next.set(k, v)
+    const qs = next.toString()
+    return qs ? `${pathname}?${qs}` : pathname
+  }
+  const reset = new URLSearchParams(search)
+  for (const k of Object.keys(BASE)) reset.delete(k)
+  const option =
+    (k: Key) => (o: { value: string; label: string; swatch?: string }) => ({
+      label: o.label,
+      href: href(k, o.value),
+      isCurrent: value(k) === o.value,
+      ...(o.swatch && { swatch: o.swatch }),
+    })
+  return {
+    label: "미리보기 설정",
+    description:
+      "문서 안 미리보기 상자에만 닿습니다. 문서 글 · 사이드바 · 헤더는 그대로입니다.",
+    groups: [
+      {
+        label: "테마",
+        description: "컴포넌트의 색 묶음(강조 · 바탕 · 글 · 선)을 바꿉니다.",
+        options: THEMES.map(option("theme")),
+      },
+      {
+        label: "밀도",
+        description: "컨트롤 높이 · 글 크기 · 안쪽 여백을 함께 바꿉니다.",
+        options: DENSITIES.map(option("density")),
+        detail: "높이 32 · 40 · 48 · 글 14 · 16 · 18",
+      },
+      {
+        label: "Radius",
+        description: "버튼 · 입력 · 카드 · 다이얼로그의 radius를 바꿉니다.",
+        options: RADII.map(option("radius")),
+        detail: "기본 6 · 8 · 12 / 한 단계 둥글게 8 · 12 · 16",
+      },
+    ],
+    reset: {
+      label: "기본값으로",
+      href: reset.toString() ? `${pathname}?${reset}` : pathname,
+    },
+    note: "라이트 · 다크는 헤더의 모드 버튼입니다 — 문서 사이트 전체에 닿습니다.",
+  }
 }
 
-export function ShowcaseFrame({ children }: { children: ReactNode }) {
+/** 질의를 읽어 올려 보낸다 — 제 Suspense 경계 안에서만 읽어 정적 페이지도 셸 · 본문을 미리 그린다(kriedombu-ui/next NextNavLocation과 같은 나눔) */
+function SearchSync({ onSearch }: { onSearch: (search: string) => void }) {
+  const search = useSearchParams().toString()
+  useEffect(() => onSearch(search), [search, onSearch])
+  return null
+}
+
+const areaOf = (pathname: string): AreaKey | null => {
+  const head = pathname.split("/")[1]
+  return (
+    (
+      [
+        "get-started",
+        "foundations",
+        "components",
+        "patterns",
+        "templates",
+        "guidelines",
+      ] as const
+    ).find((a) => a === head) ?? null
+  )
+}
+
+export function ShowcaseFrame({
+  nav,
+  sections,
+  version,
+  children,
+}: {
+  nav: readonly { href: string; label: string }[]
+  sections: Record<AreaKey, SiteFrameSectionNav>
+  version: string
+  children: ReactNode
+}) {
+  const pathname = usePathname()
+  const [search, setSearch] = useState("")
+  const area = areaOf(pathname)
+  // 드로어 · 팝오버는 body 아래로 띄워져(portal) 사이트 색 래퍼(.sc-site) 밖이다 — 문서에 있는 동안 html에도 사이트 테마를 건다.
+  // 오버레이는 하이드레이션 뒤에만 열리므로 첫 렌더에는 닿지 않는다. 떠날 때(검토 캔버스로 옮겨 감) 되돌린다
+  useEffect(() => {
+    const html = document.documentElement
+    const before = html.getAttribute("data-kui-theme")
+    html.setAttribute("data-kui-theme", "seed-8")
+    html.setAttribute("data-sc-site", "")
+    return () => {
+      if (before === null) html.removeAttribute("data-kui-theme")
+      else html.setAttribute("data-kui-theme", before)
+      html.removeAttribute("data-sc-site")
+    }
+  }, [])
   return (
     <NextNavLocation>
+      <Suspense fallback={null}>
+        <SearchSync onSearch={setSearch} />
+      </Suspense>
       <SiteFrame
         brand={{ name: "kriedombu-ui", href: "/" }}
-        nav={NAV}
+        nav={nav}
         navTitle="kriedombu-ui"
+        search={{
+          action: "/search",
+          label: "문서 검색",
+          placeholder: "문서 검색",
+        }}
         tools={TOOLS}
-        themeToggle={false}
-        footer={FOOTER}
+        settings={settingsFor(pathname, search)}
+        {...(area && { sectionNav: sections[area] })}
+        footer={{
+          lines: [
+            `kriedombu-ui v${version} · 접근성 WCAG 2.2 AA 테스트 · chromium · firefox · webkit 테스트`,
+          ],
+          links: [
+            { href: REPO, label: "GitHub" },
+            { href: `${REPO}/blob/main/CHANGELOG.md`, label: "변경 기록" },
+          ],
+        }}
       >
         {children}
       </SiteFrame>
