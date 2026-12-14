@@ -41,6 +41,10 @@ import {
   SiteSettingsButton,
   type SiteFrameSettings,
 } from "./site-settings.tsx"
+import {
+  SiteSectionNav,
+  type SiteFrameSectionNav,
+} from "./site-section-nav.tsx"
 import type { UserMenuGroup } from "./types.ts"
 import { UserMenu } from "./user-menu.tsx"
 
@@ -88,6 +92,7 @@ export type SiteBarProps = {
   themeToggle: boolean
   search?: SiteFrameSearch
   settings?: SiteFrameSettings
+  sectionNav?: SiteFrameSectionNav
   action?: SiteFrameAction
   account?: SiteFrameAccount
 }
@@ -185,6 +190,7 @@ export function SiteBar({
   themeToggle,
   search,
   settings,
+  sectionNav,
   action,
   account,
 }: SiteBarProps) {
@@ -273,8 +279,13 @@ export function SiteBar({
         </span>
       )}
       <NavDrawer items={nav} title={navTitle} wideFrom={navWideFrom}>
-        {(narrow && action) || account || themeToggle || settings ? (
+        {(narrow && action) ||
+        account ||
+        themeToggle ||
+        settings ||
+        sectionNav ? (
           <>
+            {sectionNav && <SiteSectionNav nav={sectionNav} />}
             {narrow && action && (
               <NavDrawerRow href={action.href} data-slot="site-action-row">
                 {action.label}

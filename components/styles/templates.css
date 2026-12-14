@@ -537,6 +537,36 @@
     padding: var(--kui-space-4) var(--kui-i-px) 0;
     border-top: 1px solid var(--separator);
   }
+  /* 드로어 안 영역 문서 메뉴(sectionNav) — 주 메뉴 아래 구분선 뒤 머리 글 · 묶음(접힘 — 지금 위치를 품은 묶음만 펼침) · 줄은 주 메뉴 줄과 같은 형태 */
+  .kui-site-sec {
+    display: grid;
+    padding-top: var(--kui-space-4);
+    border-top: 1px solid var(--separator);
+  }
+  .kui-site-sec-label {
+    padding: 0 var(--kui-i-px) var(--kui-space-2);
+    color: var(--muted);
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+  }
+  .kui-site-sec-summary {
+    justify-content: space-between;
+    list-style: none;
+    cursor: pointer;
+  }
+  .kui-site-sec-summary::-webkit-details-marker {
+    display: none;
+  }
+  .kui-site-sec-summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-site-sec-group[open] > .kui-site-sec-summary .kui-fold-chevron {
+    transform: rotate(180deg);
+  }
+  .kui-site-sec-group .kui-site-sec-row {
+    padding-inline-start: calc(var(--kui-i-px) * 2);
+  }
   /* 계정 버튼 — 이니셜 32(88 Avatar md · 사용자 메뉴 크기) + 이름. 긴 이름은 한 줄 말줄임(이름 전체는 접근 가능한 이름에) */
   .kui-site-account {
     display: inline-flex;

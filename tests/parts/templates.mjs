@@ -562,8 +562,8 @@ const slotsAt = (t) =>
 /** 드로어(메뉴) 아래 그룹 — 행마다 [슬롯 이름, 글] */
 const drawerRows = (t) =>
   t.page
-    .locator('[data-slot="drawer"] .kui-nav-rows')
-    .last()
+    // 드로어 아래 묶음(div) — 주 메뉴 · 영역 문서 메뉴의 목록(ul)도 같은 클래스라 요소로 가린다
+    .locator('[data-slot="drawer"] div.kui-nav-rows')
     .evaluate((box) =>
       [...box.children].map((c) => [
         c.getAttribute("data-slot") ??
@@ -919,7 +919,7 @@ const siteSlots = {
         await gone(t, "site-settings")
         await focusIs(t, "site-settings-open", "Esc 뒤 포커스")
       },
-    "site-frame 보기 설정 좁은 너비(결정 214) — 1023 헤더 설정 버튼 숨음 · 360 드로어 아래 그룹 모드 → 보기 설정(묶음 셋) · 넘침 0":
+    "site-frame 보기 설정 좁은 너비(결정 214) — 1023 헤더 설정 버튼 숨음 · 360 드로어 아래 그룹 영역 문서 메뉴 → 모드 → 보기 설정(묶음 셋) · 넘침 0":
       async (t) => {
         await t.page.setViewportSize({ width: 1023, height: 800 })
         await t.open({ shell: "settings" })
@@ -936,7 +936,7 @@ const siteSlots = {
         await openNavDrawer(t)
         t.eq(
           (await drawerRows(t)).map((r) => r[0]),
-          ["theme-toggle", "site-settings-row"],
+          ["site-section-nav", "theme-toggle", "site-settings-row"],
           "드로어 아래 그룹"
         )
         t.eq(
@@ -946,6 +946,61 @@ const siteSlots = {
           ),
           3,
           "드로어 안 묶음 셋"
+        )
+      },
+    "site-frame 영역 문서 메뉴(sectionNav) — 360 드로어 안 주 메뉴 아래 · 이름 nav · 지금 위치를 품은 묶음만 펼침 · 지금 줄 aria-current · 묶음 머리 Enter로 펼침 · 넓으면 없음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open({ shell: "settings" })
+        t.eq(
+          await t.page.locator('[data-slot="site-section-nav"]').count(),
+          0,
+          "넓으면 그리지 않음(드로어 닫힘)"
+        )
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open({ shell: "settings" })
+        await openNavDrawer(t)
+        const nav = t.page.getByRole("navigation", { name: "도움말" })
+        t.eq(await nav.count(), 1, "nav 이름")
+        const groups = () =>
+          nav
+            .locator("details")
+            .evaluateAll((ds) =>
+              ds.map((d) => [d.querySelector("summary").textContent, d.open])
+            )
+        t.eq(
+          await groups(),
+          [
+            ["주문하기", true],
+            ["배송 · 반품", false],
+          ],
+          "지금 위치를 품은 묶음만 펼침"
+        )
+        t.eq(
+          await nav.locator('[aria-current="page"]').allTextContents(),
+          ["보기 설정 데모"],
+          "지금 줄"
+        )
+        const head = nav.locator("summary", { hasText: "배송 · 반품" })
+        await head.focus()
+        await t.page.keyboard.press("Enter")
+        await t.page.waitForFunction(
+          () =>
+            [...document.querySelectorAll('[data-slot="site-section-group"]')]
+              .map((d) => d.open)
+              .join() === "true,true"
+        )
+        t.eq((await groups())[1], ["배송 · 반품", true], "Enter로 펼침")
+        t.eq(
+          await nav
+            .locator("details")
+            .nth(1)
+            .locator("a")
+            .evaluateAll((as) =>
+              as.map((a) => a.getBoundingClientRect().height > 0)
+            ),
+          [true, true],
+          "펼친 묶음의 줄 보임"
         )
       },
   },

@@ -32,6 +32,8 @@ export {
   type SiteFrameFooterGroup,
   type SiteFrameProps,
   type SiteFrameSearch,
+  type SiteFrameSectionNav,
+  type SiteFrameSectionNavGroup,
   type SiteFrameSettingGroup,
   type SiteFrameSettingOption,
   type SiteFrameSettings,

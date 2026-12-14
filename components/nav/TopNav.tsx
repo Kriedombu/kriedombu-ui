@@ -105,7 +105,7 @@ type NavListProps = DomProps & {
 }
 
 /** 굵어져도 너비가 그대로 — 굵은 글을 같은 셀에 숨겨 너비를 잡는다(content: attr(data-t) — 두 번 읽히지 않음) */
-const Bold = ({ text }: { text: string }) => (
+export const NavLabel = ({ text }: { text: string }) => (
   <span className="kui-nav-label" data-t={text}>
     {text}
   </span>
@@ -146,7 +146,7 @@ export function NavLinks({
                   {it.icon}
                 </span>
               )}
-              <Bold text={it.label} />
+              <NavLabel text={it.label} />
             </AppLink>
           </li>
         ))}
@@ -221,7 +221,7 @@ function NavDrawerRoot({
                       {it.icon}
                     </span>
                   )}
-                  <Bold text={it.label} />
+                  <NavLabel text={it.label} />
                 </AppLink>
               </li>
             ))}
@@ -255,7 +255,7 @@ export function NavDrawerRow({
           {icon}
         </span>
       )}
-      <Bold text={children} />
+      <NavLabel text={children} />
     </AppLink>
   )
 }

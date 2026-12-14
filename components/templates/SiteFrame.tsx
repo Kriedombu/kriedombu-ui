@@ -23,8 +23,13 @@ import {
   type SiteFrameSearch,
   type SiteFrameTool,
 } from "./site-bar.tsx"
+import type { SiteFrameSectionNav } from "./site-section-nav.tsx"
 import type { SiteFrameSettings } from "./site-settings.tsx"
 
+export type {
+  SiteFrameSectionNav,
+  SiteFrameSectionNavGroup,
+} from "./site-section-nav.tsx"
 export type {
   SiteFrameSettingGroup,
   SiteFrameSettingOption,
@@ -83,6 +88,8 @@ export type SiteFrameProps = DomProps & {
   search?: SiteFrameSearch
   /** 보기 설정 — 헤더 아이콘 버튼 → 팝오버(좁으면 드로어 안 같은 묶음). 선택지는 주소를 바꾸는 링크(기록을 더하지 않음 · 스크롤 그대로) — 데이터만 받는다 */
   settings?: SiteFrameSettings
+  /** 영역 문서 메뉴 — 좁은 너비의 메뉴 드로어 안 주 메뉴 아래(지금 영역의 문서 목록 · 묶음은 접힘, 지금 위치를 품은 묶음만 펼침). 넓은 너비의 문서 사이드바는 화면이 그린다 — 데이터만 받는다 */
+  sectionNav?: SiteFrameSectionNav
   /** 주요 액션 — solid 버튼 하나(컨테이너 640부터 헤더, 아래는 드로어 항목) */
   action?: SiteFrameAction
   /** 계정 메뉴(로그인한 때) — 이니셜 + 이름 메뉴 버튼 */
@@ -105,6 +112,7 @@ export function SiteFrame({
   themeToggle = true,
   search,
   settings,
+  sectionNav,
   action,
   account,
   top,
@@ -136,6 +144,7 @@ export function SiteFrame({
           themeToggle={themeToggle}
           search={search}
           settings={settings}
+          sectionNav={sectionNav}
           action={action}
           account={account}
         />

@@ -220,6 +220,39 @@ function SiteBody({ q }: { q: FrameQuery }) {
 
 const SETTINGS_LABEL = "보기 설정"
 
+/** 영역 문서 메뉴(sectionNav) — 좁은 너비 드로어 안. 첫 줄이 지금 주소(?shell=settings)라 그 묶음만 펼친 채 시작한다 */
+const SECTION_NAV = {
+  label: "도움말",
+  groups: [
+    {
+      label: "주문하기",
+      items: [
+        {
+          href: HERE("site-frame", "?shell=settings"),
+          label: "보기 설정 데모",
+        },
+        {
+          href: HERE("site-frame", "?shell=settings&at=order"),
+          label: "주문 방법",
+        },
+      ],
+    },
+    {
+      label: "배송 · 반품",
+      items: [
+        {
+          href: HERE("site-frame", "?shell=settings&at=ship"),
+          label: "배송 기간",
+        },
+        {
+          href: HERE("site-frame", "?shell=settings&at=return"),
+          label: "반품 신청",
+        },
+      ],
+    },
+  ],
+}
+
 /** 웹 셸 슬롯(결정 161 G1) — 판정한 슬롯 모두. 로그아웃은 press(onPress — 데모는 주소만 바꿈) */
 /** 보기 설정 슬롯 데모(shell=settings · 결정 214) — 선택지 링크는 그 값만 바꾼 이 데모 주소 */
 // 색 점은 시드(app/_themes/seeds.json)의 값 — 데모라 여섯만
@@ -409,7 +442,10 @@ export function FrameDemo({
             },
           ]}
           {...(all && { ...SITE_ALL, account: siteAccount() })}
-          {...(q.shell === "settings" && { settings: siteSettings(q.set) })}
+          {...(q.shell === "settings" && {
+            settings: siteSettings(q.set),
+            sectionNav: SECTION_NAV,
+          })}
           footer={{
             lines: ["데모 상점", "사업자 정보 데모 줄"],
             links: [
