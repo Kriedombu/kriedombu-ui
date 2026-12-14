@@ -151,7 +151,8 @@ async function start() {
   if (!publicUrl) await fail("ngrok 공개 주소를 받지 못함 — ngrok.log")
 
   // 4. 공개 주소로 확인 — 쇼케이스(/) · 컴포넌트 페이지 · 가이드 · 예제 페이지가 200 · / 는 쇼케이스(예제 미리보기 iframe)이고 판정 표시가 없다 ·
-  //    예제 페이지는 같은 출처 iframe을 허용한다(frame-ancestors 'self' — 결정 203) · 미리보기 iframe은 링크 밖 · 가이드는 쇼케이스 셸(결정 204)
+  //    예제 페이지는 같은 출처 iframe을 허용한다(frame-ancestors 'self' — 결정 203) · 미리보기 iframe은 링크 밖 · 가이드는 쇼케이스 셸(결정 204) ·
+  //    미리보기 iframe은 서버 HTML에 없음(보일 때 만듦 — 결정 205)
   const bad = []
   for (const p of ["/", "/parts/button", "/guide", "/examples/list-page"]) {
     const res = await fetch(publicUrl + p, {
@@ -165,8 +166,17 @@ async function start() {
     if (res.status !== 200) bad.push(`${p} ${res.status}`)
     if (p === "/" && /판정 안 됨|data-judgement/.test(html))
       bad.push("/ 에 판정 표시가 보임 — 검토 모드로 빌드됨")
-    if (p === "/" && !html.includes('src="/examples/list-page"'))
-      bad.push("/ 가 쇼케이스가 아님(예제 미리보기 없음)")
+    if (
+      p === "/" &&
+      !(
+        html.includes('data-testid="example-thumb"') &&
+        html.includes('href="/examples/list-page"')
+      )
+    )
+      bad.push("/ 가 쇼케이스가 아님(예제 카드 · 미리보기 자리 없음)")
+    // 결정 205 — 미리보기 iframe은 화면에 보일 때 만든다(서버 HTML에는 없음)
+    if (p === "/" && /<iframe/.test(html))
+      bad.push("/ 서버 HTML에 iframe이 있음 — 보이기 전에 불러옴")
     // 결정 204 — 미리보기 iframe은 링크 밖(a 안에 대화형 콘텐츠 없음) · 가이드도 쇼케이스 셸(메뉴의 /#gallery)
     if (p === "/" && /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<iframe/.test(html))
       bad.push("/ 의 미리보기 iframe이 링크(a) 안에 있음")
