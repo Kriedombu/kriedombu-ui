@@ -8,7 +8,7 @@
   "description": "앱의 저장 열쇠 · 주소창 색을 안에 알린다 + 모드를 늘 맞춘다(다른 탭 · 기기 설정 · 개발 모드의 다시 붙기)",
   "jsDocTags": {
     "root": [
-      "앱 루트에 한 번 — docs/getting-started.md 5절(check:usage ⑪)"
+      "앱 루트에 한 번 — docs/getting-started.md 섹션 5(check:usage ⑪)"
     ]
   },
   "layer": "원자",

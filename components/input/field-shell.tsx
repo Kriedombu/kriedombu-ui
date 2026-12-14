@@ -1,6 +1,6 @@
 "use client"
 
-// 텍스트 필드의 템플릿 — 13 Field · 14 TextArea · 15 AmountInput · 24 PasswordField가 함께 쓴다(명세 20의 0절). 밖으로 내보내지 않는다
+// 텍스트 필드의 템플릿 — 13 Field · 14 TextArea · 15 AmountInput · 24 PasswordField가 함께 쓴다(명세 20의 섹션 0). 밖으로 내보내지 않는다
 import { TextField } from "@heroui/react"
 import {
   useEffect,

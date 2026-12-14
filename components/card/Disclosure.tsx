@@ -39,7 +39,7 @@ const GroupContext = createContext<GroupValue>({
 })
 
 export type DisclosureGroupProps = DomProps & {
-  /** line = 상세 아래 내용 · card = 질문마다 흰 패널 · divided = 줄만(그룹 사이 선 · 헤더 600). 펼침 모션은 모든 variant 같음(150ms) */
+  /** line = 상세 아래 내용 · card = 질문마다 흰 패널 · divided = 구분선만(그룹 사이 선 · 헤더 600). 펼침 모션은 모든 variant 같음(150ms) */
   variant?: "line" | "card" | "divided"
   /** 펼친 것 — 조절할 때(card · divided는 details의 open) */
   expandedKeys?: Keys

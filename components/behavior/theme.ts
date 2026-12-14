@@ -1,5 +1,5 @@
 // 화면 모드 — 시스템(기본) · 라이트 · 다크. 저장 · 첫 렌더 · 구독(명세 106 · 어드민 lib/theme.ts)
-// 값 import가 없다 — 머리 인라인 스크립트의 해시를 앱이 빌드 때 만들 수 있게 순수 함수로 둔다
+// 값 import가 없다 — head 인라인 스크립트의 해시를 앱이 빌드 때 만들 수 있게 순수 함수로 둔다
 export type ModeChoice = "system" | "light" | "dark"
 export type ResolvedMode = "light" | "dark"
 export type ThemeConfig = {
@@ -85,7 +85,7 @@ export function subscribeMode(config: ThemeConfig, onChange: () => void) {
   }
 }
 
-/** 머리 인라인 스크립트의 글 — 그리기 전에 홀로 돈다. CSP에는 이 글의 해시를 넣는다 */
+/** head 인라인 스크립트의 글 — 그리기 전에 홀로 돈다. CSP에는 이 글의 해시를 넣는다 */
 export function createThemeScript({ storageKey, colors }: ThemeConfig) {
   return `(function(){var m;try{m=localStorage.getItem(${JSON.stringify(storageKey)})}catch(e){}var p=m==="dark"||m==="light";var t=m==="dark"||(!p&&window.matchMedia&&window.matchMedia(${JSON.stringify(DARK)}).matches)?"dark":"light";var h=document.documentElement;h.setAttribute("data-theme",t);h.classList.remove(t==="dark"?"light":"dark");h.classList.add(t);h.style.colorScheme=t;h.setAttribute("data-theme-mode",p?m:"system");var c=${JSON.stringify(colors)};document.querySelectorAll('meta[name="theme-color"]').forEach(function(e){e.setAttribute("content",c[p?t:(e.getAttribute("media")||"").indexOf("dark")>=0?"dark":"light"])})})()`
 }

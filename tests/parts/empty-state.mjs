@@ -190,7 +190,7 @@ export default [
           const ys = await t.page
             .locator('[data-testid="long"] .kui-empty-actions > *')
             .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().y))
-          t.ok(ys[1] > ys[0], `${w} 긴 버튼 그룹바꿈`)
+          t.ok(ys[1] > ys[0], `${w} 긴 버튼 줄바꿈`)
         }
       },
       "강제 색상 — 점선이 보임": Object.assign(

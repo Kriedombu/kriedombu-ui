@@ -81,24 +81,48 @@ const PAIRS = {
   와: ["과", "와"],
 }
 /** 새 말 뒤 조사 맞추기 — { at(새 말 끝에서 떨어진 자리), len(옛 조사 길이), to(새 조사) } 또는 null */
-function particle(newWord, rest) {
+function particle(newWord, rest, oldWord = "") {
   const b = batchim(newWord)
   // 「말(설명)을」처럼 괄호 하나를 건너 조사를 봄 — 괄호 안 글은 그대로 두고 계속 훑음
   const at = rest.match(/^\([^()\n]{0,60}\)/u)?.[0].length ?? 0
   const r = rest.slice(at)
-  let m = r.match(/^(으로|로)(?=[^가-힣]|$|는|도|만|서|써|부터|의|까지)/u)
+  // 서술격 조사 「이」 — 받침 없는 옛 말 뒤에서 빠졌던 것(단추면 · 단추다 · 단추라는)은 새 말에 받침이 있으면 되살린다(버튼이면)
+  let m =
+    batchim(oldWord) === 0 && b !== 0
+      ? r.match(
+          /^(?:면|라는|라고|라서|라면|라도|라|나|며|다|지만|므로|든지|든|야)(?=[^가-힣]|$)/u
+        )
+      : null
+  if (m) return { at, len: 0, to: "이" }
+  m = r.match(/^(으로|로)(?=[^가-힣]|$|는|도|만|서|써|부터|의|까지)/u)
   if (m) return { at, len: m[1].length, to: b === 1 ? "으로" : "로" }
   m = r.match(/^(을|를|이|가|은|는|과|와)(?=[^가-힣]|$)/u)
   if (m) return { at, len: 1, to: PAIRS[m[1]][b ? 0 : 1] }
   return null
 }
 
+const DEFAULT_BOUND = "word"
+
+/** 낱말 뒤에 붙어도 같은 낱말로 보는 것 — 조사 · 어미 · 흔한 파생 접미사(테스트용 · 컴포넌트별 · 구성하다) */
+const WORD_TAIL = new Set([
+  ...PARTICLE_START,
+  ..."면다므든지대끼뿐용별형들성적화상식간측색안짝하해한할했합되된될됨음돼",
+])
+
+/**
+ * 낱말 경계 — 기본은 "word"(앞이 한글이 아니고, 뒤는 한글이 아니거나 조사 · 어미 · 접미사).
+ * 경계를 보지 않던 옛 기본은 합성어 안까지 바꿨다(머리글자 → 헤더자 · 글쇠판 → 키버전).
+ * 경로 · 식별자(pathMode)는 앞만 본다 — 뒤에 붙은 합성어는 이름이라 바꾸고(W2-컴포넌트판정.json) 앞이 한글이면 둔다(파이어폭스). 규칙이 bound: false로 끄거나 "start"(앞만) · true(= "word")로 정할 수 있다
+ */
 function boundOk(text, i, len, bound) {
-  if (!bound) return true
+  if (bound === false) return true
   if (HANGUL.test(text[i - 1] ?? "")) return false
   if (bound === "start") return true
   const next = text[i + len] ?? ""
-  return !HANGUL.test(next) || PARTICLE_START.has(next)
+  return (
+    !HANGUL.test(next) ||
+    (bound === true ? PARTICLE_START : WORD_TAIL).has(next)
+  )
 }
 
 /** 글 조각 하나에 FIXED를 적용 — 보호 구간(KEEP · 주소 · 인용)은 그대로 */
@@ -117,13 +141,18 @@ function mapText(text, { dev, speech, pathMode, hits }) {
         continue
       }
       if (
-        !boundOk(s, i, len, r.opt.bound) ||
+        !boundOk(
+          s,
+          i,
+          len,
+          r.opt.bound ?? (pathMode ? "start" : DEFAULT_BOUND)
+        ) ||
         p.some(([a, b]) => i < b && i + len > a)
       )
         continue
       const rep = r.n.replace(/\$(\d)/g, (_, d) => m[+d] ?? "")
       const rest = s.slice(i + len)
-      const pt = pathMode ? null : particle(rep, rest)
+      const pt = pathMode ? null : particle(rep, rest, m[0])
       // 그 자리에서 바꿈 — 새 말, 그리고 (괄호 뒤일 수 있는) 조사
       let tail = rest
       if (pt && rest.slice(pt.at, pt.at + pt.len) !== pt.to)

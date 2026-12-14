@@ -5,7 +5,7 @@
 //  - 메뉴 · 모드 · 계정은 navWideFrom(768 · 1024) 아래 드로어로(모드는 드로어 항목 · 계정은 드로어 안 같은 메뉴 버튼 — 어드민 사이드바 드로어의 사용자 메뉴와 같은 패턴)
 //  - 검색은 컨테이너 1024 아래 돋보기 버튼 → 위 드로어(사용하는 앱 기본 프리셋 · Primer SubdomainNavBar.Search · Atlassian Search 아이콘)
 //  - 주요 액션은 컨테이너 640부터 헤더에, 그 아래는 드로어 항목 — 드로어 항목은 헤더에서 숨긴 것만(같은 액션이 두 번 보이지 않게)
-// 계정은 헤더자 + 이름 메뉴 버튼(Polaris TopBar.UserMenu · APG Menu Button — 링크 항목 + 동작 항목)
+// 계정은 이니셜 + 이름 메뉴 버튼(Polaris TopBar.UserMenu · APG Menu Button — 링크 항목 + 동작 항목)
 import { Search as SearchIcon } from "lucide-react"
 import {
   useEffect,
@@ -62,13 +62,13 @@ export type SiteFrameSearch = {
 /** 주요 액션 — 다른 화면으로 가는 solid 버튼 하나(「견적 요청」). 컨테이너 640부터 헤더, 그 아래는 드로어 항목 */
 export type SiteFrameAction = { label: string; href: string }
 
-/** 계정 슬롯(로그인한 때) — 헤더자(그림이 있으면 얼굴) + 이름 메뉴 버튼. 항목은 그룹 배열(그룹 사이 구분선).
+/** 계정 슬롯(로그인한 때) — 이니셜(그림이 있으면 얼굴) + 이름 메뉴 버튼. 항목은 그룹 배열(그룹 사이 구분선).
  *  로그인 전에는 전달하지 않는다(로그인은 메뉴 nav 항목이나 action으로) */
 export type SiteFrameAccount = {
   name: string
   /** 이름 아래 보조 글(드로어 항목 · 접근 가능한 이름) — 역할 · 회사 */
   description?: string
-  /** 얼굴 그림 주소 — 없으면 헤더자 */
+  /** 얼굴 그림 주소 — 없으면 이니셜 */
   avatar?: string
   /** 메뉴 항목 그룹 — 링크(href)와 press(onPress — 로그아웃)을 섞을 수 있다 */
   items: readonly UserMenuGroup[]

@@ -357,9 +357,9 @@ export const ko = {
   activity: { title: "활동", empty: "아직 기록이 없습니다." },
   splitPane: {
     label: "패널 너비 조절",
-    /** 끌기를 대신하는 버튼 그룹 — 막대와 다른 이름 */
+    /** 끌기를 대신하는 버튼 그룹 — 스플리터와 다른 이름 */
     tools: (name: string) => `${name} 버튼`,
-    /** 막대 값 텍스트(aria-valuetext) — 앞 칸 이름 + 몫 */
+    /** 스플리터 값 텍스트(aria-valuetext) — 앞 패널 이름 + 비율 */
     value: (pane: string, v: number) => `${pane} ${v}%`,
     startPane: "왼쪽 패널",
     start: "왼쪽 넓게",
@@ -387,7 +387,7 @@ export const ko = {
   },
   rail: {
     fallback: "슬라이드",
-    /** 포커스 받는 가로 스크롤 줄의 이름 */
+    /** 포커스 받는 가로 스크롤 목록의 이름 */
     list: (name: string) => `${name} 목록`,
     prev: (name: string) => `${name} 이전`,
     next: (name: string) => `${name} 다음`,

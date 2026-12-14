@@ -81,7 +81,7 @@ export function Truncate({
   )
 }
 
-/** 넘치는 낱말을 칸 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
+/** 넘치는 낱말을 영역 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
 export function Wrap({
   children,
   ...rest

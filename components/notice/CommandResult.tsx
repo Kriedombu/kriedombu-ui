@@ -32,7 +32,7 @@ export type CommandResult = {
   action?: ReactNode
 } & (
   | {
-      /** 있으면 다시 시도 — 같은 시도 열쇠(104)는 쓰는 쪽 */
+      /** 있으면 다시 시도 — 같은 멱등성 키(104)는 쓰는 쪽 */
       retry?: () => void | Promise<unknown>
       reload?: never
     }

@@ -180,7 +180,7 @@ export function DateField({
   ...rest
 }: DateFieldProps) {
   const copy = useCopy().date
-  // 읽기 전용은 이름에 — NVDA는 날짜 조각(값조절기)의 읽기 전용을 말하지 않는다
+  // 읽기 전용은 이름에 — NVDA는 날짜 세그먼트(값조절기)의 읽기 전용을 말하지 않는다
   const readOnly = useCopy().select.readOnly
   const said = isReadOnly && readOnly
   const scope = useScopeAttrs()

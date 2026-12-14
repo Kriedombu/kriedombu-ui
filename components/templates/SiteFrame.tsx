@@ -1,4 +1,4 @@
-// 템플릿 · 웹 셸(위 내비게이션 진행 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 모드 → 주요 액션 → 계정 → 드로어) → main → footer
+// 템플릿 · 웹 셸(상단 내비게이션 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 모드 → 주요 액션 → 계정 → 드로어) → main → footer
 // 80 StickyHeader · NavLinks · NavDrawer · HeaderIconLink · 82 Footer를 한 페이지 레이아웃으로. 셸만 컨테이너 너비(640 · 768 · 1024)로 바뀐다(Shell 컨테이너로 잼 — 00-공통 8)
 // 랜드마크 순서 = DOM 순서 = Tab 순서: [위 밴드 note] → banner(header) → navigation → main(id="main" · tabIndex -1) → contentinfo(footer)
 // 로고 글은 14/20 · 600 · 고리↔글 12(어드민 사이드바 로고와 같은 값). 앱은 지금 위치 공급자(kriedombu-ui/next NextNavLocation)로 감싼다
@@ -77,7 +77,7 @@ export type SiteFrameProps = DomProps & {
   search?: SiteFrameSearch
   /** 주요 액션 — solid 버튼 하나(컨테이너 640부터 헤더, 아래는 드로어 항목) */
   action?: SiteFrameAction
-  /** 계정 메뉴(로그인한 때) — 헤더자 + 이름 메뉴 버튼 */
+  /** 계정 메뉴(로그인한 때) — 이니셜 + 이름 메뉴 버튼 */
   account?: SiteFrameAccount
   /** 헤더 위 밴드 — 붙은 헤더 밖, 내리면 사라짐 */
   top?: SiteFrameTop

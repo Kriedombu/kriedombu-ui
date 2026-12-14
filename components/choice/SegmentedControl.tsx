@@ -1,6 +1,6 @@
 "use client"
 
-// segmented control · 점수 줄(명세 35) — 옮기면 바로 선택되는 라디오 그룹. HeroUI ToggleButtonGroup은 화살표가 포커스만 옮겨 쓰지 않는다
+// segmented control · 점수 스케일(명세 35) — 옮기면 바로 선택되는 라디오 그룹. HeroUI ToggleButtonGroup은 화살표가 포커스만 옮겨 쓰지 않는다
 import { useRef, type ReactNode } from "react"
 import { Radio, RadioGroup } from "react-aria-components"
 
@@ -21,7 +21,7 @@ export type SegmentOption = {
   value: string
   label: ReactNode
   isDisabled?: boolean
-  /** 읽는 이름 — 점수 칸은 「내 점수 8」처럼 */
+  /** 읽는 이름 — 점수 세그먼트는 「내 점수 8」처럼 */
   "aria-label"?: string
 }
 
@@ -33,7 +33,7 @@ export type SegmentedControlProps = ChoiceFieldProps & {
   onChange?: (value: string | null) => void
   /** 같은 너비로 채움 */
   fullWidth?: boolean
-  /** score는 10칸 — 부모 400 이하에서 다섯씩 두 줄 */
+  /** score는 세그먼트 10개 — 부모 400 이하에서 다섯씩 두 줄 */
   scale?: "auto" | "score"
 }
 
@@ -53,7 +53,7 @@ export function SegmentedControl({
   const said = f.isReadOnly && copy.select.readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
-  // 하이드레이션 전에 누른 칸 — 하이드레이션 직후 받는다(05 20-5). 막힌 칸 · 마감 · 비활성 그룹은 받지 않는다
+  // 하이드레이션 전에 누른 세그먼트 — 하이드레이션 직후 받는다(05 20-5). 막힌 세그먼트 · 마감 · 비활성 그룹은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
   useEarlyOne(
     box,

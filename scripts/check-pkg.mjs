@@ -7,7 +7,7 @@
 //  ⑥ kriedombu-ui · /app · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 import하는 곳은 dist/next/만(/app/next는 그 파일을 다시 내보냄 — 결정 104 ②)
 //  ⑦ CLI(패키지의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 데모 테마 15종(app/_themes/seeds.css)과 같은 글자
 //  ⑧ 사본 판정(import.meta.url)이 패키지에서도 — 중복 설치하면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 패키지의 bin `copies`(앱이 돌리는 중복 설치 검사 · D6)가 ×2로 실패
-//  ⑨ 컴포지션 검사(D10 ②)가 패키지에서도 — bin `check`가 dist의 판정 데이터로 돌고(오버라이드 하나를 심으면 1 · 억제 주석면 0 · Pretendard 버전이 다르면 1),
+//  ⑨ 컴포지션 검사(D10 ②)가 패키지에서도 — bin `check`가 dist의 판정 데이터로 돌고(오버라이드 하나를 심으면 1 · 억제 주석이면 0 · Pretendard 버전이 다르면 1),
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
 //  ⑩ 에이전트 지식(D10 ⑤)이 패키지에 — 컴포넌트 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 컴포넌트마다 · 원본과 같은 글자) ·
 //     예제 페이지 dist/examples/<slug>.tsx(examples/examples.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 위치에 있음

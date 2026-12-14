@@ -1,7 +1,7 @@
 "use client"
 
 // 41 Pagination — 페이지 번호를 링크로(명세 30의 41 · 05 30-4 · 30-9 · 30-10 · 30-11 · 30-12 · 70-7)
-// HeroUI Pagination의 뼈대(nav · ul · li · 요약)만 쓰고 항목은 앱 링크 — Pagination.Link는 버튼이라 주소가 없다(대런 웹 kit/page-links.tsx:2-3)
+// HeroUI Pagination의 마크업 구조(nav · ul · li · 요약)만 쓰고 항목은 앱 링크 — Pagination.Link는 버튼이라 주소가 없다(대런 웹 kit/page-links.tsx:2-3)
 // 원본: 대런 웹 kit/page-links.tsx:17-143 · 어드민 kit/pagination.tsx:20-181 · 데모 복원-B.jsx:170-199 · 컴포넌트.css:323-325
 import { Pagination as HeroPagination } from "@heroui/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -47,7 +47,7 @@ export type PaginationProps = DomProps & {
   onSizeChange?: (size: number) => void
 }
 
-/** 보일 번호 — 처음 · 끝 · 지금 앞뒤 siblings. 한 칸만 비면 그 번호, 더 비면 줄임 */
+/** 보일 번호 — 처음 · 끝 · 지금 앞뒤 siblings. 한 칸만 비면 그 번호, 더 비면 줄임표(ellipsis) */
 export function pageWindow(page: number, count: number, siblings = 1) {
   const keep = new Set([1, count])
   for (let p = page - siblings; p <= page + siblings; p++)
@@ -119,7 +119,7 @@ export function Pagination({
   const at = Math.min(page, count)
   const u = unit ?? copy.unit
 
-  // 새 페이지가 그려진 그 자리(칠하기 전)에서 누른 때 정한 위치로 — 목록 맨 위 또는 그대로(명세 41 동작)
+  // 새 페이지가 그려진 직후(페인트 전)에 누른 때 정한 위치로 — 목록 맨 위 또는 그대로(명세 41 동작)
   useLayoutEffect(() => {
     const y = keep.current
     keep.current = null

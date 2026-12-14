@@ -195,7 +195,7 @@ function Save({ position }: { position: "fixed" | "sticky" }) {
   )
 }
 
-/** 키판 · 안전 영역 없이도 접힌 채 시작하는 형태(제어됨) */
+/** 가상 키보드 · 안전 영역 없이도 접힌 채 시작하는 형태(제어됨) */
 function Folded() {
   const [isOpen, setOpen] = useState(false)
   return (

@@ -168,7 +168,7 @@ Primer는 UI 패턴 층이 가장 뚜렷하다(데이터 시각화 · 저하된 
 - Shopify: 기호 · 약어 대신 낱말로 — [shopify.dev content](https://shopify.dev/docs/apps/design/content)
 
 **데이터 시각화**
-- Primer: "For many chart types, users should be able to preview the data in a table and download the data in a CSV format." · 축 라벨은 기본으로 붙이고 제목 없이도 이해되게 · 색만으로 구분하지 않음("any chart needs to use more than only color to differentiate items") · 표시는 배경 대비 3:1, 축 글 4.5:1 · 둘째 선부터 다른 선 형태 · 다른 마커(원부터) · 데이터 둘 이상이면 범례(직접 라벨면 생략) · 단위 표시 · 선 다섯 · 누적 영역 다섯 · 막대 열 · 그룹 막대 네 범주 × 여섯 그룹 · 파이 · 도넛 다섯 조각(나머지는 「기타」) · 도넛 · 스파크라인은 새로 만들 수 없음 — [primer.style data visualization](https://primer.style/product/ui-patterns/data-visualization/)
+- Primer: "For many chart types, users should be able to preview the data in a table and download the data in a CSV format." · 축 라벨은 기본으로 붙이고 제목 없이도 이해되게 · 색만으로 구분하지 않음("any chart needs to use more than only color to differentiate items") · 표시는 배경 대비 3:1, 축 글 4.5:1 · 둘째 선부터 다른 선 형태 · 다른 마커(원부터) · 데이터 둘 이상이면 범례(직접 라벨이면 생략) · 단위 표시 · 선 다섯 · 누적 영역 다섯 · 막대 열 · 그룹 막대 네 범주 × 여섯 그룹 · 파이 · 도넛 다섯 조각(나머지는 「기타」) · 도넛 · 스파크라인은 새로 만들 수 없음 — [primer.style data visualization](https://primer.style/product/ui-patterns/data-visualization/)
 
 **폼**
 - Shopify: 필드 오류는 필드 바로 아래, 포커스가 필드를 떠난 뒤 — [shopify.dev alerts](https://shopify.dev/docs/apps/design/user-experience/alerts)

@@ -1,4 +1,4 @@
-// 템플릿 · 가운데 한 장(로그인 · 가입처럼 셸 밖에서 한 가지 일만) — 영역 aside → main
+// 템플릿 · 가운데 패널(로그인 · 가입처럼 셸 밖에서 한 가지 일만) — 영역 aside → main
 // center: 화면 높이 템플릿 가운데에 한 열(최대 400 --kui-focus-max · 위아래 --sec · 좌우 --gut) — 70 화면6
 // split: 부모 760부터 반반 — 한쪽은 소개(aside), 다른 쪽 가운데에 한 열. 아래는 위아래(05 여쭘-1)
 // 한 열: 템플릿이 패널까지 그린다 — [top(로고 행 — 앱 노드)] → [얼럿 — 패널 밖 위] → 패널[제목 h1 · 설명 → children(폼)].
@@ -11,7 +11,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { NoticeSlot } from "./page-head.tsx"
 import type { PageHeader } from "./types.ts"
 
-/** 가운데 한 장 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다 */
+/** 가운데 패널 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다 */
 export type FocusPageHeader = Pick<
   PageHeader,
   "title" | "description" | "isHidden"
@@ -60,7 +60,7 @@ function FocusHead({ header }: { header: FocusPageHeader }) {
   )
 }
 
-/** 가운데 한 장 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다 */
+/** 가운데 패널 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다 */
 export function FocusPage({
   layout = "center",
   aside,

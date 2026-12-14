@@ -25,7 +25,7 @@ export type LeaveGuardProps = DomProps & {
 
 const never = () => false
 
-/** @root 앱 루트에 하나 — 없으면 useLeaveGuard의 떠날 때 다이얼로그가 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
+/** @root 앱 루트에 하나 — 없으면 useLeaveGuard의 떠날 때 다이얼로그가 뜨지 않는다(docs/getting-started.md 섹션 5 · check:usage ⑪) */
 export function LeaveGuard({ navigate, ...rest }: LeaveGuardProps) {
   const copy = useCopy()
   const isOpen = useSyncExternalStore(subscribeLeave, isAsking, never)

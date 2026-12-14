@@ -254,7 +254,7 @@ export default [
           const b = t.$(`[data-testid="${id}"] [data-slot="alert-remove-all"]`)
           t.eq(await b.innerText(), `담지 못한 품목 ${n}개 제거`, `${n}`)
           // 마우스 두 번 — 두 번째 클릭은 사라진 위치의 아래 것을 누른다. 포커스는 키로 본다
-          // 시계무관: 첫 클릭에 얼럿째 곧바로 사라져(타이머 없음) 두 번째 클릭은 그 아래에 닿거나 같은 버튼면 0.5초 막음 — 수는 사이와 무관
+          // 시계무관: 첫 클릭에 얼럿째 곧바로 사라져(타이머 없음) 두 번째 클릭은 그 아래에 닿거나 같은 버튼이면 0.5초 막음 — 수는 사이와 무관
           if (n === 100) {
             await b.focus()
             await t.page.keyboard.press("Enter")

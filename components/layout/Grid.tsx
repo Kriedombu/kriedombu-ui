@@ -19,7 +19,7 @@ export type CardGridProps = DomProps & {
   children: ReactNode
 } & (
     | {
-        /** vertical 그림 위 · 글 아래 카드(기본) · horizontal 줄 카드(그림 96 왼쪽 · 글 오른쪽 — 50 ProductCard · 49 LinkCard). 그리드 하나에 방향 하나 — 카드에는 적지 않는다 */
+        /** vertical 그림 위 · 글 아래 카드(기본) · horizontal 가로 카드(그림 96 왼쪽 · 글 오른쪽 — 50 ProductCard · 49 LinkCard). 그리드 하나에 방향 하나 — 카드에는 적지 않는다 */
         orientation?: "vertical"
         /** sm 작게 · md 보통 · lg 크게 */
         size?: "sm" | "md" | "lg"
@@ -27,9 +27,9 @@ export type CardGridProps = DomProps & {
         photoRatio?: PhotoRatio
       }
     | {
-        /** 줄 카드 그리드 — 최소 칸 256으로 끝까지 채운다(1280 페이지 열에서 네 열 · 좁으면 한 열). 틈은 세로 카드와 같은 그리드 값 */
+        /** 가로 카드 그리드 — 최소 열 너비 256으로 끝까지 채운다(1280 페이지 열에서 네 열 · 좁으면 한 열). 틈은 세로 카드와 같은 그리드 값 */
         orientation: "horizontal"
-        /** 줄 카드 최소 칸은 하나(256) — 크기를 고르지 않는다 */
+        /** 가로 카드 최소 열 너비는 하나(256) — 크기를 고르지 않는다 */
         size?: never
         /** 가로 형태는 그리드 비율을 따르지 않는다(안 그림 비율 그대로) */
         photoRatio?: never

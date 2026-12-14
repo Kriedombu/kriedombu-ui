@@ -1,13 +1,13 @@
 "use client"
 
-// 91 슬라이드(가로 스크롤 줄) — 가로 스크롤 스냅 + 이전 · 다음 버튼 + 점. 대런 웹 components/kit/rail.tsx:35-270
+// 91 슬라이드(가로 스크롤 목록) — 가로 스크롤 스냅 + 이전 · 다음 버튼 + 점. 대런 웹 components/kit/rail.tsx:35-270
 // 자동으로 슬라이드하지 않는다(WCAG 2.2.2) · 버튼은 한 화면씩 · 끝에 닿은 버튼은 aria-disabled(포커스가 남는다) · 다 들어가면 버튼 · 점을 그리지 않는다
 // 터치 = (hover: none)에서는 점만(점이 없으면 버튼) · 점은 20까지, 넘으면 「n / m」(05 40-21)
 // 항목 너비(itemSize): sm 160(데모 91) · md 200 · lg 240(94 CardGrid md · lg의 640 이상 최소 너비) — 고정 너비이라 끝 항목이 잘려 보여 넘길 것이 있음을 알림
-//   (Material 3 Carousel 「uncontained」) · full = 한 항목이 줄 너비 전체(배너 — 사이 0 · 한 번에 한 항목씩 멈춤 scroll-snap-stop)
-// 앞뒤 화살표(controls="sides"): 줄 양 끝 위에 겹친 이전 · 다음(90 Gallery의 화살표 형태 그대로). 차례는 이전 → 다음 → 줄(헤더 버튼과 같음).
+//   (Material 3 Carousel 「uncontained」) · full = 한 항목이 목록 너비 전체(배너 — 사이 0 · 한 번에 한 항목씩 멈춤 scroll-snap-stop)
+// 앞뒤 화살표(controls="sides"): 목록 양 끝 위에 겹친 이전 · 다음(90 Gallery의 화살표 형태 그대로). 차례는 이전 → 다음 → 목록(헤더 버튼과 같음).
 //   끝에 닿은 쪽은 aria-disabled로 포커스는 남기고, 포커스가 없으면 숨긴다(항목을 가리지 않게)
-// 역할: 제목으로 이름 붙은 region(section) + 포커스 받는 목록(이름 rail.list). 항목이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 줄이라
+// 역할: 제목으로 이름 붙은 region(section) + 포커스 받는 목록(이름 rail.list). 항목이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 행이라
 //   APG Carousel(슬라이드 group · roledescription)을 쓰지 않는다 — 캐러셀이라 밝히고 슬라이드 역할을 빠뜨리던 패턴을 제거
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import {
@@ -32,13 +32,13 @@ export type RailProps = DomProps & {
   /** 기본 2 */
   headingLevel?: 2 | 3 | 4
   description?: ReactNode
-  /** 제목 줄 오른쪽(「모두 보기」 링크) */
+  /** 제목 행 오른쪽(「모두 보기」 링크) */
   action?: ReactNode
   /** 버튼 이름 앞말 — 없으면 글 제목, 그것도 없으면 「슬라이드」 */
   label?: string
-  /** 이전 · 다음 위치 — header 제목 줄 오른쪽 · footer 줄 아래(이전 · 점 · 다음) · sides 줄 양 끝 위에 겹침 */
+  /** 이전 · 다음 위치 — header 제목 행 오른쪽 · footer 목록 아래(이전 · 점 · 다음) · sides 목록 양 끝 위에 겹침 */
   controls?: "header" | "footer" | "sides"
-  /** 항목 너비 — sm 160 · md 200 · lg 240 · full 줄 너비 전체(한 항목씩 — 배너) */
+  /** 항목 너비 — sm 160 · md 200 · lg 240 · full 목록 너비 전체(한 항목씩 — 배너) */
   itemSize?: "sm" | "md" | "lg" | "full"
   /** 이전 · 다음 버튼(기본 켬 — 터치에서는 점만) */
   hasControls?: boolean
@@ -98,7 +98,7 @@ export function Rail({
     if (!el) return
     return observeSize(el, measure)
   }, [measure])
-  // 항목 수가 바뀌면 다시 측정한다(줄 너비는 그대로라 관찰이 호출하지 않는다)
+  // 항목 수가 바뀌면 다시 측정한다(목록 너비는 그대로라 관찰이 호출하지 않는다)
   useEffect(measure, [measure, items.length])
 
   if (!items.length) return null
@@ -229,7 +229,7 @@ export function Rail({
         )}
       </div>
       {controls === "sides" ? (
-        // 화살표가 줄 앞 — Tab이 이전 → 다음 → 줄(카드를 다 지나야 다음에 닿지 않게)
+        // 화살표가 목록 앞 — Tab이 이전 → 다음 → 목록(카드를 다 지나야 다음에 닿지 않게)
         <div className="kui-rail-track" data-slot="rail-track">
           {showButtons && (
             <span className="kui-rail-buttons">

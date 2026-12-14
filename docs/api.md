@@ -90,7 +90,7 @@
 | 이름 | 무엇 |
 | --- | --- |
 | `anyDirty`, `requestLeave`, `leaveTo` | 바뀐 폼이 있나, 떠나기 전에 묻기, 앱 안 이동(`LeaveGuard`와 같은 저장소) |
-| `createThemeScript` | `ThemeScript`가 머리에 넣는 글. CSP에 이 글의 해시를 넣을 때 |
+| `createThemeScript` | `ThemeScript`가 `<head>`에 넣는 글. CSP에 이 글의 해시를 넣을 때 |
 | `dateText`, `dateRangeText`, `dateTimeText`, `timeText` | 날짜와 시각 글 — [아래](#date-and-time-text) |
 | `clipText`, `firstGrapheme` | 그래핌 n개까지 + 「…」, 첫 그래핌 |
 | `fitQuantity`, `parseAmount`, `formatBytes` | 수량을 단위에 맞춤, 금액 글을 수로, 「1.2MB」 |

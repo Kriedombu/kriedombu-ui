@@ -30,7 +30,7 @@ function useFollow(ref: RefObject<HTMLDivElement | null>, sticky: boolean) {
       "position:absolute;top:0;left:0;width:0;visibility:hidden;pointer-events:none"
     document.body.append(probe)
     const measure = () => {
-      // 위 틈은 칸 자리의 밀도 값(촘촘 24 · 보통 32 · 넉넉 40) — 변수 글을 그대로 식에
+      // 위 간격은 섹션 간격(--kui-sec)의 밀도 값(compact 24 · regular 32 · roomy 40) — 변수 글을 그대로 식에
       const gap =
         getComputedStyle(el).getPropertyValue("--kui-sec").trim() || "0px"
       probe.style.height = `max(0px, calc(var(--kui-screen-h) - var(--kui-header-h) - ${gap}))`

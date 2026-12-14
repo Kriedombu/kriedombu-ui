@@ -760,7 +760,7 @@ export default [
         t.eq(await t.$("@out").textContent(), "1|1", "보냄 · 성공")
         t.eq(await control(t, "who").inputValue(), "김담당", "값")
       },
-      "빈 폼 — 첫 오류 필드 포커스 · 브라우저 popover 없음(noValidate) · 버튼은 막지 않음":
+      "빈 폼 — 첫 오류 필드 포커스 · 브라우저 기본 검증 메시지 없음(noValidate) · 버튼은 막지 않음":
         async (t) => {
           await t.open()
           t.eq(await t.$("@frame").getAttribute("novalidate"), "", "noValidate")

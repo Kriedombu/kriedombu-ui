@@ -5,7 +5,7 @@
   "import": "import { FocusPage } from \"kriedombu-ui\"",
   "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반. 패널 · 패널 안 맨 위 제목(h1 — 다른 페이지 템플릿 제목과 같은 크기) · 설명은 템플릿이 그림(header)",
   "avoid": "안내 한 페이지(오류 · 권한 없음)은 ErrorState variant page. 패널 안에 네이티브 h1 · SectionHead level 1로 제목을 그리지 않음(kui/no-page-skeleton) — header로",
-  "description": "가운데 한 장 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다",
+  "description": "가운데 패널 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",

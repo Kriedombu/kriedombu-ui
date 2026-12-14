@@ -1,9 +1,9 @@
 // 템플릿의 헤더 · 액션 · 얼럿 슬롯(안쪽 도우미 — 내보내지 않음). 헤더는 83 PageHead, 액션은 kui 버튼만 그린다
 // 액션이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주요 액션 하나면 버튼 하나
 // 넘침(Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 너비는 보조 둘까지 버튼 · 나머지는
-//   「더보기」 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 줄을 다 그리고 CSS(@container kui)가 하나만 보인다 —
+//   「더보기」 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 형태를 다 그리고 CSS(@container kui)가 하나만 보인다 —
 //   서버 그림 · 하이드레이션 전과 같은 형태(너비를 측정하지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
-// 아이콘: 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
+// 아이콘: 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 아이콘은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react"
 import { Children, Fragment, isValidElement, type ReactNode } from "react"
 
@@ -167,7 +167,7 @@ export function actionsOf({
 }): ReactNode {
   const secs = secondaryActions ?? []
   const all: AnyAction[] = primaryAction ? [...secs, primaryAction] : [...secs]
-  // 한 줄에서 아이콘을 섞지 않음 — 인쇄는 줄을 따르므로 계산하지 않는다. 다른 액션이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
+  // 한 줄에서 아이콘을 섞지 않음 — 인쇄는 줄을 따르므로 계산하지 않는다. 다른 액션이 없으면 인쇄는 9 PrintButton처럼 아이콘을 가진다
   const others = all.filter((a) => !isPrint(a))
   const iconed = others.filter((a) => !isPrint(a) && a.icon)
   if (isDev && iconed.length > 0 && iconed.length < others.length)

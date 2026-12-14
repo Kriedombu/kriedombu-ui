@@ -1,6 +1,6 @@
 "use client"
 
-// 받은 줄이 그 조건의 전부면 브라우저에서 거르고, 아니면 서버에 보낸다(명세 101 · 어드민 instant-search.ts)
+// 받은 행이 그 조건의 전부면 브라우저에서 거르고, 아니면 서버에 보낸다(명세 101 · 어드민 instant-search.ts)
 // 기다림은 useSearchText가 맡는다(두 번 기다리지 않는다)
 import { useState } from "react"
 import { useRenderState } from "../core/render-state.ts"

@@ -1,6 +1,6 @@
 "use client"
 
-// 차트의 동작 — 너비 · 글 크기 측정 · 고른 칸(키 · 포인터) · 처음 한 번 들어오는 모션. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
+// 차트의 동작 — 너비 · 글 크기 측정 · 고른 데이터 포인트(키 · 포인터) · 처음 한 번 들어오는 모션. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
 import {
   useEffect,
   useLayoutEffect,
@@ -61,7 +61,7 @@ export function useBox(ref: RefObject<HTMLElement | null>) {
   return box
 }
 
-/** 고른 칸 — 제어됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 포커스가 오면 마지막 칸 */
+/** 고른 데이터 포인트 — 제어됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 포커스가 오면 마지막 데이터 포인트 */
 export function useActive(
   n: number,
   activeIndex?: number | null,
@@ -75,7 +75,7 @@ export function useActive(
   useLayoutEffect(() => {
     now.current = active
   }, [active])
-  /** 누른 칸 — 같은 칸을 다시 누르면 해제(05 40-32) */
+  /** 누른 데이터 포인트 — 같은 데이터 포인트를 다시 누르면 해제(05 40-32) */
   const pressed = useRef<number | null>(null)
   const hovered = useRef<number | null>(null)
   const set = (v: number | null) => {
@@ -107,7 +107,7 @@ export function useActive(
   return {
     active: active !== null && active >= 0 && active < n ? active : null,
     set,
-    /** 포인터가 칸 i 위로 — 칸이 바뀔 때만 고른다 */
+    /** 포인터가 데이터 포인트 i 위로 — 데이터 포인트가 바뀔 때만 고른다 */
     hover: (i: number | null) => {
       if (i === hovered.current) return
       hovered.current = i

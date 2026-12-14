@@ -1,4 +1,4 @@
-// 테스트 단위의 바깥 시간 제한 — 브라우저를 띄우는 테스트-도구(scripts/check-*.mjs · scripts/lib/visual-shots.mjs)가 같이 쓴다
+// 테스트 단위의 바깥 시간 제한 — 브라우저를 띄우는 테스트 도구(scripts/check-*.mjs · scripts/lib/visual-shots.mjs)가 같이 쓴다
 // 원인 패턴: 「안쪽 기다림이 풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춤」 — page.evaluate · context.close에는 시간 제한이 없고,
 //   파이어폭스는 프레임(rAF) 약속이 풀리지 않는 일이 있다(Mozilla 1937118 · Playwright 30399 · 부하 30회 중 1번 출력 없이 멈춤 — 2026-12-01).
 //   근거: Playwright Test는 테스트마다 timeout(기본 30초)을 두고, 넘으면 그 테스트 이름으로 실패하고 fixture(context · page)를 닫는다 — 같은 생각을 우리 테스트 도구에

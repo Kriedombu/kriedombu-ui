@@ -4,7 +4,7 @@
 // 그린 아이콘(요소)과 글 · 주소만 전달한다 — press · 메뉴 함수는 앱이 브라우저 컴포넌트일 때만 있다
 //   PageMore  넘친 보조를 담는 「더보기」(글 + 꺾쇠 · Polaris Page 「More actions」 · IBM Products pageActionsOverflowLabel).
 //             섹션은 적은 순서대로 — 이어진 버튼 액션은 한 섹션 · 이름 붙은 메뉴(MenuAction)는 제 섹션(이름은 메뉴 이름) · 위험(tone danger)은 맨 아래 섹션(Carbon overflow menu)
-//   PagePrint 인쇄 — 9 PrintButton 형태. 그림은 줄을 따른다(한 줄에서 아이콘을 섞지 않음)
+//   PagePrint 인쇄 — 9 PrintButton 형태. 아이콘은 줄을 따른다(한 줄에서 아이콘을 섞지 않음)
 import { ChevronDown, Printer } from "lucide-react"
 import type { ReactNode } from "react"
 

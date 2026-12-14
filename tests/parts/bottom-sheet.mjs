@@ -205,7 +205,7 @@ const suites = [
           t.eq(has, true, "env(safe-area-inset-bottom)")
         }
       ),
-      "키판만큼 낮아진 화면 — 아래 버튼이 보임(실제 휴대폰은 확인 못 함 · UC-59-08)":
+      "가상 키보드만큼 낮아진 화면 — 아래 버튼이 보임(실제 휴대폰은 확인 못 함 · UC-59-08)":
         onPhone(async (t) => {
           await t.open()
           await open(t, "filter")

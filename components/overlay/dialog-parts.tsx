@@ -61,7 +61,7 @@ export function DialogLife({
   return <span ref={ref} hidden />
 }
 
-/** × — 28 정사각. 닫는 것은 창의 컨텍스트(slot="close")가 한다 */
+/** × — 28 정사각. 닫는 것은 다이얼로그의 컨텍스트(slot="close")가 한다 */
 export function DialogX({
   label,
   isDisabled,

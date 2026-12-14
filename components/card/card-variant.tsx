@@ -3,7 +3,7 @@
 // 50 ProductCard variant · 그림 비율을 94 CardGrid가 안의 카드에 건네는 컨텍스트 — 그리드가 한 번 고르면 그리드 틈 · 카드 variant · 세로 이미지 영역 비율이 함께 정해진다.
 // 화면은 그리드에서 고르기만 하고 틈 · 비율을 오버라이드하지 않는다. :has()는 쓰지 않는다(00-공통 8)
 // 비율은 그리드 하나가 하나(Shopify Dawn 섹션 설정 image_ratio — 카드마다 같은 값 · 기초 5 「한 화면에서 하나」의 바탕)
-// 카드 방향(세로 · 가로 줄 카드)도 그리드 하나가 하나 — 50 ProductCard · 49 LinkCard(card)가 따르고, 카드에 다르게 적으면 그리드가 이김 · 개발 경고
+// 카드 방향(세로 · 가로 카드)도 그리드 하나가 하나 — 50 ProductCard · 49 LinkCard(card)가 따르고, 카드에 다르게 적으면 그리드가 이김 · 개발 경고
 import { createContext, useContext, type ReactNode } from "react"
 
 import type { PhotoRatio } from "../photo/AspectRatio.tsx"
@@ -11,14 +11,14 @@ import type { PhotoRatio } from "../photo/AspectRatio.tsx"
 /** flush 옅은 테두리 · 사진은 위 끝까지(안쪽 여백은 글 쪽만) · inset 옅은 테두리 · 안쪽 여백 둘레 · 사진도 안쪽 */
 export type ProductCardVariant = "flush" | "inset"
 
-/** vertical 그림 위 · 글 아래 · horizontal 그림 왼쪽 · 글 오른쪽(줄 카드) */
+/** vertical 그림 위 · 글 아래 · horizontal 그림 왼쪽 · 글 오른쪽(가로 카드) */
 export type CardOrientation = "vertical" | "horizontal"
 
 const VariantContext = createContext<ProductCardVariant | null>(null)
 const RatioContext = createContext<PhotoRatio | null>(null)
 const OrientationContext = createContext<CardOrientation | null>(null)
 
-/** CardGrid가 칸을 감싼다 — 서버 컴포넌트에서도 그린다 */
+/** CardGrid가 셀을 감싼다 — 서버 컴포넌트에서도 그린다 */
 export function ProductCardScope({
   variant,
   ratio,

@@ -1,7 +1,7 @@
 "use client"
 
-// 52 StatTiles — 숫자 타일(명세 40의 52 · 05 40-10 · 40-11 · 40-15) · 글 값 칸
-// 링크가 있으면 한 패널을 칸으로 나눈 링크 타일, 없으면 읽는 패널 그룹. 원본: 대런 어드민 components/kit/stat-tiles.tsx:37-97
+// 52 StatTiles — 숫자 타일(명세 40의 52 · 05 40-10 · 40-11 · 40-15) · 글 값 타일
+// 링크가 있으면 한 패널을 셀로 나눈 링크 타일, 없으면 읽는 패널 그룹. 원본: 대런 어드민 components/kit/stat-tiles.tsx:37-97
 import type { ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -22,7 +22,7 @@ type StatTileBase = {
   tone?: StatusTone
 }
 
-/** 칸 하나 — 값은 숫자 또는 짧은 글(Ant Design Statistic `value: string | number`) */
+/** 타일 하나 — 값은 숫자 또는 짧은 글(Ant Design Statistic `value: string | number`) */
 export type StatTile = StatTileBase &
   (
     | {
@@ -43,7 +43,7 @@ export type StatTilesProps = DomProps & {
   /** 목록 이름(「상태별 건수」) */
   label: string
   tiles: readonly StatTile[]
-  /** 있으면 숫자 칸마다 「전체의 n%」(반올림) — 0이면 적지 않음 · 넘으면 넘는 값 그대로(05 40-10) · 글 값 칸에는 없음 */
+  /** 있으면 숫자 타일마다 「전체의 n%」(반올림) — 0이면 적지 않음 · 넘으면 넘는 값 그대로(05 40-10) · 글 값 타일에는 없음 */
   total?: number
   /** 숫자 값의 글 — 글 값에는 걸지 않음 */
   formatValue?: (n: number) => string
@@ -77,7 +77,7 @@ export function StatTiles({
         ) : (
           <span className="kui-stat-label">{t.label}</span>
         )}
-        {/* 칸의 읽는 이름이 이어 붙지 않게 낭독 경계(보이지 않음) */}
+        {/* 타일의 읽는 이름이 이어 붙지 않게 낭독 경계(보이지 않음) */}
         <SrGap />{" "}
         {text !== null ? (
           <span className="kui-stat-value" data-text="">
@@ -105,7 +105,7 @@ export function StatTiles({
       </>
     )
   }
-  // 링크 칸이 하나도 없으면 읽는 패널 그룹
+  // 링크 타일이 하나도 없으면 읽는 패널 그룹
   if (!tiles.some((t) => t.href))
     return (
       <div {...domProps(rest, "stat-tiles")} data-kind="read">
@@ -124,7 +124,7 @@ export function StatTiles({
         </ul>
       </div>
     )
-  // 섞이면 링크 없는 칸은 같은 패널 안의 읽는 칸(05 40-11)
+  // 섞이면 링크 없는 타일은 같은 패널 안의 읽는 타일(05 40-11)
   return (
     <div
       {...domProps(rest, "stat-tiles")}

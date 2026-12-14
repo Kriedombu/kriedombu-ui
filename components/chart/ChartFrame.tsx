@@ -116,7 +116,7 @@ export type LegendProps = DomProps & {
   onActiveChange?: (i: number | null) => void
 }
 
-/** 범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 칸이 고른다 */
+/** 범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 데이터 포인트를 고른다 */
 export function Legend({
   rows,
   label,

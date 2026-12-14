@@ -476,7 +476,7 @@ const typeStyle: Rule.RuleModule["create"] = (context) => {
             context,
             "no-raw-font-size",
             prop,
-            `style.${key}에 날 ${what} — ${
+            `style.${key}에 하드코딩 ${what} — ${
               key === "fontSize" ? FONT_SIZE_REPLACES : LINE_STEP_REPLACES
             }`
           )
@@ -495,7 +495,7 @@ const noRawFontSize = tokenRule(
     if (displayStepOf(tok))
       return `디스플레이 스케일 ${tok}를 앱이 참조하지 않습니다(닫힌 형식) — ${DISPLAY_REPLACES}`
     const l = rawLineStepOf(tok)
-    return l ? `날 ${l} ${tok} — ${LINE_STEP_REPLACES}` : null
+    return l ? `하드코딩 ${l} ${tok} — ${LINE_STEP_REPLACES}` : null
   },
   typeStyle
 )
@@ -660,7 +660,7 @@ function childOpenings(element: N): N[] {
   for (const c of element?.children ?? []) visit(c)
   return out
 }
-/** JSX 줄기 안 모든 요소 여는 태그(자기 포함 — map 콜백 · 조건 안까지) */
+/** JSX 서브트리 안 모든 요소 여는 태그(자기 포함 — map 콜백 · 조건 안까지) */
 function allOpenings(node: N, out: N[] = []): N[] {
   if (!node || typeof node.type !== "string") return out
   if (node.type === "JSXOpeningElement") out.push(node)
@@ -1121,7 +1121,7 @@ const noPageSkeleton: Rule.RuleModule = {
   },
 }
 
-/** 직접 계산한 날짜 · 시각 글의 길 — 닫은 목록. 정규식 짐작이 아니라 식의 패턴으로 본다(헛 실패를 줄임 — 테스트가 정상 패턴 0을 함께 검사함).
+/** 직접 계산한 날짜 · 시각 글의 길 — 닫은 목록. 정규식 짐작이 아니라 식의 패턴으로 본다(오탐(false positive)을 줄임 — 테스트가 정상 패턴 0을 함께 검사함).
  *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 실패를 확인하는 위반 패턴 · clean은 걸리지 않아야 하는 비슷한 패턴 */
 export const HAND_DATE_PATHS = [
   {
@@ -1398,7 +1398,7 @@ const noStatPanel: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "내용 없는 Panel의 title에 값을 넣어 숫자 칸처럼 쓰지 않는다(「등급 — 플러스」 · 「12건」) — StatTiles(글 값) · DetailList로",
+        "내용 없는 Panel의 title에 값을 넣어 통계 타일처럼 쓰지 않는다(「등급 — 플러스」 · 「12건」) — StatTiles(글 값) · DetailList로",
     },
     schema: [],
   },
@@ -1419,7 +1419,7 @@ const noStatPanel: Rule.RuleModule = {
           context,
           "no-stat-panel",
           node,
-          `내용 없는 Panel에 값을 넣은 ${what} — 숫자 칸처럼 쓰지 않습니다: ${STAT_REPLACES}`
+          `내용 없는 Panel에 값을 넣은 ${what} — 통계 타일처럼 쓰지 않습니다: ${STAT_REPLACES}`
         )
       },
     }

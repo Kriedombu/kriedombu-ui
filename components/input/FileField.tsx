@@ -1,8 +1,8 @@
 "use client"
 
 // 파일 필드(명세 20) — 고르고 검사해 앱에 전달한다. 저장하거나 올리지 않는다(C-029). 대런 웹 file-field.tsx
-//  - 진짜 <input type="file" name>을 필드(label) 안에 숨긴다 — 폼과 함께 파일이 간다. 필드 어디를 눌러도 파일 창
-//  - ×는 label 밖 — label 안의 버튼은 누르면 파일 창이 열린다
+//  - 진짜 <input type="file" name>을 필드(label) 안에 숨긴다 — 폼과 함께 파일이 간다. 필드 어디를 눌러도 파일 선택 다이얼로그
+//  - ×는 label 밖 — label 안의 버튼은 누르면 파일 선택 다이얼로그가 열린다
 //  - HeroUI에 파일 컴포넌트가 없고 react-aria FileTrigger는 name을 전달하지 않아 폼에 포함하지 못한다
 import { Paperclip, X } from "lucide-react"
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
@@ -291,13 +291,13 @@ export function FileField({
             aria-invalid={isInvalid === true}
             data-focus-target=""
             className="kui-sr-only"
-            // 저장 중에는 파일 창이 열리지 않는다(모양은 그대로)
+            // 저장 중에는 파일 선택 다이얼로그가 열리지 않는다(모양은 그대로)
             onClick={(e) => {
               if (isPending) e.preventDefault()
             }}
             onChange={(e) => take([...(e.currentTarget.files ?? [])])}
             onInvalid={(e) => {
-              // 브라우저 popover 대신 필드 아래 글 + 포커스
+              // 브라우저 기본 검증 메시지 대신 필드 아래 글 + 포커스
               e.preventDefault()
               const v = e.currentTarget.validity
               if (!v.customError)

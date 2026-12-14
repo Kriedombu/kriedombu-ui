@@ -13,7 +13,7 @@
 //   컴포넌트 매니페스트(scripts/manifest.mjs → components/manifest/). 이름이 계약에 있는지 · 매니페스트가 같은지는 pnpm check:manifest
 // 순서: 같은 HeroUI 이름을 대신하는 컴포넌트가 여럿이면 이 표에 적힌 순서가 안내 순서다(앞이 먼저 권하는 것)
 
-/** 직접 만든 형태의 종류 — 측정기 PART_CATEGORIES(이름 패턴)와 린트 직접 만든 서피스 안내가 같은 종류를 쓴다. 막대: 직접 만든 진행 바(린트 no-hand-meter) */
+/** 직접 만든 형태의 종류 — 측정기 PART_CATEGORIES(이름 패턴)와 린트 직접 만든 서피스 안내가 같은 종류를 쓴다. 진행 바: 직접 만든 진행 바(린트 no-hand-meter) */
 export type HandKind =
   "카드" | "서피스" | "칩" | "통계 타일" | "안내" | "진행 바"
 
@@ -97,7 +97,7 @@ export const ASSEMBLY_FIELDS: Readonly<Record<string, AssemblyField>> = {
   SkeletonGroup: { replaces: { heroui: ["Skeleton"] } },
   Disclosure: { replaces: { heroui: ["Disclosure"] } },
   DisclosureGroup: { replaces: { heroui: ["Disclosure", "Accordion"] } },
-  // ── 덮는 창 ──
+  // ── 오버레이 ──
   Drawer: { replaces: { heroui: ["Drawer", "useOverlayState"] } },
   BottomSheet: { replaces: { heroui: ["Drawer"] } },
   FilterDrawer: { replaces: { heroui: ["Drawer"] } },

@@ -11,18 +11,18 @@
 //      Carbon Button 「showing an icon for each button in a button group or showing no icons」). 「더보기」(page-more — 글 + 꺾쇠)는 세지 않는다
 //   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 이미지 영역 비율(data-ratio)이 한 가지(기초 5
 //      「사진 비율은 한 화면에서 하나」). 형은 그리드 하나 = 비율 하나(CardGrid photoRatio)까지만 지킨다 —
-//      그리드가 둘이거나 그리드 밖 카드(ratio)가 섞이면 여기서 검사한다. 가로 variant(줄 썸네일)는 이미지 영역을 비율로 고르지 않아 세지 않는다
+//      그리드가 둘이거나 그리드 밖 카드(ratio)가 섞이면 여기서 검사한다. 가로 variant(가로 카드의 썸네일)는 이미지 영역을 비율로 고르지 않아 세지 않는다
 //   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 이미지 영역(Photo 루트 data-slot="photo" · 사진 관리 항목 data-photo)의 너비 또는 높이가 1px 아래(
 //      웹 d-l1 상세: 세로 flex 패널 안 `mx-auto max-w-36` 래퍼가 교차축 auto 여백이라 내용 너비 0으로 줄고, 제 너비가 없는 이미지 영역이 0×0 → 빈 막대) ·
 //      크기 0인 컨테이너 — 보이는 크기 컨테인먼트 컨테이너(계산된 container-type이 inline-size · size — Panel 등 컴포넌트 루트)에 글이나 자식이 있는데 내용 상자 너비(size면
 //      높이도)이 1px 아래(웹 d-l3 신청 영역: 크기 컨테인먼트는 제 내용으로 너비를 정하지 않아 — CSS Containment 3 「size containment」 — 내용 너비
 //      래퍼(self-start · items-start · w-fit) 안에서 여백만 남고 글이 한 자씩 세로로 섬). 이미지 영역 · 이미 걸린 컨테이너 안쪽은 다시 세지 않는다
 //   ⑩ 잘린 글 — 글이 보이다 만다: 글 줄이 잘라 내는(overflow hidden · clip) 조상 상자에 걸쳐 일부만 보이면 위반(웹 /kit/placeholder 16:9
-//      표지 글이 이미지 영역 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 측정한다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
+//      플레이스홀더 글이 이미지 영역 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 측정한다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
 //      임계값 1px. 스크롤 컨테이너(overflow auto · scroll — 그 축은 내려 보면 보임) · position: fixed 바깥 · 화면 읽기 전용 숨김(clip · clip-path · 1px 상자)은
 //      검사하지 않는다. 말줄임(text-overflow: ellipsis · -webkit-line-clamp)으로 접힌 요소는 그 상자 안의 접힘이라 그 요소의 내용 상자를 조상에 대고 측정한다.
-//      줄이 모두 가려진 것(슬라이드 컨테이너 밖 장 · 닫힌 접힘)은 보이지 않는 것으로 세지 않는다 — 주요 액션 ②의 clippedOut과 같은 판단(Playwright 공개 자료에
-//      「잘린 글」 단언이 없어 직접 만듦 — Range.getClientRects로 줄 상자를 잼)
+//      줄이 모두 가려진 것(슬라이드 컨테이너 밖 슬라이드 · 닫힌 접힘)은 보이지 않는 것으로 세지 않는다 — 주요 액션 ②의 clippedOut과 같은 판단(Playwright 공개 문서에
+//      「잘린 글」 단언이 없어 직접 만듦 — Range.getClientRects로 줄 상자를 측정함)
 // transform — transform은 레이아웃을 바꾸지 않고 그림만 옮긴다(CSS Transforms 1 §3 「does not affect the flow」). getBoundingClientRect ·
 //   Range.getClientRects는 조상의 transform을 얹은 화면 좌표(기울면 축 맞춘 큰 상자)이고 offset* 계열은 transform을 뺀 레이아웃 값이다(CSSOM View).
 //   그래서 측정하는 동안 페이지의 transform(transform · translate · rotate · scale)을 모두 끄고(인라인 !important · transition none — 끝나면 그대로 되돌림)
@@ -95,7 +95,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
   const slotSurface = new Set(Object.values(arg.surfaces))
   const px = (v: string) => parseFloat(v) || 0
 
-  // ── transform 끄기(머리 주석) ──
+  // ── transform 끄기(헤더 주석) ──
   type Tf = { m: DOMMatrix; ox: number; oy: number; style: string | null }
   const tfs = new Map<HTMLElement | SVGElement, Tf>()
   /** 괄호 밖 빈칸으로 나눔 — 계산 값 「calc(-50% + 4px) 0px」 */
@@ -312,9 +312,9 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     // kui Button은 variant와 상관없이 HeroUI 클래스 button--primary를 단다 — data-variant가 있으면 그것만 본다(샘플 화면 대조 2026-12-03).
     // 클래스는 data-variant가 없는 버튼(HeroUI를 바로 쓴 것)에만
     // 잘려 안 보이는 버튼은 세지 않는다 — overflow가 visible이 아닌 조상(스크롤 컨테이너 · 잘라 냄)의 보이는 상자와 겹치는 곳이 1px 아래면 안 보임.
-    // 한 장씩 보이는 Rail itemSize="full" 배너는 항목을 모두 DOM에 둔다 — 장마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨.
+    // 한 장씩 보이는 Rail itemSize="full" 배너는 항목을 모두 DOM에 둔다 — 슬라이드마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨.
     // 문서 스크롤(html · body)은 자르지 않는다(아래로 내리면 보임) · position: fixed는 조상의 잘라 냄을 벗어나므로 거기서 멈춘다
-    // transform이 버튼과 자르는 상자 사이에 있으면 그 상자의 좌표계에서 하나씩 댄다(머리 주석)
+    // transform이 버튼과 자르는 상자 사이에 있으면 그 상자의 좌표계에서 하나씩 댄다(헤더 주석)
     const clippedOut = (el: Element) => {
       const r = el.getBoundingClientRect()
       let [L, T, R, B] = [r.left, r.top, r.right, r.bottom]
@@ -721,7 +721,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
         }
         let sides: string[]
         if (!chain.length) {
-          // 모두 가려진 줄은 보이지 않는 것(슬라이드 컨테이너 밖 장 · 닫힌 접힘)
+          // 모두 가려진 줄은 보이지 않는 것(슬라이드 컨테이너 밖 슬라이드 · 닫힌 접힘)
           if (
             Math.min(line.r, c.r) - Math.max(line.l, c.l) < EDGE ||
             Math.min(line.b, c.b) - Math.max(line.t, c.t) < EDGE

@@ -17,7 +17,7 @@ export type PageBack = { href: string; label?: string }
 /** 내용 페이지 헤더의 상위 화면 링크 — 제목 위 자기 줄(규칙 4.7 「뒤로 자리」). label은 상위 화면 이름(「주문 목록」) */
 export type PageParentLink = { href: string; label: string }
 
-/** 화면 헤더(h1 줄) — 글은 데이터로만. 보이는 헤더가 없는 상태(불러오는 중 · 오류)는 isHidden(읽는 프로그램만 읽는 h1) */
+/** 화면 헤더(h1 줄) — 글은 데이터로만. 보이는 헤더가 없는 상태(불러오는 중 · 오류)는 isHidden(스크린 리더만 읽는 h1) */
 export type PageHeader = {
   title: string
   /** 화면에 보이지 않는 제목 — 헤더 행을 그리지 않고 숨은 h1 하나 */
@@ -26,7 +26,7 @@ export type PageHeader = {
   description?: string
   /** 제목 크기 — 기본 page(밀도의 제목 크기). display는 디스플레이 스케일(큰 제목 — 목록 가운데 제목 · 큰 섹션 제목) */
   size?: PageHeadSize
-  /** 번호 · 날짜 · 건수 · 이메일(숫자 너비 고정). 긴 글은 템플릿이 칸 안에서 끊는다 — 자르지 않음(규칙 26) */
+  /** 번호 · 날짜 · 건수 · 이메일(숫자 너비 고정). 긴 글은 템플릿이 영역 안에서 끊는다 — 자르지 않음(규칙 26) */
   meta?: string
   /** 제목 옆 상태 표시 — icon은 뜻 있는 아이콘(편지 · 상자)으로 바꿈(69 StatusBadge icon 그대로). 없으면 tone 기본 */
   badge?: { tone: StatusTone; label: string; icon?: IconType }
@@ -45,7 +45,7 @@ export type HeroAction = LinkAction | PressAction
 /** 첫 화면 밴드의 그림 — 주소가 없으면(null) 줄무늬 자리 표시자. alt ""는 장식 */
 export type PageHeroMedia = { src: string | null; alt: string }
 
-/** 첫 화면 밴드(OverviewPage hero). 글 · 주소 · 그림 주소만 받고 밴드 · 글 영역 · 그림 영역 · 쌓기는 템플릿이 그린다(Primer Hero — 슬롯이 정해진 컴포지션).
+/** 첫 화면 밴드(OverviewPage hero). 글 · 주소 · 그림 주소만 받고 밴드 · 글 영역 · 그림 영역 · 스택은 템플릿이 그린다(Primer Hero — 슬롯이 정해진 컴포지션).
  *  넓으면(밴드 760부터) 글 60 : 그림 40 · 그림은 끝 쪽 화면 끝까지 · 좁으면 그림을 글 아래 16:9로 화면 끝에서 끝까지.
  *  바탕 accent-soft · 위아래 64 · 최소 높이 없음 · 제목은 디스플레이 스케일(밴드 1024 아래 35/40 · 위 60/60) */
 export type PageHero = DomProps & {
@@ -93,7 +93,7 @@ export type SubmitAction = DomProps &
     type: "submit"
     isPending?: boolean
   }
-/** 인쇄 — PrintButton 형태(보조 슬롯만). 인쇄 그림은 줄을 따른다(줄의 다른 액션이 아이콘을 받으면 그림 · 아무도 안 받으면 글만) — icon은 받지 않음 */
+/** 인쇄 — PrintButton 형태(보조 슬롯만). 인쇄 아이콘은 줄을 따른다(줄의 다른 액션이 아이콘을 받으면 아이콘 · 아무도 안 받으면 글만) — icon은 받지 않음 */
 export type PrintAction = DomProps &
   Omit<NoAction, "print"> & { print: true; label?: string; icon?: never }
 /** 이름 붙은 메뉴 버튼(역할 변경 · 상태 변경 — 보조 슬롯만) — 템플릿이 outline 버튼 + 글 + 꺾쇠(글 뒤)와 62 Menu를 그린다(

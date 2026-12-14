@@ -36,7 +36,7 @@ export type AdminFrameUser = {
   name: string
   /** 이름 아래 보조 글(이메일 · 역할) — 접근 가능한 이름에도 */
   description?: string
-  /** 얼굴 그림 주소 — 없으면 헤더자 */
+  /** 얼굴 그림 주소 — 없으면 이니셜 */
   avatar?: string
   /** 사용자 메뉴 항목 그룹(그룹 사이 구분선) — 링크(href · 「내 계정」)와 press(onPress · 「로그아웃」). 없으면 사람만(눌리지 않음) */
   items?: readonly UserMenuGroup[]

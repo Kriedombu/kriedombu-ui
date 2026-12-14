@@ -1160,7 +1160,7 @@
    ]
   },
   {
-   "ko": "위 내비게이션 진행 바",
+   "ko": "상단 내비게이션 바",
    "group": "이동",
    "radix": "NavigationMenu(Primitives)",
    "carbon": "UIShell Header",

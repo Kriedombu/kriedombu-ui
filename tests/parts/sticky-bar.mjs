@@ -539,7 +539,7 @@ export default [
           t.ok(bottom <= (await t.rect(B)).y + 0.5, `${i}`)
         }
       },
-      "화면 키판이 올라오면 그 위로 · 내려가면 돌아옴 · 핀치는 세지 않음":
+      "화면 키보드가 올라오면 그 위로 · 내려가면 돌아옴 · 핀치는 세지 않음":
         async (t) => {
           await t.page.setViewportSize({ width: 360, height: 800 })
           await t.open()
@@ -561,7 +561,7 @@ export default [
             )
           await vv(500)
           await t.wait(100)
-          t.near((await t.rect(BAR)).bottom, 500, 1, "키판 위")
+          t.near((await t.rect(BAR)).bottom, 500, 1, "가상 키보드 위")
           t.ok((await floatH(t)) >= 300, "올라간 만큼 더 비움")
           await vv(400, 2)
           await t.wait(100)

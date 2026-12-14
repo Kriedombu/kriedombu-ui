@@ -38,7 +38,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 | --- | --- |
 | `cardVariant` | `flush`, `inset` |
 | `photoRatio` | `1:1`(기본), `4:5`, `2:3`, `3:4`, `4:3`, `16:9` |
-| `orientation` | `"horizontal"` — 그림과 글이 가로로 놓인 줄 카드 목록 |
+| `orientation` | `"horizontal"` — 그림과 글이 가로로 놓인 가로 카드 목록 |
 
 - 카드에는 비율을 적지 않습니다. 그리드 밖 카드만 `ratio`를 적습니다.
 - 넣은 그림(`media`)의 비율이 이미지 영역과 다르면 이미지 영역이 이기고, 개발 중 경고가 나옵니다.
@@ -51,7 +51,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 - 카드에는 방향을 적지 않습니다. 다르게 적으면 그리드가 이깁니다.
 - 최소 열 256으로 끝까지 채웁니다. 페이지 너비 1168에서 네 열, 좁으면 한 열입니다.
 - `size`와 `photoRatio`는 받지 않습니다.
-- 직접 짠 그리드(`grid-cols-*`)로 줄 카드를 세우지 않습니다.
+- 직접 짠 그리드(`grid-cols-*`)로 가로 카드를 세우지 않습니다.
 
 ### Don't hide cards at narrow widths
 
@@ -60,7 +60,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 ## Column splits
 
-| 자리 | 컴포넌트 |
+| 용도 | 컴포넌트 |
 | --- | --- |
 | 같은 너비 두세 열 | `Columns` |
 | 본문 + 사이드 영역 | `Split` |
@@ -73,10 +73,10 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 ### Filter column and filter drawer
 
-왼쪽 필터 영역은 칸 상자 760 아래에서 숨습니다. 그때 대신 보일 필터 드로어 버튼은 `FilterToggle` 안에 둡니다(목록 템플릿 안에서는 같은 것인 `ListPageFilterToggle`).
+왼쪽 필터 영역은 컨테이너 760 아래에서 숨습니다. 그때 대신 보일 필터 드로어 버튼은 `FilterToggle` 안에 둡니다(목록 템플릿 안에서는 같은 것인 `ListPageFilterToggle`).
 영역과 버튼이 같은 기준으로 바뀌어 둘이 함께 보이지 않습니다.
 
-드로어의 놓임은 `FilterDrawer placement="auto"` 한 벌로 정합니다. 화면 768 아래는 bottom sheet, 위는 오른쪽 드로어입니다.
+드로어의 놓임은 `FilterDrawer placement="auto"` 하나로 정합니다. 화면 768 아래는 bottom sheet, 위는 오른쪽 드로어입니다.
 화면 너비 클래스(`md:hidden`, `lg:hidden`)로 버튼이나 드로어 두 세트를 숨기지 않습니다.
 
 ## Use compound components by name

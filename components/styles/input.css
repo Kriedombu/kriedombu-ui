@@ -1125,7 +1125,7 @@
     }
   }
 
-  /* 25 — 부모에 안 들어가면 자리 너비가 줄고(최소 24) 사이가 8에서 4로 */
+  /* 25 — 부모에 안 들어가면 슬롯 너비가 줄고(최소 24) 사이가 8에서 4로 */
   .kui-otp-box {
     display: block;
     width: 100%;
@@ -1200,7 +1200,7 @@
     outline: 0;
   }
 
-  /* 27 — 막대 24 · 손잡이 28 × 24, 밀도와 상관없다. 둥글게(비교 8A) · 누를 때 작아지지 않는다 */
+  /* 27 — 트랙 24 · 손잡이 28 × 24, 밀도와 상관없다. 둥글게(비교 8A) · 누를 때 작아지지 않는다 */
   .kui-slider {
     display: grid;
     grid-template-areas:
@@ -1225,7 +1225,7 @@
     overflow-wrap: anywhere;
     text-align: end;
   }
-  /* 막대의 양 끝 14는 손잡이 반쪽 — 손잡이가 막대 안에 머문다. 터치 영역은 막대 전체(::before) */
+  /* 트랙의 양 끝 14는 손잡이 반쪽 — 손잡이가 트랙 안에 머문다. 터치 영역은 트랙 전체(::before) */
   .kui-slider-row {
     grid-area: track;
     box-sizing: border-box;
@@ -1372,7 +1372,7 @@
       border: 0;
       border-inline-end: 1px solid CanvasText;
     }
-    /* 채움은 색이 바뀌므로 테두리로 — 막대 · 채움 · 손잡이(05 20-6) */
+    /* 채움은 색이 바뀌므로 테두리로 — 트랙 · 채움 · 손잡이(05 20-6) */
     .kui-slider-row {
       outline: 1px solid CanvasText;
       outline-offset: -1px;

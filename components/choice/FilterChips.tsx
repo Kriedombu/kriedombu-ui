@@ -23,13 +23,13 @@ export type FilterChip = { key: string; label: string }
 
 export type FilterChipsProps = DomProps & {
   items: readonly FilterChip[]
-  /** 있으면 링크 꼴 — 그 조건만 뺀 주소 */
+  /** 있으면 링크 형태 — 그 조건만 뺀 주소 */
   getRemoveHref?: (key: string) => string
-  /** 링크 꼴 — 조건을 모두 뺀 주소 */
+  /** 링크 형태 — 조건을 모두 뺀 주소 */
   clearHref?: string
-  /** 링크 꼴 — 초기화 앞의 주소. 없으면 누를 때의 주소를 기억한다 */
+  /** 링크 형태 — 초기화 앞의 주소. 없으면 누를 때의 주소를 기억한다 */
   undoHref?: string
-  /** 링크 꼴 — 기록을 더하지 않고 바꾼다(05 70-7). 뒤로 가기로 앞 조건에 가게 하려면 `false` */
+  /** 링크 형태 — 기록을 더하지 않고 바꾼다(05 70-7). 뒤로 가기로 앞 조건에 가게 하려면 `false` */
   replace?: boolean
   onRemove?: (keys: string[]) => void
   onClear?: () => void
@@ -103,7 +103,7 @@ export function FilterChips({
   const count = isLoading ? kept.total : total
   const all = isLoading ? kept.allTotal : allTotal
 
-  // 푼 뒤의 포커스 — 상태 꼴은 그 위치의 칩, 링크 꼴은 첫 링크, 다 풀었으면 검색 필드 → 결과 수
+  // 푼 뒤의 포커스 — 상태 형태는 그 위치의 칩, 링크 형태는 첫 링크, 다 풀었으면 검색 필드 → 결과 수
   const pending = useRef<number | null>(null)
   const asked = useRef(new Set<string>())
   useEffect(() => {
@@ -270,7 +270,7 @@ function StateChip({ item }: { item: FilterChip }) {
       textValue={item.label}
       className="kui-chip"
       data-on=""
-      // 칩(줄)이 포커스를 받으므로 툴팁은 칩을 감싼다
+      // 칩(행)이 포커스를 받으므로 툴팁은 칩을 감싼다
       render={(p) => (
         <Tooltip content={item.label} describes={false} isDisabled={!isCut}>
           <div {...p} />

@@ -82,7 +82,7 @@
   .kui-row > * {
     min-width: 0;
   }
-  /* Row collapseBelow — 부모(이름 kui의 컨테이너) 너비가 임계값보다 좁으면 세로로 쌓고 칸을 꽉 채운다(Braid Inline collapseBelow · Every Layout Switcher).
+  /* Row collapseBelow — 부모(이름 kui의 컨테이너) 너비가 임계값보다 좁으면 세로로 쌓고 항목이 너비를 꽉 채운다(Braid Inline collapseBelow · Every Layout Switcher).
      화면 너비(@media)가 아니라 그릇 너비 */
   @container kui (max-width: 479.98px) {
     .kui-row[data-collapse="480"] {
@@ -160,7 +160,7 @@
       --_min: 240px;
     }
   }
-  /* 줄 카드 그리드(orientation="horizontal"): 최소 열 하나 256(Split aside 256 · 페이지 열 1168에서 네 열 · 본문 약 928에서 세 열 · 좁으면 한 열).
+  /* 가로 카드 그리드(orientation="horizontal"): 최소 열 하나 256(Split aside 256 · 페이지 열 1168에서 네 열 · 본문 약 928에서 세 열 · 좁으면 한 열).
      크기 단계 위 임계값을 따르지 않고(뒤에 적어 이김) 틈은 세로 카드와 같은 그리드 값 */
   .kui-card-grid[data-orientation="horizontal"] {
     --_min: 256px;
@@ -348,7 +348,7 @@
     }
   }
 
-  /* 94 SplitPane — 처음 반반 · 영역마다 따로 스크롤 · 막대 8(손잡이 2 × 24). 부모 768 아래는 위아래로 이어지고 막대 없음(2A).
+  /* 94 SplitPane — 처음 반반 · 영역마다 따로 스크롤 · 스플리터 8(손잡이 2 × 24). 부모 768 아래는 위아래로 이어지고 스플리터 없음(2A).
      아래에 고정하는 섹션 이동 버튼 그룹은 없다(2026-11-30) */
   .kui-split-pane {
     container: kui / inline-size;
@@ -422,7 +422,7 @@
     border-radius: 1px;
     background: var(--muted);
   }
-  /* 끌기를 대신하는 버튼 셋 — 막대 위쪽 가운데 */
+  /* 끌기를 대신하는 버튼 셋 — 스플리터 위쪽 가운데 */
   .kui-split-pane-tools {
     position: absolute;
     top: var(--kui-space-2);
@@ -527,7 +527,7 @@
 
 /* 서피스 단계 컨텍스트 — 서피스 안에 놓인 읽는 패널 · 얼럿 서피스는 스스로 평평해진다(테두리 · 그림자를 뗌 · 바탕 · 안쪽 여백 · radius는 그대로).
    Polaris s-section이 겹치면 스스로 모양을 바꾸는 패턴(보고서 「에이전트 화면 컴포지션 안정화」 3단계). 조상 서피스는 상자를 그리는 kui 서피스 모두,
-   평평해지는 것은 담는 서피스(패널 · 얼럿 · 빈 화면 · 오류 덩어리)뿐 — 누르는 카드 · 고르는 카드 · 줄 카드의 테두리는 클릭 영역 · 고른 상태라 남긴다.
+   평평해지는 것은 담는 서피스(패널 · 얼럿 · 빈 화면 · 오류 덩어리)뿐 — 누르는 카드 · 고르는 카드 · 가로 카드의 테두리는 클릭 영역 · 고른 상태라 남긴다.
    캐스케이드 레이어 kriedombu.context는 kriedombu.components 뒤(layers.css)라 컴포넌트의 상태 규칙(특정도)과 상관없이 이긴다.
    렌더 검사(kriedombu-ui/testing checkRender)의 「서피스 안 서피스」 경고는 그대로 남는다 — 평평하게 그려도 겹친 컴포지션은 고칠 대상 */
 @layer kriedombu.context {

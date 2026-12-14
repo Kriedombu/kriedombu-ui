@@ -22,7 +22,7 @@ export type BankFieldProps = DomProps & {
   value?: BankValue
   defaultValue?: BankValue
   onChange?: (value: BankValue) => void
-  /** 기타 이름의 길이 상한(앱 — 대런 계약은 30자에서 머리를 뺀 26) */
+  /** 기타 이름의 길이 상한(앱 — 대런 계약은 30자에서 접두어를 뺀 26) */
   otherMaxLength?: number
   /** 필드마다의 오류 — 한 번에 하나만 보인다(기타면 이름 쪽) */
   errors?: { bank?: string; other?: string }

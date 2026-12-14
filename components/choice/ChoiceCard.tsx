@@ -1,6 +1,6 @@
 "use client"
 
-// 고르는 칸(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 이유) · 어드민 audience-field.tsx
+// 선택 카드(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 이유) · 어드민 audience-field.tsx
 import {
   Checkbox as HeroCheckbox,
   CheckboxGroup as HeroCheckboxGroup,
@@ -38,7 +38,7 @@ export type ChoiceCardOption = {
 
 type Common = ChoiceFieldProps & {
   options: readonly ChoiceCardOption[]
-  /** 한 줄에 놓을 칸 — "auto"(기본 · 카드 최소 240 · 들어가는 만큼) · 1(늘 하나) · 2(놓인 영역 640 이상에서 둘 · 좁으면 하나 — RadioGroup · Checkbox와 같음) */
+  /** 한 행에 놓을 카드 수 — "auto"(기본 · 카드 최소 240 · 들어가는 만큼) · 1(늘 하나) · 2(놓인 영역 640 이상에서 둘 · 좁으면 하나 — RadioGroup · Checkbox와 같음) */
   columns?: 1 | 2 | "auto"
 }
 export type ChoiceCardProps = Common &
@@ -157,7 +157,7 @@ function Many({
       className="kui-choice-group"
       value={[...picked]}
       onChange={(next) => {
-        // 막힌 칸은 켜짐도 꺼짐도 바뀌지 않는다
+        // 막힌 카드는 켜짐도 꺼짐도 바뀌지 않는다
         if (locked.every((k) => next.includes(k) === picked.includes(k)))
           setPicked(next)
       }}

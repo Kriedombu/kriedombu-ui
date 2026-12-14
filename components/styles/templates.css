@@ -56,7 +56,7 @@
     min-width: 0;
     background: var(--accent-soft);
   }
-  /* 이름 줄 그리드(Mulligan · Comeau · Powell left-only): 페이지 너비 w = min(페이지 최대, 밴드) · 페이지 열 c = w − 좌우 --gut.
+  /* 이름 붙은 라인 그리드(Mulligan · Comeau · Powell left-only): 페이지 너비 w = min(페이지 최대, 밴드) · 페이지 열 c = w − 좌우 --gut.
      글 영역 = [content-start, media-start] — 왼쪽 --gut + c × 0.6(글 60 · Polaris MediaCard), 안의 Container(full)가 좌우 --gut을 넣어 글은 본문과 같은 왼쪽 선 ·
      그림과의 틈 --gut. 그림 영역 = [media-start, full-end] — c × 0.4 + 끝 쪽 여백 전부(1584 위에서도 화면 끝까지) */
   .kui-hero-grid {
@@ -445,7 +445,7 @@
       display: none;
     }
   }
-  /* 계정 버튼 — 헤더자 32(88 Avatar md · 사용자 메뉴 크기) + 이름. 긴 이름은 한 줄 말줄임(이름 전체는 접근 가능한 이름에) */
+  /* 계정 버튼 — 이니셜 32(88 Avatar md · 사용자 메뉴 크기) + 이름. 긴 이름은 한 줄 말줄임(이름 전체는 접근 가능한 이름에) */
   .kui-site-account {
     display: inline-flex;
     align-items: center;

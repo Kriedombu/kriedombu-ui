@@ -13,7 +13,7 @@
 //     예제 페이지 examples/examples.json    템플릿마다 예제 페이지 파일(dist/examples/<slug>.tsx)
 //   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → 패키지 문서(README · docs/ 10) 울타리 → 황금 페이지 · 데모 앱 부품 페이지(_demos) · 샘플 화면 · 데모 앱 루트에서
 //     그 컴포넌트가 그려진 JSX 조각(TS 구문 트리로 잘라 패키지 import만 다시 붙임 · data-testid · className · key를 제거하고 · 데모 앱 안쪽 컴포넌트가 든 조각은 버림 ·
-//     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 사용법 추가-코드-예(app/(kui)/parts/_usage/examples.ts) 순서로 모아
+//     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 사용법 추가 코드 예(app/(kui)/parts/_usage/examples.ts) 순서로 모아
 //     ① check:usage와 같은 compileSnippets(레포 밖 임시 폴더 · tsc)로 컴파일하고 ② 앱의 형태(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로
 //     check:usage ⑭와 같은 lintSnippet(scripts/lib/lint-snippets.mjs)으로 린트해 오류 · 경고(next 규칙 포함 — D10 ⑥ 고침 1)가 없는 앞 셋을 쓴다(같은 글은 하나). 템플릿 안에서만 그리는 페이지 레이아웃(allowedIn @templates) · 후보가 템플릿 밖 페이지 레이아웃에 걸린 컴포넌트 · 주인이 페이지 레이아웃인 하위 컴포넌트는
 //     그 페이지 레이아웃을 대신하는 템플릿의 코드 예(「대신 쓰는 템플릿 …」)로 채운다 — 앱 코드는 그 템플릿을 쓴다
@@ -791,7 +791,7 @@ for (const p of pending) {
     const nb = p.cands.filter((c, k) => bad.has(`${p.name}#${k}`)).length
     const nl = p.cands.filter((c, k) => linted.has(`${p.name}#${k}`)).length
     fail(
-      `${p.name} — 컴파일 · 린트를 통과한 코드 예 ${ok.length}/${STORIES}(후보 ${p.cands.length} · 컴파일 실패 ${nb} · 컴포지션 린트 위반 ${nl}) — 사용법 추가-코드-예(app/(kui)/parts/_usage/examples.ts)에 적는다`
+      `${p.name} — 컴파일 · 린트를 통과한 코드 예 ${ok.length}/${STORIES}(후보 ${p.cands.length} · 컴파일 실패 ${nb} · 컴포지션 린트 위반 ${nl}) — 사용법 추가 코드 예(app/(kui)/parts/_usage/examples.ts)에 적는다`
     )
   }
 }

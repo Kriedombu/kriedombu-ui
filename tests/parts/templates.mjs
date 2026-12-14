@@ -684,7 +684,7 @@ const siteSlots = {
         await gone(t, "drawer")
         await focusIs(t, "site-search-open", "Esc 뒤 포커스")
       },
-    "site-frame 계정 메뉴(결정 161 G1-4) — 1280 헤더자 32 + 이름 · 이름 「사용자 메뉴: 김담당」 · Enter로 열면 첫 항목 · 두 그룹 · Esc는 버튼으로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
+    "site-frame 계정 메뉴(결정 161 G1-4) — 1280 이니셜 32 + 이름 · 이름 「사용자 메뉴: 김담당」 · Enter로 열면 첫 항목 · 두 그룹 · Esc는 버튼으로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 800 })
         await t.open()
@@ -701,7 +701,7 @@ const siteSlots = {
             return [r.width, r.height, e.textContent.trim()]
           }),
           [32, 32, "김"],
-          "헤더자 32"
+          "이니셜 32"
         )
         t.eq(
           await btn.locator(".kui-site-account-name").textContent(),

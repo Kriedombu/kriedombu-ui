@@ -1,13 +1,13 @@
 // 글자 세기 · 나누기 한 곳 — 23 CharacterCount · 13 · 14의 한도(use-field-text) · 88 Avatar 첫 글자 · 76 Breadcrumb 자르기가 같은 함수를 쓴다
 // 세는 법 셋: "utf16"(기본 — 브라우저 maxlength · JavaScript length와 같음) · "codepoint"(유니코드 코드 포인트 — 서버가 코드 포인트로 셀 때) ·
-// "grapheme"(보이는 글자 — Intl.Segmenter 글자 묶음: 👍🏽 · 👨‍👩‍👧 · 🇰🇷 · 풀어 쓴 한글 한 음절이 모두 1). 함수를 주면 그 법으로 센다
+// "grapheme"(보이는 글자 — Intl.Segmenter grapheme 클러스터: 👍🏽 · 👨‍👩‍👧 · 🇰🇷 · 풀어 쓴 한글 한 음절이 모두 1). 함수를 주면 그 법으로 센다
 
 /** 세는 법 — 이름이나 함수 */
 export type CountBy =
   "utf16" | "codepoint" | "grapheme" | ((v: string) => number)
 
 let segmenter: Intl.Segmenter | null | undefined
-/** 글자 묶음(보이는 글자)으로 나눈다 — Intl.Segmenter가 없는 곳에서는 코드 포인트로 */
+/** grapheme 클러스터(보이는 글자)으로 나눈다 — Intl.Segmenter가 없는 곳에서는 코드 포인트로 */
 export function graphemes(text: string): string[] {
   if (segmenter === undefined)
     segmenter =

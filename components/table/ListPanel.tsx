@@ -1,8 +1,8 @@
 "use client"
 
 // 화면2r ListPanel — 어드민 목록 한 화면의 템플릿(명세 30의 화면2r · 05 30-32 · 30-33 · 30-35 · 70-7)
-// 패널(48) → 툴바(role=search: 검색 19 · 필터 버튼 36 · 오른쪽 끝 정렬) → 조건 줄(37 + 결과 수) → 표(39 flush) → 페이지(41)
-// 툴바의 값과 주소 잇기는 101(useListQuery). 조건이 생기고 사라져도 표의 위치가 같다(조건 줄 최소 32)
+// 패널(48) → 툴바(role=search: 검색 19 · 필터 버튼 36 · 오른쪽 끝 정렬) → 조건 행(37 + 결과 수) → 표(39 flush) → 페이지(41)
+// 툴바의 값과 주소 잇기는 101(useListQuery). 조건이 생기고 사라져도 표의 위치가 같다(조건 행 최소 32)
 // 원본: 대런 어드민 (admin)/orders/_components/orders-list.tsx:138-274 · kit/toolbar.tsx:29-336 · kit/filter-chips.tsx:10-75 · 데모 복원-D.jsx:57-90 · 110-139 · 컴포넌트.css:392-397 · 409
 import type { ReactNode } from "react"
 
@@ -18,7 +18,7 @@ export type ListPanelProps = DomProps & {
   toolbar?: ReactNode
   /** 오른쪽 끝의 정렬(31 SortMenu) */
   sort?: ReactNode
-  /** 조건 줄(37) — 결과 수는 아래 total · allTotal에서 */
+  /** 조건 행(37) — 결과 수는 아래 total · allTotal에서 */
   conditions?: Omit<
     FilterChipsProps,
     "total" | "allTotal" | "unit" | "isLoading"

@@ -5,7 +5,7 @@
   "import": "import { Legend } from \"kriedombu-ui\"",
   "summary": "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
   "avoid": "값 몇 개는 StatTiles · 비율은 DonutChart",
-  "description": "범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 칸이 고른다",
+  "description": "범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 데이터 포인트를 고른다",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",

@@ -67,7 +67,7 @@ export function ButtonGroup({
   const [stacked, setStacked] = useState(false)
   const items = flatten(children)
   const main = mainIndex(items)
-  // 부모 480 아래에서 숨는 칸(템플릿 액션 바가 넘친 보조를 「더보기」로 접을 때 — data-fold="wide")은 좁은 칸 수에 넣지 않는다
+  // 부모 480 아래에서 숨는 버튼(템플릿 액션 바가 넘친 보조를 「더보기」로 접을 때 — data-fold="wide")은 좁을 때의 버튼 수에 넣지 않는다
   const narrow = items.filter(
     ([, c]) =>
       !(
@@ -81,7 +81,7 @@ export function ButtonGroup({
     const el = ref.current
     if (!el) return
     const style = getComputedStyle(el)
-    // 숨은 칸(템플릿 액션 바의 접힌 쪽 — display: none)은 측정하지 않는다
+    // 숨은 버튼(템플릿 액션 바의 접힌 쪽 — display: none)은 측정하지 않는다
     const buttons = [...el.querySelectorAll<HTMLElement>(".kui-button")].filter(
       (b) => b.getClientRects().length > 0
     )

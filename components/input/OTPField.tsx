@@ -1,6 +1,6 @@
 "use client"
 
-// 인증번호 필드(명세 25) — 실제 입력은 하나(input-otp), 보이는 자리는 여섯. 숫자만 받고 빈칸 · 하이픈 · 글자는 버린다(05 20-31)
+// 인증번호 필드(명세 25) — 실제 입력은 하나(input-otp), 보이는 슬롯은 여섯. 숫자만 받고 빈칸 · 하이픈 · 글자는 버린다(05 20-31)
 import { InputOTP } from "@heroui/react"
 import { useId, useRef, useState } from "react"
 
@@ -68,7 +68,7 @@ export function OTPField({
   const { live } = useFieldLive(rootRef, noteId, Boolean(errorMessage))
   const hasNote = Boolean(errorMessage || description)
   const change = (raw: string) => {
-    // 확인 중에는 자리가 바뀌지 않는다
+    // 확인 중에는 슬롯이 바뀌지 않는다
     if (isPending || isDisabled) return
     const next = digits(raw, maxLength)
     if (next === text) return
@@ -125,7 +125,7 @@ export function OTPField({
         inputClassName="kui-otp-input"
       >
         <InputOTP.Group
-          // 칸은 그림만 — 값은 아래 입력 칸이 읽는다(같은 숫자를 두 번 듣지 않게)
+          // 슬롯은 그림만 — 값은 아래 입력 칸이 읽는다(같은 숫자를 두 번 듣지 않게)
           aria-hidden="true"
           className="kui-otp-group"
           style={{ "--kui-otp-n": maxLength } as React.CSSProperties}

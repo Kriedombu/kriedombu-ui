@@ -32,7 +32,7 @@ export type SplitPaneProps = DomProps & {
   onRatioChange?: (ratio: number) => void
   /** 영역의 최소 너비(px) */
   minSize?: number
-  /** 막대의 이름 */
+  /** 스플리터의 이름 */
   label?: string
   /** 두 영역의 이름(앞 둘) — 영역이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 버튼은 없다 */
   sections?: readonly SplitPaneSection[]
@@ -182,7 +182,7 @@ export function SplitPane({
           role="separator"
           aria-orientation="vertical"
           aria-label={name}
-          // APG Window Splitter — 막대가 크기를 정하는 앞 영역(primary pane) 하나
+          // APG Window Splitter — 스플리터가 크기를 정하는 앞 영역(primary pane) 하나
           aria-controls={startId}
           aria-valuenow={pct(ratio)}
           aria-valuetext={copy.splitPane.value(

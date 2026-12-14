@@ -105,7 +105,7 @@ G1의 `account` 형과 G2의 `user` 형은 한 형태로 맞춘다(웹 · 어드
 #### 정리 — 레퍼런스끼리 같은 것
 1. 헤더 슬롯 순서는 **시스템이 고정**한다(Carbon · Atlassian · Primer Brand · Material 모두). 잎이 순서를 바꾸는 패턴은 없음
 2. 검색 · 주요 액션 · 계정은 **이름 붙은 슬롯**이다(Polaris `searchField` · `userMenu` / Atlassian `Search` · `CreateButton` · `Profile` / Primer `.Search` · `.PrimaryAction` / Carbon utilities)
-3. 계정은 **데이터**로 받는 쪽이 많다(Polaris UserMenu — 이름 · 헤더자 · 그림 · 동작 섹션)
+3. 계정은 **데이터**로 받는 쪽이 많다(Polaris UserMenu — 이름 · 이니셜 · 그림 · 동작 섹션)
 4. 좁은 너비에서 **템플릿이 스스로 옮긴다**(Carbon 햄버거 · Atlassian More 메뉴 · 검색 아이콘 · Material overflow) — 앱이 드로어 안을 다시 그리지 않음
 5. 헤더 위 밴드: Atlassian `Banner`(위 고정 슬롯) · GOV.UK phase banner(헤더 안 끝 · 붙이지 않음). Polaris는 아래(`globalRibbon`). Carbon은 없음
 6. 푸터는 **데이터**(GOV.UK `navigation` 열 · `meta` · 저작권 · 로고)
@@ -145,7 +145,7 @@ G1의 `account` 형과 G2의 `user` 형은 한 형태로 맞춘다(웹 · 어드
 사람이 판정할 것(모양 — 원칙 3 · 하나씩):
 - 좁은 너비 검색 형태 — 아이콘 버튼 → 위 드로어(기본 프리셋 · Atlassian · Primer · Carbon) / 메뉴 드로어 안(D-L1 · D-L3)
 - 주요 액션이 헤더에 보이기 시작하는 너비 — `navWideFrom`과 같게 / 더 좁은 너비부터(기본 프리셋은 640부터 보임) / Atlassian처럼 좁으면 아이콘만(아이콘이 필요)
-- 계정 형태 — 글 링크 · 버튼 · 동그란 헤더자(D-L3) 가운데 시스템 하나(Polaris는 헤더자 + 이름)
+- 계정 형태 — 글 링크 · 버튼 · 동그란 이니셜(D-L3) 가운데 시스템 하나(Polaris는 이니셜 + 이름)
 - 푸터 로고 행 · `groups`(여러 열) 모양
 - D-L3 메뉴 오른쪽 · 글자 로고를 시스템 형태로 바꿀지(바꾸면 억제 8 모두 걷힘 · 남기면 C의 열거형이 필요 — 그때는 D-L3 5 · 6 두 행만 C로)
 - `top` 밴드 슬롯 — 붙은 헤더 밖 위(권고 · 2.4.11 · GOV.UK가 sticky 안내를 제거) / 헤더 안 끝(GOV.UK phase banner 위치)
@@ -311,7 +311,7 @@ B를 고를 때 사람이 판정할 것(모양 — 원칙 3 「컴포넌트의 �
 | --- | --- | --- |
 | `--kui-screen-h` | `components/styles/tokens.css` 42 · 46 — `100vh`, dvh를 알면 `100dvh`. **아무도 바꾸지 않는 고정값** | 템플릿 최소 높이 · 높이: `templates.css` 73(`.kui-focus-grid` min) · 152(`.kui-list-detail-grid` 800부터 height) · 190(`.kui-doc-frame[data-width=full]` 768부터 height) · 252(`.kui-admin-frame` min) · 260(`.kui-admin-side` height) · `notice.css` 444(`.kui-error[data-variant=page]` min) |
 | `--kui-top-h` | 기본 0 · `usePageVar("--kui-top-h")`가 **합**으로 적음 — 지금 적는 이는 `Banner`(55 위 밴드) 하나(`components/card/Banner.tsx` 54) | 위 템플릿 최소 높이에서 모두 뺌 — **위쪽에는 「쓸 수 있는 높이를 줄이는 공식 자리」가 이미 있다** |
-| `--kui-float-h` | 기본 0 · `StickyBar`가 `<html>`(sticky면 스크롤 컨테이너)에 직접 적음(`StickyBar.tsx` 132 — 바 offsetHeight + 계산된 `bottom`, 곧 띄움 `--_gap` + 키버전 올림 `--_lift`). `usePageVar("--kui-float-h")`(큰 값)로도 적을 수 있음 | `base.css` 5-8 `html { scroll-padding-bottom: max(float-h, btt-reach) + 12px }` · `notice.css` 15 토스트 영역. **템플릿 높이 식에는 하나도 없다** |
+| `--kui-float-h` | 기본 0 · `StickyBar`가 `<html>`(sticky면 스크롤 컨테이너)에 직접 적음(`StickyBar.tsx` 132 — 바 offsetHeight + 계산된 `bottom`, 곧 띄움 `--_gap` + 가상 키보드 올림 `--_lift`). `usePageVar("--kui-float-h")`(큰 값)로도 적을 수 있음 | `base.css` 5-8 `html { scroll-padding-bottom: max(float-h, btt-reach) + 12px }` · `notice.css` 15 토스트 영역. **템플릿 높이 식에는 하나도 없다** |
 
 곧 아래쪽은 「포커스 · 앵커 · 토스트가 가리지 않게」(WCAG 2.4.11)만 있고, 「템플릿이 차지할 높이를 줄인다」는 자리가 없다. 위쪽(`--kui-top-h`)과 짝이 맞지 않는다.
 
@@ -365,7 +365,7 @@ StickyBar `position="fixed"`(기본)는 바 **바로 앞 형제**로 스페이�
 | [Carbon v10 — Create flows(커뮤니티 패턴)](https://v10.carbondesignsystem.com/community/patterns/create-flows) | 넓은 tearsheet: 「The button footer is sticky and has a dividing line on top. The form content appears from underneath the sticky footer.」 전체 페이지 흐름은 「bottom sticky footer」(64 → 80px 버튼). 바는 **템플릿 안의 아래 영역**(템플릿 높이 안에서 내용 영역만 스크롤) — 문서 끝 여백 규칙은 따로 적혀 있지 않음 |
 | [Shopify Polaris — Page actions(지원 끝)](https://polaris-react.shopify.com/components/deprecated/page-actions) · [Contextual save bar(지원 끝)](https://polaris-react.shopify.com/components/deprecated/contextual-save-bar) · [App Home 옮기기 안내](https://shopify.dev/docs/apps/build/app-home/migrate-from-polaris-react/page-actions) | 페이지 아래 액션(Save · Delete)은 **흐름 안**(고정 아님) 버튼 그룹. 저장 바는 `Frame` 안에서만(「must be wrapped in the frame component」) — 셸이 슬롯을 쥠. 지금은 App Bridge 저장 바로 옮김 |
 | [GOV.UK 기술 블로그 — sticky elements: functionality and accessibility testing (2018)](https://technology.blog.gov.uk/2018/05/21/sticky-elements-functionality-and-accessibility-testing/) | 붙는 헤더를 **넣지 않기로** 함 — Shift+Tab에서 포커스가 가림 · 기기마다 불안정 · 확대 때 잘림. 「A safer use would be a sticky element positioned over an empty part of the page, or to have the content scroll in a way that it is never overlapped by the sticky element.」 댓글: 확대 때 높이가 작으면 세로 미디어 질의로 풀기(작성자 동의) |
-| [web.dev — The large, small, and dynamic viewport units](https://web.dev/blog/viewport-units) | `svh` = 브라우저 UI가 펼쳐진 작은 화면 · `lvh` = 접힌 큰 화면 · `dvh` = 그때그때(둘 사이 · 갱신은 늦춰짐). 화면 키판은 기본으로 이 단위에 들지 않음 |
+| [web.dev — The large, small, and dynamic viewport units](https://web.dev/blog/viewport-units) | `svh` = 브라우저 UI가 펼쳐진 작은 화면 · `lvh` = 접힌 큰 화면 · `dvh` = 그때그때(둘 사이 · 갱신은 늦춰짐). 화면 키보드는 기본으로 이 단위에 들지 않음 |
 | [MDN — env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env) | 아래 sticky 바 예시 `padding: 1em 1em calc(1em + env(safe-area-inset-bottom))` — 패키지 `.kui-sticky`가 이미 같은 패턴 |
 | [Atlassian — navigation-system layout](https://atlassian.design/components/navigation-system/layout) | 하단 고정 바 컴포넌트는 없음. 사이드바 바닥(SideNavFooter)을 제 영역 안 아래에 둠 — 「근거 없음」(하단 바에 대해) |
 
@@ -377,13 +377,13 @@ StickyBar `position="fixed"`(기본)는 바 **바로 앞 형제**로 스페이�
 
 | | 가. 시스템이 스스로 뺌(C43 · EUI 패턴) | 나. 셸 템플릿의 `bottomBar` 슬롯(Scaffold · Frame 패턴) | 다. 변수만 공식화(지금 어드민 패턴을 문서로) |
 | --- | --- | --- | --- |
-| 무엇 | 하단 고정 바가 「쉬는 높이」(바 높이 + 띄움, 키버전 올림 뺌)를 페이지 변수에 적으면 — ① `--kui-screen-h`가 그만큼 줄고(`calc(100dvh - 그 변수)`) ② 문서 끝 여백은 `html { padding-bottom: 그 변수 }` 한 곳에서(C43 예시 그대로) ③ StickyBar 스페이서 div는 제거. 앱의 바는 이미 공개된 `usePageVar`로 같은 변수에 적기만 함 | `AdminFrame` · `SiteFrame` · `PlainFrame`이 `bottomBar` 슬롯을 받아 템플릿 안 아래 영역(sticky)으로 그림. 템플릿 높이 = 화면, 바는 그 안이라 두 번 셀 일이 없음 | README에 「하단 고정 바를 앱이 그리면 `--kui-screen-h`에서 그 높이를 빼고 body에 여백」을 공식 방법으로 적음 |
+| 무엇 | 하단 고정 바가 「쉬는 높이」(바 높이 + 띄움, 가상 키보드 올림 뺌)를 페이지 변수에 적으면 — ① `--kui-screen-h`가 그만큼 줄고(`calc(100dvh - 그 변수)`) ② 문서 끝 여백은 `html { padding-bottom: 그 변수 }` 한 곳에서(C43 예시 그대로) ③ StickyBar 스페이서 div는 제거. 앱의 바는 이미 공개된 `usePageVar`로 같은 변수에 적기만 함 | `AdminFrame` · `SiteFrame` · `PlainFrame`이 `bottomBar` 슬롯을 받아 템플릿 안 아래 영역(sticky)으로 그림. 템플릿 높이 = 화면, 바는 그 안이라 두 번 셀 일이 없음 | README에 「하단 고정 바를 앱이 그리면 `--kui-screen-h`에서 그 높이를 빼고 body에 여백」을 공식 방법으로 적음 |
 | 패키지 StickyBar 헛 스크롤 | 풀림 — 어디에 두든 문서 = max(화면 − h, 내용) + h | 바를 템플릿 슬롯으로 옮긴 쪽만 풀림. `position="fixed"`를 템플릿 밖에서 쓰면 그대로 | 안 풀림(패키지 바는 앱이 뺄 높이를 모름 — 앱이 또 직접 계산) |
 | 어드민 사이드바 바닥 가림 | 풀림(사이드바 높이도 `--kui-screen-h`) | 풀림(바가 본문 영역 안 · 사이드바 밖) — 단, 바 너비가 본문 영역으로 줄어 형태가 바뀜 | 앱이 뺄 때만 |
 | 어드민 globals.css 우회 | **걷힘** — 검토 바에 `usePageVar(이름, ref)` 한 줄 · `:has()` 두 블록 · `--review-h` · body 여백 지움 | 걷힘 — 검토 바를 `AdminFrame bottomBar`로 전달. 단 로그인(`PlainFrame`)도 슬롯이 있어야 하고, 검토 바는 지금 템플릿 밖 루트 레이아웃에 있어 옮겨야 함(확인 필요) | 남음(공식이 되었을 뿐 — 규칙 578 「앱은 읽기만」과 충돌) |
 | 원칙 1 「시스템이 정하고 화면이 따른다」 | 맞음 — 바는 「나 여기 있다」만 적고, 템플릿 높이 · 문서 끝 · 포커스 여백은 패키지가 계산 | 맞음 — 템플릿이 정함 | 어긋남 — 화면(앱)이 시스템 변수를 계산 |
 | 바꿀 곳(추정) | `tokens.css` 2줄 · `base.css` 1줄 · `StickyBar.tsx` 스페이서 div 제거 + 쉬는 높이 따로 적기 · `page-vars.ts` 이름 하나(또는 `--kui-float-h` 뜻 나눔) · README 4절 · 데모(`/parts/page-vars`) | 템플릿 셋 API · 템플릿 CSS · `check:layers` · 매니페스트 · 예제 페이지 · StickyBar를 화면에서 템플릿으로 끌어올리는 길(포털이나 컨텍스트) — 큰 판 | README 한 섹션 |
-| 위험 · 빈 곳 | ① `--kui-float-h`에는 키버전 올림(`--_lift`)이 들어 있어 그대로 빼면 입력 중 템플릿 높이가 출렁임 → 쉬는 높이를 따로 적어야 함(추정) ② 여백을 `html`로 옮기면 지금 `body` 여백을 쓰는 앱(어드민)이 두 번 셈 — 옮길 때 함께 제거 ③ 바 둘(검토 + 저장)일 때 합인지 큰 것인지 — 지금 규칙은 「큰 것」 | StickyBar는 「한 화면이 정하는 것」(담기 바 · 바뀌면 뜨는 저장 바)인데 템플릿은 레이아웃 층 — 화면이 템플릿 슬롯에 꽂아야 해 컴포지션이 어려워짐. Next App Router에서 layout이 템플릿을 쥐면 page가 slot을 채우는 길이 따로 필요 | 문제를 그대로 두고 이름만 붙임 |
+| 위험 · 빈 곳 | ① `--kui-float-h`에는 가상 키보드 올림(`--_lift`)이 들어 있어 그대로 빼면 입력 중 템플릿 높이가 출렁임 → 쉬는 높이를 따로 적어야 함(추정) ② 여백을 `html`로 옮기면 지금 `body` 여백을 쓰는 앱(어드민)이 두 번 셈 — 옮길 때 함께 제거 ③ 바 둘(검토 + 저장)일 때 합인지 큰 것인지 — 지금 규칙은 「큰 것」 | StickyBar는 「한 화면이 정하는 것」(담기 바 · 바뀌면 뜨는 저장 바)인데 템플릿은 레이아웃 층 — 화면이 템플릿 슬롯에 꽂아야 해 컴포지션이 어려워짐. Next App Router에서 layout이 템플릿을 쥐면 page가 slot을 채우는 길이 따로 필요 | 문제를 그대로 두고 이름만 붙임 |
 | 레퍼런스 | C43 · EUI `affordForDisplacement` · M3 「adding padding to the content」 · 이 패키지의 `--kui-top-h`(위 밴드) 선례와 대칭 | Compose Scaffold · Polaris Frame · Carbon 템플릿 안 아래 영역 | 없음 |
 
 ---
@@ -399,7 +399,7 @@ StickyBar `position="fixed"`(기본)는 바 **바로 앞 형제**로 스페이�
 
 구현 때 사람이 정할 것(모양 판정 아님 · 설계 판정):
 
-- 변수 이름 — `--kui-float-h`의 뜻을 「쉬는 높이」로 바꾸고 키버전 올림은 scroll-padding 쪽만 따로 더할지, 새 이름(예: 위 `--kui-top-h`와 짝인 아래 이름)을 둘지. 레퍼런스에 이름 근거는 없음
+- 변수 이름 — `--kui-float-h`의 뜻을 「쉬는 높이」로 바꾸고 가상 키보드 올림은 scroll-padding 쪽만 따로 더할지, 새 이름(예: 위 `--kui-top-h`와 짝인 아래 이름)을 둘지. 레퍼런스에 이름 근거는 없음
 - 바 둘(검토 + 저장)이 함께일 때 — 쌓아 올려 합으로 셀지(`--kui-top-h`처럼), 지금 규칙대로 큰 것만 셀지. 합이면 두 바의 `bottom`도 쌓아야 함
 - 저장 바 variant의 띄움(`--_gap`)까지 높이에 넣는 것(1-3 곁 2를 같이 고침)
 - 다시 생기지 않게 막는 검사: 어드민 `check-layout.mjs`의 「`--kui-screen-h`를 잠깐 늘려 따라 변하는 요소만 고르기」 패턴을 패키지 브라우저 검사(`check:layout`)로 올리고, 위반 주입은 「변수 식에서 하단 바 높이를 뺌」 → 실패(짧은 페이지 FocusPage · 목록-상세 800+ · 오류 페이지 + StickyBar) → 원복 → 통과
@@ -1030,7 +1030,7 @@ B(열린 슬롯)는 그림으로는 A와 같다(잎이 같은 컴포넌트를 �
 | - | --- | --- | --- | --- |
 | 1 | `components/presets/d-l1/home.tsx:61-115` 앱 컴포넌트 `Banner`(첫 화면 왼쪽 패널 — 34줄 그리드 `lg:grid-cols-[minmax(0,1fr)_17.5rem]`) | 74(상자 88%) · 107(그림 42%) | `div.relative.isolate` > `Rail title="안내" itemSize="full" controls="footer"` > 장마다 글 상자(75줄: 바탕 `linear-gradient(165deg, var(--hero) 35%, var(--hero-deep))` · `md:min-h-[22rem]` · `md:w-[88%]` · `md:pr-[44%]` · `md:[clip-path:polygon(0_0,100%_0,62%_100%,0_100%)]` 비스듬히 자름) → **eyebrow**(77-79: 필 `rounded-[radius*2]` · `bg-(--hero-tag)` · `--kui-x` 600) → **제목**(80-86: `h3` · `--kui-t` · 줄 배열을 한 줄씩) → 글(87-89: `--kui-b` · `--hero-muted` · `max-w-md`) → **액션**(90-100: `ButtonLink` primary · secondary — 장마다 데이터 `SlideModel.actions`) + Rail 밖 **오버랩 그림**(104-112: `absolute inset-y-0 right-0 w-[42%]` · `hidden md:block` · `aria-hidden` · `pointer-events-none` — 장마다가 아니라 행 전체에 하나) | ① 액션 슬롯 없음 — block은 `title` · `description` · `href`뿐이고 `href`면 패널 전체가 `<a>`(`AppLink`)라 안에 버튼을 둘 수 없음(HTML `a`의 내용 모형 — 아래 2절) ② eyebrow 슬롯 없음 ③ 이미지 슬롯 없음 · 패널 끝을 넘는 배치 없음 ④ 바탕이 `--action` 하나(짙은 패널 · 기울기 · 비스듬 자름 없음) ⑤ 제목이 `--kui-s`(잎은 `--kui-t` 여러 줄 — G5) ⑥ 최소 높이 없음(잎 22rem — G4) |
 | 2 | 같은 파일 `:118-139` `BannerArt` | — | 옅은 원(`color-mix(accent 12%)` `size-60`) + 표지 셋(`CoverPhoto` = 패키지 `Photo placeholder="tone"` · `-rotate-12 -translate-x-16` / 가운데 `z-10` / `rotate-12 translate-x-16`) | 그림을 겹쳐 기울이는 꾸밈은 잎 구성. 패키지에 들어갈 것은 「이미지 슬롯」뿐(꾸밈 자체는 근거 없음 — 5절) |
-| 3 | `components/presets/d-l3/profile.tsx:65-216` 앱 컴포넌트 `ProfilePanel`(오른쪽 패널 — `d-l3/home.tsx:36` · `list.tsx:27` 그리드 `lg:grid-cols-[minmax(0,1fr)_18.5rem]` · 쓰는 곳 `home.tsx:100` · `list.tsx:84`) | 0 | 패널(14-15: `bg-(--panel)` · `rounded-(--panel-radius)` · `p-6` · 좁으면 `max-w-md` 가운데) 안에: **프로필 헤더**(116-135: 동그란 80 헤더자 `bg-accent` + `ring-4 ring-surface` · 이름 `--kui-s` bold · 등급 아이콘 줄 · `ButtonLink fullWidth`) → 「내 현황」 `h2` + 흰 영역(140: `bg-surface p-4`) 안 반원 게이지(18-63 SVG · `aria-hidden` · 숫자는 글로) + 점 붙은 두 줄 → 「곧 끝나는 것」 `h2` + 흰 영역(166: `relative mt-6 min-h-32 bg-surface pl-[6.5rem]`) 안 **위로 오버랩된 표지**(167: `absolute -top-6 left-4 w-19` `CoverPhoto` 2:3 — 영역 위 끝을 24px 넘음) · 제목 링크 · 메타 · 기한 · 진행 바(188-200 `aria-hidden`). 손님 형태(91-113)은 동그란 사람 아이콘 + 글 + 로그인 버튼 | 배너가 아니라 **사이드 영역 패널**이다. 패키지로 안 되는 것: ⑦ 큰 동그란 얼굴(`Avatar`는 sm 24 · md 32 · lg 40 · radius 8 — 동그라미 아님 · 고리 없음 — G1 계정 형태와 같은 물음) ⑧ 패널 안 패널(옅은 패널 안 흰 영역 둘 — 카드 안 카드) ⑨ 패널 끝을 넘는 그림(`LinkCard horizontal`의 이미지 영역은 안쪽 여백 안 96) ⑩ 반원 게이지(패키지 `Meter`는 바 — G6 밖) ⑪ 사이드 영역 너비 18.5rem(`Panel` · `DetailPage` 사이드 영역 256 · 320 · half — G7) |
+| 3 | `components/presets/d-l3/profile.tsx:65-216` 앱 컴포넌트 `ProfilePanel`(오른쪽 패널 — `d-l3/home.tsx:36` · `list.tsx:27` 그리드 `lg:grid-cols-[minmax(0,1fr)_18.5rem]` · 쓰는 곳 `home.tsx:100` · `list.tsx:84`) | 0 | 패널(14-15: `bg-(--panel)` · `rounded-(--panel-radius)` · `p-6` · 좁으면 `max-w-md` 가운데) 안에: **프로필 헤더**(116-135: 동그란 80 이니셜 `bg-accent` + `ring-4 ring-surface` · 이름 `--kui-s` bold · 등급 아이콘 줄 · `ButtonLink fullWidth`) → 「내 현황」 `h2` + 흰 영역(140: `bg-surface p-4`) 안 반원 게이지(18-63 SVG · `aria-hidden` · 숫자는 글로) + 점 붙은 두 줄 → 「곧 끝나는 것」 `h2` + 흰 영역(166: `relative mt-6 min-h-32 bg-surface pl-[6.5rem]`) 안 **위로 오버랩된 표지**(167: `absolute -top-6 left-4 w-19` `CoverPhoto` 2:3 — 영역 위 끝을 24px 넘음) · 제목 링크 · 메타 · 기한 · 진행 바(188-200 `aria-hidden`). 손님 형태(91-113)은 동그란 사람 아이콘 + 글 + 로그인 버튼 | 배너가 아니라 **사이드 영역 패널**이다. 패키지로 안 되는 것: ⑦ 큰 동그란 얼굴(`Avatar`는 sm 24 · md 32 · lg 40 · radius 8 — 동그라미 아님 · 고리 없음 — G1 계정 형태와 같은 물음) ⑧ 패널 안 패널(옅은 패널 안 흰 영역 둘 — 카드 안 카드) ⑨ 패널 끝을 넘는 그림(`LinkCard horizontal`의 이미지 영역은 안쪽 여백 안 96) ⑩ 반원 게이지(패키지 `Meter`는 바 — G6 밖) ⑪ 사이드 영역 너비 18.5rem(`Panel` · `DetailPage` 사이드 영역 256 · 320 · half — G7) |
 
 같은 패턴 훑기에서 함께 본 것:
 
@@ -1315,7 +1315,7 @@ B(열린 슬롯)는 그림으로는 A와 같다(잎이 같은 컴포넌트를 �
 **너비 W가(셋 유지) + sticky 가(`DetailPage asideSticky`) + 높이 H가(길면 끔 · C34 받침)** 를 권고한다.
 
 1. **sticky는 열의 속성이다.** 레퍼런스 가운데 sticky를 둔 곳(Primer)은 모두 배치 영역(`Pane`)에 둔다. 이 패키지도 이미 「칸은 줄 높이까지 늘어나 따라올 자리를 가진다」(`DetailPage` 24줄 · 05 94)로 공간을 템플릿에 만들어 두었고, 빠진 것은 「무엇이 sticky인가」를 템플릿이 정하는 한 줄이다. 나(패널마다)는 원칙 1(시스템이 정하고 화면이 따른다)에 어긋나 아무 패널이나 sticky가 되고, 한 사이드 영역 안 패널 둘이 겹치는 새 결함 패턴을 연다
-2. **잎이 잃은 것을 되찾는다.** 가는 앱 컴포넌트(`CommandPanel`)를 감싸지 않고 sticky로 하므로 웹 데모 · 프리셋 명령 영역이 그대로 들어간다. 다는 `SummaryPanel`의 제목 형태 때문에 웹 명령 영역에 쓸 수 없어, sticky가 필요한 잎은 다시 직접 쓴 `sticky`로 억제한다(지금 린트가 못 잡는 패턴 — 1-4)
+2. **잎이 잃은 것을 되찾는다.** 가는 앱 컴포넌트(`CommandPanel`)를 감싸지 않고 sticky로 하므로 웹 데모 · 프리셋 명령 영역이 그대로 들어간다. 다는 `SummaryPanel`의 제목 형태 때문에 웹 명령 영역에 쓸 수 없어, sticky가 필요한 잎은 다시 직접 쓴 `sticky`로 우회한다(지금 린트가 못 잡는 패턴 — 1-4)
 3. **너비는 레퍼런스가 모인 곳에 둔다.** 페이지 안 사이드 영역은 Primer · Carbon · Polaris 모두 256 · 320 안이고 416을 주는 곳은 없다. 웹 명령 영역은 320에서 넘침 없이 들어간다(그림 `d11-after` — 라디오 카드 설명 한 줄 · 버튼 꽉). 넓은 구매 영역은 이미 `half`(최대 448 · 70 화면3 판정)가 있다. 400을 더하면 두 열 시작 너비에서 본문이 부모의 절반 아래로 떨어진다(W나 376 — Every Layout `contentMin` 50%와 어긋남). 다만 「잎 원래 모양에 얼마나 가까운가」는 사람이 그림으로 볼 일이라 W나 · W다를 판정 그림에 함께 그린다
 4. **길면 끄는 지금 결정(05 40-16)을 템플릿으로 올린다.** 한 스크롤을 지키고(제 스크롤 영역은 Tab 자리 · 휠 스크롤이 늘어남), 하단 바를 높이 측정에 넣으면 G14 가(`--kui-screen-h`가 하단 바를 뺌)와 같은 식 하나로 끝난다. 자바스크립트 전 · 꺼짐에는 C34의 `min-height: 480px` 받침으로 낮은 화면에서 풀리게 한다
 

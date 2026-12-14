@@ -32,7 +32,7 @@ export type DetailListProps = DomProps & {
   narrow?: "two" | "stack"
   /** columns variant의 열 수(2-4 — 넷이면 부모 900부터 네 열, 640-899는 두 열) */
   columns?: 2 | 3 | 4
-  /** 줄이 없을 때(05 30-14) — 기본 67 line */
+  /** 항목이 없을 때(05 30-14) — 기본 67 line */
   empty?: ReactNode
 }
 
