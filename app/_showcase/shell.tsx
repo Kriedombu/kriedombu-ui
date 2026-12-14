@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 
 import pkg from "../../package.json"
 import { ShowcaseFrame } from "./frame"
+import { PlayProvider } from "./intro/play"
 import { AREAS, sectionNavs } from "./site"
 import "./showcase.css"
 
@@ -9,13 +10,15 @@ import "./showcase.css"
 export function Showcase({ children }: { children: ReactNode }) {
   return (
     <div className="sc-site" data-kui-theme="seed-8">
-      <ShowcaseFrame
-        nav={AREAS.map(({ href, label }) => ({ href, label }))}
-        sections={sectionNavs()}
-        version={pkg.version}
-      >
-        {children}
-      </ShowcaseFrame>
+      <PlayProvider>
+        <ShowcaseFrame
+          nav={AREAS.map(({ href, label }) => ({ href, label }))}
+          sections={sectionNavs()}
+          version={pkg.version}
+        >
+          {children}
+        </ShowcaseFrame>
+      </PlayProvider>
     </div>
   )
 }

@@ -1,12 +1,13 @@
 "use client"
 
-// 소개 페이지의 「보기 설정」 — 테마 · 밀도 · radius는 이 페이지의 실물 판(Scope)에만 닿고, 라이트 · 다크는 사이트 전체 모드(useTheme — 헤더 버튼과 같은 값)다.
-// 설정은 장식이 아니다: 고르면 판 안의 실제 컴포넌트가 그 토큰 값으로 다시 그려진다
+// 사이트 전체의 「미리보기 설정」 — 테마 · 밀도 · radius 하나를 헤더 설정 메뉴 · 소개 페이지 설정 줄 · 문서의 예제 상자가 함께 쓴다(결정 221).
+// 값은 브라우저에 남겨(localStorage) 페이지를 옮겨도 같다. 라이트 · 다크는 사이트 전체 모드(useTheme — 헤더 버튼과 같은 값)다.
+// 설정은 장식이 아니다: 고르면 판 · 예제 상자 안의 실제 컴포넌트가 그 토큰 값으로 다시 그려진다
 import {
   createContext,
   useContext,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react"
 
@@ -19,6 +20,7 @@ import {
 } from "kriedombu-ui"
 
 import SEEDS from "../../_themes/seeds.json"
+import "./intro.css"
 
 /** 테마 — 이름 붙은 둘(웹 · 어드민 — components/themes)과 시드 색에서 만든 것(app/_themes/seeds.json) */
 export const THEMES: readonly { id: string; name: string; color: string }[] = [
@@ -47,12 +49,86 @@ export function usePlay(): Play {
   return v
 }
 
+/** 저장 — 열쇠 하나에 셋을 함께. 서버 · 첫 그리기는 기본값(웹 · 보통 · 기본) */
+const KEY = "kui-docs-preview"
+type Stored = { theme: string; density: Density; radius: Radius }
+export const PLAY_BASE: Stored = {
+  theme: "web",
+  density: "regular",
+  radius: "base",
+}
+const DENSITY_IDS: readonly string[] = ["compact", "regular", "roomy"]
+const RADIUS_IDS: readonly string[] = ["base", "up"]
+const listeners = new Set<() => void>()
+let cache: { raw: string | null; value: Stored } = {
+  raw: null,
+  value: PLAY_BASE,
+}
+function read(): Stored {
+  let raw: string | null = null
+  try {
+    raw = window.localStorage.getItem(KEY)
+  } catch {
+    // 저장소를 막은 브라우저 — 기본값
+  }
+  if (raw === cache.raw) return cache.value
+  let value = PLAY_BASE
+  try {
+    const v = JSON.parse(raw ?? "{}") as Partial<Stored>
+    value = {
+      theme: THEMES.some((t) => t.id === v.theme) ? v.theme! : PLAY_BASE.theme,
+      density: DENSITY_IDS.includes(v.density ?? "")
+        ? v.density!
+        : PLAY_BASE.density,
+      radius: RADIUS_IDS.includes(v.radius ?? "")
+        ? v.radius!
+        : PLAY_BASE.radius,
+    }
+  } catch {
+    // 깨진 값 — 기본값
+  }
+  cache = { raw, value }
+  return value
+}
+function write(patch: Partial<Stored>) {
+  const next = { ...read(), ...patch }
+  const raw = JSON.stringify(next)
+  cache = { raw, value: next }
+  try {
+    window.localStorage.setItem(KEY, raw)
+  } catch {
+    // 저장하지 못해도 이 페이지에서는 바뀐다
+  }
+  listeners.forEach((l) => l())
+}
+function subscribe(l: () => void) {
+  listeners.add(l)
+  window.addEventListener("storage", l)
+  return () => {
+    listeners.delete(l)
+    window.removeEventListener("storage", l)
+  }
+}
+const serverValue = () => PLAY_BASE
+const setTheme = (v: string) => write({ theme: v })
+const setDensity = (v: Density) => write({ density: v })
+const setRadius = (v: Radius) => write({ radius: v })
+
 export function PlayProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState("web")
-  const [density, setDensity] = useState<Density>("regular")
-  const [radius, setRadius] = useState<Radius>("base")
+  const { theme, density, radius } = useSyncExternalStore(
+    subscribe,
+    read,
+    serverValue
+  )
   const value = useMemo(
-    () => ({ theme, density, radius, setTheme, setDensity, setRadius }),
+    () => ({
+      theme,
+      density,
+      radius,
+      setTheme,
+      setDensity,
+      setRadius,
+    }),
     [theme, density, radius]
   )
   return <PlayContext.Provider value={value}>{children}</PlayContext.Provider>

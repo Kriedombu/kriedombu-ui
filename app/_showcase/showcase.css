@@ -281,3 +281,276 @@ html[data-theme="dark"][data-sc-site][data-kui-theme="seed-8"],
   color: var(--muted);
   font-style: italic;
 }
+
+/* ── 글 문서(시작하기 · 파운데이션 · 패턴 · 템플릿 · 가이드라인) ── */
+/* 예제 상자 아래 한 줄 덧말 */
+.sc-ex-note {
+  margin: 0;
+  padding: var(--kui-space-2) var(--kui-space-4);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+/* 예제 상자 맨 위의 설정 줄(테마 적용 · 색) — 상자 테두리를 함께 쓴다 */
+.sc-ex > .in-ctl {
+  border-bottom: 1px solid var(--border);
+}
+/* 표(색 역할 · 간격 단계 · 모션) — 문서 본문 너비를 다 쓴다 */
+.sc-roles,
+.sc-space,
+.sc-mo-t {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--foreground);
+}
+.sc-roles th,
+.sc-roles td,
+.sc-space th,
+.sc-space td,
+.sc-mo-t th,
+.sc-mo-t td {
+  padding: var(--kui-space-2);
+  border-bottom: 1px solid var(--separator);
+  text-align: start;
+  vertical-align: middle;
+  font-weight: 400;
+}
+.sc-roles thead th,
+.sc-space thead th,
+.sc-mo-t thead th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.sc-roles code,
+.sc-space code,
+.sc-mo-t code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+.sc-roles {
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+.sc-roles tbody th {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.sc-role-sw {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-inline-end: var(--kui-space-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  vertical-align: middle;
+}
+.sc-space-bar {
+  display: block;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.sc-box {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-secondary);
+}
+.sc-gap-name {
+  flex: 0 0 132px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+/* 모션 */
+.sc-mo {
+  display: grid;
+  gap: var(--kui-space-3);
+}
+.sc-mo-track {
+  display: block;
+  width: 160px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--surface-secondary);
+}
+.sc-mo-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  transition-property: transform;
+}
+.sc-mo-dot[data-on] {
+  transform: translateX(144px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-mo-dot {
+    transition: none;
+  }
+}
+/* 밀도 · radius 견줌 — 값마다 한 칸 */
+.sc-axis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--kui-card-r);
+  overflow: hidden;
+}
+.sc-axis[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sc-axis > * {
+  min-width: 0;
+}
+.sc-axis-c {
+  height: 100%;
+  padding: var(--kui-space-5);
+  border-inline-start: 1px solid var(--border);
+  background: var(--page);
+  color: var(--foreground);
+}
+.sc-axis > :first-child .sc-axis-c {
+  border-inline-start: 0;
+}
+.sc-axis-l {
+  display: block;
+  margin-bottom: var(--kui-space-4);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+@media (max-width: 799px) {
+  .sc-axis,
+  .sc-axis[data-count="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sc-axis-c {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+  }
+  .sc-axis > :first-child .sc-axis-c {
+    border-top: 0;
+  }
+}
+
+/* ── 검색 결과 ── */
+.sc-docs[data-solo] {
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
+}
+.sc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kui-space-2);
+}
+.sc-chip {
+  display: inline-flex;
+  gap: var(--kui-space-2);
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--kui-space-3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sc-chip span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.sc-chip[aria-pressed="true"] {
+  border-color: var(--foreground);
+  background: var(--sc-sel);
+  font-weight: 600;
+}
+.sc-chip:focus-visible,
+.sc-hit:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.sc-hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--separator);
+}
+.sc-hit {
+  display: grid;
+  gap: 2px;
+  padding: var(--kui-space-3) var(--kui-space-2);
+  border-bottom: 1px solid var(--separator);
+  color: var(--foreground);
+  text-decoration: none;
+}
+.sc-hit:hover {
+  background: var(--hover);
+}
+.sc-hit-path,
+.sc-hit-by {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.sc-hit-title {
+  color: var(--link);
+  font-weight: 600;
+}
+.sc-hit-title small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.sc-hit-desc {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.sc-hit mark {
+  background: var(--sc-mark);
+  color: inherit;
+  border-radius: 2px;
+}
+
+/* 문서 표 — 본문 너비를 다 쓰고, 이름(첫 칸) · 코드 낱말은 끊지 않는다(좁으면 표가 가로로 스크롤) */
+.sc-table {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sc-table th,
+.sc-table td {
+  padding: var(--kui-space-2) var(--kui-space-3) var(--kui-space-2) 0;
+  border-bottom: 1px solid var(--separator);
+  text-align: start;
+  vertical-align: top;
+  font-weight: 400;
+  word-break: keep-all;
+}
+.sc-table td {
+  min-width: 120px;
+}
+.sc-table thead th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sc-table tbody th {
+  font-weight: 600;
+}
+.sc-table tbody th code,
+.sc-table tbody th a {
+  white-space: nowrap;
+}

@@ -1,23 +1,19 @@
 import type { Metadata } from "next"
-import { PageHead } from "kriedombu-ui"
+import { Suspense } from "react"
+
+import { searchIndex } from "../../_showcase/search-index"
+import { SearchResults } from "../../_showcase/search-results"
 
 export const metadata: Metadata = { title: "검색 결과" }
 
-type Props = { searchParams: Promise<{ q?: string | string[] }> }
-
-/** 검색 결과(설계 7-3) — 골격. 색인 · 종류 칩 · 결과 줄은 6단계에서 */
-export default async function SearchPage({ searchParams }: Props) {
-  const raw = (await searchParams).q
-  const q = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? ""
+/** 검색 결과 — 색인(컴포넌트 · 템플릿 · 글 문서의 페이지와 절)은 빌드 때 만들고, 주소의 ?q=는 브라우저에서 읽어 맞춘다 */
+export default function SearchPage() {
   return (
-    <div className="sc-docs" data-wide="">
-      <div />
+    <div className="sc-docs" data-wide="" data-solo="">
       <div className="sc-main">
-        <PageHead
-          title="검색 결과"
-          size="display"
-          {...(q && { description: `「${q}」` })}
-        />
+        <Suspense fallback={null}>
+          <SearchResults index={searchIndex()} />
+        </Suspense>
       </div>
     </div>
   )

@@ -23,7 +23,7 @@ import { Board } from "./intro/board"
 import { Foundations } from "./intro/foundations"
 import { FixedLive, LiveBox, QuickStartLive } from "./intro/live"
 import { Patterns, type ExamplePage } from "./intro/patterns"
-import { PlayPage, PlayProvider } from "./intro/play"
+import { PlayPage } from "./intro/play"
 import { Stage } from "./intro/stage"
 import { Themes } from "./intro/themes"
 import { ALL_MANIFESTS } from "./manifest"
@@ -190,225 +190,217 @@ function Section({
 
 export function Home() {
   return (
-    <PlayProvider>
-      <PlayPage>
-        <section className="in-hero" aria-labelledby="intro-title">
-          <Container>
-            <div className="in-hero-t">
-              <p className="in-over">
-                kriedombu-ui <span>v{pkg.version}</span>
-              </p>
-              <h1 id="intro-title" className="in-h1">
-                규칙을 코드로 지키게 하는 React 디자인 시스템
-              </h1>
-              <p className="in-lead">
-                웹과 어드민이 함께 쓰는 컴포넌트 · 템플릿 · 토큰을 한 패키지로
-                냅니다. 화면이 고르는 것은 색 · 밀도 · 배치뿐이고, 그 밖은
-                컴포지션 린트와 렌더 검사가 지킵니다.
-              </p>
-              <div className="in-hero-a">
-                <ButtonLink
-                  href={REPO}
-                  target="_blank"
-                  startIcon={<GitBranch />}
-                >
-                  GitHub 저장소
-                </ButtonLink>
-                <ButtonLink href="/get-started" variant="outline">
-                  시작하기
-                </ButtonLink>
-              </div>
-            </div>
-            <Board />
-            <p className="in-cap">
-              위 판은 그림이 아니라 패키지의 컴포넌트 그대로입니다. 설정을
-              바꾸면 같은 컴포넌트가 다른 토큰 값으로 다시 그려집니다.
+    <PlayPage>
+      <section className="in-hero" aria-labelledby="intro-title">
+        <Container>
+          <div className="in-hero-t">
+            <p className="in-over">
+              kriedombu-ui <span>v{pkg.version}</span>
             </p>
-          </Container>
-        </section>
-
-        <div className="in-nav">
-          <Container>
-            <AnchorNav label="이 페이지의 섹션" items={SECTIONS} />
-          </Container>
-        </div>
-
-        <Section
-          id="foundations"
-          title="파운데이션"
-          description="색 · 글 · 크기 · radius는 모두 토큰에서 나옵니다. 장부의 줄을 고르면 그 토큰이 닿는 자리가 옆 컴포넌트에 표시됩니다."
-        >
-          <Foundations />
-        </Section>
-
-        <Section
-          id="components"
-          title="컴포넌트"
-          description={`${COMPONENTS.length}개 가운데 묶음마다 대표만 놓았습니다. 모두 누르고 입력할 수 있는 실제 컴포넌트입니다.`}
-        >
-          <Stage
-            groups={COMPONENT_GROUPS.map((g) => [g.name, g.items.length])}
-          />
-        </Section>
-
-        <Section
-          id="themes"
-          title="테마와 밀도"
-          description="화면이 고르는 것은 테마 하나 · 밀도 하나 · radius 하나입니다. 같은 코드가 설정에 따라 어떻게 달라지는지 나란히 놓았습니다."
-        >
-          <Themes />
-        </Section>
-
-        <Section
-          id="patterns"
-          title="패턴과 예제"
-          description={`페이지는 템플릿에서 시작합니다. 셸 템플릿 ${examples.frames.length}개와 페이지 템플릿 ${examples.pages.length}개가 영역을 정해 두고, 앱은 데이터만 넣습니다. 아래는 패키지에 함께 실리는 예제 페이지입니다.`}
-        >
-          <Patterns pages={PAGES} />
-        </Section>
-
-        <Section
-          id="implementation"
-          title="구현"
-          description="기반 라이브러리 위에 규칙을 얹고, 그 규칙을 린트와 검사로 지킵니다."
-        >
-          <div className="in-impl">
-            <div className="in-origin">
-              {ORIGIN.map((o) => (
-                <div key={o.title} className="in-origin-c">
-                  <h3 className="in-h3">{o.title}</h3>
-                  <p className="in-note">{o.note}</p>
-                  <dl>
-                    {o.rows.map(([k, v]) => (
-                      <div key={k}>
-                        <dt>{k}</dt>
-                        <dd>{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ))}
-            </div>
-
-            <div className="in-pair">
-              <div className="in-pair-h">
-                <h3 className="in-h3">쓰는 코드와 그 결과</h3>
-                <p className="in-note">
-                  README의 코드 그대로입니다. 문서의 코드 예는 게이트가
-                  컴파일하고 린트합니다.
-                </p>
-              </div>
-              <div className="in-pair-code">
-                <CodeBlock lang="tsx">{QUICK}</CodeBlock>
-              </div>
-              <LiveBox>
-                <QuickStartLive />
-              </LiveBox>
-            </div>
-
-            <div className="in-pair">
-              <div className="in-pair-h">
-                <h3 className="in-h3">규칙을 벗어난 코드는 린트가 막습니다</h3>
-                <p className="in-note">
-                  컴포넌트 모양을 덮어쓰거나 그리드를 직접 짜면{" "}
-                  <Code>pnpm lint</Code>가 실패하고, 메시지가 대신 쓸 것을 알려
-                  줍니다.
-                </p>
-              </div>
-              <div className="in-pair-code">
-                <CodeBlock lang="tsx">{BAD}</CodeBlock>
-                <ul className="in-lint" aria-label="린트 결과">
-                  {LINT.map(([at, rule, msg]) => (
-                    <li key={at}>
-                      <span className="in-lint-at">{at}</span>
-                      <span className="in-lint-m">{msg}</span>
-                      <code className="in-lint-r">{rule}</code>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="in-pair-code">
-                <CodeBlock lang="tsx">{GOOD}</CodeBlock>
-                <LiveBox>
-                  <FixedLive />
-                </LiveBox>
-              </div>
+            <h1 id="intro-title" className="in-h1">
+              규칙을 코드로 지키게 하는 React 디자인 시스템
+            </h1>
+            <p className="in-lead">
+              웹과 어드민이 함께 쓰는 컴포넌트 · 템플릿 · 토큰을 한 패키지로
+              냅니다. 화면이 고르는 것은 색 · 밀도 · 배치뿐이고, 그 밖은
+              컴포지션 린트와 렌더 검사가 지킵니다.
+            </p>
+            <div className="in-hero-a">
+              <ButtonLink href={REPO} target="_blank" startIcon={<GitBranch />}>
+                GitHub 저장소
+              </ButtonLink>
+              <ButtonLink href="/get-started" variant="outline">
+                시작하기
+              </ButtonLink>
             </div>
           </div>
-        </Section>
+          <Board />
+          <p className="in-cap">
+            위 판은 그림이 아니라 패키지의 컴포넌트 그대로입니다. 설정을 바꾸면
+            같은 컴포넌트가 다른 토큰 값으로 다시 그려집니다.
+          </p>
+        </Container>
+      </section>
 
-        <Section
-          id="repository"
-          title="저장소"
-          description="문서와 변경 기록은 GitHub에 공개되어 있습니다."
-        >
-          <dl className="in-repo">
-            <div>
-              <dt>GitHub</dt>
-              <dd>
-                <TextLink href={REPO} isExternal>
-                  Kriedombu/kriedombu-ui-readme-preview
-                </TextLink>
-                <span className="in-note">
-                  README · 문서 · 변경 기록이 공개된 저장소입니다. 패키지 소스
-                  저장소는 비공개입니다.
-                </span>
-              </dd>
+      <div className="in-nav">
+        <Container>
+          <AnchorNav label="이 페이지의 섹션" items={SECTIONS} />
+        </Container>
+      </div>
+
+      <Section
+        id="foundations"
+        title="파운데이션"
+        description="색 · 글 · 크기 · radius는 모두 토큰에서 나옵니다. 장부의 줄을 고르면 그 토큰이 닿는 자리가 옆 컴포넌트에 표시됩니다."
+      >
+        <Foundations />
+      </Section>
+
+      <Section
+        id="components"
+        title="컴포넌트"
+        description={`${COMPONENTS.length}개 가운데 묶음마다 대표만 놓았습니다. 모두 누르고 입력할 수 있는 실제 컴포넌트입니다.`}
+      >
+        <Stage groups={COMPONENT_GROUPS.map((g) => [g.name, g.items.length])} />
+      </Section>
+
+      <Section
+        id="themes"
+        title="테마와 밀도"
+        description="화면이 고르는 것은 테마 하나 · 밀도 하나 · radius 하나입니다. 같은 코드가 설정에 따라 어떻게 달라지는지 나란히 놓았습니다."
+      >
+        <Themes />
+      </Section>
+
+      <Section
+        id="patterns"
+        title="패턴과 예제"
+        description={`페이지는 템플릿에서 시작합니다. 셸 템플릿 ${examples.frames.length}개와 페이지 템플릿 ${examples.pages.length}개가 영역을 정해 두고, 앱은 데이터만 넣습니다. 아래는 패키지에 함께 실리는 예제 페이지입니다.`}
+      >
+        <Patterns pages={PAGES} />
+      </Section>
+
+      <Section
+        id="implementation"
+        title="구현"
+        description="기반 라이브러리 위에 규칙을 얹고, 그 규칙을 린트와 검사로 지킵니다."
+      >
+        <div className="in-impl">
+          <div className="in-origin">
+            {ORIGIN.map((o) => (
+              <div key={o.title} className="in-origin-c">
+                <h3 className="in-h3">{o.title}</h3>
+                <p className="in-note">{o.note}</p>
+                <dl>
+                  {o.rows.map(([k, v]) => (
+                    <div key={k}>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          <div className="in-pair">
+            <div className="in-pair-h">
+              <h3 className="in-h3">쓰는 코드와 그 결과</h3>
+              <p className="in-note">
+                README의 코드 그대로입니다. 문서의 코드 예는 게이트가 컴파일하고
+                린트합니다.
+              </p>
             </div>
-            <div>
-              <dt>README</dt>
-              <dd>
-                <TextLink href={`${REPO}#readme`} isExternal>
-                  소개 · 문서 목차 · Quick start
-                </TextLink>
-              </dd>
+            <div className="in-pair-code">
+              <CodeBlock lang="tsx">{QUICK}</CodeBlock>
             </div>
-            <div>
-              <dt>설치</dt>
-              <dd>
-                <CodeBlock lang="sh">{`pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v${pkg.version}`}</CodeBlock>
-                <span className="in-note">
-                  버전 태그에서 받습니다. 소스 저장소를 읽을 수 있는 GitHub
-                  계정이 필요합니다. 설정 순서는{" "}
-                  <TextLink href="/get-started">시작하기</TextLink>에 있습니다.
-                </span>
-              </dd>
+            <LiveBox>
+              <QuickStartLive />
+            </LiveBox>
+          </div>
+
+          <div className="in-pair">
+            <div className="in-pair-h">
+              <h3 className="in-h3">규칙을 벗어난 코드는 린트가 막습니다</h3>
+              <p className="in-note">
+                컴포넌트 모양을 덮어쓰거나 그리드를 직접 짜면{" "}
+                <Code>pnpm lint</Code>가 실패하고, 메시지가 대신 쓸 것을 알려
+                줍니다.
+              </p>
             </div>
-            <div>
-              <dt>요구 환경</dt>
-              <dd>
-                {`React ${dep.react} · HeroUI ${dep["@heroui/react"]} · Tailwind CSS ${dep.tailwindcss} · Next.js ${dep.next}(선택)`}
-              </dd>
+            <div className="in-pair-code">
+              <CodeBlock lang="tsx">{BAD}</CodeBlock>
+              <ul className="in-lint" aria-label="린트 결과">
+                {LINT.map(([at, rule, msg]) => (
+                  <li key={at}>
+                    <span className="in-lint-at">{at}</span>
+                    <span className="in-lint-m">{msg}</span>
+                    <code className="in-lint-r">{rule}</code>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div>
-              <dt>라이선스</dt>
-              <dd>
-                <TextLink href={`${REPO}/blob/main/LICENSE`} isExternal>
-                  MIT
-                </TextLink>
-              </dd>
+            <div className="in-pair-code">
+              <CodeBlock lang="tsx">{GOOD}</CodeBlock>
+              <LiveBox>
+                <FixedLive />
+              </LiveBox>
             </div>
-            <div>
-              <dt>변경 기록</dt>
-              <dd>
-                <TextLink href={`${REPO}/blob/main/CHANGELOG.md`} isExternal>
-                  v{pkg.version} — CHANGELOG
-                </TextLink>
-              </dd>
-            </div>
-            <div>
-              <dt>시드 테마</dt>
-              <dd>
-                <Code>npx kriedombu-ui theme --seed &quot;#2d76c5&quot;</Code>
-                <span className="in-note">
-                  이 페이지의 시드 테마 {SEEDS.length}개도 같은 생성기로
-                  만들었습니다.
-                </span>
-              </dd>
-            </div>
-          </dl>
-        </Section>
-      </PlayPage>
-    </PlayProvider>
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        id="repository"
+        title="저장소"
+        description="문서와 변경 기록은 GitHub에 공개되어 있습니다."
+      >
+        <dl className="in-repo">
+          <div>
+            <dt>GitHub</dt>
+            <dd>
+              <TextLink href={REPO} isExternal>
+                Kriedombu/kriedombu-ui-readme-preview
+              </TextLink>
+              <span className="in-note">
+                README · 문서 · 변경 기록이 공개된 저장소입니다. 패키지 소스
+                저장소는 비공개입니다.
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>README</dt>
+            <dd>
+              <TextLink href={`${REPO}#readme`} isExternal>
+                소개 · 문서 목차 · Quick start
+              </TextLink>
+            </dd>
+          </div>
+          <div>
+            <dt>설치</dt>
+            <dd>
+              <CodeBlock lang="sh">{`pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v${pkg.version}`}</CodeBlock>
+              <span className="in-note">
+                버전 태그에서 받습니다. 소스 저장소를 읽을 수 있는 GitHub 계정이
+                필요합니다. 설정 순서는{" "}
+                <TextLink href="/get-started">시작하기</TextLink>에 있습니다.
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>요구 환경</dt>
+            <dd>
+              {`React ${dep.react} · HeroUI ${dep["@heroui/react"]} · Tailwind CSS ${dep.tailwindcss} · Next.js ${dep.next}(선택)`}
+            </dd>
+          </div>
+          <div>
+            <dt>라이선스</dt>
+            <dd>
+              <TextLink href={`${REPO}/blob/main/LICENSE`} isExternal>
+                MIT
+              </TextLink>
+            </dd>
+          </div>
+          <div>
+            <dt>변경 기록</dt>
+            <dd>
+              <TextLink href={`${REPO}/blob/main/CHANGELOG.md`} isExternal>
+                v{pkg.version} — CHANGELOG
+              </TextLink>
+            </dd>
+          </div>
+          <div>
+            <dt>시드 테마</dt>
+            <dd>
+              <Code>npx kriedombu-ui theme --seed &quot;#2d76c5&quot;</Code>
+              <span className="in-note">
+                이 페이지의 시드 테마 {SEEDS.length}개도 같은 생성기로
+                만들었습니다.
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </Section>
+    </PlayPage>
   )
 }

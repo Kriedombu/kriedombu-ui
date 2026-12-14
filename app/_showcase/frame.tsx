@@ -7,11 +7,13 @@ import { GitBranch } from "lucide-react"
 import {
   SiteFrame,
   type SiteFrameSectionNav,
+  type Density,
+  type Radius,
   type SiteFrameSettings,
 } from "kriedombu-ui"
 import { NextNavLocation } from "kriedombu-ui/next"
 
-import SEEDS from "../_themes/seeds.json"
+import { PLAY_BASE, THEMES, usePlay } from "./intro/play"
 import type { AreaKey } from "./site"
 
 /** 문서 사이트(쇼케이스 재설계 — 설계 2판 6절)의 셸 — 헤더(로고 → 주 메뉴 여섯 → 문서 검색 → 미리보기 설정 → 모드 → GitHub) · 푸터.
@@ -20,16 +22,10 @@ import type { AreaKey } from "./site"
 const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
 const TOOLS = [{ href: REPO, label: "GitHub", icon: <GitBranch /> }]
 
-/** 미리보기 설정 값 — 기본값은 주소에서 뺀다 */
-const BASE = { theme: "default", density: "regular", radius: "base" } as const
-type Key = keyof typeof BASE
-/** 테마 색 점 — 기본 · 웹은 대런 웹 강조색, 어드민은 대런 어드민 강조색(components/themes), 시드는 app/_themes/seeds.json */
-const THEMES = [
-  { value: "default", label: "기본", swatch: "#5d811e" },
-  { value: "web", label: "웹", swatch: "#5d811e" },
-  { value: "admin", label: "어드민", swatch: "#56771c" },
-  ...SEEDS.map((s) => ({ value: s.id, label: s.name, swatch: s.seed })),
-]
+/** 미리보기 설정 — 선택지는 「주소를 바꾸는 링크」(SiteFrame settings 슬롯의 형식)다. 고르면 주소의 ?theme · ?density · ?radius를 사이트 전체 설정(intro/play.tsx)에 옮기고 주소에서는 지운다.
+ * 그래서 헤더에서 고른 것 · 소개 페이지 설정 줄에서 고른 것이 같은 값이고, 페이지를 옮겨도 남는다(결정 221) */
+type Key = "theme" | "density" | "radius"
+const KEYS: readonly Key[] = ["theme", "density", "radius"]
 const DENSITIES = [
   { value: "compact", label: "촘촘" },
   { value: "regular", label: "보통" },
@@ -40,34 +36,37 @@ const RADII = [
   { value: "up", label: "한 단계 둥글게" },
 ]
 
-function settingsFor(pathname: string, search: string): SiteFrameSettings {
-  const now = new URLSearchParams(search)
-  const value = (k: Key) => now.get(k) ?? BASE[k]
-  const href = (k: Key, v: string) => {
+function settingsFor(
+  pathname: string,
+  search: string,
+  now: Record<Key, string>
+): SiteFrameSettings {
+  const href = (patch: Partial<Record<Key, string>>) => {
     const next = new URLSearchParams(search)
-    if (v === BASE[k]) next.delete(k)
-    else next.set(k, v)
-    const qs = next.toString()
-    return qs ? `${pathname}?${qs}` : pathname
+    for (const k of KEYS) next.delete(k)
+    for (const [k, v] of Object.entries(patch)) next.set(k, v)
+    return `${pathname}?${next}`
   }
-  const reset = new URLSearchParams(search)
-  for (const k of Object.keys(BASE)) reset.delete(k)
   const option =
     (k: Key) => (o: { value: string; label: string; swatch?: string }) => ({
       label: o.label,
-      href: href(k, o.value),
-      isCurrent: value(k) === o.value,
+      href: href({ [k]: o.value }),
+      isCurrent: now[k] === o.value,
       ...(o.swatch && { swatch: o.swatch }),
     })
   return {
     label: "미리보기 설정",
     description:
-      "문서 안 미리보기 상자에만 닿습니다. 문서 글 · 사이드바 · 헤더는 그대로입니다.",
+      "예제 상자 · 소개 페이지의 실제 컴포넌트가 이 값으로 그려집니다. 어느 페이지에서 바꿔도 사이트 전체에 같은 값입니다. 문서 글 · 사이드바 · 헤더는 그대로입니다.",
     groups: [
       {
         label: "테마",
         description: "컴포넌트의 색 묶음(강조 · 바탕 · 글 · 선)을 바꿉니다.",
-        options: THEMES.map(option("theme")),
+        options: THEMES.map((t) => ({
+          value: t.id,
+          label: t.name,
+          swatch: t.color,
+        })).map(option("theme")),
       },
       {
         label: "밀도",
@@ -79,14 +78,11 @@ function settingsFor(pathname: string, search: string): SiteFrameSettings {
         label: "Radius",
         description: "버튼 · 입력 · 카드 · 다이얼로그의 radius를 바꿉니다.",
         options: RADII.map(option("radius")),
-        detail: "기본 6 · 8 · 12 / 한 단계 둥글게 8 · 12 · 16",
+        detail: "버튼 4 · 6 · 8 / 한 단계 둥글게 6 · 8 · 12",
       },
     ],
-    reset: {
-      label: "기본값으로",
-      href: reset.toString() ? `${pathname}?${reset}` : pathname,
-    },
-    note: "라이트 · 다크는 헤더의 모드 버튼입니다 — 문서 사이트 전체에 닿습니다.",
+    reset: { label: "기본값으로", href: href({ ...PLAY_BASE }) },
+    note: "라이트 · 다크는 헤더의 모드 버튼입니다.",
   }
 }
 
@@ -127,6 +123,28 @@ export function ShowcaseFrame({
   const pathname = usePathname()
   const [search, setSearch] = useState("")
   const area = areaOf(pathname)
+  const play = usePlay()
+  const { setTheme, setDensity, setRadius } = play
+  // 주소의 설정 값 → 사이트 전체 설정으로 옮기고 주소에서 지운다(설정 링크를 누른 때 · 설정이 든 링크로 들어온 때)
+  useEffect(() => {
+    const sp = new URLSearchParams(search)
+    if (!KEYS.some((k) => sp.has(k))) return
+    const theme = sp.get("theme")
+    const density = sp.get("density")
+    const radius = sp.get("radius")
+    if (theme && THEMES.some((t) => t.id === theme)) setTheme(theme)
+    if (density && DENSITIES.some((d) => d.value === density))
+      setDensity(density as Density)
+    if (radius && RADII.some((r) => r.value === radius))
+      setRadius(radius as Radius)
+    for (const k of KEYS) sp.delete(k)
+    const qs = sp.toString()
+    window.history.replaceState(
+      null,
+      "",
+      `${pathname}${qs ? `?${qs}` : ""}${window.location.hash}`
+    )
+  }, [search, pathname, setTheme, setDensity, setRadius])
   // 드로어 · 팝오버는 body 아래로 띄워져(portal) 사이트 색 래퍼(.sc-site) 밖이다 — 문서에 있는 동안 html에도 사이트 테마를 건다.
   // 오버레이는 하이드레이션 뒤에만 열리므로 첫 렌더에는 닿지 않는다. 떠날 때(검토 캔버스로 옮겨 감) 되돌린다
   useEffect(() => {
@@ -155,7 +173,7 @@ export function ShowcaseFrame({
           placeholder: "문서 검색",
         }}
         tools={TOOLS}
-        settings={settingsFor(pathname, search)}
+        settings={settingsFor(pathname, search, play)}
         {...(area && { sectionNav: sections[area] })}
         footer={{
           lines: [
