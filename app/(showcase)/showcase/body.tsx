@@ -30,6 +30,7 @@ import {
 import SEEDS from "../../_themes/seeds.json"
 import { ExampleThumb } from "./example-thumb"
 import { Gallery } from "./gallery"
+import { partsHref } from "./parts/path"
 
 export type Counts = {
   parts: number
@@ -261,6 +262,8 @@ export function ShowcaseBody({
             id: l.en,
             label: `${l.name} (${l.en})`,
             value: l.count,
+            // 결정 206 — 모양 · 배치는 그대로, 그 단계를 건 컴포넌트 목록으로 가는 링크만
+            href: partsHref({ layer: l.en.toLowerCase() }),
           }))}
         />
       </Stack>

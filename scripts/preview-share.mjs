@@ -152,9 +152,19 @@ async function start() {
 
   // 4. 공개 주소로 확인 — 쇼케이스(/) · 컴포넌트 페이지 · 가이드 · 예제 페이지가 200 · / 는 쇼케이스(예제 미리보기 iframe)이고 판정 표시가 없다 ·
   //    예제 페이지는 같은 출처 iframe을 허용한다(frame-ancestors 'self' — 결정 203) · 미리보기 iframe은 링크 밖 · 가이드는 쇼케이스 셸(결정 204) ·
-  //    미리보기 iframe은 서버 HTML에 없음(보일 때 만듦 — 결정 205)
+  //    미리보기 iframe은 서버 HTML에 없음(보일 때 만듦 — 결정 205) · /parts 목록과 조건 주소(결정 206)
   const bad = []
-  for (const p of ["/", "/parts/button", "/guide", "/examples/list-page"]) {
+  const COMBO = `/parts?layer=molecules&group=${encodeURIComponent("선택")}&q=check`
+  for (const p of [
+    "/",
+    "/parts/button",
+    "/guide",
+    "/examples/list-page",
+    "/parts",
+    "/parts?layer=atoms",
+    "/parts?q=button",
+    COMBO,
+  ]) {
     const res = await fetch(publicUrl + p, {
       headers: { "ngrok-skip-browser-warning": "1" },
     }).catch((e) => ({
@@ -180,8 +190,14 @@ async function start() {
     // 결정 204 — 미리보기 iframe은 링크 밖(a 안에 대화형 콘텐츠 없음) · 가이드도 쇼케이스 셸(메뉴의 /#gallery)
     if (p === "/" && /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<iframe/.test(html))
       bad.push("/ 의 미리보기 iframe이 링크(a) 안에 있음")
-    if (p === "/guide" && !html.includes('href="/#gallery"'))
+    if (p === "/guide" && !html.includes('href="/#examples"'))
       bad.push("/guide 에 쇼케이스 헤더가 없음")
+    // 결정 206 — /parts 는 쇼케이스 셸 안 목록(주소 조건으로 거른 결과 수)
+    if (p.startsWith("/parts") && !p.startsWith("/parts/")) {
+      if (!html.includes('href="/#examples"'))
+        bad.push(`${p} 에 쇼케이스 헤더가 없음`)
+      if (!/전체 \d+개/.test(html)) bad.push(`${p} 가 컴포넌트 목록이 아님`)
+    }
     if (
       p.startsWith("/examples/") &&
       !/frame-ancestors 'self'/.test(
