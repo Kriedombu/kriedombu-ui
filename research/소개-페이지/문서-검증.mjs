@@ -69,7 +69,7 @@ for (const [w, h] of QUICK
       check(`${T} id 겹침 없음`, dup.length === 0, dup.join(" "))
       for (const href of await page.evaluate(() =>
         [...document.querySelectorAll(".sc-main a[href]")]
-          // 예제 상자 안의 링크는 견본 내용(가짜 주소)이라 뺀다
+          // 예제 상자 안의 링크는 데모 내용(가짜 주소)이라 뺀다
           .filter((a) => !a.closest(".sc-ex-pv, .sc-axis"))
           .map((a) => a.getAttribute("href"))
       )) {
@@ -148,7 +148,7 @@ for (const [w, h] of QUICK
   await page.waitForTimeout(300)
   const home = await page.locator(".in-hero").getByRole("link", { name: /GitHub/ }).first().evaluate((el) => getComputedStyle(el).backgroundColor)
   check("소개 페이지도 같은 테마", home === after, `${home} / ${after}`)
-  await page.locator(".in-hero").getByRole("button", { name: "웹", exact: true }).click()
+  await page.locator(".in-hero").getByRole("button", { name: "크리돔부", exact: true }).click()
   await page.goto(BASE + "/patterns")
   await page.waitForSelector("html[data-kui-hydrated]")
   await page.waitForTimeout(300)

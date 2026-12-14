@@ -1,6 +1,6 @@
 "use client"
 
-// 문서 페이지의 「움직이는 실물」 — 색 역할 값 읽기 · 모션 재생 · 예제 페이지 틀 · 테마 설정 줄 · 스코프 예.
+// 문서 페이지의 「움직이는 실물」 — 색 역할 값 읽기 · 모션 재생 · 예제 페이지 템플릿 · 테마 설정 줄 · 스코프 예.
 // 모두 사이트 전체 미리보기 설정(intro/play.tsx)을 따른다
 import { useCallback, useLayoutEffect, useRef, useState } from "react"
 
@@ -111,7 +111,7 @@ export function MotionDemo({
             <th scope="col">토큰</th>
             <th scope="col">값</th>
             <th scope="col">쓰는 곳</th>
-            <th scope="col">움직임</th>
+            <th scope="col">모션</th>
           </tr>
         </thead>
         <tbody>
@@ -147,7 +147,7 @@ const WIDTHS = [
   { value: "narrow", label: "좁게 390" },
 ]
 
-/** 예제 페이지 틀 — 그림이 아니라 그 주소를 그대로 띄운다. 너비를 바꿔 좁은 화면의 배치를 본다 */
+/** 예제 페이지 템플릿 — 그림이 아니라 그 주소를 그대로 띄운다. 너비를 바꿔 좁은 화면의 배치를 본다 */
 export function ExampleFrame({ src, title }: { src: string; title: string }) {
   const [width, setWidth] = useState("wide")
   return (

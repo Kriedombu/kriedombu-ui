@@ -14,6 +14,7 @@ import {
 import { NextNavLocation } from "kriedombu-ui/next"
 
 import { PLAY_BASE, THEMES, usePlay } from "./intro/play"
+import { KriedombuLogo } from "./logo"
 import type { AreaKey } from "./site"
 
 /** 문서 사이트(쇼케이스 재설계 — 설계 2판 6절)의 셸 — 헤더(로고 → 주 메뉴 여섯 → 문서 검색 → 미리보기 설정 → 모드 → GitHub) · 푸터.
@@ -164,7 +165,7 @@ export function ShowcaseFrame({
         <SearchSync onSearch={setSearch} />
       </Suspense>
       <SiteFrame
-        brand={{ name: "kriedombu-ui", href: "/" }}
+        brand={{ name: "kriedombu-ui", href: "/", logo: <KriedombuLogo /> }}
         nav={nav}
         navTitle="kriedombu-ui"
         search={{

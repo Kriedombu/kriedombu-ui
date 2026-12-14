@@ -22,11 +22,13 @@ import {
 import SEEDS from "../../_themes/seeds.json"
 import "./intro.css"
 
-/** 테마 — 이름 붙은 둘(웹 · 어드민 — components/themes)과 시드 색에서 만든 것(app/_themes/seeds.json) */
+/** 테마 — 크리돔부 메인 색(청록 · 기본) · 이름 붙은 둘(웹 · 어드민 — components/themes) · 시드 색에서 만든 것(app/_themes/seeds.json) */
+const KRIEDOMBU = "seed-8"
 export const THEMES: readonly { id: string; name: string; color: string }[] = [
+  { id: KRIEDOMBU, name: "크리돔부", color: "#0a7376" },
   { id: "web", name: "웹", color: "#5d811e" },
   { id: "admin", name: "어드민", color: "#56771c" },
-  ...SEEDS.filter((s) => s.id !== "seed-6").map((s) => ({
+  ...SEEDS.filter((s) => s.id !== "seed-6" && s.id !== KRIEDOMBU).map((s) => ({
     id: s.id,
     name: s.name.replace(/\(.*\)$/, ""),
     color: s.seed,
@@ -49,11 +51,11 @@ export function usePlay(): Play {
   return v
 }
 
-/** 저장 — 열쇠 하나에 셋을 함께. 서버 · 첫 그리기는 기본값(웹 · 보통 · 기본) */
+/** 저장 — 열쇠 하나에 셋을 함께. 서버 · 첫 그리기는 기본값(크리돔부 · 보통 · 기본) */
 const KEY = "kui-docs-preview"
 type Stored = { theme: string; density: Density; radius: Radius }
 export const PLAY_BASE: Stored = {
-  theme: "web",
+  theme: KRIEDOMBU,
   density: "regular",
   radius: "base",
 }

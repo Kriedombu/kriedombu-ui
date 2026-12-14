@@ -436,7 +436,7 @@ export const FOUNDATIONS: Record<string, () => DocContent> = {
             <Prose>
               <p>
                 기기에서 동작 줄이기(<Code>prefers-reduced-motion</Code>)를 켜면
-                컴포넌트의 옮겨 가는 움직임이 꺼집니다. 컴포넌트마다 이 설정에서
+                컴포넌트의 옮겨 가는 모션이 꺼집니다. 컴포넌트마다 이 설정에서
                 테스트합니다(
                 <TextLink href="/guidelines">접근성</TextLink>).
               </p>
@@ -444,6 +444,6 @@ export const FOUNDATIONS: Record<string, () => DocContent> = {
           ),
         },
       ],
-      "움직임은 시간 여섯과 easing 넷으로 닫혀 있습니다."
+      "모션은 시간 여섯과 easing 넷으로 닫혀 있습니다."
     ),
 }

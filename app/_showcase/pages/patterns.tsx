@@ -285,7 +285,7 @@ export const PATTERNS: Record<string, () => DocContent> = {
         {
           id: "list",
           title: "목록",
-          description: "열이 필요 없는 줄 목록입니다.",
+          description: "열이 필요 없는 리스트입니다.",
           node: <Pv slug="list" />,
         },
         {

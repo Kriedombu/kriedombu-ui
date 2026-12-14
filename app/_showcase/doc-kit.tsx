@@ -169,7 +169,7 @@ export const DENSITIES = [
   { id: "roomy", label: "넉넉" },
 ] as const
 
-/** 토큰 값 글 — 「16px」 · 「150ms」 · 「cubic-bezier(0, 0, 0.2, 1)」 */
+/** 토큰 값 텍스트 — 「16px」 · 「150ms」 · 「cubic-bezier(0, 0, 0.2, 1)」 */
 export function tokenText(...keys: string[]): string {
   let n: Tree | Leaf = T
   for (const k of keys) {
@@ -188,7 +188,7 @@ export const tokenNames = (...keys: string[]): string[] => {
   return Object.keys(n).filter((k) => !k.startsWith("$"))
 }
 
-/** 간단한 글 표 — 머리 줄 · 행(첫 칸은 행 머리) */
+/** 간단한 글 표 — 헤더 행 · 행(첫 칸은 행 머리) */
 export const Table = DocTable
 
 export const V = ({ children }: { children: string }) => (

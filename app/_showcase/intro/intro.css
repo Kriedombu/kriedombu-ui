@@ -2,8 +2,8 @@
    원칙: 꾸밈은 선 · 여백 · 글 위계뿐(그라디언트 · 그림자 · 장식 도형 없음). 색 · 간격 · radius는 패키지 토큰과 테마 역할 변수만 읽는다.
    컴포넌트가 놓이는 자리(판 · 칸 · 무대)는 스코프 안이라, 같은 변수 이름이 그 스코프의 테마 값으로 풀린다 */
 .in {
-  /* 표시 색 — 흰 글과의 대비 4.5:1 이상(주 버튼 바탕을 칠했을 때의 버튼 글) */
-  --in-mark: #b8257f;
+  /* 표시 색 — 고른 테마의 강조색(토큰이 닿는 자리의 테두리 · 고른 장부 줄의 막대) */
+  --in-mark: var(--accent);
   --in-gap: var(--kui-space-9);
   font-size: 16px;
   line-height: 24px;
@@ -232,7 +232,7 @@
   position: absolute;
   border-radius: 3px;
   outline: 2px solid var(--in-mark);
-  outline-offset: 1px;
+  outline-offset: 3px;
   pointer-events: none;
 }
 .in-ledger {
