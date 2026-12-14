@@ -1,6 +1,7 @@
 import type { NextConfig } from "next"
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants"
 
-const nextConfig: NextConfig = {
+const config = (phase: string): NextConfig => ({
   // 빌드 폴더 — 기본 .next. 검토 서버(scripts/review-server.mjs)만 KUI_DIST_DIR=.next-review로 따로 빌드 · 서빙한다:
   // 게이트 · 검사의 빌드(pnpm build · build:review)가 .next를 덮어써도 사람이 보는 서버는 이전 번들을 섞어 내보내지 않는다
   distDir: process.env.KUI_DIST_DIR || ".next",
@@ -29,8 +30,9 @@ const nextConfig: NextConfig = {
       },
       // 셸 템플릿 데모(D10 ④)만 같은 출처의 컴포넌트 페이지(/parts/<slug>)이 iframe으로 띄운다 — 셸 템플릿은 main을 그려 컴포넌트 페이지(main 안)에 바로 둘 수 없음.
       // 같은 열쇠는 뒤 항목이 앞을 오버라이드한다(Next headers 「Header Overriding Behavior」) — 같은 출처만 · 다른 경로는 그대로 'none' · DENY
-      {
-        source: "/frame-demo/:path*",
+      // 쇼케이스(결정 203)의 예제 페이지 축소 미리보기 — 같은 출처의 /showcase(일반 빌드는 /)가 iframe으로 띄운다
+      ...["/frame-demo/:path*", "/examples/:path*"].map((source) => ({
+        source,
         headers: [
           {
             key: "Content-Security-Policy",
@@ -39,12 +41,22 @@ const nextConfig: NextConfig = {
           },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
-      },
+      })),
     ]
+  },
+  // 공개 미리보기(결정 203): 일반 빌드의 / 는 쇼케이스(/showcase) — 주소는 / 그대로. 검토 빌드 · 개발 서버의 / 는 판정 목차
+  // (공통 · 굵은 글 · 카드 너비 · 강조색 테스트가 그 링크로 페이지를 모은다)
+  async rewrites() {
+    const review =
+      phase === PHASE_DEVELOPMENT_SERVER ||
+      process.env.NEXT_PUBLIC_REVIEW === "1"
+    return review
+      ? []
+      : { beforeFiles: [{ source: "/", destination: "/showcase" }] }
   },
   // 검토 모드(상태 스위치 · 검토 바 · 목 리셋)를 빌드 때 값으로 박는다 — 정의하지 않으면 서버 번들이 실행 때 env를 읽어
   // 일반 빌드도 실행 env 하나로 다시 켜진다(Next 16.3.4 실측 — components/review/mode.ts). 기본은 꺼짐 "0"
   env: { NEXT_PUBLIC_REVIEW: process.env.NEXT_PUBLIC_REVIEW ?? "0" },
-}
+})
 
-export default nextConfig
+export default config

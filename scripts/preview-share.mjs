@@ -150,20 +150,36 @@ async function start() {
   }
   if (!publicUrl) await fail("ngrok 공개 주소를 받지 못함 — ngrok.log")
 
-  // 4. 공개 주소로 확인 — 목록 · 컴포넌트 페이지 · 가이드가 200이고, 목록에 판정 표시가 없다
+  // 4. 공개 주소로 확인 — 쇼케이스(/) · 컴포넌트 페이지 · 가이드 · 예제 페이지가 200 · / 는 쇼케이스(예제 미리보기 iframe)이고 판정 표시가 없다 ·
+  //    예제 페이지는 같은 출처 iframe을 허용한다(frame-ancestors 'self' — 결정 203)
   const bad = []
-  for (const p of ["/", "/parts/button", "/guide"]) {
+  for (const p of ["/", "/parts/button", "/guide", "/examples/list-page"]) {
     const res = await fetch(publicUrl + p, {
       headers: { "ngrok-skip-browser-warning": "1" },
-    }).catch((e) => ({ status: 0, text: async () => String(e) }))
+    }).catch((e) => ({
+      status: 0,
+      text: async () => String(e),
+      headers: new Headers(),
+    }))
     const html = await res.text()
     if (res.status !== 200) bad.push(`${p} ${res.status}`)
     if (p === "/" && /판정 안 됨|data-judgement/.test(html))
       bad.push("/ 에 판정 표시가 보임 — 검토 모드로 빌드됨")
+    if (p === "/" && !html.includes('src="/examples/list-page"'))
+      bad.push("/ 가 쇼케이스가 아님(예제 미리보기 없음)")
+    if (
+      p.startsWith("/examples/") &&
+      !/frame-ancestors 'self'/.test(
+        res.headers.get("content-security-policy") ?? ""
+      )
+    )
+      bad.push(`${p} 가 같은 출처 iframe을 막음`)
   }
   if (bad.length) await fail(`공개 주소 확인 실패 — ${bad.join(" · ")}`)
   fs.writeFileSync(urlFile, publicUrl + "\n")
-  note(`공개 주소 ${publicUrl}/ (목록 · 컴포넌트 페이지 · 가이드 200)`)
+  note(
+    `공개 주소 ${publicUrl}/ (쇼케이스 · 컴포넌트 페이지 · 가이드 · 예제 페이지 200)`
+  )
   note("띄워 둠 — 끄려면 pnpm preview:share stop (EXIT=0)")
   notify()
 }
