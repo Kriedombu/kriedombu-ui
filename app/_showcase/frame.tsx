@@ -20,7 +20,7 @@ import type { AreaKey } from "./site"
 /** 문서 사이트(쇼케이스 재설계 — 설계 2판 6절)의 셸 — 헤더(로고 → 주 메뉴 여섯 → 문서 검색 → 미리보기 설정 → 모드 → GitHub) · 푸터.
  * 미리보기 설정(테마 · 밀도 · radius)은 주소(?theme · ?density · ?radius)를 바꾸는 링크 — 문서 안 미리보기 상자만 따른다(설계 6-2).
  * 좁으면 영역 문서 목록이 드로어 안으로(sectionNav). 영역 · 사이트맵은 서버(./site.ts)가 만들어 넘긴다 */
-const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
+const REPO = "https://github.com/Kriedombu/kriedombu-ui"
 const TOOLS = [{ href: REPO, label: "GitHub", icon: <GitBranch /> }]
 
 /** 미리보기 설정 — 선택지는 「주소를 바꾸는 링크」(SiteFrame settings 슬롯의 형식)다. 고르면 주소의 ?theme · ?density · ?radius를 사이트 전체 설정(intro/play.tsx)에 옮기고 주소에서는 지운다.
@@ -182,7 +182,7 @@ export function ShowcaseFrame({
           ],
           links: [
             { href: REPO, label: "GitHub" },
-            { href: `${REPO}/blob/main/CHANGELOG.md`, label: "변경 기록" },
+            { href: `${REPO}/blob/master/CHANGELOG.md`, label: "변경 기록" },
           ],
         }}
       >

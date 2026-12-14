@@ -16,7 +16,7 @@ import {
   type AnchorNavItem,
 } from "kriedombu-ui"
 
-export const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
+export const REPO = "https://github.com/Kriedombu/kriedombu-ui"
 
 type Item = { text: string; children: Block[] }
 export type Block =
@@ -278,13 +278,13 @@ export function hrefOf(url: string): { href: string; external: boolean } {
   const [, dots, file, anchor = ""] = m
   if (dots === "..")
     return {
-      href: `${REPO}/blob/main/${file}${anchor && `#${anchor}`}`,
+      href: `${REPO}/blob/master/${file}${anchor && `#${anchor}`}`,
       external: true,
     }
   const own = ownerOf(file, anchor) ?? (anchor ? undefined : ownerOf(file, ""))
   if (own) return { href: own, external: false }
   return {
-    href: `${REPO}/blob/main/docs/${file}${anchor && `#${anchor}`}`,
+    href: `${REPO}/blob/master/docs/${file}${anchor && `#${anchor}`}`,
     external: true,
   }
 }

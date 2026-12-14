@@ -30,7 +30,7 @@ import { ALL_MANIFESTS } from "./manifest"
 import { COMPONENTS, COMPONENT_GROUPS, TEMPLATES } from "./site"
 import "./intro/intro.css"
 
-const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
+const REPO = "https://github.com/Kriedombu/kriedombu-ui"
 
 /** DTCG 토큰 수($value를 가진 것) */
 const tokenCount = (() => {
@@ -344,7 +344,7 @@ export function Home() {
             <dt>GitHub</dt>
             <dd>
               <TextLink href={REPO} isExternal>
-                Kriedombu/kriedombu-ui-readme-preview
+                Kriedombu/kriedombu-ui
               </TextLink>
               <span className="in-note">
                 README · 문서 · 변경 기록이 공개된 저장소입니다. 패키지 소스
@@ -380,7 +380,7 @@ export function Home() {
           <div>
             <dt>라이선스</dt>
             <dd>
-              <TextLink href={`${REPO}/blob/main/LICENSE`} isExternal>
+              <TextLink href={`${REPO}/blob/master/LICENSE`} isExternal>
                 MIT
               </TextLink>
             </dd>
@@ -388,7 +388,7 @@ export function Home() {
           <div>
             <dt>변경 기록</dt>
             <dd>
-              <TextLink href={`${REPO}/blob/main/CHANGELOG.md`} isExternal>
+              <TextLink href={`${REPO}/blob/master/CHANGELOG.md`} isExternal>
                 v{pkg.version} — CHANGELOG
               </TextLink>
             </dd>
