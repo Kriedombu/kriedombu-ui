@@ -40,12 +40,18 @@ for (const [w, h] of [
   await page.waitForTimeout(500) // 버튼 바탕의 옮김(transition)이 끝난 뒤 읽는다
   const b = await look()
   check(`${T} 테마를 바꾸면 버튼 색이 바뀜`, a.bg !== b.bg, `${a.bg} → ${b.bg}`)
+  // 테마는 페이지 전체 — 첫 화면의 GitHub 버튼 · 파운데이션 실물 · 구현의 결과 상자가 같은 색
+  const bgOf = (loc) => loc.evaluate((el) => getComputedStyle(el).backgroundColor)
+  const gh = await bgOf(hero.getByRole("link", { name: /GitHub 저장소/ }))
+  const fdSave = await bgOf(page.locator(".in-fd-live").getByRole("button", { name: "저장" }))
+  const liveSave = await bgOf(page.locator(".in-pair-live").getByRole("button", { name: "저장" }).first())
+  check(`${T} 테마가 페이지 전체에 닿음(GitHub 버튼 · 파운데이션 · 구현)`, gh === b.bg && fdSave === b.bg && liveSave === b.bg, `${gh} ${fdSave} ${liveSave}`)
   await hero.getByRole("radio", { name: "넉넉" }).click({ force: true })
   const c = await look()
   check(`${T} 밀도를 바꾸면 버튼 높이가 바뀜`, c.h > b.h, `${b.h} → ${c.h}`)
   await hero.getByRole("radio", { name: "둥글게" }).click({ force: true })
   const d = await look()
-  check(`${T} radius를 바꾸면 모서리가 바뀜`, d.r !== c.r, `${c.r} → ${d.r}`)
+  check(`${T} radius를 바꾸면 radius가 바뀜`, d.r !== c.r, `${c.r} → ${d.r}`)
   await hero.getByRole("radio", { name: "다크", exact: true }).click({ force: true })
   check(`${T} 모드 — 다크`, (await page.getAttribute("html", "data-theme")) === "dark")
   await hero.getByRole("radio", { name: "라이트", exact: true }).click({ force: true })
@@ -65,11 +71,7 @@ for (const [w, h] of [
     for (const n of names) {
       const row = fd.locator(".in-ledger-row", { hasText: new RegExp(`^${n}`) }).first()
       if ((await row.getAttribute("aria-pressed")) !== "true") await row.click()
-      if (tab === "색 역할") {
-        // 표시 색이 실제로 어딘가에 칠해졌는가
-        const hit = await live.evaluate((root) => [...root.querySelectorAll("*")].some((el) => { const s = getComputedStyle(el); return [s.color, s.backgroundColor, s.borderTopColor, s.fill, s.stroke, getComputedStyle(el, "::before").backgroundColor, getComputedStyle(el, "::after").backgroundColor].some((v) => v.replace(/\s/g, "") === "rgb(184,37,127)") }))
-        if (!hit) dead.push(n)
-      } else if ((await live.locator(".in-fd-box").count()) === 0) dead.push(n)
+      if ((await live.locator(".in-fd-box").count()) === 0) dead.push(n)
     }
     check(`${T} 파운데이션 「${tab}」 토큰 ${names.length}개 모두 닿는 자리 표시`, dead.length === 0, dead.join(" "))
   }
@@ -115,10 +117,10 @@ for (const [w, h] of [
     const f = pt.frameLocator("iframe")
     try { await f.locator("h1").first().waitFor({ timeout: 20000 }) } catch { bad.push(t) }
   }
-  check(`${T} 예제 페이지 ${tabs.length}개가 틀 안에 뜸`, bad.length === 0, bad.join(" "))
+  check(`${T} 예제 페이지 ${tabs.length}개가 템플릿 안에 뜸`, bad.length === 0, bad.join(" "))
   await pt.getByRole("radio", { name: /좁게/ }).click({ force: true })
   const fw = await pt.locator("iframe").evaluate((el) => el.getBoundingClientRect().width)
-  check(`${T} 너비 「좁게」 → 틀 390 이하`, fw <= 390, String(fw))
+  check(`${T} 너비 「좁게」 → 템플릿 390 이하`, fw <= 390, String(fw))
 
   // 구현 — 코드 옆 결과가 동작
   const im = page.locator('section[aria-labelledby="implementation"]')

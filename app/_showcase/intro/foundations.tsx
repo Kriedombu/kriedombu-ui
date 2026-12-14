@@ -1,8 +1,7 @@
 "use client"
 
 // 파운데이션 — 토큰 장부와 실물을 나란히 둔다. 장부의 줄을 고르면 그 토큰이 닿는 자리를 옆 실물에서 보인다.
-//   색 역할: 실물 영역에서 그 역할 변수만 표시 색으로 바꿔 칠한다(그 역할을 읽는 자리만 바뀜)
-//   크기 · 글 · 간격 · radius: 그 변수만 잠깐 바꿔 보고 계산된 스타일이 달라진 요소를 찾아 테두리로 표시한다(값은 곧바로 되돌림)
+//   그 변수만 잠깐 바꿔 보고 계산된 스타일이 달라진 요소를 찾아 테두리로 표시한다(값은 곧바로 되돌림 — 실물의 색 · 크기는 그대로)
 // 값 칸은 손으로 적지 않는다 — 실물 영역의 계산된 값(getComputedStyle)을 읽는다
 import {
   useCallback,
@@ -10,7 +9,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
 } from "react"
 
 import {
@@ -27,6 +25,8 @@ import {
   TextLink,
   useTheme,
 } from "kriedombu-ui"
+
+import { usePlay } from "./play"
 
 type Token = { name: string; use: string }
 type Group = {
@@ -91,7 +91,7 @@ const GROUPS: readonly Group[] = [
     id: "radius",
     label: "Radius",
     kind: "size",
-    note: "모서리는 쓰임마다 따로 정해 두었습니다. 화면은 「기본」과 「둥글게」 가운데 하나만 고릅니다.",
+    note: "radius는 쓰임마다 따로 정해 두었습니다. 화면은 「기본」과 「둥글게」 가운데 하나만 고릅니다.",
     tokens: [
       { name: "--kui-c-r", use: "버튼" },
       { name: "--kui-i-r", use: "입력" },
@@ -115,31 +115,59 @@ const INHERITED = new Set(["fontSize", "lineHeight"])
 type Box = { x: number; y: number; w: number; h: number }
 
 /** 그 변수만 바꿔 보고 계산된 스타일이 달라진 요소의 상자 — 물려받은 글 크기 · 자식 때문에 늘어난 높이는 뺀다 */
-function probe(root: HTMLElement, token: string): Box[] {
-  const els = [...root.querySelectorAll<HTMLElement>("*")]
+const COLORS = [
+  "color",
+  "backgroundColor",
+  "borderTopColor",
+  "fill",
+  "stroke",
+] as const
+const COLOR_INHERITED = new Set(["color", "fill", "stroke"])
+
+/** 그 변수만 바꿔 보고(곧바로 되돌림) 계산된 스타일이 달라진 요소의 상자.
+ * 물려받아 달라진 것(글 크기 · 글 색)은 맨 위 요소만, 자식 때문에 늘어난 높이 · 두께 0인 테두리의 색은 뺀다 */
+function probe(root: HTMLElement, token: string, kind: Group["kind"]): Box[] {
+  const els = [...root.querySelectorAll<HTMLElement>("*")].filter(
+    (el) => !el.classList.contains("in-fd-box")
+  )
+  const props: readonly string[] = kind === "color" ? COLORS : PROBED
+  const inherited = kind === "color" ? COLOR_INHERITED : INHERITED
   const read = () =>
     els.map((el) => {
-      const cs = getComputedStyle(el)
-      return PROBED.map((p) => cs[p])
+      const cs = getComputedStyle(el) as unknown as Record<string, string>
+      const own = props.map((p) =>
+        p === "borderTopColor" && cs.borderTopWidth === "0px" ? "" : cs[p]
+      )
+      if (kind !== "color") return own
+      // 체크 표시 · 스위치 손잡이처럼 가상 요소가 칠하는 자리
+      const before = getComputedStyle(el, "::before").backgroundColor
+      const after = getComputedStyle(el, "::after").backgroundColor
+      return [...own, before, after]
     })
+  const names = kind === "color" ? [...props, "::before", "::after"] : props
   root.setAttribute("data-probing", "")
   const now = getComputedStyle(root).getPropertyValue(token).trim()
   const before = read()
-  root.style.setProperty(token, `calc(${now} + 3px)`)
+  root.style.setProperty(
+    token,
+    kind === "color" ? "#ff00ff" : `calc(${now} + 3px)`
+  )
   const after = read()
   root.style.removeProperty(token)
   root.removeAttribute("data-probing")
   const changed = els.map((_, i) =>
-    PROBED.filter((_p, k) => before[i][k] !== after[i][k])
+    names.filter((_p, k) => before[i][k] !== after[i][k])
   )
   const index = new Map(els.map((el, i) => [el, i]))
   const base = root.getBoundingClientRect()
   const out: Box[] = []
   els.forEach((el, i) => {
     const own = changed[i].filter((p) => {
-      if (INHERITED.has(p)) {
-        const parent = el.parentElement && index.get(el.parentElement)
-        return parent === undefined || !changed[parent as number]?.includes(p)
+      if (inherited.has(p)) {
+        const parent = el.parentElement
+          ? index.get(el.parentElement)
+          : undefined
+        return parent === undefined || !changed[parent].includes(p)
       }
       if (p === "height")
         return ![...el.querySelectorAll<HTMLElement>("*")].some((c) => {
@@ -200,8 +228,8 @@ export function Foundations() {
   const [boxes, setBoxes] = useState<Box[]>([])
   const rootRef = useRef<HTMLDivElement>(null)
   const { theme } = useTheme()
+  const play = usePlay()
   const now = GROUPS.find((g) => g.id === group) ?? GROUPS[0]
-  const isColor = now.kind === "color"
 
   // 값 칸 — 실물 영역의 계산된 값
   useEffect(() => {
@@ -214,23 +242,19 @@ export function Foundations() {
       for (const t of g.tokens)
         next[t.name] = cs.getPropertyValue(t.name).trim()
     setValues(next)
-  }, [theme])
+  }, [theme, play.theme])
 
   const measure = useCallback(() => {
     const root = rootRef.current
-    if (!root || !picked || isColor) return setBoxes([])
-    setBoxes(probe(root, picked))
-  }, [picked, isColor])
-  useLayoutEffect(measure, [measure])
+    if (!root || !picked) return setBoxes([])
+    setBoxes(probe(root, picked, now.kind))
+  }, [picked, now.kind])
+  // 테마 · 모드가 바뀌면 다시 잰다(색이 달라져 닿는 자리의 상자는 같아도 값이 바뀜)
+  useLayoutEffect(measure, [measure, play.theme, theme])
   useEffect(() => {
     addEventListener("resize", measure)
     return () => removeEventListener("resize", measure)
   }, [measure])
-
-  const paint =
-    isColor && picked
-      ? ({ [picked]: "var(--in-mark)" } as CSSProperties)
-      : undefined
 
   return (
     <div className="in-fd">
@@ -283,8 +307,8 @@ export function Foundations() {
         />
       </div>
       <div className="in-fd-stage">
-        <Scope theme="web" density="regular" radius="base">
-          <div className="in-fd-live" ref={rootRef} style={paint}>
+        <Scope theme={play.theme} density="regular" radius="base">
+          <div className="in-fd-live" ref={rootRef}>
             <Specimen />
             {boxes.map((b, i) => (
               <span
@@ -298,16 +322,10 @@ export function Foundations() {
         </Scope>
         <p className="in-note" aria-live="polite">
           {picked ? (
-            isColor ? (
-              <>
-                <code>{picked}</code>을 읽는 자리를 표시 색으로 칠했습니다.
-              </>
-            ) : (
-              <>
-                <code>{picked}</code>을 읽는 요소 {boxes.length}곳에 테두리를
-                그렸습니다.
-              </>
-            )
+            <>
+              <code>{picked}</code>
+              {`을 읽는 자리 ${boxes.length}곳에 테두리를 그렸습니다.`}
+            </>
           ) : (
             "장부에서 토큰을 고르면 닿는 자리가 표시됩니다."
           )}

@@ -20,6 +20,7 @@ import {
 } from "kriedombu-ui"
 
 import SEEDS from "../../_themes/seeds.json"
+import { usePlay } from "./play"
 
 function Sample({ title }: { title: string }) {
   return (
@@ -131,6 +132,7 @@ const DENSITY: readonly [Density, string, string][] = [
 
 export function Themes() {
   const { theme: mode } = useTheme()
+  const play = usePlay()
   return (
     <div className="in-th">
       <div className="in-th-part">
@@ -180,7 +182,7 @@ export function Themes() {
           {DENSITY.map(([d, name, when]) => (
             <Pane
               key={d}
-              theme="web"
+              theme={play.theme}
               density={d}
               caption={
                 <>
@@ -200,7 +202,7 @@ export function Themes() {
         <h3 className="in-h3">Radius 둘</h3>
         <div className="in-panes" data-count="2">
           <Pane
-            theme="web"
+            theme={play.theme}
             density="regular"
             radius="base"
             caption={
@@ -214,7 +216,7 @@ export function Themes() {
             </Measured>
           </Pane>
           <Pane
-            theme="web"
+            theme={play.theme}
             density="regular"
             radius="up"
             caption={

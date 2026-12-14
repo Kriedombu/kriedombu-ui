@@ -58,6 +58,17 @@ export function PlayProvider({ children }: { children: ReactNode }) {
   return <PlayContext.Provider value={value}>{children}</PlayContext.Provider>
 }
 
+/** 페이지 전체 — 고른 테마의 강조 · 글 · 링크 색을 페이지 어디서나 쓴다(첫 화면의 버튼 · 글 링크 · 다른 섹션의 실물).
+ * 페이지 바탕만 사이트의 무채색으로 되돌린다(.sc-neutral — showcase.css). 실물이 놓이는 판 · 무대는 안쪽 스코프가 테마 바탕을 다시 준다 */
+export function PlayPage({ children }: { children: ReactNode }) {
+  const { theme } = usePlay()
+  return (
+    <Scope theme={theme}>
+      <div className="in sc-neutral">{children}</div>
+    </Scope>
+  )
+}
+
 /** 보기 설정을 따르는 영역 — 안의 컴포넌트와 거기서 연 다이얼로그 · 메뉴 · 토스트까지 */
 export function PlayScope({ children }: { children: ReactNode }) {
   const { theme, density, radius } = usePlay()

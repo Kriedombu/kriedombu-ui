@@ -2,7 +2,8 @@
    사이트 크롬 = 무채색 바탕(잉크 색 seed-15의 바탕 역할 값) + 청록(seed-8) 강조. 청록은 로고 · 본문 링크 · 주 버튼 · 포커스 고리 · 현재 위치 막대 다섯 자리뿐(설계 2-1).
    미리보기 상자 안은 사이트 색이 아니라 미리보기 설정의 테마를 따른다(설계 2-3 — Scope가 다시 정함) */
 .sc-site[data-kui-theme="seed-8"],
-html[data-sc-site][data-kui-theme="seed-8"] {
+html[data-sc-site][data-kui-theme="seed-8"],
+.sc-neutral {
   --background: #fcfcfc;
   --page: #fcfcfc;
   --surface-secondary: #f0f0f0;
@@ -19,7 +20,8 @@ html[data-sc-site][data-kui-theme="seed-8"] {
   color: var(--foreground);
 }
 [data-theme="dark"] .sc-site[data-kui-theme="seed-8"],
-html[data-theme="dark"][data-sc-site][data-kui-theme="seed-8"] {
+html[data-theme="dark"][data-sc-site][data-kui-theme="seed-8"],
+[data-theme="dark"] .sc-neutral {
   --background: #111111;
   --page: #111111;
   --surface-secondary: #1c1c1c;

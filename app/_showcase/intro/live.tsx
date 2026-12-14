@@ -13,10 +13,13 @@ import {
   notify,
 } from "kriedombu-ui"
 
-/** 결과 상자 — 사이트 색이 아니라 패키지 기본 테마(웹) · 보통 밀도로 그린다 */
+import { usePlay } from "./play"
+
+/** 결과 상자 — 페이지에서 고른 테마 · 보통 밀도로 그린다 */
 export function LiveBox({ children }: { children: ReactNode }) {
+  const { theme } = usePlay()
   return (
-    <Scope theme="web" density="regular" radius="base">
+    <Scope theme={theme} density="regular" radius="base">
       <div className="in-pair-live">{children}</div>
     </Scope>
   )

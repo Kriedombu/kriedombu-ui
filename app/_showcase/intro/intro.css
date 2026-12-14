@@ -222,7 +222,7 @@
   padding: var(--kui-space-5);
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--surface-secondary);
+  background: var(--page);
   color: var(--foreground);
 }
 .in-fd-live[data-probing] * {

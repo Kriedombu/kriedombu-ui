@@ -23,7 +23,7 @@ import { Board } from "./intro/board"
 import { Foundations } from "./intro/foundations"
 import { FixedLive, LiveBox, QuickStartLive } from "./intro/live"
 import { Patterns, type ExamplePage } from "./intro/patterns"
-import { PlayProvider } from "./intro/play"
+import { PlayPage, PlayProvider } from "./intro/play"
 import { Stage } from "./intro/stage"
 import { Themes } from "./intro/themes"
 import { ALL_MANIFESTS } from "./manifest"
@@ -191,7 +191,7 @@ function Section({
 export function Home() {
   return (
     <PlayProvider>
-      <div className="in">
+      <PlayPage>
         <section className="in-hero" aria-labelledby="intro-title">
           <Container>
             <div className="in-hero-t">
@@ -408,7 +408,7 @@ export function Home() {
             </div>
           </dl>
         </Section>
-      </div>
+      </PlayPage>
     </PlayProvider>
   )
 }
