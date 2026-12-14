@@ -192,8 +192,13 @@ async function start() {
       bad.push("/ 의 미리보기 iframe이 링크(a) 안에 있음")
     if (p === "/guide" && !html.includes('href="/#examples"'))
       bad.push("/guide 에 쇼케이스 헤더가 없음")
-    // 결정 206 — /parts 는 쇼케이스 셸 안 목록(주소 조건으로 거른 결과 수)
+    // 결정 206 — /parts 는 쇼케이스 셸 안 목록(주소 조건으로 거른 결과 수) · rewrite 경로가 아님
+    //   (rewrite면 x-nextjs-rewritten-query가 비어 soft navigation이 조건을 바꿔도 목록이 그대로였다)
     if (p.startsWith("/parts") && !p.startsWith("/parts/")) {
+      if (res.headers.get("x-nextjs-rewritten-path"))
+        bad.push(
+          `${p} 가 rewrite 경로(${res.headers.get("x-nextjs-rewritten-path")}) — 주소 조건이 화면 이동에 반영되지 않음`
+        )
       if (!html.includes('href="/#examples"'))
         bad.push(`${p} 에 쇼케이스 헤더가 없음`)
       if (!/전체 \d+개/.test(html)) bad.push(`${p} 가 컴포넌트 목록이 아님`)

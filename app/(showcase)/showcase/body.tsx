@@ -30,7 +30,7 @@ import {
 import SEEDS from "../../_themes/seeds.json"
 import { ExampleThumb } from "./example-thumb"
 import { Gallery } from "./gallery"
-import { partsHref } from "./parts/path"
+import { partsHref } from "../parts/path"
 
 export type Counts = {
   parts: number

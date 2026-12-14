@@ -15,9 +15,9 @@ import {
   type FilterPanelGroup,
 } from "kriedombu-ui"
 
-import { SCREENS } from "../../../(sample)/_sample/registry"
-import { LAYERS } from "../../../(kui)/parts/layers"
-import { PARTS } from "../../../(kui)/parts/registry"
+import { SCREENS } from "../../(sample)/_sample/registry"
+import { LAYERS } from "../../(kui)/parts/layers"
+import { PARTS } from "../../(kui)/parts/registry"
 import { PartsChips } from "./chips"
 import { partsHref } from "./path"
 

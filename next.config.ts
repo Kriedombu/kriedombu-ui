@@ -57,8 +57,6 @@ const config = (phase: string): NextConfig => ({
             { source: "/", destination: "/showcase" },
             // 가이드도 쇼케이스 셸(헤더 · 푸터) 안에서(결정 204)
             { source: "/guide", destination: "/showcase/guide" },
-            // 컴포넌트 목록(결정 206) — /parts 만(/parts/<slug> 는 그대로)
-            { source: "/parts", destination: "/showcase/parts" },
           ],
         }
   },

@@ -5,7 +5,7 @@ import { SiteFrame } from "kriedombu-ui"
 import { NextNavLocation } from "kriedombu-ui/next"
 
 import pkg from "../../package.json"
-import { PARTS_PATH } from "./showcase/parts/path"
+import { PARTS_PATH } from "./parts/path"
 
 /** 공개 미리보기 쇼케이스의 셸(결정 202 · 203) — 헤더(로고 · 메뉴 · GitHub) · 푸터. 보기 설정(테마 · 모드 · 밀도 · radius)은 본문 보기 막대 하나에만 둔다 */
 const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
