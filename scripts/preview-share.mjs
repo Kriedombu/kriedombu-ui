@@ -150,68 +150,47 @@ async function start() {
   }
   if (!publicUrl) await fail("ngrok 공개 주소를 받지 못함 — ngrok.log")
 
-  // 4. 공개 주소로 확인 — 쇼케이스(/) · 컴포넌트 페이지 · 가이드 · 예제 페이지가 200 · / 는 쇼케이스(예제 미리보기 iframe)이고 판정 표시가 없다 ·
-  //    예제 페이지는 같은 출처 iframe을 허용한다(frame-ancestors 'self' — 결정 203) · 미리보기 iframe은 링크 밖 · 가이드는 쇼케이스 셸(결정 204) ·
-  //    미리보기 iframe은 서버 HTML에 없음(보일 때 만듦 — 결정 205) · /parts 목록과 조건 주소(결정 206)
+  // 4. 공개 주소로 확인 — 문서 사이트(결정 217 · 218): 홈 · 컴포넌트 목록 · 상세 · 템플릿 · 시작하기 · 예제 페이지가 200이고
+  //    판정 표시가 없다 · 옛 주소(/parts · /guide)는 새 주소로 308(조건 쿼리 유지) · 예제 페이지는 같은 출처 iframe을 허용한다(frame-ancestors 'self' — 결정 203)
   const bad = []
-  const COMBO = `/parts?layer=molecules&group=${encodeURIComponent("선택")}&q=check`
-  for (const p of [
-    "/",
-    "/parts/button",
-    "/guide",
-    "/examples/list-page",
-    "/parts",
-    "/parts?layer=atoms",
-    "/parts?q=button",
-    COMBO,
-  ]) {
-    const res = await fetch(publicUrl + p, {
+  const get = (p, redirect = "follow") =>
+    fetch(publicUrl + p, {
+      redirect,
       headers: { "ngrok-skip-browser-warning": "1" },
     }).catch((e) => ({
       status: 0,
       text: async () => String(e),
       headers: new Headers(),
     }))
+  const h1 = (html) => (/<h1\b[^>]*>([^<]*)/.exec(html)?.[1] ?? "").trim()
+  const PAGES = {
+    "/": "웹과 어드민이 함께 쓰는 React 디자인 시스템",
+    "/components": "컴포넌트",
+    "/components/button": "Button",
+    "/templates": "템플릿",
+    "/get-started": "소개",
+    "/examples/list-page": "상품",
+  }
+  for (const [p, title] of Object.entries(PAGES)) {
+    const res = await get(p)
     const html = await res.text()
     if (res.status !== 200) bad.push(`${p} ${res.status}`)
-    if (p === "/" && /판정 안 됨|data-judgement/.test(html))
-      bad.push("/ 에 판정 표시가 보임 — 검토 모드로 빌드됨")
+    if (/판정 안 됨|data-judgement/.test(html))
+      bad.push(`${p} 에 판정 표시가 보임 — 검토 모드로 빌드됨`)
+    if (h1(html) !== title)
+      bad.push(`${p} 제목이 「${h1(html)}」 — 「${title}」이어야 함`)
+    if (p === "/" && !html.includes('href="/examples/list-page"'))
+      bad.push("/ 에 활용 사례 링크가 없음")
+    if (p === "/components") {
+      const n = new Set(html.match(/href="\/components\/[a-z0-9-]+"/g) ?? [])
+        .size
+      if (n < 100) bad.push(`/components 카드 링크가 ${n}개뿐`)
+    }
     if (
-      p === "/" &&
-      !(
-        html.includes('data-testid="example-thumb"') &&
-        html.includes('href="/examples/list-page"')
-      )
+      p === "/components/button" &&
+      !html.includes('href="/components#group-')
     )
-      bad.push("/ 가 쇼케이스가 아님(예제 카드 · 미리보기 자리 없음)")
-    // 결정 205 — 미리보기 iframe은 화면에 보일 때 만든다(서버 HTML에는 없음)
-    if (p === "/" && /<iframe/.test(html))
-      bad.push("/ 서버 HTML에 iframe이 있음 — 보이기 전에 불러옴")
-    // 결정 204 — 미리보기 iframe은 링크 밖(a 안에 대화형 콘텐츠 없음) · 가이드도 쇼케이스 셸(메뉴의 /#gallery)
-    if (p === "/" && /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<iframe/.test(html))
-      bad.push("/ 의 미리보기 iframe이 링크(a) 안에 있음")
-    if (p === "/guide" && !html.includes('href="/#examples"'))
-      bad.push("/guide 에 쇼케이스 헤더가 없음")
-    // 결정 207 — 컴포넌트 상세도 쇼케이스 셸 · 위치(Breadcrumb — 그룹 단계는 목록 필터 주소) · 보기 막대
-    if (p === "/parts/button") {
-      if (!html.includes('href="/#examples"'))
-        bad.push("/parts/button 에 쇼케이스 헤더가 없음")
-      if (!html.includes('href="/parts?group='))
-        bad.push("/parts/button 에 위치 표시(Breadcrumb)가 없음")
-      if (!html.includes("보기 설정"))
-        bad.push("/parts/button 에 보기 막대가 없음")
-    }
-    // 결정 206 — /parts 는 쇼케이스 셸 안 목록(주소 조건으로 거른 결과 수) · rewrite 경로가 아님
-    //   (rewrite면 x-nextjs-rewritten-query가 비어 soft navigation이 조건을 바꿔도 목록이 그대로였다)
-    if (p.startsWith("/parts") && !p.startsWith("/parts/")) {
-      if (res.headers.get("x-nextjs-rewritten-path"))
-        bad.push(
-          `${p} 가 rewrite 경로(${res.headers.get("x-nextjs-rewritten-path")}) — 주소 조건이 화면 이동에 반영되지 않음`
-        )
-      if (!html.includes('href="/#examples"'))
-        bad.push(`${p} 에 쇼케이스 헤더가 없음`)
-      if (!/전체 \d+개/.test(html)) bad.push(`${p} 가 컴포넌트 목록이 아님`)
-    }
+      bad.push("/components/button 에 위치 표시(Breadcrumb)가 없음")
     if (
       p.startsWith("/examples/") &&
       !/frame-ancestors 'self'/.test(
@@ -220,10 +199,23 @@ async function start() {
     )
       bad.push(`${p} 가 같은 출처 iframe을 막음`)
   }
+  const MOVED = {
+    "/parts": "/components",
+    "/parts/button": "/components/button",
+    "/guide": "/get-started",
+    "/parts?layer=atoms": "/components?layer=atoms",
+  }
+  for (const [from, to] of Object.entries(MOVED)) {
+    const res = await get(from, "manual")
+    const loc = res.headers.get("location") ?? ""
+    const at = loc ? new URL(loc, publicUrl) : null
+    if (res.status !== 308 || (at && at.pathname + at.search) !== to)
+      bad.push(`${from} → ${res.status} ${loc} — 308 ${to}이어야 함`)
+  }
   if (bad.length) await fail(`공개 주소 확인 실패 — ${bad.join(" · ")}`)
   fs.writeFileSync(urlFile, publicUrl + "\n")
   note(
-    `공개 주소 ${publicUrl}/ (쇼케이스 · 컴포넌트 페이지 · 가이드 · 예제 페이지 200)`
+    `공개 주소 ${publicUrl}/ (홈 · 컴포넌트 목록 · 상세 · 템플릿 · 시작하기 · 예제 페이지 200 · 옛 주소 308)`
   )
   note("띄워 둠 — 끄려면 pnpm preview:share stop (EXIT=0)")
   notify()
