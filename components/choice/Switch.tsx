@@ -23,6 +23,7 @@ export type SwitchProps = DomProps & {
   isPending?: boolean
   name?: string
   form?: string
+  /** 켜졌을 때 폼에 나갈 값(name과 함께) — 없으면 「on」 */
   value?: string
 }
 

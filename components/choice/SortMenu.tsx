@@ -11,8 +11,10 @@ import { useControlled } from "./use-controlled.ts"
 
 export type SortMenuProps = DomProps & {
   options: readonly SelectOption[]
+  /** 지금 정렬 값(제어됨) — 버튼 글은 그 옵션의 이름, 맞는 옵션이 없으면 label */
   value?: string
   defaultValue?: string
+  /** 메뉴에서 다른 정렬을 고를 때 — 같은 값을 다시 고르면 부르지 않음 */
   onChange?: (value: string) => void
   /** 메뉴의 이름 — 기본 「정렬」 */
   label?: string

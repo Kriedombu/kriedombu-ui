@@ -38,6 +38,7 @@ import { useRenderState } from "../core/render-state.ts"
 
 type Common = DomProps &
   OverlayProps & {
+    /** 다이얼로그 제목 — 다이얼로그의 이름 */
     title: ReactNode
     children: ReactNode
     /** 폼 다이얼로그에서는 버튼 그룹 왼쪽, 안내 다이얼로그에서는 아래 줄 */

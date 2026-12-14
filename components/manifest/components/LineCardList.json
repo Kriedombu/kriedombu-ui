@@ -69,7 +69,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "항목이 0개일 때 목록 대신 그릴 것 — 기본값 없음(주지 않으면 비어 있다)"
     }
   },
   "passthrough": [

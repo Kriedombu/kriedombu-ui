@@ -49,7 +49,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "다이얼로그 제목 — 다이얼로그의 이름"
     },
     "children": {
       "required": true,
@@ -140,6 +141,7 @@
       "tsType": {
         "name": "DialogError | null"
       },
+      "description": "거절 이유({ title · detail · action }) — 본문 끝 위험 얼럿. 실패했는데 없으면 오류 필드로 포커스, 오류 필드도 없으면 기본 실패 글",
       "only": "kind=form"
     }
   },

@@ -7,6 +7,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
 
 export type PopoverProps = DomProps & {
+  /** 패널을 여는 버튼(Button · IconButton처럼 press를 받는 요소) — 패널은 그 옆 placement 자리에 뜬다 */
   trigger: ReactNode
   title?: ReactNode
   children: ReactNode

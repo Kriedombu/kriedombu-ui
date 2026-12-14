@@ -64,11 +64,13 @@ export type ListRowProps = DomProps & {
   /** 이름만 링크(공지) — 올리면 밑줄 */
   titleHref?: string
   title: ReactNode
+  /** 이름 아래 보조 글 */
   description?: ReactNode
   /** 오른쪽 값 — 부모 560 아래에서 다음 줄 */
   meta?: ReactNode
   /** 오른쪽 값이 열쇠 금액이면 600 */
   isMetaStrong?: boolean
+  /** 아래 안내 한 줄 — noteTone(warning · danger)을 주면 상태 아이콘이 앞에 붙는다 */
   note?: ReactNode
   noteTone?: "warning" | "danger"
   isUnread?: boolean

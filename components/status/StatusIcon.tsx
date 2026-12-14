@@ -16,6 +16,7 @@ export function StatusIcon({
   narrow = false,
   ...rest
 }: DomProps & {
+  /** 그림 — success 체크 · warning 느낌표 · danger × · info i. 늘 장식(aria-hidden)이라 뜻은 옆 글이 알린다 */
   kind: StatusKind
   size?: 12 | 14 | 16 | 20
   /** 느낌표 · i의 상자를 좁힘(배지 안). 체크 · ×는 그대로 */

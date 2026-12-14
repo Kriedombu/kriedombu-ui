@@ -36,7 +36,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "도움말 — 필드 아래 글 자리. 오류 · 주의 글이 있으면 그 글이 대신 나온다"
     },
     "errorMessage": {
       "required": false,
@@ -49,7 +50,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "주의 글 — 오류가 없을 때만 도움말 자리에 경고 아이콘과 나온다. 필드는 오류 상태가 되지 않음"
     },
     "isRequired": {
       "required": false,
@@ -158,7 +160,8 @@
       "required": false,
       "tsType": {
         "name": "(v: number | null) => void"
-      }
+      },
+      "description": "칠 때마다 읽은 수 — 비면 null, 수로 읽지 못하면(음수 · 소수 자리 · 자리 넘침) NaN이고 필드에 오류 글이 나온다"
     },
     "unit": {
       "required": false,
@@ -201,7 +204,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "빈 필드의 안내 글"
     },
     "inputRef": {
       "required": false,

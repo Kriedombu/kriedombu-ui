@@ -24,7 +24,8 @@
       "required": false,
       "tsType": {
         "name": "PageHeader"
-      }
+      },
+      "description": "화면 헤더(h1 줄) — 제목 · 설명 · 상태 · 상위 링크를 데이터로. 없으면 헤더 행이 없고, isHidden이면 숨은 h1만, band면 템플릿 맨 위 밴드에"
     },
     "primaryAction": {
       "required": false,

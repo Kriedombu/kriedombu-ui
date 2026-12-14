@@ -31,7 +31,8 @@
       "required": true,
       "tsType": {
         "name": "readonly RowMenuItem[]"
-      }
+      },
+      "description": "메뉴 항목 — id · 글, href를 주면 링크 · isDanger면 위험 색 · isDisabled면 꺼짐. 고르면 메뉴가 닫힌 뒤 onAction(id)"
     },
     "onAction": {
       "required": false,

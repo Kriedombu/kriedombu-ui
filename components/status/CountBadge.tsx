@@ -7,6 +7,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type CountBadgeProps = DomProps & {
+  /** 개수 — 음수는 0 · 소수는 내림, 0이면 배지가 없다. 화면은 max를 넘으면 「{max}+」, 읽는 글은 그대로의 수 */
   count: number
   /** 넘으면 「{max}+」 */
   max?: number

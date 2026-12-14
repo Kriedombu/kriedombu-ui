@@ -12,6 +12,7 @@ import { Tooltip } from "../overlay/Tooltip.tsx"
 import { Truncate } from "../text/Truncate.tsx"
 
 export type CellLinkProps = DomProps & {
+  /** 갈 주소 — 미리 불러오기(prefetch) 없는 앱 링크 */
   href: string
   /** 보이는 글 — 한 줄 말줄임(18rem) */
   children: string
@@ -99,7 +100,11 @@ export function CellEnd({
   children,
   action,
   ...rest
-}: DomProps & { children: ReactNode; action?: ReactNode }) {
+}: DomProps & {
+  children: ReactNode
+  /** 셀 오른쪽 끝의 작은 링크나 버튼 — 행마다 같은 자리, 인쇄에서 숨김 */
+  action?: ReactNode
+}) {
   return (
     <span {...domProps(rest, "cell-end")} className="kui-cell-end">
       <span className="kui-cell-end-value">{children}</span>

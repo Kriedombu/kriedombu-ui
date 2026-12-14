@@ -47,6 +47,11 @@ export const OVERLAY: Record<string, Usage> = {
         note: "저장할 때 — 오류면 다이얼로그가 남음",
       },
       { name: "footer", of: "FormDialog", note: "끝 버튼 그룹을 바꿀 때" },
+      {
+        name: "error",
+        of: "FormDialog",
+        note: "거절 이유({ title · detail · action }) — 본문 끝 위험 얼럿. 실패했는데 없으면 오류 필드로 포커스, 오류 필드도 없으면 기본 실패 글",
+      },
     ],
     code: `import { Button, Field, FormDialog } from "kriedombu-ui"
 

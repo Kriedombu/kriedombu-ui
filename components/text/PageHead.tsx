@@ -108,9 +108,11 @@ export function PageHead({
 }
 
 export type SectionHeadProps = DomProps & {
+  /** 섹션 제목 — 제목 요소(level, 기본 h2) */
   title: string
   /** 기본 h2 */
   level?: TitleLevel
+  /** 제목 아래 보조 글(문단) */
   description?: ReactNode
   /** 링크나 작은 버튼 */
   action?: ReactNode

@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "이름 — 바의 읽는 이름. hideLabel이면 보이지 않고 읽기만"
     },
     "value": {
       "required": true,

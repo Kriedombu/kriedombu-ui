@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "헤더 첫 줄 — 제목(headingLevel) 안 펼치기 버튼의 글이자 이름"
     },
     "subtitle": {
       "required": false,

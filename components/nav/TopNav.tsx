@@ -94,6 +94,7 @@ export type NavItem = {
 }
 
 type NavListProps = DomProps & {
+  /** 메뉴 항목 — 지금 주소에 맞는 항목이 현재 페이지(aria-current="page") */
   items: readonly NavItem[]
   /** 지금 주소 — 안 주면 지금 주소로 고른다(currentHref) */
   current?: string | null
@@ -233,7 +234,9 @@ function NavDrawerRoot({
 }
 
 export type NavDrawerRowProps = DomProps & {
+  /** 갈 주소 — 앱 링크(AppLink) */
   href: string
+  /** 글 앞 그림(장식 — 읽지 않음) */
   icon?: ReactNode
   children: string
 }
@@ -261,6 +264,7 @@ export function NavDrawerRow({
 export const NavDrawer = Object.assign(NavDrawerRoot, { Row: NavDrawerRow })
 
 export type HeaderIconLinkProps = DomProps & {
+  /** 갈 주소 — 그림 링크(AppLink) */
   href: string
   /** 이름(「장바구니」) — 수는 뒤에 읽는다(「장바구니 4개」) */
   label: string

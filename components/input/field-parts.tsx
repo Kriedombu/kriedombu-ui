@@ -23,8 +23,11 @@ export type FieldWidthProps = {
 export type FieldCommonProps = {
   label?: ReactNode
   "aria-label"?: string
+  /** 도움말 — 필드 아래 글 자리. 오류 · 주의 글이 있으면 그 글이 대신 나온다 */
   description?: ReactNode
+  /** 오류 글 — 도움말 자리에 나오고, 주면 isInvalid 없이도 필드가 오류 상태. 주의 · 도움말보다 먼저 */
   errorMessage?: ReactNode
+  /** 주의 글 — 오류가 없을 때만 도움말 자리에 경고 아이콘과 나온다. 필드는 오류 상태가 되지 않음 */
   warningMessage?: ReactNode
   isRequired?: boolean
   isOptional?: boolean

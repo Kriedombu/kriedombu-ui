@@ -31,6 +31,7 @@ export type RailProps = DomProps & {
   title: ReactNode
   /** 기본 2 */
   headingLevel?: 2 | 3 | 4
+  /** 제목 아래 보조 글 */
   description?: ReactNode
   /** 제목 행 오른쪽(「모두 보기」 링크) */
   action?: ReactNode

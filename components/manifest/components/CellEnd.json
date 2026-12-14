@@ -31,7 +31,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "셀 오른쪽 끝의 작은 링크나 버튼 — 행마다 같은 자리, 인쇄에서 숨김"
     }
   },
   "passthrough": [
