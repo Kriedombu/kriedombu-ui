@@ -195,10 +195,12 @@ function propDocsOf(sources, source, name) {
       .getTypeOfSymbolAtLocation(sym, sf)
       .getCallSignatures()[0]
       ?.getParameters()[0]
-    if (p0)
-      for (const pr of checker
-        .getTypeOfSymbolAtLocation(p0, sf)
-        .getProperties()) {
+    // 유니언(예: kind로 갈리는 props)은 갈래마다 속성을 읽는다 — getProperties()는 모든 갈래에 같이 있는 것만 준다
+    const pt = p0 && checker.getTypeOfSymbolAtLocation(p0, sf)
+    const parts = pt ? (pt.isUnion() ? [pt, ...pt.types] : [pt]) : []
+    for (const t of parts)
+      for (const pr of t.getProperties()) {
+        if (docs.has(pr.name)) continue
         const own = (pr.declarations ?? []).some(
           (d) => !d.getSourceFile().fileName.includes("/node_modules/")
         )

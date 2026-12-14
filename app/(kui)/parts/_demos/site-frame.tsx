@@ -18,25 +18,14 @@ export default function SiteFrameDemo() {
       />
       <Section
         id="settings"
-        title="보기 설정(settings) — 넓은 형태 · 팝오버 열림"
-        note="헤더 아이콘 버튼 → 팝오버. 묶음마다 이름 · 무엇을 바꾸는지 · 선택지(넷까지 세그먼트 · 다섯부터 두 열 링크) · 값 설명. 선택지는 주소를 바꾸는 링크(기록을 더하지 않음 · 스크롤 그대로)"
+        title="보기 설정(settings)"
+        note="헤더의 아이콘 버튼을 누르면 팝오버(좁으면 메뉴 드로어 안). 묶음마다 이름 · 무엇을 바꾸는지 · 선택지(넷까지 세그먼트 · 다섯부터 두 열 링크) · 값 설명. 선택지는 주소를 바꾸는 링크(기록을 더하지 않음 · 스크롤 그대로)"
       >
         <iframe
-          src="/frame-demo/site-frame?shell=settings&open=settings"
-          title="SiteFrame 보기 설정 데모 — 넓은 형태"
+          src="/frame-demo/site-frame?shell=settings"
+          title="SiteFrame 보기 설정 데모"
           data-testid="frame-settings"
-          style={{ ...BOX, width: "100%", height: 640 }}
-        />
-      </Section>
-      <Section
-        id="settings-narrow"
-        title="보기 설정 — 너비 360 · 메뉴 드로어 안"
-      >
-        <iframe
-          src="/frame-demo/site-frame?shell=settings&open=drawer"
-          title="SiteFrame 보기 설정 데모 — 너비 360"
-          data-testid="frame-settings-narrow"
-          style={{ ...BOX, width: 360, maxWidth: "100%", height: 760 }}
+          style={{ ...BOX, width: "100%", height: 560 }}
         />
       </Section>
     </>

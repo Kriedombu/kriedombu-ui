@@ -1,7 +1,7 @@
 // 모든 컴포넌트의 공통 테스트(명세 00-공통 10) — 등록표의 컴포넌트 페이지마다
 //  ① axe WCAG 2.2 AA 0 — 네 테마 × 세 밀도 전부 + 뽑은 15종 × 두 모드는 색 대비(촘촘) ② 너비 320 · 360 · 768 · 1280 × 세 밀도 가로 넘침 0
 //  ③ 한 줄이어야 할 것의 두 줄 꺾임 · 같은 줄 세로 가운데 1px(C-027 — data-one-line · data-align-row) ④ 올림 크기 변화 0 ⑤ 포커스가 보임(Tab마다 outline 2px)
-//  ⑥ 터치 영역 24 ⑦ 강제 색상 · 동작 줄이기에서 오류 0
+//  ⑥ 터치 영역 24 ⑦ 강제 색상 · 동작 줄이기에서 오류 0 ⑧ 페이지를 열기만 했을 때 포커스는 body 그대로
 // 환경: ONLY=slug,… · PART=1/3 · FAST=1(네 테마 · 촘촘만) · KUI_BASE
 import { readFileSync } from "node:fs"
 import { chromium } from "playwright"
@@ -125,6 +125,22 @@ try {
           await set(t, d)
           await runAxe(page, `${slug} ${t}-${mode} ${d}`)
         }
+      // ⑧ 열기만 했는데 포커스가 옮겨 가지 않음 — 축 검사 여섯 번(수 초) 뒤라 iframe 데모의 하이드레이션 · 효과도 지난 때
+      //    (데모 iframe이 로드하며 메뉴를 열어 페이지를 연 사람의 포커스를 빼앗은 일 — 결정 214)
+      //    예외는 오류로 옮긴 포커스뿐 — 오류 화면 제목(ErrorState focusTitle · 결정 198) · 서버가 준 오류의 첫 필드(EditableSection defaultErrors · 05 40-14)
+      const moved = await page.evaluate(() => {
+        const a = document.activeElement
+        const toError =
+          (a?.tabIndex === -1 &&
+            /^H[1-6]$/.test(a.tagName) &&
+            a.closest('[data-slot="error-state"]')) ||
+          a?.closest('[data-invalid="true"], [data-invalid=""]')
+        return a && a !== document.body && !toError
+          ? `${a.tagName.toLowerCase()}${a.dataset.slot ? `[data-slot=${a.dataset.slot}]` : ""}${a.dataset.testid ? `[data-testid=${a.dataset.testid}]` : ""}`
+          : null
+      })
+      if (moved)
+        failures.push(`${slug} — 열기만 했는데 포커스가 ${moved}로 옮겨 감`)
       if (!FAST)
         for (const s of seeds) {
           await set(s.id, "compact")

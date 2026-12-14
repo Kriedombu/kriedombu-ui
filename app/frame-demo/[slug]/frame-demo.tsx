@@ -282,10 +282,11 @@ function siteSettings(set: FrameQuery["set"] = {}) {
   }
 }
 
-/** ?open= — 하이드레이션 뒤 그 버튼을 눌러 연 채로(컴포넌트 페이지 그림 · 슬롯 API에 열림 속성을 더하지 않으려고) */
+/** ?open= — 하이드레이션 뒤 그 버튼을 눌러 연 채로(이 주소를 직접 열어 그림을 찍을 때 · 슬롯 API에 열림 속성을 더하지 않으려고) */
 function OpenOnLoad({ open }: { open?: FrameQuery["open"] }) {
   useEffect(() => {
-    if (!open) return
+    // iframe 안(컴포넌트 페이지)에서는 열지 않는다 — 열면 포커스가 iframe으로 옮겨 페이지를 연 사람의 포커스를 빼앗는다
+    if (!open || window.self !== window.top) return
     // 컴포넌트 안쪽 표지가 아니라 버튼의 접근 가능한 이름(앱이 넘긴 라벨 · 패키지 문구)으로 찾는다
     const name = open === "settings" ? SETTINGS_LABEL : "메뉴 열기"
     document

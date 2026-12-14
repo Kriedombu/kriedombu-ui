@@ -122,6 +122,13 @@
         "name": "Ref<HTMLButtonElement>"
       }
     },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "AriaButtonProps[\"value\"]"
+      },
+      "description": "폼으로 보낼 때 name과 짝이 되는 값 — 같은 name의 제출 버튼 여럿 가운데 누른 것을 받는 쪽이 가린다"
+    },
     "form": {
       "required": false,
       "tsType": {
@@ -144,13 +151,6 @@
       "from": "react-aria"
     },
     "name": {
-      "required": false,
-      "tsType": {
-        "name": "string"
-      },
-      "from": "react-aria"
-    },
-    "value": {
       "required": false,
       "tsType": {
         "name": "string"

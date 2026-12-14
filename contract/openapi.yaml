@@ -721,7 +721,7 @@ x-kui:
     AlertList:
       entry: "."
       source: "components/notice/Alert.tsx"
-      props: "DomProps & { items: readonly ReactNode[] }"
+      props: "DomProps & { /** 목록 항목 — 앞 점 없는 목록. 빈 배열이면 아무것도 그리지 않음 */ items: readonly ReactNode[] }"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
@@ -1300,11 +1300,11 @@ x-kui:
         startIcon: { type: "ReactNode", required: false }
         endIcon: { type: "ReactNode", required: false }
         ref: { type: "Ref<HTMLButtonElement>", required: false }
+        value: { type: "AriaButtonProps[\"value\"]", required: false }
         form: { type: "string", required: false, from: "react-aria" }
         slot: { type: "string | null", required: false, from: "react-aria-components" }
         type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
         name: { type: "string", required: false, from: "react-aria" }
-        value: { type: "string", required: false, from: "react-aria" }
         formAction: { type: "string | ((formData: FormData) => void | Promise<void>)", required: false, from: "react-aria" }
         isDisabled: { type: "boolean", required: false, from: "react-aria" }
         onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
@@ -1357,7 +1357,7 @@ x-kui:
     CellEnd:
       entry: "."
       source: "components/table/cells.tsx"
-      props: "DomProps & { children: ReactNode; action?: ReactNode }"
+      props: "DomProps & { children: ReactNode /** 셀 오른쪽 끝의 작은 링크나 버튼 — 행마다 같은 자리, 인쇄에서 숨김 */ action?: ReactNode }"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
@@ -1621,7 +1621,7 @@ x-kui:
     CopyProvider:
       entry: "."
       source: "components/copy/copy-context.tsx"
-      props: "{ copy: CopyOverrides children: ReactNode }"
+      props: "{ /** 바꿀 화면 기본 문구 — 묶음마다 준 키만 바뀌고 나머지는 바깥 값(기본 ko) 그대로. 함수 값은 통째로 바뀐다 */ copy: CopyOverrides children: ReactNode }"
       attributes:
         copy: { type: "CopyOverrides", required: true }
         children: { type: "ReactNode", required: true }
@@ -2653,9 +2653,10 @@ x-kui:
     NavLocation:
       entry: "."
       source: "components/nav/current.ts"
+      props: "{ /** 지금 주소 — pathname과(있으면) search. null이면 셸이 브라우저 주소를 읽는다 */ value: NavLocationValue | null children?: ReactNode }"
       attributes:
-        value: { type: "NavLocationValue | null", required: true, from: "@types/react" }
-        children: { type: "ReactNode", required: false, from: "@types/react" }
+        value: { type: "NavLocationValue | null", required: true }
+        children: { type: "ReactNode", required: false }
     NavProgress:
       entry: "."
       source: "components/status/NavProgress.tsx"
@@ -2673,7 +2674,7 @@ x-kui:
     NextRouter:
       entry: "./next"
       source: "components/next/next-router.tsx"
-      props: "{ children: ReactNode locale?: string timeZone?: string }"
+      props: "{ children: ReactNode /** react-aria 날짜 · 수 서식의 언어(I18nProvider) — 기본 「ko-KR」 */ locale?: string /** 날짜 필드 달력이 「오늘」을 정하는 시간대 — 기본 「Asia/Seoul」 */ timeZone?: string }"
       attributes:
         children: { type: "ReactNode", required: true }
         locale: { type: "string", required: false }
@@ -3457,7 +3458,7 @@ x-kui:
     StatusIcon:
       entry: "."
       source: "components/status/StatusIcon.tsx"
-      props: "DomProps & { kind: StatusKind size?: 12 | 14 | 16 | 20 /** 느낌표 · i의 상자를 좁힘(배지 안). 체크 · ×는 그대로 */ narrow?: boolean }"
+      props: "DomProps & { /** 그림 — success 체크 · warning 느낌표 · danger × · info i. 늘 장식(aria-hidden)이라 뜻은 옆 글이 알린다 */ kind: StatusKind size?: 12 | 14 | 16 | 20 /** 느낌표 · i의 상자를 좁힘(배지 안). 체크 · ×는 그대로 */ narrow?: boolean }"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }

@@ -2,7 +2,14 @@
 
 // 지금 주소에 해당하는 메뉴 링크 하나(명세 60의 80 currentHref) — 80 · 81이 함께 쓴다
 // 원본: 웹 components/site/site-nav.tsx:29-54
-import { createContext, useContext, useSyncExternalStore } from "react"
+import {
+  createContext,
+  createElement,
+  useContext,
+  useSyncExternalStore,
+  type ReactElement,
+  type ReactNode,
+} from "react"
 
 /** 쿼리 없는 링크는 같은 경로나 그 아래, 쿼리 붙은 링크는 같은 경로 + 그 쿼리가 모두 있을 때.
  *  맞는 것 가운데 경로가 긴 것 → 쿼리가 많은 것 → 앞의 것. 해시 링크는 고르지 않는다 */
@@ -39,7 +46,16 @@ export type NavLocationValue = { pathname: string; search?: string }
 const NavLocationContext = createContext<NavLocationValue | null>(null)
 
 /** 앱이 지금 주소를 준다(Next면 usePathname · useSearchParams) — 화면을 옮겨도 다시 그려지지 않는 셸이 지금 위치를 따라간다 */
-export const NavLocation = NavLocationContext.Provider
+export function NavLocation({
+  value,
+  children,
+}: {
+  /** 지금 주소 — pathname과(있으면) search. null이면 셸이 브라우저 주소를 읽는다 */
+  value: NavLocationValue | null
+  children?: ReactNode
+}): ReactElement {
+  return createElement(NavLocationContext.Provider, { value }, children)
+}
 
 const subscribe = (f: () => void) => {
   addEventListener("popstate", f)

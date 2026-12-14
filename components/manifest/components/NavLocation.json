@@ -15,14 +15,13 @@
       "tsType": {
         "name": "NavLocationValue | null"
       },
-      "from": "@types/react"
+      "description": "지금 주소 — pathname과(있으면) search. null이면 셸이 브라우저 주소를 읽는다"
     },
     "children": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      },
-      "from": "@types/react"
+      }
     }
   },
   "passthrough": [],

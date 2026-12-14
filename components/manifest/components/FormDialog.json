@@ -92,6 +92,7 @@
       "tsType": {
         "name": "boolean"
       },
+      "description": "참이면 닫을 때 이탈 확인",
       "only": "kind=form"
     },
     "isPending": {
@@ -99,6 +100,7 @@
       "tsType": {
         "name": "boolean"
       },
+      "description": "쓰는 쪽이 정하면 안의 상태를 쓰지 않는다 — 처리 중이 끝나면(error가 없으면) 닫힌다",
       "only": "kind=form"
     },
     "pendingLabel": {
@@ -113,6 +115,7 @@
       "tsType": {
         "name": "SpinnerPlacement"
       },
+      "description": "처리 중 글 옆 스피너의 위치(1 Button spinnerPlacement)",
       "only": "kind=form"
     },
     "submitLabel": {
@@ -134,6 +137,7 @@
       "tsType": {
         "name": "\"primary\" | \"danger\""
       },
+      "description": "되돌릴 수 없는 입력(정지 · 취소 요청)은 danger",
       "only": "kind=form"
     },
     "error": {
