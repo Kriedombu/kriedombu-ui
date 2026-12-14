@@ -188,3 +188,164 @@ html[data-theme="dark"][data-sc-site][data-kui-theme="seed-8"] {
     display: none;
   }
 }
+
+/* ── 미리보기 그림 찍는 경로(app/pv — 검토 빌드만) ── */
+.sc-pv-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: 100dvh;
+  padding: 16px;
+  background: var(--background);
+}
+.sc-pv-frame[data-frame="scene"] {
+  align-content: start;
+  padding: 0;
+}
+.sc-pv-frame[data-frame="hero"] {
+  padding: 24px;
+}
+.sc-pv-frame > [data-pv] {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── 컴포넌트 목록(설계 4절) ── */
+/* 미리보기 그림 — 라이트 · 다크 두 벌 중 지금 모드의 것만(숨긴 쪽은 loading=lazy라 내려받지 않음) */
+.sc-pv {
+  display: block;
+  background: var(--background);
+}
+.sc-pv img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sc-pv .sc-pv-d,
+[data-theme="dark"] .sc-pv .sc-pv-l {
+  display: none;
+}
+[data-theme="dark"] .sc-pv .sc-pv-d {
+  display: block;
+}
+.sc-narrow-only {
+  display: none;
+}
+@media (max-width: 639px) {
+  .sc-wide-only {
+    display: none;
+  }
+  .sc-narrow-only {
+    display: block;
+  }
+}
+/* 넓은 목록은 카드 3열(시안 · 설계 4-2) — 큰 카드(CardGrid lg · 최소 240 · 열 사이 16)가 넷 들어가지 않는 너비로 묶는다.
+   미리보기 그림(340 너비)을 거의 제 크기로 보이려고 — 넷이면 75%로 줄어 그림 속 글이 작아진다 */
+.sc-cards {
+  max-width: calc(4 * 240px + 3 * 16px - 1px);
+}
+
+/* ── 컴포넌트 상세(설계 5절) ── */
+/* 예제 상자 — 위 실제 렌더(미리보기 바탕 · 안쪽 32 · 최소 높이 160 — 설계 5-2) · 아래 코드 펼치기 */
+.sc-ex {
+  border: 1px solid var(--border);
+  border-radius: var(--kui-card-r);
+  overflow: hidden;
+}
+.sc-ex-pv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: 160px;
+  padding: 32px;
+  background: var(--background);
+}
+.sc-ex-code {
+  border-top: 1px solid var(--border);
+  padding: 0 var(--kui-space-4);
+}
+@media (max-width: 639px) {
+  .sc-ex-pv {
+    padding: var(--kui-space-4);
+  }
+}
+/* 설명 출처 · 기본값 같은 덧말 */
+.sc-src {
+  color: var(--muted);
+  font-size: var(--kui-x);
+}
+/* 설명이 아직 없는 속성 — 숨기지 않고 채울 우선순위를 드러냄(설계 5-3) */
+.sc-gap {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ── 홈(설계 3절) ── */
+/* 히어로 밴드 — 무채색 보조 바탕. 아래 72는 구성 카드가 겹쳐 올라올 자리(설계 3-1) */
+.sc-hero {
+  padding: 64px 0 calc(72px + 48px);
+  background: var(--surface-secondary);
+}
+.sc-lift {
+  position: relative;
+  margin-top: -72px;
+}
+.sc-home > .sc-hero + * {
+  padding-bottom: 96px;
+}
+/* 주석 그림 — 렌더한 장면 위에 찍기 도구가 남긴 요소 상자 · 번호(손으로 겹친 마크업 아님 — 설계 3-2) */
+.sc-anno {
+  margin: 0;
+  min-width: 0;
+}
+.sc-anno-scene {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--kui-card-r);
+  background: var(--background);
+}
+.sc-anno-scene .sc-pv {
+  border-radius: var(--kui-card-r);
+  overflow: hidden;
+}
+.sc-anno-box {
+  position: absolute;
+  border: 1px dashed var(--muted);
+  border-radius: var(--kui-space-1);
+  pointer-events: none;
+}
+.sc-anno-pin {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: var(--kui-x);
+  line-height: 1;
+}
+/* 구성 카드 도식 — 가로 카드 그림 칸(96) 안 64 */
+.sc-diag {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+.sc-diag svg {
+  width: 64px;
+  height: 64px;
+}
+/* 활용 사례 — 맨 아래 보조 밴드 */
+.sc-band {
+  padding: 64px 0;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--separator);
+}
+@media (max-width: 639px) {
+  .sc-hero {
+    padding-top: 32px;
+  }
+}

@@ -1,7 +1,7 @@
 // 쇼케이스 재설계 시안 v2(결정 211 · mid-fi 정적 HTML) — 레지스트리 · 매니페스트 · 명세 · 문서의 실제 데이터로 만든다. 레포 루트에서:
 //   node research/쇼케이스-설계/시안/만들기.mjs
 // 미리보기 그림은 미리보기-찍기.mjs가 실제 컴포넌트를 렌더해 찍은 것(../캡처/미리보기 — git 밖).
-// 원본은 research/쇼케이스-설계/미리보기/(card 125 · ex/button 8 · hero) — 구현 때 그대로 예제 파일이 된다.
+// 원본은 app/_showcase/pv/(card 125 · ex/button 8 · hero — 결정 218에서 앱으로 옮김).
 // 색 · 크기는 패키지 CSS(tokens.css · 기본 테마 · 시드)를 그대로 링크 — 크롬은 무채색 바탕 + 청록 강조(시안.css 머리)
 // 숫자는 손으로 적지 않는다 — 레지스트리 · examples.json · RULES · tokens.json에서 센다(결정 209)
 import fs from "node:fs"
@@ -10,7 +10,7 @@ import { parts } from "../../../scripts/lib/paths.mjs"
 import { RULES } from "../../../components/lint/rules.ts"
 
 const DIR = "research/쇼케이스-설계/시안"
-const PVSRC = "research/쇼케이스-설계/미리보기"
+const PVSRC = "app/_showcase/pv"
 const PVIMG = "research/쇼케이스-설계/캡처/미리보기"
 const PV = "../캡처/미리보기"
 const SNAP = "../캡처/조각"

@@ -60,3 +60,6 @@ next-env.d.ts
 
 # 화면 낭독기 기록(D17 · pnpm sr:record)
 .sr-out/
+
+# 문서 사이트 미리보기 그림 — scripts/showcase-pv.mjs shoot이 만든다(git 밖 · 공개 미리보기 때 다시 찍음)
+/public/showcase/pv/

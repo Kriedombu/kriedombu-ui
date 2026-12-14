@@ -4,7 +4,7 @@
 //   ② WT에서 pnpm review:start(REVIEW_PORT — 검토 빌드 · detached 서버)
 //   ③ 키마다 찍는다 — card: 창 340×226 · 배율 2(라이트 · 다크) / scene: 창 1020×678 · 배율 1(라이트 · 다크) / hero 등은 파일의 frame
 //   ④ WT에서 pnpm review:stop
-// 레포 루트에서: WT=… SRC=research/쇼케이스-설계/미리보기 node research/쇼케이스-설계/미리보기-찍기.mjs   (ONLY=card/button,… 로 좁힘 · NOBUILD=1이면 떠 있는 서버 그대로)
+// 레포 루트에서: WT=… SRC=app/_showcase/pv node research/쇼케이스-설계/미리보기-찍기.mjs   (ONLY=card/button,… 로 좁힘 · NOBUILD=1이면 떠 있는 서버 그대로)
 // 결과: research/쇼케이스-설계/캡처/미리보기/<키를 -로>.png · -dark.png · 상자 좌표 boxes.json(data-pv-mark 요소 — 홈 주석 그림 라벨 자리)
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
@@ -12,7 +12,7 @@ import path from "node:path"
 import { chromium } from "playwright"
 
 const WT = process.env.WT
-const SRC = path.resolve(process.env.SRC ?? "research/쇼케이스-설계/미리보기")
+const SRC = path.resolve(process.env.SRC ?? "app/_showcase/pv")
 const PORT = Number(process.env.REVIEW_PORT ?? 3230)
 const OUT = path.resolve("research/쇼케이스-설계/캡처/미리보기")
 if (!WT || !fs.existsSync(path.join(WT, "app/pv"))) throw new Error("WT(버리는 worktree · app/pv 있음)를 주세요")
