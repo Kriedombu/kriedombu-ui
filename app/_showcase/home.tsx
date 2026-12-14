@@ -31,8 +31,6 @@ import { COMPONENTS, COMPONENT_GROUPS, TEMPLATES } from "./site"
 import "./intro/intro.css"
 
 const REPO = "https://github.com/Kriedombu/kriedombu-ui-readme-preview"
-const read = (...p: string[]) =>
-  readFileSync(path.join(process.cwd(), ...p), "utf8")
 
 /** DTCG 토큰 수($value를 가진 것) */
 const tokenCount = (() => {
@@ -49,7 +47,10 @@ const tokenCount = (() => {
 
 /** 컴포지션 린트 규칙 수 — components/lint/rules.ts의 RULES 표 줄 */
 const ruleCount = (() => {
-  const src = read("components", "lint", "rules.ts")
+  const src = readFileSync(
+    path.join(process.cwd(), "components/lint/rules.ts"),
+    "utf8"
+  )
   const body = src.slice(src.indexOf("export const RULES"))
   return (body.slice(0, body.indexOf("\n}")).match(/^\s+"[\w-]+":/gm) ?? [])
     .length
@@ -77,7 +78,10 @@ const SECTIONS = [
 ]
 
 /** 린트가 막는 위반 예 — 그리지 않고 글로만 보인다. 코드 파일 밖(txt)에 둔다: 오버라이드 검사가 코드 파일의 글을 훑기 때문 */
-const BAD = read("app", "_showcase", "intro", "lint-bad.txt").trimEnd()
+const BAD = readFileSync(
+  path.join(process.cwd(), "app/_showcase/intro/lint-bad.txt"),
+  "utf8"
+).trimEnd()
 const GOOD = `import { Button, Columns, Panel } from "kriedombu-ui"
 
 <Columns count={3}>
