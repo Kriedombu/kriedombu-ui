@@ -73,7 +73,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "수량 칸 자리"
+      "description": "수량 필드 슬롯"
     },
     "adjusted": {
       "required": false,
@@ -86,7 +86,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "금액 자리"
+      "description": "금액 슬롯"
     }
   },
   "passthrough": [
@@ -110,7 +110,7 @@
   "stories": [
     {
       "id": "line-card--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { LineCard, LineCardList } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"장바구니\"\n  lines={lines}\n  onRemove={remove}\n  onUndo={undo}\n  renderLine={(l) => <LineCard title={l.name} amount={amounts[l.id]} />}\n/>"
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "id": "line-card--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { LineCard, Photo } from \"kriedombu-ui\"\n\n<LineCard\n  media={<Photo alt=\"택배 박스 2호\" ratio=\"1:1\" />}\n  code=\"BX-002\"\n  title=\"택배 박스 2호\"\n  href=\"/products/bx-002\"\n  description=\"300 × 200 × 150 · 묶음 20장\"\n  notice={{ tone: \"warning\", text: \"재고가 10묶음 남았습니다\" }}\n  amount=\"12,000원\"\n/>"
     }
   ]

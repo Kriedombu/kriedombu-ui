@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { type ChoiceFieldProps, type ChoiceOption } from "./choice-field.ts";
 export type CheckboxProps = Omit<ChoiceFieldProps, "label" | "isLabelHidden" | "isOptional" | "hideRequiredMark" | "autoComplete"> & {
-    /** 글 — 누르는 자리. 링크는 밖에 둔다 */
+    /** 글 — 클릭 영역. 링크는 밖에 둔다 */
     children: ReactNode;
     isSelected?: boolean;
     defaultSelected?: boolean;

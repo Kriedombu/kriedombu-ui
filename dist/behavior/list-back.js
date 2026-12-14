@@ -18,7 +18,7 @@ export function listBack(raw, fallback, allow = [fallback]) {
         return fallback;
     return u.pathname + u.search;
 }
-/** 상세로 갈 주소 — 지금 목록에 조건이 있으면 from으로 싣는다 */
+/** 상세로 갈 주소 — 지금 목록에 조건이 있으면 from으로 포함한다 */
 export function withFrom(href, path, query) {
     if (!query || href.includes("?"))
         return href;

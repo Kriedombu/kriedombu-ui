@@ -32,7 +32,7 @@
       "tsType": {
         "name": "readonly StatusTab[]"
       },
-      "description": "줄마다 { label, href, isCurrent?, count? }"
+      "description": "항목마다 { label, href, isCurrent?, count? }"
     },
     "scroll": {
       "required": false,
@@ -61,7 +61,7 @@
       "defaultValue": {
         "value": "true"
       },
-      "description": "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 막대 · 좁은 머리 줄)"
+      "description": "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 바 · 좁은 헤더 행)"
     }
   },
   "passthrough": [
@@ -81,7 +81,7 @@
   "stories": [
     {
       "id": "status-tabs--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { StatusTabs } from \"kriedombu-ui\"\n\n<StatusTabs\n  label=\"주문 상태\"\n  items={[\n    { label: \"전체\", href: \"?st=all\", isCurrent: true },\n    { label: \"승인 대기\", href: \"?st=wait\", count: 5 },\n  ]}\n/>"
     },
     {

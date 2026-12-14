@@ -13,13 +13,13 @@ export type AmountInputProps = DomProps & FieldCommonProps & FieldWidthProps & F
     maxFractionDigits?: number;
     /** 떠날 때 쉼표 — false면 친 글 그대로 */
     groupOnBlur?: boolean;
-    /** 정수 자리(소수 칸은 소수까지 합쳐 15자리) */
+    /** 정수 자리(소수 필드는 소수까지 합쳐 15자리) */
     maxDigits?: number;
     placeholder?: string;
     inputRef?: Ref<HTMLInputElement>;
 };
 export type AmountProblem = "notInteger" | "notDecimal" | "tooLong" | "noNegative";
-/** 금액 글 → 수. 쉼표 · 빈칸은 뺀다. 비면 null · 0 이상의 수가 아니면 NaN과 까닭 */
+/** 금액 글 → 수. 쉼표 · 빈칸은 뺀다. 비면 null · 0 이상의 수가 아니면 NaN과 이유 */
 export declare function parseAmount(text: string, { maxFractionDigits, maxDigits }?: {
     maxFractionDigits?: number | undefined;
     maxDigits?: number | undefined;

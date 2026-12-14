@@ -3,7 +3,7 @@
   "name": "SectionHead",
   "path": "dist/text/PageHead.d.ts",
   "import": "import { SectionHead } from \"kriedombu-ui\"",
-  "summary": "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+  "summary": "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 슬롯) · 패널과 섹션의 h2 · h3 줄",
   "avoid": "패널 안 제목만이면 Panel title",
   "description": "",
   "jsDocTags": {},
@@ -64,7 +64,7 @@
   "stories": [
     {
       "id": "section-head--1",
-      "name": "황금 페이지 list-detail-page",
+      "name": "예제 페이지 list-detail-page",
       "snippet": "import { SectionHead } from \"kriedombu-ui\"\n\n<SectionHead title={current.no} description={current.kind} />"
     },
     {

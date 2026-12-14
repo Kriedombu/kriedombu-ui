@@ -5,7 +5,7 @@
   "import": "import { AppLink } from \"kriedombu-ui\"",
   "summary": "링크를 누를 때 페이지 전체를 다시 읽지 않음",
   "avoid": "링크마다 따로 잇지 않음 — 루트 레이아웃에 한 번(Next 앱은 NextRouter)",
-  "description": "안쪽 주소는 앱의 링크 부품, 바깥 · 새 탭 · 내려받기는 <a>",
+  "description": "안쪽 주소는 앱의 링크 컴포넌트, 바깥 · 새 탭 · 내려받기는 <a>",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -2058,7 +2058,7 @@
     {
       "id": "app-link--1",
       "name": "데모 앱 /parts/aria-router",
-      "snippet": "import { AppLink } from \"kriedombu-ui\"\n\n<AppLink href=\"/parts/mark\" style={LINK}>\n  표시 견본\n</AppLink>"
+      "snippet": "import { AppLink } from \"kriedombu-ui\"\n\n<AppLink href=\"/parts/mark\" style={LINK}>\n  표시 데모\n</AppLink>"
     },
     {
       "id": "app-link--2",

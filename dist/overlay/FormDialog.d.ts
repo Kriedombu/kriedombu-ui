@@ -6,21 +6,21 @@ import { type OverlayProps } from "./use-overlay.ts";
 type Common = DomProps & OverlayProps & {
     title: ReactNode;
     children: ReactNode;
-    /** 입력 창에서는 단추 줄 왼쪽, 안내 창에서는 아래 줄 */
+    /** 폼 다이얼로그에서는 버튼 그룹 왼쪽, 안내 다이얼로그에서는 아래 줄 */
     footer?: ReactNode;
-    /** 연 단추가 사라졌을 때 초점이 갈 자리(없으면 본문) */
+    /** 연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문) */
     returnFocus?: RefObject<HTMLElement | null>;
 };
 export type FormDialogProps = Common & ({
     kind?: "form";
     /** 끝나면 닫히고, 던지면 열린 채 */
     onSubmit: (e: FormEvent<HTMLFormElement>) => void | Promise<unknown>;
-    /** 참이면 닫을 때 떠날 때 안내 */
+    /** 참이면 닫을 때 이탈 확인 */
     isDirty?: boolean;
     /** 쓰는 쪽이 정하면 안의 상태를 쓰지 않는다 — 처리 중이 끝나면(error가 없으면) 닫힌다 */
     isPending?: boolean;
     pendingLabel?: string;
-    /** 처리 중 글 옆 도는 표시의 자리(1 Button spinnerPlacement · W2 D2 1) */
+    /** 처리 중 글 옆 스피너의 위치(1 Button spinnerPlacement) */
     spinnerPlacement?: SpinnerPlacement;
     submitLabel?: string;
     cancel?: string;
@@ -32,6 +32,6 @@ export type FormDialogProps = Common & ({
     kind: "info";
     onSubmit?: undefined;
 });
-/** 입력 창 · 안내 창(kind="info") */
+/** 폼 다이얼로그 · 안내 다이얼로그(kind="info") */
 export declare function FormDialog(props: FormDialogProps): import("react").JSX.Element;
 export {};

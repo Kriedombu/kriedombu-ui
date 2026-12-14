@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-// 58 서랍(왼 · 오른 · 위) · 59 아래 시트의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
+// 58 드로어(왼 · 오른 · 위) · 59 bottom sheet의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
 import { Drawer as HeroDrawer } from "@heroui/react";
 import { cloneElement, isValidElement, useEffect, useEffectEvent, useRef, } from "react";
 import { ButtonGroup } from "../button/ButtonGroup.js";
@@ -11,7 +11,7 @@ import { CountBadge, CountBadgeAnchor } from "../status/CountBadge.js";
 import { DialogBody, DialogLife, DialogX, OverlayTrigger, } from "./dialog-parts.js";
 import { useOverlay } from "./use-overlay.js";
 import { observeSize } from "../core/observe-size.js";
-/** 여는 단추에 걸린 수 — 글 단추는 글 뒤에, 아이콘 단추는 겹쳐서 */
+/** 여는 버튼에 걸린 수 — 글 버튼은 글 뒤에, 아이콘 버튼은 겹쳐서 */
 function Counted({ trigger, count }) {
     const copy = useCopy();
     const el = trigger;
@@ -22,7 +22,7 @@ function Counted({ trigger, count }) {
         children: (_jsxs(_Fragment, { children: [el.props.children, _jsx("span", { className: "kui-sr-only", children: copy.drawer.applied(count) })] })),
     });
 }
-/** 감춰진 트리거의 폭에서 쓰는 메뉴 — 첫 메뉴 링크(05 50-7) */
+/** 감춰진 트리거의 너비에서 쓰는 메뉴 — 첫 메뉴 링크(05 50-7) */
 const firstNavLink = () => [...document.querySelectorAll("nav a[href]")].find((a) => a.checkVisibility?.() !== false && !a.closest(".kui-backdrop")) ?? null;
 export function Sheet({ slot, placement, size, hasHandle = false, trigger, isOpen, defaultOpen = false, onOpenChange, title, children, footer, closeOnLink = true, closeLabel, count = 0, ...rest }) {
     const copy = useCopy();
@@ -30,7 +30,7 @@ export function Sheet({ slot, placement, size, hasHandle = false, trigger, isOpe
     const overlay = useOverlay({
         trigger,
         isOpen,
-        // 처음 그림 뒤 트리거가 보일 때만 연다 — 폭마다 다른 서랍이 있을 때 감춘 쪽이 열리지 않게(backlog 49)
+        // 처음 그림 뒤 트리거가 보일 때만 연다 — 너비마다 다른 드로어가 있을 때 숨긴 쪽이 열리지 않게
         defaultOpen: trigger ? false : defaultOpen,
         onOpenChange,
         fallback: firstNavLink,
@@ -48,7 +48,7 @@ export function Sheet({ slot, placement, size, hasHandle = false, trigger, isOpe
         didFirst.current = true;
         openFirst();
     }, []);
-    // 연 채 폭이 넓어져 트리거가 사라지면 닫는다
+    // 연 채 너비가 넓어져 트리거가 사라지면 닫는다
     const onResize = useEffectEvent(() => {
         if (trigger && !isShown())
             overlay.close();

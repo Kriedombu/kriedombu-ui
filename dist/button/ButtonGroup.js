@@ -1,11 +1,11 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
-// 단추 줄 — HeroUI ButtonGroup은 단추를 붙이고 사이 선을 지워 쓰지 않는다(명세 10의 4)
+// 버튼 그룹 — HeroUI ButtonGroup은 버튼을 붙이고 사이 선을 지워 쓰지 않는다(명세 10의 4)
 import { Children, Fragment, isValidElement, useCallback, useEffect, useLayoutEffect, useRef, useState, } from "react";
 import { domProps } from "../core/dom-props.js";
 import { GroupItemProvider } from "./group.js";
 import { observeSize } from "../core/observe-size.js";
-/** 조각(Fragment) 안의 단추도 하나씩 */
+/** 조각(Fragment) 안의 버튼도 하나씩 */
 function flatten(children, prefix = "") {
     return Children.toArray(children).flatMap((c, i) => {
         const key = `${prefix}${isValidElement(c) ? c.key : i}`;
@@ -14,7 +14,7 @@ function flatten(children, prefix = "") {
             : [[key, c]];
     });
 }
-/** 처리 중이 될 주 단추 — 끝의 제출 단추, 없으면 끝 단추(링크 말고) */
+/** 처리 중이 될 primary 버튼 — 끝의 제출 버튼, 없으면 끝 버튼(링크 말고) */
 function mainIndex(items) {
     const props = items.map(([, c]) => isValidElement(c) ? c.props : null);
     const submit = props.findLastIndex((p) => p?.type === "submit");
@@ -25,16 +25,16 @@ export function ButtonGroup({ children, align = "end", stackNarrow = true, isPen
     const [stacked, setStacked] = useState(false);
     const items = flatten(children);
     const main = mainIndex(items);
-    // 부모 480 아래에서 숨는 칸(틀 행동 줄이 넘친 보조를 「더보기」로 접을 때 — data-fold="wide" · 결정 161 G3-5)은 좁은 칸 수에 넣지 않는다
+    // 부모 480 아래에서 숨는 칸(템플릿 액션 바가 넘친 보조를 「더보기」로 접을 때 — data-fold="wide")은 좁은 칸 수에 넣지 않는다
     const narrow = items.filter(([, c]) => !(isValidElement(c) &&
         c.props["data-fold"] === "wide")).length;
-    // 나눈 칸에 한 줄로 안 들어가는 글이 있으면 한 열로 쌓는다
+    // 나눈 열에 한 줄로 안 들어가는 글이 있으면 한 열로 쌓는다
     const measure = useCallback(() => {
         const el = ref.current;
         if (!el)
             return;
         const style = getComputedStyle(el);
-        // 숨은 칸(틀 행동 줄의 접힌 쪽 — display: none)은 재지 않는다
+        // 숨은 칸(템플릿 액션 바의 접힌 쪽 — display: none)은 측정하지 않는다
         const buttons = [...el.querySelectorAll(".kui-button")].filter((b) => b.getClientRects().length > 0);
         const n = buttons.length;
         if (style.display !== "grid" || n < 2) {

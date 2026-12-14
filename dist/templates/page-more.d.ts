@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 import { type MenuSection } from "../overlay/Menu.tsx";
-/** 「더보기」 안 한 행동 — 틀이 보조 행동 자료에서 만든다 */
+/** 「더보기」 안 한 액션 — 템플릿이 보조 액션 데이터에서 만든다 */
 export type MoreItem = {
     kind: "link";
     label: string;

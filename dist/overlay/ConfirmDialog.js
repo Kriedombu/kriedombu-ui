@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 56 확인 창 — 단추로만 닫힌다(× 없음 · Esc와 바깥도 막음 — 판정 1B 2B 3B). 대런 웹 · 어드민 components/kit/confirm.tsx · 되살림-D 56r
+// 56 확인 다이얼로그 — 버튼으로만 닫힌다(× 없음 · Esc와 바깥도 막음). 대런 웹 · 어드민 components/kit/confirm.tsx · 복원-D 56r
 import { AlertDialog } from "@heroui/react";
 import { useEffect, useEffectEvent, useId, useRef, useState, } from "react";
 import { focusFirstError } from "../behavior/forms.js";
@@ -15,7 +15,7 @@ import { DialogAlert, DialogBody, DialogLife, OverlayTrigger, } from "./dialog-p
 import { useOverlay, } from "./use-overlay.js";
 const isDev = process.env.NODE_ENV !== "production";
 const INVALID = '[data-invalid="true"][data-slot], [data-invalid=""][data-slot]';
-/** 던진 뒤 — 칸의 오류면 첫 칸으로, 아니면 이유를 보인다(앱이 error를 주지 않았으면 기본 글 — 05 50-2) */
+/** 던진 뒤 — 필드의 오류면 첫 필드로, 아니면 이유를 보인다(앱이 error를 주지 않았으면 기본 글 — 05 50-2) */
 export function useFailure(content, error, isWorking) {
     const copy = useCopy();
     const [phase, setPhase] = useState(null);
@@ -27,9 +27,9 @@ export function useFailure(content, error, isWorking) {
         if (isField)
             focusFirstError(content.current);
         else if (isDev)
-            console.warn("kriedombu-ui: 창의 일이 실패했는데 error가 없습니다. 거절 이유를 error로 주십시오.");
+            console.warn("kriedombu-ui: 다이얼로그의 일이 실패했는데 error가 없습니다. 거절 이유를 error로 주십시오.");
     });
-    // 앱이 던지기 전에 적은 칸의 오류가 그려진 다음에 본다
+    // 앱이 던지기 전에 적은 필드의 오류가 그려진 다음에 본다
     useEffect(() => {
         if (phase !== "look")
             return;
@@ -60,7 +60,7 @@ export function usePendingEnd(isPending) {
         done();
     }, [isPending]);
     return () => new Promise((done) => {
-        // 부른 일이 처리 중을 켠 그림이 나온 다음에 본다
+        // 호출한 일이 처리 중을 켠 그림이 나온 다음에 본다
         setTimeout(() => {
             if (latest.current)
                 waiting.current = done;
@@ -138,7 +138,7 @@ function Content({ title, children, notes, icon = "danger", tone = "danger", act
     const stop = abortLabel ?? copy.confirm.abort;
     const typeLabel = confirmText !== undefined ? copy.confirm.typeLabel(confirmText) : undefined;
     return (_jsxs(_Fragment, { children: [_jsxs(AlertDialog.Header, { className: "kui-dialog-header", children: [icon && (_jsx("span", { className: "kui-dialog-icon", "data-kind": icon, children: _jsx(StatusIcon, { kind: icon === "danger" ? "warning" : icon, size: 20 }) })), _jsx(AlertDialog.Heading, { className: "kui-dialog-title", children: title })] }), _jsxs(DialogBody, { className: "kui-dialog-body", bodyRef: content, children: [_jsxs("div", { id: bodyId, className: "kui-dialog-text", children: [!hasText && (_jsx("span", { className: "kui-sr-only", children: copy.confirm.describe(action) })), children, notes && notes.length > 0 && (_jsx("ul", { className: "kui-dialog-notes", children: notes.map((x, i) => (_jsx("li", { children: x }, i))) }))] }), confirmText !== undefined && (
-                    // 칸에서 Enter는 확인(05 50-4) — 창에는 폼이 없다
+                    // 필드에서 Enter는 확인(05 50-4) — 다이얼로그에는 폼이 없다
                     _jsx("div", { className: "kui-dialog-type", onKeyDown: (e) => {
                             if (e.key !== "Enter" || e.nativeEvent.isComposing)
                                 return;
@@ -170,7 +170,7 @@ export function ConfirmInner({ trigger, isOpen, defaultOpen, onOpenChange, retur
                 onOpenChange: overlay.request,
             }), isDismissable: false, isKeyboardDismissDisabled: true, className: "kui-backdrop", children: _jsx(AlertDialog.Container, { placement: "center", className: "kui-dialog-container", children: _jsxs(AlertDialog.Dialog, { ...domProps(props, "confirm-dialog"), "aria-describedby": bodyId, className: "kui-dialog", children: [_jsx(DialogLife, { onElement: overlay.setDialog }), _jsx(Content, { ...props, bodyId: bodyId, hasText: hasText, isWorking: isWorking, setBusy: setBusy, onDone: overlay.close, onCancel: () => overlay.request(false) })] }) }) }) }));
 }
-/** 확인 창 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다 */
+/** 확인 다이얼로그 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다 */
 export function ConfirmDialog(props) {
     return _jsx(ConfirmInner, { ...props });
 }

@@ -2,7 +2,7 @@ import { type DomProps } from "../core/dom-props.ts";
 import { type ChartTone } from "./ChartFrame.tsx";
 export declare const CHART_H = 224;
 export type BarDatum = {
-    /** 축 글(짧게) — 날짜 축은 dateText(날, { style: "short", today }) 「10.12」(결정 162 G19 — 손으로 만들지 않음) */
+    /** 축 글(짧게) — 날짜 축은 dateText(날, { style: "short", today }) 「10.12」(직접 만들지 않음) */
     label: string;
     /** 툴팁 · 읽는 글(길게) — 없으면 label. 주 · 기간은 dateRangeText(처음, 끝, { style: "short", today }) 「11.16 - 11.22」 · 하루는 dateText(날) */
     range?: string;

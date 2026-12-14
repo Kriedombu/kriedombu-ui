@@ -13,7 +13,7 @@ export type StatusBadgeProps = DomProps & {
     children: ReactNode;
 };
 export declare function StatusBadge({ tone, icon: Icon, children, ...rest }: StatusBadgeProps): import("react").JSX.Element;
-/** 꼬리표 — 상태가 아닌 짧은 말(분류 · 날짜 · 횟수) */
+/** 태그 — 상태가 아닌 짧은 말(분류 · 날짜 · 횟수) */
 export declare function Tag({ children, ...rest }: DomProps & {
     children: ReactNode;
 }): import("react").JSX.Element;

@@ -14,9 +14,9 @@ type Copy = {
     tooBig: (max: string, name: string, size: string) => string;
     blank: (name: string) => string;
 };
-/** 받을 수 있으면 null, 아니면 까닭 */
+/** 받을 수 있으면 null, 아니면 이유 */
 export declare function fileProblem(f: File, { accept, acceptLabel, maxSize }: FileRules, copy: Copy): string | null;
-/** 입력에 파일을 넣는다 — 폼 데이터에 실리게(놓은 것 · 앞 파일 되살리기) */
+/** 입력에 파일을 넣는다 — 폼 데이터에 포함되게(놓은 것 · 앞 파일 복원) */
 export declare function putFiles(input: HTMLInputElement, files: readonly File[]): void;
 /** 놓은 것 — 폴더는 이름만 */
 export declare function readDrop(dt: DataTransfer): {

@@ -10,7 +10,7 @@ type StatTileBase = {
     /** 이름 배지의 뜻(69) */
     tone?: StatusTone;
 };
-/** 칸 하나 — 값은 숫자 또는 짧은 글(결정 161 · 빈틈 G8 — Ant Design Statistic `value: string | number`) */
+/** 칸 하나 — 값은 숫자 또는 짧은 글(Ant Design Statistic `value: string | number`) */
 export type StatTile = StatTileBase & ({
     /** 숫자 값 — null이면 「—」 · formatValue · 단위 · 「전체의 n%」가 붙음 */
     value: number | null;
@@ -19,7 +19,7 @@ export type StatTile = StatTileBase & ({
 } | {
     /** 글 값(등급 · 상태 — 낱말 하나 둘) — 숫자와 같은 크기 · 길면 줄바꿈(자르지 않음) · 빈 글이면 「—」 */
     value: string;
-    /** 글 값에는 단위가 없음 — 꼬리 글은 hint(G8-4) */
+    /** 글 값에는 단위가 없음 — 꼬리 글은 hint */
     unit?: never;
 });
 export type StatTilesProps = DomProps & {

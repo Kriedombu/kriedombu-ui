@@ -3,22 +3,22 @@ import { type DomProps } from "../core/dom-props.ts";
 export type ContainerSize = "page" | "wide" | "text" | "form" | "full";
 export type ContainerTag = "div" | "main" | "section" | "article" | "header" | "footer";
 export type ContainerProps = DomProps & {
-    /** 최대 폭 — page 1200 · wide 880 · text 688 · form 448 · full 없음. 좌우 --gut이 그 안에 든다(05 40-25) */
+    /** 최대 너비 — page 1200 · wide 880 · text 688 · form 448 · full 없음. 좌우 --gut이 그 안에 든다(05 40-25) */
     size?: ContainerSize;
     as?: ContainerTag;
     children: ReactNode;
 };
-/** 쪽 폭과 좌우 여백 — 이름 kui의 컨테이너를 연다(안의 부품이 이 폭으로 바뀐다). 위아래 여백은 화면이 준다 */
+/** 페이지 너비와 좌우 여백 — 이름 kui의 컨테이너를 연다(안의 컴포넌트가 이 너비로 바뀐다). 위아래 여백은 화면이 준다 */
 export declare function Container({ size, as: Tag, children, ...rest }: ContainerProps): import("react").JSX.Element;
 /**
- * 배치 부품 사이 간격 — 형제 사이 간격은 이 열거형으로만 준다(부품은 바깥 여백을 내지 않는다 · Braid Layout 「간격은 부모가 쥔다」).
+ * 배치 컴포넌트 사이 간격 — 형제 사이 간격은 이 열거형으로만 준다(컴포넌트는 바깥 여백을 내지 않는다 · Braid Layout 「간격은 부모가 쥔다」).
  * none 0 · tight 8(--kui-space-2) · item --k · card --card-p · section --sec — 값은 이미 있는 토큰 단계(Radix Themes space · 밀도 토큰)
  */
 export type LayoutGap = "none" | "tight" | "item" | "card" | "section";
 export type StackGap = LayoutGap;
 /**
- * 접힘 문턱 — 부모(이름 kui의 컨테이너) 폭이 이보다 좁으면 한 열로(Braid `collapseBelow` · Every Layout Switcher — 화면이 아니라 그릇 폭).
- * 값은 이미 쓰는 컨테이너 문턱만(480 판 머리 · 560 폼 두 칸 · 640 판 묶음 · 760 반반 · 설정 구역 · 800 본문 + 옆칸 — 05 40-2 · 70 틀 공통)
+ * 접힘 임계값 — 부모(이름 kui의 컨테이너) 너비가 이보다 좁으면 한 열로(Braid `collapseBelow` · Every Layout Switcher — 화면이 아니라 그릇 너비).
+ * 값은 이미 쓰는 컨테이너 임계값만(480 패널 헤더 · 560 폼 두 열 · 640 패널 그룹 · 760 반반 · 설정 섹션 · 800 본문 + 사이드 영역 — 05 40-2 · 70 템플릿 공통)
  */
 export type CollapseBelow = 480 | 560 | 640 | 760 | 800;
 export type StackProps = DomProps & {
@@ -26,7 +26,7 @@ export type StackProps = DomProps & {
     gap?: LayoutGap;
     children: ReactNode;
 };
-/** 세로 쌓기 */
+/** 세로 스택 */
 export declare function Stack({ gap, children, ...rest }: StackProps): import("react").JSX.Element;
 export type RowProps = DomProps & {
     /** 사이 — tight 8(기본) · item --k · none · card · section */
@@ -35,9 +35,9 @@ export type RowProps = DomProps & {
     justify?: "start" | "center" | "end" | "between";
     /** 넘치면 다음 줄로(기본) */
     isWrap?: boolean;
-    /** 부모 폭이 이보다 좁으면 세로로 쌓는다(칸은 꽉 채움) — 없으면 접지 않음 */
+    /** 부모 너비가 이보다 좁으면 세로로 쌓는다(칸은 꽉 채움) — 없으면 접지 않음 */
     collapseBelow?: CollapseBelow;
     children: ReactNode;
 };
-/** 가로 줄 */
+/** 가로 행 */
 export declare function Row({ gap, align, justify, isWrap, collapseBelow, children, ...rest }: RowProps): import("react").JSX.Element;

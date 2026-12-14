@@ -121,14 +121,14 @@
       "tsType": {
         "name": "readonly SegmentOption[]"
       },
-      "description": "보기 목록"
+      "description": "옵션 목록"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "string | null"
       },
-      "description": "선택한 값(조절됨)"
+      "description": "선택한 값(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -163,7 +163,7 @@
       "defaultValue": {
         "value": "\"auto\""
       },
-      "description": "score면 1-10 점수 칸(좁으면 두 줄)"
+      "description": "score면 1-10 점수 세그먼트(좁으면 두 줄)"
     }
   },
   "passthrough": [
@@ -181,13 +181,13 @@
   "stories": [
     {
       "id": "segmented-control--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { SegmentedControl } from \"kriedombu-ui\"\n\n<SegmentedControl\n  label=\"기간\"\n  options={[{ value: \"w\", label: \"1주\" }, { value: \"m\", label: \"1개월\" }]}\n  value={period}\n  onChange={setPeriod}\n/>"
     },
     {
       "id": "segmented-control--2",
       "name": "데모 앱 /parts/segmented-control",
-      "snippet": "import { SegmentedControl } from \"kriedombu-ui\"\n\n<SegmentedControl\n  label=\"기간(조절됨)\"\n  name=\"early\"\n  options={PERIOD}\n  value={early.v}\n  onChange={(x) => setEarly((e) => ({ v: x, n: e.n + 1 }))}\n/>"
+      "snippet": "import { SegmentedControl } from \"kriedombu-ui\"\n\n<SegmentedControl\n  label=\"기간(제어됨)\"\n  name=\"early\"\n  options={PERIOD}\n  value={early.v}\n  onChange={(x) => setEarly((e) => ({ v: x, n: e.n + 1 }))}\n/>"
     },
     {
       "id": "segmented-control--3",

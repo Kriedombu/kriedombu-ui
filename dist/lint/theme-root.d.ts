@@ -3,7 +3,7 @@ export type ThemeRootFinding = {
     line: number;
     text: string;
 };
-/** 파일 묶음 → 뿌리에만 묶인 테마 블록 · 탈출로 넘긴 것 */
+/** 파일 세트 → 루트에만 묶인 테마 블록 · 억제한 것 */
 export declare function findRootThemeBlocks(files: readonly {
     file: string;
     text: string;

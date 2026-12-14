@@ -3,15 +3,15 @@
   "name": "AlertRejects",
   "path": "dist/notice/Alert.d.ts",
   "import": "import { AlertRejects } from \"kriedombu-ui\"",
-  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
-  "avoid": "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
-  "description": "줄마다 까닭과 「제거」 — 누른 줄이 사라지면 다음(없으면 앞) 줄의 단추로, 줄이 없으면 묶음으로 초점",
+  "summary": "화면 안에 남는 얼럿 — 폼 거절 · 상태 안내 · 행마다 이유가 있는 거절",
+  "avoid": "잠깐 알림은 Toast · 필드 하나의 오류는 그 필드 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
+  "description": "항목마다 이유와 「제거」 — 누른 항목이 사라지면 다음(없으면 앞) 항목의 버튼으로, 항목이 없으면 그룹으로 포커스",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
   "part": {
     "slug": "alert",
-    "title": "본문 알림",
+    "title": "본문 얼럿",
     "of": "Alert"
   },
   "props": {
@@ -61,7 +61,7 @@
     {
       "id": "alert-rejects--2",
       "name": "데모 앱 /parts/alert",
-      "snippet": "import { Alert, AlertRejects } from \"kriedombu-ui\"\n\n<Alert tone=\"warning\" title=\"모두 제거가 없는 꼴\">\n  <AlertRejects\n    items={[\n      {\n        id: \"a\",\n        text: \"감열 라벨지 — 재고가 모자랍니다\",\n        removeLabel: \"감열 라벨지 줄 제거\",\n        onRemove: () => {},\n      },\n    ]}\n  />\n</Alert>"
+      "snippet": "import { Alert, AlertRejects } from \"kriedombu-ui\"\n\n<Alert tone=\"warning\" title=\"모두 제거가 없는 형태\">\n  <AlertRejects\n    items={[\n      {\n        id: \"a\",\n        text: \"감열 라벨지 — 재고가 모자랍니다\",\n        removeLabel: \"감열 라벨지 줄 제거\",\n        onRemove: () => {},\n      },\n    ]}\n  />\n</Alert>"
     },
     {
       "id": "alert-rejects--3",

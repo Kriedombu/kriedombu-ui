@@ -1,8 +1,8 @@
-// kui-allow-file dev-throw: 앱 설정 함수(createTheme · themeToCss) — 그리는 중이 아니라 모듈 맨 위 · 빌드에서 부르며, 틀린 테마 설정은 빌드에서 멈춰야 한다
+// kui-allow-file dev-throw: 앱 설정 함수(createTheme · themeToCss) — 그리는 중이 아니라 모듈 맨 위 · 빌드에서 호출하며, 틀린 테마 설정은 빌드에서 멈춰야 한다
 import { generate, measure, } from "./generate.js";
 import { INVERSE_ROLES, inverseRoles } from "./inverse.js";
 const HEX = /^#[0-9a-f]{6}$/i;
-/** 씨앗 색 하나로 라이트 · 다크 한 벌을 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
+/** 시드 색 하나로 라이트 · 다크 한 벌을 만든다. 빌드 때 쓴다(화면에서 계산하지 않는다) */
 export function createTheme(options) {
     const { seed, info, ink, allow = {} } = options;
     if (!HEX.test(seed))
@@ -34,7 +34,7 @@ export function createTheme(options) {
     };
     const L = apply("light");
     const D = apply("dark");
-    // 반전 판(G12-5)은 덮은 글 · 바탕을 따라 다시 고른다 — 반전 판 역할을 직접 덮었으면 그 값
+    // 반전 패널은 오버라이드한 글 · 바탕을 따라 다시 고른다 — 반전 패널 역할을 직접 오버라이드했으면 그 값
     if (touched)
         for (const [mode, own, other] of [
             ["light", L.roles, D.roles],
@@ -70,7 +70,7 @@ const block = (selector, roles, scheme) => `${selector} {\n  color-scheme: ${sch
     .map(([k, v]) => `  --${k}: ${v};`)
     .join("\n")}\n}\n`;
 const NAME = /^[a-z][a-z0-9-]*$/;
-/** 뿌리 선택자 — 괄호 안을 빼면 겹 하나(사이 띄움 · 결합자 · 쉼표 없음)이고 :root · html로 시작 */
+/** 루트 선택자 — 괄호 안을 빼면 겹 하나(사이 띄움 · 결합자 · 쉼표 없음)이고 :root · html로 시작 */
 function checkRoot(root) {
     let flat = "";
     let depth = 0;
@@ -115,7 +115,7 @@ export function themeToCss(theme, options = {}) {
         }
     }
     const head = [
-        theme.seed && `씨앗 ${theme.seed}`,
+        theme.seed && `시드 ${theme.seed}`,
         ...(theme.notes
             ? [
                 ...theme.notes.light.map((n) => `라이트 ${n}`),
@@ -124,9 +124,9 @@ export function themeToCss(theme, options = {}) {
             : []),
         ...Object.entries(theme.allowed ?? {}).map(([k, v]) => `통과 ${k} — ${v}`),
     ].filter(Boolean);
-    // 이름 없는 테마: 라이트 :root · [data-theme="light"], 다크 [data-theme="dark"] — 모드 표시가 붙은 요소 자신에 거는 꼴이라 겹친 구역도 가장 가까운 표시를 따른다.
-    // 뿌리(root): 같은 값을 뿌리와 그 아래 구역 두 꼴로(Atlassian html + subtree 꼴) — 뿌리에만 묶으면 Scope mode · 포털이 받지 못한다(빈틈 G12).
-    // 이름 테마: 조상의 다크 표시를 읽는 꼴은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 구역(G12-3 · MDN @scope 「scoping proximity」의 결함 꼴)
+    // 이름 없는 테마: 라이트 :root · [data-theme="light"], 다크 [data-theme="dark"] — 모드 표시가 붙은 요소 자신에 거는 패턴이라 겹친 스코프도 가장 가까운 표시를 따른다.
+    // 루트(root): 같은 값을 루트와 그 아래 스코프 두 형식으로(Atlassian html + subtree 패턴) — 루트에만 묶으면 Scope mode · 포털이 받지 못한다.
+    // 이름 테마: 조상의 다크 표시를 읽는 패턴은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 스코프(MDN @scope 「scoping proximity」의 결함 패턴)
     const light = rooted
         ? `${root},\n${root}[data-theme="light"],\n${root} [data-theme="light"]`
         : `${root},\n${scope}[data-theme="light"],\n${scope} [data-theme="light"]`;

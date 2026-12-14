@@ -27,7 +27,7 @@ export declare const ko: {
     };
     retry: {
         label: string;
-        /** 연달아 누른 뒤 쉬는 동안 보이는 글(W2 D2 71) — 「다시 시도」보다 짧아 폭이 그대로 */
+        /** 연달아 누른 뒤 쉬는 동안 보이는 글 — 「다시 시도」보다 짧아 너비가 그대로 */
         wait: (s: number) => string;
         waitName: (name: string, s: number) => string;
     };
@@ -46,10 +46,10 @@ export declare const ko: {
     select: {
         placeholder: string;
         empty: string;
-        /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 단추 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
+        /** 선택 필드의 이름 뒤에 읽기만 하는 글 — 버튼 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
         required: string;
         readOnly: string;
-        /** 오류 상태 — NVDA가 다른 칸에서 말하는 「입력 오류」와 같은 말 */
+        /** 오류 상태 — NVDA가 다른 필드에서 말하는 「입력 오류」와 같은 말 */
         invalid: string;
     };
     sort: {
@@ -64,22 +64,22 @@ export declare const ko: {
     multi: {
         separator: string;
     };
-    /** 필터 단추(36 FilterPick) — 판 이름 · 판 아래 해제 줄 */
+    /** 필터 버튼(36 FilterPick) — 패널 이름 · 패널 아래 해제 항목 */
     filter: {
         pick: (label: string) => string;
         clearOne: (label: string) => string;
-        /** 필터 판 체크 줄(링크)의 켜짐 · 꺼짐 — 켜짐을 aria-current로만 알려 꺼짐이 들리지 않았다(결정 174 B5) */
+        /** 필터 패널 체크 항목(링크)의 켜짐 · 꺼짐 — 켜짐을 aria-current로만 알려 꺼짐이 들리지 않았다 */
         on: string;
         off: string;
     };
-    /** 필터 서랍(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
+    /** 필터 드로어(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
     filterDrawer: {
         label: string;
         result: string;
         reset: string;
         undo: string;
         applied: (count: number) => string;
-        /** 걸린 것이 있을 때 서랍 단추의 이름 — 「필터, 적용된 필터 n개」(보이는 글 + 읽는 글) */
+        /** 걸린 것이 있을 때 드로어 버튼의 이름 — 「필터, 적용된 필터 n개」(보이는 글 + 읽는 글) */
         named: (label: string, count: number) => string;
         close: (label: string) => string;
     };
@@ -133,23 +133,23 @@ export declare const ko: {
         incomplete: string;
         today: string;
         /**
-         * 날짜 글 dateText의 낱말(빈틈 G9 · 결정 161) — 런타임 ICU에 맡기지 않고 이 글로 셈한다(결정 121).
+         * 날짜 글 dateText의 낱말 — 런타임 ICU에 맡기지 않고 이 글로 계산한다.
          * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
          */
         weekdays: string;
-        /** 월일 꼴 「10월 12일」(G9-1) */
+        /** 월일 형식 「10월 12일」 */
         monthDay: (m: number, d: number) => string;
-        /** 긴 꼴 「2026년 10월 12일」(G9-1) · 월일 꼴이 기준 날과 다른 해일 때도(G9-4) */
+        /** 긴 형식 「2026년 10월 12일」 · 월일 형식이 기준 날과 다른 해일 때도 */
         long: (y: number, m: number, d: number) => string;
-        /** 요일 붙임 「10월 12일(월)」 — 괄호 앞을 붙인다(G9-3 · 국립국어원 문장 부호 소괄호 예 「2014. 12. 19.(금)」) */
+        /** 요일 붙임 「10월 12일(월)」 — 괄호 앞을 붙인다(국립국어원 문장 부호 소괄호 예 「2014. 12. 19.(금)」) */
         withWeekday: (day: string, weekday: string) => string;
     };
     time: {
-        /** 칸 옆 나눔 단추(26 · 결정 104 ①) */
+        /** 필드 옆 나눔 버튼(26) */
         period: string;
         am: string;
         pm: string;
-        /** 시 구획을 읽는 글(aria-valuetext 「오후 2시」 · 「14시」) — 런타임 ICU에 맡기지 않음 */
+        /** 시 세그먼트를 읽는 글(aria-valuetext 「오후 2시」 · 「14시」) — 런타임 ICU에 맡기지 않음 */
         hourUnit: string;
         incomplete: string;
         outOfRange: (min?: string, max?: string) => string;
@@ -185,7 +185,7 @@ export declare const ko: {
         chosen: (name: string) => string;
         remove: (label: string) => string;
         removeOne: (name: string) => string;
-        /** 파일 줄의 다시 시도 단추 이름 — 어느 파일인지(결정 174 C1 · 보이는 「다시 시도」를 담음 2.5.3) */
+        /** 파일 항목의 다시 시도 버튼 이름 — 어느 파일인지(보이는 「다시 시도」를 담음 2.5.3) */
         retryOne: (name: string) => string;
         wrongType: (kinds: string, name: string) => string;
         tooBig: (max: string, name: string, size: string) => string;
@@ -237,10 +237,10 @@ export declare const ko: {
         loadingStatus: (label: string) => string;
         loaded: (label: string, count: number) => string;
         selectAll: string;
-        /** 줄 고르기 열의 머리 이름 — 칸의 체크 상자 「전체 선택」이 줄마다 열 머리로 읽히지 않게(결정 174 B9) */
+        /** 행 고르기 열의 헤더 이름 — 셀의 체크 상자 「전체 선택」이 행마다 열 헤더로 읽히지 않게 */
         selectColumn: string;
         selectRow: (name: string) => string;
-        /** 좁은 줄 목록의 정렬 메뉴 한 줄 */
+        /** 좁은 리스트의 정렬 메뉴 한 항목 */
         sortBy: (label: string, ascending: boolean) => string;
     };
     pagination: {
@@ -328,9 +328,9 @@ export declare const ko: {
     };
     splitPane: {
         label: string;
-        /** 끌기를 대신하는 단추 묶음 — 막대와 다른 이름 */
+        /** 끌기를 대신하는 버튼 그룹 — 막대와 다른 이름 */
         tools: (name: string) => string;
-        /** 막대 값 글(aria-valuetext) — 앞 칸 이름 + 몫 */
+        /** 막대 값 텍스트(aria-valuetext) — 앞 칸 이름 + 몫 */
         value: (pane: string, v: number) => string;
         startPane: string;
         start: string;
@@ -343,20 +343,20 @@ export declare const ko: {
     };
     gallery: {
         label: (name: string) => string;
-        /** 뿌리의 역할 설명(aria-roledescription — 작성자가 현지화하는 글 · WAI-ARIA 1.2 6.4) */
+        /** 루트의 역할 설명(aria-roledescription — 작성자가 현지화하는 글 · WAI-ARIA 1.2 6.4) */
         carousel: string;
         slide: string;
         prev: string;
         next: string;
         position: string;
         show: (i: number) => string;
-        /** 작은 사진 묶음(APG Carousel Grouped — 「Choose slide to display」) */
+        /** 작은 사진 그룹(APG Carousel Grouped — 「Choose slide to display」) */
         picker: string;
         alt: (name: string, i: number, total: number) => string;
     };
     rail: {
         fallback: string;
-        /** 초점 받는 가로 스크롤 줄의 이름 */
+        /** 포커스 받는 가로 스크롤 줄의 이름 */
         list: (name: string) => string;
         prev: (name: string) => string;
         next: (name: string) => string;
@@ -425,7 +425,7 @@ export declare const ko: {
         race: string;
         typeLabel: (text: string) => string;
         typeMismatch: string;
-        /** 본문이 없는 확인 창의 설명(alertdialog의 aria-describedby — 화면에는 보이지 않음) */
+        /** 본문이 없는 확인 다이얼로그의 설명(alertdialog의 aria-describedby — 화면에는 보이지 않음) */
         describe: (action: string) => string;
     };
     form: {
@@ -471,7 +471,7 @@ export declare const ko: {
     rowMenu: {
         label: (name: string) => string;
     };
-    /** 페이지 틀 행동 줄 — 넘친 보조 행동을 담는 메뉴 단추(결정 161 G3-6) */
+    /** 페이지 템플릿 액션 바 — 넘친 보조 액션을 담는 메뉴 버튼 */
     pageHead: {
         more: string;
     };
@@ -481,7 +481,7 @@ export declare const ko: {
         pending: string;
     };
     alert: {
-        /** 알림 종류 — 아이콘 · 색만으로 알리지 않게 낭독에 말로(결정 174 C13) */
+        /** 얼럿 종류 — 아이콘 · 색만으로 알리지 않게 낭독에 말로 */
         kind: {
             info: string;
             success: string;
@@ -576,7 +576,7 @@ export declare const ko: {
         label: string;
     };
     userMenu: string;
-    /** 계정 메뉴 단추의 접근 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 틀 계정 자리 결정 161 G1-4) */
+    /** 계정 메뉴 버튼의 접근 가능한 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 템플릿 계정 슬롯) */
     userMenuFor: (name: string) => string;
     price: {
         won: (value: number) => string;
@@ -585,7 +585,7 @@ export declare const ko: {
         gone: string;
     };
     codeBlock: {
-        /** 복사 단추가 읽는 이름 — 보이는 글 「복사」를 담는다(WCAG 2.5.3) */
+        /** 복사 버튼이 읽는 이름 — 보이는 글 「복사」를 담는다(WCAG 2.5.3) */
         copyName: (lang: string) => string;
     };
     format: {

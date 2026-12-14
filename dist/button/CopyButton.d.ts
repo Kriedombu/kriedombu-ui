@@ -1,7 +1,7 @@
 import { type DomProps } from "../core/dom-props.ts";
 import { type ButtonSize } from "./Button.tsx";
 export type CopyButtonProps = DomProps & {
-    /** 복사할 글 — 함수면 누를 때 부른다 */
+    /** 복사할 글 — 함수면 누를 때 호출한다 */
     value: string | (() => string);
     /** 보이는 글 */
     label?: string;
@@ -14,7 +14,7 @@ export type CopyButtonProps = DomProps & {
     onFailed?: () => void;
     /** 됨에서 평소로(ms) */
     resetMs?: number;
-    /** md 단추 높이 · sm 작은 높이(121 코드 블록의 머리 줄) */
+    /** md 버튼 높이 · sm 작은 높이(121 코드 블록의 헤더 행) */
     size?: Extract<ButtonSize, "md" | "sm">;
 };
 export declare function CopyButton({ value, label, copiedLabel, failedLabel, accessibleLabel, onCopied, onFailed, resetMs, size, ...rest }: CopyButtonProps): import("react").JSX.Element;

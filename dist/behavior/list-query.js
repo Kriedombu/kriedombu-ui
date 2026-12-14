@@ -47,7 +47,7 @@ export function hrefWith(path, params, changes, opts = {}) {
     const s = next.toString();
     return s ? `${path}?${s}` : path;
 }
-/** 검색 폼이 함께 보낼 조건(숨은 칸) — 검색어 · 페이지를 뺀 지금 조건 */
+/** 검색 폼이 함께 보낼 조건(숨은 필드) — 검색어 · 페이지를 뺀 지금 조건 */
 export function keepFor(params, name = "q", resetOnChange = RESET_ON_CHANGE) {
     const keep = {};
     for (const [k, v] of Object.entries(params)) {

@@ -12,7 +12,7 @@ export type ComboBoxProps = ChoiceFieldProps & {
     onChange?: (value: string) => void;
     /** 해제하면 이 값(「전체」 보기가 있으면 그 값) */
     emptyValue?: string;
-    /** 맞는 보기가 없을 때 판 안 글 */
+    /** 맞는 옵션이 없을 때 패널 안 글 */
     emptyText?: string;
     placeholder?: string;
 };

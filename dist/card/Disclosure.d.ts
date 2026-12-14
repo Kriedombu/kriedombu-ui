@@ -3,7 +3,7 @@ import { type DomProps } from "../core/dom-props.ts";
 import type { HeadingLevel } from "./Panel.tsx";
 type Keys = Iterable<string>;
 export type DisclosureGroupProps = DomProps & {
-    /** line = 상세 아래 내용 · card = 질문마다 흰 판 · divided = 줄만(묶음 사이 선 · 머리 600). 펼침 움직임은 모든 꼴 같음(150ms) */
+    /** line = 상세 아래 내용 · card = 질문마다 흰 패널 · divided = 줄만(그룹 사이 선 · 헤더 600). 펼침 모션은 모든 variant 같음(150ms) */
     variant?: "line" | "card" | "divided";
     /** 펼친 것 — 조절할 때(card · divided는 details의 open) */
     expandedKeys?: Keys;
@@ -11,7 +11,7 @@ export type DisclosureGroupProps = DomProps & {
     onExpandedChange?: (keys: Set<string>) => void;
     /** line만 — card · divided는 늘 여럿을 함께 펼칠 수 있다 */
     allowsMultipleExpanded?: boolean;
-    /** 머리의 제목 단계(line) */
+    /** 헤더의 제목 단계(line) */
     headingLevel?: HeadingLevel;
     "aria-label"?: string;
     children: ReactNode;
@@ -35,11 +35,11 @@ export type DisclosureProps = DomProps & {
     defaultExpanded?: boolean;
     onExpandedChange?: (expanded: boolean) => void;
     isDisabled?: boolean;
-    /** 부모 폭이 이 값보다 좁을 때만 접는다(05 40-7) — 넓으면 단추 없이 늘 펼침. 서버는 펼쳐 그린다 */
+    /** 부모 너비가 이 값보다 좁을 때만 접는다(05 40-7) — 넓으면 버튼 없이 늘 펼침. 서버는 펼쳐 그린다 */
     collapseBelow?: 768 | 1024;
     children: ReactNode;
 };
-/** 두 줄 머리 하나 */
+/** 두 줄 헤더 하나 */
 export declare function Disclosure({ title, subtitle, headingLevel, isExpanded, defaultExpanded, onExpandedChange, isDisabled, collapseBelow, children, ...rest }: DisclosureProps): import("react").JSX.Element;
 export type LatestFoldItem = {
     title: string;
@@ -53,7 +53,7 @@ export type LatestFoldProps = DomProps & {
     /** 「공지」 */
     title: string;
     headingLevel?: HeadingLevel;
-    /** 게시일이 가장 늦은 것(앱이 골라 넘김) */
+    /** 게시일이 가장 늦은 것(앱이 골라 전달) */
     latest: {
         title: string;
         href: string;

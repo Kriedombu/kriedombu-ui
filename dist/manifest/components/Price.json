@@ -4,7 +4,7 @@
   "path": "dist/text/Price.d.ts",
   "import": "import { Price } from \"kriedombu-ui\"",
   "summary": "금액과 그 아래 묶음 · 부가세 글(가격 규칙은 앱)",
-  "avoid": "합계 줄은 TotalsList",
+  "avoid": "합계 행은 TotalsList",
   "description": "",
   "jsDocTags": {},
   "layer": "원자",
@@ -76,12 +76,12 @@
   "stories": [
     {
       "id": "price--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Price } from \"kriedombu-ui\"\n\n<Price value=\"12,000원\" note=\"6병 묶음 · 부가세 별도\" />"
     },
     {
       "id": "price--2",
-      "name": "황금 페이지 list-page",
+      "name": "예제 페이지 list-page",
       "snippet": "import { Price } from \"kriedombu-ui\"\n\n<Price value={p.price} />"
     },
     {

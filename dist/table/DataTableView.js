@@ -1,8 +1,8 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 39 DataTable의 줄 · 칸 요소 — 여기서만 만든다(명세 30의 0.6). 칸 내용은 DataTable.tsx가 서버에서 만든 것
-// 두 벌(표 · 줄 목록)을 그리고 부모 폭 400으로 하나만 보인다(줄 목록은 폰 — 400 아래만 · 400-639는 표 그대로 가로 넘김 — W2 판정 3-5).
-// 숨은 벌은 display:none이라 칸 안에 id를 쓰지 않는다(0.3). 고정 열 · 왼쪽만 바램은 640 아래 그대로
+// 39 DataTable의 행 · 셀 요소 — 여기서만 만든다(명세 30의 0.6). 셀 내용은 DataTable.tsx가 서버에서 만든 것
+// 두 가지(표 · 리스트)를 그리고 부모 너비 400으로 하나만 보인다(리스트는 폰 — 400 아래만 · 400-639는 표 그대로 가로 스크롤).
+// 숨은 것은 display:none이라 셀 안에 id를 쓰지 않는다(0.3). 고정 열 · 왼쪽만 바램은 640 아래 그대로
 import { Checkbox as HeroCheckbox, Table } from "@heroui/react";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import { useRef, useState, } from "react";
@@ -17,16 +17,16 @@ import { ScrollShadow } from "../layout/ScrollShadow.js";
 import { EmptyState } from "../notice/EmptyState.js";
 import { Skeleton } from "../status/Skeleton.js";
 import { DetailList } from "./DetailList.js";
-/** 뼈대 첫 열 폭(%) — 돌려 쓴다(대런 :61 · 명세 0.4) */
+/** 스켈레톤 첫 열 너비(%) — 돌려 쓴다(대런 :61 · 명세 0.4) */
 const SKELETON_W = [72, 56, 64, 48, 80, 60];
-/** 고정 열이 붙는 폭 — 부모 640 아래 */
+/** 고정 열이 붙는 너비 — 부모 640 아래 */
 const NARROW = 640;
-/** 지금 줄(39+ · 3A) — react-aria 줄은 aria-current를 걸러 내므로 줄 요소를 직접 그려 서버 첫 그림부터 둔다 */
+/** 지금 행(39+ · 3A) — react-aria 행은 aria-current를 걸러 내므로 행 요소를 직접 그려 서버 첫 렌더부터 둔다 */
 const currentRow = (props) => (
 // 가상 목록(div)은 쓰지 않는다 — 늘 tr
 _jsx("tr", { ...props, "aria-current": "true" }));
-/** 머리 칸 — react-aria가 정렬 여부와 상관없이 거는 onClick을 뺀다. React가 onclick을 달면 Chromium이 「누를 수 있음」을 내보내
- *  NVDA가 정렬 없는 머리에 「클릭 가능」을 붙인다(결정 174 E2). 정렬하는 머리는 쓰지 않는다 */
+/** 헤더 셀 — react-aria가 정렬 여부와 상관없이 거는 onClick을 뺀다. React가 onclick을 달면 Chromium이 「누를 수 있음」을 내보내
+ *  NVDA가 정렬 없는 헤더에 「클릭 가능」을 붙인다. 정렬하는 헤더는 쓰지 않는다 */
 function plainHead(label) {
     return function PlainHead(props) {
         const p = { ...props };
@@ -35,9 +35,9 @@ function plainHead(label) {
     };
 }
 const NONE = [];
-/** 28 Checkbox와 같은 네모(누르는 자리 = Content) */
+/** 28 Checkbox와 같은 네모(터치 영역 = Content) */
 const Box = () => (_jsx(HeroCheckbox.Content, { className: "kui-choice-row", children: _jsx(HeroCheckbox.Control, { className: "kui-choice-box", "data-kind": "check", children: _jsx(HeroCheckbox.Indicator, { className: "kui-choice-tick" }) }) }));
-/** 줄에 초점이 있을 때 Enter · Space → 그 줄의 첫 링크(대런 :86-95). 선택 표의 Space는 선택(05 30-4) */
+/** 행에 포커스가 있을 때 Enter · Space → 그 행의 첫 링크(대런 :86-95). 선택 표의 Space는 선택(05 30-4) */
 const rowKey = (selection) => (e) => {
     if (e.key !== "Enter" && e.key !== " ")
         return;
@@ -47,7 +47,7 @@ const rowKey = (selection) => (e) => {
     const role = el.getAttribute?.("role");
     if (role !== "row" && role !== "gridcell" && role !== "rowheader")
         return;
-    // 칸이면 그 칸의 링크, 없으면 그 줄의 첫 링크
+    // 셀이면 그 셀의 링크, 없으면 그 행의 첫 링크
     const a = (role === "row" ? null : el.querySelector("a[href]")) ??
         el.closest('[role="row"]')?.querySelector("a[href]");
     if (!a)
@@ -58,12 +58,12 @@ const rowKey = (selection) => (e) => {
 };
 const CELLS = new Set(["row", "gridcell", "rowheader", "columnheader"]);
 const OVERLAY = '[role="menu"], [role="dialog"], [role="alertdialog"], [data-slot="popover"]';
-/** 메뉴 · 창이 닫혀 초점이 돌아올 때 react-aria는 표를 멈춤 하나로 보고 칸 · 줄로 옮긴다 — 연 단추로 다시(명세 40 Esc · 56) */
+/** 메뉴 · 다이얼로그가 닫혀 포커스가 돌아올 때 react-aria는 표를 멈춤 하나로 보고 셀 · 행으로 옮긴다 — 연 버튼으로 다시(명세 40 Esc · 56) */
 const useReturnFocus = () => {
     const last = useRef(null);
     return (e) => {
         const t = e.target;
-        // 포털(메뉴 · 창)의 초점도 React 나무를 타고 오른다 — 표 DOM 안의 것만 본다
+        // 포털(메뉴 · 다이얼로그)의 포커스도 React 나무를 타고 오른다 — 표 DOM 안의 것만 본다
         if (!e.currentTarget.contains(t))
             return;
         if (!CELLS.has(t.getAttribute("role") ?? "")) {
@@ -80,7 +80,7 @@ const useReturnFocus = () => {
             });
     };
 };
-/** 선택 표에서 줄을 마우스로 누르면 선택되는 react-aria 동작을 막는다 — 글 선택이 막히고 누르는 것은 링크 · 체크뿐(명세 0.2) */
+/** 선택 표에서 행을 마우스로 누르면 선택되는 react-aria 동작을 막는다 — 글 선택이 막히고 누르는 것은 링크 · 체크뿐(명세 0.2) */
 const pressGuard = (e) => {
     const t = e.target;
     if (!t.closest('a, button, input, label, [role="button"], [role="checkbox"], [slot="selection"]'))
@@ -96,7 +96,7 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
     const [picked, setPicked] = useControlled(selectedKeys, defaultSelectedKeys, onSelectionChange && ((k) => onSelectionChange([...k])));
     const selection = selectionMode === "multiple";
     const hasPin = columns.some((c) => c.pin === "end");
-    // 붙지 않은 폭에서는 양쪽, 붙으면 왼쪽만 바랜다(05 30-2)
+    // 붙지 않은 너비에서는 양쪽, 붙으면 왼쪽만 바랜다(05 30-2)
     const fadeEdge = hasPin && width > 0 && width < NARROW ? "start" : "both";
     const head = columns.find((c) => c.isRowHeader) ?? columns[0];
     const headIndex = columns.indexOf(head);
@@ -112,7 +112,7 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
             ? copy.table.loadingStatus(label)
             : copy.table.loaded(label, rows.length));
     }
-    /** 링크 정렬 — 갈 곳의 링크를 누른다(앱의 링크 부품이 replace로 옮긴다) */
+    /** 링크 정렬 — 갈 곳의 링크를 누른다(앱의 링크 컴포넌트가 replace로 옮긴다) */
     const follow = (key) => root.current
         ?.querySelector(`a[data-sort-to="${CSS.escape(key)}"]`)
         ?.click();
@@ -130,9 +130,9 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
         const can = sortable(c);
         const href = sortHrefs?.[c.id]?.next;
         return (_jsx(Table.Column, { id: c.id, isRowHeader: c === head, allowsSorting: can, 
-            // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 머리 칸이 함수라 비었다(결정 174 B8)
+            // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 헤더 셀이 함수라 비었다
             textValue: c.label || c.srLabel || c.id, render: can ? undefined : plainHead(), className: "kui-table-th", "data-numeric": c.isNumeric ? "" : undefined, "data-pinned": c.pin ? "" : undefined, style: c.width ? { width: c.width } : undefined, children: ({ sortDirection }) => (_jsxs(_Fragment, { children: [can && href ? (_jsxs(AppLink, { href: href, replace: true, scroll: false, prefetch: false, "data-sort-to": `${c.id}:next`, className: "kui-table-sort", 
-                        // 붙은 뒤에는 머리 칸이 글쇠를 받는다 — 링크는 자바스크립트 없을 때의 길
+                        // 하이드레이션 후에는 헤더 셀이 키를 받는다 — 링크는 자바스크립트 없을 때의 길
                         tabIndex: ready ? -1 : undefined, onPointerDown: (e) => e.stopPropagation(), onClick: (e) => e.stopPropagation(), onKeyDown: (e) => {
                             if (e.key === "Enter")
                                 e.stopPropagation();
@@ -189,7 +189,7 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
                                                 ]
                                                 : []),
                                         ] }, r.id))) })] }) }) }) }) }));
-    // ── 좁은 폭의 줄 목록(narrow="list")
+    // ── 좁은 너비의 리스트(narrow="list")
     const fields = columns.filter((c) => c !== head && !c.hideInList && !c.bareInList);
     const bare = columns.filter((c) => c !== head && c.bareInList);
     const sortColumns = columns.filter(sortable);

@@ -5,7 +5,7 @@
   "import": "import { Tag } from \"kriedombu-ui\"",
   "summary": "StatusBadge — 상태를 아이콘 + 글로 · Tag — 상태가 아닌 짧은 말(분류 · 날짜)",
   "avoid": "누르는 것은 StatusTabs · FilterChips · 수는 CountBadge",
-  "description": "꼬리표 — 상태가 아닌 짧은 말(분류 · 날짜 · 횟수)",
+  "description": "태그 — 상태가 아닌 짧은 말(분류 · 날짜 · 횟수)",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -48,7 +48,7 @@
   "stories": [
     {
       "id": "tag--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { StatusBadge, Tag } from \"kriedombu-ui\"\n\n<StatusBadge tone=\"success\">배송 완료</StatusBadge>\n<Tag>정기 주문</Tag>"
     },
     {

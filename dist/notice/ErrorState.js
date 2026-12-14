@@ -1,7 +1,7 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 68 오류 · 없음 · 권한 — 대런 어드민 error-frame.tsx(page) · problem-body.tsx(block). 메시지 · 스택 · 코드값은 보이지 않는다
-// 4A 안내 한 장(70)의 완료 꼴도 이 틀 — 위 작은 글(overline) · 셸 안 최소 420(inShell — 대런 어드민 result.tsx InlineResult)
+// 4A 전체 페이지 안내(70)의 완료 형태도 이 템플릿 — 위 작은 글(overline) · 셸 안 최소 420(inShell — 대런 어드민 result.tsx InlineResult)
 import { useEffect, useRef } from "react";
 import { RetryButton } from "../button/RetryButton.js";
 import { useCopy } from "../copy/copy-context.js";

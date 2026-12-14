@@ -1,7 +1,7 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
-// 금액 · 수 입력(명세 15) — 글 칸. HeroUI NumberField는 「100.5」 「12a3」의 글자를 소리 없이 버리고, 칸을 떠나야 값이 확정돼
-// 「저장」 첫 누름이 빗나갔다(대런 어드민 form-fields.tsx:169-173)
+// 금액 · 수 입력(명세 15) — 텍스트 필드. HeroUI NumberField는 「100.5」 「12a3」의 글자를 소리 없이 버리고, 필드를 떠나야 값이 확정돼
+// 「저장」 첫 클릭이 빗나갔다(대런 어드민 form-fields.tsx:169-173)
 import { useId, useRef, useState } from "react";
 import { useCopy } from "../copy/copy-context.js";
 import { FieldShell, setRef } from "./field-shell.js";
@@ -10,11 +10,11 @@ import { useFieldText } from "./use-field-text.js";
 import { useRenderState } from "../core/render-state.js";
 /** 수의 정밀도가 지켜지는 자리(05 20-10) */
 const TOTAL_DIGITS = 15;
-/** 금액 글 → 수. 쉼표 · 빈칸은 뺀다. 비면 null · 0 이상의 수가 아니면 NaN과 까닭 */
+/** 금액 글 → 수. 쉼표 · 빈칸은 뺀다. 비면 null · 0 이상의 수가 아니면 NaN과 이유 */
 export function parseAmount(text, { maxFractionDigits = 0, maxDigits = TOTAL_DIGITS } = {}) {
     const isDecimal = maxFractionDigits > 0;
     const t = text.replace(/[,\s]/g, "");
-    // 소수 칸의 「.」은 「.5」를 치는 중이다
+    // 소수 필드의 「.」은 「.5」를 치는 중이다
     if (t === "" || (isDecimal && t === "."))
         return { value: null };
     if (/^[-−]\d*\.?\d*$/.test(t))
@@ -44,7 +44,7 @@ export function AmountInput({ value, defaultValue = null, onChange, unit, maxFra
             : String(v);
     };
     const [text, setText] = useRenderState(() => show(value === undefined ? defaultValue : value));
-    // 밖에서 값이 바뀌면 글을 맞춘다 — 친 글과 같은 수면 건드리지 않고(치는 중 쉼표가 끼지 않게), NaN은 이 칸이 알린 것이라 무시(05 20-9)
+    // 밖에서 값이 바뀌면 글을 맞춘다 — 친 글과 같은 수면 건드리지 않고(치는 중 쉼표가 끼지 않게), NaN은 이 필드가 알린 것이라 무시(05 20-9)
     const [seen, setSeen] = useState(value);
     if (value !== undefined && !Object.is(seen, value)) {
         setSeen(value);
@@ -75,7 +75,7 @@ export function AmountInput({ value, defaultValue = null, onChange, unit, maxFra
             // 「12.」 「.5」는 12 · 0.5로(05 20-8)
             if (groupOnBlur || /^\.|\.$/.test(text.trim()))
                 setText(show(v));
-            // 쉼표 없는 칸도 앞자리 0은 지운다 — 「0001」은 1로 읽히는데 글은 0001로 남아 앱의 「1」 오류와 어긋나 보였다(W2 D2 15)
+            // 쉼표 없는 필드도 앞자리 0은 지운다 — 「0001」은 1로 읽히는데 글은 0001로 남아 앱의 「1」 오류와 어긋나 보였다
             else
                 setText(text.trim().replace(/^[\s,0]+(?=\d)/, ""));
         }

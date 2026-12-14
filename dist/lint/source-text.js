@@ -1,5 +1,5 @@
-// 글 읽기 도우미 — 덮기 검사(bin `kriedombu-ui check` · components/lint/overrides.ts)와 레포의 시스템 검사(scripts/lib/css-walk.mjs가 다시 내보냄)가
-// 함께 쓴다. 주석 · 문자열은 같은 길이의 빈칸으로 가려 줄 번호를 지킨다(D10 ② — 앱이 돌리는 검사와 레포 검사가 같은 몸을 쓰게 여기로 옮김)
+// 글 읽기 도우미 — 오버라이드 검사(bin `kriedombu-ui check` · components/lint/overrides.ts)와 레포의 시스템 검사(scripts/lib/css-walk.mjs가 다시 내보냄)가
+// 함께 쓴다. 주석 · 문자열은 같은 길이의 빈칸으로 가려 줄 번호를 지킨다(앱이 돌리는 검사와 레포 검사가 같은 몸을 쓰게 여기로 옮김)
 /** CSS 주석 · 문자열을 빈칸으로(줄바꿈은 남김) */
 export function mask(css, { strings = true } = {}) {
     let out = css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
@@ -26,7 +26,7 @@ export function selectors(source, file = "") {
     }
     return out;
 }
-/** JS · TS 글의 주석 자리 [시작, 끝) — 문자열 · 템플릿 · 정규식 글자 안은 주석이 아니다 */
+/** JS · TS 글의 주석 위치 [시작, 끝) — 문자열 · 템플릿 · 정규식 글자 안은 주석이 아니다 */
 export function jsCommentRanges(src) {
     const out = [];
     // 앞 글자가 이것이면 「/」는 나눗셈이 아니라 정규식의 시작

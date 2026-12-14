@@ -32,7 +32,7 @@ export function useInstantSearch({ rows, total, size, currentQ, localMatch, onSe
         },
     };
 }
-/** 검색 칸 고르기 상태(6차 #29) — 주소의 field로 시작하고 주소가 바뀌면 따라간다. 칸만 바꿀 때는 주소에 싣지 않는다 */
+/** 검색 필드 고르기 상태 — 주소의 field로 시작하고 주소가 바뀌면 따라간다. 필드만 바꿀 때는 주소에 포함하지 않는다 */
 export function useSearchField(urlField, all = "all") {
     const [value, setValue] = useRenderState(urlField ?? all);
     const [seen, setSeen] = useState(urlField);
@@ -44,10 +44,10 @@ export function useSearchField(urlField, all = "all") {
     const patch = (f = value) => ({ field: f === all ? null : f });
     return {
         value,
-        /** 비교 함수에 넘길 칸(「전체」면 없음) */
+        /** 비교 함수에 전달할 필드(「전체」면 없음) */
         field: value === all ? undefined : value,
         patch,
-        /** 칸을 바꿈 — 검색어(q)가 비었으면 칸만 · 있으면 그 칸으로 다시 거름(go — 주소 replace) */
+        /** 필드를 바꿈 — 검색어(q)가 비었으면 필드만 · 있으면 그 필드로 다시 거름(go — 주소 replace) */
         change: (f, q, go) => {
             setValue(f);
             if (q)

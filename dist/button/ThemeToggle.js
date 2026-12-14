@@ -7,7 +7,7 @@ import { Button } from "./Button.js";
 import { IconButton } from "./IconButton.js";
 import { IconLabel } from "./IconLabel.js";
 import { useMode } from "./use-mode.js";
-/** 해 · 달을 둘 다 그리고 <html data-theme>로 하나만 보인다 — 붙기 전 첫 그림부터 맞다. 조절되면 그 값의 것 하나 */
+/** 해 · 달을 둘 다 그리고 <html data-theme>로 하나만 보인다 — 하이드레이션 전 첫 렌더부터 맞다. 조절되면 그 값의 것 하나 */
 function ToggleIcon({ only }) {
     return (_jsxs("span", { className: "kui-mode-icon", "data-fixed": only ? "" : undefined, children: [only !== "dark" && _jsx(Moon, { size: 16, "data-when": "light" }), only !== "light" && _jsx(Sun, { size: 16, "data-when": "dark" })] }));
 }

@@ -14,7 +14,7 @@ export type BankFieldProps = DomProps & {
     onChange?: (value: BankValue) => void;
     /** 기타 이름의 길이 상한(앱 — 대런 계약은 30자에서 머리를 뺀 26) */
     otherMaxLength?: number;
-    /** 칸마다의 오류 — 한 번에 하나만 보인다(기타면 이름 쪽) */
+    /** 필드마다의 오류 — 한 번에 하나만 보인다(기타면 이름 쪽) */
     errors?: {
         bank?: string;
         other?: string;
@@ -22,7 +22,7 @@ export type BankFieldProps = DomProps & {
     /** 기본 「은행」 */
     label?: string;
     isRequired?: boolean;
-    /** 고르기 칸의 폼 이름 — 이름 칸은 {name}Other */
+    /** 고르기 필드의 폼 이름 — 이름 필드는 {name}Other */
     name?: string;
     form?: string;
     isDisabled?: boolean;

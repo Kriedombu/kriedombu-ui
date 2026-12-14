@@ -3,7 +3,7 @@
   "name": "ListPanel",
   "path": "dist/table/ListPanel.d.ts",
   "import": "import { ListPanel } from \"kriedombu-ui\"",
-  "summary": "어드민 목록 한 화면의 틀 — 도구 줄 → 적용된 필터와 결과 수 → 표 → 페이지",
+  "summary": "어드민 목록 한 화면의 템플릿 — 툴바 → 적용된 필터와 결과 수 → 표 → 페이지",
   "avoid": "웹 카드 목록(왼쪽 · 위쪽 필터)은 FilterPanel · CardGrid",
   "description": "",
   "jsDocTags": {},
@@ -31,7 +31,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "도구 줄(검색 · 필터)"
+      "description": "툴바(검색 · 필터)"
     },
     "sort": {
       "required": false,
@@ -85,7 +85,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "아래 페이지 자리"
+      "description": "아래 페이지네이션 슬롯"
     }
   },
   "passthrough": [
@@ -99,7 +99,7 @@
   "replaces": {
     "heroui": [],
     "hand": [
-      "표면"
+      "서피스"
     ],
     "skeleton": []
   },
@@ -107,17 +107,17 @@
   "stories": [
     {
       "id": "list-panel--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { DataTable, ListPanel, Pagination, SearchField } from \"kriedombu-ui\"\n\n<ListPanel\n  searchLabel=\"주문 필터\"\n  toolbar={<SearchField label=\"주문 검색\" />}\n  total={total}\n  pagination={<Pagination page={page} size={20} total={total} path=\"/orders\" />}\n>\n  <DataTable label=\"주문 목록\" columns={columns} rows={rows} />\n</ListPanel>"
     },
     {
       "id": "list-panel--2",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { DataTable, ListPanel, Select } from \"kriedombu-ui\"\n\n<ListPanel\n  searchLabel=\"상품 필터\"\n  sort={<Select label=\"정렬\" options={SORTS} value={sort} onChange={setSort} />}\n  total={total}\n  allTotal={allTotal}\n  unit=\"개\"\n  isLoading={isPending}\n>\n  <DataTable label=\"상품 목록\" columns={columns} rows={rows} />\n</ListPanel>"
     },
     {
       "id": "list-panel--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { DataTable, ListPanel, SearchField } from \"kriedombu-ui\"\n\n<ListPanel\n  searchLabel=\"거래처 필터\"\n  toolbar={<SearchField label=\"거래처 검색\" />}\n  conditions={{ items: chips, onRemove: removeChips, onClear: clearChips }}\n  total={total}\n>\n  <DataTable label=\"거래처 목록\" columns={columns} rows={rows} />\n</ListPanel>"
     }
   ]

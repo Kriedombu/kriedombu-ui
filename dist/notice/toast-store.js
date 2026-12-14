@@ -12,7 +12,7 @@ function store() {
     if (had) {
         if (had.owner !== ME && !warned && isDev()) {
             warned = true;
-            console.error("kriedombu-ui: 패키지가 두 벌 실려 토스트 저장소를 나눠 씁니다. 피어로 하나만 설치해 주십시오.");
+            console.error("kriedombu-ui: 패키지가 중복으로 로드되어 토스트 저장소를 나눠 씁니다. 피어로 하나만 설치해 주십시오.");
         }
         return had;
     }
@@ -29,7 +29,7 @@ export function registerToaster(id) {
     const s = store();
     s.toasters.push(id);
     if (s.toasters.length > 1 && isDev())
-        console.error("kriedombu-ui: <Toaster />가 둘 이상입니다. 앱 뿌리에 하나만 두십시오.");
+        console.error("kriedombu-ui: <Toaster />가 둘 이상입니다. 앱 루트에 하나만 두십시오.");
     s.listeners.forEach((l) => l());
     return () => {
         s.toasters.splice(s.toasters.indexOf(id), 1);
@@ -44,7 +44,7 @@ export const subscribeToasters = (l) => {
         s.listeners.delete(l);
     };
 };
-/** 앞의 몇 개만 나가는 움직임을 한다 — 뒤에 숨은 것까지 하면 백 개에서 화면이 멎고 웹킷은 React의 겹친 갱신 한도(50)에 걸린다(실측) */
+/** 앞의 몇 개만 나가는 모션을 한다 — 뒤에 숨은 것까지 하면 백 개에서 화면이 멎고 웹킷은 React의 겹친 갱신 한도(50)에 걸린다(실측) */
 const ANIMATED = 10;
 export function closeToasts(keys) {
     const { queue } = store();
@@ -67,9 +67,9 @@ typeof window === "undefined"
         scope,
         ms: timeout ?? (kind === "danger" ? 0 : 3000),
     }, 
-    // 시계는 토스트 안의 남은 시간 막대 하나 — 큐의 시계는 끈다
+    // 시계는 토스트 안의 남은 시간 진행 바 하나 — 큐의 시계는 끈다
     { timeout: 0, onClose });
-/** 부품 밖에서도 부른다 — 앱의 기본 밀도 */
+/** 컴포넌트 밖에서도 호출한다 — 앱의 기본 밀도 */
 export const notify = {
     success: (title, o) => show("success", title, o),
     danger: (title, o) => show("danger", title, o),

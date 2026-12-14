@@ -4,11 +4,11 @@ import { useState } from "react";
 import { assertField } from "../input/field-parts.js";
 import { EMPTY_KEY, SelectBase } from "./select-base.js";
 import { useControlled } from "./use-controlled.js";
-/** 선택 칸(명세 31) */
+/** 선택 필드(명세 31) */
 export function Select({ options, value, defaultValue = null, onChange, placeholder, emptyOption, width, ...field }) {
     assertField(field, "Select");
     const [picked, setPicked] = useControlled(value, defaultValue, onChange);
-    // 「정하지 않음」을 직접 골랐는지 — 처음부터 null이면 자리글(05 10-15)
+    // 「정하지 않음」을 직접 골랐는지 — 처음부터 null이면 자리 표시자(05 10-15)
     const [choseEmpty, setChoseEmpty] = useState(false);
     if (process.env.NODE_ENV !== "production" &&
         picked !== null &&

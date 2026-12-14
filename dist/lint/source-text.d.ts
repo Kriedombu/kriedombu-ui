@@ -14,7 +14,7 @@ export type SelectorBlock = {
 };
 /** 선택자 블록 목록(선택자 · 줄) — 선언이 없는 블록도 */
 export declare function selectors(source: string, file?: string): SelectorBlock[];
-/** JS · TS 글의 주석 자리 [시작, 끝) — 문자열 · 템플릿 · 정규식 글자 안은 주석이 아니다 */
+/** JS · TS 글의 주석 위치 [시작, 끝) — 문자열 · 템플릿 · 정규식 글자 안은 주석이 아니다 */
 export declare function jsCommentRanges(src: string): [number, number][];
 /** JS · TS 글에서 주석을 빈칸으로(문자열 · 템플릿 · 정규식 글자 안은 그대로). 길이와 줄은 지킨다 */
 export declare function maskJsComments(src: string): string;

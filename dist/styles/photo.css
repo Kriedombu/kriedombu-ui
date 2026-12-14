@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 110 비율 틀 — 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9(D9). 폭은 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
+  /* 110 이미지 영역 비율 — 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9. 너비는 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
   .kui-aspect {
     position: relative;
     display: block;
@@ -27,7 +27,7 @@
   .kui-aspect[data-ratio="16:9"] {
     aspect-ratio: 16 / 9;
   }
-  /* 89 ratio="fill"(D10 ①) — 비율 대신 부모 칸을 채움: 폭 100%(위 그대로) · 높이 100%(부모 높이가 정해져 있을 때 — 격자 · 늘인 flex 칸 · inset-block 0).
+  /* 89 ratio="fill" — 비율 대신 부모 영역을 채움: 너비 100%(위 그대로) · 높이 100%(부모 높이가 정해져 있을 때 — 그리드 · 늘인 flex 항목 · inset-block 0).
      Next.js Image fill과 같은 뜻이나 위치를 빼앗지 않는다(부모에 position을 요구하지 않음) */
   .kui-aspect[data-ratio="fill"] {
     height: 100%;
@@ -39,7 +39,7 @@
   .kui-aspect[data-round="none"] {
     border-radius: 0;
   }
-  /* 자식 하나는 틀을 꽉 채운다 */
+  /* 자식 하나는 템플릿을 꽉 채운다 */
   .kui-aspect > :only-child {
     position: absolute;
     inset: 0;
@@ -49,7 +49,7 @@
     box-sizing: border-box;
   }
 
-  /* 89 사진 — img 또는 자리표시. 받는 중은 자리 바탕만(파이어폭스가 alt 글을 그리지 않게) */
+  /* 89 사진 — img 또는 자리 표시자. 받는 중은 자리 표시자 바탕만(파이어폭스가 alt 글을 그리지 않게) */
   .kui-photo-img {
     display: block;
     width: 100%;
@@ -99,7 +99,7 @@
     line-height: var(--kui-x-lh);
     overflow-wrap: anywhere;
   }
-  /* 89 시드 색 자리표시(D9) — Radix Avatar soft 꼴: 바탕 3단 · 글 12단(높은 대비). 값은 테마의 역할 --placeholder-n · --placeholder-n-foreground(components/theme/placeholder.ts) */
+  /* 89 시드 색 자리 표시자 — Radix Avatar soft variant: 바탕 3단 · 글 12단(높은 대비). 값은 테마의 역할 --placeholder-n · --placeholder-n-foreground(components/theme/placeholder.ts) */
   .kui-photo-fallback[data-placeholder="tone"] {
     display: block;
     background: var(--_tone);
@@ -131,9 +131,9 @@
     --_tone-fg: var(--placeholder-6-foreground);
   }
   /* 표지 글 — 칸의 짧은 변에 비례(cqmin · 웹 보일러플레이트 CoverPlaceholder 값): 여백 9 · 사이 4 · 선 30 × 1.5 · 제목 10(줄 1.3 · 네 줄) · 보조 7(한 줄).
-     위 선 · 제목은 위, 보조 글은 아래 끝(보조 글이 없어도 한 줄 자리). 세로 칸(2:3 · 3:4 · 1:1)은 짧은 변 = 폭이라 옛 cqw 값 그대로,
-     가로 칸(4:3 · 16:9)은 높이에 맞춰 줄어 네 줄이 칸 안에 남는다. 짧은 변이 120 아래(제목 12px 아래)면 글을 감추고 색 · 선만 —
-     작은 썸네일에서 읽히지 않는 글이 잘리지 않게(결함 F11 · 웹 D12 /kit/placeholder 16:9 · d-l3 56px 썸네일). 이름은 Photo의 alt가 진다(글은 장식) */
+     위 선 · 제목은 위, 보조 글은 아래 끝(보조 글이 없어도 한 줄 자리). 세로 칸(2:3 · 3:4 · 1:1)은 짧은 변 = 너비이라 옛 cqw 값 그대로,
+     가로 칸(4:3 · 16:9)은 높이에 맞춰 줄어 네 줄이 칸 안에 남는다. 짧은 변이 120 아래(제목 12px 아래)면 글을 숨기고 색 · 선만 —
+     작은 썸네일에서 읽히지 않는 글이 잘리지 않게(/kit/placeholder 16:9 · d-l3 56px 썸네일). 이름은 Photo의 alt가 진다(글은 장식) */
   .kui-cover {
     position: absolute;
     inset: 0;
@@ -182,7 +182,7 @@
       display: none;
     }
   }
-  /* 89 줄무늬 사진 자리(D9) — 135° 줄 14 · 틈 14(웹 보일러플레이트 PhotoPlaceholder). 색은 역할: 줄 surface-tertiary · 바탕 틀의 surface-secondary */
+  /* 89 줄무늬 사진 자리 표시자 — 135° 줄 14 · 틈 14(웹 보일러플레이트 PhotoPlaceholder). 색은 역할: 줄 surface-tertiary · 바탕 템플릿의 surface-secondary */
   .kui-photo-fallback[data-placeholder="stripes"] {
     background: repeating-linear-gradient(
       135deg,
@@ -196,7 +196,7 @@
     }
   }
 
-  /* 90 사진 넘김 */
+  /* 90 사진 슬라이드 */
   .kui-gallery {
     color: var(--foreground);
     display: flex;
@@ -290,7 +290,7 @@
       background: var(--hover);
     }
   }
-  /* 선택은 중립 두 겹 — 테두리 색 + 안쪽 1px, 폭 그대로(11A) */
+  /* 선택은 중립 두 겹 — 테두리 색 + 안쪽 1px, 너비 그대로(11A) */
   .kui-gallery-thumb[data-selected="true"] {
     border-color: var(--sel-border);
     box-shadow: inset 0 0 0 1px var(--sel-border);
@@ -327,7 +327,7 @@
     }
   }
 
-  /* 91 슬라이드 — 가로 스크롤 스냅. 칸 160 · 사이 16 · 아래 8(견본 css:56) */
+  /* 91 슬라이드 — 가로 스크롤 스냅. 항목 160 · 사이 16 · 아래 8(데모 css:56) */
   .kui-rail {
     color: var(--foreground);
     display: flex;
@@ -378,7 +378,7 @@
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     min-width: 0;
-    /* 칸들의 폭이 부모를 넓히지 않게 — min-width 0이 없는 칸 안에서도 줄 안에서 넘긴다 */
+    /* 항목들의 너비가 부모를 넓히지 않게 — min-width 0이 없는 칸 안에서도 행 안에서 슬라이드한다 */
     contain: inline-size;
   }
   .kui-rail-list:focus-visible {
@@ -391,7 +391,7 @@
     min-width: 0;
     scroll-snap-align: start;
   }
-  /* 칸 너비(D9 · 결정 115) — md 200 · lg 240은 94 CardGrid의 640 이상 최소 폭. full은 한 칸이 줄 폭 전체(배너) — 사이 0 · 한 칸씩 멈춤 */
+  /* 항목 너비 — md 200 · lg 240은 94 CardGrid의 640 이상 최소 너비. full은 한 항목이 행 너비 전체(배너) — 사이 0 · 한 항목씩 멈춤 */
   .kui-rail[data-item-size="md"] .kui-rail-item {
     width: 200px;
   }
@@ -410,7 +410,7 @@
     cursor: default;
     background: var(--_bg);
   }
-  /* 앞뒤 화살표(controls="sides" · D9) — 줄 양 끝 위에 겹침. 꼴은 90 Gallery 화살표(바탕 surface 90% · 선 border · 끝에서 8 · 세로 가운데) */
+  /* 앞뒤 화살표(controls="sides") — 행 양 끝 위에 겹침. 형태는 90 Gallery 화살표(바탕 surface 90% · 선 border · 끝에서 8 · 세로 가운데) */
   .kui-rail-track {
     position: relative;
     min-width: 0;
@@ -433,7 +433,7 @@
   .kui-rail-arrow[data-side="end"] {
     right: var(--kui-space-2);
   }
-  /* 끝에 닿은 쪽은 칸을 가리지 않게 감춘다 — 초점은 남고(aria-disabled) 초점이 보이면 드러난다 */
+  /* 끝에 닿은 쪽은 항목을 가리지 않게 숨긴다 — 포커스는 남고(aria-disabled) 포커스가 보이면 드러난다 */
   .kui-button.kui-rail-arrow[data-side][aria-disabled="true"]:not(
       :focus-visible
     ) {
@@ -489,7 +489,7 @@
     gap: var(--kui-space-1);
     min-width: 0;
   }
-  /* 터치(올림이 없는 기기)는 점만 — 점이 없으면 단추 */
+  /* 터치(올림이 없는 기기)는 점만 — 점이 없으면 버튼 */
   @media (hover: none) {
     .kui-rail:not([data-touch-buttons]) .kui-rail-buttons {
       display: none;
@@ -504,7 +504,7 @@
     }
   }
 
-  /* 92 사진 관리 — 판 · 머리 · 설명은 48 Panel(card.css). 상태 글 자리는 늘 한 줄(부모 480 이하 두 줄) */
+  /* 92 사진 관리 — 패널 · 헤더 · 설명은 48 Panel(card.css). 상태 글 영역은 늘 한 줄(부모 480 이하 두 줄) */
   .kui-photo-upload {
     display: flex;
     flex-wrap: wrap;
@@ -545,7 +545,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--kui-space-2) var(--kui-k);
-    /* 줄 위아래 12(W2 판정 6 — 어드민 그대로) · 넓은 밀도는 --k */
+    /* 행 위아래 12(어드민 그대로) · 넓은 밀도는 --k */
     padding: max(var(--kui-space-3), var(--kui-k)) 0;
     border-top: 1px solid var(--separator);
     min-width: 0;
@@ -604,7 +604,7 @@
     font-weight: var(--kui-weight-control);
     font-variant-numeric: tabular-nums;
   }
-  /* 대표 배지 — 알약 · 테마 강조색의 옅은 칸(accent-soft · accent-soft-foreground) · 600. 11A 「강조색 채움 금지」의 예외(W2 판정 6) */
+  /* 대표 배지 — 필 · 테마 강조색의 소프트 배경(accent-soft · accent-soft-foreground) · 600. 11A 「강조색 채움 금지」의 예외 */
   .kui-photo-cover {
     display: inline-flex;
     align-items: center;
@@ -622,7 +622,7 @@
     height: var(--kui-space-3);
     flex: none;
   }
-  /* 줄 단추 — 우리 단추 토큰 크게: 글 --c-fs(촘촘 14) · 아이콘 글 크기 · 아이콘↔글 4 · 단추 사이 8(W2 판정 6) */
+  /* 행 버튼 — 우리 버튼 토큰 크게: 글 --c-fs(촘촘 14) · 아이콘 글 크기 · 아이콘↔글 4 · 버튼 사이 8 */
   .kui-photo-actions {
     display: flex;
     flex-wrap: wrap;

@@ -1,4 +1,4 @@
-// 30 표와 목록 — 이 묶음의 내보내기(이름으로만)
+// 30 표와 목록 — 이 그룹의 내보내기(이름으로만)
 export { CellEnd, CellLink, CellStack, CellText, } from "./cells.js";
 export { DataTable } from "./DataTable.js";
 export { DetailList, DetailRow, } from "./DetailList.js";

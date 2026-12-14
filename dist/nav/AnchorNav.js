@@ -1,18 +1,18 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
-// 78 페이지 안 바로가기(명세 60의 78) — 긴 화면에서 구역으로 내려간다. 링크는 75 글 링크
-// 누르면 그 구역으로 가고 초점도 옮긴다 — 구역이 제목 요소이고 tabIndex가 없으면 부품이 -1을 준다. 붙은 머리글 밑으로 숨지 않는 것은
-// <html>의 scroll-padding-top(108 · 114)이 맡는다. 움직임 줄이기면 바로 간다. 주소의 해시는 기록에 더한다(뒤로 가면 누르기 전 자리)
-// 가로(기본)는 지금 구역을 표시하지 않는다(대런 · 견본에 없음). 세로(vertical)는 옆 칸 목차 — 한 줄에 하나, 지금 읽는 구역의 링크에
-// aria-current="location"(바탕 · 글 · 왼쪽 띠는 81 옆 메뉴의 지금 위치와 같은 역할 — Carbon 문서 셸 왼쪽 목차 꼴 · 한 페이지 설명 D4-1).
-// 지금 구역 = 제목 윗변이 scroll-padding-top 줄을 지난 마지막 구역(아무것도 안 지났으면 첫째). 쪽 끝까지 내려 더 못 내려가면 —
-// 주소의 해시 구역이 화면 안에 있으면 그것(짧은 끝 구역을 눌렀을 때), 아니면 마지막
-// 원본: 웹 app/(site)/products/[id]/page.tsx:244-260 · 견본 견본.jsx:177
+// 78 페이지 안 바로가기(명세 60의 78) — 긴 화면에서 섹션으로 내려간다. 링크는 75 글 링크
+// 누르면 그 섹션으로 가고 포커스도 옮긴다 — 섹션이 제목 요소이고 tabIndex가 없으면 컴포넌트가 -1을 준다. sticky 헤더 밑으로 숨지 않는 것은
+// <html>의 scroll-padding-top(108 · 114)이 맡는다. 동작 줄이기면 바로 간다. 주소의 해시는 기록에 더한다(뒤로 가면 누르기 전 위치)
+// 가로(기본)는 지금 섹션을 표시하지 않는다(대런 · 데모에 없음). 세로(vertical)는 옆 열 목차 — 한 줄에 하나, 지금 읽는 섹션의 링크에
+// aria-current="location"(바탕 · 글 · 왼쪽 밴드는 81 사이드 내비게이션의 지금 위치와 같은 역할 — Carbon 문서 셸 왼쪽 목차 패턴).
+// 지금 섹션 = 제목 윗변이 scroll-padding-top 줄을 지난 마지막 섹션(아무것도 안 지났으면 첫째). 페이지 끝까지 내려 더 못 내려가면 —
+// 주소의 해시 섹션이 화면 안에 있으면 그것(짧은 끝 섹션을 눌렀을 때), 아니면 마지막
+// 원본: 웹 app/(site)/products/[id]/page.tsx:244-260 · 데모 데모.jsx:177
 import { useEffect, useRef, useState } from "react";
 import { domProps } from "../core/dom-props.js";
 import { TextLink } from "./TextLink.js";
 const HEADING = /^H[1-6]$/;
-/** 구역으로 가고 초점을 옮긴다 — 붙기 전에는 브라우저의 앵커 이동 그대로 */
+/** 섹션으로 가고 포커스를 옮긴다 — 하이드레이션 전에는 브라우저의 앵커 이동 그대로 */
 function go(e, id) {
     if (e.defaultPrevented || e.button !== 0)
         return false;
@@ -35,7 +35,7 @@ function go(e, id) {
     target.focus({ preventScroll: true });
     return true;
 }
-/** 지금 구역의 id — on일 때만 잰다(스크롤 · 크기 · 해시가 바뀌면 다음 그림에서 한 번) */
+/** 지금 섹션의 id — on일 때만 측정한다(스크롤 · 크기 · 해시가 바뀌면 다음 그림에서 한 번) */
 function useCurrentId(key, on) {
     const [current, setCurrent] = useState(null);
     const measure = useRef(() => { });
@@ -94,7 +94,7 @@ export function AnchorNav({ items, label, orientation = "horizontal", ...rest })
     if (!items.length)
         return null;
     return (_jsx("nav", { ...domProps(rest, "anchor-nav"), "data-orientation": orientation, "aria-label": label, className: "kui-anchor-nav", children: _jsx("ul", { className: "kui-anchor-list", children: items.map((it) => (_jsx("li", { children: _jsx(TextLink, { href: `#${encodeURIComponent(it.id)}`, isStandalone: !vertical, "aria-current": vertical && current === it.id ? "location" : undefined, onClick: (e) => {
-                        // 이미 그 자리라 스크롤이 일지 않아도(쪽 끝의 짧은 구역) 지금 구역을 다시 잰다
+                        // 이미 그 위치라 스크롤이 일지 않아도(페이지 끝의 짧은 섹션) 지금 섹션을 다시 측정한다
                         if (go(e, it.id))
                             remeasure();
                     }, children: it.label }) }, it.id))) }) }));

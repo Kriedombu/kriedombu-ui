@@ -39,12 +39,12 @@
     },
     {
       "id": "list-query-provider--2",
-      "name": "쓰는 법 덧토막 1",
-      "snippet": "import { ListPending, ListQueryProvider } from \"kriedombu-ui/app/next\"\n\n// 목록 화면을 감싼다 — 안의 조건 바꾸기(목록 조건 훅 · 검색 글 훅)가 같은 isPending을 본다\n<ListQueryProvider>\n  <ListPending />\n  {children}\n</ListQueryProvider>"
+      "name": "사용법 추가 코드 예 1",
+      "snippet": "import { ListPending, ListQueryProvider } from \"kriedombu-ui/app/next\"\n\n// 목록 화면을 감싼다 — 안의 조건 바꾸기(목록 쿼리 훅 · 검색 글 훅)가 같은 isPending을 본다\n<ListQueryProvider>\n  <ListPending />\n  {children}\n</ListQueryProvider>"
     },
     {
       "id": "list-query-provider--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { DataTable, ListPanel } from \"kriedombu-ui\"\nimport { ListQueryProvider } from \"kriedombu-ui/app/next\"\n\n<ListQueryProvider>\n  <ListPanel searchLabel=\"주문 필터\" toolbar={search} total={total}>\n    <DataTable label=\"주문 목록\" columns={columns} rows={rows} />\n  </ListPanel>\n</ListQueryProvider>"
     }
   ]

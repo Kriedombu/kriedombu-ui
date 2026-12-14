@@ -3,8 +3,8 @@
   "name": "StickyBarItem",
   "path": "dist/overlay/StickyBarItem.d.ts",
   "import": "import { StickyBarItem } from \"kriedombu-ui\"",
-  "summary": "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
-  "avoid": "칸 몇 개인 폼의 저장은 ButtonGroup",
+  "summary": "화면 아래에 붙어 합계와 주요 액션을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+  "avoid": "필드 몇 개인 폼의 저장은 ButtonGroup",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -107,7 +107,7 @@
     },
     {
       "id": "sticky-bar-item--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { Button, StickyBar, StickyBarItem } from \"kriedombu-ui\"\n\n<StickyBar\n  summaryLabel=\"합계\"\n  summaryValue=\"36,000원\"\n  detailLabel=\"2개 품목\"\n  detail={\n    <>\n      <StickyBarItem name=\"택배 박스 2호\" quantity=\"2묶음\" amount=\"24,000원\" onRemove={() => remove(\"bx-2\")} />\n      <StickyBarItem name=\"완충 봉투\" quantity=\"1묶음\" amount=\"12,000원\" onRemove={() => remove(\"bag\")} />\n    </>\n  }\n>\n  <Button>담기</Button>\n</StickyBar>"
     }
   ]

@@ -2,9 +2,9 @@ import type { ReactNode, Ref } from "react";
 import type { ButtonProps as AriaButtonProps } from "react-aria-components";
 import { type DomProps } from "../core/dom-props.ts";
 export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "text";
-/** md 단추 높이 · sm 구역의 「수정」(글 그대로) · xs 표 안 처리(12/16) */
+/** md 버튼 높이 · sm 섹션의 「수정」(글 그대로) · xs 표 안 처리(12/16) */
 export type ButtonSize = "md" | "sm" | "xs";
-/** 도는 표시 · 그림이 글의 어느 쪽에 서는지 — start 앞 · end 뒤 */
+/** 스피너 · 그림이 글의 어느 쪽에 서는지 — start 앞 · end 뒤 */
 export type SpinnerPlacement = "start" | "end";
 export type ButtonProps = DomProps & {
     children: ReactNode;
@@ -17,13 +17,13 @@ export type ButtonProps = DomProps & {
     /** 처리 중 — 흐리지 않고 다시 눌러도 나가지 않는다 */
     isPending?: boolean;
     /** 처리 중에 읽는 글 — 글을 보이지 않는 처리 중(기본)은 보이는 이름 뒤에 붙어 읽힌다(「저장 처리 중」).
-     *  단추 글의 동사를 되풀이하지 않는다(「저장 저장 중」 — 결정 174 C4). showPendingLabel이면 보이는 글 */
+     *  버튼 글의 동사를 되풀이하지 않는다(「저장 저장 중」). showPendingLabel이면 보이는 글 */
     pendingLabel?: string;
-    /** 처리 중 글을 보이게(확인 창) */
+    /** 처리 중 글을 보이게(확인 다이얼로그) */
     showPendingLabel?: boolean;
-    /** 처리 중 글을 보일 때 도는 표시의 자리 — start 글 앞 · end 글 뒤(HeroUI v2 Button의 같은 이름 · W2 D2 1). 글을 보이지 않는 처리 중은 늘 가운데 */
+    /** 처리 중 글을 보일 때 스피너의 위치 — start 글 앞 · end 글 뒤(HeroUI v2 Button의 같은 이름). 글을 보이지 않는 처리 중은 늘 가운데 */
     spinnerPlacement?: SpinnerPlacement;
-    /** 글이 바뀌는 단추가 미리 알려 주는 나올 글 */
+    /** 글이 바뀌는 버튼이 미리 알려 주는 나올 글 */
     labels?: readonly ReactNode[];
     startIcon?: ReactNode;
     endIcon?: ReactNode;

@@ -7,7 +7,7 @@ export type CurrentFile = {
 };
 export type FileFieldProps = DomProps & Omit<FieldCommonProps, "autoComplete" | "isReadOnly"> & FileRules & {
     multiple?: boolean;
-    /** 이미 올린 파일 — 있으면 필수를 채운 것 */
+    /** 이미 업로드한 파일 — 있으면 필수를 채운 것 */
     current?: CurrentFile;
     /** 받은 파일(지우면 빈 배열) */
     onFilesChange?: (files: File[]) => void;

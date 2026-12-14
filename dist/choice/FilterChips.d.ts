@@ -16,7 +16,7 @@ export type FilterChipsProps = DomProps & {
     replace?: boolean;
     onRemove?: (keys: string[]) => void;
     onClear?: () => void;
-    /** 초기화한 조건을 되살린다 — 있으면 「실행 취소」가 다음 조건을 걸 때까지 남는다 */
+    /** 초기화한 조건을 복원한다 — 있으면 「실행 취소」가 다음 조건을 걸 때까지 남는다 */
     onUndo?: () => void;
     total?: number;
     allTotal?: number;
@@ -24,7 +24,7 @@ export type FilterChipsProps = DomProps & {
     unit?: string;
     isLoading?: boolean;
     clearLabel?: string;
-    /** 칩을 다 풀었을 때 초점이 갈 검색 칸 — 없으면 가까운 검색 구역의 입력 */
+    /** 칩을 다 풀었을 때 포커스가 갈 검색 필드 — 없으면 가까운 검색 영역의 입력 */
     searchRef?: RefObject<HTMLElement | null>;
 };
 export declare function FilterChips({ items, getRemoveHref, clearHref, undoHref, replace, onRemove, onClear, onUndo, total, allTotal, unit, isLoading, clearLabel, searchRef, ...rest }: FilterChipsProps): import("react").JSX.Element;

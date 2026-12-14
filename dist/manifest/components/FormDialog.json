@@ -3,9 +3,9 @@
   "name": "FormDialog",
   "path": "dist/overlay/FormDialog.d.ts",
   "import": "import { FormDialog } from \"kriedombu-ui\"",
-  "summary": "다이얼로그 안에서 칸 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
-  "avoid": "칸이 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
-  "description": "입력 창 · 안내 창(kind=\"info\")",
+  "summary": "다이얼로그 안에서 필드 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
+  "avoid": "필드가 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
+  "description": "폼 다이얼로그 · 안내 다이얼로그(kind=\"info\")",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",
@@ -160,13 +160,13 @@
   "stories": [
     {
       "id": "form-dialog--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Button, Field, FormDialog } from \"kriedombu-ui\"\n\n<FormDialog trigger={<Button variant=\"outline\">담당자 수정</Button>} title=\"담당자 정보\" onSubmit={save}>\n  <Field label=\"이름\" name=\"name\" />\n</FormDialog>"
     },
     {
       "id": "form-dialog--2",
       "name": "데모 앱 /parts/form-dialog",
-      "snippet": "import { FormDialog } from \"kriedombu-ui\"\n\n<FormDialog\n  isOpen={isOpen}\n  onOpenChange={setOpen}\n  title=\"바깥에서 연 입력 창\"\n  onSubmit={() => {}}\n>\n  <>{/* … */}</>\n</FormDialog>"
+      "snippet": "import { FormDialog } from \"kriedombu-ui\"\n\n<FormDialog\n  isOpen={isOpen}\n  onOpenChange={setOpen}\n  title=\"바깥에서 연 입력 다이얼로그\"\n  onSubmit={() => {}}\n>\n  <>{/* … */}</>\n</FormDialog>"
     },
     {
       "id": "form-dialog--3",

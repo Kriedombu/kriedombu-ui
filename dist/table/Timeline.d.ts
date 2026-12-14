@@ -8,7 +8,7 @@ export type TimelineItem = {
         dateTime: string;
         text: string;
     };
-    /** 활동 꼴의 「누가」 — 없으면 점(05 30-22) */
+    /** 활동 variant의 「누가」 — 없으면 점(05 30-22) */
     who?: string;
     /** 「담당자 정정」처럼 글 뒤에 */
     note?: ReactNode;
@@ -17,7 +17,7 @@ export type TimelineProps = DomProps & {
     items: readonly TimelineItem[];
     /** dots = 점 + 잇는 선 · activity = 얼굴 + 「누가 무엇을」 + 때 */
     variant?: "dots" | "activity";
-    /** 구역 이름 — 보이는 제목이 있으면 aria-labelledby */
+    /** 섹션 이름 — 보이는 제목이 있으면 aria-labelledby */
     label?: string;
     /** 기록이 없을 때 — 기본 「아직 기록이 없습니다.」 */
     empty?: ReactNode;

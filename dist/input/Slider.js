@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 미끄럼 막대(명세 27) — 정확한 값이 필요하면 15를 함께 둔다. 끌기의 대신은 글쇠
+// 슬라이더(명세 27) — 정확한 값이 필요하면 15를 함께 둔다. 끌기의 대신은 키
 import { Slider as HeroSlider } from "@heroui/react";
 import { useContext, useId, useLayoutEffect, useRef, useState, } from "react";
 import { SliderStateContext } from "react-aria-components";

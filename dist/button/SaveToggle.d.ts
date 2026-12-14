@@ -3,9 +3,9 @@ import { type DomProps } from "../core/dom-props.ts";
 export type SaveToggleProps = DomProps & {
     isSelected?: boolean;
     defaultSelected?: boolean;
-    /** 응답을 기다리지 않고 바로 바뀐다 — 실패하면 앱이 되살린다(조절됨) */
+    /** 응답을 기다리지 않고 바로 바뀐다 — 실패하면 앱이 복원한다(제어됨) */
     onChange?: (isSelected: boolean) => void;
-    /** 여럿일 때 접근 이름에 붙일 대상 */
+    /** 여럿일 때 접근 가능한 이름에 붙일 대상 */
     itemLabel?: string;
     /** 눌러도 바뀌지 않고 아래에 안내 */
     isGuest?: boolean;

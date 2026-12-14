@@ -35,7 +35,7 @@ const subscribe = (f) => {
     return () => removeEventListener("popstate", f);
 };
 const read = () => location.pathname + location.search;
-/** 지금 주소 — NavLocation이 없으면 브라우저 주소(서버 첫 그림은 없음 → 지금 위치 없음) */
+/** 지금 주소 — NavLocation이 없으면 브라우저 주소(서버 첫 렌더는 없음 → 지금 위치 없음) */
 export function useNavLocation() {
     const given = useContext(NavLocationContext);
     const href = useSyncExternalStore(subscribe, read, () => null);

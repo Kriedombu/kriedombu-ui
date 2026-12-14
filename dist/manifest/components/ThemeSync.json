@@ -27,18 +27,18 @@
   "stories": [
     {
       "id": "theme-sync--1",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { ThemeScript, ThemeSync } from \"kriedombu-ui\"\n\n// 테마 설정 공급자를 쓰지 않는 앱 — 다른 탭 · 기기 설정의 모드를 따라간다(공급자 안에는 이미 있다)\n<html lang=\"ko\" suppressHydrationWarning>\n  <head>\n    <ThemeScript />\n  </head>\n  <body>\n    <ThemeSync />\n    {children}\n  </body>\n</html>"
     },
     {
       "id": "theme-sync--2",
-      "name": "쓰는 법 덧토막 2",
-      "snippet": "import { AriaRouter, ThemeSync } from \"kriedombu-ui\"\n\n// Next가 아닌 앱의 뿌리 — 기본 저장 이름(theme)을 쓰면 테마 설정 공급자 없이 이것 하나\n<AriaRouter navigate={navigate}>\n  <ThemeSync />\n  {children}\n</AriaRouter>"
+      "name": "사용법 추가 코드 예 2",
+      "snippet": "import { AriaRouter, ThemeSync } from \"kriedombu-ui\"\n\n// Next가 아닌 앱의 루트 — 기본 storageKey(theme)를 쓰면 테마 설정 공급자 없이 이것 하나\n<AriaRouter navigate={navigate}>\n  <ThemeSync />\n  {children}\n</AriaRouter>"
     },
     {
       "id": "theme-sync--3",
-      "name": "쓰는 법 덧토막 3",
-      "snippet": "import { ThemeSync } from \"kriedombu-ui\"\n\n// 기본 설정(저장 이름 theme)으로 모드를 맞춘다 — 설정을 바꾸면 테마 설정 공급자\n<body>\n  {children}\n  <ThemeSync />\n</body>"
+      "name": "사용법 추가 코드 예 3",
+      "snippet": "import { ThemeSync } from \"kriedombu-ui\"\n\n// 기본 설정(storageKey theme)으로 모드를 맞춘다 — 설정을 바꾸면 테마 설정 공급자\n<body>\n  {children}\n  <ThemeSync />\n</body>"
     }
   ]
 }

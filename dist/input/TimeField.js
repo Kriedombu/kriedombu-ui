@@ -10,8 +10,8 @@ import { FieldLive, rootDomProps } from "./field-shell.js";
 import { SegmentInput, useSegmentValue } from "./segment-field.js";
 import { useFieldLive } from "./use-field-live.js";
 /**
- * 칸 옆 「오전 | 오후」 — TimeField 문맥의 구획 상태를 그대로 바꾼다(setSegment — 일부만 친 때도 오전/오후 구획이 채워짐).
- * 폼에 따로 나가지 않게 input이 아닌 button[role=radio]로 그린다(값은 TimeField의 숨은 칸 하나)
+ * 필드 옆 「오전 | 오후」 — TimeField 컨텍스트의 세그먼트 상태를 그대로 바꾼다(setSegment — 일부만 친 때도 오전/오후 세그먼트가 채워짐).
+ * 폼에 따로 나가지 않게 input이 아닌 button[role=radio]로 그린다(값은 TimeField의 숨은 필드 하나)
  */
 function PeriodToggle({ isDisabled, isLocked, said, }) {
     const state = useContext(TimeFieldStateContext);
@@ -20,7 +20,7 @@ function PeriodToggle({ isDisabled, isLocked, said, }) {
     const seg = state?.segments.find((x) => x.type === "dayPeriod");
     if (!state || !seg)
         return null;
-    // 구획 값 — 오전 0 · 오후 1(react-stately IncompleteDate의 dayPeriod)
+    // 세그먼트 값 — 오전 0 · 오후 1(react-stately IncompleteDate의 dayPeriod)
     const picked = seg.isPlaceholder ? null : seg.value === 1 ? 1 : 0;
     const pick = (i) => {
         if (isDisabled || isLocked || i === picked)
@@ -50,7 +50,7 @@ function PeriodToggle({ isDisabled, isLocked, said, }) {
 }
 export function TimeField({ label, description, errorMessage, warningMessage, isRequired = false, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled = false, isReadOnly = false, isPending = false, name, form, value, defaultValue = "", onChange, onBlur, minValue, maxValue, hourCycle = 12, id, ...rest }) {
     const copy = useCopy().time;
-    // 읽기 전용은 이름에 — NVDA는 시각 조각(값조절기) · 오전 오후 묶음의 읽기 전용을 말하지 않는다(결정 184)
+    // 읽기 전용은 이름에 — NVDA는 시각 조각(값조절기) · 오전 오후 그룹의 읽기 전용을 말하지 않는다
     const readOnly = useCopy().select.readOnly;
     const said = isReadOnly && readOnly;
     const ariaLabel = rest["aria-label"];
@@ -94,7 +94,7 @@ export function TimeField({ label, description, errorMessage, warningMessage, is
             isReadOnly,
             isDisabled,
             isRequired,
-            // 붙기 전에는 구획을 잠근다(05 20-5) — 모양은 그대로
+            // 하이드레이션 전에는 세그먼트를 잠근다(05 20-5) — 모양은 그대로
             isPending: isPending || !ready,
         }), ref: rootRef, className: "kui-field kui-date", value: inner, onChange: setInner, granularity: "minute", hourCycle: hourCycle, isRequired: isRequired, isDisabled: isDisabled, isReadOnly: isReadOnly || isPending || !ready, isInvalid: isInvalid, validationBehavior: "aria", onFocus: onFocus, onBlur: () => {
             onLeave();

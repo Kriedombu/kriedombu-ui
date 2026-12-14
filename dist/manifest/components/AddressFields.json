@@ -3,7 +3,7 @@
   "name": "AddressFields",
   "path": "dist/input/AddressFields.d.ts",
   "import": "import { AddressFields } from \"kriedombu-ui\"",
-  "summary": "우편번호 + 주소(검색으로 채움) + 상세 주소 세 칸을 받을 때",
+  "summary": "우편번호 + 주소(검색으로 채움) + 상세 주소 세 필드를 받을 때",
   "avoid": "주소 한 줄만 보이면 DetailList",
   "description": "",
   "jsDocTags": {},
@@ -11,7 +11,7 @@
   "layerEn": "Organisms",
   "part": {
     "slug": "address-fields",
-    "title": "주소 칸"
+    "title": "주소 필드"
   },
   "props": {
     "id": {
@@ -66,7 +66,7 @@
       "defaultValue": {
         "value": "{}"
       },
-      "description": "칸마다 오류 글"
+      "description": "필드마다 오류 글"
     },
     "names": {
       "required": false,
@@ -148,7 +148,7 @@
   "stories": [
     {
       "id": "address-fields--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { AddressFields } from \"kriedombu-ui\"\n\n<AddressFields postcode={postcode} value={address} onChange={setAddress} />"
     },
     {

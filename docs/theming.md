@@ -12,8 +12,8 @@ npx kriedombu-ui theme --seed "#2d76c5" > theme.css
 
 ### Apps that pick a preset per page
 
-`<html>`에 맞는 뿌리 선택자를 `root`로 줍니다.
-라이트와 다크 값이 뿌리와 그 아래 스코프 두 꼴로 나와서, `Scope mode`와 거기서 연 다이얼로그, 목록, 토스트가 그 테마의 값을 받습니다.
+`<html>`에 맞는 루트 선택자를 `root`로 줍니다.
+라이트와 다크 값이 루트와 그 아래 스코프 두 형식으로 나와서, `Scope mode`와 거기서 연 다이얼로그, 목록, 토스트가 그 테마의 값을 받습니다.
 
 ```ts
 import { createTheme, themeToCss } from "kriedombu-ui/theme"
@@ -26,7 +26,7 @@ const css = themeToCss(createTheme({ seed: "#dc284c" }), {
 
 - 역할 밖 앱 값은 `extra`로 같은 블록에 넣습니다. 글 하나면 두 모드가 같은 값입니다.
 - 명령으로는 `--root 선택자`, `--extra 이름=값`입니다(모드 하나만이면 `이름.dark=값`).
-- 테마 블록을 `:root[data-theme="dark"]`처럼 `<html>`에만 묶어 손으로 쓰면 `kriedombu-ui check`가 빨강입니다.
+- 테마 블록을 `:root[data-theme="dark"]`처럼 `<html>`에만 묶어 직접 쓰면 `kriedombu-ui check`가 실패입니다.
 
 ## Scope
 
@@ -44,7 +44,7 @@ const { density } = useScope()
 - 안의 컴포넌트와 거기서 연 다이얼로그, 목록, 토스트가 같은 값을 물려받습니다. div에 `data-density`만 적으면 포털로 뜨는 것이 물려받지 못합니다.
 - `useScope`는 지금 스코프의 값을 읽습니다. 앱이 직접 포털을 만들 때 씁니다.
 - `mode`는 그 앱 테마의 다크, 라이트 값을 따릅니다. 겹친 스코프는 가장 가까운 `mode`를 따릅니다(다크 스코프 안 라이트 스코프는 라이트).
-- 스코프는 바탕을 칠하지 않습니다. 홍보 판의 짙은 바탕은 반전 판 역할이 줍니다: `--inverse`, `--inverse-foreground`, `--inverse-muted`, `--inverse-link`, `--inverse-focus`(라이트에서 짙고 다크에서 옅음).
+- 스코프는 바탕을 칠하지 않습니다. 홍보 패널의 짙은 바탕은 반전 패널 역할이 줍니다: `--inverse`, `--inverse-foreground`, `--inverse-muted`, `--inverse-link`, `--inverse-focus`(라이트에서 짙고 다크에서 옅음).
 
 ## Customize UI copy
 

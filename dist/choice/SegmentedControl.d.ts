@@ -13,7 +13,7 @@ export type SegmentedControlProps = ChoiceFieldProps & {
     value?: string | null;
     defaultValue?: string | null;
     onChange?: (value: string | null) => void;
-    /** 같은 폭으로 채움 */
+    /** 같은 너비로 채움 */
     fullWidth?: boolean;
     /** score는 10칸 — 부모 400 이하에서 다섯씩 두 줄 */
     scale?: "auto" | "score";

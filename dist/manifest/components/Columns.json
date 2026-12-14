@@ -4,8 +4,8 @@
   "path": "dist/layout/Grid.d.ts",
   "import": "import { Columns } from \"kriedombu-ui\"",
   "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
-  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 폭에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
-  "description": "같은 폭 두세 칸 — 부모 폭이 문턱보다 좁으면 한 열",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 열은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 숨기지 않음 — 마지막 행 빈칸은 두고, 행을 맞추려면 카드 개수(데이터)로",
+  "description": "같은 너비 두세 열 — 부모 너비가 임계값보다 좁으면 한 열",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -76,7 +76,7 @@
   "stories": [
     {
       "id": "columns--1",
-      "name": "황금 페이지 overview-page",
+      "name": "예제 페이지 overview-page",
       "snippet": "import { Columns, Panel } from \"kriedombu-ui\"\n\n<Columns>\n  <Panel title=\"최근 주문\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n  <Panel title=\"바로 가기\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n</Columns>"
     },
     {

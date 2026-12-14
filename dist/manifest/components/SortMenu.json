@@ -5,7 +5,7 @@
   "import": "import { SortMenu } from \"kriedombu-ui\"",
   "summary": "보기 5개 이상에서 하나를 펼쳐 선택할 때 · 정렬(SortMenu)",
   "avoid": "찾아야 하면 ComboBox · 여럿이면 MultiSelect · 2-4개는 RadioGroup · SegmentedControl",
-  "description": "정렬(명세 31) — 원본 대런 어드민 toolbar.tsx SortMenu. 단추 글은 지금 값, 폭은 글 길이(2D)",
+  "description": "정렬(명세 31) — 원본 대런 어드민 toolbar.tsx SortMenu. 버튼 글은 지금 값, 너비는 글 길이(2D)",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",

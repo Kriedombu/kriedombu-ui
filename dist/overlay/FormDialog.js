@@ -1,7 +1,7 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 57 입력 창 · 안내 창 — Esc · 바깥 · ×로 닫힌다. 바뀐 것이 있으면 넷(Esc · 바깥 · × · 취소) 모두 안내를 거친다(명세 50 공통 가 2).
-// 칸 검사와 거절 처리는 대런 웹 order-actions.tsx · 어드민 suspend-dialogs.tsx에서, 닫는 법은 판정에서
+// 57 폼 다이얼로그 · 안내 다이얼로그 — Esc · 바깥 · ×로 닫힌다. 바뀐 것이 있으면 넷(Esc · 바깥 · × · 취소) 모두 안내를 거친다(명세 50 공통 가 2).
+// 필드 검사와 거절 처리는 대런 웹 order-actions.tsx · 어드민 suspend-dialogs.tsx에서, 닫는 법은 판정에서
 import { Modal } from "@heroui/react";
 import { useEffect, useRef, useState, } from "react";
 import { holdAsk, useLeaveGuard } from "../behavior/leave-guard-store.js";
@@ -33,7 +33,7 @@ function FormContent({ children, footer, onSubmit, isPending, pendingLabel, spin
     const failure = useFailure(content, error, isWorking);
     const pendingEnd = usePendingEnd(isPending);
     useFieldLock(content, isWorking);
-    // 처음 초점은 첫 칸 — 앱이 autoFocus를 준 칸이 있으면 그대로
+    // 처음 포커스는 첫 필드 — 앱이 autoFocus를 준 필드가 있으면 그대로
     useEffect(() => {
         const el = content.current;
         if (!el || el.contains(document.activeElement))
@@ -65,7 +65,7 @@ function FormContent({ children, footer, onSubmit, isPending, pendingLabel, spin
                 isOk = true;
         }
         catch {
-            // 열린 채 둔다 — 값은 그대로, 이유는 error나 칸의 오류로
+            // 열린 채 둔다 — 값은 그대로, 이유는 error나 필드의 오류로
         }
         running.current = false;
         setBusy(false);
@@ -76,7 +76,7 @@ function FormContent({ children, footer, onSubmit, isPending, pendingLabel, spin
     };
     return (_jsxs("form", { noValidate: true, className: "kui-dialog-form", onSubmit: (e) => void submit(e), children: [_jsxs(DialogBody, { className: "kui-dialog-body", bodyRef: content, children: [_jsx("div", { className: "kui-dialog-fields", onFocus: (e) => onField(e.target), children: children }), _jsx(DialogAlert, { error: failure.shown })] }), _jsxs(Modal.Footer, { className: "kui-dialog-footer", children: [footer && _jsx("div", { className: "kui-dialog-extra", children: footer }), _jsxs(ButtonGroup, { children: [_jsx(Button, { variant: "outline", "data-slot": "form-cancel", isDisabled: isWorking, onPress: onCancel, children: cancel ?? copy.form.cancel }), _jsx(Button, { type: "submit", variant: tone === "danger" ? "danger" : "primary", "data-slot": "form-submit", isPending: isWorking, pendingLabel: pendingLabel ?? copy.form.pending, showPendingLabel: true, spinnerPlacement: spinnerPlacement, children: submitLabel ?? copy.form.save })] })] })] }));
 }
-/** 입력 창 · 안내 창(kind="info") */
+/** 폼 다이얼로그 · 안내 다이얼로그(kind="info") */
 export function FormDialog(props) {
     const { trigger, isOpen, defaultOpen, onOpenChange, title, children, footer, returnFocus, ...rest } = props;
     const form = props.kind === "info" ? null : props;

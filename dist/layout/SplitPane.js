@@ -1,9 +1,9 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 94 SplitPane — 끄는 두 칸(명세 40의 94 · 05 40-14 · 40-28-30 · 60·70-30 · 화면 틀 1B · 2A)
-// 처음 반반 · 최소 칸 320 · 글쇠 한 번에 5%(Home/End 끝) · Enter는 반반 ↔ 앞 폭 · 끌기를 대신하는 단추 셋.
-// 폭은 앱이 기억한다(defaultRatio · onRatioChange). 부모 768 아래는 위아래로 이어지기만 한다(2A) — 아래에 고정하는 구역 이동 단추 줄은
-// 두지 않는다(W2 판정 3-1 · 2026-11-30 — 모바일은 OS가 아래에 기능을 두고, 이 화면에 필요 없음). 넓고 좁은 꼴은 같은 DOM이라 넘나들어도 적던 글과 초점이 남는다
+// 94 SplitPane — 끄는 두 영역(명세 40의 94 · 05 40-14 · 40-28-30 · 60·70-30 · 화면 템플릿 1B · 2A)
+// 처음 반반 · 최소 영역 320 · 키 한 번에 5%(Home/End 끝) · Enter는 반반 ↔ 앞 너비 · 끌기를 대신하는 버튼 셋.
+// 너비는 앱이 기억한다(defaultRatio · onRatioChange). 부모 768 아래는 위아래로 이어지기만 한다(2A) — 아래에 고정하는 영역 이동 버튼 그룹은
+// 두지 않는다(2026-11-30 — 모바일은 OS가 아래에 기능을 두고, 이 화면에 필요 없음). 넓고 좁은 형태는 같은 DOM이라 넘나들어도 적던 글과 포커스가 남는다
 import { ChevronsLeft, ChevronsRight, Columns2 } from "lucide-react";
 import { Children, useEffect, useId, useRef, useState, } from "react";
 import { IconButton } from "../button/IconButton.js";
@@ -12,7 +12,7 @@ import { domProps } from "../core/dom-props.js";
 import { observeSize } from "../core/observe-size.js";
 const BAR = 8;
 const STEP = 0.05;
-/** 칸 하나 — 따로 스크롤하는 동안만 글쇠로 닿는다(넘칠 때 Tab · 이름은 sections의 글) */
+/** 영역 하나 — 따로 스크롤하는 동안만 키로 닿는다(넘칠 때 Tab · 이름은 sections의 글) */
 function Cell({ id, pane, label, children, }) {
     const ref = useRef(null);
     const [over, setOver] = useState(false);
@@ -66,7 +66,7 @@ export function SplitPane({ ratio: own, defaultRatio = 0.5, onRatioChange, minSi
         else if (e.key === "End")
             next = max;
         else if (e.key === "Enter") {
-            // 반반 ↔ 앞 폭(05 40-30 — 접기는 최소 320과 부딪쳐 쓰지 않는다)
+            // 반반 ↔ 앞 너비(05 40-30 — 접기는 최소 320과 부딪쳐 쓰지 않는다)
             if (Math.abs(ratio - 0.5) < 0.001)
                 next = prev.current ?? 0.5;
             else {

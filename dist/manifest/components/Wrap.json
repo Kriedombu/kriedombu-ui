@@ -3,7 +3,7 @@
   "name": "Wrap",
   "path": "dist/text/Truncate.d.ts",
   "import": "import { Wrap } from \"kriedombu-ui\"",
-  "summary": "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 칸 안에서 끊음",
+  "summary": "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 영역 안에서 끊음",
   "avoid": "긴 글 전체가 중요하면 자르지 않음(Prose)",
   "description": "넘치는 낱말을 칸 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all)",
   "jsDocTags": {},
@@ -53,7 +53,7 @@
     },
     {
       "id": "wrap--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { Wrap } from \"kriedombu-ui\"\n\n<p>\n  받는 사람 이메일: <Wrap>{order.email}</Wrap>\n</p>"
     }
   ]

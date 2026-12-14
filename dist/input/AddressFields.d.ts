@@ -6,9 +6,9 @@ export type AddressValue = {
     detail: string;
 };
 export type Postcode = {
-    /** 잠긴 칸에 초점이 오면 — 창을 미리 불러 둔다 */
+    /** 잠긴 필드에 포커스가 오면 — 창을 미리 로드해 둔다 */
     preload?: () => void;
-    /** 창이 뜨면 이행, 불러오지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
+    /** 창이 뜨면 이행, 로드하지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
     open: (done: (zip: string, address: string) => void, closed: () => void) => Promise<void>;
 };
 export type AddressFieldsProps = DomProps & {
@@ -16,7 +16,7 @@ export type AddressFieldsProps = DomProps & {
     defaultValue?: AddressValue;
     onChange?: (v: AddressValue) => void;
     postcode: Postcode;
-    /** false(회사 주소) — 주소 칸은 눌러도 열리지 않고 Tab에서 빠진다 */
+    /** false(회사 주소) — 주소 필드는 눌러도 열리지 않고 Tab에서 빠진다 */
     addressOpensSearch?: boolean;
     errors?: {
         zip?: ReactNode;
@@ -30,7 +30,7 @@ export type AddressFieldsProps = DomProps & {
         detail: string;
     };
     form?: string;
-    /** 주소 칸의 이름표(회사 꼴은 앱의 글) */
+    /** 주소 필드의 라벨(회사 꼴은 앱의 글) */
     addressLabel?: string;
     /** 길이 상한 — 앱 */
     maxLengths?: {

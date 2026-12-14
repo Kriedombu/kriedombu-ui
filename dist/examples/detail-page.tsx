@@ -1,7 +1,7 @@
-// 황금 페이지 · 상세 틀 DetailPage(D10 ⑤) — 한 객체를 보고 그 객체에 행동하는 화면(주문 상세). 셸은 AdminFrame(admin-frame.tsx)
-// 영역: 머리(제목 · 상태) → 행동 줄(보조 → 주) → 알림 → 본문 + 옆칸. 행동은 자료로만 받고 버튼은 틀이 그린다
-// 상위 이동은 AdminFrame 상단바 현재 위치 하나 — 머리에 parentLink를 넘기지 않는다(규칙 4.7 · 결정 147 · 렌더 검사 「상위 이동 둘」)
-// 본문의 판(Panel) 안에는 평평한 배치(DetailList · DataTable)만 — 표면 안 표면은 렌더 검사가 잡는다
+// 예제 페이지 · 상세 템플릿 DetailPage — 한 객체를 보고 그 객체에 액션하는 화면(주문 상세). 셸은 AdminFrame(admin-frame.tsx)
+// 영역: 헤더(제목 · 상태) → 액션 바(보조 → 주) → 얼럿 → 본문 + 사이드 영역. 액션은 데이터로만 받고 버튼은 템플릿이 그린다
+// 상위 이동은 AdminFrame 상단 바 현재 위치 하나 — 헤더에 parentLink를 전달하지 않는다(규칙 4.7 · 렌더 검사 「상위 이동 둘」)
+// 본문의 패널(Panel) 안에는 플랫 배치(DetailList · DataTable)만 — 서피스 안 서피스는 렌더 검사가 잡는다
 import {
   ActivityPanel,
   Alert,
@@ -38,7 +38,7 @@ export default function OrderDetailPage() {
         badge: { tone: "warning", label: "승인 대기" },
       }}
       secondaryActions={[{ print: true }]}
-      primaryAction={{ label: "출고 등록", href: "/golden/document-page" }}
+      primaryAction={{ label: "출고 등록", href: "/examples/document-page" }}
       notice={
         <Alert
           tone="warning"

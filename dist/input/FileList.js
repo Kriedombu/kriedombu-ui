@@ -37,7 +37,7 @@ export function FileList({ items, fallbackRef, ...rest }) {
     const root = useRef(null);
     const spoken = useSpoken(items, copy);
     const gone = useRef(null);
-    // 줄이 사라진 뒤 — 다음 줄의 같은 단추, 없으면 올리기 단추
+    // 항목이 사라진 뒤 — 다음 항목의 같은 버튼, 없으면 올리기 버튼
     useEffect(() => {
         const g = gone.current;
         if (!g || items.some((x) => x.id === g.id))
@@ -58,7 +58,7 @@ export function FileList({ items, fallbackRef, ...rest }) {
                     const any = x.status === "uploading" && x.progress === undefined;
                     const pct = Math.min(100, Math.max(0, Math.round(x.progress ?? 0)));
                     return (_jsxs("li", { className: "kui-file-item", "data-index": i, "data-status": x.status, children: [_jsx(Truncate, { children: x.name }), _jsxs("span", { className: "kui-file-actions", children: [a.onCancel && (_jsx(Button, { variant: "ghost", "data-action": "cancel", "aria-label": copy.cancelOne(x.name), onPress: () => leave(x, i, "cancel", a.onCancel), children: copy.cancel })), a.onPreview && (_jsx(Button, { variant: "ghost", "aria-label": copy.previewOne(x.name), onPress: a.onPreview, children: copy.preview })), a.onReplace && (_jsx(Button, { variant: "ghost", "aria-label": copy.replaceOne(x.name), onPress: a.onReplace, children: copy.replace })), a.onRetry && (_jsx(RetryButton, { "aria-label": copy.retryOne(x.name), onRetry: a.onRetry })), a.onRemove && (_jsx(IconButton, { variant: "ghost", label: copy.removeOne(x.name), icon: _jsx(X, { size: 16 }), "data-action": "remove", onPress: () => leave(x, i, "remove", a.onRemove) }))] }), x.status === "uploading" && (_jsx("div", { role: "progressbar", className: "kui-file-bar", "data-any": any ? "" : undefined, "aria-label": copy.progress(x.name), "aria-valuemin": any ? undefined : 0, "aria-valuemax": any ? undefined : 100, "aria-valuenow": any ? undefined : pct, children: _jsx("i", { style: any ? undefined : { width: `${pct}%` } }) })), x.status === "error" && x.error ? (_jsxs("div", { className: "kui-file-meta", "data-kind": "error", children: [_jsx(StatusIcon, { kind: "danger", size: 14 }), _jsx(SrGap, {}), _jsx("span", { children: x.error })] })) : x.status === "uploading" ? (_jsxs("div", { className: "kui-file-meta", children: [_jsx(SrGap, {}), any ? copy.uploadingAny : copy.uploading(pct)] })) : (x.meta && (
-                            // 낭독 경계는 글 첫머리에 — 이름 뒤에 두면 잘린 이름(초점 자리)과 단추 사이에서 「빈줄」로 읽힌다(결정 194)
+                            // 낭독 경계는 글 첫머리에 — 이름 뒤에 두면 잘린 이름(포커스 위치)과 버튼 사이에서 「빈줄」로 읽힌다
                             _jsxs("div", { className: "kui-file-meta", children: [_jsx(SrGap, {}), x.meta] })))] }, x.id));
                 }) }), _jsx("span", { role: "status", className: "kui-sr-only", "data-file-spoken": "", children: spoken })] }));
 }

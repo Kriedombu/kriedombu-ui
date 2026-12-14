@@ -3,9 +3,9 @@
   "name": "EditableSections",
   "path": "dist/card/EditableSection.d.ts",
   "import": "import { EditableSections } from \"kriedombu-ui\"",
-  "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+  "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 위치에서 고칠 때 — 계정 · 거래처",
   "avoid": "새로 만들기는 폼 화면 · 값 하나 바로 저장은 EditableTable · Switch",
-  "description": "묶음 — 지금 고치는 구역 하나를 기억한다(나머지 「수정」은 잠김)",
+  "description": "그룹 — 지금 고치는 섹션 하나를 기억한다(나머지 「수정」은 잠김)",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",
@@ -52,7 +52,7 @@
     },
     {
       "id": "editable-sections--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { DetailList, EditableSection, EditableSections, Field } from \"kriedombu-ui\"\n\n<EditableSections defaultEditing={null}>\n  <EditableSection\n    id=\"contact\"\n    title=\"담당자\"\n    view={<DetailList items={contact} />}\n    form={<Field label=\"담당자 이름\" name=\"name\" />}\n    onSubmit={saveContact}\n    doneMessage=\"담당자를 저장했습니다\"\n  />\n  <EditableSection\n    id=\"address\"\n    title=\"배송지\"\n    view={<DetailList items={address} />}\n    form={<Field label=\"주소\" name=\"address\" />}\n    onSubmit={saveAddress}\n    doneMessage=\"배송지를 저장했습니다\"\n  />\n</EditableSections>"
     }
   ]

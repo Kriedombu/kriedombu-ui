@@ -3,7 +3,7 @@
   "name": "TimeField",
   "path": "dist/input/TimeField.d.ts",
   "import": "import { TimeField } from \"kriedombu-ui\"",
-  "summary": "시각 하나를 시 · 분 칸으로 받을 때(옆에 「오전 | 오후」)",
+  "summary": "시각 하나를 시 · 분 세그먼트로 받을 때(옆에 「오전 | 오후」)",
   "avoid": "날짜는 DateField",
   "description": "",
   "jsDocTags": {},
@@ -121,7 +121,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "값(조절됨)"
+      "description": "값(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -186,7 +186,7 @@
   "stories": [
     {
       "id": "time-field--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { TimeField, dateTimeText } from \"kriedombu-ui\"\n\n<TimeField label=\"방문 시각\" name=\"time\" />\n<p>마지막 로그인 {dateTimeText(lastLoginAt)}</p>"
     },
     {

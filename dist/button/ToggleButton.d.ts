@@ -17,8 +17,8 @@ export type ToggleButtonProps = DomProps & {
     children: ReactNode;
     startIcon?: undefined;
     isIconOnly: true;
-    /** 접근 이름이자 풍선 글 */
+    /** 접근 가능한 이름이자 툴팁 글 */
     label: string;
 });
-/** 켜짐과 꺼짐을 가진 단추 — 이름은 켜져도 그대로, 상태는 aria-pressed(APG) */
+/** 켜짐과 꺼짐을 가진 버튼 — 이름은 켜져도 그대로, 상태는 aria-pressed(APG) */
 export declare function ToggleButton({ isSelected, defaultSelected, onChange, isDisabled, children, startIcon, isIconOnly, label, ref, ...rest }: ToggleButtonProps): import("react").JSX.Element;

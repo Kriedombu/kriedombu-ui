@@ -4,7 +4,7 @@ import type { ButtonProps } from "./Button.tsx";
 export type ButtonLinkProps = DomProps & Pick<ButtonProps, "size" | "tone" | "fullWidth" | "startIcon" | "endIcon" | "children"> & {
     href: string;
     variant?: Exclude<ButtonProps["variant"], "text">;
-    /** false면 이동 뒤 자리 그대로 */
+    /** false면 이동 뒤 위치 그대로 */
     scroll?: boolean;
     target?: "_blank";
     /** 새 탭일 때 화면 읽기에만 */
@@ -16,5 +16,5 @@ export type ButtonLinkProps = DomProps & Pick<ButtonProps, "size" | "tone" | "fu
     /** 옆의 안내 글 id */
     describedBy?: string;
 };
-/** 단추 모양의 링크 — 서버 컴포넌트에서도 그린다 */
+/** 버튼 모양의 링크 — 서버 컴포넌트에서도 그린다 */
 export declare function ButtonLink({ href, variant, tone, size, fullWidth, scroll, target, srText, download, onStart, describedBy, startIcon, endIcon, children, ...rest }: ButtonLinkProps): import("react").JSX.Element;

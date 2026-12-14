@@ -15,7 +15,7 @@ export function TextArea({ value, defaultValue, onChange, rows = 4, autoGrow = f
         maxLength: common.maxLength,
         countBy: common.countBy,
     });
-    // 자람: 같은 격자 칸에 값을 그린 감춘 글과 겹친다 — 자바스크립트로 높이를 재지 않는다. 끝 빈칸은 마지막 줄바꿈도 자라게
+    // 자람: 같은 그리드 셀에 값을 그린 시각적으로 숨긴 텍스트와 겹친다 — 자바스크립트로 높이를 측정하지 않는다. 끝 빈칸은 마지막 줄바꿈도 자라게
     return (_jsx(FieldShell, { ...common, slot: "text-area", field: field, controlRef: el, children: _jsx("div", { className: "kui-grow", "data-grow": autoGrow ? "" : undefined, "data-one": rows === 1 ? "" : undefined, "data-v": autoGrow ? `${field.text} ` : undefined, style: { "--kui-rows": rows }, children: _jsx(HeroTextArea, { ref: (node) => {
                     el.current = node;
                     setRef(inputRef, node);

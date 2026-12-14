@@ -1,8 +1,8 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-// 주소 칸(명세 21) — 우편번호 + 주소(잠긴 칸, 검색으로 채움) + 상세 주소. 대런 웹 address-fields.tsx · postcode-button.tsx
-//  - 우편번호 창은 앱이 넣는다(패키지는 어떤 서비스도 부르지 않는다)
-//  - 잠긴 칸은 비활성이 아니라 읽기 전용 — 비활성이면 보낼 값에서 빠진다
+// 주소 필드(명세 21) — 우편번호 + 주소(잠긴 필드, 검색으로 채움) + 상세 주소. 대런 웹 address-fields.tsx · postcode-button.tsx
+//  - 우편번호 창은 앱이 넣는다(패키지는 어떤 서비스도 호출하지 않는다)
+//  - 잠긴 필드는 비활성이 아니라 읽기 전용 — 비활성이면 보낼 값에서 빠진다
 import { Input } from "@heroui/react";
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState, } from "react";
@@ -17,8 +17,8 @@ import { useRenderState } from "../core/render-state.js";
 const EMPTY = { zip: "", address: "", detail: "" };
 const NAMES = { zip: "zip", address: "address", detail: "detail" };
 /**
- * 앱의 창이 사라진 다음 초점을 한 번 준다 — 창 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
- * 기다리는 창은 이 칸을 담지 않은 맨 위 창(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
+ * 앱의 창이 사라진 다음 포커스를 한 번 준다 — 창 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
+ * 기다리는 창은 이 필드를 담지 않은 맨 위 창(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
  */
 function afterDialogs(root, opener, target) {
     const open = [
@@ -48,7 +48,7 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
     const root = useRef(null);
     const detail = useRef(null);
     const button = useRef(null);
-    // 고르면 우편번호 · 주소의 오류를 감춘다 — 앱이 오류를 거두면 다시 보일 수 있다
+    // 고르면 우편번호 · 주소의 오류를 숨긴다 — 앱이 오류를 거두면 다시 보일 수 있다
     const [hidden, setHidden] = useRenderState({});
     if ((hidden.zip !== undefined && errors.zip !== hidden.zip) ||
         (hidden.address !== undefined && errors.address !== hidden.address))
@@ -107,7 +107,7 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
                 void find();
             },
             onFocus: () => postcode.preload?.(),
-            // 누르면 검색 창이 열린다고 알린다(결정 174 C15 — ARIA 1.2 textbox의 aria-haspopup)
+            // 누르면 검색 창이 열린다고 알린다(ARIA 1.2 textbox의 aria-haspopup)
             "aria-haspopup": "dialog",
         }
         : undefined;

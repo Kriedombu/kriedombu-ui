@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 선택 칸의 공통 — 하나(31)와 여럿(33)이 함께 쓴다. 원본 대런 어드민 form-fields.tsx SelectInput · 웹 list-filters.tsx FilterSelect
+// 선택 필드의 공통 — 하나(31)와 여럿(33)이 함께 쓴다. 원본 대런 어드민 form-fields.tsx SelectInput · 웹 list-filters.tsx FilterSelect
 import { ListBox, Select as HeroSelect } from "@heroui/react";
 import { Check } from "lucide-react";
 import { useContext, useRef, useState } from "react";
@@ -13,7 +13,7 @@ import { FieldLabel, FieldNote, SaidLabel, } from "../input/field-parts.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { splitField } from "./choice-field.js";
 import { useCut } from "./use-cut.js";
-/** 「정하지 않음」 줄의 열쇠 — 폼에는 빈 글로 나간다 */
+/** 「정하지 않음」 항목의 열쇠 — 폼에는 빈 글로 나간다 */
 export const EMPTY_KEY = "";
 export function SelectBase({ slot, mode, field, options, emptyOption, keys, onKeys, text, placeholder, width = "full", }) {
     const copy = useCopy();
@@ -24,11 +24,11 @@ export function SelectBase({ slot, mode, field, options, emptyOption, keys, onKe
     const [first] = useState(keys);
     const shown = text || placeholder || copy.select.placeholder;
     const [cutRef, isCut] = useCut(shown);
-    // 단추 역할에는 aria-required · aria-readonly를 쓸 수 없어(axe aria-allowed-attr) 이름에 넣는다(05 정-18)
+    // 버튼 역할에는 aria-required · aria-readonly를 쓸 수 없어(axe aria-allowed-attr) 이름에 넣는다(05 정-18)
     const said = [
         f.isRequired && copy.select.required,
         f.isReadOnly && copy.select.readOnly,
-        // 오류도 이름에 — useSelect는 단추에 aria-invalid를 걸지 않고 단추 역할의 aria-invalid는 ARIA 1.3에서 빠진다(결정 174 B1)
+        // 오류도 이름에 — useSelect는 버튼에 aria-invalid를 걸지 않고 버튼 역할의 aria-invalid는 ARIA 1.3에서 빠진다
         f.isInvalid && copy.select.invalid,
     ]
         .filter(Boolean)
@@ -49,11 +49,11 @@ function EmptyText({ children }) {
     const copy = useCopy();
     return _jsx("p", { className: "kui-list-none", children: children ?? copy.select.empty });
 }
-/** 목록 한 줄 — 선택한 줄은 오른쪽 체크만 */
+/** 목록 한 항목 — 선택한 항목은 오른쪽 체크만 */
 export function OptionLine({ value, text, isDisabled, children, }) {
     return (_jsxs(ListBox.Item, { id: value, textValue: text, isDisabled: isDisabled, className: "kui-option", children: [_jsx("span", { className: "kui-option-text", children: children }), _jsx(Check, { className: "kui-option-check", size: 16, "aria-hidden": "true" })] }));
 }
-/** Tab은 판을 닫고 다음 칸으로 — react-aria는 판 안에 초점을 가둔다(05 10-20) */
+/** Tab은 패널을 닫고 다음 필드로 — react-aria는 패널 안에 포커스를 가둔다(05 10-20) */
 function TabOut({ trigger, children, }) {
     const state = useContext(SelectStateContext);
     return (_jsx("div", { className: "kui-list-wrap", onKeyDownCapture: (e) => {
@@ -61,7 +61,7 @@ function TabOut({ trigger, children, }) {
                 return;
             e.stopPropagation();
             flushSync(() => state.close());
-            // 연 단추에서 브라우저의 Tab이 이어진다
+            // 연 버튼에서 브라우저의 Tab이 이어진다
             trigger.current?.focus();
         }, children: children }));
 }

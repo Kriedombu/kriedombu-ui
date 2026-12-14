@@ -3,7 +3,7 @@
   "name": "Footer",
   "path": "dist/nav/Footer.d.ts",
   "import": "import { Footer } from \"kriedombu-ui\"",
-  "summary": "푸터의 자리와 랜드마크(문구 · 사업자 정보 · 링크는 앱)",
+  "summary": "푸터의 슬롯과 랜드마크(문구 · 사업자 정보 · 링크는 앱)",
   "avoid": "본문 안의 링크 줄은 TextLink 목록",
   "description": "",
   "jsDocTags": {},
@@ -57,7 +57,7 @@
   "stories": [
     {
       "id": "footer--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Footer } from \"kriedombu-ui\"\n\n<Footer links={[{ href: \"/terms\", label: \"이용 약관\" }]}>{company}</Footer>"
     },
     {

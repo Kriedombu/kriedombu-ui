@@ -25,7 +25,7 @@
       "tsType": {
         "name": "boolean"
       },
-      "description": "찜함(조절됨)"
+      "description": "찜함(제어됨)"
     },
     "defaultSelected": {
       "required": false,
@@ -98,7 +98,7 @@
   "stories": [
     {
       "id": "save-toggle--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { SaveToggle } from \"kriedombu-ui\"\n\n<SaveToggle itemLabel=\"준마이 긴조 720ml\" isSelected={saved} onChange={toggleSave} />"
     },
     {

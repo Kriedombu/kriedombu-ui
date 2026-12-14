@@ -6,30 +6,30 @@ export type TableSort = {
 };
 export type Column<T> = {
     id: string;
-    /** 머리 글. 빈 글이면 srLabel을 숨은 글로 */
+    /** 헤더 글. 빈 글이면 srLabel을 숨은 글로 */
     label: string;
     srLabel?: string;
-    /** 칸 내용 — 서버에서 부른다 */
+    /** 셀 내용 — 서버에서 호출한다 */
     cell: (row: T) => ReactNode;
     isSortable?: boolean;
-    /** 수 · 금액 — 오른쪽 + 고른 폭 숫자 + 줄바꿈 없음 */
+    /** 수 · 금액 — 오른쪽 + 고른 너비 숫자 + 줄바꿈 없음 */
     isNumeric?: boolean;
-    /** 줄 머리(하나 — 없으면 첫 열) */
+    /** 행 헤더(하나 — 없으면 첫 열) */
     isRowHeader?: boolean;
     /** 짧은 값(번호 · 날짜 · 수단) — 줄바꿈 없음 */
     isNowrap?: boolean;
-    /** 그 열에 나올 수 있는 배지 전부 — 열 폭이 바뀌지 않게(0.1) */
+    /** 그 열에 나올 수 있는 배지 전부 — 열 너비가 바뀌지 않게(0.1) */
     fit?: ReactNode[];
     /** 부모 640 아래에서 오른쪽 끝에 붙음 */
     pin?: "end";
-    /** 줄 목록에서 뺌 */
+    /** 리스트에서 뺌 */
     hideInList?: boolean;
-    /** 줄 목록에서 이름 없이 아래 한 줄 */
+    /** 리스트에서 이름 없이 아래 한 줄 */
     bareInList?: boolean;
-    /** 열 폭(CSS 길이) */
+    /** 열 너비(CSS 길이) */
     width?: string;
 };
-/** 클라이언트로 넘기는 열 — 함수가 없다 */
+/** 클라이언트로 전달하는 열 — 함수가 없다 */
 export type ViewColumn = Omit<Column<unknown>, "cell">;
 export type ViewRow = {
     id: string;
@@ -39,5 +39,5 @@ export type ViewRow = {
     menu?: ReactNode;
     item?: ReactNode;
 };
-/** 정렬 머리를 누르면 갈 방향 — react-aria와 같다(같은 열이면 뒤집고, 새 열이면 오름) */
+/** 정렬 헤더를 누르면 갈 방향 — react-aria와 같다(같은 열이면 뒤집고, 새 열이면 오름) */
 export declare const nextSort: (sort: TableSort | undefined, column: string) => TableSort;

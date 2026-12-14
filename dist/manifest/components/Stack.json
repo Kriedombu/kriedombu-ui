@@ -3,15 +3,15 @@
   "name": "Stack",
   "path": "dist/layout/Container.d.ts",
   "import": "import { Stack } from \"kriedombu-ui\"",
-  "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 쌓기 · Row는 가로 줄",
+  "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
   "avoid": "열 나누기는 Columns · Split",
-  "description": "세로 쌓기",
+  "description": "세로 스택",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
   "part": {
     "slug": "container",
-    "title": "페이지 너비 · 쌓기"
+    "title": "페이지 너비 · 스택"
   },
   "props": {
     "id": {
@@ -52,18 +52,18 @@
   "stories": [
     {
       "id": "stack--1",
-      "name": "황금 페이지 detail-page",
+      "name": "예제 페이지 detail-page",
       "snippet": "import { ActivityPanel, Stack, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<Stack gap=\"card\">\n  <SummaryPanel title=\"결제 금액\">\n    <TotalsList\n      items={[\n        { label: \"상품\", value: \"107,400원\" },\n        { label: \"배송비\", value: \"3,000원\" },\n      ]}\n      total={{ label: \"합계\", value: \"110,400원\" }}\n    />\n  </SummaryPanel>\n  <ActivityPanel\n    title=\"활동\"\n    items={[\n      { who: \"김담당\", what: \"주문을 받았습니다\", when: \"11월 28일\" },\n      {\n        who: \"나란상사\",\n        what: \"배송지를 바꿨습니다\",\n        when: \"11월 29일\",\n      },\n    ]}\n  />\n</Stack>"
     },
     {
       "id": "stack--2",
-      "name": "황금 페이지 document-page",
+      "name": "예제 페이지 document-page",
       "snippet": "import { DetailList, Stack, StatusBadge, TextArea } from \"kriedombu-ui\"\n\n<Stack gap=\"card\">\n  <DetailList\n    items={[\n      { label: \"거래처\", value: \"나란상사\" },\n      { label: \"계약 기간\", value: \"2026-12-01부터 1년\" },\n      {\n        label: \"상태\",\n        value: <StatusBadge tone=\"warning\">검토 중</StatusBadge>,\n      },\n    ]}\n  />\n  <TextArea label=\"검토 의견\" name=\"note\" rows={4} maxLength={500} />\n</Stack>"
     },
     {
       "id": "stack--3",
-      "name": "황금 페이지 focus-page",
-      "snippet": "import {\n  Button,\n  Checkbox,\n  Field,\n  PasswordField,\n  Stack,\n  TextLink,\n} from \"kriedombu-ui\"\n\n<Stack>\n  <Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />\n  <PasswordField\n    label=\"비밀번호\"\n    name=\"pw\"\n    autoComplete=\"current-password\"\n    isRequired\n  />\n  <Checkbox name=\"keep\">로그인 상태 유지</Checkbox>\n  <Button type=\"submit\" fullWidth>\n    로그인\n  </Button>\n  <TextLink href=\"/golden/list-page\">처음 화면으로</TextLink>\n</Stack>"
+      "name": "예제 페이지 focus-page",
+      "snippet": "import {\n  Button,\n  Checkbox,\n  Field,\n  PasswordField,\n  Stack,\n  TextLink,\n} from \"kriedombu-ui\"\n\n<Stack>\n  <Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />\n  <PasswordField\n    label=\"비밀번호\"\n    name=\"pw\"\n    autoComplete=\"current-password\"\n    isRequired\n  />\n  <Checkbox name=\"keep\">로그인 상태 유지</Checkbox>\n  <Button type=\"submit\" fullWidth>\n    로그인\n  </Button>\n  <TextLink href=\"/examples/list-page\">처음 화면으로</TextLink>\n</Stack>"
     }
   ]
 }

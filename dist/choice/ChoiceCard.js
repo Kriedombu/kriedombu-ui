@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 고르는 칸(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 까닭) · 어드민 audience-field.tsx
+// 고르는 칸(명세 30) — 원본 대런 웹 checkout-form.tsx PayChoice(막힌 이유) · 어드민 audience-field.tsx
 import { Checkbox as HeroCheckbox, CheckboxGroup as HeroCheckboxGroup, Description, Radio, RadioGroup as HeroRadioGroup, } from "@heroui/react";
 import { Check } from "lucide-react";
 import { useRef } from "react";
@@ -12,7 +12,7 @@ import { splitField } from "./choice-field.js";
 import { useInputAttrs } from "./input-attrs.js";
 import { useControlled } from "./use-controlled.js";
 import { useEarlyMany, useEarlyOne } from "./use-early.js";
-/** 까닭이 있는 비활성 — 초점은 받되 선택되지 않는다(05 10-14) */
+/** 이유가 있는 비활성 — 포커스는 받되 선택되지 않는다(05 10-14) */
 const isBlocked = (o) => Boolean(o.isDisabled && o.disabledReason);
 export function ChoiceCard(props) {
     assertField(props, "ChoiceCard");
@@ -23,12 +23,12 @@ export function ChoiceCard(props) {
 const NONE = [];
 function One({ options, value, defaultValue = null, onChange, columns = "auto", ...props }) {
     const f = splitField(props);
-    // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184 · 여럿은 체크박스가 말함)
+    // 읽기 전용은 이름에 — NVDA는 라디오 그룹의 읽기 전용을 말하지 않는다(여럿은 체크박스가 말함)
     const readOnly = useCopy().select.readOnly;
     const said = f.isReadOnly && readOnly;
     const [picked, setPicked] = useControlled(value, defaultValue, onChange);
     const first = options.find((o) => !o.isDisabled)?.value;
-    // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
+    // 하이드레이션 전에 누른 카드 — 하이드레이션 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 그룹은 받지 않는다
     const box = useRef(null);
     useEarlyOne(box, picked, setPicked, (v) => !f.isLocked &&
         !f.isDisabled &&
@@ -43,7 +43,7 @@ function Many({ options, value, defaultValue = NONE, onChange, columns = "auto",
     const [picked, setPicked] = useControlled(value, defaultValue, onChange && ((v) => onChange([...v])));
     const first = options.find((o) => !o.isDisabled)?.value;
     const locked = options.filter((o) => o.isDisabled).map((o) => o.value);
-    // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
+    // 하이드레이션 전에 누른 카드 — 하이드레이션 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 그룹은 받지 않는다
     const box = useRef(null);
     useEarlyMany(box, picked, setPicked, (v) => !f.isLocked &&
         !f.isDisabled &&

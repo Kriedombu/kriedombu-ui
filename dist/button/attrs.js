@@ -1,4 +1,4 @@
-/** 단추 모양의 속성 — 단추 · 링크 단추 · 아이콘 단추가 함께 쓴다 */
+/** 버튼 모양의 속성 — 버튼 · 링크 버튼 · 아이콘 버튼이 함께 쓴다 */
 export const buttonAttrs = ({ variant = "primary", tone, size = "md", fullWidth = false, isIconOnly = false, }) => ({
     "data-variant": variant,
     "data-tone": tone,

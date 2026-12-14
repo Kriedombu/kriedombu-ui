@@ -72,12 +72,12 @@
     },
     {
       "id": "aria-router--2",
-      "name": "쓰는 법 덧토막 1",
-      "snippet": "import { AriaRouter } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 앱 라우터의 이동 함수를 넘긴다(Next 앱은 kriedombu-ui/next의 라우터 부품)\n<AriaRouter navigate={(href) => navigate(href)} locale=\"ko-KR\" timeZone=\"Asia/Seoul\">\n  {children}\n</AriaRouter>"
+      "name": "사용법 추가 코드 예 1",
+      "snippet": "import { AriaRouter } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 앱 라우터의 이동 함수를 전달한다(Next 앱은 kriedombu-ui/next의 라우터 컴포넌트)\n<AriaRouter navigate={(href) => navigate(href)} locale=\"ko-KR\" timeZone=\"Asia/Seoul\">\n  {children}\n</AriaRouter>"
     },
     {
       "id": "aria-router--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { AppLink, AriaRouter } from \"kriedombu-ui\"\n\n<AriaRouter navigate={(href) => history.pushState(null, \"\", href)}>\n  <AppLink href=\"/orders\">주문 목록</AppLink>\n</AriaRouter>"
     }
   ]

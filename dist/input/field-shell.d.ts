@@ -4,11 +4,11 @@ import { type CountProps } from "./CharacterCount.tsx";
 import { type FieldCommonProps, type FieldWidthProps } from "./field-parts.tsx";
 import type { useFieldText } from "./use-field-text.ts";
 export type TextEl = HTMLInputElement | HTMLTextAreaElement;
-/** 초점 사건 — 형식 검사는 칸을 떠날 때(0-5) */
+/** 포커스 사건 — 형식 검사는 필드를 떠날 때(0-5) */
 export type FieldEvents = {
     onBlur?: () => void;
     onFocus?: () => void;
-    /** 열리며 초점을 준다 — 다음 프레임에 */
+    /** 열리며 포커스를 준다 — 다음 프레임에 */
     autoFocus?: boolean;
 };
 export type FieldInputMode = "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search";
@@ -16,7 +16,7 @@ export type FieldShellProps = DomProps & FieldCommonProps & FieldWidthProps & Co
     slot: string;
     field: ReturnType<typeof useFieldText>;
     controlRef: RefObject<TextEl | null>;
-    /** 부품의 글(수가 아님) — 앱의 오류보다 앞선다 */
+    /** 컴포넌트의 글(수가 아님) — 앱의 오류보다 앞선다 */
     ownError?: ReactNode;
     type?: "text" | "email" | "tel" | "url" | "password";
     inputMode?: FieldInputMode;
@@ -27,9 +27,9 @@ export type FieldShellProps = DomProps & FieldCommonProps & FieldWidthProps & Co
     suffixId?: string;
     /** 보이는 입력에 폼 이름을 주지 않는다(숨은 입력이 대신) */
     hidesName?: boolean;
-    /** 칸 — 안의 입력은 HeroUI 문맥을 받는다 */
+    /** 필드 — 안의 입력은 HeroUI 컨텍스트를 받는다 */
     children: ReactNode;
-    /** 칸 뒤에 그릴 것(숨은 입력) */
+    /** 필드 뒤에 그릴 것(숨은 입력) */
     after?: ReactNode;
 };
 /** 앱이 준 ref를 채운다 */
@@ -38,7 +38,7 @@ export declare const rootDomProps: (rest: object, slot?: string) => {
     [k: string]: unknown;
 };
 export declare function FieldShell({ slot, field, controlRef, ownError, type, inputMode, prefixText, prefixId, suffixId, hidesName, children, after, label, description, errorMessage, warningMessage, isRequired, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled, isReadOnly, isPending, name, form, autoComplete, showCount, countMax, maxLength, countBy, onBlur, onFocus, autoFocus, width, id, ...rest }: FieldShellProps): import("react").JSX.Element;
-/** 늘 있는 읽는 자리 */
+/** 늘 있는 라이브 리전 */
 export declare function FieldLive({ children }: {
     children: string;
 }): import("react").JSX.Element;

@@ -1,9 +1,9 @@
 import { type ReactElement, type ReactNode } from "react";
 export type TooltipPlacement = "top" | "bottom" | "start" | "end";
 export type TooltipProps = {
-    /** 풍선 글(한두 줄) */
+    /** 툴팁 글(한두 줄) */
     content: ReactNode;
-    /** 초점을 받는 요소 하나 */
+    /** 포커스를 받는 요소 하나 */
     children: ReactElement<{
         "aria-describedby"?: string;
     }>;

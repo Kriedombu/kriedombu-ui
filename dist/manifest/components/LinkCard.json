@@ -48,14 +48,14 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "풀이 한두 줄"
+      "description": "설명 한두 줄"
     },
     "media": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "그림 자리(Photo 자리표시 · 표지) — card만"
+      "description": "이미지 영역(Photo 자리 표시자 · 표지) — card만"
     },
     "eyebrow": {
       "required": false,
@@ -68,7 +68,7 @@
       "tsType": {
         "name": "\"vertical\" | \"horizontal\""
       },
-      "description": "vertical(그림 위) · horizontal(그림 왼쪽 — 리스트) — 격자 밖 카드만. CardGrid 안에서는 격자 orientation이 정함 · 제목 위 짧은 글은 eyebrow"
+      "description": "vertical(그림 위) · horizontal(그림 왼쪽 — 리스트) — 그리드 밖 카드만. CardGrid 안에서는 그리드 orientation이 정함 · 제목 위 짧은 글은 eyebrow"
     },
     "icon": {
       "required": false,
@@ -119,7 +119,7 @@
   "stories": [
     {
       "id": "link-card--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { CardGrid, LinkCard, Photo } from \"kriedombu-ui\"\n\n<CardGrid>\n  <LinkCard href=\"/products?cat=box\" title=\"박스\" description=\"택배 · 선물 박스\" />\n  <LinkCard\n    href={`/notice/${notice.id}`}\n    eyebrow=\"공지\"\n    title={notice.title}\n    media={<Photo src={notice.image} alt=\"\" ratio=\"16:9\" placeholder=\"stripes\" />}\n  />\n</CardGrid>"
     },
     {

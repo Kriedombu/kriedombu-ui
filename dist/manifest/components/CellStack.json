@@ -3,9 +3,9 @@
   "name": "CellStack",
   "path": "dist/table/cells.d.ts",
   "import": "import { CellStack } from \"kriedombu-ui\"",
-  "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
-  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
-  "description": "두 줄 칸 — 첫 줄 본문, 둘째 줄 보조(줄바꿈이 기본, isSubTruncated면 말줄임)",
+  "summary": "같은 형식의 행이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 셀에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+  "description": "두 줄 셀 — 첫 줄 본문, 둘째 줄 보조(줄바꿈이 기본, isSubTruncated면 말줄임)",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",
@@ -63,12 +63,12 @@
     },
     {
       "id": "cell-stack--2",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { CellStack, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"goods\", label: \"품목\", cell: (o) => <CellStack sub={o.ordered}>{o.goods}</CellStack> },\n]"
     },
     {
       "id": "cell-stack--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { CellStack } from \"kriedombu-ui\"\n\n<CellStack sub=\"경기도 성남시 분당구 판교역로 166\" isSubTruncated>\n  김하나\n</CellStack>"
     }
   ]

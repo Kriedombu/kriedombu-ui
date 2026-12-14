@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 입력 앞뒤 붙임(명세 109) — 13 · 15 · 24의 상자. 글이면 흐린 글(길면 부모의 40%까지 · 말줄임 · 풍선), 단추면 초점이 입력으로 튀지 않게 막는다
+// 입력 앞뒤 붙임(명세 109) — 13 · 15 · 24의 상자. 글이면 보조 텍스트(길면 부모의 40%까지 · 말줄임 · 툴팁), 버튼면 포커스가 입력으로 튀지 않게 막는다
 import { InputGroup as HeroInputGroup } from "@heroui/react";
 import { domProps } from "../core/dom-props.js";
 import { Truncate } from "../text/Truncate.js";
@@ -8,7 +8,7 @@ function Affix({ id, side, hasLine, isDisabled, children, }) {
     const isText = isAffixText(children);
     const Part = side === "prefix" ? HeroInputGroup.Prefix : HeroInputGroup.Suffix;
     return (_jsx(Part, { className: "kui-affix", "data-side": side, "data-kind": isText ? "text" : "node", "data-line": hasLine ? undefined : "none", "aria-disabled": isDisabled || undefined, 
-        // HeroUI InputGroup은 안쪽 누름을 모두 입력 초점으로 돌린다 — 단추는 자기 초점을 지킨다
+        // HeroUI InputGroup은 안쪽 press를 모두 입력 포커스로 돌린다 — 버튼은 자기 포커스를 지킨다
         onClick: isText ? undefined : (e) => e.stopPropagation(), children: isText ? (_jsx(Truncate, { id: id, children: String(children) })) : (_jsx("span", { id: id, className: "kui-affix-node", children: children })) }));
 }
 export const isAffixText = (v) => typeof v === "string" || typeof v === "number";

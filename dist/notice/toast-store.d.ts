@@ -11,7 +11,7 @@ export type ToastOptions = {
     /** 닫힐 때까지 ms — 성공 · 정보 · 주의 3000, 위험 0(닫을 때까지) */
     timeout?: number;
     onClose?: () => void;
-    /** 연 구역의 밀도 — useNotify가 넣는다 */
+    /** 연 스코프의 밀도 — useNotify가 넣는다 */
     scope?: ScopeValue;
 };
 export type ToastContent = {
@@ -25,7 +25,7 @@ export declare function registerToaster(id: string): () => void;
 export declare const firstToaster: () => string | undefined;
 export declare const subscribeToasters: (l: () => void) => () => void;
 export declare function closeToasts(keys: readonly string[]): void;
-/** 부품 밖에서도 부른다 — 앱의 기본 밀도 */
+/** 컴포넌트 밖에서도 호출한다 — 앱의 기본 밀도 */
 export declare const notify: {
     success: (title: ReactNode, o?: ToastOptions) => string;
     danger: (title: ReactNode, o?: ToastOptions) => string;

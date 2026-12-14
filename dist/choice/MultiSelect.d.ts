@@ -5,7 +5,7 @@ export type MultiSelectProps = ChoiceFieldProps & {
     value?: readonly string[];
     defaultValue?: readonly string[];
     onChange?: (value: string[]) => void;
-    /** 칸에 보일 글 — 기본은 이름을 쉼표로 이음 */
+    /** 필드에 보일 글 — 기본은 이름을 쉼표로 이음 */
     formatValue?: (values: readonly string[]) => string;
     placeholder?: string;
 };

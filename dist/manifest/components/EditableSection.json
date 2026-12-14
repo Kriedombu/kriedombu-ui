@@ -3,7 +3,7 @@
   "name": "EditableSection",
   "path": "dist/card/EditableSection.d.ts",
   "import": "import { EditableSection } from \"kriedombu-ui\"",
-  "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+  "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 위치에서 고칠 때 — 계정 · 거래처",
   "avoid": "새로 만들기는 폼 화면 · 값 하나 바로 저장은 EditableTable · Switch",
   "description": "",
   "jsDocTags": {},
@@ -53,7 +53,7 @@
       "tsType": {
         "name": "ReactNode | ((state: EditFormState) => ReactNode)"
       },
-      "description": "고칠 때 칸들"
+      "description": "고칠 때 필드들"
     },
     "onSubmit": {
       "required": true,
@@ -117,7 +117,7 @@
   "stories": [
     {
       "id": "editable-section--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { DetailList, EditableSection, Field } from \"kriedombu-ui\"\n\n<EditableSection\n  id=\"address\"\n  title=\"배송지\"\n  view={<DetailList items={address} />}\n  form={<Field label=\"주소\" name=\"address\" />}\n  onSubmit={save}\n  doneMessage=\"배송지를 저장했습니다\"\n/>"
     },
     {

@@ -79,7 +79,7 @@
       "ProgressBar"
     ],
     "hand": [
-      "막대"
+      "진행 바"
     ],
     "skeleton": []
   },
@@ -87,7 +87,7 @@
   "stories": [
     {
       "id": "progress-bar--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ProgressBar } from \"kriedombu-ui\"\n\n<ProgressBar label=\"파일 업로드\" value={40} />"
     },
     {

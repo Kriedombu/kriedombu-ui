@@ -6,7 +6,7 @@ export type Step = {
     state: StepState;
     /** 끝남 · 확인 필요 단계에서만 링크가 된다 */
     href?: string;
-    /** 지금 자리 — 상태와 따로(지금 단계에 오류가 난 때) */
+    /** 현재 위치 — 상태와 따로(지금 단계에 오류가 난 때) */
     isCurrent?: boolean;
 };
 export type StepperProps = DomProps & {

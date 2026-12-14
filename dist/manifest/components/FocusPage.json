@@ -3,15 +3,15 @@
   "name": "FocusPage",
   "path": "dist/templates/FocusPage.d.ts",
   "import": "import { FocusPage } from \"kriedombu-ui\"",
-  "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반. 판 · 판 안 맨 위 제목(h1 — 다른 페이지 틀 제목과 같은 크기) · 설명은 틀이 그림(header — 결정 162 G15)",
-  "avoid": "안내 한 장(오류 · 권한 없음)은 ErrorState variant page. 판 안에 날 h1 · SectionHead level 1로 제목을 그리지 않음(kui/no-page-skeleton) — header로",
-  "description": "가운데 한 장 틀 — 셸 없는 틀(PlainFrame) 안에 둔다",
+  "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반. 패널 · 패널 안 맨 위 제목(h1 — 다른 페이지 템플릿 제목과 같은 크기) · 설명은 템플릿이 그림(header)",
+  "avoid": "안내 한 페이지(오류 · 권한 없음)은 ErrorState variant page. 패널 안에 네이티브 h1 · SectionHead level 1로 제목을 그리지 않음(kui/no-page-skeleton) — header로",
+  "description": "가운데 한 장 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",
   "part": {
     "slug": "focus-page",
-    "title": "가운데 한 장 틀"
+    "title": "가운데 한 장 템플릿"
   },
   "props": {
     "id": {
@@ -25,21 +25,21 @@
       "tsType": {
         "name": "FocusPageHeader"
       },
-      "description": "페이지 제목 · 설명 글(보이지 않는 제목은 isHidden) — 틀이 판을 그리고 판 안 맨 위에 둠 · children은 판 안 내용(폼). 상태 · 번호 · 띠 · 크기 · 머리 행동은 받지 않음"
+      "description": "페이지 제목 · 설명 글(보이지 않는 제목은 isHidden) — 템플릿이 패널을 그리고 패널 안 맨 위에 둠 · children은 패널 안 내용(폼). 상태 · 번호 · 밴드 · 크기 · 헤더 액션은 받지 않음"
     },
     "top": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "판 위 앱 노드(로고 줄 — 고리 + 이름) · 판과 사이 16"
+      "description": "패널 위 앱 노드(로고 행 — 고리 + 이름) · 패널과 사이 16"
     },
     "notice": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "판 밖 위 알림 자리(로그인 실패 Alert) — 판 안에 알림을 두지 않음(결정 148)"
+      "description": "패널 밖 위 얼럿 슬롯(로그인 실패 Alert) — 패널 안에 얼럿을 두지 않음"
     },
     "children": {
       "required": true,
@@ -62,7 +62,7 @@
       "tsType": {
         "name": "DomProps & { label: string; children: ReactNode }"
       },
-      "description": "split의 소개 칸 — 이름(label)과 내용(center에는 없음)",
+      "description": "split의 소개 영역 — 이름(label)과 내용(center에는 없음)",
       "only": "layout=split"
     }
   },
@@ -83,25 +83,25 @@
   },
   "surface": false,
   "template": "page",
-  "golden": {
-    "page": "dist/golden/focus-page.tsx",
-    "frame": "dist/golden/plain-frame.tsx"
+  "examples": {
+    "page": "dist/examples/focus-page.tsx",
+    "frame": "dist/examples/plain-frame.tsx"
   },
   "stories": [
     {
       "id": "focus-page--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Alert, FocusPage, PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>\n  <FocusPage\n    header={{ title: \"로그인\", description: \"관리자 계정으로 들어갑니다.\" }}\n    top={logo}\n    notice={\n      failed && (\n        <Alert tone=\"danger\" live=\"alert\" title=\"메일이나 비밀번호가 맞지 않습니다\" />\n      )\n    }\n  >\n    {loginForm}\n  </FocusPage>\n</PlainFrame>"
     },
     {
       "id": "focus-page--2",
-      "name": "황금 페이지 focus-page",
-      "snippet": "import {\n  Button,\n  Checkbox,\n  Field,\n  FocusPage,\n  PasswordField,\n  Prose,\n  Stack,\n  TextLink,\n} from \"kriedombu-ui\"\n\n<FocusPage\n  layout=\"split\"\n  header={{ title: \"로그인\", description: \"관리자 계정으로 들어갑니다.\" }}\n  aside={{\n    label: \"자재몰 관리 소개\",\n    children: (\n      <Prose>\n        <p>자재몰 관리에서 주문 승인 · 출고 · 정산을 한곳에서 처리합니다.</p>\n      </Prose>\n    ),\n  }}\n>\n  {/* 값을 보내는 폼은 POST — GET이면 비밀번호가 주소 · 기록 · 리퍼러에 남는다(결함 F18 · 조립 린트 no-implicit-get). action은 앱의 로그인 처리 주소 */}\n  <form aria-label=\"로그인\" action=\"/golden/overview-page\" method=\"post\">\n    <Stack>\n      <Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />\n      <PasswordField\n        label=\"비밀번호\"\n        name=\"pw\"\n        autoComplete=\"current-password\"\n        isRequired\n      />\n      <Checkbox name=\"keep\">로그인 상태 유지</Checkbox>\n      <Button type=\"submit\" fullWidth>\n        로그인\n      </Button>\n      <TextLink href=\"/golden/list-page\">처음 화면으로</TextLink>\n    </Stack>\n  </form>\n</FocusPage>"
+      "name": "예제 페이지 focus-page",
+      "snippet": "import {\n  Button,\n  Checkbox,\n  Field,\n  FocusPage,\n  PasswordField,\n  Prose,\n  Stack,\n  TextLink,\n} from \"kriedombu-ui\"\n\n<FocusPage\n  layout=\"split\"\n  header={{ title: \"로그인\", description: \"관리자 계정으로 들어갑니다.\" }}\n  aside={{\n    label: \"자재몰 관리 소개\",\n    children: (\n      <Prose>\n        <p>자재몰 관리에서 주문 승인 · 출고 · 정산을 한곳에서 처리합니다.</p>\n      </Prose>\n    ),\n  }}\n>\n  {/* 값을 보내는 폼은 POST — GET이면 비밀번호가 주소 · 기록 · 리퍼러에 남는다(컴포지션 린트 no-implicit-get). action은 앱의 로그인 처리 주소 */}\n  <form aria-label=\"로그인\" action=\"/examples/overview-page\" method=\"post\">\n    <Stack>\n      <Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />\n      <PasswordField\n        label=\"비밀번호\"\n        name=\"pw\"\n        autoComplete=\"current-password\"\n        isRequired\n      />\n      <Checkbox name=\"keep\">로그인 상태 유지</Checkbox>\n      <Button type=\"submit\" fullWidth>\n        로그인\n      </Button>\n      <TextLink href=\"/examples/list-page\">처음 화면으로</TextLink>\n    </Stack>\n  </form>\n</FocusPage>"
     },
     {
       "id": "focus-page--3",
       "name": "데모 앱 /parts/focus-page",
-      "snippet": "import { FocusPage } from \"kriedombu-ui\"\n\n<FocusPage header={HEADER} top={<p>견본 관리</p>}>\n  <>{/* … */}</>\n</FocusPage>"
+      "snippet": "import { FocusPage } from \"kriedombu-ui\"\n\n<FocusPage header={HEADER} top={<p>데모 관리</p>}>\n  <>{/* … */}</>\n</FocusPage>"
     }
   ]
 }

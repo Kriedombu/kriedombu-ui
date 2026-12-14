@@ -1,16 +1,16 @@
 "use client";
 import { jsxs as _jsxs, jsx as _jsx } from "react/jsx-runtime";
-// 상세 · 폼 틀의 옆칸 자리와 상세 본문 칸 자리(안쪽 도우미 — 내보내지 않음). 따라옴은 칸의 속성이다 — 틀이 칸 자리째 따라오게 한다(결정 161 G7-2 · Primer PageLayout.Pane sticky).
-//   옆칸은 asideSticky(G7), 상세 본문 칸(사진 칸)은 mainSticky(결정 162 G17-1 나 — 따로 더함 · 둘 다 켤 수 있음). 둘 다 같은 잣대 · 같은 위 틈(G17-2 · 3)이고
-//   칸마다 따로 잰다 — 짧은 칸은 따라오고 긴 칸은 풀린다(G17-4).
-//   두 열일 때만(aside 부모 800 · half 부모 760 — G7-5) 머리글 아래 --sec에 붙는다(G7-3 · templates.css). 한 열은 따라오지 않음(G7-6)
-//   칸이 쓸 수 있는 높이보다 길면 따라오지 않는다(G7-4 · 05 40-16). 잣대 = --kui-screen-h − 머리글 − 위 틈(G7-9) — --kui-screen-h가 아래 고정 막대를 이미 뺀 값이라
-//   막대가 칸 아래 끝을 덮지 않는다(G7-7 · G14와 한 식). 잣대는 body 맨 위 숨은 막대(높이 = 그 식)로 잰다: 변수가 길이(4rem · 100dvh)라 셈 대신 그려서 재고,
-//   그 막대의 크기 감시가 머리글이 얇아질 때 · 아래 막대가 생길 때 · 화면 높이가 바뀔 때를 함께 알린다
+// 상세 · 폼 템플릿의 사이드 영역 슬롯과 상세 본문 영역 슬롯(안쪽 도우미 — 내보내지 않음). sticky는 영역의 속성이다 — 템플릿이 영역을 통째로 sticky로 만든다(Primer PageLayout.Pane sticky).
+//   사이드 영역은 asideSticky, 상세 본문 영역(사진 영역)은 mainSticky(따로 더함 · 둘 다 켤 수 있음). 둘 다 같은 기준 · 같은 위 틈이고
+//   영역마다 따로 측정한다 — 짧은 영역은 sticky가 되고 긴 영역은 풀린다.
+//   두 열일 때만(aside 부모 800 · half 부모 760) 헤더 아래 --sec에 붙는다(templates.css). 한 열은 sticky가 아님
+//   영역이 쓸 수 있는 높이보다 길면 sticky가 되지 않는다(05 40-16). 기준 = --kui-screen-h − 헤더 − 위 틈 — --kui-screen-h가 하단 고정 바를 이미 뺀 값이라
+//   바가 영역 아래 끝을 덮지 않는다. 기준은 body 맨 위 숨은 바(높이 = 그 식)로 측정한다: 변수가 길이(4rem · 100dvh)라 계산 대신 그려서 측정하고,
+//   그 바의 ResizeObserver가 헤더가 얇아질 때 · 하단 바가 생길 때 · 화면 높이가 바뀔 때를 함께 알린다
 // 자바스크립트 전 · 꺼짐에는 붙은 채 나온다 — 낮은 화면(높이 480 아래)은 CSS가 풀어 둔다(WCAG C34 · templates.css)
 import { useEffect, useRef, useState, } from "react";
 import { observeSize } from "../core/observe-size.js";
-/** 칸 따라옴 표지 — 켜지 않음 undefined · 따라옴 on · 길어서 풀림 tall(data-follow) */
+/** 영역 sticky 표시 — 켜지 않음 undefined · sticky on · 길어서 풀림 tall(data-follow) */
 function useFollow(ref, sticky) {
     const [tall, setTall] = useState(false);
     useEffect(() => {
@@ -42,7 +42,7 @@ export function PageAside({ sticky = false, width, head, children, }) {
     const follow = useFollow(ref, sticky);
     return (_jsxs("div", { ref: ref, className: "kui-page-aside", "data-slot": "page-aside", "data-width": width, "data-follow": follow, children: [head, children] }));
 }
-/** 본문 칸 자리(.kui-page-main) — 상세 두 열의 본문 칸(사진 칸)이 따라옴(mainSticky — 결정 162 G17) */
+/** 본문 영역 슬롯(.kui-page-main) — 상세 두 열의 본문 영역(사진 영역)이 sticky(mainSticky) */
 export function PageMain({ sticky = false, children, }) {
     const ref = useRef(null);
     const follow = useFollow(ref, sticky);

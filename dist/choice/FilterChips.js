@@ -14,9 +14,9 @@ import { SrGap } from "../core/sr-gap.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { useCut } from "./use-cut.js";
 import { useRenderState } from "../core/render-state.js";
-// × 그림 둘레(lucide X 24 상자의 선 6-18 + 선 반폭 1)로 자른 상자 — 7로 그리면 선 굵기 1 그대로, 칸 = 그림(W2 판정 1)
+// × 그림 둘레(lucide X 24 상자의 선 6-18 + 선 반폭 1)로 자른 상자 — 7로 그리면 선 굵기 1 그대로, 칸 = 그림
 const X_BOX = "5 5 14 14";
-/** 줄에서 위로 올라가며 검색 구역의 입력을 본다 — 그 구역(section) 안에서만. 다른 목록 · 머리글의 검색으로 가지 않는다 */
+/** 줄에서 위로 올라가며 검색 영역의 입력을 본다 — 그 영역(section) 안에서만. 다른 목록 · 헤더의 검색으로 가지 않는다 */
 function nearSearch(box) {
     for (let el = box.parentElement; el && el !== document.body; el = el.parentElement) {
         const input = el.querySelector('[role="search"] input:not([type="hidden"]), search input:not([type="hidden"])');
@@ -50,7 +50,7 @@ export function FilterChips({ items, getRemoveHref, clearHref, undoHref, replace
         setKept({ total, allTotal });
     const count = isLoading ? kept.total : total;
     const all = isLoading ? kept.allTotal : allTotal;
-    // 푼 뒤의 초점 — 상태 꼴은 그 자리의 칩, 링크 꼴은 첫 링크, 다 풀었으면 검색 칸 → 결과 수
+    // 푼 뒤의 포커스 — 상태 꼴은 그 위치의 칩, 링크 꼴은 첫 링크, 다 풀었으면 검색 필드 → 결과 수
     const pending = useRef(null);
     const asked = useRef(new Set());
     useEffect(() => {
@@ -79,7 +79,7 @@ export function FilterChips({ items, getRemoveHref, clearHref, undoHref, replace
         return () => cancelAnimationFrame(raf);
     }, [items, isLink, searchRef]);
     const remove = (keys) => {
-        // 앱이 조건을 빼기 전의 두 번째 누름은 버린다
+        // 앱이 조건을 빼기 전의 두 번째 클릭은 버린다
         const fresh = keys.filter((k) => !asked.current.has(k));
         if (!fresh.length)
             return;
@@ -118,7 +118,7 @@ function StateChip({ item }) {
     const id = useId();
     const [textRef, isCut] = useCut(item.label);
     return (_jsxs(Tag, { id: item.key, textValue: item.label, className: "kui-chip", "data-on": "", 
-        // 칩(줄)이 초점을 받으므로 풍선은 칩을 감싼다
+        // 칩(줄)이 포커스를 받으므로 툴팁은 칩을 감싼다
         render: (p) => (_jsx(Tooltip, { content: item.label, describes: false, isDisabled: !isCut, children: _jsx("div", { ...p }) })), children: [_jsx("span", { ref: textRef, className: "kui-chip-text", children: item.label }), _jsx("span", { id: id, hidden: true, children: copy.removeOne(item.label) }), _jsx(Tag.RemoveButton, { className: "kui-chip-x", "aria-label": copy.removeOne(item.label), "aria-labelledby": id, excludeFromTabOrder: true, children: _jsx(X, { size: 7, viewBox: X_BOX, "aria-hidden": "true" }) })] }));
 }
 function LinkChip({ item, href, replace, onPress, }) {

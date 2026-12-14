@@ -4,8 +4,8 @@
   "path": "dist/next/use-list-query.d.ts",
   "import": "import { ListPending } from \"kriedombu-ui/app/next\"",
   "summary": "검색 조건을 주소에 남김(앱 공용)",
-  "avoid": "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import · 정적으로 미리 그리는 경로에서 Suspense 경계 밖(next build 실패 — 부르는 컴포넌트를 Suspense 안에)",
-  "description": "안의 조건 바꾸기가 도는 동안만 도는 표시와 읽는 글(list.pending) — 자리는 늘 있다(role=\"status\")",
+  "avoid": "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import · 정적으로 미리 그리는 경로에서 Suspense 경계 밖(next build 실패 — 호출하는 컴포넌트를 Suspense 안에)",
+  "description": "안의 조건 바꾸기가 도는 동안만 스피너와 읽는 글(list.pending) — 영역은 늘 있다(role=\"status\")",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -47,12 +47,12 @@
     },
     {
       "id": "list-pending--2",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { ListPending, ListQueryProvider } from \"kriedombu-ui/app/next\"\n\n<ListQueryProvider>\n  {filters}\n  <ListPending label=\"목록을 새로 불러오는 중\" />\n  {table}\n</ListQueryProvider>"
     },
     {
       "id": "list-pending--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { Row } from \"kriedombu-ui\"\nimport { ListPending } from \"kriedombu-ui/app/next\"\n\n<Row justify=\"between\">\n  <h2>주문</h2>\n  <ListPending />\n</Row>"
     }
   ]

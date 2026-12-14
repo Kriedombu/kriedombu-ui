@@ -6,7 +6,7 @@ type GroupItem = {
 export declare function GroupItemProvider({ isPending, isMain, children, }: GroupItem & {
     children: ReactNode;
 }): import("react").JSX.Element;
-/** 단추 — 자기 처리 중이 앞선다 */
+/** 버튼 — 자기 처리 중이 앞선다 */
 export declare function useGroupItem(own: {
     isPending?: boolean;
     isDisabled?: boolean;

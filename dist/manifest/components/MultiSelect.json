@@ -3,7 +3,7 @@
   "name": "MultiSelect",
   "path": "dist/choice/MultiSelect.d.ts",
   "import": "import { MultiSelect } from \"kriedombu-ui\"",
-  "summary": "보기 5개 이상이고 자리가 좁을 때 펼친 목록에서 여럿을 선택",
+  "summary": "보기 5개 이상이고 영역이 좁을 때 펼친 목록에서 여럿을 선택",
   "avoid": "보기가 적으면 CheckboxGroup · 목록 필터는 FilterPick · FilterChips",
   "description": "여러 개 선택(명세 33)",
   "jsDocTags": {},
@@ -121,14 +121,14 @@
       "tsType": {
         "name": "readonly SelectOption[]"
       },
-      "description": "보기 목록"
+      "description": "옵션 목록"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "readonly string[]"
       },
-      "description": "선택한 값 목록(조절됨)"
+      "description": "선택한 값 목록(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -150,7 +150,7 @@
       "tsType": {
         "name": "(values: readonly string[]) => string"
       },
-      "description": "닫힌 칸에 보일 글(「3개 선택」)"
+      "description": "닫힌 필드에 보일 글(「3개 선택」)"
     },
     "placeholder": {
       "required": false,
@@ -176,7 +176,7 @@
   "stories": [
     {
       "id": "multi-select--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { MultiSelect } from \"kriedombu-ui\"\n\n<MultiSelect label=\"취급 품목\" name=\"kinds\" options={KINDS} />"
     },
     {

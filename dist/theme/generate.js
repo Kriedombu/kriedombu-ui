@@ -1,5 +1,5 @@
-// 씨앗 색 하나 → 라이트 · 다크 한 벌(팔레트 판정 승인 2026-11-25 22:31 — 「대런만큼 · 고친 규칙 · 상태 회색 물듦 · 먹색 보통」)
-// 승인된 코드 research/견본/생성.mjs의 make(seed, mode, 2, true, "darren", 1)과 값이 같다(scripts/check-theme.mts가 대조한다)
+// 시드 색 하나 → 라이트 · 다크 한 세트(팔레트 판정 승인 2026-11-25 22:31 — 「대런만큼 · 고친 규칙 · 상태 색 물듦 · 잉크 색 보통」)
+// 승인된 코드 research/데모/생성.mjs의 make(seed, mode, 2, true, "darren", 1)과 값이 같다(scripts/check-theme.mts가 대조한다)
 import { contrast, distance, fromHct, hct, hex, lab, lch, until, } from "./color.js";
 import { inverseRoles } from "./inverse.js";
 import { placeholderRoles } from "./placeholder.js";
@@ -9,7 +9,7 @@ const WHITE = "#ffffff";
 const GRAYS = ["gray", "mauve", "slate", "sage", "olive", "sand"];
 const HUES = Object.keys(RX).filter((n) => !GRAYS.includes(n));
 const hueGap = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
-// 씨앗 → 12단계: 가까운 두 척도를 섞고 색상을 씨앗에 맞춘다
+// 시드 → 12단계: 가까운 두 스케일을 섞고 색상을 시드에 맞춘다
 function scale(seed, mode) {
     const [sL, sC, sH] = lch(seed);
     if (sC < 0.03)
@@ -40,7 +40,7 @@ function scale(seed, mode) {
     const ratio = mix[bi][1] ? sC / mix[bi][1] : 1;
     return mix.map(([L, C]) => hex(L, Math.min(sC * 1.5, C * ratio), sH));
 }
-// 중립 12단계: 밝기는 gray, 채도는 씨앗 색상에 가까운 물든 회색 둘, 색상은 씨앗
+// 중립 12단계: 밝기는 gray, 채도는 시드 색상에 가까운 물든 회색 둘, 색상은 시드
 function neutral(seed, mode) {
     const [, sC, sH] = lch(seed);
     if (sC < 0.03)
@@ -58,7 +58,7 @@ function neutral(seed, mode) {
     w[o[1][1]] += o[0][0] / z;
     return RX.gray[mode].map((x, i) => hex(lch(x)[0], T.reduce((a, t, k) => a + t.s[i] * w[k], 0), sH));
 }
-// 뜻 색 — 대런 값 + 팔레트 판정 2C(색각 거리 8): [채움, 채움 글, 옅은 칸, 옅은 글]
+// 시맨틱 색 — 대런 값 + 팔레트 판정(색각 거리 8): [채움, 채움 글, 소프트 배경, 소프트 글]
 const STATUS = {
     light: {
         success: ["#1d7744", "#ffffff", "#dcf7e8", "#1d7744"],
@@ -83,7 +83,7 @@ function point(seed, off) {
 }
 export function generate(seed0, mode, off = new Set()) {
     const own = core(seed0, mode, off);
-    // 반전 판(G12-5)은 같은 테마의 반대 모드 역할에서 고른다(inverse.ts)
+    // 반전 패널은 같은 테마의 반대 모드 역할에서 고른다(inverse.ts)
     const other = core(seed0, mode === "dark" ? "light" : "dark", off);
     Object.assign(own.roles, inverseRoles(mode, own.roles, other.roles));
     return {
@@ -105,18 +105,18 @@ function core(seed0, mode, off) {
     const set = (k, v) => {
         R[k] = v;
     };
-    // R11 검정과 흰색을 누그러뜨림 — 먹색은 포인트 톤 26 · 본문 톤 18, 다크 0.85 · 0.89. 다른 색의 다크 본문은 0.913
+    // R11 검정과 흰색을 누그러뜨림 — 잉크 색은 포인트 톤 26 · 본문 톤 18, 다크 0.85 · 0.89. 다른 색의 다크 본문은 0.913
     let inkPoint = N[11];
     if (gray) {
         inkPoint = dark ? hex(0.85, 0, 0) : fromHct(0, 0, 26);
         N[11] = dark ? hex(0.89, 0, 0) : fromHct(0, 0, 18);
-        notes.push("R11 먹색의 검정과 흰색을 누그러뜨림");
+        notes.push("R11 잉크 색의 검정과 흰색을 누그러뜨림");
     }
     else if (dark) {
         const [, c, h] = lch(N[11]);
         N[11] = hex(0.913, Math.max(c, 0.012), h);
     }
-    // 바탕(연한 띠)
+    // 바탕(연한 밴드)
     let page = A[1];
     let card = dark ? N[1] : WHITE;
     if (!gray) {
@@ -129,7 +129,7 @@ function core(seed0, mode, off) {
             ? hex(0.187, c * 0.85, sH)
             : hex(0.982, Math.min(0.009, sC * 0.5), sH);
         card = dark ? hex(0.235, c, sH) : WHITE;
-        // R9 표 머리 · 사진 자리 · 선도 판과 같은 기운
+        // R9 표 헤더 · 사진 자리 표시자 · 선도 패널과 같은 기운
         if (!warm)
             for (let i = 0; i < 8; i++) {
                 const [l, k] = lch(N[i]);
@@ -171,10 +171,10 @@ function core(seed0, mode, off) {
     set("field-background", card);
     set("field-border", until(N[8], [card, page], 3.05, dark));
     set("control-bg", card);
-    // R13 다크 테두리 단추의 선
+    // R13 다크 outline 버튼의 선
     if (dark && !off.has("R13"))
         set("control-line", until(R["control-line"], [card, page], 2.2, true));
-    // 상태 회색 — R9 물든 회색 + R3 놓이는 바탕 모두와 갈릴 때까지 한 단계씩
+    // 상태 색 — R9 물든 회색 + R3 놓이는 바탕 모두와 갈릴 때까지 한 단계씩
     const gr = gray
         ? RX.gray[mode]
         : N.map((x) => {
@@ -222,7 +222,7 @@ function core(seed0, mode, off) {
     set("action-hover", contrast(hv, on) >= 4.5
         ? hv
         : hex(fL + (contrast(WHITE, on) > contrast("#000000", on) ? 0.05 : -0.05), fC, fH));
-    // 강조 글 · 옅은 칸(R10 채도 · R8 형광빛)
+    // 강조 글 · 소프트 배경(R10 채도 · R8 형광빛)
     const calm = (x) => {
         if (off.has("R10"))
             return x;
@@ -255,7 +255,7 @@ function core(seed0, mode, off) {
     set("accent-soft-foreground", ink);
     set("accent-soft-hover", A[3]);
     set("nav-active", soft);
-    // 뜻 색 — R2 강조와 삭제 칸이 가까우면 삭제 칸만 짙게
+    // 시맨틱 색 — R2 강조와 삭제 칸이 가까우면 삭제 칸만 짙게
     const S = structuredClone(STATUS[mode]);
     let dangerFill = S.danger[0];
     let dangerOn = S.danger[1];
@@ -281,7 +281,7 @@ function core(seed0, mode, off) {
         }
         dangerFill = best;
         dangerOn = contrast("#ffffff", best) >= 4.5 ? "#ffffff" : "#18181b";
-        notes.push("R2 삭제 단추의 칸을 강조와 10 이상 갈리게 짙게(오류 선 · 오류 글은 그대로)");
+        notes.push("R2 삭제 버튼의 칸을 강조와 10 이상 갈리게 짙게(오류 선 · 오류 글은 그대로)");
     }
     const kinds = Object.keys(KIND);
     for (const k of kinds) {
@@ -304,23 +304,23 @@ function core(seed0, mode, off) {
         const [bh, bc, bt] = hct(RX.blue[mode][10]);
         infoInk = until(fromHct(bh, Math.min(bc, dark ? 40 : 52), bt), [infoSoft, card, page], 4.6, dark);
         notes.push(gray
-            ? "R6 먹색은 진행 · 안내를 파랑으로"
+            ? "R6 잉크 색은 진행 · 안내를 파랑으로"
             : `R6 강조가 ${clash.map((k) => KIND[k]).join(" · ")}에 가까워 진행 · 안내를 파랑으로`);
     }
     set("info-soft", infoSoft);
     set("info-foreground", infoInk);
-    // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 창 뒤와 뜨는 판 그림자(한 벌)는 HeroUI 3.2.6 값 — 견본이 그 값이었다
+    // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 다이얼로그 뒤와 오버레이 그림자(한 세트)는 HeroUI 3.2.6 값 — 데모가 그 값이었다
     set("empty-border", N[8]);
     set("backdrop", dark ? "rgb(0 0 0 / 0.6)" : "rgb(0 0 0 / 0.5)");
     set("overlay-shadow", dark
         ? "0 0 1px 0 rgba(255, 255, 255, 0.3) inset"
         : "0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08)");
-    // 89 시드 색 자리표시 여섯 쌍(D9 결정 115) — 시드와 상관없는 고정 값(placeholder.ts)
+    // 89 시드 색 자리 표시자 여섯 쌍 — 시드와 상관없는 고정 값(placeholder.ts)
     for (const [k, v] of Object.entries(placeholderRoles(mode)))
         set(k, v);
     return { roles: R, notes, ctx: { gray, sH, seed } };
 }
-/** 역할 한 벌을 재어 어색한 곳을 모은다 — 뽑은 테마 · 덮은 테마 · 굳힌 테마가 같은 검사를 거친다 */
+/** 역할 한 세트를 검사해 어색한 곳을 모은다 — 뽑은 테마 · 오버라이드한 테마 · 프리셋 테마가 같은 검사를 거친다 */
 export function measure(R, mode, ctx) {
     const P = [];
     const dark = mode === "dark";
@@ -332,7 +332,7 @@ export function measure(R, mode, ctx) {
         if (distance(fill, R["danger-fill"]) < 10)
             P.push([
                 "뜻이 겹침",
-                `주 단추와 삭제 단추의 거리 ${distance(fill, R["danger-fill"]).toFixed(1)}`,
+                `primary 버튼과 삭제 버튼의 거리 ${distance(fill, R["danger-fill"]).toFixed(1)}`,
             ]);
         for (const [k, ko] of Object.entries(KIND)) {
             const n = distance(R["info-foreground"], R[`${k}-soft-foreground`]);
@@ -346,11 +346,11 @@ export function measure(R, mode, ctx) {
     }
     const apart = [
         ["hover", "page", "올린 색과 페이지 바탕", 2],
-        ["hover", "surface", "올린 색과 판", 2],
-        ["hover", "surface-secondary", "올린 색과 옅은 칸", 2],
+        ["hover", "surface", "올린 색과 패널", 2],
+        ["hover", "surface-secondary", "올린 색과 보조 서피스", 2],
         ["sel", "page", "선택한 칸과 페이지 바탕", 2],
         ["press", "page", "누르는 카드와 페이지 바탕", 1.2],
-        ["surface-secondary", "page", "표 머리와 페이지 바탕", 1.5],
+        ["surface-secondary", "page", "표 헤더와 페이지 바탕", 1.5],
     ];
     for (const [k, g, t, m] of apart)
         if (distance(R[k], R[g]) < m)
@@ -358,11 +358,11 @@ export function measure(R, mode, ctx) {
     if (dark && contrast(R["control-line"], card) < 2.15)
         P.push([
             "바탕에 묻힘",
-            `다크 테두리 단추의 선 ${contrast(R["control-line"], card).toFixed(2)}`,
+            `다크 outline 버튼의 선 ${contrast(R["control-line"], card).toFixed(2)}`,
         ]);
     if (ctx) {
         if (!dark && hct(fill)[2] < 19)
-            P.push(["너무 셈", `단추가 거의 검정(톤 ${hct(fill)[2].toFixed(0)})`]);
+            P.push(["너무 셈", `버튼이 거의 검정(톤 ${hct(fill)[2].toFixed(0)})`]);
         if (distance(ink, R.foreground) < 2)
             P.push([
                 "너무 셈",
@@ -386,9 +386,9 @@ export function measure(R, mode, ctx) {
         if (dark && lch(ink)[1] > 0.13)
             P.push(["형광빛", `다크 링크 채도 ${lch(ink)[1].toFixed(2)}`]);
         for (const [k, n] of [
-            ["sel", "선택한 줄"],
+            ["sel", "선택한 행"],
             ["press", "누르는 카드"],
-            ["surface-secondary", "표 머리"],
+            ["surface-secondary", "표 헤더"],
         ]) {
             const a = lch(R[k]);
             const b = lch(card === WHITE ? page : card);
@@ -400,27 +400,27 @@ export function measure(R, mode, ctx) {
         }
         if (dark && distance(fill, card) < 13)
             P.push([
-                "단추가 묻힘",
-                `다크 단추와 판 ${distance(fill, card).toFixed(1)}`,
+                "버튼이 묻힘",
+                `다크 버튼과 패널 ${distance(fill, card).toFixed(1)}`,
             ]);
         if (dark && distance(card, page) < 3.5)
             P.push([
                 "면이 안 갈림",
-                `판과 페이지 바탕 ${distance(card, page).toFixed(1)}`,
+                `패널과 페이지 바탕 ${distance(card, page).toFixed(1)}`,
             ]);
     }
     const ratios = [
         ["foreground", "page", "본문", 4.5],
         ["muted", "page", "보조 글", 4.5],
-        ["muted", "sel", "보조 글(선택한 줄)", 4.5],
+        ["muted", "sel", "보조 글(선택한 행)", 4.5],
         ["link", "page", "링크", 4.5],
-        ["link", "sel", "링크(선택한 줄)", 4.5],
-        ["action-foreground", "action", "단추 글", 4.5],
-        ["action-foreground", "action-hover", "단추 글(올림)", 4.5],
+        ["link", "sel", "링크(선택한 행)", 4.5],
+        ["action-foreground", "action", "버튼 글", 4.5],
+        ["action-foreground", "action-hover", "버튼 글(올림)", 4.5],
         ["accent-soft-foreground", "accent-soft", "옅은 강조 글", 4.5],
         ["info-foreground", "info-soft", "진행 글", 4.5],
-        ["danger-fill-foreground", "danger-fill", "삭제 단추 글", 4.5],
-        ["danger-fill-foreground", "danger-fill-hover", "삭제 단추 글(올림)", 4.5],
+        ["danger-fill-foreground", "danger-fill", "삭제 버튼 글", 4.5],
+        ["danger-fill-foreground", "danger-fill-hover", "삭제 버튼 글(올림)", 4.5],
         ["danger", "page", "오류 칸 선", 3],
         ["success-soft-foreground", "success-soft", "성공 글", 4.5],
         ["warning-soft-foreground", "warning-soft", "주의 글", 4.5],
@@ -429,12 +429,12 @@ export function measure(R, mode, ctx) {
         ["warning-soft-foreground", "page", "주의 글(페이지 바탕)", 4.5],
         ["danger-soft-foreground", "page", "위험 글(페이지 바탕)", 4.5],
         ["field-border", "surface", "입력 칸 선", 3],
-        ["focus", "page", "초점 고리", 3],
-        // 반전 판(G12-5 · inverse.ts) — 판 위 글 · 보조 글 · 링크 4.5 · 초점 3
-        ["inverse-foreground", "inverse", "반전 판 글", 4.5],
-        ["inverse-muted", "inverse", "반전 판 보조 글", 4.5],
-        ["inverse-link", "inverse", "반전 판 링크", 4.5],
-        ["inverse-focus", "inverse", "반전 판 초점 고리", 3],
+        ["focus", "page", "포커스 링", 3],
+        // 반전 패널(inverse.ts) — 패널 위 글 · 보조 글 · 링크 4.5 · 포커스 3
+        ["inverse-foreground", "inverse", "반전 서피스 글", 4.5],
+        ["inverse-muted", "inverse", "반전 서피스 보조 글", 4.5],
+        ["inverse-link", "inverse", "반전 서피스 링크", 4.5],
+        ["inverse-focus", "inverse", "반전 서피스 포커스 링", 3],
     ];
     for (const [f, b, t, m] of ratios) {
         const x = contrast(R[f], R[b]);
@@ -443,7 +443,7 @@ export function measure(R, mode, ctx) {
     }
     return P;
 }
-/** 시험과 견본에 쓰는 씨앗 15종(팔레트 판정 화면과 같다) */
+/** 테스트와 데모에 쓰는 시드 15종(팔레트 판정 화면과 같다) */
 export const SEEDS = [
     ["빨강", RX.red.light[8]],
     ["주황", RX.orange.light[8]],
@@ -459,5 +459,5 @@ export const SEEDS = [
     ["보라", RX.violet.light[8]],
     ["분홍", RX.pink.light[8]],
     ["갈색", RX.brown.light[8]],
-    ["먹색", "#202020"],
+    ["잉크 색", "#202020"],
 ];

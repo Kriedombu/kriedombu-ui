@@ -7,7 +7,7 @@ import { Tooltip } from "../overlay/Tooltip.js";
 import { buttonAttrs } from "./attrs.js";
 import { BusyDot } from "./BusyMark.js";
 import { useGroupItem } from "./group.js";
-/** 그림만 있는 네모 단추 — 풍선이 늘 이름을 보인다(규칙 3) */
+/** 그림만 있는 네모 버튼 — 툴팁이 늘 이름을 보인다(규칙 3) */
 export function IconButton({ label, icon, variant = "outline", tooltip = true, tooltipPlacement, isPending: ownPending, pendingLabel, isDisabled: ownDisabled, onPress, size, tone, type, slot, autoFocus, ref, ...rest }) {
     const copy = useCopy();
     const { isPending, isDisabled } = useGroupItem({

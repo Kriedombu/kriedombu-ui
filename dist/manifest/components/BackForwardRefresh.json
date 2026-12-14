@@ -26,17 +26,17 @@
   "stories": [
     {
       "id": "back-forward-refresh--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"\n\n<BackForwardRefresh />"
     },
     {
       "id": "back-forward-refresh--2",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"\n\n// 앱 레이아웃에 한 번 — 뒤로 · 앞으로 온 화면의 서버 데이터를 새로 받는다\n<body>\n  {children}\n  <BackForwardRefresh />\n</body>"
     },
     {
       "id": "back-forward-refresh--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"\nimport { NextRouter } from \"kriedombu-ui/next\"\n\n<NextRouter>\n  {children}\n  <BackForwardRefresh />\n</NextRouter>"
     }
   ]

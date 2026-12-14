@@ -5,9 +5,9 @@ export type DetailItem = {
     /** null · undefined · 빈 글이면 「—」 */
     value?: ReactNode;
     key?: string;
-    /** 값 아래 풀이 */
+    /** 값 아래 설명 */
     note?: ReactNode;
-    /** 값 오른쪽 끝의 글 링크(75)나 작은 단추 */
+    /** 값 오른쪽 끝의 글 링크(75)나 작은 버튼 */
     action?: ReactNode;
     /** 화면에서만(배송 메모) */
     isPrintHidden?: boolean;
@@ -16,11 +16,11 @@ export type DetailListProps = DomProps & {
     items?: readonly DetailItem[];
     children?: ReactNode;
     variant?: "auto" | "boxed" | "lined" | "bare" | "columns";
-    /** 이름 칸 고정(나란히 선 두 목록) */
+    /** 이름 열 고정(나란히 선 두 목록) */
     nameWidth?: string;
     /** stack = 부모 640 아래 한 열 */
     narrow?: "two" | "stack";
-    /** columns 꼴의 칸 수(2-4 — 넷이면 부모 900부터 네 칸, 640-899는 두 칸) */
+    /** columns variant의 열 수(2-4 — 넷이면 부모 900부터 네 열, 640-899는 두 열) */
     columns?: 2 | 3 | 4;
     /** 줄이 없을 때(05 30-14) — 기본 67 line */
     empty?: ReactNode;

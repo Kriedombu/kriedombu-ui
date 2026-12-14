@@ -1,18 +1,18 @@
 import { type ReactNode } from "react";
 import type { DomProps } from "../core/dom-props.ts";
 export type QuantityFieldProps = DomProps & {
-    /** 접근 이름 — 없으면 itemName으로 만든다(둘 가운데 하나는 필수) */
+    /** 접근 가능한 이름 — 없으면 itemName으로 만든다(둘 가운데 하나는 필수) */
     label?: string;
     /** 상품 이름 — −/+의 이름에도 쓴다 */
     itemName?: string;
-    /** 이름표를 보인다 */
+    /** 라벨을 보인다 */
     showLabel?: boolean;
-    /** 빈 칸은 NaN */
+    /** 빈 필드는 NaN */
     value?: number;
     defaultValue?: number;
     /** 0보다 큰 수만 알린다 */
     onChange?: (v: number) => void;
-    /** 칸을 비우고 떠났을 때 — 앞 값은 되살리고 돌려준 글을 보인다(had = 앞 값이 있었는지) */
+    /** 필드를 비우고 떠났을 때 — 앞 값은 복원하고 돌려준 글을 보인다(had = 앞 값이 있었는지) */
     onEmpty?: (had: boolean) => string | null;
     /** 최소 주문 수량 · 최대 · 주문 단위 */
     minValue?: number;

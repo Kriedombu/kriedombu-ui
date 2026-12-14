@@ -1,8 +1,8 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 115 EditableTable — 표의 칸을 늘 입력 칸으로 두고 그 자리에서 고친다(명세 30의 115 · 05 30-14 · 30-18 · 30-24 - 30-30)
-// HTML 표 — 격자(react-aria grid)를 쓰지 않는다: 화살표가 글자 사이를 옮겨야 한다. 저장 시점은 앱(onChange 글자마다 · onCommit 칸 · onSubmitRow 줄)
-// 원본: 대런에 없음. 견본 견본.jsx:50-51 · 137 · 비교7.jsx:14-15 · 부품.css:144 · 154
+// 115 EditableTable — 표의 셀을 늘 입력 칸으로 두고 그 자리에서 고친다(명세 30의 115 · 05 30-14 · 30-18 · 30-24 - 30-30)
+// HTML 표 — 그리드(react-aria grid)를 쓰지 않는다: 화살표가 글자 사이를 옮겨야 한다. 저장 시점은 앱(onChange 글자마다 · onCommit 셀 · onSubmitRow 행)
+// 원본: 대런에 없음. 데모 데모.jsx:50-51 · 137 · 비교7.jsx:14-15 · 컴포넌트.css:144 · 154
 import { Check, X } from "lucide-react";
 import { useId, useRef, } from "react";
 import { useReady } from "../behavior/use-ready.js";
@@ -19,7 +19,7 @@ export function EditableTable({ label, columns, rows, onChange, onCommit, rowSta
     const t = copy.editTable;
     const ready = useReady();
     const base = useId();
-    // 칸에 들어올 때의 값(Esc) · 마지막으로 알린 값(onCommit을 두 번 부르지 않게)
+    // 셀에 들어올 때의 값(Esc) · 마지막으로 알린 값(onCommit을 두 번 호출하지 않게)
     const entry = useRef(new Map());
     const sent = useRef(new Map());
     const key = (r, c) => `${r}\u0000${c}`;
@@ -34,7 +34,7 @@ export function EditableTable({ label, columns, rows, onChange, onCommit, rowSta
     };
     const editable = columns.filter((c) => c.kind !== "read");
     const last = editable.at(-1)?.id;
-    // 열 폭은 칸 최소 폭의 비율로 고정한다 — 메시지 · 값이 바뀌어도 열 폭 변화 0(웹킷은 자동 배치에서 메시지가 폭을 흔든다)
+    // 열 너비는 셀 최소 너비의 비율로 고정한다 — 메시지 · 값이 바뀌어도 열 너비 변화 0(웹킷은 자동 배치에서 메시지가 너비를 흔든다)
     const widths = [
         ...columns.map((c) => (c.minWidth ?? 72) + 16),
         ...(rowAction ? [96] : []),
@@ -61,7 +61,7 @@ export function EditableTable({ label, columns, rows, onChange, onCommit, rowSta
                                                                 commit(row.id, col.id, val);
                                                             } }) }), msg, status] }, col.id));
                                         return (_jsxs("td", { "data-kind": col.kind, "data-numeric": numeric ? "" : undefined, style: { minWidth: col.minWidth ?? 72 }, children: [_jsx("div", { "data-slot": "editable-cell", "data-invalid": cell.status === "danger" ? "" : undefined, "data-tone": cell.status, "data-readonly": locked ? "" : undefined, "data-disabled": off ? "" : undefined, children: _jsx("input", { className: "kui-etable-input", "data-focus-target": "", "aria-label": name, "aria-invalid": cell.status === "danger" || undefined, "aria-describedby": cell.message ? msgId : undefined, inputMode: numeric ? "decimal" : undefined, value: cell.value, readOnly: locked, 
-                                                        // 붙기 전에는 받지 않는다(05 30-7) — 모양은 그대로
+                                                        // 하이드레이션 전에는 받지 않는다(05 30-7) — 모양은 그대로
                                                         disabled: off || !ready, onFocus: (e) => {
                                                             entry.current.set(k, e.currentTarget.value);
                                                             if (!sent.current.has(k))
@@ -82,7 +82,7 @@ export function EditableTable({ label, columns, rows, onChange, onCommit, rowSta
                                                             }
                                                             else if (e.key === "Escape") {
                                                                 const was = entry.current.get(k);
-                                                                // 바뀐 칸만 되돌리고 거기서 멈춘다(05 30-26) — 안 바뀌었으면 창의 것
+                                                                // 바뀐 셀만 되돌리고 거기서 멈춘다(05 30-26) — 안 바뀌었으면 창의 것
                                                                 if (was !== undefined &&
                                                                     was !== e.currentTarget.value) {
                                                                     e.preventDefault();

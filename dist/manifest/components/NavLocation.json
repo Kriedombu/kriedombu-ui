@@ -37,17 +37,17 @@
   "stories": [
     {
       "id": "nav-location--1",
-      "name": "쓰는 법 덧토막 1",
-      "snippet": "import { NavLocation } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 라우터의 지금 주소를 셸에 넘긴다(Next 앱은 kriedombu-ui/next의 위치 부품이 대신 넘긴다)\n<NavLocation value={{ pathname: location.pathname, search: location.search }}>\n  {shell}\n</NavLocation>"
+      "name": "사용법 추가 코드 예 1",
+      "snippet": "import { NavLocation } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 라우터의 지금 주소를 셸에 전달한다(Next 앱은 kriedombu-ui/next의 위치 컴포넌트가 대신 전달한다)\n<NavLocation value={{ pathname: location.pathname, search: location.search }}>\n  {shell}\n</NavLocation>"
     },
     {
       "id": "nav-location--2",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { NavLocation, SiteFrame } from \"kriedombu-ui\"\n\n<NavLocation value={{ pathname: location.pathname, search: location.search }}>\n  <SiteFrame brand={{ name: \"자재몰\", href: \"/\" }} nav={menu} navTitle=\"자재몰\" footer={{ lines: [\"자재몰 · 대표 김하나\"] }}>\n    {children}\n  </SiteFrame>\n</NavLocation>"
     },
     {
       "id": "nav-location--3",
-      "name": "쓰는 법 덧토막 3",
+      "name": "사용법 추가 코드 예 3",
       "snippet": "import { NavLocation } from \"kriedombu-ui\"\n\n<NavLocation value={null}>{children}</NavLocation>"
     }
   ]

@@ -1,7 +1,7 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
-// 구획 칸의 바탕 — 17 DateField · 26 TimeField가 함께 쓴다. 밖으로 내보내지 않는다
-//  - 일부만 채우면 값은 ""이고 글은 남는다(05 20-17) — react-aria는 구획 하나를 지워도 옛 값을 알리지 않고 지키므로
+// 세그먼트 필드의 바탕 — 17 DateField · 26 TimeField가 함께 쓴다. 밖으로 내보내지 않는다
+//  - 일부만 채우면 값은 ""이고 글은 남는다(05 20-17) — react-aria는 세그먼트 하나를 지워도 옛 값을 알리지 않고 지키므로
 //    안쪽 값(inner)과 앱에 알린 글(text)을 따로 둔다
 import { useContext, useEffect, useLayoutEffect, useRef, useState, } from "react";
 import { flushSync } from "react-dom";
@@ -11,7 +11,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { useReady } from "../behavior/use-ready.js";
 import { readDate } from "./date-text.js";
 import { useRenderState } from "../core/render-state.js";
-/** 구획의 지금 — "" 빔 · partial 일부 · 글 다 참 · null 없는 날짜를 치는 중 */
+/** 세그먼트의 지금 — "" 빔 · partial 일부 · 글 다 참 · null 없는 날짜를 치는 중 */
 function statusOf(state, isTime) {
     const parts = state.segments.filter((s) => s.isEditable);
     const blank = parts.filter((s) => s.isPlaceholder).length;
@@ -35,14 +35,14 @@ function statusOf(state, isTime) {
     return same ? (readDate(v.toString().slice(0, 10))?.toString() ?? null) : null;
 }
 /**
- * 구획 사이 글 — 런타임 ICU가 준 구분자를 그리지 않고 시스템이 정한다(05 여쭘-2 「2026.11.25」 · 15 「오전 9:05」).
- * ICU · CLDR 판마다 구분자가 다르다(CLDR 48까지 한국어 날짜 「2026. 11. 25.」 · CLDR 49부터 「2026/11/25」) —
- * 서버(Node의 ICU)와 브라우저(제 ICU)의 판이 다르면 서버 HTML과 첫 그림의 글이 갈려 붙이기가 깨진다(React #418).
- * 날짜: 구획 사이 점 하나. 시각: 시 · 분 · 초 사이 「:」, 그 밖의 사이(오전/오후 ↔ 시) 빈칸. 첫 구획 앞 · 끝 구획 뒤는 그리지 않음(null)
+ * 세그먼트 사이 글 — 런타임 ICU가 준 구분자를 그리지 않고 시스템이 정한다(05 여쭘-2 「2026.11.25」 · 15 「오전 9:05」).
+ * ICU · CLDR 버전마다 구분자가 다르다(CLDR 48까지 한국어 날짜 「2026. 11. 25.」 · CLDR 49부터 「2026/11/25」) —
+ * 서버(Node의 ICU)와 브라우저(제 ICU)의 버전이 다르면 서버 HTML과 첫 렌더의 글이 갈려 하이드레이션이 깨진다(React #418).
+ * 날짜: 세그먼트 사이 점 하나. 시각: 시 · 분 · 초 사이 「:」, 그 밖의 사이(오전/오후 ↔ 시) 빈칸. 첫 세그먼트 앞 · 끝 세그먼트 뒤는 그리지 않음(null)
  */
 function literalText(segments, segment) {
     const i = segments.indexOf(segment);
-    // 한 틈에 literal이 여럿일 수 있다(react-aria가 시각 구획을 방향 글자 U+2066 · U+2069 literal로 따로 감쌈) — 틈마다 첫 literal만 그린다
+    // 한 틈에 literal이 여럿일 수 있다(react-aria가 시각 세그먼트를 방향 글자 U+2066 · U+2069 literal로 따로 래퍼) — 틈마다 첫 literal만 그린다
     if (i < 0 || segments[i - 1]?.type === "literal")
         return null;
     const prev = segments.slice(0, i).findLast((s) => s.type !== "literal");
@@ -58,11 +58,11 @@ function literalText(segments, segment) {
     return " ";
 }
 /**
- * 오전/오후 구획 · 시 구획의 글 — 런타임 ICU가 준 글(segment.text · react-aria의 aria-valuetext)을 쓰지 않고 시스템 문구(copy.time.am · pm)로 만든다.
+ * 오전/오후 세그먼트 · 시 세그먼트의 글 — 런타임 ICU가 준 글(segment.text · react-aria의 aria-valuetext)을 쓰지 않고 시스템 문구(copy.time.am · pm)로 만든다.
  * 같은 Node · 같은 CLDR이어도 브라우저 빌드에 따라 오전/오후 글이 다르다(리눅스 웹킷 한 기계에서 「PM 2:30」 — 서버 HTML 「오후」와 갈려 React #418 ·
- * 2026-12-03 스팀덱). 구획 사이 글(literalText)과 같은 결정 — 보이는 꼴은 시스템이 만든다.
- * text = 그리는 글(오전/오후 구획만 — 시 · 분은 react-aria가 숫자로 만든 글 그대로) · valueText = aria-valuetext(오전/오후 · 시 — 값이 있을 때)
- * 값: 오전 0 · 오후 1(react-stately IncompleteDate) · 비면 react-aria의 자리표시 값(00:00 — 오전)
+ * 2026-12-03). 세그먼트 사이 글(literalText)과 같은 결정 — 보이는 형식은 시스템이 만든다.
+ * text = 그리는 글(오전/오후 세그먼트만 — 시 · 분은 react-aria가 숫자로 만든 글 그대로) · valueText = aria-valuetext(오전/오후 · 시 — 값이 있을 때)
+ * 값: 오전 0 · 오후 1(react-stately IncompleteDate) · 비면 react-aria의 자리 표시자 값(00:00 — 오전)
  */
 function timeText(segments, segment, copy) {
     const half = (s) => (s?.value === 1 ? copy.pm : copy.am);
@@ -72,7 +72,7 @@ function timeText(segments, segment, copy) {
     }
     if (segment.type === "hour" && !segment.isPlaceholder) {
         const day = segments.find((s) => s.type === "dayPeriod");
-        // react-aria는 시 구획을 「오후 2시」(12시간) · 「14시」(24시간)로 읽힌다 — 같은 꼴을 시스템 글로
+        // react-aria는 시 세그먼트를 「오후 2시」(12시간) · 「14시」(24시간)로 읽힌다 — 같은 형식을 시스템 글로
         return {
             valueText: day
                 ? `${half(day)} ${segment.value}${copy.hourUnit}`
@@ -91,7 +91,7 @@ function Part({ segment, onStatus, }) {
     const copy = useCopy().time;
     const own = state ? timeText(state.segments, segment, copy) : null;
     const ref = useRef(null);
-    // aria-valuetext는 react-aria가 구획 속성으로 덮어 써 넘길 수 없다 — 그린 뒤 같은 커밋에서 시스템 글로 바꾼다(Slider와 같은 길)
+    // aria-valuetext는 react-aria가 세그먼트 속성으로 덮어 써 전달할 수 없다 — 그린 뒤 같은 커밋에서 시스템 글로 바꾼다(Slider와 같은 길)
     useLayoutEffect(() => {
         const el = ref.current;
         const v = own?.valueText;
@@ -114,7 +114,7 @@ function Part({ segment, onStatus, }) {
     return (_jsx(DateSegment, { ref: ref, segment: segment, className: "kui-date-segment", "data-focus-target": isFirst ? "" : undefined, children: own?.text ?? segment.text }));
 }
 /**
- * 오전/오후 구획에 친 글자 — react-aria는 런타임 ICU의 오전/오후 글(「오전」 · 어떤 엔진은 「AM」)과 맞춘다. 시스템 글(copy.time)과 먼저 맞춰
+ * 오전/오후 세그먼트에 친 글자 — react-aria는 런타임 ICU의 오전/오후 글(「오전」 · 어떤 엔진은 「AM」)과 맞춘다. 시스템 글(copy.time)과 먼저 맞춰
  * 엔진과 상관없이 「오」 → 오전(react-aria의 한국어 동작과 같음 — 둘 다 「오」로 시작하면 앞의 오전)으로 고른다. 맞지 않는 글자는 react-aria에 그대로
  */
 function useSystemPeriodKeys(ref) {
@@ -124,7 +124,7 @@ function useSystemPeriodKeys(ref) {
         const root = ref.current;
         if (!root || !time)
             return;
-        /** 오전/오후 구획이고 친 글이 시스템 글의 앞이면 그 값(오전 0 · 오후 1) */
+        /** 오전/오후 세그먼트이고 친 글이 시스템 글의 앞이면 그 값(오전 0 · 오후 1) */
         const pick = (e) => {
             const el = e.target;
             if (!(el instanceof HTMLElement) || el.dataset.type !== "dayPeriod")
@@ -140,7 +140,7 @@ function useSystemPeriodKeys(ref) {
         };
         const choose = (el, v) => {
             time.setSegment("dayPeriod", v);
-            // react-aria처럼 다음 구획으로
+            // react-aria처럼 다음 세그먼트로
             const all = [...root.querySelectorAll("[data-type]")].filter((x) => x.dataset.type !== "literal");
             all[all.indexOf(el) + 1]?.focus();
         };
@@ -220,7 +220,7 @@ export function useSegmentValue({ value, defaultValue, read, write, isOutside, o
         setText(next);
         onChange?.(next);
     };
-    // 붙기 전에 초점을 둔 구획 — 웹킷은 초점이 있는 채 편집할 수 있게 바뀐 요소에 글을 넣지 못한다. 다시 초점을 준다
+    // 하이드레이션 전에 포커스를 둔 세그먼트 — 웹킷은 포커스가 있는 채 편집할 수 있게 바뀐 요소에 글을 넣지 못한다. 다시 포커스를 준다
     useEffect(() => {
         const el = document.activeElement;
         if (!ready || !(el instanceof HTMLElement))
@@ -230,7 +230,7 @@ export function useSegmentValue({ value, defaultValue, read, write, isOutside, o
         el.blur();
         el.focus({ preventScroll: true });
     }, [ready, rootRef]);
-    // 낼 때 — 일부만 채운 칸은 값이 ""라 앱이 알 수 없다. 오류를 바로 그려 focusFirstError가 찾게 하고 브라우저가 내는 것은 막는다
+    // 낼 때 — 일부만 채운 필드는 값이 ""라 앱이 알 수 없다. 오류를 바로 그려 focusFirstError가 찾게 하고 브라우저가 내는 것은 막는다
     useEffect(() => {
         if (!partial)
             return;

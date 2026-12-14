@@ -1,11 +1,11 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 웹 셸 머리글 한 줄(SiteFrame 안쪽 — 결정 161 G1). 자리 순서는 틀이 고정한다: 로고 → 메뉴 → 빈칸 → 검색 → 아이콘 링크 → 모드 → 주요 행동 → 계정 → 서랍 단추
-// 좁은 폭 옮김도 틀이 한다(Shell 칸 폭 하나로 — Atlassian navigation-system 「container widths」 · Carbon 햄버거 · Material overflow):
-//  - 메뉴 · 모드 · 계정은 navWideFrom(768 · 1024) 아래 서랍으로(모드는 서랍 줄 · 계정은 서랍 안 같은 메뉴 단추 — 어드민 옆 막대 서랍의 사용자 메뉴와 같은 꼴)
-//  - 검색은 칸 1024 아래 돋보기 단추 → 위 서랍(G1-2 가 · 잎 기본 프리셋 · Primer SubdomainNavBar.Search · Atlassian Search 아이콘)
-//  - 주요 행동은 칸 640부터 머리글에(G1-3 나), 그 아래는 서랍 줄 — 서랍 줄은 머리글에서 숨긴 것만(같은 행동이 두 번 보이지 않게)
-// 계정은 머리글자 + 이름 메뉴 단추(G1-4 다 · Polaris TopBar.UserMenu · APG Menu Button — 링크 항목 + 동작 항목)
+// 웹 셸 헤더 한 줄(SiteFrame 안쪽). 슬롯 순서는 템플릿이 고정한다: 로고 → 메뉴 → 빈칸 → 검색 → 아이콘 링크 → 모드 → 주요 액션 → 계정 → 드로어 버튼
+// 좁은 너비 옮김도 템플릿이 한다(Shell 컨테이너 너비 하나로 — Atlassian navigation-system 「container widths」 · Carbon 햄버거 · Material overflow):
+//  - 메뉴 · 모드 · 계정은 navWideFrom(768 · 1024) 아래 드로어로(모드는 드로어 항목 · 계정은 드로어 안 같은 메뉴 버튼 — 어드민 사이드바 드로어의 사용자 메뉴와 같은 패턴)
+//  - 검색은 컨테이너 1024 아래 돋보기 버튼 → 위 드로어(사용하는 앱 기본 프리셋 · Primer SubdomainNavBar.Search · Atlassian Search 아이콘)
+//  - 주요 액션은 컨테이너 640부터 헤더에, 그 아래는 드로어 항목 — 드로어 항목은 헤더에서 숨긴 것만(같은 액션이 두 번 보이지 않게)
+// 계정은 헤더자 + 이름 메뉴 버튼(Polaris TopBar.UserMenu · APG Menu Button — 링크 항목 + 동작 항목)
 import { Search as SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState, } from "react";
 import { useRouter } from "react-aria/private/utils/openLink";
@@ -23,7 +23,7 @@ import { HeaderIconLink, NavDrawer, NavDrawerRow, NavLinks, StickyHeader, } from
 import { Drawer } from "../overlay/Drawer.js";
 import { Avatar, Person } from "../text/Avatar.js";
 import { UserMenu } from "./user-menu.js";
-/** 주요 행동이 머리글에 보이기 시작하는 칸 폭(G1-3 나 — CSS의 @container kui-shell 640과 같은 값) */
+/** 주요 액션이 헤더에 보이기 시작하는 컨테이너 너비(CSS의 @container kui-shell 640과 같은 값) */
 const ACTION_FROM = 640;
 const NO_KEYS = {
     metaKey: false,
@@ -31,7 +31,7 @@ const NO_KEYS = {
     altKey: false,
     shiftKey: false,
 };
-/** 머리글 검색 폼 — 자바스크립트 전에는 GET 폼, 붙은 뒤에는 앱 안 이동(머리글 · 서랍 상태가 남음 — 잎 search-form 꼴) */
+/** 헤더 검색 폼 — 자바스크립트 전에는 GET 폼, 하이드레이션 후에는 앱 안 이동(헤더 · 드로어 상태가 남음 — 사용하는 앱 search-form 패턴) */
 function SiteSearch({ search, autoFocus, }) {
     const router = useRouter();
     const name = search.name ?? "q";
@@ -44,7 +44,7 @@ function SiteSearch({ search, autoFocus, }) {
             router.open(a, NO_KEYS, href, undefined);
         } }));
 }
-/** 계정 메뉴 단추 — bar는 머리글(얼굴 + 이름) · row는 서랍 줄(얼굴 + 이름 + 보조 · 꽉 참) */
+/** 계정 메뉴 버튼 — bar는 헤더(얼굴 + 이름) · row는 드로어 항목(얼굴 + 이름 + 보조 · 꽉 참) */
 function AccountMenu({ account, variant, }) {
     const copy = useCopy();
     const named = [account.name, variant === "row" ? account.description : ""]
@@ -52,10 +52,10 @@ function AccountMenu({ account, variant, }) {
         .join(" ");
     return (_jsx(UserMenu, { items: account.items, placement: variant === "bar" ? "bottom end" : "bottom start", trigger: _jsx(Button, { variant: "ghost", fullWidth: variant === "row", "aria-label": copy.userMenuFor(named), "data-slot": "site-account", "data-row": variant === "row" ? "" : undefined, children: variant === "bar" ? (_jsxs("span", { className: "kui-site-account", children: [_jsx(Avatar, { name: account.name, src: account.avatar, size: "md" }), _jsx("span", { className: "kui-site-account-name", children: account.name })] })) : (_jsx(Person, { name: account.name, src: account.avatar, description: account.description })) }) }));
 }
-/** 웹 셸 머리글 — 자리 · 순서 · 좁은 폭 옮김은 틀이 정하고 앱은 자료만 넘긴다 */
+/** 웹 셸 헤더 — 슬롯 · 순서 · 좁은 너비 옮김은 템플릿이 정하고 앱은 데이터만 전달한다 */
 export function SiteBar({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, action, account, }) {
     const { name, href, logo, ...brandRest } = brand;
-    // 주요 행동이 머리글에서 숨는 칸 폭인가 — 서랍(문서 밖 판)은 칸 질의를 못 받아 Shell 칸 폭을 재서 줄을 고른다
+    // 주요 액션이 헤더에서 숨는 컨테이너 너비인가 — 드로어(문서 밖 패널)는 컨테이너 쿼리를 못 받아 Shell 컨테이너 너비를 측정해 줄을 고른다
     const probe = useRef(null);
     const [narrow, setNarrow] = useState(false);
     useEffect(() => {

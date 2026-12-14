@@ -8,7 +8,7 @@ export type TabItem = {
     content: ReactNode;
 };
 export type TabsProps = DomProps & {
-    /** 탭 줄의 이름 */
+    /** 탭 목록의 이름 */
     label: string;
     items: readonly TabItem[];
     /** box 회색 상자(기본 — 3A) · underline 밑줄 */

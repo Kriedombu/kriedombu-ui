@@ -8,7 +8,7 @@
   "description": "",
   "jsDocTags": {
     "root": [
-      "앱 뿌리에 한 번 — currentKey(지금 주소)를 받으므로 클라이언트 컴포넌트에서. 없으면 useNavBusy가 아무것도 보이지 않는다(docs/getting-started.md 5절 · check:usage ⑪)"
+      "앱 루트에 한 번 — currentKey(지금 주소)를 받으므로 클라이언트 컴포넌트에서. 없으면 useNavBusy가 아무것도 보이지 않는다(docs/getting-started.md 5절 · check:usage ⑪)"
     ]
   },
   "layer": "분자",
@@ -29,7 +29,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 막대는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)"
+      "description": "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 진행 바는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)"
     }
   },
   "passthrough": [
@@ -52,12 +52,12 @@
     },
     {
       "id": "nav-progress--2",
-      "name": "쓰는 법 덧토막 1",
-      "snippet": "\"use client\"\nimport { Suspense } from \"react\"\nimport { usePathname, useSearchParams } from \"next/navigation\"\nimport { NavProgress } from \"kriedombu-ui\"\n\n// 질의를 읽는 잎만 Suspense 안에 — 정적으로 미리 그리는 경로의 next build가 통과\nfunction RouteProgress() {\n  const pathname = usePathname()\n  const query = useSearchParams().toString()\n  return <NavProgress currentKey={`${pathname}?${query}`} />\n}\n\nexport function AppProgress() {\n  return (\n    <Suspense fallback={null}>\n      <RouteProgress />\n    </Suspense>\n  )\n}"
+      "name": "사용법 추가 코드 예 1",
+      "snippet": "\"use client\"\nimport { Suspense } from \"react\"\nimport { usePathname, useSearchParams } from \"next/navigation\"\nimport { NavProgress } from \"kriedombu-ui\"\n\n// 질의를 읽는 사용하는 앱만 Suspense 안에 — 정적으로 미리 그리는 경로의 next build가 통과\nfunction RouteProgress() {\n  const pathname = usePathname()\n  const query = useSearchParams().toString()\n  return <NavProgress currentKey={`${pathname}?${query}`} />\n}\n\nexport function AppProgress() {\n  return (\n    <Suspense fallback={null}>\n      <RouteProgress />\n    </Suspense>\n  )\n}"
     },
     {
       "id": "nav-progress--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { NavProgress } from \"kriedombu-ui\"\n\n// 라우터가 주는 지금 위치 키 — 바뀌면 이동을 다 마친 것으로 본다\n<NavProgress currentKey={routeKey} />"
     }
   ]

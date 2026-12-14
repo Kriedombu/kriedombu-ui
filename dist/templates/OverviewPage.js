@@ -3,7 +3,7 @@ import { domProps } from "../core/dom-props.js";
 import { Container } from "../layout/Container.js";
 import { actionsOf, BandHead, Banded, BodySlot, HeadSlot, NoticeSlot, } from "./page-head.js";
 import { HeroBand } from "./page-hero.js";
-/** 개요 틀 — 머리(또는 첫 화면 띠) · 알림 · 본문을 위에서 아래로 */
+/** 개요 템플릿 — 헤더(또는 첫 화면 밴드) · 얼럿 · 본문을 위에서 아래로 */
 export function OverviewPage({ width = "page", header, hero, primaryAction, secondaryActions, notice, loading, children, ...rest }) {
     const actions = actionsOf({ primaryAction, secondaryActions });
     const band = hero ? (_jsx(HeroBand, { hero: hero })) : header?.band ? (_jsx(BandHead, { header: header, actions: actions, width: width })) : null;

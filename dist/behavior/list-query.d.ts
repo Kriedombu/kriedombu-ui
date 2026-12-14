@@ -23,5 +23,5 @@ export declare function pageCountOf(page: {
 }): number;
 /** 지금 주소에서 몇 개만 바꾼 주소 — null · 빈 값 · 기본값은 쿼리에서 뺀다 */
 export declare function hrefWith(path: string, params: QueryRecord | URLSearchParams, changes: QueryChanges, opts?: HrefOptions): string;
-/** 검색 폼이 함께 보낼 조건(숨은 칸) — 검색어 · 페이지를 뺀 지금 조건 */
+/** 검색 폼이 함께 보낼 조건(숨은 필드) — 검색어 · 페이지를 뺀 지금 조건 */
 export declare function keepFor(params: QueryRecord, name?: string, resetOnChange?: readonly string[]): Record<string, string>;

@@ -8,10 +8,10 @@ export type SelectProps = ChoiceFieldProps & {
     defaultValue?: string | null;
     onChange?: (value: string | null) => void;
     placeholder?: string;
-    /** 맨 위 한 줄 — 고르면 null */
+    /** 맨 위 한 항목 — 고르면 null */
     emptyOption?: string;
-    /** 폼은 full, 도구 줄은 글 길이(fit). 부모의 1/2 · 1/4는 half · quarter(20 0-1 — W2 판정 5-1) */
+    /** 폼은 full, 툴바는 글 길이(fit). 부모의 1/2 · 1/4는 half · quarter(20 0-1) */
     width?: "fit" | FieldWidth;
 };
-/** 선택 칸(명세 31) */
+/** 선택 필드(명세 31) */
 export declare function Select({ options, value, defaultValue, onChange, placeholder, emptyOption, width, ...field }: SelectProps): import("react").JSX.Element;

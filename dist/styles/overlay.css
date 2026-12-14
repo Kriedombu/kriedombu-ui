@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 56 · 57 창 — HeroUI의 화면 폭 여백(sm:) · 크기 · 아래 붙음을 덮는다. 그림자는 한 벌 역할 */
+  /* 56 · 57 다이얼로그 — HeroUI의 화면 너비 여백(sm:) · 크기 · 아래 붙음을 오버라이드한다. 그림자는 한 벌 역할 */
   .kui-backdrop {
     container: kui / inline-size;
     background: var(--backdrop);
@@ -36,7 +36,7 @@
     gap: var(--kui-space-2);
     min-width: 0;
   }
-  /* × 자리 — 위와 끝에서 8 · 28 정사각 */
+  /* × 위치 — 위와 끝에서 8 · 28 정사각 */
   .kui-dialog-header[data-close] {
     padding-inline-end: max(0px, calc(var(--kui-space-7) - var(--kui-dlg)));
   }
@@ -74,7 +74,7 @@
     min-height: 0;
     margin: 0;
   }
-  /* 본문만 스크롤 — 안의 초점 고리(바깥 2 · 사이 2)가 잘리지 않게 4를 비운다 */
+  /* 본문만 스크롤 — 안의 포커스 링(바깥 2 · 사이 2)이 잘리지 않게 4를 비운다 */
   .kui-dialog-body {
     container: kui / inline-size;
     position: relative;
@@ -115,7 +115,7 @@
     min-height: var(--kui-b-lh);
     color: var(--muted);
   }
-  /* 진행 글이 없는 창 — 자리는 차지하지 않되 읽기에는 남는다(display: none 금지 — 공통 라) */
+  /* 진행 글이 없는 다이얼로그 — 자리는 차지하지 않되 읽기에는 남는다(display: none 금지 — 공통 라) */
   .kui-dialog-busy[data-empty] {
     position: absolute;
     margin: 0;
@@ -189,7 +189,7 @@
     cursor: default;
   }
 
-  /* 58 서랍 · 59 아래 시트 — 창(HeroUI drawer-dialog)은 폭 · 바탕, 안쪽 판(data-slot)은 여백 */
+  /* 58 드로어 · 59 bottom sheet — 다이얼로그(HeroUI drawer-dialog)는 너비 · 바탕, 안쪽 패널(data-slot)은 여백 */
   .kui-sheet {
     container: kui / inline-size;
     box-sizing: border-box;
@@ -219,7 +219,7 @@
     max-height: min(85dvh, 100%);
     border-radius: var(--kui-dlg-r) var(--kui-dlg-r) 0 0;
   }
-  /* 58 위 서랍(D9 · 결정 115) — 59 아래 시트를 위아래 뒤집은 꼴: 폭 100% · 높이 내용만큼 85dvh까지 · 아래 모서리 --dlg-r · 손잡이 없음 */
+  /* 58 위 드로어 — 59 bottom sheet를 위아래 뒤집은 형태: 너비 100% · 높이 내용만큼 85dvh까지 · 아래 radius --dlg-r · 손잡이 없음 */
   .kui-sheet[data-place="top"] {
     width: 100%;
     max-height: min(85dvh, 100%);
@@ -239,7 +239,7 @@
     padding: var(--kui-gut);
     padding-bottom: calc(var(--kui-gut) + env(safe-area-inset-bottom, 0px));
   }
-  /* 위 서랍은 노치 쪽이 위 — 위 여백과 × 자리에 safe-area-inset-top을 더한다 */
+  /* 위 드로어는 노치 쪽이 위 — 위 여백과 × 위치에 safe-area-inset-top을 더한다 */
   .kui-sheet[data-place="top"] > .kui-sheet-in {
     padding: var(--kui-gut);
     padding-top: calc(var(--kui-gut) + env(safe-area-inset-top, 0px));
@@ -252,7 +252,7 @@
   .kui-sheet[data-place="bottom"] .kui-dialog-header[data-close] {
     padding-inline-end: max(0px, calc(var(--kui-space-7) - var(--kui-gut)));
   }
-  /* 본문은 세로 스크롤 — 끌어 닫기는 머리 · 손잡이 · 아래 줄에서만(HeroUI drawer-body) */
+  /* 본문은 세로 스크롤 — 끌어 닫기는 헤더 · 손잡이 · 아래 줄에서만(HeroUI drawer-body) */
   .kui-sheet-body {
     touch-action: pan-y;
   }
@@ -263,8 +263,8 @@
     min-height: 24px;
   }
 
-  /* 60 아래 고정 막대 — 그림자는 견본의 값(만든 쪽 · Radix에 없음) */
-  /* 아래 몫(--_below) — 화면 아래에 먼저 붙은 막대(앱 막대)의 쉬는 높이 합. 부품이 적는다(결정 161 G14 — 쌓아 올림) */
+  /* 60 하단 고정 바 — 그림자는 데모의 값(만든 쪽 · Radix에 없음) */
+  /* 아래 몫(--_below) — 화면 아래에 먼저 sticky 바(앱 바)의 쉬는 높이 합. 컴포넌트가 적는다(쌓아 올림) */
   .kui-sticky {
     --_below: 0px;
     --_lift: 0px;
@@ -295,7 +295,7 @@
     position: sticky;
     bottom: calc(var(--_below) + var(--_gap));
   }
-  /* 60+ 저장 막대 — 바뀐 글 + 단추 둘 */
+  /* 60+ 저장 바 — 바뀐 글 + 버튼 둘 */
   .kui-sticky[data-look="save"] {
     --_gap: calc(var(--kui-space-2) + env(safe-area-inset-bottom, 0px));
     padding: var(--kui-k) var(--kui-gut);
@@ -454,7 +454,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* 움직임 줄이기 — 열고 닫는 움직임을 모두 뺀다 */
+  /* 동작 줄이기 — 열고 닫는 모션을 모두 뺀다 */
   @media (prefers-reduced-motion: reduce) {
     .kui-backdrop,
     .kui-dialog-container,
@@ -465,7 +465,7 @@
       transition: none !important;
     }
   }
-  /* 강제 색 — 그림자가 사라져도 경계가 남는다(05 20-6) */
+  /* 강제 색상 — 그림자가 사라져도 경계가 남는다(05 20-6) */
   @media (forced-colors: active) {
     .kui-dialog,
     .kui-sheet,

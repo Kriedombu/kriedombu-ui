@@ -11,7 +11,7 @@
   "layerEn": "Molecules",
   "part": {
     "slug": "otp-field",
-    "title": "인증번호 칸"
+    "title": "인증번호 필드"
   },
   "props": {
     "id": {
@@ -165,7 +165,7 @@
   "stories": [
     {
       "id": "otp-field--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { OTPField } from \"kriedombu-ui\"\n\n<OTPField label=\"인증번호\" name=\"otp\" onComplete={verify} />"
     },
     {

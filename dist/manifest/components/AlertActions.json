@@ -3,15 +3,15 @@
   "name": "AlertActions",
   "path": "dist/notice/Alert.d.ts",
   "import": "import { AlertActions } from \"kriedombu-ui\"",
-  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
-  "avoid": "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
-  "description": "알림 안 단추 줄",
+  "summary": "화면 안에 남는 얼럿 — 폼 거절 · 상태 안내 · 행마다 이유가 있는 거절",
+  "avoid": "잠깐 알림은 Toast · 필드 하나의 오류는 그 필드 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
+  "description": "얼럿 안 버튼 그룹",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
   "part": {
     "slug": "alert",
-    "title": "본문 알림",
+    "title": "본문 얼럿",
     "of": "Alert"
   },
   "props": {
@@ -53,7 +53,7 @@
     },
     {
       "id": "alert-actions--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { Alert, AlertActions, Button } from \"kriedombu-ui\"\n\n<Alert tone=\"danger\" title=\"결제를 마치지 못했습니다\" description=\"카드 한도를 확인해 주십시오.\">\n  <AlertActions>\n    <Button onPress={retry}>다시 결제</Button>\n  </AlertActions>\n</Alert>"
     }
   ]

@@ -6,7 +6,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { Menu } from "../overlay/Menu.js";
 import { useControlled } from "./use-controlled.js";
-/** 정렬(명세 31) — 원본 대런 어드민 toolbar.tsx SortMenu. 단추 글은 지금 값, 폭은 글 길이(2D) */
+/** 정렬(명세 31) — 원본 대런 어드민 toolbar.tsx SortMenu. 버튼 글은 지금 값, 너비는 글 길이(2D) */
 export function SortMenu({ options, value, defaultValue = "", onChange, label, isDisabled, ...rest }) {
     const copy = useCopy();
     const [picked, setPicked] = useControlled(value, defaultValue, onChange);

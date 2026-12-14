@@ -10,7 +10,7 @@ const TURN_MS = 600;
 /** 끝을 모를 때 처리 중을 푸는 시간 */
 const UNKNOWN_MS = 1200;
 /**
- * 연달아 다시 시도할 때의 쉬는 시간(W2 D2 71) — 쉰 뒤 30초 안에 다시 누르면 이어 센다. 두 번까지는 쉬지 않고,
+ * 연달아 다시 시도할 때의 쉬는 시간 — 쉰 뒤 30초 안에 다시 누르면 이어 센다. 두 번까지는 쉬지 않고,
  * 세 번째부터 2 · 4 · 8 · 16초, 그 뒤로는 30초에서 멈춘다(지수 물러남 + 상한 — AWS Well-Architected REL05-BP03 · 권고 기록)
  */
 const FREE = 2;
@@ -19,12 +19,12 @@ const REST_MAX_MS = 30_000;
 const STREAK_MS = 30_000;
 const retryRest = (n) => n <= FREE ? 0 : Math.min(REST_BASE_MS * 2 ** (n - FREE - 1), REST_MAX_MS);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-/** 실패는 부르는 쪽의 오류 자리가 알린다 — 여기서는 다시 누를 수 있게만 */
+/** 실패는 호출하는 쪽의 오류 영역이 알린다 — 여기서는 다시 누를 수 있게만 */
 const quiet = (e) => {
     if (process.env.NODE_ENV !== "production")
         console.error(e);
 };
-/** 도는 화살표가 지금 바퀴를 마칠 때 — 그림이 없거나 사건이 오지 않으면(숨은 탭 · 움직임이 멈춘 엔진) 한 바퀴 시간 뒤 */
+/** 도는 화살표가 지금 바퀴를 마칠 때 — 그림이 없거나 사건이 오지 않으면(숨은 탭 · 모션이 멈춘 엔진) 한 바퀴 시간 뒤 */
 const turnDone = (icon) => new Promise((done) => {
     const t = setTimeout(finish, TURN_MS + 100);
     function finish() {
@@ -67,7 +67,7 @@ export function RetryButton({ onRetry, label, variant = "outline", size = "md", 
             s.n = 0;
         s.n++;
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        // 처리 중 내내 글과 화살표가 그대로 있고 화살표만 돈다 — 가운데 도는 표시로 바꾸지 않는다(W2 D2 71). 움직임 줄이기면 돌지 않는다
+        // 처리 중 내내 글과 화살표가 그대로 있고 화살표만 돈다 — 가운데 스피너로 바꾸지 않는다. 동작 줄이기면 돌지 않는다
         setPhase("busy");
         let work;
         try {
@@ -86,7 +86,7 @@ export function RetryButton({ onRetry, label, variant = "outline", size = "md", 
         const restMs = retryRest(s.n);
         s.at = Date.now();
         if (restMs) {
-            // 쉬는 동안도 누름은 나가지 않는다 — 끝나면 위 효과가 idle로
+            // 쉬는 동안도 press는 나가지 않는다 — 끝나면 위 효과가 idle로
             running.current = true;
             restEnd.current = Date.now() + restMs;
             setLeft(Math.ceil(restMs / 1000));
@@ -98,7 +98,7 @@ export function RetryButton({ onRetry, label, variant = "outline", size = "md", 
     const name = label ?? copy.retry.label;
     const resting = phase === "rest";
     const busy = phase === "busy";
-    // 앱이 준 이름(「사업자등록증.pdf 다시 시도」)을 지우지 않는다 — 쉼 · 처리 중 말은 그 이름 뒤에(결정 174 C1)
+    // 앱이 준 이름(「사업자등록증.pdf 다시 시도」)을 지우지 않는다 — 쉼 · 처리 중 말은 그 이름 뒤에
     const own = rest["aria-label"];
     const icon = _jsx(RotateCw, { size: 16, className: "kui-retry-icon" });
     return (_jsx(Button, { ...domProps(rest, "retry-button"), ref: button, "data-turning": busy ? "" : undefined, "data-resting": resting ? "" : undefined, "aria-disabled": resting || undefined, "aria-label": resting
@@ -106,6 +106,6 @@ export function RetryButton({ onRetry, label, variant = "outline", size = "md", 
             : busy && own
                 ? copy.iconButton.pendingName(own, copy.button.pending)
                 : own, variant: variant, size: size, isPending: busy, 
-        // 쉬는 동안의 글로 폭이 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
+        // 쉬는 동안의 글로 너비가 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
         labels: [name, copy.retry.wait(Math.ceil(REST_MAX_MS / 1000))], startIcon: iconPlacement === "start" ? icon : undefined, endIcon: iconPlacement === "end" ? icon : undefined, onPress: press, children: resting ? copy.retry.wait(left) : name }));
 }

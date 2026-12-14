@@ -3,7 +3,7 @@
   "name": "AspectRatio",
   "path": "dist/photo/AspectRatio.d.ts",
   "import": "import { AspectRatio } from \"kriedombu-ui\"",
-  "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리표시",
+  "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리 표시자",
   "avoid": "그 밖의 비율(지도 · 21:9 동영상)은 앱",
   "description": "",
   "jsDocTags": {},
@@ -11,7 +11,7 @@
   "layerEn": "Atoms",
   "part": {
     "slug": "aspect-ratio",
-    "title": "비율 틀"
+    "title": "이미지 영역 비율"
   },
   "props": {
     "id": {
@@ -63,7 +63,7 @@
   "stories": [
     {
       "id": "aspect-ratio--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { AspectRatio } from \"kriedombu-ui\"\n\n<AspectRatio ratio=\"1:1\">{media}</AspectRatio>"
     },
     {

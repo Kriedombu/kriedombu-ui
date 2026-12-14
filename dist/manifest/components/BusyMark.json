@@ -35,7 +35,7 @@
       "defaultValue": {
         "value": "true"
       },
-      "description": "보일 때만 렌더 — 자리는 지킴"
+      "description": "보일 때만 렌더 — 영역은 지킴"
     }
   },
   "passthrough": [
@@ -55,7 +55,7 @@
   "stories": [
     {
       "id": "busy-mark--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { BusyMark } from \"kriedombu-ui\"\n\n<BusyMark label=\"불러오는 중\" isVisible={loading} />"
     },
     {

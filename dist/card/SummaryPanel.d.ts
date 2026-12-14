@@ -7,7 +7,7 @@ export type SummaryPanelProps = DomProps & {
     /** 제목 아래 번호 등 */
     meta?: ReactNode;
     children?: ReactNode;
-    /** 단추 줄 — 판(부모 480 이하)에서 꽉 찬다 */
+    /** 버튼 그룹 — 패널(부모 480 이하)에서 꽉 찬다 */
     footer?: ReactNode;
 };
 export declare function SummaryPanel({ title, headingLevel, meta, children, footer, ...rest }: SummaryPanelProps): import("react").JSX.Element;
@@ -16,14 +16,14 @@ export type AsidePanelProps = DomProps & {
     "aria-label": string;
     children: ReactNode;
 };
-/** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다 */
+/** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 패널은 section이 된다 */
 export declare function AsidePanel({ children, ...rest }: AsidePanelProps): import("react").JSX.Element;
 export type Activity = {
-    /** 누가(사람 이름) — 얼굴 사진은 여기에만 */
+    /** 누가(사람 이름) — 아바타는 여기에만 */
     who: string;
     /** 무엇을 */
     what: ReactNode;
-    /** 언제 — 글 꼴은 앱 */
+    /** 언제 — 글 형식은 앱 */
     when: ReactNode;
 };
 export type ActivityPanelProps = DomProps & {

@@ -1,16 +1,16 @@
-// 조립 검사 자료 — 만들어진 이름 · 역할 · 자리(kui-names.json)를 집합으로. 린트 규칙 · 렌더 검사가 부른다
+// 컴포지션 검사 데이터 — 만들어진 이름 · 역할 · 슬롯(kui-names.json)를 집합으로. 린트 규칙 · 렌더 검사가 import한다
 import NAMES from "./kui-names.json" with { type: "json" };
-/** 계약의 부품 이름(모든 진입점) */
+/** 계약의 컴포넌트 이름(모든 진입점) */
 export const KUI_COMPONENTS = new Set(NAMES.components);
 /** 색 역할 이름 */
 export const KUI_ROLES = new Set(NAMES.roles);
 /** 테마 그림자 이름(--shadow-이름 — `shadow-이름`이 색 역할과 겹쳐도 그림자) */
 export const KUI_SHADOWS = new Set(NAMES.shadows);
-/** 부품 자리 이름(data-slot) */
+/** 컴포넌트 슬롯 이름(data-slot) */
 export const KUI_SLOTS = new Set(NAMES.slots);
-/** 표면 부품 이름 → 뿌리 자리 이름 */
+/** 서피스 컴포넌트 이름 → 루트 슬롯 이름 */
 export const KUI_SURFACES = NAMES.surfaces;
-/** 표면 부품 이름 */
+/** 서피스 컴포넌트 이름 */
 export const KUI_SURFACE_NAMES = new Set(Object.keys(NAMES.surfaces));
-/** 자리 규칙(조립 필드 allowedIn · mustNotContain을 자리 이름으로 편 것) — 렌더 검사 ⑤ */
+/** 슬롯 규칙(컴포지션 필드 allowedIn · mustNotContain을 슬롯 이름으로 편 것) — 렌더 검사 ⑤ */
 export const KUI_PLACEMENT = NAMES.placement;

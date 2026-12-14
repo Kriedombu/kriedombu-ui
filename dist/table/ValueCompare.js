@@ -15,7 +15,7 @@ export function ValueCompare({ label, items, leftLabel, rightLabel, showSame = t
     const strong = (s, side) => (s === "different" && (emphasize === "both" || emphasize === side)) ||
         (s === "onlyLeft" && side === "left") ||
         (s === "onlyRight" && side === "right");
-    // 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로(결정 174 C6)
+    // 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로
     const value = (v) => (blank(v) ? _jsx(EmptyValue, {}) : v);
     if (!rows.length)
         return (_jsx("div", { ...domProps(rest, "value-compare"), "data-empty": "", children: empty ?? _jsx(EmptyState, { variant: "line", title: copy.list.emptyNone }) }));

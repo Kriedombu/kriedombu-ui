@@ -121,14 +121,14 @@
       "tsType": {
         "name": "readonly ComboBoxOption[]"
       },
-      "description": "보기 목록"
+      "description": "옵션 목록"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "description": "선택한 값(조절됨)"
+      "description": "선택한 값(제어됨)"
     },
     "defaultValue": {
       "required": false,
@@ -157,7 +157,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "맞는 보기가 없을 때의 글"
+      "description": "맞는 옵션이 없을 때의 글"
     },
     "placeholder": {
       "required": false,
@@ -184,7 +184,7 @@
   "stories": [
     {
       "id": "combo-box--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ComboBox } from \"kriedombu-ui\"\n\n<ComboBox label=\"거래처\" name=\"client\" options={CLIENTS} onChange={setClient} />"
     },
     {

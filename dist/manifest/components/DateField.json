@@ -3,7 +3,7 @@
   "name": "DateField",
   "path": "dist/input/DateField.d.ts",
   "import": "import { DateField } from \"kriedombu-ui\"",
-  "summary": "날짜 하나를 년 · 월 · 일 칸으로 받을 때(달력 패널은 선택)",
+  "summary": "날짜 하나를 년 · 월 · 일 세그먼트로 받을 때(달력 패널은 선택)",
   "avoid": "기간은 DateRange · 시각은 TimeField",
   "description": "",
   "jsDocTags": {},
@@ -127,7 +127,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "값(「2026-12-01」 꼴)"
+      "description": "값(「2026-12-01」 형식)"
     },
     "defaultValue": {
       "required": false,
@@ -192,7 +192,7 @@
   "stories": [
     {
       "id": "date-field--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { DateField, dateText } from \"kriedombu-ui\"\n\n<DateField label=\"희망 납기\" name=\"due\" withCalendar />\n<p>{dateText(due, { style: \"monthDay\", weekday: true, today })}까지 받습니다.</p>"
     },
     {

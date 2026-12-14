@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 60 아래 고정 막대 — 대런 웹 product/cart-picker.tsx:277-862 · 되살림-A 60r. 담기 · 거절 · 서버 확인은 앱
+// 60 하단 고정 바 — 대런 웹 product/cart-picker.tsx:277-862 · 복원-A 60r. 담기 · 거절 · 서버 확인은 앱
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Children, cloneElement, Fragment, isValidElement, useEffect, useEffectEvent, useId, useRef, useState, } from "react";
 import { focusMain } from "../behavior/refocus.js";
@@ -11,13 +11,13 @@ import { domProps } from "../core/dom-props.js";
 import { WillRemove } from "./StickyBarItem.js";
 import { observeSize } from "../core/observe-size.js";
 import { dropPageVar, onBottomTotal, setPageVar } from "../layout/page-vars.js";
-/** 두 번 누름이 밀려 올라온 다음 줄까지 제거하지 않게 하는 때(ms) */
+/** 두 번 클릭이 밀려 올라온 다음 항목까지 제거하지 않게 하는 때(ms) */
 const AGAIN_MS = 500;
 const flat = (node) => Children.toArray(node).flatMap((c) => isValidElement(c) && c.type === Fragment
     ? flat(c.props.children)
     : [c]);
 const isButton = (c) => isValidElement(c) && typeof c.type !== "string";
-/** 처리 중인 단추가 있으면 다른 단추는 비활성 */
+/** 처리 중인 버튼이 있으면 다른 버튼은 비활성 */
 function lockOthers(children) {
     const items = flat(children);
     if (!items.some((c) => isButton(c) && c.props.isPending))
@@ -26,7 +26,7 @@ function lockOthers(children) {
         ? cloneElement(c, { isDisabled: true })
         : c);
 }
-/** 스크롤되는 틀 — 없으면 null(문서) */
+/** 스크롤되는 템플릿 — 없으면 null(문서) */
 function frameOf(el) {
     for (let p = el.parentElement; p && p !== document.body; p = p.parentElement)
         if (/(auto|scroll)/.test(getComputedStyle(p).overflowY))
@@ -47,10 +47,10 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
     const [own, setOwn] = useState(defaultExpanded);
     const open = isExpanded ?? own;
     const hasDetail = flat(detail).length > 0;
-    // 막대 높이를 적는다 — 틀 안 sticky는 그 틀에, 아니면 쪽 변수 장부(114 usePageVar와 같은 장부)에.
-    //  --kui-float-h(막대 윗변 · 글쇠판 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 초점과 앵커를 막대 위에 둔다.
-    //  고정(fixed)이면 쉬는 높이(막대 + 띄움 — 글쇠판 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
-    //  문서 끝 여백은 html padding-bottom 한 곳(결정 161 G14 · WCAG C43). 앱 막대가 아래에 있으면 그 위로 쌓인다(--_below)
+    // 바 높이를 적는다 — 템플릿 안 sticky는 그 템플릿에, 아니면 페이지 변수 장부(114 usePageVar와 같은 장부)에.
+    //  --kui-float-h(바 윗변 · 키버전 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 포커스와 앵커를 바 위에 둔다.
+    //  고정(fixed)이면 쉬는 높이(바 + 띄움 — 키버전 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
+    //  문서 끝 여백은 html padding-bottom 한 곳(WCAG C43). 앱 바가 아래에 있으면 그 위로 쌓인다(--_below)
     useEffect(() => {
         const el = bar.current;
         if (!el)
@@ -60,7 +60,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
         let below = 0;
         let lifted = 0;
         const write = () => {
-            // 계산된 bottom = 아래 몫(--_below) + 띄움(--_gap) + 글쇠판 올림(--_lift)
+            // 계산된 bottom = 아래 몫(--_below) + 띄움(--_gap) + 키버전 올림(--_lift)
             const bottom = parseFloat(getComputedStyle(el).bottom) || 0;
             const h = el.offsetHeight;
             const top = Math.ceil(h + bottom);
@@ -82,7 +82,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
         };
         write();
         const stop = observeSize(el, write);
-        // 문서에 붙은 sticky — 화면 아래 고정 막대(앱 막대 · 다른 StickyBar) 위에 붙는다
+        // 문서에 붙은 sticky — 화면 하단 고정 바(앱 바 · 다른 StickyBar) 위에 붙는다
         const unlisten = position === "sticky" && !frame
             ? onBottomTotal((total) => {
                 below = total;
@@ -90,7 +90,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
                 write();
             })
             : null;
-        // 화면 글쇠판이 올라오면 그 위로(핀치 확대는 세지 않는다)
+        // 화면 키판이 올라오면 그 위로(핀치 확대는 세지 않는다)
         const vv = window.visualViewport;
         const lift = () => {
             const up = vv && Math.abs(vv.scale - 1) < 0.01
@@ -119,7 +119,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
             }
         };
     }, [position]);
-    // 키보드 초점이 막대에 가리면 올린다. 마우스 · 터치로 누르는 도중 화면을 옮기면 손을 뗄 때 다른 곳이 눌린다
+    // 키보드 포커스가 바에 가리면 올린다. 마우스 · 터치로 누르는 도중 화면을 옮기면 손을 뗄 때 다른 곳이 눌린다
     useEffect(() => {
         let byPointer = false;
         const onPointer = () => {
@@ -137,7 +137,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
                 isInside.current = true;
                 return;
             }
-            // 확인 창 · 토스트는 막대가 사라진 뒤 돌아갈 곳이 아니다
+            // 확인 다이얼로그 · 토스트는 바가 사라진 뒤 돌아갈 곳이 아니다
             if (t.closest(OUTSIDE))
                 return;
             isInside.current = false;
@@ -159,7 +159,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
             document.removeEventListener("focusin", onFocus);
         };
     }, []);
-    // 막대가 사라지면 그 안의 초점이 갈 곳을 잃는다 — 열린 창이 다 닫힌 뒤 막대 밖 마지막 칸으로
+    // 바가 사라지면 그 안의 포커스가 갈 곳을 잃는다 — 열린 다이얼로그가 다 닫힌 뒤 바 밖 마지막 필드로
     const hidden = useEffectEvent((el) => {
         const wasInside = isInside.current;
         const to = last.current;
@@ -194,7 +194,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
         const el = bar.current;
         return () => hidden(el);
     }, []);
-    // 줄을 제거하면 다음(없으면 앞) 줄의 같은 단추로
+    // 항목을 제거하면 다음(없으면 앞) 항목의 같은 버튼으로
     useEffect(() => {
         const g = gone.current;
         if (!g || g.li.isConnected)
@@ -229,12 +229,12 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
                             onExpandedChange?.(!open);
                         }, children: [detailLabel, _jsx("span", { className: "kui-sr-only", children: open ? copy.stickyBar.collapse : copy.stickyBar.expand })] })), onClear && (_jsx(Button, { variant: "text", tone: "danger", "data-slot": "sticky-bar-clear", onPress: onClear, children: clearLabel ?? copy.stickyBar.clear }))] })), hasDetail && (_jsx("div", { className: "kui-sticky-fold", "data-slot": "sticky-bar-fold", "data-open": open ? "" : undefined, inert: !open, children: _jsx("div", { className: "kui-sticky-fold-in", children: _jsx(WillRemove.Provider, { value: willRemove, children: _jsx("ul", { ref: list, id: listId, "aria-label": copy.stickyBar.list, className: "kui-sticky-list", children: detail }) }) }) })), _jsxs("div", { className: "kui-sticky-foot", children: [hasSummary && (_jsxs("p", { className: "kui-sticky-sum", "data-slot": "sticky-bar-summary", children: [_jsxs("span", { className: "kui-sticky-total", children: [label !== undefined && _jsx("span", { children: label }), summaryValue !== undefined && (_jsx("strong", { className: "kui-sticky-value", children: summaryValue }))] }), summaryNote && (_jsx("span", { className: "kui-sticky-note", children: summaryNote }))] })), _jsx(ButtonGroup, { children: lockOthers(children) })] })] }));
 }
-/** 아래 고정 막대 — 합계와 주 동작을 늘 보인다. changed를 주면 저장 막대(60+) */
+/** 하단 고정 바 — 합계와 주요 액션을 늘 보인다. changed를 주면 저장 바(60+) */
 export function StickyBar(props) {
     const copy = useCopy();
     const { changed } = props;
     const isShown = changed === undefined || changed > 0;
-    // 나타날 때 한 번만 읽는다(05 50-8) — 늘 있는 자리에 처음 수만 적는다
+    // 나타날 때 한 번만 읽는다(05 50-8) — 늘 있는 영역에 처음 수만 적는다
     const [seen, setSeen] = useState(isShown);
     const [first, setFirst] = useState(0);
     if (seen !== isShown) {

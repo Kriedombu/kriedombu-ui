@@ -1,14 +1,14 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 91 슬라이드(가로 넘김 줄) — 가로 스크롤 스냅 + 이전 · 다음 단추 + 점. 대런 웹 components/kit/rail.tsx:35-270
-// 저절로 넘기지 않는다(WCAG 2.2.2) · 단추는 한 화면씩 · 끝에 닿은 단추는 aria-disabled(초점이 남는다) · 다 들어가면 단추 · 점을 그리지 않는다
-// 터치 = (hover: none)에서는 점만(점이 없으면 단추) · 점은 20까지, 넘으면 「n / m」(05 40-21)
-// 칸 너비(itemSize · D9 · 결정 115): sm 160(견본 91) · md 200 · lg 240(94 CardGrid md · lg의 640 이상 최소 폭) — 고정 폭이라 끝 칸이 잘려 보여 넘길 것이 있음을 알림
-//   (Material 3 Carousel 「uncontained」) · full = 한 칸이 줄 폭 전체(배너 — 사이 0 · 한 번에 한 칸씩 멈춤 scroll-snap-stop)
-// 앞뒤 화살표(controls="sides" · D9): 줄 양 끝 위에 겹친 이전 · 다음(90 Gallery의 화살표 꼴 그대로). 차례는 이전 → 다음 → 줄(머리 단추와 같음).
-//   끝에 닿은 쪽은 aria-disabled로 초점은 남기고, 초점이 없으면 감춘다(칸을 가리지 않게)
-// 역할: 제목으로 이름 붙은 region(section) + 초점 받는 목록(이름 rail.list). 칸이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 줄이라
-//   APG Carousel(슬라이드 group · roledescription)을 쓰지 않는다 — 캐러셀이라 밝히고 슬라이드 역할을 빠뜨리던 꼴을 걷음(D5 찾은 것 7 · 22)
+// 91 슬라이드(가로 스크롤 줄) — 가로 스크롤 스냅 + 이전 · 다음 버튼 + 점. 대런 웹 components/kit/rail.tsx:35-270
+// 자동으로 슬라이드하지 않는다(WCAG 2.2.2) · 버튼은 한 화면씩 · 끝에 닿은 버튼은 aria-disabled(포커스가 남는다) · 다 들어가면 버튼 · 점을 그리지 않는다
+// 터치 = (hover: none)에서는 점만(점이 없으면 버튼) · 점은 20까지, 넘으면 「n / m」(05 40-21)
+// 항목 너비(itemSize): sm 160(데모 91) · md 200 · lg 240(94 CardGrid md · lg의 640 이상 최소 너비) — 고정 너비이라 끝 항목이 잘려 보여 넘길 것이 있음을 알림
+//   (Material 3 Carousel 「uncontained」) · full = 한 항목이 줄 너비 전체(배너 — 사이 0 · 한 번에 한 항목씩 멈춤 scroll-snap-stop)
+// 앞뒤 화살표(controls="sides"): 줄 양 끝 위에 겹친 이전 · 다음(90 Gallery의 화살표 형태 그대로). 차례는 이전 → 다음 → 줄(헤더 버튼과 같음).
+//   끝에 닿은 쪽은 aria-disabled로 포커스는 남기고, 포커스가 없으면 숨긴다(항목을 가리지 않게)
+// 역할: 제목으로 이름 붙은 region(section) + 포커스 받는 목록(이름 rail.list). 항목이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 줄이라
+//   APG Carousel(슬라이드 group · roledescription)을 쓰지 않는다 — 캐러셀이라 밝히고 슬라이드 역할을 빠뜨리던 패턴을 제거
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Children, useCallback, useEffect, useId, useRef, useState, } from "react";
 import { buttonAttrs } from "../button/attrs.js";
@@ -30,7 +30,7 @@ export function Rail({ title, headingLevel = 2, description, action, label, cont
     });
     const measure = useCallback(() => {
         const el = ref.current;
-        // 폭 0(접힌 칸 안)은 재지 않는다 — 나누면 쪽 수가 무한대(대런 :89-93)
+        // 너비 0(접힌 영역 안)은 측정하지 않는다 — 나누면 페이지 수가 무한대(대런 :89-93)
         if (!el || el.clientWidth <= 0)
             return;
         const width = el.clientWidth;
@@ -51,7 +51,7 @@ export function Rail({ title, headingLevel = 2, description, action, label, cont
             return;
         return observeSize(el, measure);
     }, [measure]);
-    // 칸 수가 바뀌면 다시 잰다(줄 폭은 그대로라 관찰이 부르지 않는다)
+    // 항목 수가 바뀌면 다시 측정한다(줄 너비는 그대로라 관찰이 호출하지 않는다)
     useEffect(measure, [measure, items.length]);
     if (!items.length)
         return null;

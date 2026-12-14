@@ -11,7 +11,7 @@ export function SummaryPanel({ title, headingLevel = 2, meta, children, footer, 
             return (_jsxs("div", { className: "kui-summary-head", children: [_jsx(Heading, { id: id, className: "kui-panel-title", children: title }), meta && _jsx("div", { className: "kui-summary-meta", children: meta })] }));
         }, children: [children, footer && _jsx("div", { className: "kui-summary-footer", children: footer })] }));
 }
-/** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다 */
+/** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 패널은 section이 된다 */
 export function AsidePanel({ children, ...rest }) {
     return (_jsx("aside", { ...domProps(rest, "aside-panel"), className: "kui-aside", children: _jsx(InAsideProvider, { value: true, children: children }) }));
 }

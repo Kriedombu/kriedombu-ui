@@ -28,9 +28,9 @@ export declare function useSave<B>({ send, doneMessage, failed, refresh, focus, 
     failed: SaveProblem;
     /** 성공 뒤 값을 다시 받기(앱의 router.refresh) */
     refresh?: () => void;
-    /** 오류가 있을 때 초점 — 첫 칸 또는 오류 요약(앱이 요약에 준다) */
+    /** 오류가 있을 때 포커스 — 첫 필드 또는 오류 요약(앱이 요약에 준다) */
     focus?: "field" | "summary";
-    /** 거절을 앱이 먼저 본다 — true를 돌려주면 알림을 띄우지 않는다(화면을 옮긴 때 등) */
+    /** 거절을 앱이 먼저 본다 — true를 돌려주면 얼럿을 띄우지 않는다(화면을 옮긴 때 등) */
     onReject?: (problem: SaveProblem) => boolean | void;
 }): {
     errors: SaveErrors;

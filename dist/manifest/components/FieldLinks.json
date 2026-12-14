@@ -5,7 +5,7 @@
   "import": "import { FieldLinks } from \"kriedombu-ui\"",
   "summary": "한 줄 글을 받을 때 — 라벨 · 도움말 · 오류 · 주의를 함께",
   "avoid": "여러 줄은 TextArea · 수는 AmountInput · QuantityField · 값이 정해져 있으면 Select",
-  "description": "오류 글 안의 링크 묶음 — 링크끼리 줄을 나누지 않는다(13r-2)",
+  "description": "오류 글 안의 링크 그룹 — 링크끼리 줄을 나누지 않는다(13r-2)",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
@@ -39,12 +39,12 @@
     },
     {
       "id": "field-links--2",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { AppLink, Field, FieldLinks } from \"kriedombu-ui\"\n\n<Field\n  label=\"사업자 등록 번호\"\n  name=\"biz\"\n  errorMessage={\n    <>\n      이미 등록된 번호입니다.{\" \"}\n      <FieldLinks>\n        <AppLink href=\"/login\">로그인</AppLink> · <AppLink href=\"/help/biz\">번호 문의</AppLink>\n      </FieldLinks>\n    </>\n  }\n/>"
     },
     {
       "id": "field-links--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { AppLink, FieldLinks, TextArea } from \"kriedombu-ui\"\n\n<TextArea\n  label=\"요청 사항\"\n  name=\"memo\"\n  errorMessage={\n    <>\n      500자까지 적을 수 있습니다.{\" \"}\n      <FieldLinks>\n        <AppLink href=\"/help/order\">주문 도움말</AppLink>\n      </FieldLinks>\n    </>\n  }\n/>"
     }
   ]

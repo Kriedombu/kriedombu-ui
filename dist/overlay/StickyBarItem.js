@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-// 60 막대 목록의 한 줄 — 되살림-A 60r. 이름은 한 줄 말줄임(잘렸을 때만 풍선 — 05 30-1)
+// 60 바 목록의 한 항목 — 복원-A 60r. 이름은 한 줄 말줄임(잘렸을 때만 툴팁 — 05 30-1)
 import { Minus, Plus } from "lucide-react";
 import { createContext, useContext, useRef } from "react";
 import { AppLink } from "../behavior/aria-router.js";
@@ -11,13 +11,13 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { SrGap } from "../core/sr-gap.js";
 import { Tooltip } from "./Tooltip.js";
-/** 제거하기 전 — 막대가 다음 초점을 기억한다. 두 번 누름이면 false */
+/** 제거하기 전 — 바가 다음 포커스를 기억한다. 두 번 클릭이면 false */
 export const WillRemove = createContext(() => true);
 function ItemName({ name, href }) {
     const [ref, isCut] = useCut(name);
     return (_jsx(Tooltip, { content: name, describes: false, isDisabled: !isCut, opensOnTouch: !href, children: href ? (_jsx(AppLink, { ref: ref, href: href, "data-slot": "sticky-bar-name", className: "kui-sticky-name", children: name })) : (_jsx("span", { ref: ref, "data-slot": "sticky-bar-name", className: "kui-sticky-name", tabIndex: isCut ? 0 : undefined, children: name })) }));
 }
-/** −/+ — 막힌 것도 초점을 받아 까닭이 읽힌다 */
+/** −/+ — 막힌 것도 포커스를 받아 이유가 읽힌다 */
 function Nudge({ slot, label, icon, lock, onPress, }) {
     const copy = useCopy();
     return (_jsx(IconButton, { "data-slot": slot, "data-locked": lock ? "" : undefined, tooltip: false, label: lock ? copy.stickyBar.locked(label, lock) : label, icon: icon, "aria-disabled": lock ? true : undefined, onPress: lock ? undefined : onPress }));

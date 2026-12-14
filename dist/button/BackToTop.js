@@ -1,7 +1,7 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
-// 맨 위로 — 원본 대런 웹 components/site/back-to-top.tsx를 옮겼다. 틀이 화면에 한 번 둔다
-// 한 화면 넘게 내렸을 때만 문서에 있고, 같은 세로 줄에 떠 있는 것(토스트 · 아래 막대) 위로 비키고, 창이 열린 동안 감춘다
+// 맨 위로 — 원본 대런 웹 components/site/back-to-top.tsx를 옮겼다. 템플릿이 화면에 한 번 둔다
+// 한 화면 넘게 내렸을 때만 문서에 있고, 같은 세로 줄에 떠 있는 것(토스트 · 하단 바) 위로 비키고, 오버레이가 열린 동안 숨긴다
 import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -58,14 +58,14 @@ export function BackToTop({ mainId = "main", offset = 16, label, ...rest }) {
             }
             update();
         };
-        // 사람이 스크롤을 넘겨받으면 그 자리에서 그만둔다(Enter · Space는 이 단추를 누르는 글쇠)
+        // 사람이 스크롤을 넘겨받으면 그 자리에서 그만둔다(Enter · Space는 이 버튼을 누르는 키)
         const takeOver = (e) => {
             if (!going.current)
                 return;
             if (e instanceof KeyboardEvent && !SCROLL_KEYS.has(e.key))
                 return;
             going.current = null;
-            // 같은 자리로는 파이어폭스가 부드러운 스크롤을 멈추지 않는다 — 1px 옮겨 멈춘다
+            // 같은 위치로는 파이어폭스가 부드러운 스크롤을 멈추지 않는다 — 1px 옮겨 멈춘다
             window.scrollTo({ top: window.scrollY - 1, behavior: "instant" });
             update();
         };
@@ -84,7 +84,7 @@ export function BackToTop({ mainId = "main", offset = 16, label, ...rest }) {
             window.removeEventListener("keydown", takeOver);
         };
     }, []);
-    // 열린 창이 있으면 감춘다 — 창 묶음이 <html data-kui-overlay>를 켜고 끈다(:has() 없이)
+    // 열린 오버레이가 있으면 숨긴다 — 오버레이 그룹이 <html data-kui-overlay>를 켜고 끈다(:has() 없이)
     useEffect(() => {
         const look = () => setCovered(isCovered());
         look();
@@ -142,7 +142,7 @@ export function BackToTop({ mainId = "main", offset = 16, label, ...rest }) {
                 clearTimeout(t);
         };
     }, [shown, offset]);
-    // 단추가 아래에서 차지하는 높이 — scroll-padding-bottom(base.css)이 Tab 초점을 단추 위에 둔다(SC 2.4.11)
+    // 버튼이 아래에서 차지하는 높이 — scroll-padding-bottom(base.css)이 Tab 포커스를 버튼 위에 둔다(SC 2.4.11)
     useEffect(() => {
         const el = ref.current;
         if (!shown || !el)
@@ -162,6 +162,6 @@ export function BackToTop({ mainId = "main", offset = 16, label, ...rest }) {
         const main = document.getElementById(mainId) ?? document.querySelector("main");
         main?.focus({ preventScroll: true });
     };
-    // 문서 끝에 — 본문 뒤라 Tab 순서가 마지막이고, 감싼 칸(컨테이너)이 고정 자리를 가두지 않는다
+    // 문서 끝에 — 본문 뒤라 Tab 순서가 마지막이고, 감싼 영역(컨테이너)이 고정 위치를 가두지 않는다
     return createPortal(_jsx("div", { ...domProps(rest, "back-to-top"), ...scope, ref: ref, className: "kui-back-to-top", style: { bottom, insetInlineEnd: offset }, children: _jsx(IconButton, { label: label ?? copy.backToTop.label, icon: _jsx(ArrowUp, { size: 16 }), tooltipPlacement: "start", onPress: toTop }) }), document.body);
 }

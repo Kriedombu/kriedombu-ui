@@ -25,8 +25,8 @@
       "tsType": {
         "name": "ProductPhoto"
       },
-      "description": "사진 — { src, fit } 값(컴포넌트가 Photo로 렌더 · 비율은 틀이 정함)",
-      "only": "갈래 1"
+      "description": "사진 — { src, fit } 값(컴포넌트가 Photo로 렌더 · 비율은 템플릿이 정함)",
+      "only": "유니언 멤버 1"
     },
     "href": {
       "required": true,
@@ -103,22 +103,22 @@
       "tsType": {
         "name": "PhotoRatio"
       },
-      "description": "그림 틀 비율(기본 1:1) — 격자 밖 카드만. CardGrid 안에서는 격자 photoRatio 하나가 정함(한 화면 한 비율)"
+      "description": "이미지 영역 비율(기본 1:1) — 그리드 밖 카드만. CardGrid 안에서는 그리드 photoRatio 하나가 정함(한 화면 한 비율)"
     },
     "orientation": {
       "required": false,
       "tsType": {
         "name": "\"vertical\" | \"horizontal\""
       },
-      "description": "vertical · horizontal(그림 왼쪽 96 — 리스트) — 격자 밖 카드만. CardGrid 안에서는 격자 orientation이 정함 · 꼴 variant flush · inset도 대개 CardGrid가 정함"
+      "description": "vertical · horizontal(그림 왼쪽 96 — 리스트) — 그리드 밖 카드만. CardGrid 안에서는 그리드 orientation이 정함 · variant flush · inset도 대개 CardGrid가 정함"
     },
     "media": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "photo 대신 아무 그림(Photo 시드 색 표지 등 — 그림 비율을 틀에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
-      "only": "갈래 2"
+      "description": "photo 대신 아무 그림(Photo 시드 색 플레이스홀더 등 — 그림 비율을 이미지 영역에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
+      "only": "유니언 멤버 2"
     }
   },
   "passthrough": [
@@ -142,12 +142,12 @@
   "stories": [
     {
       "id": "product-card--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { CardGrid, Price, ProductCard } from \"kriedombu-ui\"\n\n<CardGrid cardVariant=\"flush\" photoRatio=\"1:1\">\n  <ProductCard href=\"/p/1\" name=\"택배 박스 3호\" photo={{ src }} price={<Price value=\"1,200원\" />} />\n</CardGrid>"
     },
     {
       "id": "product-card--2",
-      "name": "황금 페이지 list-page",
+      "name": "예제 페이지 list-page",
       "snippet": "import { Price, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<ProductCard\n  key={p.id}\n  href={`${PATH}?id=${p.id}`}\n  name={p.name}\n  photo={{ src: null }}\n  description={p.note}\n  badges={\n    p.id === \"p02\" ? (\n      <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n    ) : undefined\n  }\n  price={<Price value={p.price} />}\n/>"
     },
     {

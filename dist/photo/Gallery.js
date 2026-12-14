@@ -1,9 +1,9 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 90 사진 넘김 — 큰 사진 한 장 + 좌우 단추 + 위치 + 작은 사진 줄. 대런 웹 product-gallery.tsx:33-243 · 되살림-A 90r
-// 넘김은 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 저절로 넘기지 않음 · 움직임 줄이기면 바로
-// 역할: APG Carousel(Grouped) — 뿌리 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
-//   작은 사진 단추는 이름 붙은 group(gallery.picker) 안, 지금 장의 단추는 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 결정 174 B4에서 바꿈)
+// 90 사진 슬라이드 — 큰 사진 한 장 + 좌우 버튼 + 위치 + 작은 사진 행. 대런 웹 product-gallery.tsx:33-243 · 복원-A 90r
+// 슬라이드는 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 자동으로 슬라이드하지 않음 · 동작 줄이기면 바로
+// 역할: APG Carousel(Grouped) — 루트 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
+//   작은 사진 버튼은 이름 붙은 group(gallery.picker) 안, 지금 장의 버튼은 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 바꿈)
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { buttonAttrs } from "../button/attrs.js";
@@ -12,12 +12,12 @@ import { domProps } from "../core/dom-props.js";
 import { motion } from "../core/motion.js";
 import { Photo, PhotoFill, photoA11y } from "./Photo.js";
 import { usePhotoLoad } from "./use-photo.js";
-/** 손가락 가로 거리(px) — 세로보다 커야 넘긴다 */
+/** 손가락 가로 거리(px) — 세로보다 커야 슬라이드한다 */
 const SWIPE = 40;
 function Slide({ image, i, n, at, label, fallbackIcon, slideRef, }) {
     const copy = useCopy();
     const [load, imgRef] = usePhotoLoad(image.large);
-    // 대체 글은 이름만 — 위치는 장의 이름(「1 / 5」)이 한 번 말한다(결정 174 C11 · 셋이던 위치 말을 하나로)
+    // 대체 글은 이름만 — 위치는 장의 이름(「1 / 5」)이 한 번 말한다(셋이던 위치 말을 하나로)
     const alt = label;
     const on = i === at;
     return (_jsx("div", { ref: slideRef, role: "group", "aria-roledescription": copy.gallery.slide, "aria-label": `${i + 1} / ${n}`, "aria-hidden": on ? undefined : true, inert: !on, "data-slot": "gallery-slide", "data-current": on || undefined, "data-photo": load.state, className: "kui-gallery-slide", children: _jsx("span", { className: "kui-gallery-photo", ...photoA11y(load.state, alt, copy.photo.failed), children: _jsx(PhotoFill, { alt: alt, fallbackIcon: fallbackIcon, loading: on ? "eager" : "lazy", isPriority: i === 0, load: load, imgRef: imgRef }) }) }));
@@ -39,7 +39,7 @@ export function Gallery({ label, images, index, defaultIndex = 0, onChange, rati
     const touch = useRef(null);
     // 벗어난 index는 끝 장(05 40-20)
     const at = Math.max(0, Math.min(index ?? own, n - 1));
-    // 그리기 전에 두 장을 건다 — 하던 움직임은 끝 상태로 놓고 새로
+    // 그리기 전에 두 장을 건다 — 하던 모션은 끝 상태로 놓고 새로
     useLayoutEffect(() => {
         for (const a of moving.current)
             a.finish();

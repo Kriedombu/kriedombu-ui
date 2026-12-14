@@ -1,8 +1,8 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 날짜 입력(명세 17) — 구획(년 · 월 · 일), withCalendar면 달력 판
-//  - 중복 id: react-aria DateField의 GroupContext를 HeroUI DateField.Group과 그 안 DateInput이 둘 다 읽는다 — 달력 없는 꼴의 바깥 상자는 평범한 div
-//  - 보이는 꼴 2026.11.25 · 값은 ISO 글. 일부만 채운 값 · 붙기 전 잠금 · 낼 때의 오류는 segment-field.tsx
+// 날짜 입력(명세 17) — 세그먼트(년 · 월 · 일), withCalendar면 달력 패널
+//  - 중복 id: react-aria DateField의 GroupContext를 HeroUI DateField.Group과 그 안 DateInput이 둘 다 읽는다 — 달력 없는 형태의 바깥 상자는 평범한 div
+//  - 보이는 형식 2026.11.25 · 값은 ISO 글. 일부만 채운 값 · 하이드레이션 전 잠금 · 낼 때의 오류는 segment-field.tsx
 import { endOfWeek, isSameDay, startOfWeek, today, } from "@internationalized/date";
 import { Calendar, DateField as HeroDateField, DatePicker as HeroDatePicker, } from "@heroui/react";
 import { Calendar as CalendarIcon } from "lucide-react";
@@ -34,7 +34,7 @@ function WeekKeys({ children }) {
             state.setFocusedDate(e.key === "Home" ? startOfWeek(d, locale) : endOfWeek(d, locale));
         }, children: children }));
 }
-/** 달력 — 오늘은 앱의 시간대 기준(테두리), 선택한 날은 선택한 칩과 같은 꼴 */
+/** 달력 — 오늘은 앱의 시간대 기준(테두리), 선택한 날은 선택한 칩과 같은 형태 */
 function CalendarPanel({ min, max, now, hasValue, }) {
     const copy = useCopy().date;
     return (_jsxs(Calendar, { className: "kui-calendar", minValue: readDate(min) ?? undefined, maxValue: readDate(max) ?? undefined, 
@@ -53,7 +53,7 @@ function CalendarPanel({ min, max, now, hasValue, }) {
 }
 export function DateField({ label, description, errorMessage, warningMessage, isRequired = false, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled = false, isReadOnly = false, isPending = false, name, form, autoComplete, value, defaultValue = "", onChange, onBlur, withCalendar = false, minValue, maxValue, id, ...rest }) {
     const copy = useCopy().date;
-    // 읽기 전용은 이름에 — NVDA는 날짜 조각(값조절기)의 읽기 전용을 말하지 않는다(결정 184)
+    // 읽기 전용은 이름에 — NVDA는 날짜 조각(값조절기)의 읽기 전용을 말하지 않는다
     const readOnly = useCopy().select.readOnly;
     const said = isReadOnly && readOnly;
     const scope = useScopeAttrs();
@@ -111,7 +111,7 @@ export function DateField({ label, description, errorMessage, warningMessage, is
             isReadOnly,
             isDisabled,
             isRequired,
-            // 붙기 전에는 구획을 잠근다(05 20-5) — 모양은 그대로
+            // 하이드레이션 전에는 세그먼트를 잠근다(05 20-5) — 모양은 그대로
             isPending: isPending || !ready,
         }),
         ref: rootRef,
@@ -147,7 +147,7 @@ export function DateField({ label, description, errorMessage, warningMessage, is
             setOpen(next);
         }, children: [head, _jsxs(Group, { className: "kui-box kui-date-box", children: [input, _jsx(HeroDatePicker.Trigger, { "aria-label": copy.openCalendar, className: "kui-date-trigger", children: _jsx(CalendarIcon, { size: 16, "aria-hidden": "true" }) })] }), foot, _jsx(HeroDatePicker.Popover, { ...scope, className: "kui-popover kui-date-popover", children: now && (_jsx(CalendarPanel, { min: minValue, max: maxValue, now: now, hasValue: inner !== null })) })] }));
 }
-/** 달력 없는 꼴의 상자 — Group이 아니라 div */
+/** 달력 없는 형태의 상자 — Group이 아니라 div */
 function DateBox({ children }) {
     return _jsx("div", { className: "kui-box kui-date-box", children: children });
 }

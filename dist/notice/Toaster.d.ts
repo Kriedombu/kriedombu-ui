@@ -7,5 +7,5 @@ export type ToasterProps = DomProps & {
     /** 보이는 수 — card 3 · pill 2. 넘친 것은 뒤에 숨고 시간은 간다 */
     maxVisible?: number;
 };
-/** @root 앱 뿌리에 하나 — 없으면 notify의 알림이 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
+/** @root 앱 루트에 하나 — 없으면 notify의 토스트가 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
 export declare function Toaster(props: ToasterProps): import("react").JSX.Element | null;

@@ -26,7 +26,7 @@ export function isAccepted(file, accept) {
             ? type.startsWith(t.slice(0, -1))
             : type === t);
 }
-/** 받을 수 있으면 null, 아니면 까닭 */
+/** 받을 수 있으면 null, 아니면 이유 */
 export function fileProblem(f, { accept, acceptLabel, maxSize }, copy) {
     if (accept && !isAccepted(f, accept))
         return copy.wrongType(acceptLabel ?? accept, f.name);
@@ -36,7 +36,7 @@ export function fileProblem(f, { accept, acceptLabel, maxSize }, copy) {
         return copy.blank(f.name);
     return null;
 }
-/** 입력에 파일을 넣는다 — 폼 데이터에 실리게(놓은 것 · 앞 파일 되살리기) */
+/** 입력에 파일을 넣는다 — 폼 데이터에 포함되게(놓은 것 · 앞 파일 복원) */
 export function putFiles(input, files) {
     const dt = new DataTransfer();
     for (const f of files)

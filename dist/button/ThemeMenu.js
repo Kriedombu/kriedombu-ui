@@ -8,7 +8,7 @@ import { IconButton } from "./IconButton.js";
 import { useMode } from "./use-mode.js";
 const ICONS = { system: Monitor, light: Sun, dark: Moon };
 const MODES = ["system", "light", "dark"];
-/** 시스템 설정 · 라이트 · 다크 — 하나를 선택하는 메뉴. 단추 그림은 <html data-theme-mode>로 정해 첫 그림부터 맞다 */
+/** 시스템 설정 · 라이트 · 다크 — 하나를 선택하는 메뉴. 버튼 그림은 <html data-theme-mode>로 정해 첫 렌더부터 맞다 */
 export function ThemeMenu({ variant = "ghost", modes = MODES, mode: given, onModeChange, ...rest }) {
     const copy = useCopy();
     const { mode, isControlled, setMode } = useMode({

@@ -1,6 +1,6 @@
 "use client";
 // 저장 폼 공통 — 읽기 · 검사 · 보내기(한 시도 한 키) · 결과(명세 105 · 대런 웹 settings-forms.tsx useSave)
-// 성공은 토스트(폼을 밀지 않음), 거절 · 오류는 폼 위 알림(result), 값은 그대로. 문제 코드는 앱이 onReject에서 본다
+// 성공은 토스트(폼을 밀지 않음), 거절 · 오류는 폼 위 얼럿(result), 값은 그대로. 문제 코드는 앱이 onReject에서 본다
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { notify } from "../notice/toast-store.js";
@@ -24,7 +24,7 @@ export function useSave({ send, doneMessage, failed, refresh, focus = "field", o
         const body = read(errs);
         if (Object.keys(errs).length)
             return showErrors(form, errs);
-        // 앞 시도의 오류를 걷은 뒤에도 틀린 칸(일부만 채운 날짜 — 값은 "")이 있으면 보내지 않는다
+        // 앞 시도의 오류를 제거한 뒤에도 틀린 필드(일부만 채운 날짜 — 값은 "")이 있으면 보내지 않는다
         flushSync(() => setErrors({}));
         if (focusFirstError(form))
             return;

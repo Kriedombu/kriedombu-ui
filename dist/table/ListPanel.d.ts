@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { type FilterChipsProps } from "../choice/FilterChips.tsx";
 import { type DomProps } from "../core/dom-props.ts";
 export type ListPanelProps = DomProps & {
-    /** 도구 줄과 검색 칸의 이름(05 30-33) — 「주문 필터」 */
+    /** 툴바와 검색 필드의 이름(05 30-33) — 「주문 필터」 */
     searchLabel: string;
-    /** 검색(19) · 필터 단추(36)들 */
+    /** 검색(19) · 필터 버튼(36)들 */
     toolbar?: ReactNode;
     /** 오른쪽 끝의 정렬(31 SortMenu) */
     sort?: ReactNode;

@@ -3,15 +3,15 @@
   "name": "Banner",
   "path": "dist/card/Banner.d.ts",
   "import": "import { Banner } from \"kriedombu-ui\"",
-  "summary": "block — 행사 · 기획전 · 단가표 같은 홍보 판 하나(표지 글 · 행동 둘까지 · 끝 칸 그림 · 슬라이드 Rail itemSize=\"full\"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)",
-  "avoid": "상태 알림 · 본문 안 알림은 Alert · 사이트 공지는 strip · 행동과 href를 함께(판 전체 링크 안에 버튼을 둘 수 없음) · 옆칸 회원 판은 Banner가 아니라 AsidePanel 안 Panel · LinkCard 조립",
+  "summary": "block — 행사 · 기획전 · 단가표 같은 홍보 패널 하나(eyebrow · 액션 둘까지 · 끝 영역 그림 · 슬라이드 Rail itemSize=\"full\"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)",
+  "avoid": "상태 얼럿 · 본문 안 얼럿은 Alert · 사이트 공지는 strip · 액션과 href를 함께(패널 전체 링크 안에 버튼을 둘 수 없음) · 사이드 영역 회원 패널은 Banner가 아니라 AsidePanel 안 Panel · LinkCard 컴포지션",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
   "part": {
     "slug": "banner",
-    "title": "배너 띠 · 얇은 안내 띠"
+    "title": "배너 밴드 · 얇은 안내 밴드"
   },
   "props": {
     "id": {
@@ -33,72 +33,72 @@
         "name": "ReactNode"
       },
       "description": "block의 제목 — href가 있으면 전체가 링크 · 위 짧은 분류 글은 eyebrow(20자 안쪽)",
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
       },
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "headingLevel": {
       "required": false,
       "tsType": {
         "name": "HeadingLevel"
       },
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "eyebrow": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 1 · 갈래 2"
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "media": {
       "required": false,
       "tsType": {
         "name": "BannerMedia"
       },
-      "description": "block 끝 칸 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
-      "only": "갈래 1 · 갈래 2"
+      "description": "block 끝 영역 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
+      "only": "유니언 멤버 1 · 유니언 멤버 2"
     },
     "href": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 1"
+      "only": "유니언 멤버 1"
     },
     "actions": {
       "required": true,
       "tsType": {
         "name": "readonly [BannerAction, BannerAction?]"
       },
-      "description": "block 행동 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 판 · href와 함께 못 씀",
-      "only": "갈래 2"
+      "description": "block 액션 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 패널 · href와 함께 못 씀",
+      "only": "유니언 멤버 2"
     },
     "text": {
       "required": true,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     },
     "shortText": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     },
     "action": {
       "required": false,
       "tsType": {
         "name": "BannerAction"
       },
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     },
     "aria-label": {
       "required": true,
@@ -106,7 +106,7 @@
         "name": "string"
       },
       "description": "strip의 이름(필수)",
-      "only": "갈래 3"
+      "only": "유니언 멤버 3"
     }
   },
   "passthrough": [
@@ -130,7 +130,7 @@
   "stories": [
     {
       "id": "banner--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Banner } from \"kriedombu-ui\"\n\n<Banner\n  eyebrow=\"겨울 기획전\"\n  title=\"겨울 신상품 최대 30% 할인\"\n  description=\"12월 31일까지 기획전 상품을 할인된 가격에 주문할 수 있습니다.\"\n  actions={[\n    { label: \"기획전 보기\", href: \"/sale\" },\n    { label: \"쿠폰 받기\", href: \"/coupon\" },\n  ]}\n  media={{ alt: \"\", seed: \"winter\", cover: { title: \"겨울 기획\", sub: \"12월\" } }}\n/>"
     },
     {

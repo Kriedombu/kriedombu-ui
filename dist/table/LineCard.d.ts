@@ -10,15 +10,15 @@ export type LineCardListProps = DomProps & {
     label: string;
     lines: readonly LineCardLine[];
     renderLine: (line: LineCardLine) => ReactNode;
-    /** false(또는 던짐)면 줄을 남기고 실패 줄을 보인다 */
+    /** false(또는 던짐)면 항목을 남기고 실패 줄을 보인다 */
     onRemove: (id: string) => Promise<Result> | Result;
-    /** false(또는 던짐)면 되살리지 않고 실패를 알림 줄에 보인다(05 30-17) */
+    /** false(또는 던짐)면 복원하지 않고 실패를 얼럿에 보인다(05 30-17) */
     onUndo: (id: string) => Promise<Result> | Result;
-    /** 저장 중인 줄 — 모든 줄의 수량은 읽기 전용(앱이 useLineCard().isBusy로), 삭제는 aria-disabled(05 30-16) */
+    /** 저장 중인 항목 — 모든 항목의 수량은 읽기 전용(앱이 useLineCard().isBusy로), 삭제는 aria-disabled(05 30-16) */
     busyId?: string | null;
     empty?: ReactNode;
 };
-/** 줄 안에서 — 저장 중인지(수량 칸을 읽기 전용으로) */
+/** 항목 안에서 — 저장 중인지(수량 필드를 읽기 전용으로) */
 export declare function useLineCard(): {
     isBusy: boolean;
     name: string;
@@ -44,7 +44,7 @@ export type LineCardProps = DomProps & {
         text?: ReactNode;
         onRetry?: () => void;
     };
-    /** 수량 칸(16) */
+    /** 수량 필드(16) */
     quantity?: ReactNode;
     /** 맞춤 안내(정중히 읽음) */
     adjusted?: ReactNode;

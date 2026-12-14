@@ -7,9 +7,9 @@ export type TotalsItem = {
 };
 export type TotalsListProps = DomProps & {
     items: readonly TotalsItem[];
-    /** 합계 줄 — null이고 줄도 없으면 empty */
+    /** 합계 행 — null이고 행도 없으면 empty */
     total: TotalsItem | null;
-    /** 합계 아래 보조 줄(지난 합계) */
+    /** 합계 아래 보조 행(지난 합계) */
     note?: ReactNode;
     empty?: ReactNode;
 };

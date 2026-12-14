@@ -13,7 +13,7 @@ function Badge({ count, max = 99, placement = "inline", ...rest }) {
         return null;
     return (_jsxs(_Fragment, { children: [_jsx("span", { ...domProps(rest, "count-badge"), "data-placement": placement, "aria-hidden": "true", className: "kui-count", children: n > max ? copy.countBadge.max(max) : n }), placement === "inline" && (_jsx("span", { className: "kui-sr-only", children: copy.countBadge.label(n) }))] }));
 }
-/** 아이콘 단추 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글) */
+/** 아이콘 버튼 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글) */
 export function CountBadgeAnchor({ count, max, label, children, ...rest }) {
     const copy = useCopy();
     const ownId = useId();

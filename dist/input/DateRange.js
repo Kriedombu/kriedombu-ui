@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 기간 선택(명세 18) — 날짜 칸 둘 + 묶음 오류 한 자리. 앞뒤가 바뀐 것은 앱이 판정해 errorMessage로
+// 기간 선택(명세 18) — 날짜 필드 둘 + 그룹 오류 한 위치. 앞뒤가 바뀐 것은 앱이 판정해 errorMessage로
 import { useEffect, useId, useRef, useState } from "react";
 import { useCopy } from "../copy/copy-context.js";
 import { dateText } from "./date-text.js";
@@ -22,7 +22,7 @@ export function DateRange({ label, showLabel = false, value, defaultValue = EMPT
         ? date.range(min, max)
         : description;
     const hasNote = Boolean(errorMessage || (warningMessage && !isInvalid) || help);
-    // 두 칸이 같은 때 알려도(폼 초기화) 앞의 것을 잃지 않게
+    // 두 필드가 같은 때 알려도(폼 초기화) 앞의 것을 잃지 않게
     const latest = useRef(range);
     useEffect(() => {
         latest.current = range;
@@ -45,13 +45,13 @@ export function DateRange({ label, showLabel = false, value, defaultValue = EMPT
         withCalendar,
         minValue,
         maxValue,
-        // 기간 제한 · 도움말은 묶음 아래 한 자리에
+        // 기간 제한 · 도움말은 그룹 아래 한 위치에
         description: null,
         warningMessage: undefined,
         "aria-describedby": hasNote ? noteId : undefined,
     };
     return (_jsxs("div", { ...rootDomProps(rest, "date-range"), id: id, role: "group", "aria-label": showLabel ? undefined : label, "aria-labelledby": showLabel ? labelId : undefined, className: "kui-date-range", 
-        // react-aria는 구획의 글쇠 사건을 위로 넘기지 않는다(1.21.1 실측) — 내려가는 길에서 앱에 알린다. 달력 판(포털)의 글쇠는 넘기지 않는다
+        // react-aria는 세그먼트의 키 사건을 위로 전달하지 않는다(1.21.1 실측) — 내려가는 길에서 앱에 알린다. 달력 패널(포털)의 키는 전달하지 않는다
         onKeyDownCapture: (e) => {
             if (e.currentTarget.contains(e.target))
                 onKeyDown?.(e);

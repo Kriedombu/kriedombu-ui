@@ -7,7 +7,7 @@ export type SliderProps = DomProps & {
     value?: number;
     defaultValue?: number;
     onChange?: (v: number) => void;
-    /** 끌기를 놓았을 때 · 글쇠 한 번마다 */
+    /** 끌기를 놓았을 때 · 키 한 번마다 */
     onChangeEnd?: (v: number) => void;
     minValue?: number;
     maxValue?: number;

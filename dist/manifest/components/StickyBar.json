@@ -3,9 +3,9 @@
   "name": "StickyBar",
   "path": "dist/overlay/StickyBar.d.ts",
   "import": "import { StickyBar } from \"kriedombu-ui\"",
-  "summary": "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
-  "avoid": "칸 몇 개인 폼의 저장은 ButtonGroup",
-  "description": "아래 고정 막대 — 합계와 주 동작을 늘 보인다. changed를 주면 저장 막대(60+)",
+  "summary": "화면 아래에 붙어 합계와 주요 액션을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+  "avoid": "필드 몇 개인 폼의 저장은 ButtonGroup",
+  "description": "하단 고정 바 — 합계와 주요 액션을 늘 보인다. changed를 주면 저장 바(60+)",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",
@@ -25,7 +25,7 @@
       "tsType": {
         "name": "\"fixed\" | \"sticky\""
       },
-      "description": "붙는 자리 — 화면 · 섹션"
+      "description": "붙는 위치 — 화면 · 섹션"
     },
     "summaryLabel": {
       "required": false,
@@ -137,7 +137,7 @@
   "stories": [
     {
       "id": "sticky-bar--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Button, StickyBar } from \"kriedombu-ui\"\n\n<StickyBar summaryLabel=\"합계\" summaryValue=\"128,000원\">\n  <Button>장바구니에 담기</Button>\n</StickyBar>"
     },
     {

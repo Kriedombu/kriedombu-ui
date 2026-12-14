@@ -7,7 +7,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { FieldShell, setRef } from "./field-shell.js";
 import { InputGroup } from "./InputGroup.js";
 import { useFieldText } from "./use-field-text.js";
-// 한 폼의 비밀번호 칸들 — 둘 이상이면 보기 단추 이름에 이름표를 붙인다(05 20-34)
+// 한 폼의 비밀번호 필드들 — 둘 이상이면 보기 버튼 이름에 라벨을 붙인다(05 20-34)
 const groups = new WeakMap();
 function useSiblings(ref) {
     const [many, setMany] = useState(false);
@@ -27,7 +27,7 @@ function useSiblings(ref) {
     }, [ref]);
     return many;
 }
-/** 비밀번호 칸(명세 24) — 단추 이름은 그대로 두고 눌림 상태로 알린다. 칸을 떠나도 다시 가리지 않는다(05 20-10) */
+/** 비밀번호 필드(명세 24) — 버튼 이름은 그대로 두고 눌림 상태로 알린다. 필드를 떠나도 다시 가리지 않는다(05 20-10) */
 export function PasswordField({ value, defaultValue, onChange, maxLength, placeholder, inputRef, ...common }) {
     const copy = useCopy();
     const el = useRef(null);

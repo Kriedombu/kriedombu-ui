@@ -1,10 +1,10 @@
 "use client";
-// 글 칸의 값(명세 20의 0-7 · 0-8 · 23) — 조절됨 · 조절 안 됨, 하이드레이션 전에 친 글 받기, 글자 한도
+// 텍스트 필드의 값(명세 20의 0-7 · 0-8 · 23) — 제어됨 · 조절 안 됨, 하이드레이션 전에 친 글 받기, 글자 한도
 import { useLayoutEffect, useRef, useState } from "react";
 import { counter, graphemes, isNativeCount, } from "../core/count-text.js";
 /**
  * 한도를 넘긴 글에서 새로 들어온 쪽만 줄인다 — 앞에 있던 글은 자르지 않는다.
- * 줄일 때는 보이는 글자(글자 묶음) 하나씩 — 이은 그림 글자(👍🏽 · 👨‍👩‍👧 · 🇰🇷) · 풀어 쓴 한글을 중간에서 자르지 않는다(W2 D2 23)
+ * 줄일 때는 보이는 글자(글자 묶음) 하나씩 — 이은 그림 글자(👍🏽 · 👨‍👩‍👧 · 🇰🇷) · 풀어 쓴 한글을 중간에서 자르지 않는다
  */
 export function clampInserted(prev, next, max, count) {
     let head = 0;
@@ -65,7 +65,7 @@ export function useFieldText({ value, defaultValue = "", onChange, inputRef, max
     }, []);
     return {
         text,
-        /** 글 칸의 onChange — 조합 중에는 한도를 막지 않는다(05 20-30) */
+        /** 텍스트 필드의 onChange — 조합 중에는 한도를 막지 않는다(05 20-30) */
         change: (v) => set(composing.current === null ? fit(text, v) : v),
         composition: {
             onCompositionStart: () => {

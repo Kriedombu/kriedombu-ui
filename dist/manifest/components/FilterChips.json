@@ -32,7 +32,7 @@
       "tsType": {
         "name": "(key: string) => string"
       },
-      "description": "링크 꼴 — 그 조건만 뺀 주소"
+      "description": "링크 스타일 — 그 조건만 뺀 주소"
     },
     "clearHref": {
       "required": false,
@@ -134,7 +134,7 @@
   "stories": [
     {
       "id": "filter-chips--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { FilterChips } from \"kriedombu-ui\"\n\n<FilterChips items={chips} total={24} onRemove={removeKeys} onClear={clearAll} />"
     },
     {

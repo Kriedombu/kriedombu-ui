@@ -4,7 +4,7 @@
   "path": "dist/input/FileButton.d.ts",
   "import": "import { FileButton } from \"kriedombu-ui\"",
   "summary": "버튼 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 다이얼로그 안) · 파일마다 상태 목록",
-  "avoid": "폼에 싣는 칸은 FileField",
+  "avoid": "폼에 포함하는 필드는 FileField",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",
@@ -168,7 +168,7 @@
   "stories": [
     {
       "id": "file-button--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { FileButton, FileList } from \"kriedombu-ui\"\n\n<FileButton label=\"거래처 CSV\" buttonLabel=\"파일 선택\" accept=\".csv\" onFilesChange={upload} />\n<FileList items={files} />"
     },
     {

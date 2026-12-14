@@ -2,12 +2,12 @@ import { type ReactElement, type ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 import { type OverlayProps } from "./use-overlay.ts";
 export type SheetProps = DomProps & Omit<OverlayProps, "trigger"> & {
-    /** 여는 단추 하나(Button · IconButton). 없으면 isOpen · onOpenChange */
+    /** 여는 버튼 하나(Button · IconButton). 없으면 isOpen · onOpenChange */
     trigger?: ReactElement;
     /** 창의 이름 */
     title: string;
     children: ReactNode;
-    /** 아래 단추 — 초기화 → 보기. 닫는 단추는 slot="close" */
+    /** 아래 버튼 — 초기화 → 보기. 닫는 버튼은 slot="close" */
     footer?: ReactNode;
     /** 안의 링크를 누르거나 폼을 보내면 닫힘 */
     closeOnLink?: boolean;

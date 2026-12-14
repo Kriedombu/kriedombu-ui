@@ -121,7 +121,7 @@
   "stories": [
     {
       "id": "drawer--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Search } from \"lucide-react\"\nimport { Button, Drawer, IconButton, SearchField } from \"kriedombu-ui\"\n\n<Drawer trigger={<Button variant=\"outline\">필터</Button>} title=\"필터\" placement=\"right\">\n  {filters}\n</Drawer>\n\n<Drawer trigger={<IconButton label=\"검색 열기\" icon={<Search />} />} title=\"사이트 검색\" placement=\"top\">\n  <SearchField label=\"사이트 검색\" action=\"/search\" autoFocus />\n</Drawer>"
     },
     {
@@ -132,7 +132,7 @@
     {
       "id": "drawer--3",
       "name": "데모 앱 /parts/drawer",
-      "snippet": "import { Button, Drawer } from \"kriedombu-ui\"\n\n<Drawer\n  trigger={<Button variant=\"outline\">좁은 폭 서랍</Button>}\n  title=\"좁은 폭 서랍\"\n  defaultOpen={first}\n>\n  좁은 폭\n</Drawer>"
+      "snippet": "import { Button, Drawer } from \"kriedombu-ui\"\n\n<Drawer\n  trigger={<Button variant=\"outline\">좁은 너비 드로어</Button>}\n  title=\"좁은 너비 드로어\"\n  defaultOpen={first}\n>\n  좁은 너비\n</Drawer>"
     }
   ]
 }

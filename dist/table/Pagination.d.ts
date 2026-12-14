@@ -4,7 +4,7 @@ import { type DomProps } from "../core/dom-props.ts";
 export type PaginationProps = DomProps & {
     /** 지금 페이지 — 0 · 음수 · 글자는 1(05 30-11) */
     page: number;
-    /** 한 페이지 줄 수 */
+    /** 한 페이지 행 수 */
     size: number;
     total: number;
     /** 서버 컴포넌트에서 — 지금 경로와 조건. 1페이지는 page를 뺀다 */
@@ -19,11 +19,11 @@ export type PaginationProps = DomProps & {
     unit?: string;
     /** 지금 앞뒤 번호 수 */
     siblings?: number;
-    /** 같은 탭 이동만(보조 글쇠 · 가운데 단추는 부르지 않음) */
+    /** 같은 탭 이동만(보조 키 · 가운데 버튼은 호출하지 않음) */
     onNavigate?: (page: number, event: MouseEvent<HTMLAnchorElement>) => void;
     /** 넘긴 뒤 맨 위를 맞출 목록 — 없으면 문서 순서로 바로 앞의 39 · 42 */
     scrollTargetId?: string;
-    /** 줄 수 선택(05 30-5 · 30-9) — 바꾸면 1페이지 · 자리 유지 · replace */
+    /** 행 수 선택(05 30-5 · 30-9) — 바꾸면 1페이지 · 위치 유지 · replace */
     pageSizes?: readonly number[];
     sizeParam?: string;
     onSizeChange?: (size: number) => void;

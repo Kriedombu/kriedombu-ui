@@ -3,8 +3,8 @@
   "name": "FileValue",
   "path": "dist/input/FileValue.d.ts",
   "import": "import { FileValue } from \"kriedombu-ui\"",
-  "summary": "정보 목록(DetailList)의 값 자리에 파일 하나(여러 파일은 반복)",
-  "avoid": "파일을 고르는 칸은 FileField",
+  "summary": "정보 목록(DetailList)의 값 위치에 파일 하나(여러 파일은 반복)",
+  "avoid": "파일을 고르는 필드는 FileField",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",
@@ -67,7 +67,7 @@
   "stories": [
     {
       "id": "file-value--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ButtonLink, FileValue } from \"kriedombu-ui\"\n\n<FileValue name=\"사업자등록증.pdf\" size=\"1.2MB\" actions={<ButtonLink href={url} download>받기</ButtonLink>} />"
     },
     {

@@ -50,7 +50,7 @@ export type PhotoManagerProps = DomProps & {
         replace?: string;
     }) => Promise<PhotoResult>;
     onArrange: (change: PhotoArrange) => Promise<PhotoResult>;
-    /** 새로 받기 — 앱이 images · cover를 새로 넘긴다 */
+    /** 새로고침 — 앱이 images · cover를 새로 전달한다 */
     onReload: () => Promise<unknown>;
 };
 export declare function PhotoManager({ label, images, cover: coverProp, limit, accept, acceptLabel, title, headingLevel, description, emptyText, onUpload, onArrange, onReload, ...rest }: PhotoManagerProps): import("react").JSX.Element;

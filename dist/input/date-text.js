@@ -1,14 +1,14 @@
-// 날짜 · 시각 글 — 보이는 꼴은 시스템이 닫는다(규칙 27 · 빈틈 G9 · 결정 161), 값은 ISO
-//   꼴 넷(G9-1 — Atlassian full · long · medium · CLDR dateStyle처럼 길이 단계로 닫음 · 결정 162 G19-2가 넓힘):
-//     numeric 「2026.10.12」(기본 — 05 여쭘-2 · 어드민도 점 · G9-7) · monthDay 「10월 12일」 · long 「2026년 10월 12일」
-//     short 「10.12」(차트 축 · 툴팁 · 글 요약 — 숫자 꼴에서 연도만 뺀 것 · G19-1)
-//   요일은 쓰는 쪽이 켬(G9-2) · 괄호 앞 붙임 「10월 12일(월)」(G9-3) · 월일 · 짧은 꼴의 연도는 기준 날(today)과 다른 해만(G9-4 · G19-3)
-//   날짜 + 시각은 12시간 「2026.12.07 오전 9:05」(G9-8 — timeText 꼴). 하이픈 「2026-10-12」 · 24시간 「09:00」은 내지 않음(결정 162 G18)
-// 런타임 ICU(Intl.DateTimeFormat)에 맡기지 않는다 — ICU · CLDR 판마다 글이 달라질 수 있고(CLDR 49의 한국어 날짜 「/」처럼)
-// 서버와 브라우저의 판이 다르면 서버 HTML과 첫 그림이 갈린다(결정 121). 낱말은 문구(copy/ko.ts date · time), 셈은 여기
+// 날짜 · 시각 글 — 보이는 형식은 시스템이 닫는다(규칙 27), 값은 ISO
+//   형식 넷(Atlassian full · long · medium · CLDR dateStyle처럼 길이 단계로 닫음):
+//     numeric 「2026.10.12」(기본 — 05 여쭘-2 · 어드민도 점) · monthDay 「10월 12일」 · long 「2026년 10월 12일」
+//     short 「10.12」(차트 축 · 툴팁 · 글 요약 — 숫자 형식에서 연도만 뺀 것)
+//   요일은 쓰는 쪽이 켬 · 괄호 앞 붙임 「10월 12일(월)」 · 월일 · 짧은 형식의 연도는 기준 날(today)과 다른 해만
+//   날짜 + 시각은 12시간 「2026.12.07 오전 9:05」(timeText 형식). 하이픈 「2026-10-12」 · 24시간 「09:00」은 내지 않음
+// 런타임 ICU(Intl.DateTimeFormat)에 맡기지 않는다 — ICU · CLDR 버전마다 글이 달라질 수 있고(CLDR 49의 한국어 날짜 「/」처럼)
+// 서버와 브라우저의 버전이 다르면 서버 HTML과 첫 렌더가 갈린다. 낱말은 문구(copy/ko.ts date · time), 계산은 여기
 import { parseDate, parseTime, } from "@internationalized/date";
 import { ko } from "../copy/ko.js";
-/** 칸 값 읽기 — 「2026-11-25」 꼴만(DateField 값). 못 읽는 글은 null(어드민 form-fields.tsx:255-260) */
+/** 필드 값 읽기 — 「2026-11-25」 형식만(DateField 값). 못 읽는 글은 null(어드민 form-fields.tsx:255-260) */
 export function readDate(iso) {
     if (!iso)
         return null;
@@ -19,7 +19,7 @@ export function readDate(iso) {
         return null;
     }
 }
-/** 칸 값 읽기 — 「HH:MM」 꼴만(TimeField 값). 못 읽는 글은 null */
+/** 필드 값 읽기 — 「HH:MM」 형식만(TimeField 값). 못 읽는 글은 null */
 export function readTime(text) {
     if (!text)
         return null;
@@ -32,14 +32,14 @@ export function readTime(text) {
 }
 /** Time → 「HH:MM」 */
 export const writeTime = (t) => t.toString().slice(0, 5);
-/** 서울 — IANA Asia/Seoul은 1988년 뒤 서머타임이 없어 +09:00 고정 셈과 같다(시간대 자료 · ICU 없이 셈) */
+/** 서울 — IANA Asia/Seoul은 1988년 뒤 서머타임이 없어 +09:00 고정 계산과 같다(시간대 데이터 · ICU 없이 계산) */
 const SEOUL_MIN = 9 * 60;
 const DATE = String.raw `(\d{4})-(\d{2})-(\d{2})`;
 const CLOCK = String.raw `(\d{2}):(\d{2})(?::(\d{2})(?:[.,]\d+)?)?`;
 const ZONE = String.raw `(Z|[+-]\d{2}(?::?\d{2})?)`;
 /** 날짜만 · 날짜 + 시각(T 또는 빈칸 — RFC 3339 5.6) · 끝 시간대는 있어도 없어도 */
 const DATE_RE = new RegExp(`^${DATE}(?:[T ]${CLOCK}${ZONE}?)?$`, "i");
-/** 시각만 — 「09:05」 · 「09:05:30」(TimeField 값 꼴) */
+/** 시각만 — 「09:05」 · 「09:05:30」(TimeField 값 형식) */
 const TIME_RE = new RegExp(`^${CLOCK}$`);
 const daysIn = (y, m) => m === 2
     ? (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0
@@ -50,7 +50,7 @@ const daysIn = (y, m) => m === 2
         : 31;
 const isDay = (y, m, d) => m >= 1 && m <= 12 && d >= 1 && d <= daysIn(y, m);
 const isClock = (h, min, s) => h <= 23 && min <= 59 && s <= 59;
-/** 그날 0시(UTC 셈 — 0-99년이 1900년대로 바뀌지 않게 setUTCFullYear) */
+/** 그날 0시(UTC 계산 — 0-99년이 1900년대로 바뀌지 않게 setUTCFullYear) */
 function utcDay(y, m, d) {
     const t = new Date(0);
     t.setUTCFullYear(y, m - 1, d);
@@ -98,7 +98,7 @@ function readMoment(value) {
         time: { h: at.getUTCHours(), min: at.getUTCMinutes() },
     };
 }
-/** 시각만 읽음 — 「09:05」 꼴이거나 시각이 든 날짜 값. 날짜만이면 null */
+/** 시각만 읽음 — 「09:05」 형식이거나 시각이 든 날짜 값. 날짜만이면 null */
 function readClock(value) {
     if (!value)
         return null;
@@ -134,7 +134,7 @@ function dayText(v, options) {
 }
 const clockText = (t) => `${t.h < 12 ? ko.time.am : ko.time.pm} ${t.h % 12 || 12}:${pad(t.min)}`;
 /**
- * 날짜 글. 기본은 숫자 꼴 「2026.10.12」(규칙 27), options로 월일 · 긴 꼴 · 짧은 꼴(차트 축 「10.12」) · 요일 · 기준 날.
+ * 날짜 글. 기본은 숫자 형식 「2026.10.12」(규칙 27), options로 월일 · 긴 형식 · 짧은 형식(차트 축 「10.12」) · 요일 · 기준 날.
  * 받는 값: 「2026-10-12」 · 「2026-10-12T09:05」(적힌 그대로) · 「2026-10-12T00:05:00Z」 · 「…+09:00」(서울 날짜로). 못 읽으면 빈 글
  */
 export function dateText(value, options) {
@@ -142,7 +142,7 @@ export function dateText(value, options) {
     return v ? dayText(v, options) : "";
 }
 /**
- * 기간 글 「2026.11.25 - 2026.11.30」 — 꼴은 dateText와 같음(짧은 꼴이면 툴팁 · 글 요약의 「11.16 - 11.22」 — G19-4 · 규칙 4.13 하이픈).
+ * 기간 글 「2026.11.25 - 2026.11.30」 — 형식은 dateText와 같음(짧은 형식이면 툴팁 · 글 요약의 「11.16 - 11.22」 — 규칙 4.13 하이픈).
  * 한쪽만 있으면 그 쪽과 하이픈
  */
 export function dateRangeText(from, to, options) {
@@ -151,7 +151,7 @@ export function dateRangeText(from, to, options) {
     return a || b ? `${a} - ${b}`.trim() : "";
 }
 /**
- * 날짜 + 시각 글 「2026.12.07 오전 9:05」(G9-8 — 시각은 timeText와 같은 12시간). 날짜 꼴은 dateText와 같다.
+ * 날짜 + 시각 글 「2026.12.07 오전 9:05」(시각은 timeText와 같은 12시간). 날짜 형식은 dateText와 같다.
  * 시각이 없는 값(「2026-12-07」)은 날짜만. 못 읽으면 빈 글
  */
 export function dateTimeText(value, options) {

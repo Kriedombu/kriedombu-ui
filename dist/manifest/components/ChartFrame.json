@@ -11,7 +11,7 @@
   "layerEn": "Organisms",
   "part": {
     "slug": "chart-bars",
-    "title": "차트 틀 · 막대"
+    "title": "차트 템플릿 · 막대"
   },
   "props": {
     "id": {
@@ -70,7 +70,7 @@
   "stories": [
     {
       "id": "chart-frame--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Bars, ChartFrame, dateRangeText, dateText } from \"kriedombu-ui\"\n\nconst axis = { style: \"short\", today } as const\nconst week = { label: dateText(from, axis), range: dateRangeText(from, to, axis), value: orders }\n\n<ChartFrame title=\"최근 4주 주문\" summary={`가장 많은 주는 ${week.range}입니다`}>\n  <Bars name=\"주문 수\" data={[week]} />\n</ChartFrame>"
     },
     {

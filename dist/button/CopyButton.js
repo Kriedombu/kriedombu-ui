@@ -6,10 +6,10 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { Button } from "./Button.js";
 import { IconLabel } from "./IconLabel.js";
-/** 클립보드가 막힌 브라우저 · 안전하지 않은 주소 — 화면 밖 글 칸으로 한 번 더 */
+/** 클립보드가 막힌 브라우저 · 안전하지 않은 주소 — 화면 밖 텍스트 필드로 한 번 더 */
 function copyByArea(text) {
     const had = document.activeElement;
-    // 창 안이면 창 안에 — 밖에 두면 창이 초점을 되찾아 복사할 글이 풀린다
+    // 다이얼로그 안이면 다이얼로그 안에 — 밖에 두면 다이얼로그가 포커스를 되찾아 복사할 글이 풀린다
     const host = had?.closest('[role="dialog"], [role="alertdialog"]') ?? document.body;
     const area = document.createElement("textarea");
     area.value = text;
@@ -76,7 +76,7 @@ export function CopyButton({ value, label, copiedLabel, failedLabel, accessibleL
             onCopied?.();
         else
             onFailed?.();
-        // 뒤에 다시 눌렀으면 결과는 마지막 누름이 보인다
+        // 뒤에 다시 눌렀으면 결과는 마지막 클릭이 보인다
         if (press.current !== me)
             return;
         clearTimeout(timer.current);

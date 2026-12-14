@@ -11,11 +11,11 @@ export declare function ProductCardScope({ variant, ratio, orientation, children
     orientation?: CardOrientation;
     children: ReactNode;
 }): import("react").JSX.Element;
-/** 격자가 준 꼴 — 격자 밖이거나 격자가 고르지 않았으면 null */
+/** 그리드가 준 variant — 그리드 밖이거나 그리드가 고르지 않았으면 null */
 export declare const useGridCardVariant: () => ProductCardVariant | null;
-/** 격자가 준 세로 그림 틀 비율 — 격자 밖이면 null */
+/** 그리드가 준 세로 이미지 영역 비율 — 그리드 밖이면 null */
 export declare const useGridPhotoRatio: () => PhotoRatio | null;
-/** 카드 방향 — 격자 안이면 격자 것(격자가 이김), 밖이면 카드가 적은 것 · 기본 vertical. 다르게 적었으면 개발 경고 글 */
+/** 카드 방향 — 그리드 안이면 그리드 것(그리드가 이김), 밖이면 카드가 적은 것 · 기본 vertical. 다르게 적었으면 개발 경고 글 */
 export declare function useCardOrientation(part: string, own: CardOrientation | undefined): {
     orientation: CardOrientation;
     warning: string | null;

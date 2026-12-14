@@ -1,5 +1,5 @@
 import { fieldState } from "../input/field-parts.js";
-/** 부품마다의 속성에서 칸의 공통을 떼어 낸다 */
+/** 컴포넌트마다의 속성에서 필드의 공통을 떼어 낸다 */
 export function splitField(props) {
     const { label, description, errorMessage, warningMessage, isRequired, isOptional, hideRequiredMark, isInvalid, isDisabled, isReadOnly, isPending, name, form, autoComplete, isLabelHidden, ...rest } = props;
     return {
@@ -33,7 +33,7 @@ export function splitField(props) {
         isDisabled,
         isReadOnly,
         isPending,
-        /** 글쇠와 누름을 막는 것 — 읽기 전용이거나 저장 중 */
+        /** 키와 press를 막는 것 — 읽기 전용이거나 저장 중 */
         isLocked: Boolean(isReadOnly || isPending),
         isRequired,
         name,

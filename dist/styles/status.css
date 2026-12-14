@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 69 상태 배지 · 꼬리표 — 표 밖에서는 부모보다 길 때만 줄을 바꾼다(05 50-20) */
+  /* 69 상태 배지 · 태그 — 표 밖에서는 부모보다 길 때만 줄을 바꾼다(05 50-20) */
   .kui-badge {
     --chip-bg: var(--default-soft);
     --chip-fg: var(--default-soft-foreground);
@@ -42,7 +42,7 @@
     height: var(--kui-space-3);
     flex: none;
   }
-  /* 느낌표 · i는 좁은 상자 — 폭은 viewBox 비율(높이 12 → 7 · 양옆 약 2.5). W2 판정 3 · 50 69 */
+  /* 느낌표 · i는 좁은 상자 — 너비는 viewBox 비율(높이 12 → 7 · 양옆 약 2.5). 50 69 */
   .kui-badge > svg.kui-status-icon[data-narrow] {
     width: auto;
   }
@@ -73,7 +73,7 @@
     white-space: nowrap;
   }
 
-  /* 70 수 배지 — 어디서나 둥글고 폭이 늘면 알약 */
+  /* 70 수 배지 — 어디서나 둥글고 너비가 늘면 필 */
   .kui-count {
     display: inline-grid;
     place-items: center;
@@ -95,7 +95,7 @@
     display: inline-flex;
     width: fit-content;
   }
-  /* 아이콘(20) 오른쪽 위로 6 나간다 — 수가 길어지면 왼쪽으로 늘어 옆 단추를 덮지 않는다(견본 부품.css 451) */
+  /* 아이콘(20) 오른쪽 위로 6 나간다 — 수가 길어지면 왼쪽으로 늘어 옆 버튼을 덮지 않는다(데모 컴포넌트.css 451) */
   .kui-count[data-placement="overlap"] {
     position: absolute;
     inset-block-start: calc(50% - var(--kui-space-4));
@@ -105,11 +105,11 @@
     font-size: 11px;
     font-weight: var(--kui-weight-strong);
     pointer-events: none;
-    /* 바탕색 2px 고리 — 아이콘 · 감싼 단추의 바탕과 배지를 가른다(W2 D2 70 · Ant Design badge 0 0 0 lineWidth colorBorderBg). 그림자라 크기 변화 0 */
+    /* 배경색 2px 고리 — 아이콘 · 감싼 버튼의 바탕과 배지를 가른다(Ant Design badge 0 0 0 lineWidth colorBorderBg). 그림자라 크기 변화 0 */
     box-shadow: 0 0 0 2px var(--background);
   }
 
-  /* 71 뼈대 */
+  /* 71 스켈레톤 */
   .kui-skeleton {
     box-sizing: border-box;
     max-width: 100%;
@@ -143,7 +143,7 @@
     }
   }
 
-  /* 72 이동 막대 */
+  /* 72 내비게이션 진행 바 */
   .kui-nav-progress {
     position: fixed;
     inset: 0 0 auto;
@@ -169,7 +169,7 @@
     }
   }
 
-  /* 72 진행 막대 · 73 정도 막대 */
+  /* 72 진행 바 · 73 미터 */
   .kui-progress {
     display: grid;
     grid-template-columns: minmax(0, 1fr) fit-content(60%);
@@ -231,7 +231,7 @@
     width: 33.34%;
     animation: kui-flow 1.1s ease-in-out infinite;
   }
-  /* 73 차오름 — 값이 바뀔 때 · 처음 그려질 때 0.3초(HeroUI meter의 width 300ms · ease-out과 같게 · W2 D2 73). 움직임 줄이기면 없음 */
+  /* 73 차오름 — 값이 바뀔 때 · 처음 그려질 때 0.3초(HeroUI meter의 width 300ms · ease-out과 같게). 동작 줄이기면 없음 */
   .kui-meter .kui-progress-fill {
     transition: width var(--kui-motion-slow-01) var(--kui-ease-out);
     animation: kui-meter-fill var(--kui-motion-slow-01) var(--kui-ease-out);
@@ -350,7 +350,7 @@
       animation: none;
     }
   }
-  /* 강제 색(05 20-6) — 테두리는 남고 채움은 Highlight */
+  /* 강제 색상(05 20-6) — 테두리는 남고 채움은 Highlight */
   @media (forced-colors: active) {
     .kui-badge,
     .kui-tag,

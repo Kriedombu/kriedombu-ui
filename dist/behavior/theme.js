@@ -22,7 +22,7 @@ export function resolveMode(mode) {
         ? "dark"
         : "light";
 }
-/** <html>에 모드를 붙인다(첫 그림 스크립트와 같은 일) */
+/** <html>에 모드를 붙인다(첫 렌더 스크립트와 같은 일) */
 export function applyMode(config, mode = readMode(config)) {
     const theme = resolveMode(mode);
     const html = document.documentElement;

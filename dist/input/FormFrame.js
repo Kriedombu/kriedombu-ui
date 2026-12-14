@@ -17,7 +17,7 @@ export function FormFrame({ notice, actions, requiredMark, children, onSubmit, o
             ? "dialog"
             : (method ?? (typeof action === "string" ? "post" : undefined)), autoComplete: autoComplete, children: _jsxs(FormGate, { value: gated, children: [_jsx("div", { className: "kui-form-notice", "aria-live": "polite", children: notice }), _jsx(RequiredMarkProvider, { value: requiredMark ?? inherited, children: children }), actions && _jsx("div", { className: "kui-form-actions", children: actions })] }) }));
 }
-/** 폼의 묶음 — 칸 사이 간격과 필수 표시 방식 */
+/** 폼의 그룹 — 필드 사이 간격과 필수 표시 방식 */
 export function FormSection({ title, description, requiredMark, headingLevel = 2, children, ...rest }) {
     const inherited = useRequiredMark();
     const Heading = `h${headingLevel}`;

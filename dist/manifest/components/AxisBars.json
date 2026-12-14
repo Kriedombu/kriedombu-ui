@@ -68,7 +68,7 @@
     },
     {
       "id": "axis-bars--3",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { AxisBars } from \"kriedombu-ui\"\n\n<AxisBars\n  label=\"맛 지표\"\n  data={[\n    { label: \"단맛\", value: 0.6, start: \"약함\", end: \"강함\" },\n    { label: \"신맛\", value: 0.3, start: \"약함\", end: \"강함\" },\n  ]}\n  formatValue={(v) => `${Math.round(v * 5)}/5`}\n/>"
     }
   ]

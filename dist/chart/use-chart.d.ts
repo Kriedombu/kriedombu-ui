@@ -1,12 +1,12 @@
 import { type KeyboardEvent, type RefObject } from "react";
-/** 폭 · 글 크기 · 글꼴 — 첫 그림(서버)에서는 폭 0이라 그리지 않는다 */
+/** 너비 · 글 크기 · 글꼴 — 첫 렌더(서버)에서는 너비 0이라 그리지 않는다 */
 export declare function useBox(ref: RefObject<HTMLElement | null>): {
     w: number;
     fs: number;
     family: string;
     fonts: number;
 };
-/** 고른 칸 — 조절됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 초점이 오면 마지막 칸 */
+/** 고른 칸 — 제어됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 포커스가 오면 마지막 칸 */
 export declare function useActive(n: number, activeIndex?: number | null, onActiveChange?: (i: number | null) => void): {
     active: number | null;
     set: (v: number | null) => void;
@@ -21,5 +21,5 @@ export declare function useActive(n: number, activeIndex?: number | null, onActi
         onBlur: () => void;
     };
 };
-/** 처음 30%가 보일 때 한 번(움직임 줄이기면 없음 · 폭이 0이 됐다 돌아와도 다시 움직이지 않음) */
+/** 처음 30%가 보일 때 한 번(동작 줄이기면 없음 · 너비가 0이 됐다 돌아와도 다시 움직이지 않음) */
 export declare function useEnter(ref: RefObject<Element | null>, keyframes: Keyframe[], ready: boolean): void;

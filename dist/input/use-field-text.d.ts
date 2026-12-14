@@ -3,7 +3,7 @@ import { type CountBy } from "../core/count-text.ts";
 type TextEl = HTMLInputElement | HTMLTextAreaElement;
 /**
  * 한도를 넘긴 글에서 새로 들어온 쪽만 줄인다 — 앞에 있던 글은 자르지 않는다.
- * 줄일 때는 보이는 글자(글자 묶음) 하나씩 — 이은 그림 글자(👍🏽 · 👨‍👩‍👧 · 🇰🇷) · 풀어 쓴 한글을 중간에서 자르지 않는다(W2 D2 23)
+ * 줄일 때는 보이는 글자(글자 묶음) 하나씩 — 이은 그림 글자(👍🏽 · 👨‍👩‍👧 · 🇰🇷) · 풀어 쓴 한글을 중간에서 자르지 않는다
  */
 export declare function clampInserted(prev: string, next: string, max: number, count: (v: string) => number): {
     text: string;
@@ -18,7 +18,7 @@ export declare function useFieldText({ value, defaultValue, onChange, inputRef, 
     countBy?: CountBy;
 }): {
     text: string;
-    /** 글 칸의 onChange — 조합 중에는 한도를 막지 않는다(05 20-30) */
+    /** 텍스트 필드의 onChange — 조합 중에는 한도를 막지 않는다(05 20-30) */
     change: (v: string) => void;
     composition: {
         onCompositionStart: () => void;

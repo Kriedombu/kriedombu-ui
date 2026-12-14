@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 48 Panel — 읽는 판(명세 40의 48 · 05 40-1 · 40-2). HeroUI Card를 section · aside · div로 그린다. 그림자 없음
+// 48 Panel — 읽는 패널(명세 40의 48 · 05 40-1 · 40-2). HeroUI Card를 section · aside · div로 그린다. 그림자 없음
 // 원본: 대런 어드민 components/kit/panel.tsx:10-40 · 웹 인라인 카드(home-sections.tsx:25)
 import { Card } from "@heroui/react";
 import { createContext, useContext, useId, } from "react";
@@ -9,13 +9,13 @@ import { domProps } from "../core/dom-props.js";
 const InAsideContext = createContext(false);
 export const InAsideProvider = InAsideContext.Provider;
 export const useInAside = () => useContext(InAsideContext);
-/** 판의 안쪽 — 54 · 53이 같은 머리를 쓴다 */
+/** 패널의 안쪽 — 54 · 53이 같은 헤더를 쓴다 */
 export function PanelFrame({ title, headingLevel = 3, description, actions, as = "div", titleRef, children, slot = "panel", className, head, ...rest }) {
     const titleId = useId();
     const inAside = useInAside();
     const label = rest["aria-label"];
     const named = Boolean(title || label);
-    // 이름 없는 구역은 만들지 않는다 · aside 안의 aside는 section(05 40-17)
+    // 이름 없는 영역은 만들지 않는다 · aside 안의 aside는 section(05 40-17)
     const tag = as === "div" || (as === "section" && !named)
         ? "div"
         : as === "aside" && inAside

@@ -1,18 +1,18 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
 // 뒤로 · 앞으로로 돌아온 화면을 서버에서 다시 받는다(명세 103 · 대런 웹 site/back-forward-refresh.tsx)
-// 캐시에 있는 화면을 그린 뒤에만 router.refresh() 한 번 — 캐시에 없어 서버에서 받아 그린 화면은 이미 새것이라 부르지 않는다(두 번 받지 않게)
+// 캐시에 있는 화면을 그린 뒤에만 router.refresh() 한 번 — 캐시에 없어 서버에서 받아 그린 화면은 이미 새것이라 호출하지 않는다(두 번 받지 않게)
 //  - Next 16.4.2(대런 실측): popstate 처리가 캐시의 화면을 같은 일(task) 안에서 먼저 그린다 → popstate에서 「방금 이 화면을 그렸나」를 본다
 //  - Next 16.4.5(이 레포 실측 2026-11-27): popstate가 먼저 오고 그림은 그 뒤(transition). refresh 뒤의 낡은 캐시 화면은 Next가 그린 직후
-//    스스로 다시 받는다 → 그린 뒤 잠깐 「popstate 뒤에 이 주소의 RSC를 받았나」를 자원 기록(performance resource)으로 보고, 받지 않았으면 부른다.
-//    두 순서를 다 받는다 — 판을 올리면 다시 잰다. Next 16.5.0(2026-12-03): 세 엔진 5번씩 모두 popstate 먼저(16.4.5와 같음)
+//    스스로 다시 받는다 → 그린 뒤 잠깐 「popstate 뒤에 이 주소의 RSC를 받았나」를 자원 기록(performance resource)으로 보고, 받지 않았으면 호출한다.
+//    두 순서를 다 받는다 — 버전을 올리면 다시 측정한다. Next 16.5.0(2026-12-03): 세 엔진 5번씩 모두 popstate 먼저(16.4.5와 같음)
 // 「방금 그렸나」는 그린 때(performance.now)와 popstate 사건이 생긴 때(e.timeStamp)를 견준다. 예전에는 그린 뒤 setTimeout 0까지를 「같은 일」로
-//  보았는데, 주 스레드가 밀려 그 타이머가 늦게 돌면 뒤에 온 해시 이동의 popstate까지 「방금 그린 화면」으로 보고 refresh를 불렀다(해시도 지워짐 — D8 후속)
-// 살피는 동안(popstate부터 0.6초 창이 끝날 때까지 · 부른 refresh가 그려질 때까지) <html data-kui-back-refresh> — 끝나면 속성째 지운다(있는지만 봄).
-//  화면에는 보이지 않는다. 시험이 「돌아온 뒤 할 일이 끝났다」를 실제 시간 대신 이 표시로 기다린다(창의 끝이 바깥에 보이게 — D8 후속)
-//  듣는 순서와 상관없이(D10 ⑥ 다시 재기): Next의 popstate 듣기가 먼저 돌면 React가 그 사건 안에서 새 주소를 그려 효과가 이 부품의 듣기보다 먼저 온다
-//  (크로뮴 · 이 부품이 경계 안에서 늦게 붙을 때 — popstate.ts). 그때는 효과가 popstateNow()로 그 사건을 받아 같은 길(0.6초 지켜보기)로 가고, 뒤에 오는 듣기는 넘긴다
-//  질의(useSearchParams)를 읽으므로 제 Suspense 경계 안에서 돈다(D10 ⑥ 고침 2 — 앱이 경계를 두지 않아도 정적 경로의 next build가 통과. 그리는 것이 없어 경계의 빈 그림과 같음)
+//  보았는데, 주 스레드가 밀려 그 타이머가 늦게 돌면 뒤에 온 해시 이동의 popstate까지 「방금 그린 화면」으로 보고 refresh를 호출했다(해시도 지워짐)
+// 살피는 동안(popstate부터 0.6초 창이 끝날 때까지 · 호출한 refresh가 그려질 때까지) <html data-kui-back-refresh> — 끝나면 속성째 지운다(있는지만 봄).
+//  화면에는 보이지 않는다. 테스트가 「돌아온 뒤 할 일이 끝났다」를 실제 시간 대신 이 표시로 기다린다(창의 끝이 바깥에 보이게)
+//  듣는 순서와 상관없이: Next의 popstate 듣기가 먼저 돌면 React가 그 사건 안에서 새 주소를 그려 효과가 이 컴포넌트의 듣기보다 먼저 온다
+//  (크로뮴 · 이 컴포넌트가 경계 안에서 늦게 붙을 때 — popstate.ts). 그때는 효과가 popstateNow()로 그 사건을 받아 같은 길(0.6초 지켜보기)로 가고, 뒤에 오는 듣기는 건너뛴다
+//  질의(useSearchParams)를 읽으므로 제 Suspense 경계 안에서 돈다(앱이 경계를 두지 않아도 정적 경로의 next build가 통과. 그리는 것이 없어 경계의 빈 그림과 같음)
 import { Suspense, useEffect, useEffectEvent, useRef, useTransition, } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { popstateNow } from "./popstate.js";
@@ -23,7 +23,7 @@ function pageKey(pathname, search) {
 }
 /** 그린 뒤 Next 스스로의 다시 받기를 기다리는 길이 — 이보다 늦게 끝나는 받기(느린 망)면 두 번 받을 수 있다 */
 const WAIT_MS = 600;
-/** 살피는 동안 <html>에 켜는 표시 — 부품이 여럿이면 세고, 마지막이 끝나면 속성째 지운다 */
+/** 살피는 동안 <html>에 켜는 표시 — 컴포넌트가 여럿이면 세고, 마지막이 끝나면 속성째 지운다 */
 const MARK = "data-kui-back-refresh";
 let watching = 0;
 function watch() {
@@ -61,14 +61,14 @@ function BackForwardWatch() {
     const popped = useRef(null);
     /** 살피는 중이면 표시를 끝내는 함수 */
     const unwatch = useRef(null);
-    /** 부른 refresh가 그려지기를 기다리는 중 */
+    /** 호출한 refresh가 그려지기를 기다리는 중 */
     const asked = useRef(false);
-    /** 효과가 먼저 받은 popstate(그 사건 안에서 그려짐) — 뒤에 오는 같은 사건의 듣기는 넘긴다 */
+    /** 효과가 먼저 받은 popstate(그 사건 안에서 그려짐) — 뒤에 오는 같은 사건의 듣기는 건너뛴다 */
     const taken = useRef(null);
     const begin = useEffectEvent(() => {
         unwatch.current ??= watch();
     });
-    // 살피기 끝 — 부른 refresh가 아직 그려지지 않았으면 그것이 끝낸다(force는 그 끝 · 떼어 냄)
+    // 살피기 끝 — 호출한 refresh가 아직 그려지지 않았으면 그것이 끝낸다(force는 그 끝 · 떼어 냄)
     const end = useEffectEvent((force = false) => {
         if (asked.current && !force)
             return;
@@ -113,7 +113,7 @@ function BackForwardWatch() {
             end(true);
         };
     }, []);
-    // 부른 refresh가 그려졌다(transition 끝) — 살피기 끝
+    // 호출한 refresh가 그려졌다(transition 끝) — 살피기 끝
     useEffect(() => {
         if (!refreshing && asked.current)
             end(true);
@@ -143,7 +143,7 @@ function BackForwardWatch() {
         shown.current = { key: now, at: -1 };
         if (pop.key !== now)
             return end();
-        // 낡은 캐시의 화면이면 Next가 그린 직후 스스로 다시 받는다 — 그 받기가 끝나는 것을 잠깐(WAIT_MS) 지켜보고, 없으면 부른다
+        // 낡은 캐시의 화면이면 Next가 그린 직후 스스로 다시 받는다 — 그 받기가 끝나는 것을 잠깐(WAIT_MS) 지켜보고, 없으면 호출한다
         const until = performance.now() + WAIT_MS;
         let timer;
         const check = () => {

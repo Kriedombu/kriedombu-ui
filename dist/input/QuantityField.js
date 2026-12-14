@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 수량 칸(명세 16) — 대런 웹 cart-picker.tsx:177-273 · qty-note.ts · 되살림-A 16r
+// 수량 필드(명세 16) — 대런 웹 cart-picker.tsx:177-273 · qty-note.ts · 복원-A 16r
 //  - 확정(떠남 · Enter)할 때 최소 · 단위에 맞추고 말없이 바꾸지 않는다. 단위의 기준은 대런(HeroUI NumberField)대로 최소값, 가까운 쪽으로(같으면 위)
 //  - 저장된 값이 단위에 어긋나면 그대로 보이고, 바꾸는 순간 단위에 맞춘다
 import { NumberField } from "@heroui/react";
@@ -37,7 +37,7 @@ function adjustNote(copy, typed, v, { min, max, step }) {
         ? copy.snappedToMax(max, v)
         : copy.snappedToStep(step, v);
 }
-/** 붙기 전에 친 글 — 붙은 직후 받는다(05 20-5). 이미 떠났으면 바로 확정한다 */
+/** 하이드레이션 전에 친 글 — 붙은 직후 받는다(05 20-5). 이미 떠났으면 바로 확정한다 */
 function TakeEarly({ inputRef, onTake, }) {
     const state = useContext(NumberFieldStateContext);
     const took = useRef(false);
@@ -103,7 +103,7 @@ export function QuantityField({ label, itemName, showLabel = false, value: contr
         setNote(text ? adjustNote(copy, text, v, rule) : null);
         tell(v);
     };
-    // 확정했는데 값이 그대로면 onChange가 없다 — 친 글이 되돌아간 까닭을 알린다
+    // 확정했는데 값이 그대로면 onChange가 없다 — 친 글이 되돌아간 이유를 알린다
     const settle = () => setTimeout(() => {
         const text = typed.current;
         const empty = edited.current && text === "";
@@ -134,7 +134,7 @@ export function QuantityField({ label, itemName, showLabel = false, value: contr
             isRequired,
             isPending,
         }), 
-        // 터치로 −/+를 누르는 순간 react-aria가 단추에 초점을 주며 화면을 민다 — 먼저 스크롤 없이 초점을 둔다
+        // 터치로 −/+를 누르는 순간 react-aria가 버튼에 포커스를 주며 화면을 민다 — 먼저 스크롤 없이 포커스를 둔다
         onPointerDownCapture: (e) => {
             const b = e.target.closest("button");
             if (!b)
@@ -157,7 +157,7 @@ export function QuantityField({ label, itemName, showLabel = false, value: contr
                         setNote(copy.notNumber);
                         return;
                     }
-                    // 칸의 글을 모두 바꾸면 react-aria가 바로 확정한다
+                    // 필드의 글을 모두 바꾸면 react-aria가 바로 확정한다
                     typed.current = text;
                 }, className: "kui-qty-field", children: [_jsx(FieldLabel, { label: fullLabel, isRequired: isRequired, isHidden: !showLabel }), _jsxs(NumberField.Group, { className: "kui-box kui-qty-group", children: [_jsx(NumberField.DecrementButton, { className: "kui-qty-button", ...((isDisabled || !has || atMin) && { isDisabled: true }) }), _jsx(NumberField.Input, { ref: input, className: "kui-qty-input", placeholder: placeholder ?? copy.placeholder, "data-focus-target": "", onInput: (e) => {
                                     typed.current = e.currentTarget.value;

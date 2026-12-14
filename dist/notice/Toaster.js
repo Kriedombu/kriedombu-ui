@@ -1,8 +1,8 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 // 64 Toast — 대런 웹 toaster.tsx(card) · 어드민 toaster.tsx(pill)
-// 시계는 남은 시간 막대 하나(Web Animations — CSS의 움직임 줄이기 규칙에 걸리지 않는다). 멈춤은 sync 한 자리에서 본다:
-// 마우스가 위(hover 되는 기기) · 초점이 안이면 보이는 것 모두, 창이 숨으면 전부. 넘쳐서 숨은 것은 시간이 간다
+// 시계는 남은 시간 진행 바 하나(Web Animations — CSS의 동작 줄이기 규칙에 걸리지 않는다). 멈춤은 sync 한 자리에서 본다:
+// 마우스가 위(hover 되는 기기) · 포커스가 안이면 보이는 것 모두, 창이 숨으면 전부. 넘쳐서 숨은 것은 시간이 간다
 import { Toast } from "@heroui/react";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, } from "react";
 import { AppLink } from "../behavior/aria-router.js";
@@ -44,7 +44,7 @@ function Timer({ id, ms, timers, sync, }) {
 }
 const NO_TOASTS = [];
 const appDefaults = () => typeof document === "undefined" ? undefined : document.documentElement.dataset;
-/** @root 앱 뿌리에 하나 — 없으면 notify의 알림이 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
+/** @root 앱 루트에 하나 — 없으면 notify의 토스트가 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
 export function Toaster(props) {
     const id = useId();
     const first = useSyncExternalStore(subscribeToasters, firstToaster, () => undefined);
@@ -57,14 +57,14 @@ function Region({ look = "card", placement = look === "pill" ? "top" : "bottom",
     const queue = toastQueue();
     const region = useRef(null);
     const [timers] = useState(() => new Map());
-    /** 마우스가 자리 위 — 이벤트와 :hover가 둘 다 그럴 때만(파이어폭스는 누른 뒤 :hover가 늦고, 크롬은 움직이는 토스트가 잠깐 걸린다) */
+    /** 마우스가 토스트 영역 위 — 이벤트와 :hover가 둘 다 그럴 때만(파이어폭스는 누른 뒤 :hover가 늦고, 크롬은 움직이는 토스트가 잠깐 걸린다) */
     const over = useRef(false);
     const input = useRef("key");
     const before = useRef(null);
     const inside = useRef(false);
     const atBottom = placement.startsWith("bottom");
     const toasts = useSyncExternalStore(useCallback((l) => queue.subscribe(l), [queue]), () => queue.visibleToasts, () => NO_TOASTS);
-    // 남는 것(실패)이 자리를 다 채우면 새것의 자리를 하나 더 — 실패가 가려지지 않는다(05 50-13)
+    // 남는 것(실패)이 슬롯을 다 채우면 새것의 슬롯을 하나 더 — 실패가 가려지지 않는다(05 50-13)
     const stay = toasts.filter((t) => !t.content.ms).length;
     const shown = stay >= maxVisible && toasts.length > stay ? maxVisible + 1 : maxVisible;
     /** 멈춤과 높이를 한 번에 다시 본다 */
@@ -105,7 +105,7 @@ function Region({ look = "card", placement = look === "pill" ? "top" : "bottom",
             }
         html.style.setProperty("--kui-toast-h", `${h}px`);
     }, [atBottom, timers]);
-    /** 초점이 든 토스트가 사라졌다 — 다음 토스트는 HeroUI가, 없으면 들어오기 전 요소 → 본문(05 50-12) */
+    /** 포커스가 든 토스트가 사라졌다 — 다음 토스트는 HeroUI가, 없으면 들어오기 전 요소 → 본문(05 50-12) */
     const giveBack = useCallback(() => {
         inside.current = false;
         if (input.current !== "key")
@@ -121,7 +121,7 @@ function Region({ look = "card", placement = look === "pill" ? "top" : "bottom",
     useEffect(() => {
         const html = document.documentElement;
         const inRegion = (t) => t instanceof Node && Boolean(region.current?.contains(t));
-        // 마우스 · 터치로 누른 뒤 안에 남은 초점을 푼다 — 크롬 터치는 click 뒤에 초점이 들어온다(대런 웹 toaster.tsx:60)
+        // 마우스 · 터치로 누른 뒤 안에 남은 포커스를 푼다 — 크롬 터치는 click 뒤에 포커스가 들어온다(대런 웹 toaster.tsx:60)
         const release = () => setTimeout(() => {
             const a = document.activeElement;
             if (a instanceof HTMLElement && inRegion(a))
@@ -149,7 +149,7 @@ function Region({ look = "card", placement = look === "pill" ? "top" : "bottom",
         const onKey = (e) => {
             input.current = "key";
             escaped = e.key === "Escape";
-            // react-aria의 F6은 자리가 늘 그려져 있을 때만 된다(토스트가 뜰 때 생기는 자리는 등록되지 않는다) — 여기서 옮긴다
+            // react-aria의 F6은 영역이 늘 그려져 있을 때만 된다(토스트가 뜰 때 생기는 영역은 등록되지 않는다) — 여기서 옮긴다
             const el = region.current;
             if (e.key !== "F6" ||
                 e.altKey ||
@@ -163,7 +163,7 @@ function Region({ look = "card", placement = look === "pill" ? "top" : "bottom",
             e.stopImmediatePropagation();
             el.focus();
         };
-        // 안의 링크를 누르면 닫는다 — 움직임 줄이기에서는 바로 사라지므로 이동이 끝난 다음 차례에
+        // 안의 링크를 누르면 닫는다 — 동작 줄이기에서는 바로 사라지므로 이동이 끝난 다음 차례에
         const onClick = (e) => {
             const key = e.target
                 ?.closest?.("a")
@@ -172,7 +172,7 @@ function Region({ look = "card", placement = look === "pill" ? "top" : "bottom",
             if (key)
                 setTimeout(() => toastQueue().close(key), 0);
         };
-        // 키보드(Enter · Space)로 생긴 click은 detail 0 — 그 초점은 그대로
+        // 키보드(Enter · Space)로 생긴 click은 detail 0 — 그 포커스는 그대로
         const onClickAfter = (e) => {
             if (e.detail > 0)
                 release();

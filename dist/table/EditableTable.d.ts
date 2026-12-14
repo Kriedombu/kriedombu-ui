@@ -10,7 +10,7 @@ export type EditableColumn = {
     }[];
     /** 기본 number면 true */
     isNumeric?: boolean;
-    /** 칸 최소 폭(px) — 기본 72 */
+    /** 셀 최소 너비(px) — 기본 72 */
     minWidth?: number;
 };
 export type EditableCellValue = {
@@ -22,7 +22,7 @@ export type EditableCellValue = {
 };
 export type EditableRow = {
     id: string;
-    /** 칸 이름 「{줄 이름} {열 이름}」의 앞 */
+    /** 셀 이름 「{행 이름} {열 이름}」의 앞 */
     name: string;
     cells: Record<string, EditableCellValue>;
     isReadOnly?: boolean;
@@ -40,11 +40,11 @@ export type EditableTableProps = DomProps & {
     rows: readonly EditableRow[];
     /** 글자마다 */
     onChange: (rowId: string, colId: string, value: string) => void;
-    /** 칸을 떠날 때 · Enter — 값이 들어올 때와 같으면 부르지 않는다(05 30-25) */
+    /** 셀을 떠날 때 · Enter — 값이 들어올 때와 같으면 호출하지 않는다(05 30-25) */
     onCommit?: (rowId: string, colId: string, value: string) => void;
-    /** 줄 저장 결과(첫 칸 아래) — 「저장함」은 앱이 지울 때까지(05 30-28) */
+    /** 행 저장 결과(첫 셀 아래) — 「저장함」은 앱이 지울 때까지(05 30-28) */
     rowStatus?: Record<string, RowStatus | undefined>;
-    /** 줄 끝 단추 — 있으면 그 단추와 마지막 칸의 Enter가 onSubmitRow(05 30-29) */
+    /** 행 끝 버튼 — 있으면 그 버튼과 마지막 셀의 Enter가 onSubmitRow(05 30-29) */
     rowAction?: {
         label: string;
     };

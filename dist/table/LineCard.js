@@ -1,8 +1,8 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// 42-2 LineCard — 담은 줄 카드(명세 30의 42-2 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · 30-20)
-// 사진 | 내용 | 오른쪽(수량 · 금액 · 삭제). 위에 43과 같은 알림 줄(05 30-3 — 담은 줄은 목록 위). 업무 값은 앱이 채운다
-// 원본: 대런 웹 components/cart/cart-view.tsx:93-246 · 258-395 · quotes/basket-view.tsx:187-293 · 견본 되살림-A.jsx:265-305 · 부품.css:245-248 · 259
+// 42-2 LineCard — 담은 항목 카드(명세 30의 42-2 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · 30-20)
+// 사진 | 내용 | 오른쪽(수량 · 금액 · 삭제). 위에 43과 같은 얼럿(05 30-3 — 담은 항목은 목록 위). 업무 값은 앱이 채운다
+// 원본: 대런 웹 components/cart/cart-view.tsx:93-246 · 258-395 · quotes/basket-view.tsx:187-293 · 데모 복원-A.jsx:265-305 · 컴포넌트.css:245-248 · 259
 import { Trash2 } from "lucide-react";
 import { createContext, useContext, useEffect, useRef, useState, } from "react";
 import { AppLink } from "../behavior/aria-router.js";
@@ -12,7 +12,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { StatusIcon } from "../status/StatusIcon.js";
 const Ctx = createContext(null);
-/** 줄 안에서 — 저장 중인지(수량 칸을 읽기 전용으로) */
+/** 항목 안에서 — 저장 중인지(수량 필드를 읽기 전용으로) */
 export function useLineCard() {
     const c = useContext(Ctx);
     return { isBusy: c?.isBusy ?? false, name: c?.line.name ?? "" };
@@ -26,7 +26,7 @@ export function LineCardList({ label, lines, renderLine, onRemove, onUndo, busyI
     const working = useRef(new Set());
     const focusTo = useRef(null);
     const root = useRef(null);
-    // 그린 뒤 초점 — 줄이 빠지거나 돌아온 다음
+    // 그린 뒤 포커스 — 줄이 빠지거나 돌아온 다음
     useEffect(() => {
         const to = focusTo.current;
         if (!to)

@@ -17,21 +17,21 @@ export type MenuSection = {
     id: string;
     label?: string;
     items: readonly MenuItem[];
-    /** single이면 하나 고르는 묶음(menuitemradio) */
+    /** single이면 하나 고르는 그룹(menuitemradio) */
     selectionMode?: "none" | "single";
 };
 export type MenuProps = DomProps & {
-    /** 여는 단추 — 이 패키지의 Button · IconButton */
+    /** 여는 버튼 — 이 패키지의 Button · IconButton */
     trigger: ReactNode;
     /** 메뉴 이름 */
     label: string;
     sections: readonly MenuSection[];
-    /** 맨 위 이름 줄(눌리지 않음) */
+    /** 맨 위 이름 항목(눌리지 않음) */
     header?: {
         label: string;
         badge?: ReactNode;
     };
-    /** 동작 — opener는 연 단추(창이 닫힌 뒤 초점을 돌려줄 자리). 메뉴가 다 닫힌 뒤에 불린다 */
+    /** 동작 — opener는 연 버튼(다이얼로그가 닫힌 뒤 포커스를 돌려줄 위치). 메뉴가 다 닫힌 뒤에 불린다 */
     onAction?: (id: string, opener: HTMLElement | null) => void;
     placement?: "bottom start" | "bottom end" | "top start" | "top end";
     isOpen?: boolean;

@@ -32,14 +32,14 @@
       "tsType": {
         "name": "number"
       },
-      "description": "한 페이지의 줄 수"
+      "description": "한 페이지의 행 수"
     },
     "total": {
       "required": true,
       "tsType": {
         "name": "number"
       },
-      "description": "전체 줄 수"
+      "description": "전체 행 수"
     },
     "path": {
       "required": false,
@@ -107,7 +107,7 @@
       "tsType": {
         "name": "readonly number[]"
       },
-      "description": "한 페이지 줄 수 선택(20 · 50 · 100)"
+      "description": "한 페이지 행 수 선택(20 · 50 · 100)"
     },
     "sizeParam": {
       "required": false,
@@ -142,12 +142,12 @@
   "stories": [
     {
       "id": "pagination--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Pagination } from \"kriedombu-ui\"\n\n<Pagination page={page} size={20} total={total} path=\"/orders\" query={query} />"
     },
     {
       "id": "pagination--2",
-      "name": "황금 페이지 list-page",
+      "name": "예제 페이지 list-page",
       "snippet": "import { Pagination } from \"kriedombu-ui\"\n\n<Pagination page={1} size={6} total={6} path={PATH} unit=\"개\" />"
     },
     {

@@ -7,7 +7,7 @@ export type CountProps = {
     maxLength?: number;
     /**
      * 세는 법(서버와 맞출 때) — 보이는 수와 막음이 함께 따른다. "utf16"(기본 — 브라우저 maxlength와 같음) ·
-     * "codepoint"(코드 포인트) · "grapheme"(보이는 글자 — 👍🏽 · 🇰🇷 · 가족 그림이 1) · 함수(W2 D2 23)
+     * "codepoint"(코드 포인트) · "grapheme"(보이는 글자 — 👍🏽 · 🇰🇷 · 가족 그림이 1) · 함수
      */
     countBy?: CountBy;
 };

@@ -38,7 +38,7 @@
       "tsType": {
         "name": "(line: LineCardLine) => ReactNode"
       },
-      "description": "줄마다 LineCard를 렌더"
+      "description": "항목마다 LineCard를 렌더"
     },
     "onRemove": {
       "required": true,
@@ -84,17 +84,17 @@
   "stories": [
     {
       "id": "line-card-list--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { LineCard, LineCardList } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"장바구니\"\n  lines={lines}\n  onRemove={remove}\n  onUndo={undo}\n  renderLine={(l) => <LineCard title={l.name} amount={amounts[l.id]} />}\n/>"
     },
     {
       "id": "line-card-list--2",
-      "name": "쓰는 법 덧토막 1",
+      "name": "사용법 추가 코드 예 1",
       "snippet": "import { EmptyState, LineCard, LineCardList } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"담은 품목\"\n  lines={lines}\n  busyId={busyId}\n  onRemove={remove}\n  onUndo={undo}\n  empty={<EmptyState title=\"담은 품목이 없습니다\" variant=\"line\" />}\n  renderLine={(l) => <LineCard title={l.name} />}\n/>"
     },
     {
       "id": "line-card-list--3",
-      "name": "쓰는 법 덧토막 2",
+      "name": "사용법 추가 코드 예 2",
       "snippet": "import { LineCard, LineCardList, QuantityField } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"주문할 품목\"\n  lines={items}\n  onRemove={(id) => removeItem(id)}\n  onUndo={(id) => restoreItem(id)}\n  renderLine={(l) => (\n    <LineCard title={l.name} quantity={<QuantityField itemName={l.name} value={qty[l.id]} onChange={setQty} />} />\n  )}\n/>"
     }
   ]

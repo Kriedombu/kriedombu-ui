@@ -11,7 +11,7 @@ export type ThemeConfig = {
 };
 export declare function readMode({ storageKey }: ThemeConfig): ModeChoice;
 export declare function resolveMode(mode: ModeChoice): ResolvedMode;
-/** <html>에 모드를 붙인다(첫 그림 스크립트와 같은 일) */
+/** <html>에 모드를 붙인다(첫 렌더 스크립트와 같은 일) */
 export declare function applyMode(config: ThemeConfig, mode?: ModeChoice): void;
 /** 모드를 고른다 — 저장(시스템은 지움) · 바로 붙임 · 같은 탭에 알림. 저장이 막히면 이 탭에서만 */
 export declare function chooseMode(config: ThemeConfig, mode: ModeChoice): void;

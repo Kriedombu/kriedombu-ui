@@ -1,6 +1,6 @@
-// 황금 페이지 · 목록 틀 ListPage(D10 ⑤) — 같은 종류의 객체 여럿을 찾고 고르는 화면(상품 목록). 셸은 SiteFrame(site-frame.tsx)
-// 영역: 필터 칸(filter) → 머리(header) → 본문. 폭 · 간격은 틀과 배치 부품의 열거형만 — className · 임의 폭이 없다
-// 필터는 링크(주소)라 자바스크립트 없이도 되고, 좁은 폭에서는 ListPageFilterToggle 안의 FilterDrawer가 같은 묶음을 연다
+// 예제 페이지 · 목록 템플릿 ListPage — 같은 종류의 객체 여럿을 찾고 고르는 화면(상품 목록). 셸은 SiteFrame(site-frame.tsx)
+// 영역: 필터 영역(filter) → 헤더(header) → 본문. 너비 · 간격은 템플릿과 배치 컴포넌트의 열거형만 — className · 임의 너비가 없다
+// 필터는 링크(주소)라 자바스크립트 없이도 되고, 좁은 너비에서는 ListPageFilterToggle 안의 FilterDrawer가 같은 그룹을 연다
 import {
   CardGrid,
   FilterDrawer,
@@ -15,11 +15,11 @@ import {
   type FilterPanelGroup,
 } from "kriedombu-ui"
 
-const PATH = "/golden/list-page"
+const PATH = "/examples/list-page"
 
 const PRODUCTS = [
   { id: "p01", name: "택배 박스 3호", price: "1,200원", note: "10개 묶음" },
-  { id: "p02", name: "에어캡 롤 50m", price: "18,000원", note: "폭 50cm" },
+  { id: "p02", name: "에어캡 롤 50m", price: "18,000원", note: "너비 50cm" },
   { id: "p03", name: "OPP 테이프 6개", price: "7,800원", note: "투명" },
   { id: "p04", name: "완충 봉투 100매", price: "24,000원", note: "중형" },
   { id: "p05", name: "송장 출력 용지", price: "15,500원", note: "1,000매" },

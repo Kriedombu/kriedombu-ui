@@ -3,5 +3,5 @@ export declare const PLACEHOLDER_STEP: {
     readonly bg: 3;
     readonly fg: 12;
 };
-/** 한 모드의 자리표시 역할 여섯 쌍 */
+/** 한 모드의 자리 표시자 역할 여섯 쌍 */
 export declare function placeholderRoles(mode: "light" | "dark"): Record<string, string>;

@@ -1,4 +1,4 @@
-// 색 셈 — OKLab · HCT · 대비. 값과 식은 승인된 팔레트 코드(research/견본/생성.mjs)를 그대로 옮겼다
+// 색 계산 — OKLab · HCT · 대비. 값과 식은 승인된 팔레트 코드(research/데모/생성.mjs)를 그대로 옮겼다
 import { Hct, argbFromHex, hexFromArgb, } from "@material/material-color-utilities";
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const lin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;

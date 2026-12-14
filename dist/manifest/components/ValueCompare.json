@@ -4,7 +4,7 @@
   "path": "dist/table/ValueCompare.d.ts",
   "import": "import { ValueCompare } from \"kriedombu-ui\"",
   "summary": "같은 항목의 두 값을 나란히 놓고 다른 곳을 드러낼 때 — 동시 수정 충돌 · 서류 대조",
-  "avoid": "값이 하나면 DetailList · 여러 줄 자료는 DataTable",
+  "avoid": "값이 하나면 DetailList · 여러 행 데이터는 DataTable",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -55,7 +55,7 @@
       "defaultValue": {
         "value": "true"
       },
-      "description": "같은 줄도 보임"
+      "description": "같은 행도 보임"
     },
     "emphasize": {
       "required": false,
@@ -88,7 +88,7 @@
   "stories": [
     {
       "id": "value-compare--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { ValueCompare } from \"kriedombu-ui\"\n\n<ValueCompare label=\"변경 충돌 비교\" leftLabel=\"내 입력\" rightLabel=\"저장된 값\" items={conflicts} />"
     },
     {

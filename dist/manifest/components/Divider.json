@@ -58,7 +58,7 @@
   "stories": [
     {
       "id": "divider--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Divider } from \"kriedombu-ui\"\n\n<Divider />"
     },
     {

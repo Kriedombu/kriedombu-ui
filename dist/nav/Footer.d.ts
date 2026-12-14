@@ -5,7 +5,7 @@ export type FooterLink = {
     label: string;
 };
 export type FooterProps = DomProps & {
-    /** 왼쪽 칸(상호 · 사업자 정보) */
+    /** 왼쪽 패널(상호 · 사업자 정보) */
     children: ReactNode;
     /** 아래 메뉴 */
     links?: readonly FooterLink[];

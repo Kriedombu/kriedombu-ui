@@ -3,9 +3,9 @@
   "name": "SkeletonGroup",
   "path": "dist/status/Skeleton.d.ts",
   "import": "import { SkeletonGroup } from \"kriedombu-ui\"",
-  "summary": "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
+  "summary": "위치가 정해진 것을 기다리는 동안 그 영역을 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
   "avoid": "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress",
-  "description": "묶음 — 읽는 글 하나, 조각은 모두 장식",
+  "description": "그룹 — 읽는 글 하나, 조각은 모두 장식",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -52,7 +52,7 @@
   "stories": [
     {
       "id": "skeleton-group--1",
-      "name": "쓰는 법",
+      "name": "사용법",
       "snippet": "import { Skeleton, SkeletonGroup } from \"kriedombu-ui\"\n\n<SkeletonGroup label=\"주문 목록을 불러오는 중\">\n  <Skeleton shape=\"line\" lines={3} />\n</SkeletonGroup>"
     },
     {

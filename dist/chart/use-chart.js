@@ -1,11 +1,11 @@
 "use client";
-// 차트의 동작 — 폭 · 글 크기 재기 · 고른 칸(글쇠 · 포인터) · 처음 한 번 들어오는 움직임. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
+// 차트의 동작 — 너비 · 글 크기 측정 · 고른 칸(키 · 포인터) · 처음 한 번 들어오는 모션. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
 import { useEffect, useLayoutEffect, useRef, useState, } from "react";
 import { useReducedMotion } from "../behavior/use-reduced-motion.js";
 import { motion } from "../core/motion.js";
 import { forgetTextWidths } from "./chart-math.js";
 import { observeSize } from "../core/observe-size.js";
-/** 폭 · 글 크기 · 글꼴 — 첫 그림(서버)에서는 폭 0이라 그리지 않는다 */
+/** 너비 · 글 크기 · 글꼴 — 첫 렌더(서버)에서는 너비 0이라 그리지 않는다 */
 export function useBox(ref) {
     const [box, setBox] = useState({
         w: 0,
@@ -27,7 +27,7 @@ export function useBox(ref) {
                 : { w, fs, family, fonts: o.fonts });
         };
         const stop = observeSize(el, read);
-        // 밀도가 바뀌면 글 크기만 바뀐다 — 구역의 data-density를 본다
+        // 밀도가 바뀌면 글 크기만 바뀐다 — 스코프의 data-density를 본다
         const mo = new MutationObserver(read);
         mo.observe(document.documentElement, {
             attributes: true,
@@ -35,7 +35,7 @@ export function useBox(ref) {
             attributeFilter: ["data-density"],
         });
         read();
-        // 글꼴이 늦게 오면 폭이 바뀐다 — 다시 그리게 한다
+        // 글꼴이 늦게 오면 너비가 바뀐다 — 다시 그리게 한다
         const loaded = () => {
             forgetTextWidths();
             setBox((o) => ({ ...o, fonts: o.fonts + 1 }));
@@ -49,13 +49,13 @@ export function useBox(ref) {
     }, [ref]);
     return box;
 }
-/** 고른 칸 — 조절됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 초점이 오면 마지막 칸 */
+/** 고른 칸 — 제어됨(activeIndex)과 조절 안 됨 둘 다. 끝에서 멈춤 · Esc 해제 · 포커스가 오면 마지막 칸 */
 export function useActive(n, activeIndex, onActiveChange) {
     const [own, setOwn] = useState(null);
     const controlled = activeIndex !== undefined;
     const active = controlled ? activeIndex : own;
     const now = useRef(active);
-    // 지금 값 — 그린 뒤 맞춘다(그리는 중에 ref를 쓰지 않는다). 사이의 글쇠 · 포인터는 set이 바로 적는다
+    // 지금 값 — 그린 뒤 맞춘다(그리는 중에 ref를 쓰지 않는다). 사이의 키 · 포인터는 set이 바로 적는다
     useLayoutEffect(() => {
         now.current = active;
     }, [active]);
@@ -126,7 +126,7 @@ export function useActive(n, activeIndex, onActiveChange) {
         },
     };
 }
-/** 처음 30%가 보일 때 한 번(움직임 줄이기면 없음 · 폭이 0이 됐다 돌아와도 다시 움직이지 않음) */
+/** 처음 30%가 보일 때 한 번(동작 줄이기면 없음 · 너비가 0이 됐다 돌아와도 다시 움직이지 않음) */
 export function useEnter(ref, keyframes, ready) {
     const reduced = useReducedMotion();
     const done = useRef(false);
