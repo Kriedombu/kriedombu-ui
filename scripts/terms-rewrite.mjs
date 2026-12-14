@@ -22,6 +22,7 @@ export const SKIP_FILES = new Set([
   "scripts/lib/term-map.mjs",
   "scripts/terms-rewrite.mjs",
   "scripts/check-terms.mjs",
+  "scripts/terms-rewrite.test.mjs",
   "docs/용어-개발자글.md",
   "research/용어-판정/용어-판정-200.html",
   "research/기준-그림/기준.sha256.json",

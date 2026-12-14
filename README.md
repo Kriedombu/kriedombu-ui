@@ -2,7 +2,7 @@
 
 **디자인 규칙을 정해 두는 데서 끝나지 않고, 코드로 지키게 하는 React 디자인 시스템입니다.**
 
-[![version v0.9.0](https://img.shields.io/badge/version-v0.9.0-2f6feb)](./CHANGELOG.md)
+[![version v0.9.1](https://img.shields.io/badge/version-v0.9.1-2f6feb)](./CHANGELOG.md)
 [![license MIT](https://img.shields.io/badge/license-MIT-3fa34d)](./LICENSE)
 
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-6f42c1)](./docs/support.md#accessibility)
@@ -38,7 +38,7 @@
 패키지는 비공개 GitHub 레포의 버전 태그에서 받습니다. 그 레포를 읽을 수 있는 GitHub 계정이 필요하고, 권한이 없으면 레포 소유자(Kriedombu)에게 읽기 권한을 요청합니다.
 
 ```bash
-pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.9.0
+pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.9.1
 ```
 
 피어 의존성, PostCSS, 앱 CSS, 루트 레이아웃까지 붙이는 전체 순서는 [시작하기](./docs/getting-started.md)에 있습니다.
