@@ -59,7 +59,7 @@ const ROWS: Row[] = [
     href: s.path,
   })),
 ]
-/** 그룹 — 레지스트리에 나온 순서(컴포넌트 15 · 화면 3). 주소 값은 레지스트리의 그룹 이름 그대로(영문 식별자가 없음) */
+/** 그룹 — 레지스트리에 나온 순서(컴포넌트 16 · 화면 3). 주소 값은 레지스트리의 그룹 이름 그대로(영문 식별자가 없음) */
 const GROUP_NAMES = [...new Set(ROWS.map((r) => r.group))]
 /** 단계 — 주소 값은 layers.ts의 en 소문자(atoms · molecules · organisms · templates · pages) */
 const LAYER_KEYS = LAYERS.map((l) => ({
