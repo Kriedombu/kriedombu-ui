@@ -2,6 +2,75 @@
 
 버전 번호는 메이저.마이너.패치를 따릅니다. 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.9.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.9.0) — 2026-12-14
+
+용어를 업계 표준 용어로 맞췄습니다. 컴포넌트 · 문서 · 매니페스트 · 린트 메시지 · 화면 기본 문구에서 이 패키지만 쓰던 말을 디자인 시스템 · 웹 접근성 분야에서 통용되는 말(컴포넌트 · 템플릿 · 패널 · 필드 · 행 · 다이얼로그 · 업로드 …)로 바꾸고, 패키지 글(주석 포함)에 남아 있던 내부 기록 번호를 지웠습니다. 내보내는 이름 · 속성 · 타입 · CSS 클래스 · `data-*` 속성은 바뀌지 않았습니다. 호환되지 않는 변경이 있습니다 — 예제 페이지 폴더 이름, 매니페스트 키 · 값, 화면 기본 문구가 바뀌었습니다. 아래 「Migration」을 따릅니다.
+
+출시 2026-12-14 · 마이너 버전(기능) — 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있음
+
+### ⚠️ Breaking changes
+
+- **예제 페이지 golden → examples**: 패키지 파일 `dist/golden/<slug>.tsx`가 `dist/examples/<slug>.tsx`로, 목록 `golden.json`이 `examples.json`으로 바뀌었습니다. 문서 섹션 「Golden pages」는 「Example pages」(앵커 `#example-pages`)입니다.
+- **매니페스트 키 `golden` → `examples`**: `components/manifest/index.json`의 예제 페이지 목록 키입니다. 다른 키(`replaces.hand` 등)는 그대로입니다.
+- **매니페스트 · 린트 값**: 직접 만든 UI 종류 「통계 칸」 → 「통계 타일」, 「막대」 → 「진행 바」 · 서피스 종류 「판」 → 「패널」 · 유니언 멤버 이름 「갈래 n」 → 「유니언 멤버 n」입니다. 린트 규칙 이름은 그대로이고 메시지 글만 바뀌었습니다.
+- **화면 기본 문구**: `CopyProvider`로 바꾸지 않은 앱은 아래 UI 문구가 바뀝니다. 앱 테스트가 이 글로 요소를 찾으면 고칩니다.
+
+<!-- terms off -->
+
+| 문구 키 | 전 | 뒤 |
+| --- | --- | --- |
+| `combo.open` | 「<이름> 보기 열기」 | 「<이름> 옵션 열기」 |
+| `file.current` | 「올린 파일: <이름>」 | 「업로드한 파일: <이름>」 |
+| `file.uploading` · `file.uploadingAny` · `file.progress` · `progress.uploading` | 「올리는 중」 | 「업로드 중」 |
+| `pagination.size` | 「페이지당 줄 수」 | 「페이지당 행 수」 |
+| `pagination.sizeOption` | 「n줄씩」 | 「n행씩」 |
+| `lineCard.restored` · `undo.restored` | 「되살렸습니다」 | 「복원했습니다」 |
+| `splitPane.label` | 「칸 너비 조절」 | 「패널 너비 조절」 |
+| `splitPane.tools` | 「<이름> 단추」 | 「<이름> 버튼」 |
+| `splitPane.startPane` | 「왼쪽 칸」 | 「왼쪽 패널」 |
+| `confirm.irreversible` | 「한 번 하면 되돌릴 수 없습니다.」 | 「이 작업은 되돌릴 수 없습니다.」 |
+| `confirm.typeMismatch` | 「입력한 글이 다릅니다. 같은 글을 입력해 주십시오.」 | 「입력한 내용이 일치하지 않습니다. 같은 내용을 입력해 주십시오.」 |
+| `rowMenu.label` | 「『이름』 줄 메뉴」 | 「『이름』 행 메뉴」 |
+| `errorSummary.hint` | 「항목을 누르면 그 칸으로 갑니다.」 | 「항목을 누르면 해당 입력란으로 이동합니다.」 |
+| `busyNote.steps` | 「b단계 가운데 a단계」 | 「b단계 중 a단계」 |
+| `busyNote.elapsed` | 「n초 지남」 | 「n초 경과」 |
+
+<!-- terms on -->
+
+### Changes
+
+#### Docs
+
+<!-- terms off -->
+- README · `docs/` 문서 10개 · 앱 AGENTS.md 샘플 · 사용법 · 매니페스트 설명을 업계 용어로 다시 썼습니다(예: 부품 → 컴포넌트, 틀 → 템플릿, 판 → 패널, 칸 → 필드 · 셀 · 열, 단추 → 버튼, 창 → 다이얼로그, 띠 → 밴드).
+<!-- terms on -->
+
+### Fixes
+
+- **패키지 글의 내부 기록 번호**: 컴포넌트 · 명령 · 예제 페이지 · 문서(주석 포함 — `dist`에 남음)에 남아 있던 이 레포 내부의 결정 · 단계 번호를 지웠습니다. 기술 설명은 그대로입니다.
+<!-- terms off -->
+- **명령 메시지**: `kriedombu-ui` 명령의 메시지 글을 같은 용어로 바꿨습니다(예: 「조립 검사 통과」 → 「컴포지션 검사 통과」, 「이유 없는 탈출」 → 「이유 없는 억제」). 종료 코드와 검사 내용은 같습니다.
+<!-- terms on -->
+
+### Migration
+
+**예제 페이지 경로**
+
+```text
+전: node_modules/kriedombu-ui/dist/golden/<slug>.tsx
+뒤: node_modules/kriedombu-ui/dist/examples/<slug>.tsx
+```
+
+- 앱 루트의 AGENTS.md(패키지 샘플 `components/manifest/AGENTS.md`를 옮긴 것)에서 경로를 바꾸거나 샘플을 다시 옮깁니다.
+- 매니페스트를 읽는 도구는 키 `golden`을 `examples`로 바꿉니다.
+
+**화면 기본 문구**
+
+- 앱 테스트 · 스냅숏이 위 표의 옛 글로 요소를 찾으면 새 글로 바꿉니다.
+- 옛 글을 그대로 쓰려면 `CopyProvider`로 그 키만 덮어씁니다.
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.8.0...v0.9.0
+
 ## [0.8.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.8.0) — 2026-12-12
 
 성능과 복원력을 다뤘습니다. 앱 번들이 작아지고, 자바스크립트가 하이드레이션 전에 누른 제출이 값을 주소에 포함하지 않으며, 오류 화면과 패널 하나만 실패할 때의 경계를 예제 페이지에 포함합니다. 문서는 짧은 README와 `docs/` 문서 10개로 나눴습니다. 호환되지 않는 변경이 있습니다 — 컴포지션 린트 규칙 `no-implicit-get`이 더해지고, `ProductCard`의 옛 `photo.ratio`를 제거했습니다. 아래 「Migration」을 따릅니다.
