@@ -3,7 +3,7 @@
 //   ① 서피스 안 서피스 0 — 컴포넌트가 내는 data-slot으로(`[data-slot=panel] [data-slot=panel]` 패턴 · 공개 사례가 없어 직접 만듦 — 보고서 추론) + 계산 스타일로 본 직접 만든 카드
 //   ② 주요 액션 수 상한 — NVIDIA Elements no-excessive-primary-actions(페이지마다 2) · 열린 다이얼로그는 따로 센다
 //   ③ radius 값 하나 — 서피스(kui 서피스 · 직접 만든 카드)의 계산된 radius 값이 한 가지
-//   ④ 글꼴 — Pretendard가 실제로 로드되었는가(document.fonts) · body 글꼴의 첫 이름이 그것인가(사용자 2026-12-03)
+//   ④ 글꼴 — Pretendard가 실제로 로드되었는가(document.fonts) · body 글꼴의 첫 이름이 그것인가
 //   ⑤ 위치 — 컴포지션 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain: 템플릿이 놓일 셸 · 템플릿 안의 템플릿 0
 //   ⑥ 상위 이동 하나 — 보이는 현재 위치(breadcrumb)와 헤더 상위 링크(page-parent)가 한 페이지에 함께 있으면 위반(규칙 4.7 ·
 //      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 템플릿 앱 바의 뒤로(document-back)는 세지 않는다(작업 화면의 따로 된 이동)

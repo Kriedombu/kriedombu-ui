@@ -61,10 +61,6 @@ const walk = (dir) => {
   }
 }
 for (const d of ["app", "components", "lib"]) walk(path.join(root, d))
-// 앱 개발자가 읽는 쓰는 규칙 문서도 같은 말을 쓴다(W1-첫일 3절 10 · docs/규칙.md 4.13). 문서는 코드가 아니라 줄 전체를 본다(HTML 주석만 뺀다)
-const DOCS = ["docs/규칙.md"]
-for (const d of DOCS) files.push(path.join(root, d))
-
 const failures = []
 for (const file of files) {
   const isDoc = file.endsWith(".md")

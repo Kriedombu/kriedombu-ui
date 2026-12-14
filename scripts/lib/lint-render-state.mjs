@@ -1,6 +1,6 @@
 // 레포 안 컴포넌트 린트 kui-local/render-state(결정 154) — 그리는 중에도 호출하는 useState 갱신 함수를 그리기 밖(사건 · 효과 · 전달)에서도 쓰면 실패.
 // 그런 상태는 useRenderState(components/core/render-state.ts — useReducer 위)로. useState의 미리 계산(eager state)이 버려진 그리기가 남긴
-// lastRenderedState와 비교해 바깥 갱신을 삼킨다(NavProgress 뒤로 가기 — 스팀덱 firefox · React #14852 · #22445). 앱 컴포지션 린트(kriedombu-ui/eslint)에는 넣지 않는다
+// lastRenderedState와 비교해 바깥 갱신을 삼킨다(NavProgress 뒤로 가기 — 리눅스 기계 firefox · React #14852 · #22445). 앱 컴포지션 린트(kriedombu-ui/eslint)에는 넣지 않는다
 const FN = new Set([
   "FunctionDeclaration",
   "FunctionExpression",
@@ -60,7 +60,7 @@ const renderState = {
 
 // kui-local/sr-gap(결정 174 A) — 공백만 있는 글 마디({" "} · 「{a} {b}」의 가운데)가 {식} 옆에 붙으면 실패.
 // 서버 그림은 이웃한 글 마디 사이에 <!-- -->를 끼우고, NVDA + Chromium은 주석 사이의 공백만 있는 마디를 버린다
-// (「1Button」 — 스팀덱 NVDA 2026.3.2 탐침 tests/sr/gap-probe 24번 · 트리에는 공백이 남아 axe · 트리 검사로는 안 보임).
+// (「1Button」 — 리눅스 기계 NVDA 2026.3.2 탐침 tests/sr/gap-probe 24번 · 트리에는 공백이 남아 axe · 트리 검사로는 안 보임).
 // 고침: 글 마디 하나(템플릿 글 `${a} ${b}`) · 보이는 칸 사이면 SrGap(components/core/sr-gap.tsx)
 const isBlankText = (c) =>
   (c.type === "JSXText" && /^[ \t ]+$/.test(c.value)) ||
@@ -115,7 +115,7 @@ const srGap = {
 }
 
 // kui-local/sr-blank(결정 183 N2) — NVDA 브라우즈 모드가 「빈줄」로 읽는 시각적으로 숨긴 텍스트 패턴을 JSX에서 먼저 막는다(브라우저 그물은 check:a11y 빈줄 — tests/sr-blanks.mjs).
-// .kui-sr-only의 앞뒤 공백 의사 요소가 블록 앞뒤나 블록 사이에서 공백만 든 줄이 된다(스팀덱 NVDA 2026.3.2 원인 가르기 — banner 12 · chart-bars 16 · chart-area-donut 6).
+// .kui-sr-only의 앞뒤 공백 의사 요소가 블록 앞뒤나 블록 사이에서 공백만 든 줄이 된다(리눅스 기계 NVDA 2026.3.2 원인 가르기 — banner 12 · chart-bars 16 · chart-area-donut 6).
 //   ① className "kui-sr-only" 요소가 블록 태그(div · table · ul …)를 바로 품는다 → className "kui-sr-block"(의사 요소 없음)
 //   ② <SrGap />의 양옆(주석 · 줄바꿈 마디를 건넌 가장 가까운 마디)이 블록 태그이거나 없고, 적어도 한쪽이 블록 태그 → 지운다 · 뒤 블록의 글 첫머리로
 // 컴포넌트(대문자 이름)는 무엇을 그릴지 몰라 세지 않는다 — 브라우저 그물이 검사한다

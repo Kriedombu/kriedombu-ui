@@ -543,7 +543,7 @@ export default {
       await add(t, "pm0", [png()])
       await t.$(q("pm0", '[data-photo-pending="uploading"]')).waitFor()
       // 떠나기는 새로고침으로 검사한다(61 「새로고침 — 바뀐 때만 브라우저 경고」와 같은 길). page.close({ runBeforeUnload })는
-      // 리눅스 웹킷에서 경고 없이 닫히는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 새로고침 16번 중 0번 — 2026-12-03 스팀덱 6)
+      // 리눅스 웹킷에서 경고 없이 닫히는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 새로고침 16번 중 0번 — 2026-12-03 리눅스 기계 6)
       const seen = []
       t.page.on("dialog", (d) => {
         seen.push(d.type())

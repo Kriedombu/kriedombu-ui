@@ -52,7 +52,7 @@ export default {
             t.eq(
               Math.abs(got[label].top - got["상품 이름"].top) < 0.5,
               one,
-              // 틀리면 측정값을 함께 — 스팀덱 chromium에서 한 번 틀렸고(2026-12-03) 맥 · 리눅스 Docker(arm64 · amd64 · 부하)에서는 재현 못 함
+              // 틀리면 측정값을 함께 — 리눅스 기계 chromium에서 한 번 틀렸고(2026-12-03) 맥 · 리눅스 Docker(arm64 · amd64 · 부하)에서는 재현 못 함
               `${at} ${label} ${one ? "이름과 한 줄" : "아래 줄(그룹 400 아래)"} (위 ${got[label].top} · 이름 위 ${got["상품 이름"].top} · 그룹 ${got["상품 이름"].slot} · 너비 ${got[label].w} · 페이지 너비 ${await t.page.evaluate(() => document.documentElement.clientWidth)})`
             )
           checkWidth(

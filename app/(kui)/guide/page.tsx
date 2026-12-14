@@ -55,7 +55,7 @@ import {
 import { ThemePreview } from "./theme-preview"
 
 /**
- * 가이드(액션플랜-디자인시스템 D4) — 디자인 시스템을 한 페이지로 본다. 형태는 시안 13 B(Carbon 형태 — 사용자 D4-1 「B를 메인으로」):
+ * 가이드(액션플랜-디자인시스템 D4) — 디자인 시스템을 한 페이지로 본다. 형태는 시안 13 B(Carbon 형태 — 사용자 D4-1 요청):
  * 왼쪽 목차(78 세로 · Split filter 왼쪽 패널에 붙음 · 760 아래는 위 링크 줄) + 옅은 강조 헤더 + 섹션 카드. 「누가 무엇을 보면 되나」는 제거(D4-1).
  * 포인트 색 녹색 = 웹 테마의 강조 역할(--accent · --link · --nav-active · --accent-soft — 대런 웹 강조가 녹색)
  * 값은 적지 않는다: 크기 · 간격 · radius · 모션은 tokens.json(DTCG — kriedombu-ui/tokens.json), 색은 그려진 테마(theme-preview.tsx),

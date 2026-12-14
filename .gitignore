@@ -63,3 +63,14 @@ next-env.d.ts
 
 # 문서 사이트 미리보기 그림 — scripts/showcase-pv.mjs shoot이 만든다(git 밖 · 공개 미리보기 때 다시 찍음)
 /public/showcase/pv/
+
+# 로컬 작업 기록 — 이 기계에만 둔다(레포에 넣지 않는다)
+/CLAUDE.md
+/docs/decisions.md
+/docs/규칙.md
+/docs/업계-대조.md
+/docs/S0-기준.md
+/docs/팔레트.md
+/docs/이월.md
+/docs/디자인-게이트.md
+/docs/워크플로-게이트-걷음.md

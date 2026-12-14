@@ -3,10 +3,7 @@
 //   템플릿(이 레포, name이 fullstack-boilerplate-user-web) — 안 쓰는 의존성 · 옛 UI(shadcn · Base UI) 흔적 · 무시 파일 끝 줄바꿈 ·
 //     컴포넌트 안쪽 슬롯을 바깥에서 오버라이드하는 선택자(backlog 28)
 //   사용하는 앱(파생 레포, name을 바꾼 뒤) — 위 넷 + 자리 표시자 값 · 데모(/kit)을 가리키는 메뉴 · 자리 표시자 첫 화면 · 데모 데이터 · backlog ·
-//     create-next-app 기본 파비콘 · problem type의 자리 표시자 주소(example.com/problems/)가 남았는지 ·
-//     CLAUDE.md를 사용하는 앱 버전으로 바꿨는지(「[템플릿 전용]」 표시 · 규칙 7 템플릿 문장이 없고 「## 파생 기록」 표가 있다) ·
-//     이월(docs/이월.md에 이월 장부의 「열림」 ID가 모두 — 장부가 없는 기계면 건너뜀 · scripts/lib/ledger.mjs) ·
-//     리서치 산출물(규칙 2 — docs/시안-대장.md: 갤러리 둘 이상 · 원본 링크가 있는 행 9건 이상 / docs/decisions.md: 사용자 「판정」 행)
+//     create-next-app 기본 파비콘 · problem type의 자리 표시자 주소(example.com/problems/)가 남았는지
 //   두 모드 모두 — 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts)과 샘플 화면 파일 · 테스트 · 셸(80 · 81 · 82)이 맞는지
 //     (보일러플레이트의 프리셋 레지스트리 검사를 바꿔 남김 — W1-첫일 5절 5) ·
 //     사용하는 앱에 남는 코드(components · lib/presets · 셸 레이아웃)가 템플릿 전용(데모 · 프리셋 데모)을 import하지 않는지(backlog 31 · B38)
@@ -15,7 +12,6 @@ import { createHash } from "node:crypto"
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 
-import { LEDGER, openLedgerIds } from "./lib/ledger.mjs"
 import { TEMPLATE_ONLY } from "./lib/template-only.mjs"
 import { relPath } from "../bin/platform.mjs"
 
@@ -296,151 +292,10 @@ if (!TEMPLATE) {
   }
 }
 
-// 8. CLAUDE.md 사용하는 앱 버전(backlog 62) — 템플릿 문장에는 「[템플릿 전용]」 표시가 달려 있다(규칙 7 · 파생 체크리스트 섹션 제목).
-//    템플릿: 표시가 그 위치에 있어야 사용하는 앱 검사가 잡을 수 있다 / 사용하는 앱: 표시 · 규칙 7 템플릿 문장이 남지 않고 「## 파생 기록」 표가 있다
-//    파생 체크리스트 섹션(backlog 66): 표시는 섹션 제목에만 있어 「표시가 달린 줄」만 지우면 본문 1~10이 남는다 — 본문에만 있는 문장(지문)으로 찾는다.
-//    템플릿: 지문이 그 섹션 안에 있다(문구를 고쳐 사용하는 앱 검사가 조용히 죽지 않게) / 사용하는 앱: 섹션 헤더 · 지문이 남지 않았다
-const MARK = "[템플릿 전용]"
-const CHECKLIST_HEAD = "## 사용하는 앱으로 파생할 때"
-const CHECKLIST_PRINTS = [
-  "`docs/platform-notes.md` 머리에 **기준 태그**를 적는다",
-  "이 체크리스트 절을 `## 파생 기록` 표로 바꾼다",
-]
-const RULE7 = [
-  "이 레포는 역반영으로만 바뀐다",
-  "`master`는 항상 마지막 태그와 같다",
-]
-const claude = existsSync("CLAUDE.md") ? read("CLAUDE.md").split("\n") : []
-if (TEMPLATE) {
-  const marked = (find) =>
-    claude.some((line) => find(line) && line.includes(MARK))
-  if (!marked((line) => line.startsWith("## 사용하는 앱으로 파생할 때")))
-    failures.push(`CLAUDE.md — 파생 체크리스트 섹션 제목에 ${MARK} 표시가 없다`)
-  if (!marked((line) => line.includes(RULE7[1])))
-    failures.push(
-      `CLAUDE.md — 규칙 7(master = 마지막 태그) 줄에 ${MARK} 표시가 없다`
-    )
-  const head = claude.findIndex((line) => line.startsWith(CHECKLIST_HEAD))
-  const next = claude.findIndex((line, i) => i > head && line.startsWith("## "))
-  const section = claude.slice(head, next < 0 ? undefined : next).join("\n")
-  for (const print of CHECKLIST_PRINTS)
-    if (head >= 0 && !section.includes(print))
-      failures.push(
-        `CLAUDE.md — 파생 체크리스트 절에 지문 「${print}」이 없다. 문구를 고쳤으면 scripts/check-residue.mjs의 CHECKLIST_PRINTS도 고친다(사용하는 앱 검사가 본문을 놓친다)`
-      )
-} else {
-  claude.forEach((line, i) => {
-    if (line.includes(MARK))
-      failures.push(
-        `CLAUDE.md:${i + 1} — ${MARK} 표시가 남았다(사용하는 앱 것으로 바꾸거나 지운다): ${line.slice(0, 60)}`
-      )
-    if (
-      line.startsWith(CHECKLIST_HEAD) ||
-      CHECKLIST_PRINTS.some((print) => line.includes(print))
-    )
-      failures.push(
-        `CLAUDE.md:${i + 1} — 파생 체크리스트가 남았다(머리 · 본문). 절 전체를 「## 파생 기록」 표로 바꾼다: ${line.slice(0, 60)}`
-      )
-    for (const t of RULE7)
-      if (line.includes(t))
-        failures.push(
-          `CLAUDE.md:${i + 1} — 규칙 7 템플릿 문장 「${t}」이 남았다(사용하는 앱 버전: 「보일러플레이트는 역반영으로만 바뀐다」 + platform-notes 한 줄)`
-        )
-  })
-  const start = claude.findIndex((line) => line.startsWith("## 파생 기록"))
-  const end = claude.findIndex((line, i) => i > start && line.startsWith("## "))
-  if (
-    start < 0 ||
-    !claude
-      .slice(start + 1, end < 0 ? undefined : end)
-      .some((line) => line.startsWith("|"))
-  )
-    failures.push(
-      "CLAUDE.md — 「## 파생 기록」 표가 없다. 파생 체크리스트 절을 항목마다 이 사용하는 앱의 결과로 바꾼다"
-    )
-}
-
-// 사용하는 앱 — 이월 장부의 열린 항목을 받았는가(W0 첫 일 · 팩토리 guides/수주-워크플로.md)
-let ledgerNote = ""
-if (!TEMPLATE) {
-  const open = openLedgerIds()
-  if (open === null) ledgerNote = ` · 이월 검사 건너뜀(장부 없음: ${LEDGER})`
-  else {
-    const doc = existsSync("docs/이월.md")
-      ? readFileSync("docs/이월.md", "utf8")
-      : null
-    if (doc === null)
-      failures.push(
-        "docs/이월.md가 없다 — W0 첫 일: 이월 장부의 「열림」 항목을 옮기고 항목마다 적용 · 보류 · 해당 없음을 적는다"
-      )
-    else
-      for (const id of open)
-        if (!new RegExp(`(^|[^\\w-])${id}([^\\w-]|$)`, "m").test(doc))
-          failures.push(
-            `docs/이월.md — 이월 장부 ${id}(열림)가 없다. 적용 · 보류 · 해당 없음 중 하나로 적는다`
-          )
-    ledgerNote = ` · 이월 장부 열린 ${open.length}건 확인`
-  }
-}
-
-// 사용하는 앱 — 리서치 산출물(규칙 2 · 팩토리 guides/사이클-워크플로.md 「모양 재료」): 갤러리 셋에서 고른 시안 대장와 사용자 판정이 있어야 한다.
-// 질(어느 시안이 좋은가)은 보지 않는다 — 단계를 건너뛰었는지만 본다(2026-10-22 — 운영 사이트 빈도만 보고 프리셋 하나로 가려던 사용하는 앱)
-const GALLERIES = [
-  ["Dribbble", /dribbble/i],
-  ["siteinspire", /siteinspire/i],
-  [
-    "Web Design Inspiration",
-    /web\s*design\s*inspiration|webdesign-inspiration/i,
-  ],
-]
-export const SIAN_MIN = 9
-if (!TEMPLATE) {
-  const sian = existsSync("docs/시안-대장.md")
-    ? readFileSync("docs/시안-대장.md", "utf8")
-    : null
-  // 사용자가 짚어 뺀 기록(docs/디자인-게이트.md 「| 시안 대장 | 뺌 |」)이 있을 때만 이 줄을 통과한다(첫 일 여쭐 것 5 A · 2026-11-26)
-  const gateDoc = existsSync("docs/디자인-게이트.md")
-    ? readFileSync("docs/디자인-게이트.md", "utf8")
-    : ""
-  const skipped = /^\|\s*시안 대장\s*\|\s*뺌\s*\|/m.test(gateDoc)
-  if (sian === null && skipped) {
-    // 뺌 — 판정 행 검사는 아래에서 그대로
-  } else if (sian === null)
-    failures.push(
-      "docs/시안-대장.md가 없다 — 규칙 2: 갤러리 셋(Dribbble · siteinspire · Web Design Inspiration)에서 시안 9~15건을 원본 링크와 함께 고른다"
-    )
-  else {
-    const rows = sian
-      .split("\n")
-      .filter((l) => /^\|/.test(l) && /https?:\/\//.test(l))
-      .filter((l) => GALLERIES.some(([, re]) => re.test(l)))
-    const used = GALLERIES.filter(([, re]) => rows.some((l) => re.test(l))).map(
-      ([n]) => n
-    )
-    if (rows.length < SIAN_MIN)
-      failures.push(
-        `docs/시안-대장.md — 갤러리 이름과 원본 링크가 있는 표 행이 ${rows.length}건(${SIAN_MIN}건 이상)`
-      )
-    if (used.length < 2)
-      failures.push(
-        `docs/시안-대장.md — 갤러리가 ${used.length}곳(${used.join(" · ") || "없음"}) — 둘 이상에서 고른다`
-      )
-  }
-  const decisions = existsSync("docs/decisions.md")
-    ? readFileSync("docs/decisions.md", "utf8")
-    : ""
-  if (!/판정[^\n]*「[^」\n]{2,}」/.test(decisions))
-    failures.push(
-      "docs/decisions.md — 시안 판정 줄이 없다(「판정」과 사용자 원문 「…」) — 시안 여러 벌을 보고 고른 원문을 적는다"
-    )
-}
-
 if (failures.length) {
   console.error(
-    `잔재 검사 실패 ${failures.length}건 (${TEMPLATE ? "템플릿" : "사용하는 앱"} 모드${ledgerNote})\n- ${failures.join("\n- ")}`
+    `잔재 검사 실패 ${failures.length}건 (${TEMPLATE ? "템플릿" : "사용하는 앱"} 모드)\n- ${failures.join("\n- ")}`
   )
   process.exit(1)
 }
-console.log(
-  `잔재 검사 통과 (${TEMPLATE ? "템플릿" : "사용하는 앱"} 모드${ledgerNote})`
-)
+console.log(`잔재 검사 통과 (${TEMPLATE ? "템플릿" : "사용하는 앱"} 모드)`)

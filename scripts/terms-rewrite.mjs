@@ -174,7 +174,7 @@ function mapText(text, { dev, speech, pathMode, hits }) {
     ])
       for (const m of t.matchAll(re)) p.push([m.index, m.index + m[0].length])
     // 사용자 인용 — 앞 40자 안에 「사용자」가 있는 「…」, 그리고 보호한 인용 뒤에 이음표(공백 · 가운뎃점 · 줄표 · 쉼표)만 두고
-    // 이어진 「…」(「사용자 「a」 — 「b」」의 b — 결정 200에서 b가 바뀐 사고)
+    // 이어진 「…」(「사용자 요청 — 「b」」의 b — 결정 200에서 b가 바뀐 사고)
     let chainEnd = -1
     for (const m of t.matchAll(/「[^」\n]*」/gu)) {
       const before = t.slice(Math.max(0, m.index - 40), m.index)

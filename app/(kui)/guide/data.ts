@@ -525,8 +525,7 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 ]
 
 /**
- * ⑦ 정한 기준 · 넓히는 법(D4 사용자 말 2026-12-01 「컴포넌트나 팔레트를 설정한 기준, 확장하는 기준이 없는거 같아.
- *    필요한 컴포넌트를 만들거나 팔레트를 확장할 경우 어떤 방식으로 정할지 소개하는 섹션이 있으면 좋겠어.」)
+ * ⑦ 정한 기준 · 넓히는 법(D4 사용자 말 2026-12-01)
  * 글은 지어내지 않고 CRITERIA_REFS의 문서 · 코드 줄에서 옮겨 쉬운 말로 — pnpm check:usage ⑧이 그 줄에 근거 낱말이 있는지 본다
  */
 export const PART_SOURCES: readonly {
@@ -563,8 +562,8 @@ export const PART_SOURCES: readonly {
 
 /** ⑦ 컴포넌트를 고른 기준 */
 export const PART_PICK: readonly string[] = [
-  "대런 웹 256 · 어드민 254 · 사케 100개 화면의 컴포넌트를 같은 일끼리 묶어 정규 컴포넌트 114로 합쳤습니다. 여러 앱에 사본이 있던 것이 먼저입니다(docs/컴포넌트-목록.md의 「합침」).",
-  "업무 컴포넌트와 검토 도구(웹 75 · 어드민 72 · 사케 8)는 디자인 시스템에 넣지 않고 프로젝트에 남겼습니다.",
+  "대런 웹 256 · 어드민 254 · 프로젝트 B 100개 화면의 컴포넌트를 같은 일끼리 묶어 정규 컴포넌트 114로 합쳤습니다. 여러 앱에 사본이 있던 것이 먼저입니다(docs/컴포넌트-목록.md의 「합침」).",
+  "업무 컴포넌트와 검토 도구(웹 75 · 어드민 72 · 프로젝트 B 8)는 디자인 시스템에 넣지 않고 프로젝트에 남겼습니다.",
   "공개 디자인 시스템 다섯(Radix Themes · Carbon · SEED · Ant Design · HeroUI) 가운데 세 곳 이상에 있는데 우리에게 없던 것은 더했습니다(아이콘 버튼 · 스위치 · 글자 수 등). 쓰는 화면이 없으면 만들지 않고 자리만 둡니다(트리 · 오른쪽 클릭 메뉴 · 진행 원).",
   "컴포넌트마다 Atomic Design 다섯 단계 중 하나에 둡니다(4절).",
 ]
@@ -627,10 +626,6 @@ export const CRITERIA_REFS: readonly {
   line: string
   word: string
 }[] = [
-  { file: "CLAUDE.md", line: "31", word: "Radix Themes" },
-  { file: "docs/S0-기준.md", line: "35", word: "Radix Themes 3.2.1" },
-  { file: "docs/S0-기준.md", line: "41", word: "DTCG 2025.10" },
-  { file: "docs/decisions.md", line: "87", word: "쓰는 규칙은 남김" },
   { file: "docs/명세/00-공통.md", line: "9", word: "WAI-ARIA APG" },
   { file: "docs/명세/00-공통.md", line: "23", word: "24 × 24" },
   {
@@ -638,14 +633,8 @@ export const CRITERIA_REFS: readonly {
     line: "4",
     word: "정규 컴포넌트(컴포넌트) 114",
   },
-  { file: "docs/업계-대조.md", line: "3", word: "Ant Design" },
-  { file: "docs/업계-대조.md", line: "7", word: "세 곳 이상" },
-  { file: "docs/업계-대조.md", line: "11-18", word: "스위치" },
   { file: "scripts/contract-kui.mjs", line: "497-500", word: "ContextMenu" },
   { file: "app/(kui)/parts/layers.ts", line: "1", word: "Atomic Design" },
-  { file: "docs/decisions.md", line: "110", word: "역반영" },
-  { file: "docs/팔레트.md", line: "56-58", word: "Radix Colors 3.0.0" },
-  { file: "docs/팔레트.md", line: "81", word: "대런만큼" },
   { file: "docs/명세/01-테마.md", line: "3", word: "판정 승인" },
   { file: "docs/명세/01-테마.md", line: "7", word: "createTheme" },
   { file: "docs/명세/01-테마.md", line: "8", word: "프리셋 테마" },

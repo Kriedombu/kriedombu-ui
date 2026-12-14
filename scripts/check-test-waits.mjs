@@ -37,26 +37,26 @@
 //   ⑭ (치기 — 미룬 포커스) tests/lib.mjs 밖의 직접 치기(.keyboard.type( · .pressSequentially() — 앱이 setTimeout 0 · rAF로 미룬 포커스 이동보다 먼저 치기
 //      시작하면 치는 도중 포커스가 옮겨 글이 갈린다(stats-toolbar/시1 끝 칸 「1125.11.26」 2026-12-03). 치기는 t.type · typeInto(tests/lib.mjs focusSettled)로만
 //   ⑮ (떠남 경고 — 닫기 경로) runBeforeUnload(page.close({ runBeforeUnload: true }))를 씀 — 리눅스 웹킷은 이 닫기 경로에서 beforeunload 경고 없이
-//      닫는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 같은 테스트를 새로고침으로 16번 중 0번 · 스팀덱 photo-manager UC-92-14 120초 멈춤 2026-12-03).
+//      닫는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 같은 테스트를 새로고침으로 16번 중 0번 · 리눅스 기계 photo-manager UC-92-14 120초 멈춤 2026-12-03).
 //      떠남 경고는 새로고침 · 옮김(page.reload · goto)과 page.on("dialog")로 검사한다(61 · 59 테스트와 같은 길)
 //   ⑯ (빠르게 두 번 — 위치) tests/lib.mjs 밖의 .dblclick( — Playwright dblclick은 첫 클릭의 위치에 두 번 누른다. 두 클릭 사이 실제 시간이 기계 빠르기를
-//      따라 늘면(부하 걸린 리눅스 300-1,000ms) 첫 클릭이 건 모션(81 접기 버튼의 너비 전환)에 둘째 클릭이 옆 것에 닿는다(스팀덱 side-nav/동1 2026-12-03).
+//      따라 늘면(부하 걸린 리눅스 300-1,000ms) 첫 클릭이 건 모션(81 접기 버튼의 너비 전환)에 둘째 클릭이 옆 것에 닿는다(리눅스 기계 side-nav/동1 2026-12-03).
 //      두 번 클릭은 t.dbl · pressTwice(tests/lib.mjs — 둘째 클릭은 요소의 지금 위치로)로만
 //   ⑰ (하이드레이션 전 — 페이지 열기) 직접 .goto( — 테스트(tests)와 테스트 도구(LAUNCH_ROOTS)에서 페이지를 연 뒤 하이드레이션(data-kui-hydrated)을 기다리지 않고
 //      누르거나 표시를 달면, 부하 걸린 기계에서 하이드레이션 전에 닿는다: 클릭이 헛돌고, 하이드레이션되며 다시 만들어진 요소(react-aria-components 표의 셀 —
-//      263 링크 중 116)에서 표시가 사라진다(스팀덱 browser-items ④ data-table 2026-12-03 · 「load 뒤 300ms」를 붙은 때로 썼다).
+//      263 링크 중 116)에서 표시가 사라진다(리눅스 기계 browser-items ④ data-table 2026-12-03 · 「load 뒤 300ms」를 붙은 때로 썼다).
 //      goto 뒤 12줄 안에 하이드레이션 기다림(openReady · hydratedPage · hydratedEl · hydrated)이 있거나, 바로 위 3줄 안에 「하이드레이션 전」 주석(이유 —
 //      자바스크립트 끔 · 서버 글만 읽음 · 목차 링크 주소만 등)이 있어야 한다. 페이지 열기는 openReady(tests/lib.mjs)로
 //   ⑱ (붙은 표시만 — 드러냄 전) 붙기 기다림은 붙은 표시(data-kui-hydrated)에 더해 스트리밍 Suspense 경계가 모두 드러난 때까지다.
 //      React 19 서버 스트림은 다 온 경계를 「$~」로 줄 세웠다가 300ms 뒤(setTimeout · rAF)에 넣어, 느린 기계에서는 하이드레이션 표시 뒤에 검토 바(88px)가
-//      들어와 페이지를 연 직후 측정한 배치가 측정 도중 아래로 밀렸다(스팀덱 create-r 5-1 2026-12-04 · 주입 LATE_REVEAL로 옛 패턴 12번 중 9번 실패).
+//      들어와 페이지를 연 직후 측정한 배치가 측정 도중 아래로 밀렸다(리눅스 기계 create-r 5-1 2026-12-04 · 주입 LATE_REVEAL로 옛 패턴 12번 중 9번 실패).
 //      tests/lib.mjs hydratedPage가 revealedAndHydrated(「$?」 · 「$~」 경계 없음)를 기다려야 하고, 그 밖에서 하이드레이션 표시를 직접 기다리는 waitForFunction · until은 실패
 //   ⑲ (너비 바꾸고 몇 ms 뒤 한 번 읽기) setViewportSize 뒤 고정 쉼(120ms) 다음 배치를 한 번 읽으면, 느린 기계에서 ResizeObserver(ResizeObserver)가 건
-//      React 다시 그림이 그 뒤에 와 옛 크기를 읽는다(스팀덱 webkit screen-7 상태 warn 320 — 15번 중 6번 · 주입 LATE_RENDER로 옛 패턴 실패 2026-12-04).
+//      React 다시 그림이 그 뒤에 와 옛 크기를 읽는다(리눅스 기계 webkit screen-7 상태 warn 320 — 15번 중 6번 · 주입 LATE_RENDER로 옛 패턴 실패 2026-12-04).
 //      tests/lib.mjs guardPage가 setViewportSize를 감싸 크기가 멈출 때까지(resizeSettled) 기다려야 하고, tools가 guardPage를 호출하고,
 //      그 밖(테스트 · 테스트 도구)에서 t.page가 아닌 페이지의 직접 .setViewportSize(는 실패 — setViewport(page, 크기)로
 //   ⑳ (헛 waitForURL) Playwright waitForURL은 지금 주소가 이미 맞으면 곧바로 돌아온다 — 클릭 · 보내기 뒤 처음 주소에 이미 맞는 식은
-//      아무것도 검사하지 않고 옛 페이지를 읽는다(스팀덱 webkit list-query UC-101-13 — 처음 주소의 q=old에 /q=/가 맞음 2026-12-04 · 맥에서는 웹킷 · 크로미움 · 파이어폭스 모두 클릭이 이동 시작을 기다려 재현되지 않아 「아직 옮기지 않은 쪽」에서 기다림만 걸어 측정 — 감싸지 않은 옛 식은 곧바로 옛 q · page를 읽고, 감싼 쪽은 실패).
+//      아무것도 검사하지 않고 옛 페이지를 읽는다(리눅스 기계 webkit list-query UC-101-13 — 처음 주소의 q=old에 /q=/가 맞음 2026-12-04 · 맥에서는 웹킷 · 크로미움 · 파이어폭스 모두 클릭이 이동 시작을 기다려 재현되지 않아 「아직 옮기지 않은 쪽」에서 기다림만 걸어 측정 — 감싸지 않은 옛 식은 곧바로 옛 q · page를 읽고, 감싼 쪽은 실패).
 //      tests/lib.mjs guardPage가 waitForURL을 감싸 페이지를 연 뒤 옮기지 않았는데 이미 맞으면 실패를 내야 한다(래퍼가 빠지면 실패)
 //      맞춤은 앞 단계 주소(페이지를 연 때 · 앞 waitForURL이 끝난 때 — page.__kuiStep)에 대고 한다: 이동 사건이 오는 때와 무관하게 늘 실패.
 //      이동 수만 보던 옛 패턴은 사건이 늦은 엔진에서만 실패라 흔들렸다(firefox card UC-55-09 20회 중 9 · 2026-12-10)
@@ -72,16 +72,16 @@
 //      근거: https://nextjs.org/docs/app/api-reference/functions/generate-metadata#streaming-metadata
 //   ㉓ (iframe 안 — 바깥만 하이드레이션) tests/lib.mjs revealedAndHydrated가 같은 출처 앱 iframe(src="/…" — 셸 템플릿 데모 /frame-demo) 안 문서도
 //      다 읽힘(readyState complete) · 하이드레이션 · 드러냄까지 보아야 한다. 바깥 load는 iframe의 load만 기다리고 그 안 하이드레이션은 기다리지 않아,
-//      바깥만 보고 iframe 안을 한 번 읽으면 부하 걸린 리눅스 웹킷에서 상단 바 링크가 0개로 읽혔다(스팀덱 admin-frame 10회 중 2 · 2026-12-06).
+//      바깥만 보고 iframe 안을 한 번 읽으면 부하 걸린 리눅스 웹킷에서 상단 바 링크가 0개로 읽혔다(리눅스 기계 admin-frame 10회 중 2 · 2026-12-06).
 //      근거: Playwright — iframe은 그 안 내용을 다시 검사하며 기다린다(locator 자동 기다림 · web-first assertion)
 //   ㉔ (페이지 열기 직후 — ResizeObserver 전) tests/lib.mjs tools의 open과 openReady는 하이드레이션 후 resizeSettled까지 기다린다. 컴포넌트가 observeSize로 측정한 너비를
 //      상태에 넣어 다시 그리는 값(SplitPane aria-valuemin · max 등)은 첫 측정 뒤 React 일감에서 나와, 하이드레이션 직후 한 번 읽으면 측정 전 기본값(0 · 100)을 읽는다
 //      (split-pane UC-94-09 「범위」 맥 webkit 57건 중 1 · 주입 LATE_RENDER=200 옛 패턴 6/6 실패 2026-12-06).
 //      그 기다림은 { moving: "skip" }(sizeSettledInPage가 제 몸에 도는 모션 — getAnimations · playState "running" — 이 있는 요소의 알림을 뺌)로 —
-//      모션까지 세면 처음 그림을 늦춰 측정하는 테스트(meter 차오름 60초)가 열기에서 30초 상한에 걸렸다(스팀덱 firefox · webkit · 맥 chromium 2026-12-06)
+//      모션까지 세면 처음 그림을 늦춰 측정하는 테스트(meter 차오름 60초)가 열기에서 30초 상한에 걸렸다(리눅스 기계 firefox · webkit · 맥 chromium 2026-12-06)
 //   ㉕ (그림 본 때끼리의 사이) tests/lib.mjs 밖 MutationObserver 콜백이 시각(performance.now · Date.now)을 그대로 줄에 쌓음(.push) —
 //      사이의 두 끝이 모두 「바뀐 그림이 붙은 때」라, 앱이 같은 처리기에서 상태와 타이머를 함께 걸면(CopyButton setResult("done") · setTimeout 1500)
-//      타이머는 첫 렌더보다 먼저 돈다. 부하로 첫 렌더가 늦으면 사이가 타이머보다 짧게 잡혔다(스팀덱 firefox copy-button 「사이 1479」 2026-12-06).
+//      타이머는 첫 렌더보다 먼저 돈다. 부하로 첫 렌더가 늦으면 사이가 타이머보다 짧게 잡혔다(리눅스 기계 firefox copy-button 「사이 1479」 2026-12-06).
 //      앱 타이머의 앞 · 뒤는 쥔 시계(t.openHeld · t.tick — ⑨)로. 시작을 사건(클릭 · 포인터)에서 찍고 콜백은 그 시작에서 뺀 값(performance.now() - t0)이나
 //      끝 하나(??=)만 적는 패턴은 괜찮다. 근거: Playwright Clock(https://playwright.dev/docs/clock)
 //   ㉖ (①의 이웃 — 들어오는 중의 색) 다이얼로그 · 드로어 · 툴팁 · 메뉴 패널을 보임만 기다린 뒤(waitFor() · waitForSelector(패널 고르개)) 여섯 문장 안의 axe · axeViolations —
@@ -100,7 +100,7 @@
 //      Playwright Route(https://playwright.dev/docs/api/class-route — 처리기가 기다린 뒤 route.continue()) · 판정 표 「시계무관: 이유」(tests/judgement.mjs)과 같은 표시
 //   ㉘ (직접 시계 옮김 — 그림 앞 읽기) tests/lib.mjs 밖에서 .clock.runFor( · .clock.fastForward( · .clock.runAllTimers( · .clock.runToLast(를 호출하면 실패.
 //      가짜 시계를 옮기면 타이머 콜백은 돌지만, 그 상태 바뀜을 React가 그리는 일감(MessageChannel)은 시계 밖이라 옮김이 돌아올 때 아직 그려지지 않았을 수 있다 —
-//      옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 +301에 「」 17/20 · 맥 LATE_RENDER=50 주입 옛 패턴 4/5 실패 2026-12-10).
+//      옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(리눅스 기계 Windows WebKit search-field 「0.3초 앞뒤」 +301에 「」 17/20 · 맥 LATE_RENDER=50 주입 옛 패턴 4/5 실패 2026-12-10).
 //      옮김은 t.tick · clockRun(tests/lib.mjs — runFor 뒤 다시 그림 끝까지)으로만. 근거: Playwright Clock(https://playwright.dev/docs/clock)
 //   ㉙ (⑲의 이웃 — 밀도 · 테마 바꾸고 바로 · 몇 ms 뒤 한 번 읽기) tests/lib.mjs 밖에서 data-density · data-kui-theme · data-radius를 직접 바꾸면 실패
 //      (dataset.density · kuiTheme · radius 대입 · setAttribute("data-…")). 밀도를 바꾸면 ResizeObserver(observeSize)가 건 React 다시 그림이 뒤에 와

@@ -119,11 +119,11 @@
   /* 선 없는 variant는 테두리 자리도 없다 — 데모(HeroUI 채움 · 바탕 없음 · 위험 · 65r 글 버튼 border 0)와 너비가 같다.
      선 있는 variant(테두리 · 보조 · 토글 · 찜)은 1px 그대로. 강제 색상에서는 아래 규칙이 1px을 복원한다 */
   .kui-button:is(
-      [data-variant="primary"],
-      [data-variant="ghost"],
-      [data-variant="danger"],
-      [data-variant="text"]
-    ) {
+    [data-variant="primary"],
+    [data-variant="ghost"],
+    [data-variant="danger"],
+    [data-variant="text"]
+  ) {
     border-width: 0;
   }
   @media (hover: hover) {
@@ -242,11 +242,11 @@
       border-color: ButtonText;
     }
     .kui-button:is(
-        [data-variant="primary"],
-        [data-variant="ghost"],
-        [data-variant="danger"],
-        [data-variant="text"]
-      ) {
+      [data-variant="primary"],
+      [data-variant="ghost"],
+      [data-variant="danger"],
+      [data-variant="text"]
+    ) {
       border-width: 1px;
     }
   }
@@ -432,7 +432,10 @@
   /* 드로어 · 메뉴의 한 행 — 높이는 쓰는 패널의 행(--kui-list-row-h), 기본은 드로어 행(복원-B 80r-2) */
   .kui-button[data-row] {
     justify-content: flex-start;
-    min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + var(--kui-space-1)));
+    min-height: var(
+      --kui-list-row-h,
+      calc(var(--kui-row-h) + var(--kui-space-1))
+    );
     padding-inline: var(--kui-i-px);
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);

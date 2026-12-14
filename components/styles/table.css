@@ -1344,7 +1344,9 @@
   /* 부모 640 아래 — 사진 | 내용 두 열, 오른쪽 그룹은 아래 한 줄(금액은 오른쪽 끝 · 수량 필드는 줄지 않음) */
   @container kui (max-width: 639.98px) {
     .kui-line {
-      grid-template-columns: calc(var(--kui-c-h) * 2 + var(--kui-space-2)) minmax(0, 1fr);
+      grid-template-columns: calc(
+          var(--kui-c-h) * 2 + var(--kui-space-2)
+        ) minmax(0, 1fr);
       align-items: start;
     }
     .kui-line-side {

@@ -13,13 +13,13 @@ mkdirSync(OUT, { recursive: true })
 
 // 캔버스 보기 — 사용법 블록 없이 데모만(app/(kui)/parts/[slug]/page.tsx)
 test.use({ extraHTTPHeaders: { "x-kui-view": "canvas" } })
-// NVDA 강조 표시는 끈다 — 화면을 덮어 다른 테스트 그림에 남지 않게(스팀덱 탐침과 같은 설정)
+// NVDA 강조 표시는 끈다 — 화면을 덮어 다른 테스트 그림에 남지 않게(리눅스 기계 탐침과 같은 설정)
 if (WIN)
   test.use({
     nvdaStartOptions: {
       capture: "initial",
       settings: {
-        // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 버튼 · 링크가 한 줄로 읽힘 · 스팀덱 A 측정 2026-12-09).
+        // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 버튼 · 링크가 한 줄로 읽힘 · 리눅스 기계 A 측정 2026-12-09).
         // 실제 NVDA 사용자의 기본값은 켬 — 대본의 NVDA 줄은 「화면 배치 끔」 기준
         virtualBuffers: { useScreenLayout: process.env.SR_LAYOUT === "1" },
         vision: {

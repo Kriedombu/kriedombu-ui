@@ -80,7 +80,7 @@ export default {
     },
     "해시 뒤로(경로 그대로) 다음의 다른 경로 → 맨 위": async (t) => {
       // 뒤로 · 앞으로 표시(popstate)를 경로가 바뀐 그림에서만 지우면, 경로가 바뀌지 않는 popstate(해시 뒤로 · 그림 전에 되돌아온 뒤로)의
-      // 표시가 남아 다음 링크 이동이 맨 위로 가지 않았다 — 표시는 그 popstate의 경로와 맞을 때만 쓴다(스팀덱 맞추기 같은 패턴 훑기 2026-12-03)
+      // 표시가 남아 다음 링크 이동이 맨 위로 가지 않았다 — 표시는 그 popstate의 경로와 맞을 때만 쓴다(리눅스 기계 맞추기 같은 패턴 훑기 2026-12-03)
       await start(t)
       await t.$("@to-hash").click()
       await t.page.waitForURL(/#scroll-end$/)

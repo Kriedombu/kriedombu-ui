@@ -223,14 +223,14 @@ export default [
       "늦게 온 스크롤 — 포커스로 연 툴팁이 닫힌 채 남지 않고 스크롤 뒤 버튼 옆에 다시 뜸(UC-63-06)":
         async (t) => {
           await t.page.setViewportSize({ width: 1280, height: 800 })
-          // 지연 주입: 포커스가 건 문서 스크롤이 두 프레임보다 늦게 오는 패턴(부하 걸린 리눅스 webkit — 스팀덱 9fd15b84e36d UC-63-10 · 결정 143)을
+          // 지연 주입: 포커스가 건 문서 스크롤이 두 프레임보다 늦게 오는 패턴(부하 걸린 리눅스 webkit — 리눅스 기계 9fd15b84e36d UC-63-10 · 결정 143)을
           // 툴팁이 뜬 뒤의 스크롤 10px로 일으킨다. react-aria는 열린 동안 트리거 둘레의 스크롤이면 닫는다(useCloseOnScroll)
           await t.open()
           await hydrated(t, '[data-testid="long"]')
           await keyFocus(t, "long")
           await tipShown(t)
           // 스크롤 사건이 처리될 때까지 — 닫기 · 다시 열기(두 프레임)는 그 뒤. 부하에서는 닫기가 그려지기 전에 다시 열기가 와
-          // React가 한 번에 처리해 요소가 그대로 남을 수 있다(스팀덱 firefox 1/60) — 「새 요소」가 아니라 「떠 있음」을 검사한다
+          // React가 한 번에 처리해 요소가 그대로 남을 수 있다(리눅스 기계 firefox 1/60) — 「새 요소」가 아니라 「떠 있음」을 검사한다
           const moved = await t.page.evaluate(
             () =>
               new Promise((done) => {

@@ -525,7 +525,7 @@ export default {
         await put(t, "a", true, "230")
         t.eq(await shown(t, "a"), "오후 2:30", "친 뒤")
       },
-    "05 15 런타임 ICU 오전/오후 글과 상관없이(브라우저에 「AM · PM」을 심음 — 스팀덱 리눅스 웹킷) — 보이는 형식 · 읽는 글 · 「오」 치기 · 붙이기 오류 0":
+    "05 15 런타임 ICU 오전/오후 글과 상관없이(브라우저에 「AM · PM」을 심음 — 리눅스 기계 리눅스 웹킷) — 보이는 형식 · 읽는 글 · 「오」 치기 · 붙이기 오류 0":
       async (t) => {
         await otherIcuDayPeriod(t)
         await t.open()

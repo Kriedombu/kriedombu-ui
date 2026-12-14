@@ -829,7 +829,7 @@ test('④ checkDirs — KUI_CHECK_DIRS › package.json "kriedombu-ui".check ›
 
 test("⑤ hook lint — 루트와 고친 파일의 한글 표기(NFC · NFD)가 섞여도 잼(결정 158 — 맥 「외주」 폴더 · Claude Code는 NFC를 넘김)", (t) => {
   const nfc = (p) => p.normalize("NFC")
-  // 레포 경로에 표기가 갈리는 글자가 없으면(스팀덱 ~/kriedombu-ui) 섞을 것이 없다 — 그 파일 시스템에서는 이 결함이 나지 않는다
+  // 레포 경로에 표기가 갈리는 글자가 없으면(리눅스 기계 ~/kriedombu-ui) 섞을 것이 없다 — 그 파일 시스템에서는 이 결함이 나지 않는다
   if (nfc(APP) === APP) return t.skip("레포 경로에 NFC와 다른 표기가 없음")
   const hook = (root, file) =>
     run(["hook", "lint"], {

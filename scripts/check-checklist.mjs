@@ -240,7 +240,7 @@ const md = []
 md.push(
   "# 브라우저 점검 표 — 컴포넌트 · 샘플 화면마다 17항목",
   "",
-  "- 프로젝트: `kriedombu-ui` · `/Users/clarko/Documents/외주/kriedombu-ui`",
+  "- 프로젝트: `kriedombu-ui`",
   `- 원본: \`${DATA}\` — 이 문서는 \`node scripts/check-checklist.mjs --write\`가 만든다(손으로 고치지 않는다). \`pnpm check:checklist\`가 표와 실물(테스트 · 판정 행 · 게이트 단계 · 컴포넌트 목록 · 샘플 화면 레지스트리)을 대조한다`,
   ...data.원문.map((l) => `- 원문: ${l}`),
   "- 셀: **검** = 검사가 있다(파일:줄) · **없음** = 해당 없음(이유) · **97** = 결정 97로 뺌(앱 쪽 · 이유) · **W2** = 사람이 할 일 — W2 수동 테스트(검 · W2는 자동 검사와 사람이 할 일이 함께)",
@@ -363,7 +363,7 @@ const cmd = []
 cmd.push(
   "# 시계 표 — 시계를 쓰는 컴포넌트(W1-첫일 :30 여쭐 것 8)",
   "",
-  "- 프로젝트: `kriedombu-ui` · `/Users/clarko/Documents/외주/kriedombu-ui`",
+  "- 프로젝트: `kriedombu-ui`",
   `- 원본: \`${DATA}\`의 「시계」 — \`node scripts/check-checklist.mjs --write\`가 만든다. \`pnpm check:checklist\`가 코드의 값 · 잰 테스트가 있는지 본다`,
   "- 원문: 수주-워크플로 :95 「시간 규칙의 계산 시점(조회 때 · 하루 시작 작업)을 정한다」 · W1-첫일 :30 「시계를 쓰는 컴포넌트 표로 정한다 … 남은 날 · 안내 밴드의 시각은 앱이 준다. 하루 시작 작업은 둘 것이 없다고 적는다」",
   "- 맞춘 곳: `docs/판정-표.json` 갈래 「시간」(127줄) · `docs/명세/05-정한-것.md` 「컴포넌트 동작 판정 표」의 「시간 줄을 재는 시계」 줄",

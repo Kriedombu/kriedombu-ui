@@ -18,9 +18,7 @@ pnpm exec playwright install chromium firefox webkit
 
 ## More references
 
-| 무엇 | 위치 |
-| --- | --- |
-| 레포 규칙 | [CLAUDE.md](https://github.com/Kriedombu/kriedombu-ui/blob/master/CLAUDE.md) |
-| 컴포넌트 명세 | [docs/명세/](https://github.com/Kriedombu/kriedombu-ui/tree/master/docs/명세) |
-| 결정 기록 | [docs/decisions.md](https://github.com/Kriedombu/kriedombu-ui/blob/master/docs/decisions.md) |
-| 컴포넌트 사용법, 토큰, 테마, 단계 설명 | 데모 앱의 `/guide`, `/parts/<컴포넌트>` |
+| 무엇                                   | 위치                                                                          |
+| -------------------------------------- | ----------------------------------------------------------------------------- |
+| 컴포넌트 명세                          | [docs/명세/](https://github.com/Kriedombu/kriedombu-ui/tree/master/docs/명세) |
+| 컴포넌트 사용법, 토큰, 테마, 단계 설명 | 데모 앱의 `/guide`, `/parts/<컴포넌트>`                                       |

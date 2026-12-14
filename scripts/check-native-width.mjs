@@ -1,4 +1,4 @@
-// 네이티브 입력 칸 너비 검사(2026-12-03 스팀덱 맞추기 9 · 10) — 너비를 정하지 않은 네이티브 <input> · <textarea> · <select>는 고유 너비가
+// 네이티브 입력 칸 너비 검사(2026-12-03 리눅스 기계 맞추기 9 · 10) — 너비를 정하지 않은 네이티브 <input> · <textarea> · <select>는 고유 너비가
 //   글꼴 지표로 정해진다(text input: size(기본 20) × 평균 글자 너비 + (가장 넓은 글자 − 평균) — WebKit 25566 · Blink RenderTextControl).
 //   두 글자 너비는 플랫폼 글꼴 레이어가 읽는 값이라(맥 CoreText ↔ 리눅스 FreeType — 어느 값이 갈리는지는 추정) 같은 Pretendard(글꼴 받음 끝)에서도
 //   리눅스가 넓다(촘촘 맥 288 ↔ 리눅스 294 · regular · roomy에서는 320 화면을 20 넘침 — check:common · 맥 Docker 리눅스 크로미움).

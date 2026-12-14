@@ -1038,7 +1038,7 @@ const adminFrame = {
         const crumbLinks = f.locator(
           '[data-slot="top-bar"] [data-slot="breadcrumb"] a'
         )
-        // 보일 때까지 다시 측정하며 기다린 뒤 읽는다(한 번 읽기 아님 — 스팀덱 webkit 10회 중 2 「0개」 · 2026-12-06 · 원인 확인 못 함).
+        // 보일 때까지 다시 측정하며 기다린 뒤 읽는다(한 번 읽기 아님 — 리눅스 기계 webkit 10회 중 2 「0개」 · 2026-12-06 · 원인 확인 못 함).
         // 처음 읽기가 0개면 그때의 iframe 문서 상태를 기록에 남긴다(원인 측정 — frameState)
         const read = () =>
           crumbLinks.evaluateAll((as) =>

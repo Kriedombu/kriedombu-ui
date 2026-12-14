@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GitHub 릴리스 = CHANGELOG.md의 버전 섹션(결정 196 후속 — 사용자 「릴리즈 정보는 왜 업데이트 안해?」).
+// GitHub 릴리스 = CHANGELOG.md의 버전 섹션(결정 196 후속 — 사용자 요청).
 // `pnpm release --push`가 태그를 올린 뒤 이것을 호출한다. 이전 버전을 채우거나 글을 고칠 때는 직접:
 //   pnpm release:notes v0.7.0            — 그 태그의 릴리스를 만들거나(없으면) 본문을 CHANGELOG 섹션으로 바꿈(있으면)
 //   pnpm release:notes --all             — CHANGELOG의 모든 버전 섹션

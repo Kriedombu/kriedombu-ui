@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 검토 서버 — 사용자가 컴포넌트 페이지를 보는 서버를 세션이 켜고 끈다(2026-12-02 사용자 「review.command 지워버리고 그냥 필요할때 네가 서버 끄고 켜고 해」 · 결정 117)
+// 검토 서버 — 사용자가 컴포넌트 페이지를 보는 서버를 세션이 켜고 끈다(2026-12-02 사용자 요청 · 결정 117)
 //   pnpm review:start  — 검토 빌드(NEXT_PUBLIC_REVIEW=1)를 .next-review에 만들고 http://localhost:3210 에 띄운다(떠 있으면 끄고 새로)
 //   pnpm review:stop   — 끈다
 //   pnpm review:status — 떠 있는지 · 어느 커밋을 빌드했는지

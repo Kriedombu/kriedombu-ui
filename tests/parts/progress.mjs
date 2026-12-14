@@ -232,10 +232,10 @@ export default [
       "뒤로 가기 — 주소가 바뀐 바로 뒤(그림 전)에 뒤로 · 진행 바가 남지 않음":
         async (t) => {
           // 느린 기계에서 주소가 바뀐 그림이 그려지기 전에 뒤로 가면 currentKey가 누르기 전 값 그대로다(웹킷은 둘이 한 번에 그려짐) —
-          // 스팀덱 리눅스 웹킷에서 진행 바가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
+          // 리눅스 기계 리눅스 웹킷에서 진행 바가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
           await t.open()
           await watch(t)
-          // 관찰(스팀덱 firefox 한 번 15초 · 맥 firefox 부하 15회 0 · 2026-12-06 — 원인 확인 못 함): popstate · 주소 · 「여기」 글이 바뀐 때(누른 때부터 ms)
+          // 관찰(리눅스 기계 firefox 한 번 15초 · 맥 firefox 부하 15회 0 · 2026-12-06 — 원인 확인 못 함): popstate · 주소 · 「여기」 글이 바뀐 때(누른 때부터 ms)
           await t.page.evaluate(() => {
             window.__trace = []
             let t0 = performance.now()
@@ -298,7 +298,7 @@ export default [
       "뒤로 가기 — 진행 바를 그린 전환 그리기가 끊긴 뒤(주입) · 진행 바가 남지 않음":
         async (t) => {
           // 결정 154: 주소가 바뀐 전환 그리기가 「옮겨졌다」(그리는 중 setState)로 go를 지운 뒤 커밋 전에 뒤로 가기에 끊기면, useState는 그 버려진 값
-          // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(루트 예약 0 · 15초 거둠까지 진행 바 — 스팀덱 리눅스 firefox 30회 중 2-6). 그 순서를 주입한다:
+          // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(루트 예약 0 · 15초 거둠까지 진행 바 — 리눅스 기계 리눅스 firefox 30회 중 2-6). 그 순서를 주입한다:
           // 샘플 화면이 go=slow를 읽을 때(URLSearchParams.toString — 화면은 진행 바보다 먼저 그림) 뒤로 가기를 호출하고 popstate가 줄에 서도록 50ms 붙잡은 뒤
           // 시계(performance.now — React 스케줄러가 양보를 잼)를 멈춰 진행 바(NavProgress)까지 양보 없이 그리고, 그 뒤 토스트 영역(Region의 placement.startsWith)에서
           // 시계를 풀어 양보 → 줄에 선 popstate가 그 그리기를 끊는다. 옛 패턴(useState) chromium 4/4 실패 · 새 패턴(useRenderState) 5/5 통과(2026-12-06)

@@ -1,5 +1,5 @@
 // 낭독 경계 검사(결정 174 A) — NVDA + Chromium이 붙여 읽는 글 조각을 문서에서 찾는다. check:a11y가 페이지마다 호출한다.
-// 스크린 리더를 돌리지 않고 검사하는 패턴 둘(스팀덱 NVDA 2026.3.2 탐침 tests/sr/gap-probe.spec.mjs — Chromium 접근성 트리에는 공백이 남아 axe · 트리로는 안 보임):
+// 스크린 리더를 돌리지 않고 검사하는 패턴 둘(리눅스 기계 NVDA 2026.3.2 탐침 tests/sr/gap-probe.spec.mjs — Chromium 접근성 트리에는 공백이 남아 axe · 트리로는 안 보임):
 //   ① 주석 사이 공백 — 서버 그림이 이웃한 글 마디 사이에 끼운 <!-- --> 옆의 공백만 있는 마디는 NVDA가 버린다(탐침 24 「1Button」 · 23은 주석 없이 띄움).
 //      양옆(주석 너머)에 글이 있는 위치만 센다. 고침: 글 마디 하나(템플릿 글) · SrGap(components/core/sr-gap.tsx) · 린트 kui-local/sr-gap이 JSX에서 먼저 막는다
 //   ② 상자 경계 — 이름을 내용에서 만드는 요소(링크 · 버튼 · 제목 · label · 탭 · 메뉴 항목 · 고르기 항목 …) 안에서 블록 · flex · grid 항목의 경계를

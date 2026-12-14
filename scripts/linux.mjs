@@ -1,4 +1,4 @@
-// 리눅스 브라우저 재현 템플릿 — 맥 Docker 안 Playwright 공식 리눅스 이미지에서 이 레포의 단계를 돈다(스팀덱에 가기 전 리눅스 차이를 먼저 잡는 길)
+// 리눅스 브라우저 재현 템플릿 — 맥 Docker 안 Playwright 공식 리눅스 이미지에서 이 레포의 단계를 돈다(리눅스 기계에 가기 전 리눅스 차이를 먼저 잡는 길)
 //   pnpm linux setup              처음 한 번 — 볼륨에 Node(공식 nodejs.org 바이너리 · engines 버전) · pnpm(packageManager 버전)을 받는다
 //   pnpm linux sync               지금 작업 트리(추적 파일 + 커밋 안 한 고침 — `git stash create`)를 볼륨에 풀고 pnpm install --frozen-lockfile
 //                                 (node_modules · 빌드 폴더는 둔다. 새로 만든 파일은 git add 뒤에 포함된다)
@@ -8,7 +8,7 @@
 //   맥 node_modules를 걸지 않는다(네이티브 바이너리가 다름) · 비밀(.env · 토큰)을 넣지 않는다 — 포함되는 것은 git 추적 파일뿐 ·
 //   이미지는 Playwright 공식(mcr.microsoft.com/playwright — 레포의 playwright 버전과 같은 태그)
 // 볼륨은 레포(worktree) 경로마다 따로(kui-linux-<경로 sha256 앞 12자>) — 다른 worktree의 템플릿과 섞이지 않게.
-// LINUX_ARCH=amd64면 x86_64 이미지(맥 arm64에서는 에뮬레이션 — 느림 · 스팀덱과 같은 아키텍처)로 · 볼륨도 따로(-amd64).
+// LINUX_ARCH=amd64면 x86_64 이미지(맥 arm64에서는 에뮬레이션 — 느림 · 리눅스 기계과 같은 아키텍처)로 · 볼륨도 따로(-amd64).
 // 패키지 앱(KUI_PACK_DIR)은 볼륨 안 /work/pack · 시간대는 맥의 TZ(기본 Asia/Seoul — 맥 gate와 같은 조건, LINUX_TZ로 바꿈)
 import { execFileSync, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"

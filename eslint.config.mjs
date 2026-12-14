@@ -81,7 +81,7 @@ const eslintConfig = defineConfig([
     rules: { "kui/no-hand-date": "error" },
   },
   // ResizeObserver는 observeSize(components/core/observe-size.ts — 콜백 일을 다음 그림으로)로만. 콜백 안에서 배치를 바꾸면 같은 그림의 알림이 남아
-  // 「ResizeObserver loop completed with undelivered notifications」(2026-12-04 스팀덱 리눅스 웹킷 form-dialog UC-57-14 · 15번 중 13번)
+  // 「ResizeObserver loop completed with undelivered notifications」(2026-12-04 리눅스 기계 리눅스 웹킷 form-dialog UC-57-14 · 15번 중 13번)
   {
     files: ["components/**/*.{ts,tsx}"],
     ignores: ["components/core/observe-size.ts"],
@@ -112,7 +112,7 @@ const eslintConfig = defineConfig([
     },
   },
   // 그리는 중에도 바꾸는 상태는 useRenderState(components/core/render-state.ts — useReducer 위)로만. useState의 미리 계산(eager state)이
-  // 버려진 그리기가 남긴 lastRenderedState와 비교해 바깥 갱신을 삼킨다(2026-12-06 스팀덱 firefox NavProgress 뒤로 가기 · 결정 154)
+  // 버려진 그리기가 남긴 lastRenderedState와 비교해 바깥 갱신을 삼킨다(2026-12-06 리눅스 기계 firefox NavProgress 뒤로 가기 · 결정 154)
   {
     files: ["components/**/*.{ts,tsx}"],
     plugins: { "kui-local": kuiLocalPlugin },
@@ -178,7 +178,7 @@ const eslintConfig = defineConfig([
     files: ["tests/**/*.mjs", "scripts/**/*.mjs"],
     rules: { "no-undef": "error" },
   },
-  // Windows에서도 도는 스크립트(결정 176 — 2026-12-10 스팀덱 네이티브 Windows에서 gate:fast 7단계가 환경 탓으로 실패): 경로 · .cmd 띄우기 ·
+  // Windows에서도 도는 스크립트(결정 176 — 2026-12-10 리눅스 기계 네이티브 Windows에서 gate:fast 7단계가 환경 탓으로 실패): 경로 · .cmd 띄우기 ·
   // 프로세스 그룹 끄기 · 폴더 링크는 bin/platform.mjs(relPath · slash · cmdArgs · killTree · linkDir)로만
   {
     files: ["tests/**/*.mjs", "scripts/**/*.mjs", "bin/**/*.mjs"],

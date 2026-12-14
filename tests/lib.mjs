@@ -65,7 +65,7 @@ export const launchOpts = (engine) => ({
 })
 /**
  * 브라우저의 오전/오후 글을 영어로 심는다 — Intl.DateTimeFormat의 formatToParts · format이 내는 dayPeriod 「오전 · 오후」를 「AM · PM」으로.
- * 같은 Node · 같은 CLDR이어도 리눅스 웹킷 한 기계(스팀덱 WSL2 · 2026-12-03)는 ko-KR 시각을 「PM 2:30」으로 냈다(서버 HTML 「오후」 — React #418).
+ * 같은 Node · 같은 CLDR이어도 리눅스 웹킷 한 기계(리눅스 기계 WSL2 · 2026-12-03)는 ko-KR 시각을 「PM 2:30」으로 냈다(서버 HTML 「오후」 — React #418).
  * 맥 · 맥 Docker 리눅스(arm64 · x86_64 · noble · jammy)에서는 다시 나지 않아 환경을 심어 검사한다. 필드는 오전/오후를 시스템 글로 그리므로 심어도 같아야 한다
  */
 export function englishDayPeriod() {
@@ -93,7 +93,7 @@ export function englishDayPeriod() {
   })
 }
 export const injectLate = async (ctx) => {
-  // FAKE_ICU=dayperiod: 모든 페이지에 englishDayPeriod를 심는다(환경 주입 — 스팀덱 리눅스 웹킷의 「PM」)
+  // FAKE_ICU=dayperiod: 모든 페이지에 englishDayPeriod를 심는다(환경 주입 — 리눅스 기계 리눅스 웹킷의 「PM」)
   if ((process.env.FAKE_ICU ?? "").split(",").includes("dayperiod"))
     await ctx.addInitScript(englishDayPeriod)
   const ms = Number(process.env.LATE_TIMERS ?? 0)
@@ -104,7 +104,7 @@ export const injectLate = async (ctx) => {
         real(fn, (Number(d) || 0) + late, ...a)
     }, ms)
   // LATE_JS=ms: 앱 스크립트(_next/static …js) 응답을 ms 늦게 — 하이드레이션이 늦음(부하 걸린 기계). 「load 뒤 몇 백 ms」를 하이드레이션된 때로 쓴 패턴이
-  // 실패가 된다(check:test-waits ⑰ · 2026-12-03 스팀덱 browser-items ④)
+  // 실패가 된다(check:test-waits ⑰ · 2026-12-03 리눅스 기계 browser-items ④)
   const js = Number(process.env.LATE_JS ?? 0)
   if (js)
     await ctx.route("**/_next/static/**/*.js*", async (r) => {
@@ -112,7 +112,7 @@ export const injectLate = async (ctx) => {
       await r.continue().catch(() => {})
     })
   // LATE_REVEAL=ms: 스트리밍으로 온 Suspense 경계의 드러냄(React의 $RV — 앞 드러냄에서 300ms 뒤 · setTimeout/rAF)을 ms 늦게 —
-  // 느린 기계에서 드러냄이 하이드레이션 후로 밀림. 페이지를 연 뒤 하이드레이션 표시만 보고 배치를 측정한 패턴이 실패(2026-12-04 스팀덱 create-r 5-1 — 검토 바 88px)
+  // 느린 기계에서 드러냄이 하이드레이션 후로 밀림. 페이지를 연 뒤 하이드레이션 표시만 보고 배치를 측정한 패턴이 실패(2026-12-04 리눅스 기계 create-r 5-1 — 검토 바 88px)
   const reveal = Number(process.env.LATE_REVEAL ?? 0)
   if (reveal)
     await ctx.addInitScript((late) => {
@@ -151,7 +151,7 @@ export const injectLate = async (ctx) => {
       else addEventListener("DOMContentLoaded", put)
     })
   // LATE_RENDER=ms: MessageChannel 일감(React 스케줄러가 상태 바뀜을 그리는 일감)을 ms 늦게 — 느린 기계에서 ResizeObserver가 건 다시 그림이 늦음.
-  // 모든 MessageChannel을 같은 만큼 늦춰 일감 차례는 그대로. 「너비를 바꾸고 몇 ms 뒤 읽기」가 실패(2026-12-04 스팀덱 screen-7 상태 warn)
+  // 모든 MessageChannel을 같은 만큼 늦춰 일감 차례는 그대로. 「너비를 바꾸고 몇 ms 뒤 읽기」가 실패(2026-12-04 리눅스 기계 screen-7 상태 warn)
   const render = Number(process.env.LATE_RENDER ?? 0)
   if (render)
     await ctx.addInitScript((late) => {
@@ -177,7 +177,7 @@ export const injectLate = async (ctx) => {
     }, render)
   // RO_SYNC=1: ResizeObserver(ResizeObserver) 콜백이 끝났을 때 관찰 중인 요소의 크기가 콜백 앞과 다르면 console.error — 콜백이 그 자리에서
   // (같은 그림 안) 배치를 바꿔 알림이 남는 패턴을 기계 빠르기와 상관없이 잡는다. 느린 리눅스 웹킷에서는 이것이 「ResizeObserver loop completed
-  // with undelivered notifications」로 나왔다(2026-12-04 스팀덱 form-dialog UC-57-14 · 15번 중 13번)
+  // with undelivered notifications」로 나왔다(2026-12-04 리눅스 기계 form-dialog UC-57-14 · 15번 중 13번)
   if (process.env.RO_SYNC)
     await ctx.addInitScript(() => {
       const Real = window.ResizeObserver
@@ -550,12 +550,12 @@ export const hydratedPage = (page, timeout = WAIT_MS) =>
  * 하이드레이션 표시 + 스트리밍으로 온 Suspense 경계가 모두 드러남. React 19 서버 스트림은 다 온 경계를 바로 넣지 않고 「$~」(줄 선 것)로 두었다가
  * 앞 드러냄에서 300ms 뒤(setTimeout · 처음은 rAF — react-dom-server $RC · $RV)에 한꺼번에 넣는다. 그 사이 붙기는 경계 밖을 먼저 붙여
  * 하이드레이션 표시가 찍힌다 — 느린 기계에서는 드러냄이 하이드레이션 후로 밀려, 페이지를 연 직후 측정한 배치가 측정하는 도중 아래로 밀린다
- * (2026-12-04 스팀덱 create-r 5-1 — 샘플 화면 검토 바 88px · 주입 LATE_REVEAL). 경계 주석이 「$?」(아직 옴) · 「$~」(줄 섬)인 것이 없어야 한다
+ * (2026-12-04 리눅스 기계 create-r 5-1 — 샘플 화면 검토 바 88px · 주입 LATE_REVEAL). 경계 주석이 「$?」(아직 옴) · 「$~」(줄 섬)인 것이 없어야 한다
  */
 export function revealedAndHydrated() {
   // 같은 출처 앱 페이지를 띄운 iframe(src="/…" — 셸 템플릿 데모 /frame-demo)도 그 안 문서가 다 읽히고 하이드레이션되고 드러날 때까지. 바깥 load는 iframe의 load를
   // 기다리지만 그 안 하이드레이션(동시 모드 — 일감을 나눠 load 뒤에 끝남)은 기다리지 않는다. 바깥만 보고 iframe 안을 한 번 읽으면 부하 걸린
-  // 리눅스 웹킷에서 상단 바 빵 조각 링크가 0개로 읽혔다(스팀덱 admin-frame 「상단 바 현재 위치」 10회 중 2 · 2026-12-06). srcDoc iframe(src 없음)은 앱 페이지가 아니라 뺀다.
+  // 리눅스 웹킷에서 상단 바 빵 조각 링크가 0개로 읽혔다(리눅스 기계 admin-frame 「상단 바 현재 위치」 10회 중 2 · 2026-12-06). srcDoc iframe(src 없음)은 앱 페이지가 아니라 뺀다.
   // 바깥 문서는 읽힘을 보지 않는다(load 전에 일부러 검사하는 테스트 — waitUntil commit). iframe 안만 다 읽힘(readyState complete)까지
   const ready = (doc, isFrame) => {
     if (isFrame && doc.readyState !== "complete") return false
@@ -575,7 +575,7 @@ export function revealedAndHydrated() {
 /**
  * 페이지를 열고 하이드레이션될 때까지 — goto(load) → 글꼴 → data-kui-hydrated. 테스트 도구(scripts)와 테스트의 직접 goto는 이것으로(check:test-waits ⑰).
  * 「load 뒤 몇 백 ms」는 붙은 때가 아니다 — 부하 걸린 기계에서 하이드레이션 전에 누르거나 표시를 달면, 붙으면서 다시 그려진 요소
- * (react-aria-components 표의 셀은 하이드레이션할 때 새로 만들어짐 — 263 링크 중 116)에서 표시가 사라지고 클릭이 헛돈다(2026-12-03 스팀덱 browser-items ④).
+ * (react-aria-components 표의 셀은 하이드레이션할 때 새로 만들어짐 — 263 링크 중 116)에서 표시가 사라지고 클릭이 헛돈다(2026-12-03 리눅스 기계 browser-items ④).
  * 응답이 400 이상인 페이지는 하이드레이션을 기다리되 오지 않아도 던지지 않는다(그 페이지의 실패는 호출한 쪽이 응답으로 센다)
  */
 export async function openReady(
@@ -597,18 +597,18 @@ export async function openReady(
 /**
  * 너비를 바꾼 뒤 크기가 멈출 때까지 — 컴포넌트가 ResizeObserver로 측정한 너비를 상태에 넣고(차트 useBox · ButtonGroup · SplitPane …) React가 다시 그린다.
  * 그 그림은 ResizeObserver 알림(그림 갱신 단계) 뒤 React 스케줄러의 일감(MessageChannel)에서 나와, 느린 기계에서는 「바꾼 뒤 120ms」 안에 오지 않는다
- * (2026-12-04 스팀덱 webkit screen-7 상태 warn — 320에서 차트 svg가 아직 앞 너비 331). 반복마다 ① 내 MessageChannel 일감 하나(컴포넌트 알림이 건
+ * (2026-12-04 리눅스 기계 webkit screen-7 상태 warn — 320에서 차트 svg가 아직 앞 너비 331). 반복마다 ① 내 MessageChannel 일감 하나(컴포넌트 알림이 건
  * React 일감 뒤 — 같은 일감 줄은 먼저 건 것이 먼저) ② 두 프레임(그 그림의 크기 바뀜이 내 관찰자에 닿음)을 돌고, 한 반복 동안 크기 알림이 없으면 끝.
  * 관찰자는 문서 · [data-slot] · svg(만든 차례로 알림 — 컴포넌트의 관찰자가 먼저 돎). 시각을 세지 않는다(상한 o.timeout에서 이름 있는 실패)
  * o.moving === "skip"(페이지 열기): 제 몸에 도는 모션(CSS 전환 · 키프레임 · Web Animations — getAnimations()의 playState "running")이 있는 요소의
  * 크기 알림은 세지 않는다. 그 바뀜은 ResizeObserver가 건 다시 그림이 아니라 모션이다 — 열기가 모션 끝까지 기다리면 처음 그림을 늦춰 검사하는 테스트
- * (meter 「처음 그림은 0에서 차오르는 중」 — 차오름 60초)이 30초 상한에 걸렸다(스팀덱 firefox · webkit 2026-12-06 · check:test-waits ㉔).
+ * (meter 「처음 그림은 0에서 차오르는 중」 — 차오름 60초)이 30초 상한에 걸렸다(리눅스 기계 firefox · webkit 2026-12-06 · check:test-waits ㉔).
  * 너비 바꾸기(setViewport · guardPage)는 모두 센다. 근거: MDN Element.getAnimations · Animation.playState
  */
 /**
  * 쥔 시계를 ms 옮기고, 그 사이 돈 타이머가 건 다시 그림이 끝날 때까지 — 가짜 시계를 옮기는 곳은 이것 하나(t.tick · 판정 표 「시계」 · check:test-waits ㉘).
  * 타이머 콜백의 상태 바뀜은 React 스케줄러가 MessageChannel 일감으로 그린다 — 이 일감은 가짜 시계 밖이라 runFor가 돌아올 때 아직 그려지지 않았을 수 있다.
- * 옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 — +301에 「」 17/20 · 실제 0.5초 뒤 13/13 「감」 2026-12-10).
+ * 옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(리눅스 기계 Windows WebKit search-field 「0.3초 앞뒤」 — +301에 「」 17/20 · 실제 0.5초 뒤 13/13 「감」 2026-12-10).
  * 그래서 내 MessageChannel 일감(React 일감 뒤 — 같은 줄은 건 차례대로) → 진짜 프레임 → 다시 일감(그림 뒤 효과가 건 일감)을 돈다. 시각을 세지 않는다
  * 근거: Playwright Clock(https://playwright.dev/docs/clock) · HTML 일감 차례(https://html.spec.whatwg.org/multipage/web-messaging.html#message-ports)
  */
@@ -746,7 +746,7 @@ export async function setLook(page, look, { on = "html" } = {}) {
  * - setViewportSize: 바꾼 뒤 크기가 멈출 때까지(resizeSettled) — 「너비를 바꾸고 몇 ms 뒤 한 번 읽기」 대신
  * - waitForURL: 페이지를 연(goto · reload) 뒤 주 템플릿이 한 번도 옮기지 않았는데 지금 주소가 이미 맞으면 실패 — Playwright waitForURL은 지금 주소가 맞으면 곧바로 돌아온다(playwright-core frame.waitForURL:
  *   urlMatches(this.url()) → waitForLoadState). 보내기 · 클릭 뒤 그 기다림은 아무것도 검사하지 않아 옛 주소를 읽는다
- *   (2026-12-04 스팀덱 webkit list-query UC-101-13 — 처음 주소에 q=old가 있어 /q=/가 곧바로 맞음). 바뀐 값을 고르는 식으로 기다린다
+ *   (2026-12-04 리눅스 기계 webkit list-query UC-101-13 — 처음 주소에 q=old가 있어 /q=/가 곧바로 맞음). 바뀐 값을 고르는 식으로 기다린다
  */
 /** 「지금 맞는가」만 묻는 상한 — 기다림이 아니다(맞지 않으면 곧바로 끝남) */
 const NOW_MS = 1
@@ -965,7 +965,7 @@ const watchClock = (page) => {
  * 빠르게 두 번 클릭(더블클릭 — 두 번째 클릭은 clickCount 2) · 두 번째 클릭은 그 요소가 모션을 마친 위치로.
  * Playwright dblclick은 첫 클릭의 위치에 두 번 누른다 — 두 클릭 사이 실제 시간이 기계 빠르기를 따라(맥 몇 ms · 부하 걸린 리눅스 300-1,000ms)
  * 그 사이 첫 클릭이 건 모션(81 접기 버튼이 너비 전환 200ms를 따라 옮겨 감)이 진행되면 두 번째 클릭이 옆 것(이동 경로 ol)에 닿았다
- * (2026-12-03 스팀덱 side-nav/동1 · 맥 Docker 리눅스 CPU 1 · 동시 4에서 12번 중 3번). 움직이는 중의 위치를 읽어 누르는 것도 읽고 누르는 사이에
+ * (2026-12-03 리눅스 기계 side-nav/동1 · 맥 Docker 리눅스 CPU 1 · 동시 4에서 12번 중 3번). 움직이는 중의 위치를 읽어 누르는 것도 읽고 누르는 사이에
  * 더 움직여 빗나간다(같은 조건 12번 중 9번). 그래서 첫 클릭 뒤 문서의 CSS 전환을 끝 값으로 보내고(Web Animations finish — 무한 반복인
  * keyframes는 건드리지 않음) 요소가 멈춘 위치를 누른다 — 기계 빠르기와 상관없이 두 클릭이 같은 요소에 간다.
  * 누를 수 있을 때까지는 dblclick과 같이 기다린다(trial). 요소가 사라졌거나 상자가 비면 첫 위치에. 지연 주입: DOUBLE_GAP=ms(두 클릭 사이)

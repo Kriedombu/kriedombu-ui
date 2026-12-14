@@ -1,7 +1,7 @@
 // 이어 읽힘 검사(결정 194) — 눈에는 떨어져 보이는데 NVDA가 한 줄로 붙여 읽는 이웃 글을 찾는다. check:a11y가 페이지마다 호출한다(Chromium만).
 // 근거: Chromium은 flex · grid로 놓인 <p> · <div> · <span>을 접근성 트리에서 뺀다(ignored · uninteresting — 블록 흐름의 <p>는 남는다).
 //   NVDA는 트리에 남은 요소의 display로만 줄을 나누므로(nvaccess/nvda gecko_ia2.cpp isBlockElement), 빠진 요소끼리는 줄이 나뉘지 않고
-//   사이에 공백 글자도 없으면 앞뒤 글이 붙는다 — price 「품절로그인 뒤…」 · product-card 「재고 있음신상품」 · status-badge 「글자제목」(2026-12-11 스팀덱 NVDA)
+//   사이에 공백 글자도 없으면 앞뒤 글이 붙는다 — price 「품절로그인 뒤…」 · product-card 「재고 있음신상품」 · status-badge 「글자제목」(2026-12-11 리눅스 기계 NVDA)
 // 보는 것: 접근성 트리에서 사이에 남은 요소 없이 이웃한 글(StaticText) 둘이 공백 없이 맞닿고, 문서에서는 상자 경계(블록 · flex · grid 항목)을
 //   사이에 두며, 그려진 위치도 떨어져 있다(한 줄에서 1px 안으로 붙은 「12」「건」은 눈에도 붙은 글이라 뺀다)
 //   이름을 내용에서 만드는 요소(링크 · 버튼 · 제목 …) 안은 tests/sr-gaps.mjs ②가 본다

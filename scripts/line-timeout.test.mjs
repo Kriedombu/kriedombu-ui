@@ -1,6 +1,6 @@
 // 시간 제한 단위(scripts/lib/line-timeout.mjs runUnit)의 엔진 쪽 사라짐 기록 테스트(결정 141)
 //   원인 패턴: 「page.evaluate: Target page, context or browser has been closed」만 남으면 엔진 충돌 · 브라우저 끊김 · 테스트의 닫음을 가를 수 없다
-//   (스팀덱 webkit tooltip UC-63-04 · 게이트 ae6ca8c). runUnit이 맡은 맥락의 페이지 충돌 · 브라우저 끊김을 실패 줄에 붙이는지 본다 — chromium으로 일부러 일으킨다
+//   (리눅스 기계 webkit tooltip UC-63-04 · 게이트 ae6ca8c). runUnit이 맡은 맥락의 페이지 충돌 · 브라우저 끊김을 실패 줄에 붙이는지 본다 — chromium으로 일부러 일으킨다
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
@@ -51,7 +51,7 @@ test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async (t) => {
   }
 })
 
-// 스팀덱 커널 기록(2026-12-06 22:06:30 · 게이트 e8b5736 check:parts webkit)과 같은 형식 — journalctl -k -o short-iso
+// 리눅스 기계 커널 기록(2026-12-06 22:06:30 · 게이트 e8b5736 check:parts webkit)과 같은 형식 — journalctl -k -o short-iso
 const KERNEL = [
   "2026-12-06T22:06:20+0900 deck kernel: usb 1-1: new device",
   "2026-12-06T22:06:30+0900 deck kernel: eadedCompositor[10677]: segfault at 0 ip 00007f3a1c2b4e10 sp 00007f39f8bfe6a0 error 4 in libWPEWebKit-2.0.so.1.12.0[7f3a1b000000+2a00000] likely on CPU 3 (core 3, socket 0)",

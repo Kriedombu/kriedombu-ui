@@ -4,8 +4,7 @@
     overflow-wrap: anywhere;
     scroll-padding-top: calc(var(--kui-header-h) + 12px);
     scroll-padding-bottom: calc(
-      max(var(--kui-float-h), var(--kui-bottom-h), var(--btt-reach, 0px)) +
-        12px
+      max(var(--kui-float-h), var(--kui-bottom-h), var(--btt-reach, 0px)) + 12px
     );
     /* 화면 하단 고정 바의 자리 — 문서 끝 여백을 여기 한 곳에(WCAG C43). 화면 높이(--kui-screen-h)도 같은 값만큼 준다 */
     padding-bottom: var(--kui-bottom-h);
