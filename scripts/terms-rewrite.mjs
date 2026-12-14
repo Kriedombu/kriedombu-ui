@@ -185,11 +185,24 @@ export function mapPath(p, dev = true) {
 const PATH_TOKEN =
   /(?:[\w가-힣@()[\]~.+-]+\/)+[\w가-힣@()[\]~.+-]*|[\w가-힣()~+-]+\.(?:md|json|mjs|js|ts|tsx|jsx|css|html|py|sh|txt|ya?ml|png|svg)(?![\w])/gu
 
-/** 줄 단위 글 바꾸기 — 경로 조각은 mapPath, 용어를 정하는 줄은 그대로 */
+/**
+ * 옛 말을 일부러 인용하는 구간 — 변경 기록의 「전 → 뒤」 표처럼 옛 글을 그대로 보여야 하는 곳.
+ * Markdown 주석 한 쌍으로 연다(산문 린트 Vale의 `<!-- vale off -->` · `<!-- vale on -->`와 같은 방식).
+ * 남용을 막는 것은 check:terms ⑧ — CHANGELOG.md에서만 · 열고 닫는 짝이 맞아야 함
+ */
+export const TERMS_OFF = /^\s*<!-- terms off -->\s*$/
+export const TERMS_ON = /^\s*<!-- terms on -->\s*$/
+export const TERMS_OFF_FILES = new Set(["CHANGELOG.md"])
+
+/** 줄 단위 글 바꾸기 — 경로 조각은 mapPath, 용어를 정하는 줄 · 인용 구간은 그대로 */
 function mapProse(text, ctx) {
+  let off = false
   return text
     .split("\n")
     .map((line) => {
+      if (TERMS_OFF.test(line)) off = true
+      if (TERMS_ON.test(line)) off = false
+      if (off) return line
       if (ctx.termLines && TERM_LINE.test(line)) return line
       let out = ""
       let last = 0

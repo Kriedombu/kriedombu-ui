@@ -13,7 +13,12 @@ import path from "node:path"
 import { devTexts, lineOf } from "./lib/dev-text.mjs"
 import { PKG_DOCS } from "./lib/docs.mjs"
 import { BLOCK, DEV_ONLY, RECORD_NO } from "./lib/term-map.mjs"
-import { scanRepo } from "./terms-rewrite.mjs"
+import {
+  scanRepo,
+  TERMS_OFF,
+  TERMS_OFF_FILES,
+  TERMS_ON,
+} from "./terms-rewrite.mjs"
 import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
@@ -225,11 +230,42 @@ for (const f of tracked.filter(
     })
 }
 
+// ⑧ 인용 구간(<!-- terms off --> … <!-- terms on -->)은 변경 기록의 「전 → 뒤」에만 — 다른 파일에 두거나 짝이 맞지 않으면
+//   ⑤가 그 아래를 통째로 건너뛰므로 막는다(GitLab 문서 지침 「문제 되는 줄만 좁게 끈다」)
+let offPairs = 0
+for (const f of tracked.filter((f) => exists(f) && /\.md$/.test(f))) {
+  const lines = readFileSync(path.join(root, f), "utf8").split("\n")
+  let open = 0
+  lines.forEach((line, i) => {
+    const isOff = TERMS_OFF.test(line)
+    const isOn = TERMS_ON.test(line)
+    if (!isOff && !isOn) return
+    if (!TERMS_OFF_FILES.has(f)) {
+      failures.push(
+        `${f}:${i + 1} 용어 인용 구간은 ${[...TERMS_OFF_FILES].join(" · ")}에만 둡니다`
+      )
+      return
+    }
+    if (isOff) {
+      if (open) failures.push(`${f}:${i + 1} 앞 구간을 닫기 전에 또 엽니다`)
+      open = i + 1
+    } else {
+      if (!open) failures.push(`${f}:${i + 1} 열지 않은 구간을 닫습니다`)
+      else offPairs++
+      open = 0
+    }
+  })
+  if (open)
+    failures.push(
+      `${f}:${open} 용어 인용 구간을 닫지 않았습니다(<!-- terms on -->)`
+    )
+}
+
 if (failures.length) {
   console.error(`화면 용어 검사 실패 ${failures.length}건`)
   for (const f of failures) console.error(`- ${f}`)
   process.exit(1)
 }
 console.log(
-  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}개 없음 · 컴포넌트 파일 ${partFiles}의 UI 문구 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_ONLY.length}개 없음 · 용어 표 옛 말 0 · 짝말 ${BLOCK.length}개(${blockFiles}파일) 0 · 내부 기록 번호(${recordFiles}파일) 0`
+  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}개 없음 · 컴포넌트 파일 ${partFiles}의 UI 문구 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_ONLY.length}개 없음 · 용어 표 옛 말 0 · 짝말 ${BLOCK.length}개(${blockFiles}파일) 0 · 내부 기록 번호(${recordFiles}파일) 0 · 용어 인용 구간 ${offPairs}쌍`
 )
