@@ -9,7 +9,6 @@ import {
   LinkCard,
   ListPage,
   ListPageFilterToggle,
-  SearchField,
   SectionHead,
   Stack,
   type FilterPanelGroup,
@@ -20,6 +19,7 @@ import { LAYERS } from "../../(kui)/parts/layers"
 import { PARTS } from "../../(kui)/parts/registry"
 import { PartsChips } from "./chips"
 import { partsHref } from "./path"
+import { PartsSearch } from "./search"
 
 export const metadata: Metadata = { title: "컴포넌트" }
 
@@ -79,7 +79,7 @@ function matches(r: Row, q: string) {
 
 /**
  * 공개 미리보기의 컴포넌트 목록(결정 206) — 주소(q · layer · group)가 화면 상태의 기준이다. 서버가 searchParams로 거른다.
- * - 검색은 제출(Enter · 버튼 — 폼 GET · 기록 한 칸) · 필터는 단계 · 그룹 하나씩(링크 · replace 없이 기록 한 칸) · 셋은 AND
+ * - 검색은 제출(Enter · 버튼 — router.push · 기록 한 칸 · 스크립트 전에는 폼 GET) · 필터는 단계 · 그룹 하나씩(링크 · replace 없이 기록 한 칸) · 셋은 AND
  * - 모르는 단계 · 그룹 값은 걸지 않는다(전체)
  * - 결과는 그룹마다 SectionHead + CardGrid(가로 카드 — 1280 필터 옆 3열 · 390 1열)
  */
@@ -159,13 +159,7 @@ export default async function PartsPage({
     >
       <Stack gap="section">
         <Stack gap="card">
-          <SearchField
-            label="컴포넌트 검색"
-            value={q ?? ""}
-            isInstant={false}
-            keep={{ layer: state.layer, group: state.group }}
-            placeholder="이름 · 한글 제목 · slug · 번호"
-          />
+          <PartsSearch state={state} />
           <ListPageFilterToggle>
             <FilterDrawer
               label="필터"
