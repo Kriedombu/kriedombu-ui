@@ -598,6 +598,8 @@ export function SideNavTrigger(rest: DomProps) {
       className="kui-side-trigger"
     >
       <Drawer
+        // 패널이 드로어 가장자리까지 — 드로어 몸통 여백 없이 사이드바와 같은 모양(원본 어드민 mobile-menu p-0)
+        data-fill=""
         placement="left"
         size="menu"
         title={copy.nav.dialog}

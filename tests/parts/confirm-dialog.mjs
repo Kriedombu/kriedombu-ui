@@ -279,8 +279,8 @@ export default [
           await t.tick(100)
           t.ok(/중단/.test(await t.$(CAN).innerText()), "중단")
           t.eq(await t.$(CAN).isDisabled(), false, "눌림")
-          t.eq(await t.rect(CAN), c, "닫는 버튼 너비")
-          t.eq(await t.rect(ACT), a, "primary 버튼 너비")
+          t.eq(await t.size(CAN), t.sizeOf(c), "닫는 버튼 너비")
+          t.eq(await t.size(ACT), t.sizeOf(a), "primary 버튼 너비")
           await t.page.keyboard.press("Escape")
           await outside(t)
           t.eq(await count(t, S), 1, "Esc · 바깥 막힘")
@@ -289,7 +289,7 @@ export default [
           t.eq(await num(t, "aborted"), "1", "onAbort")
           t.eq(await num(t, "signal"), "aborted", "signal")
           t.ok(/중단하는 중/.test(await t.$(CAN).innerText()), "중단하는 중")
-          t.eq(await t.rect(CAN), c, "중단 중 너비")
+          t.eq(await t.size(CAN), t.sizeOf(c), "중단 중 너비")
           await busyBeside(t, CAN, "중단하는 중")
           await t.$(CAN).click({ force: true })
           t.eq(await num(t, "aborted"), "1", "두 번 눌러도 한 번")
@@ -808,7 +808,7 @@ export default [
         const a = await t.rect(ACT)
         await t.$(ACT).click()
         await t.wait(60)
-        t.eq(await t.rect(ACT), a, "처리 중 너비")
+        t.eq(await t.size(ACT), t.sizeOf(a), "처리 중 너비")
         t.ok(/삭제 중/.test(await t.$(ACT).innerText()), "글")
       },
       "강제 색상 — 다이얼로그의 경계가 보임": Object.assign(async (t) => {

@@ -915,7 +915,11 @@ const filterChips = {
         )
         await t.page.mouse.down()
         t.eq(await bgSettled(t, chip("link"), sel), sel, "누름")
-        t.eq(await t.rect(chip("link")), a, "올려도 누르고 있어도 크기 같음")
+        t.eq(
+          await t.size(chip("link")),
+          t.sizeOf(a),
+          "올려도 누르고 있어도 크기 같음"
+        )
         // 떼기 전에 비켜 이동하지 않는다
         await t.page.mouse.move(0, 0)
         await t.page.mouse.up()

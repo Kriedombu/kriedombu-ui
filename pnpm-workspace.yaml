@@ -22,3 +22,7 @@ minimumReleaseAgeExclude:
 
 # package.json 스크립트의 「VAR=값 명령」(build · build:review · check:weights-css)을 Windows cmd.exe에서도 — pnpm이 bash 흉내 셸로 돈다(결정 176 · https://pnpm.io/settings#shellemulator)
 shellEmulator: true
+
+# 보안 권고 GHSA-rfgr-cjwv-66j6(semver 6.0.0–6.3.1 ReDoS — next > styled-jsx > @babel/core 경로 · check:audit) — 고친 판으로 덮어씀
+overrides:
+  "semver@>=6.0.0 <6.3.2": 6.3.2

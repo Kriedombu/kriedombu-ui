@@ -1132,6 +1132,20 @@ export function tools({ page, engine, base, slug, path }) {
     eq,
     near,
     box,
+    /**
+     * 멈춘 상자(t.box와 같은 판정)의 너비 · 높이만 — 「크기 · 너비 그대로」 단언은 이것으로 비교한다(check:test-waits ㉚).
+     * 화면 기준 위치(x · y)는 키보드 포커스 · hover가 건 스크롤이 부하에서 몇 프레임 뒤에 와 바뀐다 — 크기 단언이 위치까지 비교하면 흔들린다
+     * (filter 포커스 링 webkit 「항목 크기 그대로」 y 856 ≠ 466 · 2026-12-02 · 12-18 — 프레임 3 기다림으로도 남음)
+     */
+    /** 잰 상자(t.rect · t.box 값)의 너비 · 높이만 — t.size와 비교할 앞 값 */
+    sizeOf: (b) => ({ w: b.w ?? b.width, h: b.h ?? b.height }),
+    size: async (target, opts) => {
+      // 옵션이 있으면 t.box(멈출 때까지) · 없으면 t.rect처럼 바로 읽는다 — 기다리는 방식은 바꾸지 않고 비교만 크기로
+      const b = opts
+        ? await box(target, opts)
+        : await $(target).evaluate((el) => el.getBoundingClientRect().toJSON())
+      return { w: b.w ?? b.width, h: b.h ?? b.height }
+    },
     /** 빠르게 두 번 클릭 — 두 번째 클릭은 요소의 지금 위치로(pressTwice · check:test-waits ⑯) */
     dbl: (locator, o) => pressTwice(page, locator, o),
     /** 포커스 있는 요소에 글을 친다(keyboard.type) — 앱이 미룬 포커스 이동이 끝난 뒤(focusSettled · check:test-waits ⑭) */

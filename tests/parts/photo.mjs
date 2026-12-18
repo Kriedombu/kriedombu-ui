@@ -123,7 +123,7 @@ export default [
           await t.open()
           const a = await t.rect("@fail")
           await waitState(t, "fail", "failed")
-          t.eq(await t.rect("@fail"), a, "템플릿 크기")
+          t.eq(await t.size("@fail"), t.sizeOf(a), "템플릿 크기")
           t.eq(
             await t.page.locator('[data-testid="fail"] img').count(),
             0,

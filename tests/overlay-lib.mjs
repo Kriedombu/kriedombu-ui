@@ -170,3 +170,38 @@ export async function comeFrom(t, slug, query = "") {
 export const path = (t) => new URL(t.page.url()).pathname
 /** 쳐서 바꾸고 화면이 따라올 때까지 */
 export const num = (t, id) => t.$(`@${id}`).textContent()
+
+/**
+ * 열린 드로어 · 시트의 선(결정 225) — 제목 왼쪽 끝과, 몸통 안 보이는 조작 요소(링크 · 버튼 · 입력 · 체크 · 라디오) 상자의 가장 왼쪽 끝.
+ * 드로어 몸통 여백 안에 제 여백을 가진 패널(사이드 메뉴 · 목록)을 넣으면 행이 제목보다 그만큼 들어간다(어드민 드로어 32 ↔ 제목 16) —
+ * 이 레포의 드로어 기준선은 「행 상자 = 제목 시작선」(SiteFrame 메뉴 · 필터 시트 · 어드민 사이드 메뉴). 쓰는 곳: t.eq(start, title)
+ * dlg — 드로어 · 시트 다이얼로그(기본 첫 열린 .kui-sheet). 돌려주는 at은 가장 왼쪽 요소(실패 메시지용)
+ */
+export const sheetLines = (t, dlg = '[role="dialog"].kui-sheet') =>
+  t.page
+    .locator(dlg)
+    .first()
+    .evaluate((d) => {
+      const title = d.querySelector(".kui-dialog-title").getBoundingClientRect()
+      const body = d.querySelector(".kui-sheet-body")
+      const rows = [
+        ...body.querySelectorAll(
+          'a[href], button, input, select, textarea, [role="checkbox"], [role="radio"], [role="switch"]'
+        ),
+      ]
+        .filter((e) => e.checkVisibility({ visibilityProperty: true }))
+        // 체크박스 · 라디오의 네이티브 입력은 행 안의 컨트롤이다 — 행 상자(감싼 label)를 잰다
+        .map((e) =>
+          e.matches('input[type="checkbox"], input[type="radio"]')
+            ? (e.closest("label") ?? e)
+            : e
+        )
+        .map((e) => [e, e.getBoundingClientRect()])
+        .filter(([, b]) => b.width > 1 && b.height > 1)
+      const [el, b] = rows.reduce((m, r) => (r[1].left < m[1].left ? r : m))
+      return {
+        title: Math.round(title.left),
+        start: Math.round(b.left),
+        at: `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} 「${el.textContent.trim().slice(0, 12)}」`,
+      }
+    })

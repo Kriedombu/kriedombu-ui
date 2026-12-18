@@ -90,7 +90,7 @@ const panel = {
       const line = await t.css("@basic", "border-top-color")
       await t.$("@basic").hover({ position: { x: 10, y: 60 } })
       await t.wait(200)
-      t.eq(await t.rect("@basic"), a, "크기")
+      t.eq(await t.size("@basic"), t.sizeOf(a), "크기")
       t.eq(await t.css("@basic", "background-color"), bg, "바탕")
       t.eq(await t.css("@basic", "border-top-color"), line, "선")
       t.eq(await t.css("@basic", "cursor"), "auto", "커서")
@@ -477,7 +477,7 @@ const banner = {
           ),
           "올림 밑줄"
         )
-        t.eq(await t.rect("@block-link"), a, "크기")
+        t.eq(await t.size("@block-link"), t.sizeOf(a), "크기")
         t.ok(
           /heading "연말 단가표가 나왔습니다" \[level=2\]/.test(
             await t.aria("@block-link")

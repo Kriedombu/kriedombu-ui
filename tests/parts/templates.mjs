@@ -11,6 +11,7 @@ import {
   hydrated,
   named,
   settle,
+  sheetLines,
   shown as shownSlot,
 } from "../overlay-lib.mjs"
 
@@ -641,6 +642,12 @@ const siteSlots = {
           t.eq(at.action, null, `${width} 주요 액션 헤더에서 숨음`)
           t.eq(await t.overflow(), 0, `${width} 넘침`)
           await openNavDrawer(t)
+          const lines = await sheetLines(t)
+          t.eq(
+            lines.start,
+            lines.title,
+            `${width} 드로어 행 상자 = 제목 시작선(${lines.at} — 결정 225)`
+          )
           const rows = await drawerRows(t)
           t.eq(
             rows.map((r) => r[0]),
@@ -1091,6 +1098,30 @@ const currentLinks = (t) =>
     .locator(`${AF.side} a[aria-current="page"]`)
     .evaluateAll((as) => as.map((a) => a.textContent.trim()))
 
+/** 아래 슬롯 · 메뉴 항목 · 패널(scope 안) · 드로어의 선(결정 225) — 왼쪽 · 오른쪽 · 아래 끝, 가운데 */
+const footGeo = (t, scope) =>
+  t.page.evaluate((sc) => {
+    const root = document.querySelector(sc)
+    const r = (b) =>
+      b && {
+        l: Math.round(b.left),
+        r: Math.round(b.right),
+        b: Math.round(b.bottom),
+        cx: Math.round(b.left + b.width / 2),
+      }
+    const q = (s) => r(root?.querySelector(s)?.getBoundingClientRect())
+    return {
+      item: q("a.kui-side-item"),
+      btn: q(".kui-side-foot .kui-button"),
+      face: q(".kui-side-foot .kui-avatar"),
+      name: q(".kui-side-foot .kui-person-name"),
+      desc: q(".kui-side-foot .kui-person-desc"),
+      foot: q(".kui-side-foot"),
+      panel: q(".kui-side-panel"),
+      sheet: r(root?.closest(".kui-sheet")?.getBoundingClientRect()),
+    }
+  }, scope)
+
 const adminSlots = {
   slug: "admin-frame",
   path: "/frame-demo/admin-frame",
@@ -1333,6 +1364,50 @@ const adminSlots = {
           [0, "김담당", "관리자"],
           "사람만"
         )
+        const g = await footGeo(t, AF.side)
+        t.eq(
+          g.face.l,
+          g.item.l,
+          "사람만 얼굴 왼쪽 끝 = 메뉴 항목 상자 왼쪽 끝(결정 225)"
+        )
+      },
+    "admin-frame 정렬선(결정 225) — 1280 펼침: 사용자 메뉴 버튼 상자 = 메뉴 항목 상자(왼쪽 · 오른쪽 끝) · 얼굴 왼쪽 끝 = 항목 상자 왼쪽 끝 · 이름과 보조 글 왼쪽 끝 같음(가운데 정렬 아님) · 접힘은 얼굴이 패널 가운데 · 360 드로어: 패널이 드로어 가장자리까지(좌우 · 아래 — 아래 슬롯 구분선이 끝까지) · 행 상자 = 제목 시작선 · 얼굴 = 항목 상자 왼쪽 끝":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open()
+        await hydrated(t, AF.user)
+        await t.still(AF.user)
+        let g = await footGeo(t, AF.side)
+        t.eq(
+          [g.btn.l, g.btn.r],
+          [g.item.l, g.item.r],
+          "1280 버튼 상자 = 항목 상자"
+        )
+        t.eq(g.face.l, g.item.l, "1280 얼굴 = 항목 상자 왼쪽 끝")
+        t.eq(g.desc.l, g.name.l, "1280 이름 · 보조 글 왼쪽 끝 같음")
+        await railByToggle(t)
+        g = await footGeo(t, AF.side)
+        t.near(g.face.cx, g.panel.cx, 1, "접힘 얼굴 가운데")
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        await hydrated(t, AF.drawerOpen)
+        await t.page.locator(AF.drawerOpen).click()
+        await shownSlot(t, "drawer")
+        await t.still(AF.drawerUser)
+        const s = await sheetLines(t)
+        t.eq(s.start, s.title, `360 행 상자 = 제목 시작선(${s.at})`)
+        g = await footGeo(t, '[data-slot="drawer"]')
+        t.eq(
+          [g.panel.l, g.panel.r, g.panel.b],
+          [g.sheet.l, g.sheet.r, g.sheet.b],
+          "360 패널 = 드로어 가장자리"
+        )
+        t.eq(
+          [g.foot.l, g.foot.r],
+          [g.sheet.l, g.sheet.r],
+          "360 아래 슬롯 구분선이 드로어 끝까지"
+        )
+        t.eq(g.face.l, g.item.l, "360 얼굴 = 항목 상자 왼쪽 끝")
       },
   },
 }

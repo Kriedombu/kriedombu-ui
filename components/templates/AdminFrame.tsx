@@ -90,6 +90,8 @@ function AdminUser({ user }: { user: AdminFrameUser }) {
     <Button
       variant="ghost"
       fullWidth
+      // 행 버튼 — 시작 정렬(가운데 아님 · check:row-buttons). 안 여백은 아래 슬롯이 0으로(얼굴 = 메뉴 항목 상자 왼쪽 끝)
+      data-row=""
       aria-label={copy.userMenuFor(
         [name, description].filter(Boolean).join(" ")
       )}

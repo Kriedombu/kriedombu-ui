@@ -120,7 +120,7 @@ const linkCard = {
             await t.token("@orders", "press"),
             `${mode} 올린 바탕`
           )
-          t.eq(await t.rect("@orders"), a, `${mode} 크기`)
+          t.eq(await t.size("@orders"), t.sizeOf(a), `${mode} 크기`)
           t.eq(await t.css("@orders", "box-shadow"), "none", `${mode} 그림자`)
           await t.page.mouse.move(0, 0)
         }

@@ -91,7 +91,7 @@ export default [
           ["underline", "4px"],
           "밑줄"
         )
-        t.eq(await t.rect("@box"), a, "크기")
+        t.eq(await t.size("@box"), t.sizeOf(a), "크기")
       },
       "UC-50-05 Tab — 링크 영역(고리 2 · 사이 4) → 값 영역 필드 · Enter 상세":
         async (t) => {

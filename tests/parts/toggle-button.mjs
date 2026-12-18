@@ -141,7 +141,7 @@ export default {
         t.eq(await t.css("@off", "border-top-width"), "1px", "꺼짐")
         await t.$("@off").click()
         t.eq(await t.css("@off", "border-top-width"), "2px", "켜짐")
-        t.eq(await t.rect("@off"), a, "크기")
+        t.eq(await t.size("@off"), t.sizeOf(a), "크기")
       },
       { context: { forcedColors: "active" } }
     ),

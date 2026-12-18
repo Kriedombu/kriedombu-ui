@@ -464,7 +464,7 @@ export default [
         const a = await t.rect(four)
         await t.page.mouse.down()
         await t.wait(120)
-        t.eq(await t.rect(four), a, "누름 크기")
+        t.eq(await t.size(four), t.sizeOf(a), "누름 크기")
         await t.page.mouse.up()
       },
       "자바스크립트 끔 — 링크로 넘김(UC-41-11)": noJs(async (t) => {

@@ -1,7 +1,7 @@
 // 36 Filter(FilterBar · FilterPick · FilterPanel · FilterDrawer) — 명세 10의 36 테스트 케이스 · 키보드 표 · UC-36 · 05 10-24-29 · 30-7 예외 · 70-7
 import { openAxe } from "../open-axe.mjs"
 import { NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
-import { focusIs, hydrated, settle } from "../overlay-lib.mjs"
+import { focusIs, hydrated, settle, sheetLines } from "../overlay-lib.mjs"
 
 const DENS = [
   ["compact", 32],
@@ -743,9 +743,21 @@ export default [
           await t.open()
           await openDrawer(t, "dr-left")
           t.near((await t.rect(DLG)).x, 0, 0.5, "왼쪽")
+          let lines = await sheetLines(t, DLG)
+          t.eq(
+            lines.start,
+            lines.title,
+            `왼쪽 드로어 행 상자 = 제목 시작선(${lines.at} — 결정 225)`
+          )
           await t.page.keyboard.press("Escape")
           await drawerGone(t)
           await openDrawer(t, "dr-bottom")
+          lines = await sheetLines(t, DLG)
+          t.eq(
+            lines.start,
+            lines.title,
+            `bottom sheet 행 상자 = 제목 시작선(${lines.at} — 결정 225)`
+          )
           const r = await t.rect(DLG)
           const vh = await t.page.evaluate(() => innerHeight)
           t.near(r.bottom, vh, 0.5, "아래")
@@ -921,7 +933,11 @@ export default [
           await t.token(pick("p-none"), "hover"),
           "올림 hover"
         )
-        t.eq(await t.box(pick("p-none"), { frames: 3 }), r, "크기 그대로")
+        t.eq(
+          await t.size(pick("p-none"), { frames: 3 }),
+          t.sizeOf(r),
+          "크기 그대로"
+        )
         const line = '[data-testid="panel"] a >> nth=1'
         await t.$(line).focus()
         // 사파리 엔진은 링크를 Option+Tab으로만 옮긴다(브라우저 설정)
@@ -942,7 +958,11 @@ export default [
           await t.token(line, "hover"),
           "항목 올림"
         )
-        t.eq(await t.box(t.$(line), { frames: 3 }), lr, "항목 크기 그대로")
+        t.eq(
+          await t.size(t.$(line), { frames: 3 }),
+          t.sizeOf(lr),
+          "항목 크기 그대로"
+        )
       },
       "UC-36-14 강제 색상 — 점선 · 값 영역 테두리 · 지금 항목 왼쪽 2px": forced(
         async (t) => {

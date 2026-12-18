@@ -76,10 +76,10 @@ export default [
               await t.token(`@v-${v}`, HOVER[v]),
               `${v} 올림`
             )
-          t.eq(await t.rect(`@v-${v}`), a, `${v} 올림 크기`)
+          t.eq(await t.size(`@v-${v}`), t.sizeOf(a), `${v} 올림 크기`)
           await t.page.mouse.down()
           await t.wait(120)
-          t.eq(await t.rect(`@v-${v}`), a, `${v} 누름 크기`)
+          t.eq(await t.size(`@v-${v}`), t.sizeOf(a), `${v} 누름 크기`)
           await t.page.mouse.up()
         }
       },
