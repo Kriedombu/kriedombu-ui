@@ -3,9 +3,9 @@
   "name": "Popover",
   "path": "dist/overlay/Popover.d.ts",
   "import": "import { Popover } from \"kriedombu-ui\"",
-  "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)",
-  "avoid": "값 선택은 Select · 긴 안내는 FormDialog(info)",
-  "description": "popover 패널 — 짧은 설명(명세 62). 제목이 없으면 aria-label을 준다",
+  "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준) · 도면 · 지도 위 대상 하나의 제어 카드(상태 · 버튼 몇 개 · 접힌 칸 — isNonModal)",
+  "avoid": "값 선택은 Select · 긴 안내는 FormDialog(info) · 제어 카드를 모달로 열지 않음(다른 대상을 두 번 눌러야 함)",
+  "description": "popover 패널 — 짧은 설명 · 도면 · 지도 위 대상 하나의 제어 카드(isNonModal)(명세 62). 제목이 없으면 aria-label을 준다",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
@@ -66,6 +66,16 @@
       "tsType": {
         "name": "(isOpen: boolean) => void"
       }
+    },
+    "isNonModal": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "비모달 — 열린 채 다른 대상을 한 번에 누름 · 바깥 빈 곳 · Esc · 스크롤로 닫힘(기본 false)"
     }
   },
   "passthrough": [
@@ -91,12 +101,12 @@
     {
       "id": "popover--2",
       "name": "데모 앱 /parts/menu",
-      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">배송비 기준</Button>}\n  title=\"배송비\"\n>\n  30만 원 넘으면 무료입니다.\n</Popover>"
+      "snippet": "import { Button, Popover, StatusBadge } from \"kriedombu-ui\"\n\n<Popover\n  key={d.id}\n  isNonModal\n  trigger={<Button variant=\"outline\">{d.label}</Button>}\n  title={d.label}\n  placement=\"bottom start\"\n  isOpen={open === d.id}\n  onOpenChange={(v) => {\n    setOpen((cur) => (v ? d.id : cur === d.id ? null : cur))\n    setLog((x) => [...x, `${v ? \"열림\" : \"닫힘\"} ${d.id}`])\n  }}\n>\n  <div>\n    <StatusBadge tone={d.on ? \"success\" : \"neutral\"}>\n      {d.on ? \"켜짐\" : \"꺼짐\"}\n    </StatusBadge>\n    <Button\n      variant=\"outline\"\n      size=\"sm\"\n      onPress={() => setLog((x) => [...x, `바꿈 ${d.id}`])}\n    >\n      {d.on ? \"끄기\" : \"켜기\"}\n    </Button>\n  </div>\n</Popover>"
     },
     {
       "id": "popover--3",
       "name": "데모 앱 /parts/menu",
-      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">제목 없는 패널</Button>}\n  aria-label=\"설명\"\n  placement=\"end\"\n>\n  제목이 없으면 이름을 줍니다.\n</Popover>"
+      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">배송비 기준</Button>}\n  title=\"배송비\"\n>\n  30만 원 넘으면 무료입니다.\n</Popover>"
     }
   ]
 }

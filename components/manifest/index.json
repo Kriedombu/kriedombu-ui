@@ -1062,7 +1062,7 @@
       "id": "menu",
       "name": "Menu",
       "import": "import { Menu } from \"kriedombu-ui\"",
-      "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)",
+      "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준) · 도면 · 지도 위 대상 하나의 제어 카드(상태 · 버튼 몇 개 · 접힌 칸 — isNonModal)",
       "layer": "분자",
       "manifest": "dist/manifest/components/Menu.json"
     },
@@ -1238,7 +1238,7 @@
       "id": "popover",
       "name": "Popover",
       "import": "import { Popover } from \"kriedombu-ui\"",
-      "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)",
+      "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준) · 도면 · 지도 위 대상 하나의 제어 카드(상태 · 버튼 몇 개 · 접힌 칸 — isNonModal)",
       "layer": "분자",
       "manifest": "dist/manifest/components/Popover.json"
     },

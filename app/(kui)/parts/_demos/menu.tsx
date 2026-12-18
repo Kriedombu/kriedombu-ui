@@ -198,6 +198,58 @@ function Controlled() {
   )
 }
 
+/** 도면 위 기기 제어 카드 — 비모달(isNonModal) · 하나만 열기는 고른 기기 하나(isOpen) */
+const DEVICES = [
+  { id: "light", label: "조명 1", on: true },
+  { id: "air", label: "냉난방 2", on: false },
+  { id: "door", label: "출입문", on: true },
+]
+
+function DeviceCards() {
+  const [open, setOpen] = useState<string | null>(null)
+  const [log, setLog] = useState<string[]>([])
+  return (
+    <div className="demo-row" data-testid="plan">
+      {DEVICES.map((d) => (
+        <Popover
+          key={d.id}
+          isNonModal
+          trigger={
+            <Button variant="outline" data-testid={`dev-${d.id}`}>
+              {d.label}
+            </Button>
+          }
+          title={d.label}
+          placement="bottom start"
+          isOpen={open === d.id}
+          onOpenChange={(v) => {
+            setOpen((cur) => (v ? d.id : cur === d.id ? null : cur))
+            setLog((x) => [...x, `${v ? "열림" : "닫힘"} ${d.id}`])
+          }}
+          data-testid={`card-${d.id}`}
+        >
+          <div className="demo-row">
+            <StatusBadge tone={d.on ? "success" : "neutral"}>
+              {d.on ? "켜짐" : "꺼짐"}
+            </StatusBadge>
+            <Button
+              variant="outline"
+              size="sm"
+              data-testid={`toggle-${d.id}`}
+              onPress={() => setLog((x) => [...x, `바꿈 ${d.id}`])}
+            >
+              {d.on ? "끄기" : "켜기"}
+            </Button>
+          </div>
+        </Popover>
+      ))}
+      <span data-testid="blank">빈 곳</span>
+      <TestOut data-testid="open-dev">{open ?? ""}</TestOut>
+      <TestOut data-testid="dev-log">{log.join(" · ")}</TestOut>
+    </div>
+  )
+}
+
 export default function MenuDemo() {
   return (
     <>
@@ -236,6 +288,12 @@ export default function MenuDemo() {
           </Popover>
           <Controlled />
         </div>
+      </Section>
+      <Section
+        id="non-modal"
+        title="비모달 제어 카드 — 도면 · 지도 위 대상 하나(isNonModal)"
+      >
+        <DeviceCards />
       </Section>
       <Section id="row" title="행 메뉴 — 위험 항목 · 비활성 · 확인 다이얼로그">
         <Row />

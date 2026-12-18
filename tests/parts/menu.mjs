@@ -120,6 +120,76 @@ export default [
         await t.page.locator(POP).waitFor({ state: "detached" })
         t.eq(await num(t, "changes"), "1", "열림 알림")
       },
+      "비모달 제어 카드(isNonModal) — 배경 가림 없음 · 다른 기기 한 번에 옮김 · 안 누름은 열린 채 · 바깥 빈 곳 닫힘 · Esc는 연 기기로 포커스 · 연 버튼 다시 누름은 닫힘":
+        async (t) => {
+          await t.open()
+          await hydrated(t, '[data-testid="dev-light"]')
+          const card = (id) => t.$(`@card-${id}`)
+          await t.$("@dev-light").click()
+          await card("light").waitFor()
+          t.eq(await num(t, "open-dev"), "light", "조명 열림")
+          t.eq(
+            await t
+              .$("@dev-air")
+              .evaluate((e) => !!e.closest('[aria-hidden="true"], [inert]')),
+            false,
+            "배경 가림 없음(aria-hidden · inert)"
+          )
+          t.eq(
+            await card("light").getAttribute("role"),
+            "dialog",
+            "카드는 다이얼로그"
+          )
+          // 한 번 누름으로 옮김 — 모달이면 첫 누름은 덮개가 먹어 닫기만 한다
+          await t.$("@dev-air").click()
+          await card("air").waitFor()
+          await card("light").waitFor({ state: "detached" })
+          t.eq(await num(t, "open-dev"), "air", "냉난방으로 옮김")
+          // 카드 안 버튼은 닫지 않는다
+          await t.$("@toggle-air").click()
+          await t.page.waitForFunction(() =>
+            document
+              .querySelector('[data-testid="dev-log"]')
+              ?.textContent?.includes("바꿈 air")
+          )
+          t.eq(await card("air").count(), 1, "안 누름은 열린 채")
+          // Esc — 닫고 연 기기로
+          await card("air").focus()
+          await t.page.keyboard.press("Escape")
+          await card("air").waitFor({ state: "detached" })
+          await focusIs(t, "dev-air", "Esc 뒤 연 기기")
+          t.eq(await num(t, "open-dev"), "", "Esc 닫힘")
+          // 바깥 빈 곳 · 포커스를 옮기지 않는 누름(Safari가 버튼 아닌 곳을 누를 때 — pointerdown만) — 닫힘. 포커스 이동(blur)에 기대지 않는다
+          await t.$("@dev-door").click()
+          await card("door").waitFor()
+          await t.$("@blank").evaluate((e) =>
+            e.dispatchEvent(
+              new PointerEvent("pointerdown", {
+                bubbles: true,
+                composed: true,
+              })
+            )
+          )
+          await card("door").waitFor({ state: "detached" })
+          t.eq(await num(t, "open-dev"), "", "포커스 안 옮기는 누름 닫힘")
+          // 바깥 빈 곳 — 닫힘
+          await t.$("@dev-door").click()
+          await card("door").waitFor()
+          await t.$("@blank").click()
+          await card("door").waitFor({ state: "detached" })
+          t.eq(await num(t, "open-dev"), "", "빈 곳 닫힘")
+          // 연 버튼을 다시 누름 — 닫힘(바깥 누름으로 닫고 다시 여는 일 없음)
+          await t.$("@dev-light").click()
+          await card("light").waitFor()
+          await t.$("@dev-light").click()
+          await card("light").waitFor({ state: "detached" })
+          t.eq(await num(t, "open-dev"), "", "다시 누름 닫힘")
+          t.eq(
+            await t.page.locator('[data-slot="popover"]').count(),
+            0,
+            "열린 카드 0"
+          )
+        },
       "키 — ↑ ↓ Home End · 첫 글자 · Enter · Esc · Tab · 상자 테두리 없음(UC-62-03)":
         async (t) => {
           await t.open()

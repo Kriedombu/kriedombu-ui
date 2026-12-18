@@ -91,7 +91,7 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
   "bottom-sheet": {
     when: "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개",
     avoid:
-      "넓은 너비는 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음)",
+      "넓은 너비는 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음) · 도면 · 지도 위 제어 카드는 Popover(isNonModal) — 시트는 모달이라 배경의 대상을 바로 누를 수 없음",
     props: [
       { name: "trigger", of: "BottomSheet", note: "여는 버튼" },
       { name: "title", of: "BottomSheet", note: "패널 제목" },
@@ -149,8 +149,9 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
 const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
   },
   menu: {
-    when: "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)",
-    avoid: "값 선택은 Select · 긴 안내는 FormDialog(info)",
+    when: "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준) · 도면 · 지도 위 대상 하나의 제어 카드(상태 · 버튼 몇 개 · 접힌 칸 — isNonModal)",
+    avoid:
+      "값 선택은 Select · 긴 안내는 FormDialog(info) · 제어 카드를 모달로 열지 않음(다른 대상을 두 번 눌러야 함)",
     props: [
       { name: "trigger", of: "Menu", note: "여는 버튼" },
       {
@@ -160,6 +161,11 @@ const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
       },
       { name: "onAction", of: "Menu", note: "항목을 누를 때(id)" },
       { name: "title", of: "Popover", note: "설명 제목" },
+      {
+        name: "isNonModal",
+        of: "Popover",
+        note: "비모달 — 열린 채 다른 대상을 한 번에 누름 · 바깥 빈 곳 · Esc · 스크롤로 닫힘(기본 false)",
+      },
     ],
     code: `import { Button, Menu } from "kriedombu-ui"
 

@@ -2898,6 +2898,7 @@ x-kui:
         isOpen: { type: "boolean", required: false }
         defaultOpen: { type: "boolean", required: false }
         onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+        isNonModal: { type: "boolean", required: false, default: "false" }
     PrevNext:
       entry: "."
       source: "components/nav/PrevNext.tsx"

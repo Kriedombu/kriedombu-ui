@@ -1229,7 +1229,7 @@ export const SITES = [
     ".kui-toast-region",
     "width",
     "460px",
-    "docs/명세/50-창-알림-상태.md:355",
+    "docs/명세/50-창-알림-상태.md:357",
     "card 너비 460까지",
   ],
   [
@@ -1317,7 +1317,7 @@ export const SITES = [
     '.kui-error[data-variant="page"] > .kui-error-in',
     "max-width",
     "400px",
-    "docs/명세/50-창-알림-상태.md:498",
+    "docs/명세/50-창-알림-상태.md:500",
     "글 최대 400(어드민)",
   ],
   [
@@ -1349,7 +1349,7 @@ export const SITES = [
     ".kui-dialog-x",
     "width",
     "28px",
-    "docs/명세/50-창-알림-상태.md:129",
+    "docs/명세/50-창-알림-상태.md:130",
     "× 영역 28 정사각",
   ],
   [
@@ -1357,7 +1357,7 @@ export const SITES = [
     ".kui-dialog-x",
     "height",
     "28px",
-    "docs/명세/50-창-알림-상태.md:129",
+    "docs/명세/50-창-알림-상태.md:130",
     "× 영역 28 정사각",
   ],
   [
@@ -1501,7 +1501,7 @@ export const SITES = [
     ".kui-due > svg",
     "width",
     "14px",
-    "docs/명세/50-창-알림-상태.md:660",
+    "docs/명세/50-창-알림-상태.md:662",
     "| null | 14. 대런은",
   ],
   [
@@ -1509,7 +1509,7 @@ export const SITES = [
     ".kui-due > svg",
     "height",
     "14px",
-    "docs/명세/50-창-알림-상태.md:660",
+    "docs/명세/50-창-알림-상태.md:662",
     "| null | 14. 대런은",
   ],
   [
