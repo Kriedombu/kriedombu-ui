@@ -53,6 +53,27 @@ if (topLog !== pkg.version)
   die(
     `CHANGELOG.md 맨 위 버전 섹션이 ${topLog ?? "(없음)"} — package.json ${pkg.version}의 섹션을 먼저 쓴다`
   )
+// 설치 줄의 버전 태그(#v<버전>)가 이 버전인가 — 판 커밋에서 문서 · 가이드 설치 줄을 함께 올리지 않으면 태그 안 안내가 이전 버전을 가리킨다
+// (v0.9.2 태그가 README · getting-started · 가이드에 #v0.9.1을 담아 나감 — check:usage ⑯과 같은 대조를 릴리스 앞에서도)
+{
+  // git이 담는 파일만(로컬 보관 기록은 태그에 들어가지 않는다)
+  const docs = git(["ls-files", "README.md", "docs", "app/(kui)/guide/data.ts"])
+    .split("\n")
+    .filter((f) => f === "README.md" || f.endsWith(".md") || f.endsWith(".ts"))
+  const stale = docs.flatMap((f) =>
+    [
+      ...fs
+        .readFileSync(path.join(root, f), "utf8")
+        .matchAll(/kriedombu-ui@github:[\w.-]+\/kriedombu-ui#v([^\s`"']+)/g),
+    ]
+      .filter((m) => m[1] !== pkg.version)
+      .map((m) => `${f} #v${m[1]}`)
+  )
+  if (stale.length)
+    die(
+      `설치 줄의 버전 태그가 ${pkg.version}과 다르다 — ${stale.join(" · ")} (판 커밋에서 함께 올린다)`
+    )
+}
 if (git(["status", "--porcelain"])) die("작업 트리가 깨끗하지 않다(커밋 뒤에)")
 const branch = git(["branch", "--show-current"])
 const line = /^v(\d+)\.(\d+)\.x$/.exec(branch)
