@@ -5,7 +5,13 @@
 //   서버 그림 · 하이드레이션 전과 같은 형태(너비를 측정하지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
 // 아이콘: 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 아이콘은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react"
-import { Children, Fragment, isValidElement, type ReactNode } from "react"
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  useId,
+  type ReactNode,
+} from "react"
 
 import { BackButton } from "../button/BackButton.tsx"
 import { Button } from "../button/Button.tsx"
@@ -47,7 +53,9 @@ export function actionOf(
   a: AnyAction,
   variant: "primary" | "outline",
   printIcon: boolean,
-  key: string
+  key: string,
+  /** 이유 글의 id — 있으면 흐린 채 포커스를 받는 비활성(aria-disabled · aria-describedby) */
+  reasonId?: string
 ) {
   const attrs = domProps(a)
   if (isPrint(a))
@@ -103,6 +111,20 @@ export function actionOf(
       </Button>
     )
   const p = a as Extract<PageAction, { onPress: unknown }>
+  if (reasonId)
+    return (
+      <Button
+        key={key}
+        {...attrs}
+        aria-disabled="true"
+        aria-describedby={reasonId}
+        data-blocked=""
+        variant={variant}
+        startIcon={startIcon}
+      >
+        {label}
+      </Button>
+    )
   return (
     <Button
       key={key}
@@ -176,8 +198,54 @@ export function actionsOf({
     )
   const rowIcons = iconed.length > 0
   const printIcon = others.length === 0 || rowIcons
+  const reason =
+    primaryAction &&
+    "disabledReason" in primaryAction &&
+    primaryAction.isDisabled &&
+    primaryAction.disabledReason
+      ? primaryAction.disabledReason
+      : undefined
+  if (reason && primaryAction)
+    return (
+      <WithReason
+        reason={reason}
+        render={(id) =>
+          actionsRow(primaryAction, secs, fold, printIcon, rowIcons, id)
+        }
+      />
+    )
+  return actionsRow(primaryAction, secs, fold, printIcon, rowIcons)
+}
+
+/** 주요 액션의 비활성 이유 — 액션 바 아래 보이는 글(보통 대비 · 흐리지 않음 — WCAG 1.4.3은 비활성 컴포넌트만 뺌) · 버튼이 aria-describedby로 잇는다 */
+function WithReason({
+  reason,
+  render,
+}: {
+  reason: string
+  render: (id: string) => ReactNode
+}) {
+  const id = useId()
+  return (
+    <span className="kui-page-reason-wrap">
+      {render(id)}
+      <span id={id} className="kui-page-reason" data-slot="page-action-reason">
+        {reason}
+      </span>
+    </span>
+  )
+}
+
+function actionsRow(
+  primaryAction: PageAction | undefined,
+  secs: readonly SecondaryAction[],
+  fold: boolean,
+  printIcon: boolean,
+  rowIcons: boolean,
+  reasonId?: string
+): ReactNode {
   const primary = primaryAction
-    ? actionOf(primaryAction, "primary", printIcon, "primary")
+    ? actionOf(primaryAction, "primary", printIcon, "primary", reasonId)
     : null
   if (!secs.length) return primary
   const pending =

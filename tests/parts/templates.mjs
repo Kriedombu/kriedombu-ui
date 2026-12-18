@@ -1629,6 +1629,52 @@ const listPage = {
 const detailPage = {
   slug: "detail-page",
   tests: {
+    "detail-page 주요 액션 비활성 이유(disabledReason) — aria-disabled · 포커스 받음 · 이유와 잇기(aria-describedby) · 이유는 보이는 글(흐리지 않음) · 눌러도 · Enter도 안 됨 · 이유 없으면 네이티브 비활성":
+      async (t) => {
+        await t.open()
+        const b = t.$("@dp-blocked-approve")
+        await hydrated(t, '[data-testid="dp-blocked-approve"]')
+        const st = await b.evaluate((e) => {
+          const id = e.getAttribute("aria-describedby")
+          const r = id && document.getElementById(id)
+          return {
+            aria: e.getAttribute("aria-disabled"),
+            native: e.disabled,
+            reason: r?.textContent?.trim(),
+            reasonOpacity: r && getComputedStyle(r).opacity,
+            reasonShown: !!r?.checkVisibility(),
+            opacity: getComputedStyle(e).opacity,
+          }
+        })
+        t.eq(st.aria, "true", "aria-disabled")
+        t.eq(st.native, false, "네이티브 비활성 아님(포커스 받음)")
+        t.eq(
+          st.reason,
+          "승인 권한이 없습니다. 관리자에게 요청하십시오.",
+          "이유와 잇기"
+        )
+        t.ok(st.reasonShown, "이유 보임")
+        t.eq(st.reasonOpacity, "1", "이유는 흐리지 않음")
+        t.eq(st.opacity, "0.5", "버튼은 비활성 모양")
+        await b.focus()
+        t.ok(
+          await b.evaluate((e) => e === document.activeElement),
+          "포커스 받음"
+        )
+        await t.page.keyboard.press("Enter")
+        await b.click({ force: true })
+        await t.frames(2)
+        t.eq(
+          await t.$("@dp-blocked-log").textContent(),
+          "아직 누른 액션이 없습니다",
+          "눌러도 동작 없음"
+        )
+        t.eq(
+          await t.$("@dp-blocked-plain-approve").evaluate((e) => e.disabled),
+          true,
+          "이유 없으면 네이티브 비활성"
+        )
+      },
     "detail-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("dp-320", "dp-256", "주문 목록"),
     "detail-page 사이드 영역 너비 열거형 — 320 · 256 · half 최대 448(부모 1280)":

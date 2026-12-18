@@ -151,6 +151,7 @@
     outline-offset: 2px;
   }
   .kui-button[data-disabled="true"],
+  .kui-button[data-blocked],
   .kui-button:disabled {
     opacity: 0.5;
     cursor: default;

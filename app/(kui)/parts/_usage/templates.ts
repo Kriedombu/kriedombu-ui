@@ -133,7 +133,7 @@ export const TEMPLATES: Record<string, Usage> = {
       {
         name: "primaryAction",
         of: "ListPage",
-        note: "주요 액션 버튼 하나 — 링크(href) · press(onPress) · 제출(type submit) 가운데 하나의 데이터. 글 앞 아이콘은 icon(컴포넌트 — 한 줄에서 섞지 않음)",
+        note: "주요 액션 버튼 하나 — 링크(href) · press(onPress) · 제출(type submit) 가운데 하나의 데이터. 글 앞 아이콘은 icon(컴포넌트 — 한 줄에서 섞지 않음). press는 isDisabled(잠깐 못 씀) · disabledReason(이유 — 액션 바 아래 보이는 글 · 버튼은 흐린 채 포커스를 받아 이유와 함께 읽힘). 권한 때문에 끝내 못 쓰면 숨기는 것이 Carbon의 규칙",
       },
       {
         name: "filter",

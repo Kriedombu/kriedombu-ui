@@ -149,6 +149,51 @@ function ActionRows() {
         </DetailPage>
       </Section>
       <Section
+        id="blocked"
+        title="주요 액션 비활성 · 이유(disabledReason) — 권한 없음"
+        note="이유가 있으면 버튼은 흐린 채 포커스를 받아 이유와 함께 읽히고, 이유는 액션 바 아래 보이는 글 · 이유가 없으면 네이티브 비활성"
+      >
+        <DetailPage
+          data-testid="dp-blocked"
+          header={{ title: "주문 OR-3006" }}
+          secondaryActions={[
+            {
+              label: "복사",
+              icon: Copy,
+              onPress: () => setLog("복사"),
+            },
+          ]}
+          primaryAction={{
+            label: "승인",
+            icon: MailPlus,
+            isDisabled: true,
+            disabledReason: "승인 권한이 없습니다. 관리자에게 요청하십시오.",
+            onPress: () => setLog("승인"),
+            "data-testid": "dp-blocked-approve",
+          }}
+        >
+          <Panel title="기본 정보" headingLevel={2}>
+            <p data-testid="dp-blocked-log">
+              {log || "아직 누른 액션이 없습니다"}
+            </p>
+          </Panel>
+        </DetailPage>
+        <DetailPage
+          data-testid="dp-blocked-plain"
+          header={{ title: "주문 OR-3007" }}
+          primaryAction={{
+            label: "승인",
+            isDisabled: true,
+            onPress: () => setLog("승인"),
+            "data-testid": "dp-blocked-plain-approve",
+          }}
+        >
+          <Panel title="기본 정보" headingLevel={2}>
+            <p>이유 없는 비활성</p>
+          </Panel>
+        </DetailPage>
+      </Section>
+      <Section
         id="menu"
         title="보조만 — 상태 변경 메뉴 + 삭제(위험 글)"
         note="항목 상세 형태 — 아이콘 없는 행 · 위험은 테두리 + 위험 글 · 메뉴 버튼 처리 중 · 삭제는 확인 다이얼로그(닫히면 연 버튼로 포커스)"
