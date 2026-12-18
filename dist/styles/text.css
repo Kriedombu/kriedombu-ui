@@ -97,6 +97,21 @@
     max-width: 100%;
     min-width: 0;
   }
+  /* 주요 액션의 비활성 이유 — 액션 바 아래 끝 맞춤 · 설명 줄과 같은 글(보통 대비) */
+  .kui-page-reason-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--kui-space-1);
+    min-width: 0;
+  }
+  .kui-page-reason {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
   @container kui (max-width: 480px) {
     .kui-page-actions {
       flex: 1 1 100%;

@@ -6,6 +6,7 @@ import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-run
 import { ListBox, Popover as HeroPopover } from "@heroui/react";
 import { CirclePlus } from "lucide-react";
 import { useState } from "react";
+import { Button as AriaButton } from "react-aria-components";
 import { useReady } from "../behavior/use-ready.js";
 import { Button } from "../button/Button.js";
 import { useCopy } from "../copy/copy-context.js";
@@ -35,5 +36,7 @@ export function FilterPick({ label, options, value, defaultValue = null, onChang
                                 const k = [...keys][0];
                                 // 고른 것을 다시 누르면 react-aria가 선택을 푼다 — 해제할 수 있으면 해제, 아니면 그대로 닫음
                                 pick(k == null ? (clearable ? null : picked) : String(k));
-                            }, renderEmptyState: EmptyLine, children: options.map((o) => (_jsx(OptionLine, { value: o.value, text: o.label, isDisabled: o.isDisabled, children: o.label }, o.value))) }), clearable && current && (_jsx("button", { type: "button", className: "kui-filter-pick-off", onClick: () => pick(null), children: clearLabel ?? copy.clearOne(label) }))] }) })] }));
+                            }, renderEmptyState: EmptyLine, children: options.map((o) => (_jsx(OptionLine, { value: o.value, text: o.label, isDisabled: o.isDisabled, children: o.label }, o.value))) }), clearable && current && (
+                        // react-aria Button — 누르면 포커스를 받아 창이 닫힐 때 포커스가 필터 버튼으로 돌아온다(check:overlay-buttons)
+                        _jsx(AriaButton, { className: "kui-filter-pick-off", onPress: () => pick(null), children: clearLabel ?? copy.clearOne(label) }))] }) })] }));
 }

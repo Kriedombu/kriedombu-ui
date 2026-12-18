@@ -641,14 +641,38 @@
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  /* 읽는 variant — 48과 같은 흰 패널, 최소 240 · 사이 16 */
+  /* 읽는 variant — 48과 같은 흰 패널 · 사이 16. 열은 링크 variant와 같은 1 → 부모 560 2 → 900 4(자기 너비 — 4칸이 3 + 1 외톨이 줄이 되지 않게 ·
+     Carbon 2x 그리드 「3 · 5열을 섞지 않음」 · Ant Design Pro 4 → 2 → 1) */
   .kui-stat-read {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--kui-space-4);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  @container kui (min-width: 560px) {
+    .kui-stat-read {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container kui (min-width: 900px) {
+    .kui-stat-read {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* 불러오는 중 — 값 자리의 스켈레톤은 값 글줄 높이(--kui-t-lh) · 이름 자리는 이름 글줄 높이(자리가 밀리지 않음) */
+  /* 링크 꼴은 세로 flex(align-items: flex-start)라 값 칸이 내용 너비(0)로 줄어 40% 스켈레톤이 사라졌다 — 칸을 늘린다 */
+  .kui-stat-value[data-loading] {
+    align-self: stretch;
+  }
+  .kui-stat-value[data-loading] > .kui-skeleton {
+    display: block;
+    height: var(--kui-t-lh);
+  }
+  .kui-stat-label > .kui-skeleton {
+    display: block;
+    height: var(--kui-x-lh);
   }
   .kui-stat-panel {
     gap: var(--kui-space-1);

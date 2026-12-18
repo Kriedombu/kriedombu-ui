@@ -19,5 +19,7 @@ export type BarsProps = DomProps & {
     isInteger?: boolean;
     activeIndex?: number | null;
     onActiveChange?: (i: number | null) => void;
+    /** 그림 영역 높이(px) — 기본 224. 너비는 부모. 단계 없이 수 하나(대시보드 한 칸에 맞출 때) */
+    height?: number;
 };
-export declare function Bars({ data, name, format, axis, isInteger, activeIndex, onActiveChange, ...rest }: BarsProps): import("react").JSX.Element;
+export declare function Bars({ data, name, format, axis, isInteger, activeIndex, onActiveChange, height, ...rest }: BarsProps): import("react").JSX.Element;

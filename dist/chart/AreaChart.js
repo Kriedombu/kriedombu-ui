@@ -2,18 +2,21 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 98 영역 차트 — 97과 같은 템플릿 · 너비 측정 · 키 · 툴팁. 대런 어드민 charts/svg.tsx:379-528
 // 선 2 accent + 위에서 아래로 옅어지는 칠(0.28 → 0) · 점은 고른 데이터 포인트에만(점이 하나면 점만 — 05 40-34)
+// 비교 시리즈(compare) — 칠 없는 점선 · muted · 지금 선 아래(Polaris Viz isComparison · Carbon Charts 「그라디언트는 시리즈 하나일 때만」)
 import { useId, useRef } from "react";
+import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { cleanValue, comma, monotone, niceTicks, textWidth, } from "./chart-math.js";
 import { CHART_H } from "./Bars.js";
-import { ChartData, ChartTip, useChartFrame } from "./ChartFrame.js";
+import { ChartData, ChartTip, DOTTED, Legend, useChartFrame, } from "./ChartFrame.js";
 import { useActive, useBox, useEnter } from "./use-chart.js";
 const AREA_IN = [
     { opacity: 0, transform: "translateY(8px)" },
     { opacity: 1, transform: "none" },
 ];
-export function AreaChart({ data, name, format = comma, axis = format, isInteger = false, activeIndex, onActiveChange, ...rest }) {
+export function AreaChart({ data, name, format = comma, axis = format, isInteger = false, activeIndex, onActiveChange, height = CHART_H, compare, ...rest }) {
     const frame = useChartFrame("AreaChart");
+    const copy = useCopy();
     const wrap = useRef(null);
     const layer = useRef(null);
     const titleId = useId();
@@ -25,7 +28,9 @@ export function AreaChart({ data, name, format = comma, axis = format, isInteger
     if (!n)
         return _jsx(_Fragment, { children: frame.empty ?? null });
     const values = data.map((d) => cleanValue(d.value, "AreaChart"));
-    const ticks = niceTicks(Math.max(...values), 4, isInteger);
+    const cdata = compare?.data.slice(0, n) ?? [];
+    const cvalues = cdata.map((d) => cleanValue(d.value, "AreaChart"));
+    const ticks = niceTicks(Math.max(...values, ...cvalues), 4, isInteger);
     const top = ticks[ticks.length - 1];
     const tw = (s) => textWidth(s, fs, family);
     const T = fs;
@@ -35,17 +40,22 @@ export function AreaChart({ data, name, format = comma, axis = format, isInteger
     Math.ceil(Math.max(...ticks.map((v) => tw(axis(v)))) * 1.05) + 10);
     const R = 8;
     const iw = Math.max(0, width - L - R);
-    const ih = CHART_H - T - B;
+    const ih = Math.max(0, height - T - B);
     const x = (i) => L + (n === 1 ? iw / 2 : (iw * i) / (n - 1));
     const y = (v) => T + ih - (v / top) * ih;
     const pts = values.map((v, i) => [x(i), y(v)]);
     const line = n > 1 ? monotone(pts) : "";
     const area = line && `${line}L${x(n - 1)},${T + ih}L${x(0)},${T + ih}Z`;
+    const cline = cvalues.length > 1
+        ? monotone(cvalues.map((v, i) => [x(i), y(v)]))
+        : "";
     const step = n > 1 ? iw / (n - 1) : iw;
     const lw = Math.max(...data.map((d) => tw(d.label))) + 8;
     const every = Math.max(1, Math.ceil(lw / Math.max(1, step)));
     const act = a.active;
     const cur = act !== null ? data[act] : undefined;
+    const ccur = act !== null ? cdata[act] : undefined;
+    const ckey = "var(--muted)";
     const at = (e) => {
         const r = e.currentTarget.getBoundingClientRect();
         if (n === 1)
@@ -53,18 +63,48 @@ export function AreaChart({ data, name, format = comma, axis = format, isInteger
         const i = Math.round(((e.clientX - r.left - L) / iw) * (n - 1));
         return Math.max(0, Math.min(n - 1, i));
     };
-    return (_jsxs("div", { ...domProps(rest, "area-chart"), ref: wrap, className: "kui-chart-plot", style: { height: CHART_H }, children: [width > 0 && (_jsxs("svg", { role: "img", "aria-labelledby": titleId, "aria-describedby": frame.summaryId, width: width, height: CHART_H, className: "kui-chart-svg", onPointerMove: (e) => e.pointerType === "mouse" && a.hover(at(e)), onPointerDown: (e) => a.press(at(e)), onPointerLeave: a.leave, ...a.bind, children: [_jsx("title", { id: titleId, children: frame.title }), _jsx("defs", { children: _jsxs("linearGradient", { id: grad, x1: "0", x2: "0", y1: "0", y2: "1", children: [_jsx("stop", { offset: "0%", stopColor: "var(--accent)", stopOpacity: 0.28 }), _jsx("stop", { offset: "100%", stopColor: "var(--accent)", stopOpacity: 0 })] }) }), ticks.map((v) => (_jsxs("g", { "data-tick": v, children: [_jsx("line", { className: "kui-chart-grid", x1: L, x2: width - R, y1: y(v), y2: y(v), strokeDasharray: v === 0 ? undefined : "3 3" }), _jsx("text", { className: "kui-chart-axis", x: L - 8, y: y(v), dy: "0.32em", textAnchor: "end", children: axis(v) })] }, v))), act !== null && (_jsx("line", { className: "kui-chart-cursor", x1: x(act), x2: x(act), y1: T, y2: T + ih })), _jsxs("g", { ref: layer, children: [area && (_jsx("path", { className: "kui-chart-area", d: area, fill: `url(#${grad})` })), line && _jsx("path", { className: "kui-chart-line", d: line })] }), (n === 1 || act !== null) && (_jsx("circle", { className: "kui-chart-dot", "data-slot": "chart-dot", cx: x(act ?? 0), cy: y(values[act ?? 0]), r: 4.5 })), data.map((d, i) => i % every === (n - 1) % every ? (_jsx("text", { className: "kui-chart-axis", "data-label": i, x: x(i), y: CHART_H - fs / 2, textAnchor: n === 1
-                            ? "middle"
-                            : i === 0
-                                ? "start"
-                                : i === n - 1
-                                    ? "end"
-                                    : "middle", children: d.label }, i)) : null)] })), cur && act !== null && width > 0 && (_jsx(ChartTip, { x: x(act), y: y(values[act]), width: width, title: cur.range ?? cur.label, rows: [
-                    { color: "var(--accent)", label: name, value: format(values[act]) },
-                ] })), _jsx(ChartData, { rows: data.map((d, i) => ({
-                    label: d.range ?? d.label,
-                    value: format(values[i]),
-                })) }), _jsx("div", { "aria-live": "polite", className: "kui-sr-only", "data-slot": "chart-live", children: cur && act !== null
-                    ? `${cur.range ?? cur.label} ${format(values[act])}`
-                    : "" })] }));
+    return (_jsxs(_Fragment, { children: [_jsxs("div", { ...domProps(rest, "area-chart"), ref: wrap, className: "kui-chart-plot", style: { height }, children: [width > 0 && (_jsxs("svg", { role: "img", "aria-labelledby": titleId, "aria-describedby": frame.summaryId, width: width, height: height, className: "kui-chart-svg", onPointerMove: (e) => e.pointerType === "mouse" && a.hover(at(e)), onPointerDown: (e) => a.press(at(e)), onPointerLeave: a.leave, ...a.bind, children: [_jsx("title", { id: titleId, children: frame.title }), _jsx("defs", { children: _jsxs("linearGradient", { id: grad, x1: "0", x2: "0", y1: "0", y2: "1", children: [_jsx("stop", { offset: "0%", stopColor: "var(--accent)", stopOpacity: 0.28 }), _jsx("stop", { offset: "100%", stopColor: "var(--accent)", stopOpacity: 0 })] }) }), ticks.map((v) => (_jsxs("g", { "data-tick": v, children: [_jsx("line", { className: "kui-chart-grid", x1: L, x2: width - R, y1: y(v), y2: y(v), strokeDasharray: v === 0 ? undefined : "3 3" }), _jsx("text", { className: "kui-chart-axis", x: L - 8, y: y(v), dy: "0.32em", textAnchor: "end", children: axis(v) })] }, v))), act !== null && (_jsx("line", { className: "kui-chart-cursor", x1: x(act), x2: x(act), y1: T, y2: T + ih })), _jsxs("g", { ref: layer, children: [cline && (_jsx("path", { className: "kui-chart-compare", "data-slot": "chart-compare", d: cline, strokeDasharray: DOTTED })), cvalues.length === 1 && (_jsx("circle", { className: "kui-chart-compare-dot", "data-slot": "chart-compare", cx: x(0), cy: y(cvalues[0]), r: 3.5 })), area && (_jsx("path", { className: "kui-chart-area", d: area, fill: `url(#${grad})` })), line && _jsx("path", { className: "kui-chart-line", d: line })] }), act !== null && ccur && (_jsx("circle", { className: "kui-chart-compare-dot", "data-slot": "chart-compare-dot", cx: x(act), cy: y(cvalues[act]), r: 3.5 })), (n === 1 || act !== null) && (_jsx("circle", { className: "kui-chart-dot", "data-slot": "chart-dot", cx: x(act ?? 0), cy: y(values[act ?? 0]), r: 4.5 })), data.map((d, i) => i % every === (n - 1) % every ? (_jsx("text", { className: "kui-chart-axis", "data-label": i, x: x(i), y: height - fs / 2, textAnchor: n === 1
+                                    ? "middle"
+                                    : i === 0
+                                        ? "start"
+                                        : i === n - 1
+                                            ? "end"
+                                            : "middle", children: d.label }, i)) : null)] })), cur && act !== null && width > 0 && (_jsx(ChartTip, { x: x(act), y: y(values[act]), width: width, title: cur.range ?? cur.label, rows: [
+                            {
+                                color: "var(--accent)",
+                                label: name,
+                                value: format(values[act]),
+                                line: compare && "solid",
+                            },
+                            ...(compare && ccur
+                                ? [
+                                    {
+                                        color: ckey,
+                                        label: `${compare.name} · ${ccur.range ?? ccur.label}`,
+                                        value: format(cvalues[act]),
+                                        line: "dotted",
+                                    },
+                                ]
+                                : []),
+                        ] })), _jsx(ChartData, { head: compare && [
+                            copy.chart.period,
+                            name,
+                            `${compare.name} ${copy.chart.period}`,
+                            compare.name,
+                        ], rows: data.map((d, i) => ({
+                            label: d.range ?? d.label,
+                            value: format(values[i]),
+                            more: compare && [
+                                cdata[i] ? (cdata[i].range ?? cdata[i].label) : "",
+                                cdata[i] ? format(cvalues[i]) : "",
+                            ],
+                        })) }), _jsx("div", { "aria-live": "polite", className: "kui-sr-only", "data-slot": "chart-live", children: cur && act !== null
+                            ? `${cur.range ?? cur.label} ${format(values[act])}` +
+                                (compare && ccur
+                                    ? `, ${compare.name} ${ccur.range ?? ccur.label} ${format(cvalues[act])}`
+                                    : "")
+                            : "" })] }), compare && (_jsx(Legend, { label: `${frame.title} ${copy.chart.legend}`, rows: [
+                    { label: name, line: "solid" },
+                    { label: compare.name, line: "dotted", color: ckey },
+                ] }))] }));
 }

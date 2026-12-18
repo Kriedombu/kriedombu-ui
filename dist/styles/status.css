@@ -133,8 +133,10 @@
     min-width: 0;
     max-width: 100%;
   }
+  /* 가운데 정렬 세로 flex 부모(68 ErrorState 페이지 꼴 등) 안에서 내용 너비 0으로 줄어 % 줄이 사라지지 않게 늘린다 */
   .kui-skeleton-group {
     position: relative;
+    align-self: stretch;
     min-width: 0;
   }
   @keyframes kui-skeleton {

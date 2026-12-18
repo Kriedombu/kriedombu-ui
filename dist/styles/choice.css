@@ -879,14 +879,21 @@
     margin-inline-start: auto;
   }
   /* 점선 버튼 — 글 길이 + 고른 값만(2D). 칩 행 옆이면 32(05 10-26 · 30-39) */
-  .kui-button[data-slot="filter-pick"] {
+  :is(
+    .kui-button[data-slot="filter-pick"],
+    .kui-button[data-slot="date-range-picker"]
+  ) {
     gap: var(--kui-space-2);
     padding-inline: var(--kui-i-px);
     border-style: dashed;
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
   }
-  [data-height="chip"] .kui-button[data-slot="filter-pick"] {
+  [data-height="chip"]
+    :is(
+      .kui-button[data-slot="filter-pick"],
+      .kui-button[data-slot="date-range-picker"]
+    ) {
     min-height: var(--kui-space-6);
     padding-inline: var(--kui-space-2);
     font-size: var(--kui-x);

@@ -5,6 +5,7 @@ export { type CountProps } from "./CharacterCount.tsx";
 export { dateRangeText, dateText, dateTimeText, timeText, type DateTextOptions, type DateTextStyle, } from "./date-text.ts";
 export { DateField, type DateFieldProps } from "./DateField.tsx";
 export { DateRange, type DateRangeProps, type DateRangeValue, } from "./DateRange.tsx";
+export { DateRangePicker, type DateRangePickerProps, type DateRangePreset, } from "./DateRangePicker.tsx";
 export { Field, type FieldProps } from "./Field.tsx";
 export { type FieldInputMode } from "./field-shell.tsx";
 export { FieldLinks, type FieldCommonProps, type FieldWidth, type FieldWidthProps, type RequiredMark, } from "./field-parts.tsx";

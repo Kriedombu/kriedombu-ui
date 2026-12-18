@@ -137,6 +137,8 @@ export declare const ko: {
          * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
          */
         weekdays: string;
+        /** 달 제목 「2026년 12월」(범위 달력의 달마다) */
+        month: (y: number, m: number) => string;
         /** 월일 형식 「10월 12일」 */
         monthDay: (m: number, d: number) => string;
         /** 긴 형식 「2026년 10월 12일」 · 월일 형식이 기준 날과 다른 해일 때도 */
@@ -158,6 +160,10 @@ export declare const ko: {
         from: string;
         to: string;
         reversed: string;
+        /** 범위 한 칸(DateRangePicker) — 창 안 미리 정한 범위 목록 이름 · 적용 버튼 · 한쪽만 고른 채 적용 */
+        presets: string;
+        apply: string;
+        incomplete: string;
     };
     count: {
         value: (v: number, max: number) => string;
@@ -415,6 +421,16 @@ export declare const ko: {
     };
     chart: {
         total: string;
+        period: string;
+        legend: string;
+    };
+    gantt: {
+        task: string;
+        start: string;
+        end: string;
+        progress: string;
+        schedule: string;
+        month: (m: number) => string;
     };
     confirm: {
         close: string;

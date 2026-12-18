@@ -4,7 +4,7 @@
   "path": "dist/input/DateRange.d.ts",
   "import": "import { DateRange } from \"kriedombu-ui\"",
   "summary": "시작과 끝 날짜 둘을 받을 때",
-  "avoid": "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 툴바",
+  "avoid": "날짜 하나는 DateField · 필터 바에서 「오늘 · 최근 7일」 같은 미리 정한 범위와 적용까지 한 칸이면 DateRangePicker",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",
@@ -158,6 +158,16 @@
       "tsType": {
         "name": "string"
       }
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "\"fit\" | FieldWidth"
+      },
+      "defaultValue": {
+        "value": "\"full\""
+      },
+      "description": "full(기본 — 폼) · half · quarter · fit(필드 둘 × 140 · 사이 「~」 · 두 칸 라벨 숨김 — 필터 바 · 툴바)"
     },
     "onKeyDown": {
       "required": false,

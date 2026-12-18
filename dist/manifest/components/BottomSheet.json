@@ -4,7 +4,7 @@
   "path": "dist/overlay/BottomSheet.d.ts",
   "import": "import { BottomSheet } from \"kriedombu-ui\"",
   "summary": "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개",
-  "avoid": "넓은 너비는 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음)",
+  "avoid": "넓은 너비는 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음) · 도면 · 지도 위 제어 카드는 Popover(isNonModal) — 시트는 모달이라 배경의 대상을 바로 누를 수 없음",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",

@@ -144,6 +144,8 @@ export const ko = {
          * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
          */
         weekdays: "일월화수목금토",
+        /** 달 제목 「2026년 12월」(범위 달력의 달마다) */
+        month: (y, m) => `${y}년 ${m}월`,
         /** 월일 형식 「10월 12일」 */
         monthDay: (m, d) => `${m}월 ${d}일`,
         /** 긴 형식 「2026년 10월 12일」 · 월일 형식이 기준 날과 다른 해일 때도 */
@@ -169,6 +171,10 @@ export const ko = {
         from: "시작일",
         to: "종료일",
         reversed: "시작일이 종료일보다 늦습니다.",
+        /** 범위 한 칸(DateRangePicker) — 창 안 미리 정한 범위 목록 이름 · 적용 버튼 · 한쪽만 고른 채 적용 */
+        presets: "미리 정한 범위",
+        apply: "적용",
+        incomplete: "시작일과 종료일을 모두 입력해 주십시오",
     },
     count: {
         value: (v, max) => `${n(v)} / ${n(max)}`,
@@ -427,7 +433,15 @@ export const ko = {
         cancel: "닫기",
         empty: "이미지가 없습니다.",
     },
-    chart: { total: "전체" },
+    chart: { total: "전체", period: "기간", legend: "범례" },
+    gantt: {
+        task: "작업",
+        start: "시작",
+        end: "종료",
+        progress: "진행",
+        schedule: "일정",
+        month: (m) => `${m}월`,
+    },
     // ── 40 끝
     // ── 50 다이얼로그 · 알림 · 상태
     confirm: {

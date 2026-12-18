@@ -30,6 +30,13 @@ export type StatTilesProps = DomProps & {
     total?: number;
     /** 숫자 값의 글 — 글 값에는 걸지 않음 */
     formatValue?: (n: number) => string;
+    /**
+     * 불러오는 중 — 같은 셀 모양에서 값만 스켈레톤(이름은 보임 · 자리가 밀리지 않음). 바깥은 aria-busy + 읽는 글 하나.
+     * tiles가 아직 비었으면 skeletonTiles 칸을 이름까지 스켈레톤으로
+     */
+    isLoading?: boolean;
+    /** 불러오는 중이고 tiles가 비었을 때 그릴 칸 수 — 기본 4 */
+    skeletonTiles?: number;
 };
-export declare function StatTiles({ label, tiles, total, formatValue, ...rest }: StatTilesProps): import("react").JSX.Element | null;
+export declare function StatTiles({ label, tiles, total, formatValue, isLoading, skeletonTiles, ...rest }: StatTilesProps): import("react").JSX.Element | null;
 export {};

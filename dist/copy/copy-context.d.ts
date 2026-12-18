@@ -138,6 +138,7 @@ export declare const useCopy: () => {
         incomplete: string;
         today: string;
         weekdays: string;
+        month: (y: number, m: number) => string;
         monthDay: (m: number, d: number) => string;
         long: (y: number, m: number, d: number) => string;
         withWeekday: (day: string, weekday: string) => string;
@@ -154,6 +155,9 @@ export declare const useCopy: () => {
         from: string;
         to: string;
         reversed: string;
+        presets: string;
+        apply: string;
+        incomplete: string;
     };
     count: {
         value: (v: number, max: number) => string;
@@ -400,6 +404,16 @@ export declare const useCopy: () => {
     };
     chart: {
         total: string;
+        period: string;
+        legend: string;
+    };
+    gantt: {
+        task: string;
+        start: string;
+        end: string;
+        progress: string;
+        schedule: string;
+        month: (m: number) => string;
     };
     confirm: {
         close: string;

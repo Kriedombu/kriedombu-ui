@@ -4,6 +4,7 @@ export { BANK_OTHER, BankField, } from "./BankField.js";
 export { dateRangeText, dateText, dateTimeText, timeText, } from "./date-text.js";
 export { DateField } from "./DateField.js";
 export { DateRange, } from "./DateRange.js";
+export { DateRangePicker, } from "./DateRangePicker.js";
 export { Field } from "./Field.js";
 export { FieldLinks, } from "./field-parts.js";
 export { formatBytes } from "./file-check.js";

@@ -109,8 +109,15 @@ export type MenuAction = DomProps & Omit<NoAction, "menu"> & WithIcon & {
     isDisabled?: boolean;
     isPending?: boolean;
 };
+/** 주요 액션의 press — isDisabled는 잠깐 못 씀(규칙 29). disabledReason이 있으면 이유를 액션 바 아래 보이는 글로 두고,
+ *  버튼은 흐린 채 포커스를 받아 이유와 함께 읽힌다(aria-disabled · aria-describedby — 툴팁은 비활성 버튼에 뜨지 않음 · Atlassian · APG).
+ *  권한 때문에 끝내 쓸 수 없으면 숨기는 것이 Carbon의 규칙 — 이유 글로 보일지는 앱이 정한다 */
+export type PrimaryPressAction = PressAction & {
+    isDisabled?: boolean;
+    disabledReason?: string;
+};
 /** 주요 액션 — 버튼 하나(primary). 링크 · press · 제출 가운데 하나 */
-export type PageAction = LinkAction | PressAction | SubmitAction;
+export type PageAction = LinkAction | PrimaryPressAction | SubmitAction;
 /** 보조 액션 — outline 버튼(outline). 주요 액션 앞(왼쪽)에 적은 순서대로. tone "danger"는 위험 글(비활성화 · 삭제) ·
  *  isDisabled는 잠깐 못 씀(규칙 29). 넓은 너비는 둘까지 보이고 나머지는 템플릿이 「더보기」로 접으며, 부모 480 아래는 모두 「더보기」 하나로 */
 export type SecondaryAction = (LinkAction & {

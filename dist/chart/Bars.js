@@ -12,7 +12,7 @@ const BAR_IN = [
     { transform: "scaleY(0)" },
     { transform: "scaleY(1)" },
 ];
-export function Bars({ data, name, format = comma, axis = format, isInteger = false, activeIndex, onActiveChange, ...rest }) {
+export function Bars({ data, name, format = comma, axis = format, isInteger = false, activeIndex, onActiveChange, height = CHART_H, ...rest }) {
     const frame = useChartFrame("Bars");
     const wrap = useRef(null);
     const bars = useRef(null);
@@ -34,7 +34,7 @@ export function Bars({ data, name, format = comma, axis = format, isInteger = fa
     Math.ceil(Math.max(...ticks.map((v) => tw(axis(v)))) * 1.05) + 10);
     const R = 4;
     const iw = Math.max(0, width - L - R);
-    const ih = CHART_H - T - B;
+    const ih = Math.max(0, height - T - B);
     const slot = iw / n;
     const bw = Math.min(28, slot * 0.6);
     const y = (v) => T + ih - (v / top) * ih;
@@ -48,12 +48,12 @@ export function Bars({ data, name, format = comma, axis = format, isInteger = fa
         return i >= 0 && i < n ? i : null;
     };
     const fill = (d) => TONE_FILL[d.tone ?? "accent"];
-    return (_jsxs("div", { ...domProps(rest, "bars"), ref: wrap, className: "kui-chart-plot", style: { height: CHART_H }, children: [width > 0 && (_jsxs("svg", { role: "img", "aria-labelledby": titleId, "aria-describedby": frame.summaryId, width: width, height: CHART_H, className: "kui-chart-svg", onPointerMove: (e) => e.pointerType === "mouse" && a.hover(at(e)), onPointerDown: (e) => a.press(at(e)), onPointerLeave: a.leave, ...a.bind, children: [_jsx("title", { id: titleId, children: frame.title }), ticks.map((v) => (_jsxs("g", { "data-tick": v, children: [_jsx("line", { className: "kui-chart-grid", x1: L, x2: width - R, y1: y(v), y2: y(v), strokeDasharray: v === 0 ? undefined : "3 3" }), _jsx("text", { className: "kui-chart-axis", x: L - 8, y: y(v), dy: "0.32em", textAnchor: "end", children: axis(v) })] }, v))), cur && act !== null && (_jsx("rect", { className: "kui-chart-band", x: L + slot * act + 2, y: T, width: Math.max(0, slot - 4), height: ih, rx: 4 })), _jsx("g", { ref: bars, className: "kui-chart-grow", children: data.map((d, i) => values[i] > 0 ? (_jsx("path", { className: "kui-chart-bar", "data-index": i, d: barPath(L + slot * i + (slot - bw) / 2, y(values[i]), bw, (values[i] / top) * ih, 5), fill: fill(d), opacity: act !== null && act !== i ? 0.4 : 1 }, i)) : null) }), data.map((d, i) => {
+    return (_jsxs("div", { ...domProps(rest, "bars"), ref: wrap, className: "kui-chart-plot", style: { height }, children: [width > 0 && (_jsxs("svg", { role: "img", "aria-labelledby": titleId, "aria-describedby": frame.summaryId, width: width, height: height, className: "kui-chart-svg", onPointerMove: (e) => e.pointerType === "mouse" && a.hover(at(e)), onPointerDown: (e) => a.press(at(e)), onPointerLeave: a.leave, ...a.bind, children: [_jsx("title", { id: titleId, children: frame.title }), ticks.map((v) => (_jsxs("g", { "data-tick": v, children: [_jsx("line", { className: "kui-chart-grid", x1: L, x2: width - R, y1: y(v), y2: y(v), strokeDasharray: v === 0 ? undefined : "3 3" }), _jsx("text", { className: "kui-chart-axis", x: L - 8, y: y(v), dy: "0.32em", textAnchor: "end", children: axis(v) })] }, v))), cur && act !== null && (_jsx("rect", { className: "kui-chart-band", x: L + slot * act + 2, y: T, width: Math.max(0, slot - 4), height: ih, rx: 4 })), _jsx("g", { ref: bars, className: "kui-chart-grow", children: data.map((d, i) => values[i] > 0 ? (_jsx("path", { className: "kui-chart-bar", "data-index": i, d: barPath(L + slot * i + (slot - bw) / 2, y(values[i]), bw, (values[i] / top) * ih, 5), fill: fill(d), opacity: act !== null && act !== i ? 0.4 : 1 }, i)) : null) }), data.map((d, i) => {
                         if (i % every !== (n - 1) % every)
                             return null;
                         const half = tw(d.label) / 2;
                         const x = Math.max(half, Math.min(L + slot * i + slot / 2, width - half));
-                        return (_jsx("text", { className: "kui-chart-axis", "data-label": i, x: x, y: CHART_H - fs / 2, textAnchor: "middle", children: d.label }, i));
+                        return (_jsx("text", { className: "kui-chart-axis", "data-label": i, x: x, y: height - fs / 2, textAnchor: "middle", children: d.label }, i));
                     })] })), cur && act !== null && width > 0 && (_jsx(ChartTip, { x: L + slot * act + slot / 2, y: y(values[act]), width: width, title: cur.range ?? cur.label, rows: [{ color: fill(cur), label: name, value: format(values[act]) }] })), _jsx(ChartData, { rows: data.map((d, i) => ({
                     label: d.range ?? d.label,
                     value: format(values[i]),

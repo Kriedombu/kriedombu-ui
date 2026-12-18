@@ -6,7 +6,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { endOfWeek, isSameDay, startOfWeek, today, } from "@internationalized/date";
 import { Calendar, DateField as HeroDateField, DatePicker as HeroDatePicker, } from "@heroui/react";
 import { Calendar as CalendarIcon } from "lucide-react";
-import { useContext, useId, useRef, useState } from "react";
+import { useContext, useId, useRef, useState, } from "react";
 import { CalendarStateContext, Group, useLocale, } from "react-aria-components";
 import { useTimeZone } from "../behavior/aria-router.js";
 import { useCopy } from "../copy/copy-context.js";
@@ -16,9 +16,9 @@ import { assertField, FieldLabel, FieldNote, fieldState, isFieldInvalid, saidNam
 import { FieldLive, rootDomProps } from "./field-shell.js";
 import { SegmentInput, useSegmentValue } from "./segment-field.js";
 import { useFieldLive } from "./use-field-live.js";
-/** Home · End는 주의 처음 · 끝(APG · 명세 17) — react-aria 1.21.1은 달의 처음 · 끝으로 간다(실측) */
-function WeekKeys({ children }) {
-    const state = useContext(CalendarStateContext);
+/** Home · End는 주의 처음 · 끝(APG · 명세 17) — react-aria 1.21.1은 달의 처음 · 끝으로 간다(실측). 범위 달력은 state에 RangeCalendarStateContext */
+export function WeekKeys({ children, state: ctx = CalendarStateContext, }) {
+    const state = useContext(ctx);
     const { locale } = useLocale();
     return (_jsx("div", { className: "kui-calendar-keys", onKeyDownCapture: (e) => {
             if (!state ||
@@ -34,22 +34,25 @@ function WeekKeys({ children }) {
             state.setFocusedDate(e.key === "Home" ? startOfWeek(d, locale) : endOfWeek(d, locale));
         }, children: children }));
 }
+/** 달력 칸 — react-aria의 오늘은 기기 시간대라, 앱의 시간대와 다르면 표시와 읽는 글을 함께 바꾼다 */
+export function dayCell(d, now, todayWord) {
+    return function Day(p) {
+        const mine = isSameDay(d, now);
+        const theirs = "data-today" in p && Boolean(p["data-today"]);
+        const label = p["aria-label"] ?? "";
+        return (_jsx("div", { ...p, "data-today": mine ? "true" : undefined, "aria-label": mine === theirs
+                ? label
+                : mine
+                    ? `${todayWord}, ${label}`
+                    : label.replace(/^[^,]*, /, "") }));
+    };
+}
 /** 달력 — 오늘은 앱의 시간대 기준(테두리), 선택한 날은 선택한 칩과 같은 형태 */
 function CalendarPanel({ min, max, now, hasValue, }) {
     const copy = useCopy().date;
     return (_jsxs(Calendar, { className: "kui-calendar", minValue: readDate(min) ?? undefined, maxValue: readDate(max) ?? undefined, 
         // 첫 달 = 값 → 오늘 → 범위 안 첫 달(05 20-18)
-        defaultFocusedValue: hasValue ? undefined : now, children: [_jsxs(Calendar.Header, { children: [_jsx(Calendar.NavButton, { slot: "previous", className: "kui-calendar-nav" }), _jsx(Calendar.Heading, { className: "kui-calendar-title" }), _jsx(Calendar.NavButton, { slot: "next", className: "kui-calendar-nav" })] }), _jsx(WeekKeys, { children: _jsxs(Calendar.Grid, { children: [_jsx(Calendar.GridHeader, { children: (d) => (_jsx(Calendar.HeaderCell, { className: "kui-calendar-day", children: d })) }), _jsx(Calendar.GridBody, { children: (d) => (_jsx(Calendar.Cell, { date: d, className: "kui-calendar-cell", render: (p) => {
-                                    // react-aria의 오늘은 기기 시간대 — 앱의 시간대와 다르면 표시와 읽는 글을 함께 바꾼다
-                                    const mine = isSameDay(d, now);
-                                    const theirs = "data-today" in p && Boolean(p["data-today"]);
-                                    const label = p["aria-label"] ?? "";
-                                    return (_jsx("div", { ...p, "data-today": mine ? "true" : undefined, "aria-label": mine === theirs
-                                            ? label
-                                            : mine
-                                                ? `${copy.today}, ${label}`
-                                                : label.replace(/^[^,]*, /, "") }));
-                                } })) })] }) })] }));
+        defaultFocusedValue: hasValue ? undefined : now, children: [_jsxs(Calendar.Header, { children: [_jsx(Calendar.NavButton, { slot: "previous", className: "kui-calendar-nav" }), _jsx(Calendar.Heading, { className: "kui-calendar-title" }), _jsx(Calendar.NavButton, { slot: "next", className: "kui-calendar-nav" })] }), _jsx(WeekKeys, { children: _jsxs(Calendar.Grid, { children: [_jsx(Calendar.GridHeader, { children: (d) => (_jsx(Calendar.HeaderCell, { className: "kui-calendar-day", children: d })) }), _jsx(Calendar.GridBody, { children: (d) => (_jsx(Calendar.Cell, { date: d, className: "kui-calendar-cell", render: dayCell(d, now, copy.today) })) })] }) })] }));
 }
 export function DateField({ label, description, errorMessage, warningMessage, isRequired = false, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled = false, isReadOnly = false, isPending = false, name, form, autoComplete, value, defaultValue = "", onChange, onBlur, withCalendar = false, minValue, maxValue, id, ...rest }) {
     const copy = useCopy().date;

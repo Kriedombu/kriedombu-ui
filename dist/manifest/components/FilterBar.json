@@ -67,8 +67,8 @@
     },
     {
       "id": "filter-bar--3",
-      "name": "샘플 화면 (web)/products",
-      "snippet": "import { FilterBar, FilterPick } from \"kriedombu-ui\"\nimport { ListPending } from \"kriedombu-ui/app/next\"\n\n<FilterBar label={c.filterLabel} sort={sortMenu}>\n  {search}\n  <FilterPick\n    label={c.catTitle}\n    options={CATS.map((k) => ({ value: k, label: c.cats[k] }))}\n    value={cat || null}\n    onChange={(v) => nav.set({ cat: v })}\n  />\n  <FilterPick\n    label={c.showTitle}\n    options={[{ value: \"1\", label: c.inStock }]}\n    value={stock ? \"1\" : null}\n    onChange={(v) => nav.set({ stock: v })}\n  />\n  <ListPending />\n</FilterBar>"
+      "name": "데모 앱 /parts/date-range-picker",
+      "snippet": "import {\n  DateRangePicker,\n  FilterBar,\n  FilterPick,\n  SearchField,\n} from \"kriedombu-ui\"\n\n<FilterBar label=\"주문 필터\">\n  <SearchField label=\"주문 검색\" onSearch={() => {}} />\n  <FilterPick label=\"상태\" options={STATES} />\n  <DateRangePicker\n    label=\"기간\"\n    presets={PRESETS}\n    value={v}\n    onChange={(x) => {\n      setV(x)\n      setCalls((n) => n + 1)\n    }}\n  />\n</FilterBar>"
     }
   ]
 }

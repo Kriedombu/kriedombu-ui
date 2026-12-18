@@ -6,7 +6,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 //   서버 그림 · 하이드레이션 전과 같은 형태(너비를 측정하지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
 // 아이콘: 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 아이콘은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react";
-import { Children, Fragment, isValidElement } from "react";
+import { Children, Fragment, isValidElement, useId, } from "react";
 import { BackButton } from "../button/BackButton.js";
 import { Button } from "../button/Button.js";
 import { ButtonGroup } from "../button/ButtonGroup.js";
@@ -27,7 +27,9 @@ const isMenu = (a) => "menu" in a && a.menu !== undefined;
 const iconOf = (Icon) => (Icon ? _jsx(Icon, { size: 16 }) : undefined);
 const toneOf = (a) => "tone" in a && a.tone === "danger" ? "danger" : undefined;
 const disabledOf = (a) => "isDisabled" in a ? Boolean(a.isDisabled) : false;
-export function actionOf(a, variant, printIcon, key) {
+export function actionOf(a, variant, printIcon, key, 
+/** 이유 글의 id — 있으면 흐린 채 포커스를 받는 비활성(aria-disabled · aria-describedby) */
+reasonId) {
     const attrs = domProps(a);
     if (isPrint(a))
         return _jsx(PagePrint, { ...attrs, label: a.label, icon: printIcon }, key);
@@ -40,6 +42,8 @@ export function actionOf(a, variant, printIcon, key) {
     if ("type" in a && a.type === "submit")
         return (_jsx(Button, { ...attrs, variant: variant, startIcon: startIcon, type: "submit", isPending: a.isPending, children: label }, key));
     const p = a;
+    if (reasonId)
+        return (_jsx(Button, { ...attrs, "aria-disabled": "true", "aria-describedby": reasonId, "data-blocked": "", variant: variant, startIcon: startIcon, children: label }, key));
     return (_jsx(Button, { ...attrs, variant: variant, tone: toneOf(a), startIcon: startIcon, isDisabled: disabledOf(a) || undefined, isPending: p.isPending, onPress: (e) => p.onPress(e.target), children: label }, key));
 }
 /** 「더보기」 안 항목 — 그린 아이콘 · 글 · 주소 · 함수만(page-more.tsx) */
@@ -90,8 +94,24 @@ export function actionsOf({ primaryAction, secondaryActions, fold = true, }) {
         console.warn(`kriedombu-ui 페이지 템플릿: 액션 바에 아이콘이 있는 액션(${iconed.map((a) => a.label).join(" · ")})과 없는 액션이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button).`);
     const rowIcons = iconed.length > 0;
     const printIcon = others.length === 0 || rowIcons;
+    const reason = primaryAction &&
+        "disabledReason" in primaryAction &&
+        primaryAction.isDisabled &&
+        primaryAction.disabledReason
+        ? primaryAction.disabledReason
+        : undefined;
+    if (reason && primaryAction)
+        return (_jsx(WithReason, { reason: reason, render: (id) => actionsRow(primaryAction, secs, fold, printIcon, rowIcons, id) }));
+    return actionsRow(primaryAction, secs, fold, printIcon, rowIcons);
+}
+/** 주요 액션의 비활성 이유 — 액션 바 아래 보이는 글(보통 대비 · 흐리지 않음 — WCAG 1.4.3은 비활성 컴포넌트만 뺌) · 버튼이 aria-describedby로 잇는다 */
+function WithReason({ reason, render, }) {
+    const id = useId();
+    return (_jsxs("span", { className: "kui-page-reason-wrap", children: [render(id), _jsx("span", { id: id, className: "kui-page-reason", "data-slot": "page-action-reason", children: reason })] }));
+}
+function actionsRow(primaryAction, secs, fold, printIcon, rowIcons, reasonId) {
     const primary = primaryAction
-        ? actionOf(primaryAction, "primary", printIcon, "primary")
+        ? actionOf(primaryAction, "primary", printIcon, "primary", reasonId)
         : null;
     if (!secs.length)
         return primary;

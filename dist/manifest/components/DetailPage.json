@@ -155,12 +155,12 @@
     {
       "id": "detail-page--2",
       "name": "데모 앱 /parts/detail-page",
-      "snippet": "import { DetailPage, Skeleton } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{\n    title: \"상품 상세\",\n    isHidden: true,\n    band: true,\n    parentLink: {\n      href: \"/parts/detail-page?at=list\",\n      label: \"상품 목록\",\n    },\n  }}\n  loading={{ label: \"상품 정보를 불러오는 중\" }}\n  aside={<Skeleton shape=\"box\" />}\n>\n  <Skeleton lines={4} />\n</DetailPage>"
+      "snippet": "import { DetailPage, Panel } from \"kriedombu-ui\"\nimport { Copy, MailPlus } from \"lucide-react\"\n\n<DetailPage\n  header={{ title: \"주문 OR-3006\" }}\n  secondaryActions={[\n    {\n      label: \"복사\",\n      icon: Copy,\n      onPress: () => setLog(\"복사\"),\n    },\n  ]}\n  primaryAction={{\n    label: \"승인\",\n    icon: MailPlus,\n    isDisabled: true,\n    disabledReason: \"승인 권한이 없습니다. 관리자에게 요청하십시오.\",\n    onPress: () => setLog(\"승인\"),\n    \"data-testid\": \"dp-blocked-approve\",\n  }}\n>\n  <Panel title=\"기본 정보\" headingLevel={2}>\n    <p>{log || \"아직 누른 액션이 없습니다\"}</p>\n  </Panel>\n</DetailPage>"
     },
     {
       "id": "detail-page--3",
       "name": "데모 앱 /parts/detail-page",
-      "snippet": "import { DetailPage, Panel } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: \"품목 40줄\", isHidden: true }}\n  asideSticky\n  aside={\n    <Panel title=\"품목\" headingLevel={2}>\n      <ol style={{ margin: 0 }}>\n        {Array.from({ length: 40 }, (_, i) => (\n          <li key={i}>품목 {i + 1}</li>\n        ))}\n      </ol>\n    </Panel>\n  }\n>\n  <>{/* … */}</>\n</DetailPage>"
+      "snippet": "import { DetailPage, Panel } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: \"주문 OR-3007\" }}\n  primaryAction={{\n    label: \"승인\",\n    isDisabled: true,\n    onPress: () => setLog(\"승인\"),\n    \"data-testid\": \"dp-blocked-plain-approve\",\n  }}\n>\n  <Panel title=\"기본 정보\" headingLevel={2}>\n    <p>이유 없는 비활성</p>\n  </Panel>\n</DetailPage>"
     }
   ]
 }
