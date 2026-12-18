@@ -50,6 +50,26 @@
         "value": "comma"
       },
       "description": "숫자 값 표시 형식"
+    },
+    "isLoading": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "불러오는 중 — 같은 셀 모양에서 값만 스켈레톤(이름은 보임 · 자리가 밀리지 않음). 바깥은 aria-busy + 읽는 글 하나.\ntiles가 아직 비었으면 skeletonTiles 칸을 이름까지 스켈레톤으로"
+    },
+    "skeletonTiles": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "4"
+      },
+      "description": "불러오는 중이고 tiles가 비었을 때 그릴 칸 수 — 기본 4"
     }
   },
   "passthrough": [

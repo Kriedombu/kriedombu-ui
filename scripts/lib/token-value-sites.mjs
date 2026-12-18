@@ -28,14 +28,6 @@ export const SITES = [
     "padding-inline:6px",
   ],
   [
-    "card.css",
-    ".kui-stat-read",
-    "grid-template-columns",
-    "240px",
-    "research/데모/컴포넌트.css:63",
-    "minmax(min(100%,240px),1fr)",
-  ],
-  [
     "chart.css",
     ".kui-chart-tip",
     "min-width",
@@ -845,7 +837,7 @@ export const SITES = [
     ".kui-chart-center",
     "font-size",
     "20px",
-    "docs/명세/40-카드-사진-배치-차트.md:621",
+    "docs/명세/40-카드-사진-배치-차트.md:622",
     "가운데 값 20/28",
   ],
   [
@@ -1437,7 +1429,7 @@ export const SITES = [
     ".kui-rail-mark",
     "width",
     "6px",
-    "docs/명세/40-카드-사진-배치-차트.md:390",
+    "docs/명세/40-카드-사진-배치-차트.md:391",
     "점 6,",
   ],
   [
@@ -1445,7 +1437,7 @@ export const SITES = [
     ".kui-rail-mark",
     "height",
     "6px",
-    "docs/명세/40-카드-사진-배치-차트.md:390",
+    "docs/명세/40-카드-사진-배치-차트.md:391",
     "점 6,",
   ],
   [
@@ -1965,7 +1957,7 @@ export const SITES = [
     ".kui-photo-cover",
     "border-radius",
     "9999px",
-    "docs/명세/40-카드-사진-배치-차트.md:425",
+    "docs/명세/40-카드-사진-배치-차트.md:426",
     "`border-radius: 9999px`",
   ],
 ]

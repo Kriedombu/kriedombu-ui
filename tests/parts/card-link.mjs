@@ -660,34 +660,104 @@ const statTiles = {
       t.eq(await t.$("@mixed").locator("ul").count(), 1, "한 패널")
       t.eq(await t.$("@mixed").locator("li").count(), 2, "두 셀")
     },
-    "UC-52-11 읽는 variant — 흰 패널 · 최소 240 · 사이 16 · 포커스 없음":
+    "UC-52-11 읽는 variant — 흰 패널 · 사이 16 · 포커스 없음": async (t) => {
+      await t.open()
+      const p = t.$("@read").locator('[data-slot="stat-tile"]').first()
+      t.eq(
+        await p.evaluate((e) => getComputedStyle(e).backgroundColor),
+        await t.token("@read", "surface"),
+        "바탕"
+      )
+      t.eq(
+        await p.evaluate((e) => getComputedStyle(e).borderTopColor),
+        await t.token("@read", "separator"),
+        "선"
+      )
+      t.eq(
+        await t
+          .$("@read")
+          .locator("ul")
+          .evaluate((e) => getComputedStyle(e).columnGap),
+        "16px",
+        "사이"
+      )
+      t.eq(
+        await t.$("@read").locator("a, [tabindex]").count(),
+        0,
+        "포커스 자리 없음"
+      )
+    },
+    "읽는 variant 열 — 링크 variant와 같은 1 → 560 2 → 900 4(부모 980에서 넷이 한 줄 · 외톨이 줄 없음)":
       async (t) => {
         await t.open()
-        const p = t.$("@read").locator('[data-slot="stat-tile"]').first()
+        for (const [w, cols, rows] of [
+          [980, 4, 1],
+          [600, 2, 2],
+          [400, 1, 4],
+        ]) {
+          t.eq(await colsOf(t, `@read4-${w}`), cols, `${w} 열`)
+          const tops = await t
+            .$(`@read4-${w}`)
+            .locator("li")
+            .evaluateAll((es) => [
+              ...new Set(
+                es.map((e) => Math.round(e.getBoundingClientRect().top))
+              ),
+            ])
+          t.eq(tops.length, rows, `${w} 줄 수`)
+        }
+      },
+    "불러오는 중(isLoading) — aria-busy · 읽는 글 하나 · 이름은 보이고 값만 스켈레톤 · 칸 높이 그대로 · 타일 없으면 skeletonTiles 4칸":
+      async (t) => {
+        await t.open()
+        const st = await t.page.evaluate(() => {
+          const one = (id) => {
+            const root = document.querySelector(`[data-testid="${id}"]`)
+            return {
+              busy: root?.getAttribute("aria-busy"),
+              status: [...root.querySelectorAll('[role="status"]')].map((e) =>
+                e.textContent.trim()
+              ),
+              labels: [
+                ...root.querySelectorAll(".kui-stat-label, .kui-badge"),
+              ].map((e) => e.textContent.trim()),
+              values: [...root.querySelectorAll(".kui-stat-value")].map(
+                (e) => ({
+                  text: e.textContent.trim(),
+                  sk: !!e.querySelector('.kui-skeleton[aria-hidden="true"]'),
+                })
+              ),
+              cells: root.querySelectorAll("li").length,
+              heights: [...root.querySelectorAll("li")].map((e) =>
+                Math.round(e.getBoundingClientRect().height)
+              ),
+            }
+          }
+          return {
+            read: one("load-read"),
+            link: one("load-link"),
+            blank: one("load-blank"),
+            loaded: one("read4-980"),
+          }
+        })
+        for (const k of ["read", "link", "blank"]) {
+          t.eq(st[k].busy, "true", `${k} aria-busy`)
+          t.eq(st[k].status.length, 1, `${k} 읽는 글 하나`)
+          t.ok(st[k].status[0].length > 0, `${k} 읽는 글 있음`)
+          t.ok(
+            st[k].values.every((v) => v.sk && v.text === ""),
+            `${k} 값은 스켈레톤만`
+          )
+        }
         t.eq(
-          await p.evaluate((e) => getComputedStyle(e).backgroundColor),
-          await t.token("@read", "surface"),
-          "바탕"
+          st.read.labels,
+          ["오늘 주문", "승인 대기", "배송 중", "완료"],
+          "이름 보임"
         )
-        t.eq(
-          await p.evaluate((e) => getComputedStyle(e).borderTopColor),
-          await t.token("@read", "separator"),
-          "선"
-        )
-        t.eq(
-          await t
-            .$("@read")
-            .locator("ul")
-            .evaluate((e) => getComputedStyle(e).columnGap),
-          "16px",
-          "사이"
-        )
-        t.ok((await p.boundingBox()).width >= 240, "최소 240")
-        t.eq(
-          await t.$("@read").locator("a, [tabindex]").count(),
-          0,
-          "포커스 자리 없음"
-        )
+        t.eq(st.link.labels, ["결제 대기", "배송 중"], "링크 꼴 이름 보임")
+        t.eq(st.blank.cells, 4, "타일 없으면 4칸")
+        t.eq(st.read.heights, st.loaded.heights, "칸 높이 = 불러온 뒤 높이")
+        t.eq(st.loaded.busy, null, "불러온 뒤 aria-busy 없음")
       },
     "UC-52-12 이름 배지에 글 · 아이콘 없음 · 무채 배지 바탕 lite": async (
       t

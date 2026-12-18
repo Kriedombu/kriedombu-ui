@@ -3451,6 +3451,8 @@ x-kui:
         tiles: { type: "readonly StatTile[]", required: true }
         total: { type: "number", required: false }
         formatValue: { type: "(n: number) => string", required: false, default: "comma" }
+        isLoading: { type: "boolean", required: false, default: "false" }
+        skeletonTiles: { type: "number", required: false, default: "4" }
     StatusBadge:
       entry: "."
       source: "components/status/StatusBadge.tsx"

@@ -68,6 +68,13 @@ const TIER: StatTile[] = [
   },
 ]
 
+const READ4: StatTile[] = [
+  { id: "orders", label: "오늘 주문", value: 24 },
+  { id: "wait", label: "승인 대기", value: 5 },
+  { id: "ship", label: "배송 중", value: 12 },
+  { id: "done", label: "완료", value: 380 },
+]
+
 export default function StatTilesDemo() {
   return (
     <>
@@ -145,6 +152,60 @@ export default function StatTilesDemo() {
         />
         <div data-testid="empty">
           <StatTiles label="0개" tiles={[]} />
+        </div>
+      </Section>
+      <Section
+        id="read-cols"
+        title="읽는 꼴 넷 — 부모 980 · 600 · 400(열 4 · 2 · 1)"
+      >
+        {[980, 600, 400].map((w) => (
+          <div key={w} style={{ width: `min(${w}px, 100%)` }}>
+            <StatTiles
+              data-testid={`read4-${w}`}
+              label={`읽는 꼴 넷 ${w}`}
+              tiles={READ4}
+            />
+          </div>
+        ))}
+      </Section>
+      <Section
+        id="loading"
+        title="불러오는 중 — 이름 있는 칸 · 링크 꼴 · 타일 아직 없음"
+      >
+        <div style={{ width: "min(980px, 100%)" }}>
+          <StatTiles
+            data-testid="load-read"
+            label="읽는 꼴 불러오는 중"
+            tiles={READ4}
+            isLoading
+          />
+        </div>
+        <StatTiles
+          data-testid="load-link"
+          label="링크 꼴 불러오는 중"
+          tiles={[
+            {
+              id: "a",
+              label: "결제 대기",
+              value: null,
+              href: "/parts/stat-tiles?t=a",
+            },
+            {
+              id: "b",
+              label: "배송 중",
+              value: null,
+              href: "/parts/stat-tiles?t=b",
+            },
+          ]}
+          isLoading
+        />
+        <div style={{ width: "min(980px, 100%)" }}>
+          <StatTiles
+            data-testid="load-blank"
+            label="타일 아직 없음"
+            tiles={[]}
+            isLoading
+          />
         </div>
       </Section>
       <Section id="read" title="읽기 전용 — 링크 없음">

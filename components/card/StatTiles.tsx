@@ -9,6 +9,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
 import { EmptyValue } from "../text/Num.tsx"
+import { Skeleton } from "../status/Skeleton.tsx"
 import { StatusBadge, type StatusTone } from "../status/StatusBadge.tsx"
 import { PanelFrame } from "./Panel.tsx"
 
@@ -47,6 +48,13 @@ export type StatTilesProps = DomProps & {
   total?: number
   /** 숫자 값의 글 — 글 값에는 걸지 않음 */
   formatValue?: (n: number) => string
+  /**
+   * 불러오는 중 — 같은 셀 모양에서 값만 스켈레톤(이름은 보임 · 자리가 밀리지 않음). 바깥은 aria-busy + 읽는 글 하나.
+   * tiles가 아직 비었으면 skeletonTiles 칸을 이름까지 스켈레톤으로
+   */
+  isLoading?: boolean
+  /** 불러오는 중이고 tiles가 비었을 때 그릴 칸 수 — 기본 4 */
+  skeletonTiles?: number
 }
 
 const comma = (n: number) => n.toLocaleString("ko-KR")
@@ -56,11 +64,44 @@ export function StatTiles({
   tiles,
   total,
   formatValue = comma,
+  isLoading = false,
+  skeletonTiles = 4,
   ...rest
 }: StatTilesProps) {
   const copy = useCopy()
-  if (!tiles.length) return null
+  if (!tiles.length && !isLoading) return null
+  // 불러오는 중에 타일이 아직 없으면 이름 없는 빈 칸(읽는 꼴)
+  const blank = isLoading && !tiles.length
+  const list: readonly StatTile[] = blank
+    ? Array.from({ length: skeletonTiles }, (_, i) => ({
+        id: `skeleton-${i}`,
+        label: "",
+        value: null,
+      }))
+    : tiles
+  // 불러오는 중 — 바깥에 aria-busy와 읽는 글 하나(71 SkeletonGroup과 같은 읽힘) · 조각은 장식
+  const busy = isLoading
+    ? {
+        "aria-busy": true as const,
+        status: (
+          <span role="status" className="kui-sr-only">
+            {copy.skeleton.label}
+          </span>
+        ),
+      }
+    : null
+  const loadingBody = (t: StatTile) => (
+    <>
+      <span className="kui-stat-label">
+        {blank ? <Skeleton width="50%" /> : t.label}
+      </span>
+      <span className="kui-stat-value" data-loading="">
+        <Skeleton width="40%" />
+      </span>
+    </>
+  )
   const body = (t: StatTile, badge: boolean) => {
+    if (isLoading) return loadingBody(t)
     // 글 값은 숫자 서식 · 단위 · 비율을 건너뜀(Chakra FormatNumber · Polaris Text numeric — 숫자 서식은 숫자에만)
     const num = typeof t.value === "number" ? t.value : null
     const text = typeof t.value === "string" ? t.value : null
@@ -106,11 +147,18 @@ export function StatTiles({
     )
   }
   // 링크 타일이 하나도 없으면 읽는 패널 그룹
-  if (!tiles.some((t) => t.href))
+  // 열은 링크 꼴과 같은 1 → 부모 560 2 → 900 4(자기 너비 컨테이너 — 칸 수가 4면 외톨이 줄 없음)
+  if (!list.some((t) => t.href))
     return (
-      <div {...domProps(rest, "stat-tiles")} data-kind="read">
+      <div
+        {...domProps(rest, "stat-tiles")}
+        data-kind="read"
+        className="kui-grid-box"
+        aria-busy={busy?.["aria-busy"]}
+      >
+        {busy?.status}
         <ul className="kui-stat-read" aria-label={label}>
-          {tiles.map((t) => (
+          {list.map((t) => (
             <li key={t.id}>
               <PanelFrame
                 as="div"
@@ -130,9 +178,11 @@ export function StatTiles({
       {...domProps(rest, "stat-tiles")}
       data-kind="link"
       className="kui-grid-box"
+      aria-busy={busy?.["aria-busy"]}
     >
+      {busy?.status}
       <ul className="kui-stat-tiles" aria-label={label}>
-        {tiles.map((t) => (
+        {list.map((t) => (
           <li key={t.id} className="kui-stat-cell">
             {t.href ? (
               <AppLink href={t.href} className="kui-stat-link">
