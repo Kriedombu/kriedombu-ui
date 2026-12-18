@@ -6,6 +6,7 @@
 import { ListBox, Popover as HeroPopover } from "@heroui/react"
 import { CirclePlus } from "lucide-react"
 import { useState } from "react"
+import { Button as AriaButton } from "react-aria-components"
 
 import { useReady } from "../behavior/use-ready.ts"
 import { Button } from "../button/Button.tsx"
@@ -111,13 +112,13 @@ export function FilterPick({
             ))}
           </ListBox>
           {clearable && current && (
-            <button
-              type="button"
+            // react-aria Button — 누르면 포커스를 받아 창이 닫힐 때 포커스가 필터 버튼으로 돌아온다(check:overlay-buttons)
+            <AriaButton
               className="kui-filter-pick-off"
-              onClick={() => pick(null)}
+              onPress={() => pick(null)}
             >
               {clearLabel ?? copy.clearOne(label)}
-            </button>
+            </AriaButton>
           )}
         </HeroPopover.Dialog>
       </HeroPopover.Content>

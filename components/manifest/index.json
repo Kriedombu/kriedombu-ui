@@ -594,6 +594,14 @@
       "layer": "분자",
       "manifest": "dist/manifest/components/DateRange.json"
     },
+    "date-range-picker": {
+      "id": "date-range-picker",
+      "name": "DateRangePicker",
+      "import": "import { DateRangePicker } from \"kriedombu-ui\"",
+      "summary": "필터 바 · 툴바에서 기간 하나를 버튼 한 칸으로 — 미리 정한 범위 · 시작 · 종료 입력 · 범위 달력을 창에서 고르고 적용",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/DateRangePicker.json"
+    },
     "detail-list": {
       "id": "detail-list",
       "name": "DetailList",

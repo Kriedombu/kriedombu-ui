@@ -110,13 +110,13 @@
   /* 필드 너비 — 부모 안쪽 너비의 1/1 · 1/2 · 1/4(명세 20 0-1 — 「대런 어드민처럼 전체 길이 1/1 1/2 1/4」). Select(31)는 choice.css에 같은 식.
      필드 사이 틈 --k를 넣고 계산한다 — 1/2 = (100% − k) / 2 · 1/4 = (100% − 3k) / 4라 틈 --k로 나란히 두면 1/2 둘 · 1/4 넷 · 1/2 + 1/4 둘이 꼭 한 줄(대런 그리드 gap 포함과 같음).
      부모가 400 아래(폰)면 1/1 — 두 번째 항이 그때만 100%가 된다(부모 너비 기준 전환 · 컨테이너 없이도 됨 · GOV.UK 너비 클래스는 좁은 화면에서 100%) */
-  .kui-field[data-width="half"] {
+  :is(.kui-field, .kui-date-range)[data-width="half"] {
     width: max(
       calc((100% - var(--kui-k)) / 2),
       min(100%, calc((400px - 100%) * 999))
     );
   }
-  .kui-field[data-width="quarter"] {
+  :is(.kui-field, .kui-date-range)[data-width="quarter"] {
     width: max(
       calc((100% - 3 * var(--kui-k)) / 4),
       min(100%, calc((400px - 100%) * 999))
@@ -593,6 +593,111 @@
     svg {
     opacity: 0.5;
   }
+  /* 18-2 범위 한 칸의 창 — 넓으면 [미리 정한 범위 | 입력 + 달력 두 달], 좁으면 위에서 아래로. 아래에 해제 · 취소 · 적용 */
+  /* 팝오버 기본 최대 너비(320 — overlay-base)를 푼다(넓은 배치만 그보다 넓고, 그때 화면은 800 이상) — 제 클래스를 두 번.
+     높이는 react-aria가 화면에 맞춰 준 max-height 안에서 스크롤 */
+  .kui-range-panel.kui-range-panel {
+    max-width: none;
+    overflow-y: auto;
+  }
+  .kui-range-dialog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kui-space-4);
+    padding: var(--kui-card-p);
+    outline: none;
+  }
+  /* 넓고 목록이 있으면 왼쪽 목록 칸 + 달 둘이 나란히 들어가는 너비(max-content — 1fr은 팝오버의 내용 맞춤 너비에서 한 달로 줄었다) */
+  .kui-range-dialog[data-wide] {
+    grid-template-columns: max-content;
+  }
+  .kui-range-dialog[data-list] {
+    grid-template-columns: auto max-content;
+  }
+  .kui-range-presets {
+    align-self: start;
+  }
+  .kui-range-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-space-3);
+    min-width: 0;
+  }
+  /* HeroUI 범위 달력 루트는 크기 포함(container-type: inline-size)이라 내용 맞춤 너비가 0 — 달 수로 너비를 정한다 */
+  .kui-calendar.kui-range-calendar {
+    width: 252px;
+  }
+  [data-wide] > .kui-range-main > .kui-calendar.kui-range-calendar {
+    width: calc(2 * 252px + var(--kui-space-5));
+  }
+  .kui-range-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kui-space-5);
+  }
+  .kui-range-month {
+    width: 252px;
+    max-width: 100%;
+  }
+  .kui-range-month-head {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+    min-height: var(--kui-c-h);
+    margin-bottom: var(--kui-space-2);
+  }
+  .kui-range-month-title {
+    flex: 1;
+    text-align: center;
+  }
+  /* 액션은 두 칸을 걸친다 — 제 글 길이로 칸 너비를 키우지 않게 크기 포함(없으면 빈 둘째 칸이 179px 넓어졌다) */
+  .kui-range-actions {
+    grid-column: 1 / -1;
+    contain: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--kui-space-2);
+    padding-top: var(--kui-space-3);
+    border-top: 1px solid var(--separator);
+  }
+  /* 해제는 왼쪽 끝 — 남은 자리를 모두 받아 버튼이 글 길이만큼 넓어진다(좁으면 그때 꺾임) */
+  .kui-range-clear {
+    display: flex;
+    flex: 1 1 auto;
+  }
+  /* 범위 안 날은 고른 바탕만(테두리 없음 · 이어진 밴드) · 시작 · 끝 날은 단일 달력의 고른 날과 같은 칩(테두리 · 굵게).
+     HeroUI가 칸 안에 늘 그리는 span(크기는 그대로)은 강조색 채움 · 눌림 크기 바꿈 · 고리를 없앤다 */
+  .kui-calendar-cell.kui-range-cell > .range-calendar__cell-button {
+    border-radius: inherit;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font-weight: inherit;
+    scale: none;
+    transition: none;
+  }
+  .kui-calendar-cell.kui-range-cell[data-selected="true"] {
+    border-radius: 0;
+    box-shadow: none;
+    font-weight: 400;
+  }
+  .kui-calendar-cell.kui-range-cell:is(
+      [data-selection-start="true"],
+      [data-selection-end="true"]
+    ) {
+    border-radius: var(--kui-c-r);
+    box-shadow: inset 0 0 0 1px var(--sel-border);
+    font-weight: var(--kui-weight-strong);
+  }
+  /* 두 달일 때 둘째 달 앞뒤의 달 밖 칸(앞달 · 다음 달 날)은 범위 모양을 쓰지 않는다 — 그 날은 제 달 칸에서만 */
+  .kui-calendar-cell.kui-range-cell.kui-range-cell[data-outside-month="true"] {
+    border-radius: var(--kui-c-r);
+    background: transparent;
+    box-shadow: none;
+    font-weight: 400;
+  }
   .kui-date-popover {
     padding: var(--kui-card-p);
     overflow-y: auto;
@@ -687,6 +792,16 @@
     .kui-date-range-row {
       grid-template-columns: repeat(2, minmax(140px, 1fr));
     }
+  }
+  /* 글 길이(fit) — 필터 바 · 툴바. 크기 포함(container)은 fit-content를 0으로 만들어 끄고, 너비 = 필드 둘 × 최소 140 + 사이.
+     부모가 그보다 좁으면 한 열로 접는다(auto-fit) */
+  .kui-date-range[data-width="fit"] {
+    container-type: normal;
+    width: calc(2 * 140px + var(--kui-space-2));
+    max-width: 100%;
+  }
+  .kui-date-range[data-width="fit"] > .kui-date-range-row {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
   .kui-date-range[data-warning="true"] .kui-box.kui-box {
     border-color: var(--warning-soft-foreground);
@@ -1320,22 +1435,22 @@
     grid-column: 1 / -1;
   }
   /* 필드 너비 half · quarter는 두 열 · 한 열(너비는 그 열을 채움 — 비율 식은 그룹 밖에서만). 선택 필드(31)은 choice.css에 같은 규칙 */
-  .kui-form > .kui-field[data-width="half"],
-  .kui-form-section > .kui-field[data-width="half"],
-  .kui-edit-fields > .kui-field[data-width="half"] {
+  .kui-form > :is(.kui-field, .kui-date-range)[data-width="half"],
+  .kui-form-section > :is(.kui-field, .kui-date-range)[data-width="half"],
+  .kui-edit-fields > :is(.kui-field, .kui-date-range)[data-width="half"] {
     grid-column: span 2;
     width: auto;
   }
-  .kui-form > .kui-field[data-width="quarter"],
-  .kui-form-section > .kui-field[data-width="quarter"],
-  .kui-edit-fields > .kui-field[data-width="quarter"] {
+  .kui-form > :is(.kui-field, .kui-date-range)[data-width="quarter"],
+  .kui-form-section > :is(.kui-field, .kui-date-range)[data-width="quarter"],
+  .kui-edit-fields > :is(.kui-field, .kui-date-range)[data-width="quarter"] {
     grid-column: span 1;
     width: auto;
   }
   @container kui-fields (max-width: 399.98px) {
-    .kui-form > .kui-field[data-width],
-    .kui-form-section > .kui-field[data-width],
-    .kui-edit-fields > .kui-field[data-width] {
+    .kui-form > :is(.kui-field, .kui-date-range)[data-width],
+    .kui-form-section > :is(.kui-field, .kui-date-range)[data-width],
+    .kui-edit-fields > :is(.kui-field, .kui-date-range)[data-width] {
       grid-column: 1 / -1;
     }
   }

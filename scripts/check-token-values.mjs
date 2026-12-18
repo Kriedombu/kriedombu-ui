@@ -42,7 +42,7 @@ const ALLOW = [
   ],
   [
     "필드 너비 1/2 · 1/4 — 부모 400 아래는 1/1",
-    /\.kui-(field|select)\[data-width="(half|quarter)"\]/,
+    /(?:\.kui-(?:field|select)|:is\(\.kui-field, \.kui-date-range\))\[data-width="(half|quarter)"\]/,
     /^width$/,
     /^400px$/,
     "20 0-1 「부모가 400 아래(폰)면 1/1」(W2 판정 5-1 · GOV.UK 너비 클래스는 좁은 화면에서 100%) — 부모 너비 기준 전환의 임계값(@container 머리처럼 너비 기준)",

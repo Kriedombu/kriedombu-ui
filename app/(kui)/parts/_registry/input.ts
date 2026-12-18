@@ -66,6 +66,15 @@ export const INPUT: Part[] = [
     load: () => import("../_demos/date-range"),
   },
   {
+    no: "18-2",
+    slug: "date-range-picker",
+    name: "DateRangePicker",
+    title: "범위 한 칸",
+    group,
+    layer: "유기체",
+    load: () => import("../_demos/date-range-picker"),
+  },
+  {
     no: "19",
     slug: "search-field",
     name: "SearchField",

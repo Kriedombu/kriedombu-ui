@@ -1,5 +1,6 @@
 // 3 IconButton — 명세 10의 테스트 케이스 · UC-3
 import { WAIT_MS } from "../lib.mjs"
+import { focusIs } from "../overlay-lib.mjs"
 const tip = (t) => t.page.locator('[data-slot="tooltip"]')
 
 export default {
@@ -116,7 +117,7 @@ export default {
       t.eq(await t.css("@outline", "outline-offset"), "2px", "띄움")
       await t.page.keyboard.press("Escape")
       await tip(t).waitFor({ state: "detached" })
-      t.eq(await t.focused(), "outline", "포커스 그대로")
+      await focusIs(t, "outline", "포커스 그대로")
       await t.page.keyboard.press("Enter")
       await t.page.keyboard.press("Space")
       await t.wait(50)

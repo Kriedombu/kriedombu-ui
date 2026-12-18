@@ -126,10 +126,11 @@ const PLACES = [
     place: "선택 · 지금 위치 표시",
     tier: "컴포넌트 명세",
     basis:
-      "10:658 점수 선택 · 20:239 달력 선택한 날 · 30:147 지금 페이지 · 60:17-21 헤더 · 드로어 · 단계 · 60:67 위치 줄 지금 · 60:135 단계 now — 00-공통 3에 없음",
+      "10:658 점수 선택 · 20:239 달력 선택한 날 · 20:298 범위 달력 시작 · 끝 날 · 30:147 지금 페이지 · 60:17-21 헤더 · 드로어 · 단계 · 60:67 위치 줄 지금 · 60:135 단계 now — 00-공통 3에 없음",
     sel: [
       '.kui-seg[data-scale="score"] .kui-seg-item[data-selected="true"]',
       '.kui-calendar-cell[data-selected="true"]',
+      '.kui-calendar-cell.kui-range-cell:is( [data-selection-start="true"] , [data-selection-end="true"] )',
       'a.kui-pager-link[aria-current="page"]',
       'a.kui-pager-link[aria-current="page"]:hover',
       ".kui-pager-num::after",

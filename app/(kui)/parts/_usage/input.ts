@@ -157,16 +157,58 @@ export const INPUT: Record<string, Usage> = {
   "date-range": {
     when: "시작과 끝 날짜 둘을 받을 때",
     avoid:
-      "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 툴바",
+      "날짜 하나는 DateField · 필터 바에서 「오늘 · 최근 7일」 같은 미리 정한 범위와 적용까지 한 칸이면 DateRangePicker",
     props: [
       { name: "label", of: "DateRange", note: "그룹 이름" },
       { name: "value", of: "DateRange", note: "{ from, to }(제어됨)" },
       { name: "onChange", of: "DateRange", note: "바뀔 때" },
       { name: "withCalendar", of: "DateRange", note: "달력 패널 버튼을 붙임" },
+      {
+        name: "width",
+        of: "DateRange",
+        note: "full(기본 — 폼) · half · quarter · fit(필드 둘 × 140 — 필터 바 · 툴바)",
+      },
     ],
     code: `import { DateRange } from "kriedombu-ui"
 
 <DateRange label="주문일" name="period" value={range} onChange={setRange} />`,
+  },
+  "date-range-picker": {
+    when: "필터 바 · 툴바에서 기간 하나를 버튼 한 칸으로 — 미리 정한 범위 · 시작 · 종료 입력 · 범위 달력을 창에서 고르고 적용",
+    avoid:
+      "폼에서 시작 · 종료를 바로 치면 DateRange · 목록 하나를 고르면 FilterPick",
+    props: [
+      {
+        name: "label",
+        of: "DateRangePicker",
+        note: "버튼 글 · 창 이름(「기간」)",
+      },
+      {
+        name: "value",
+        of: "DateRangePicker",
+        note: '적용한 { from, to } — 비면 ""',
+      },
+      {
+        name: "onChange",
+        of: "DateRangePicker",
+        note: "적용 · 해제할 때만(창 안에서 고르는 동안은 부르지 않음)",
+      },
+      {
+        name: "presets",
+        of: "DateRangePicker",
+        note: "미리 정한 범위 { label, value }[] — 앱이 오늘에서 계산(짧은 것부터)",
+      },
+      {
+        name: "minValue",
+        of: "DateRangePicker",
+        note: "선택할 수 있는 기간(maxValue와 함께)",
+      },
+    ],
+    code: `import { DateRangePicker, FilterBar } from "kriedombu-ui"
+
+<FilterBar label="주문 필터">
+  <DateRangePicker label="기간" presets={presets} value={range} onChange={setRange} />
+</FilterBar>`,
   },
   "search-field": {
     when: "검색어를 받아 적는 대로(0.3초 뒤) 또는 Enter · 버튼으로 알릴 때",

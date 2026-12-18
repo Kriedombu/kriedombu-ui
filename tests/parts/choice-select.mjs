@@ -3,6 +3,7 @@
 import { axeViolations } from "../axe.mjs"
 import { openAxe } from "../open-axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
+import { focusIs as focusSettles } from "../overlay-lib.mjs"
 
 const DENS = [
   ["compact", 32, "14px"],
@@ -198,7 +199,7 @@ const select = {
       await t.page.keyboard.press("Tab")
       await closed(t)
       await t.wait(100)
-      t.eq(await t.focused(), "after", "다음 필드")
+      await focusSettles(t, "after", "다음 필드")
       t.eq(await t.$("@base-value").textContent(), "null", "값 그대로")
     },
     "UC-31-04 감춘 라벨도 이름 · 필수가 읽힘 · 별표 안 읽힘 · 오류 이어짐 · axe 0":
@@ -711,7 +712,7 @@ const multi = {
       await t.page.keyboard.press("Tab")
       await closed(t)
       await t.wait(100)
-      t.eq(await t.focused(), "after", "다음 필드")
+      await focusSettles(t, "after", "다음 필드")
       t.eq(await t.$("@base-value").textContent(), "wait", "값 유지")
     },
     "UC-33-05 잘려도 전체 글이 읽힘 · aria-multiselectable · 항목마다 선택":

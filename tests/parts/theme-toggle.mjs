@@ -1,5 +1,6 @@
 // 11 ThemeToggle · ThemeMenu — 명세 10의 테스트 · UC-11
 import { openReady } from "../lib.mjs"
+import { focusIs } from "../overlay-lib.mjs"
 const html = (t, n) =>
   t.page.evaluate((k) => document.documentElement.getAttribute(k), n)
 const label = async (t, id) =>
@@ -158,7 +159,7 @@ export default {
           await closed(t)
           await dark(t)
           await t.wait(250)
-          t.eq(await t.focused(), "menu", "포커스")
+          await focusIs(t, "menu", "포커스")
           await t.page.evaluate(() => localStorage.clear())
         }
       },
@@ -173,7 +174,7 @@ export default {
       await closed(t)
       await t.wait(250)
       t.eq(await html(t, "data-theme"), "light", "모드")
-      t.eq(await t.focused(), "menu", "포커스")
+      await focusIs(t, "menu", "포커스")
     },
     "메뉴 버튼에는 툴팁이 겹치지 않음": async (t) => {
       await t.open()

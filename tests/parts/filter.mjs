@@ -111,6 +111,8 @@ export default [
           await off.click()
           await closed(t)
           t.eq(await log(t, "p-set"), "null", "해제")
+          // 해제는 react-aria Button(누르면 포커스 — check:overlay-buttons)이라 창이 닫히며 포커스가 필터 버튼으로 돌아온다
+          await focusIs(t, "p-set", "해제 뒤 포커스는 필터 버튼")
           t.eq(await t.page.locator(value("p-set")).count(), 0, "값 영역 없음")
           t.eq((await t.$(pick("p-set")).innerText()).trim(), "상태", "이름만")
           await openPick(t, "p-clear")

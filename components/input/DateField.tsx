@@ -16,7 +16,14 @@ import {
   DatePicker as HeroDatePicker,
 } from "@heroui/react"
 import { Calendar as CalendarIcon } from "lucide-react"
-import { useContext, useId, useRef, useState, type ReactNode } from "react"
+import {
+  useContext,
+  useId,
+  useRef,
+  useState,
+  type Context,
+  type ReactNode,
+} from "react"
 import {
   CalendarStateContext,
   Group,
@@ -55,9 +62,20 @@ export type DateFieldProps = DomProps &
     maxValue?: string
   }
 
-/** Home · End는 주의 처음 · 끝(APG · 명세 17) — react-aria 1.21.1은 달의 처음 · 끝으로 간다(실측) */
-function WeekKeys({ children }: { children: ReactNode }) {
-  const state = useContext(CalendarStateContext)
+type FocusState = {
+  focusedDate: CalendarDate
+  setFocusedDate: (d: CalendarDate) => void
+} | null
+
+/** Home · End는 주의 처음 · 끝(APG · 명세 17) — react-aria 1.21.1은 달의 처음 · 끝으로 간다(실측). 범위 달력은 state에 RangeCalendarStateContext */
+export function WeekKeys({
+  children,
+  state: ctx = CalendarStateContext as Context<FocusState>,
+}: {
+  children: ReactNode
+  state?: Context<FocusState>
+}) {
+  const state = useContext(ctx)
   const { locale } = useLocale()
   return (
     <div
@@ -83,6 +101,28 @@ function WeekKeys({ children }: { children: ReactNode }) {
       {children}
     </div>
   )
+}
+
+/** 달력 칸 — react-aria의 오늘은 기기 시간대라, 앱의 시간대와 다르면 표시와 읽는 글을 함께 바꾼다 */
+export function dayCell(d: CalendarDate, now: CalendarDate, todayWord: string) {
+  return function Day(p: React.ComponentProps<"div">) {
+    const mine = isSameDay(d, now)
+    const theirs = "data-today" in p && Boolean(p["data-today"])
+    const label = p["aria-label"] ?? ""
+    return (
+      <div
+        {...p}
+        data-today={mine ? "true" : undefined}
+        aria-label={
+          mine === theirs
+            ? label
+            : mine
+              ? `${todayWord}, ${label}`
+              : label.replace(/^[^,]*, /, "")
+        }
+      />
+    )
+  }
 }
 
 /** 달력 — 오늘은 앱의 시간대 기준(테두리), 선택한 날은 선택한 칩과 같은 형태 */
@@ -126,25 +166,7 @@ function CalendarPanel({
               <Calendar.Cell
                 date={d}
                 className="kui-calendar-cell"
-                render={(p) => {
-                  // react-aria의 오늘은 기기 시간대 — 앱의 시간대와 다르면 표시와 읽는 글을 함께 바꾼다
-                  const mine = isSameDay(d, now)
-                  const theirs = "data-today" in p && Boolean(p["data-today"])
-                  const label = p["aria-label"] ?? ""
-                  return (
-                    <div
-                      {...p}
-                      data-today={mine ? "true" : undefined}
-                      aria-label={
-                        mine === theirs
-                          ? label
-                          : mine
-                            ? `${copy.today}, ${label}`
-                            : label.replace(/^[^,]*, /, "")
-                      }
-                    />
-                  )
-                }}
+                render={dayCell(d, now, copy.today)}
               />
             )}
           </Calendar.GridBody>

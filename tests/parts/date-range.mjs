@@ -319,5 +319,35 @@ export default {
           "물려받음"
         )
       },
+    "width — fit은 필드 둘 × 140 + 8 · half · quarter는 텍스트 필드와 같은 식 · 좁은 부모의 fit은 한 열":
+      async (t) => {
+        await t.open()
+        const k = await t.page
+          .locator('[data-testid="wp-half"]')
+          .evaluate((el) => {
+            const probe = document.createElement("div")
+            probe.style.width = "var(--kui-k)"
+            el.append(probe)
+            const w = probe.getBoundingClientRect().width
+            probe.remove()
+            return w
+          })
+        for (const [id, w] of [
+          ["wp-fit", 288],
+          ["wp-half", (720 - k) / 2],
+          ["wp-quarter", (720 - 3 * k) / 4],
+        ])
+          t.near((await t.rect(`@${id}`)).w, w, 0.5, `${id} 너비`)
+        const [a, b] = await fields(t, "wp-fit").evaluateAll((x) =>
+          x.map((y) => y.getBoundingClientRect().toJSON())
+        )
+        t.eq(a.y, b.y, "fit 한 줄")
+        t.near(a.width, 140, 0.5, "fit 필드 140")
+        t.eq((await t.rect("@wp-fit-narrow")).w, 240, "좁은 부모 안")
+        const [c, d] = await fields(t, "wp-fit-narrow").evaluateAll((x) =>
+          x.map((y) => y.getBoundingClientRect().toJSON())
+        )
+        t.ok(d.y > c.y, "좁은 부모의 fit은 두 줄")
+      },
   },
 }

@@ -124,6 +124,32 @@ export default function DateRangeDemo() {
           ))}
         </div>
       </Section>
+      <Section
+        id="width-prop"
+        title="width — fit(필드 둘 × 140) · half · quarter(부모 720)"
+      >
+        <div className="demo-scroll" data-scroll-x="">
+          <div style={{ width: 720 }} className="demo-col" data-testid="wp">
+            {(["fit", "half", "quarter"] as const).map((w) => (
+              <DateRange
+                key={w}
+                data-testid={`wp-${w}`}
+                label={`너비 ${w}`}
+                width={w}
+                defaultValue={DAY}
+              />
+            ))}
+          </div>
+        </div>
+        <div style={{ width: 240 }} data-testid="wp-narrow">
+          <DateRange
+            data-testid="wp-fit-narrow"
+            label="좁은 부모의 fit"
+            width="fit"
+            defaultValue={DAY}
+          />
+        </div>
+      </Section>
     </>
   )
 }

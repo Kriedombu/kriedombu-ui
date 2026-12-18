@@ -12,6 +12,7 @@ import {
   fieldState,
   isFieldInvalid,
   type FieldCommonProps,
+  type FieldWidth,
 } from "./field-parts.tsx"
 import { rootDomProps } from "./field-shell.tsx"
 
@@ -32,6 +33,8 @@ export type DateRangeProps = DomProps &
     withCalendar?: boolean
     minValue?: string
     maxValue?: string
+    /** full 1/1(기본 — 폼) · half 1/2 · quarter 1/4 · fit 필드 둘 × 최소 140(필터 바 · 툴바 — 부모가 좁으면 한 열) */
+    width?: "fit" | FieldWidth
     /** 세그먼트의 Enter를 적용으로 잇는 것은 앱 */
     onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
   }
@@ -60,6 +63,7 @@ export function DateRange({
   isReadOnly,
   isPending,
   onKeyDown,
+  width = "full",
   id,
   ...rest
 }: DateRangeProps) {
@@ -115,6 +119,7 @@ export function DateRange({
       aria-label={showLabel ? undefined : label}
       aria-labelledby={showLabel ? labelId : undefined}
       className="kui-date-range"
+      data-width={width === "full" ? undefined : width}
       // react-aria는 세그먼트의 키 사건을 위로 전달하지 않는다(1.21.1 실측) — 내려가는 길에서 앱에 알린다. 달력 패널(포털)의 키는 전달하지 않는다
       onKeyDownCapture={(e) => {
         if (e.currentTarget.contains(e.target as Node)) onKeyDown?.(e)

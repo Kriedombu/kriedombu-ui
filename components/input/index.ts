@@ -31,6 +31,11 @@ export {
   type DateRangeProps,
   type DateRangeValue,
 } from "./DateRange.tsx"
+export {
+  DateRangePicker,
+  type DateRangePickerProps,
+  type DateRangePreset,
+} from "./DateRangePicker.tsx"
 export { Field, type FieldProps } from "./Field.tsx"
 export { type FieldInputMode } from "./field-shell.tsx"
 export {
