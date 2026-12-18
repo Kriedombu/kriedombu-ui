@@ -408,5 +408,33 @@ export default {
           )
         }
       },
+    "영역 높이 — height 300이면 그림 영역 · svg 300 · 기본 224 · 축 글이 영역 안":
+      async (t) => {
+        await t.open()
+        for (const [id, h] of [
+          ["area", 224],
+          ["area-h300", 300],
+        ]) {
+          await ready(t, id)
+          const r = await t.page.evaluate((s) => {
+            const plot = document.querySelector(`${s} .kui-chart-plot`)
+            const svg = plot?.querySelector("svg")
+            const p = plot?.getBoundingClientRect()
+            const texts = [...(svg?.querySelectorAll("text") ?? [])].map((x) =>
+              x.getBoundingClientRect()
+            )
+            return {
+              plot: Math.round(p?.height ?? 0),
+              svg: Number(svg?.getAttribute("height")),
+              inside: texts.every(
+                (b) => b.top >= p.top - 0.5 && b.bottom <= p.bottom + 0.5
+              ),
+            }
+          }, `[data-testid="${id}"]`)
+          t.eq(r.plot, h, `${id} 그림 영역 높이`)
+          t.eq(r.svg, h, `${id} svg 높이`)
+          t.ok(r.inside, `${id} 축 글이 영역 안`)
+        }
+      },
   },
 }

@@ -74,6 +74,16 @@
       "tsType": {
         "name": "(i: number | null) => void"
       }
+    },
+    "height": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "CHART_H"
+      },
+      "description": "그림 영역 높이(px) — 기본 224. 너비는 부모. 단계 없이 수 하나(대시보드 한 칸에 맞출 때)"
     }
   },
   "passthrough": [

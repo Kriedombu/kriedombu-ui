@@ -1091,6 +1091,7 @@ x-kui:
         isInteger: { type: "boolean", required: false, default: "false" }
         activeIndex: { type: "number | null", required: false }
         onActiveChange: { type: "(i: number | null) => void", required: false }
+        height: { type: "number", required: false, default: "CHART_H" }
         data: { type: "readonly AreaDatum[]", required: true }
     AriaRouter:
       entry: "."
@@ -1222,6 +1223,7 @@ x-kui:
         isInteger: { type: "boolean", required: false, default: "false" }
         activeIndex: { type: "number | null", required: false }
         onActiveChange: { type: "(i: number | null) => void", required: false }
+        height: { type: "number", required: false, default: "CHART_H" }
     BottomSheet:
       entry: "."
       source: "components/overlay/BottomSheet.tsx"

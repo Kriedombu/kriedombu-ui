@@ -183,6 +183,22 @@ export default function AreaDonutDemo() {
           </ChartFrame>
         </div>
       </Section>
+      <Section id="height" title="높이 300 — 대시보드 한 칸(height · 기본 224)">
+        <div data-testid="area-h300" style={{ maxWidth: 720 }}>
+          <ChartFrame
+            title="높이 300"
+            summary="그림 영역 높이를 300으로 줍니다."
+          >
+            <AreaChart
+              data={DAYS}
+              name="주문"
+              format={(v) => `${num(v)}건`}
+              isInteger
+              height={300}
+            />
+          </ChartFrame>
+        </div>
+      </Section>
     </>
   )
 }

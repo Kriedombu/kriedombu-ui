@@ -35,6 +35,7 @@ export function AreaChart({
   isInteger = false,
   activeIndex,
   onActiveChange,
+  height = CHART_H,
   ...rest
 }: AreaChartProps) {
   const frame = useChartFrame("AreaChart")
@@ -61,7 +62,7 @@ export function AreaChart({
   )
   const R = 8
   const iw = Math.max(0, width - L - R)
-  const ih = CHART_H - T - B
+  const ih = Math.max(0, height - T - B)
   const x = (i: number) => L + (n === 1 ? iw / 2 : (iw * i) / (n - 1))
   const y = (v: number) => T + ih - (v / top) * ih
   const pts = values.map((v, i) => [x(i), y(v)] as [number, number])
@@ -84,7 +85,7 @@ export function AreaChart({
       {...domProps(rest, "area-chart")}
       ref={wrap}
       className="kui-chart-plot"
-      style={{ height: CHART_H }}
+      style={{ height }}
     >
       {width > 0 && (
         <svg
@@ -92,7 +93,7 @@ export function AreaChart({
           aria-labelledby={titleId}
           aria-describedby={frame.summaryId}
           width={width}
-          height={CHART_H}
+          height={height}
           className="kui-chart-svg"
           onPointerMove={(e) => e.pointerType === "mouse" && a.hover(at(e))}
           onPointerDown={(e) => a.press(at(e))}
@@ -162,7 +163,7 @@ export function AreaChart({
                 className="kui-chart-axis"
                 data-label={i}
                 x={x(i)}
-                y={CHART_H - fs / 2}
+                y={height - fs / 2}
                 textAnchor={
                   n === 1
                     ? "middle"

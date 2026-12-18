@@ -845,7 +845,7 @@ export const SITES = [
     ".kui-chart-center",
     "font-size",
     "20px",
-    "docs/명세/40-카드-사진-배치-차트.md:620",
+    "docs/명세/40-카드-사진-배치-차트.md:621",
     "가운데 값 20/28",
   ],
   [

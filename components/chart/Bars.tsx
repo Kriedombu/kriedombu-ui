@@ -42,6 +42,8 @@ export type BarsProps = DomProps & {
   isInteger?: boolean
   activeIndex?: number | null
   onActiveChange?: (i: number | null) => void
+  /** 그림 영역 높이(px) — 기본 224. 너비는 부모. 단계 없이 수 하나(대시보드 한 칸에 맞출 때) */
+  height?: number
 }
 
 const BAR_IN: Keyframe[] = [
@@ -57,6 +59,7 @@ export function Bars({
   isInteger = false,
   activeIndex,
   onActiveChange,
+  height = CHART_H,
   ...rest
 }: BarsProps) {
   const frame = useChartFrame("Bars")
@@ -82,7 +85,7 @@ export function Bars({
   )
   const R = 4
   const iw = Math.max(0, width - L - R)
-  const ih = CHART_H - T - B
+  const ih = Math.max(0, height - T - B)
   const slot = iw / n
   const bw = Math.min(28, slot * 0.6)
   const y = (v: number) => T + ih - (v / top) * ih
@@ -102,7 +105,7 @@ export function Bars({
       {...domProps(rest, "bars")}
       ref={wrap}
       className="kui-chart-plot"
-      style={{ height: CHART_H }}
+      style={{ height }}
     >
       {width > 0 && (
         <svg
@@ -110,7 +113,7 @@ export function Bars({
           aria-labelledby={titleId}
           aria-describedby={frame.summaryId}
           width={width}
-          height={CHART_H}
+          height={height}
           className="kui-chart-svg"
           onPointerMove={(e) => e.pointerType === "mouse" && a.hover(at(e))}
           onPointerDown={(e) => a.press(at(e))}
@@ -182,7 +185,7 @@ export function Bars({
                 className="kui-chart-axis"
                 data-label={i}
                 x={x}
-                y={CHART_H - fs / 2}
+                y={height - fs / 2}
                 textAnchor="middle"
               >
                 {d.label}
