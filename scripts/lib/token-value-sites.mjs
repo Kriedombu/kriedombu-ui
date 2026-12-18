@@ -1026,8 +1026,8 @@ export const SITES = [
   ],
   [
     "input.css",
-    '.kui-date-range[data-width="fit"] > .kui-date-range-row',
-    "grid-template-columns",
+    '.kui-date-range[data-width="fit"] > .kui-date-range-row > [data-slot="date-field"]',
+    "flex",
     "140px",
     "research/데모/데모.jsx:110",
     "minWidth: 140",

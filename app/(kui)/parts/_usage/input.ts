@@ -166,7 +166,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "width",
         of: "DateRange",
-        note: "full(기본 — 폼) · half · quarter · fit(필드 둘 × 140 — 필터 바 · 툴바)",
+        note: "full(기본 — 폼) · half · quarter · fit(필드 둘 × 140 · 사이 「~」 · 두 칸 라벨 숨김 — 필터 바 · 툴바)",
       },
     ],
     code: `import { DateRange } from "kriedombu-ui"

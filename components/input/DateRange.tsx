@@ -33,7 +33,7 @@ export type DateRangeProps = DomProps &
     withCalendar?: boolean
     minValue?: string
     maxValue?: string
-    /** full 1/1(기본 — 폼) · half 1/2 · quarter 1/4 · fit 필드 둘 × 최소 140(필터 바 · 툴바 — 부모가 좁으면 한 열) */
+    /** full 1/1(기본 — 폼) · half 1/2 · quarter 1/4 · fit 필드 둘 × 최소 140 + 사이 「~」(필터 바 · 툴바 — 두 칸 라벨은 숨김 · 부모가 좁으면 줄바꿈) */
     width?: "fit" | FieldWidth
     /** 세그먼트의 Enter를 적용으로 잇는 것은 앱 */
     onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
@@ -94,6 +94,10 @@ export function DateRange({
     setOwn(next)
     onChange?.(next)
   }
+  // fit(필터 바 · 툴바)은 툴바의 다른 칸처럼 보이는 라벨 없이 — 두 칸 이름은 그대로 읽히고, 사이에 「~」(읽지 않음)
+  const fit = width === "fit"
+  const named = (text: string) =>
+    fit ? { "aria-label": text } : { label: text }
   const common = {
     isRequired,
     isOptional,
@@ -141,14 +145,19 @@ export function DateRange({
       <div className="kui-date-range-row">
         <DateField
           {...common}
-          label={copy.from}
+          {...named(copy.from)}
           name={name && `${name}From`}
           value={range.from}
           onChange={(from) => set({ from })}
         />
+        {fit && (
+          <span className="kui-date-range-sep" aria-hidden="true">
+            ~
+          </span>
+        )}
         <DateField
           {...common}
-          label={copy.to}
+          {...named(copy.to)}
           name={name && `${name}To`}
           value={range.to}
           onChange={(to) => set({ to })}

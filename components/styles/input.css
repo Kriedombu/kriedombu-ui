@@ -793,15 +793,34 @@
       grid-template-columns: repeat(2, minmax(140px, 1fr));
     }
   }
-  /* 글 길이(fit) — 필터 바 · 툴바. 크기 포함(container)은 fit-content를 0으로 만들어 끄고, 너비 = 필드 둘 × 최소 140 + 사이.
-     부모가 그보다 좁으면 한 열로 접는다(auto-fit) */
+  /* 글 길이(fit) — 필터 바 · 툴바. 크기 포함(container)은 fit-content를 0으로 만들어 끄고, 너비 = 필드 둘 × 최소 140 + 「~」 + 사이 둘.
+     두 칸은 보이는 라벨 없이(툴바의 다른 칸과 입력 상자 위끝이 한 줄 — Ant Design RangePicker · Telerik 툴바 범위) 사이에 「~」.
+     부모가 그보다 좁으면 줄바꿈(앞 줄 끝에 「~」) */
   .kui-date-range[data-width="fit"] {
     container-type: normal;
-    width: calc(2 * 140px + var(--kui-space-2));
+    width: calc(2 * 140px + 2 * var(--kui-space-2) + var(--kui-space-3));
     max-width: 100%;
   }
   .kui-date-range[data-width="fit"] > .kui-date-range-row {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .kui-date-range[data-width="fit"]
+    > .kui-date-range-row
+    > [data-slot="date-field"] {
+    flex: 1 1 140px;
+  }
+  .kui-date-range-sep {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--kui-space-3);
+    min-height: var(--kui-i-h);
+    color: var(--muted);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
   }
   .kui-date-range[data-warning="true"] .kui-box.kui-box {
     border-color: var(--warning-soft-foreground);

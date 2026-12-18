@@ -319,7 +319,7 @@ export default {
           "물려받음"
         )
       },
-    "width — fit은 필드 둘 × 140 + 8 · half · quarter는 텍스트 필드와 같은 식 · 좁은 부모의 fit은 한 열":
+    "width — fit은 필드 둘 × 140 + 「~」 · half · quarter는 텍스트 필드와 같은 식 · 좁은 부모의 fit은 한 열":
       async (t) => {
         await t.open()
         const k = await t.page
@@ -333,7 +333,7 @@ export default {
             return w
           })
         for (const [id, w] of [
-          ["wp-fit", 288],
+          ["wp-fit", 308],
           ["wp-half", (720 - k) / 2],
           ["wp-quarter", (720 - 3 * k) / 4],
         ])

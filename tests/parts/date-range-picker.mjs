@@ -212,7 +212,7 @@ export default {
         t.eq(await titles(t), ["2026년 11월"], "고른 범위의 달로")
         t.eq(await shown(t), ["2026.11.01", "2026.11.30"], "입력")
       },
-    "필터 바 안 너비 — 점선 버튼 · DateRange fit은 필드 둘 × 140 + 8 한 줄 · 열린 창 axe(라이트 · 다크)":
+    "필터 바 안 너비 — 점선 버튼 · DateRange fit은 필드 둘 × 140 + 「~」 한 줄 · 입력 상자 위끝이 검색 칸과 같음 · 열린 창 axe(라이트 · 다크)":
       async (t) => {
         await t.page.clock.setFixedTime(T0)
         for (const mode of ["light", "dark"]) {
@@ -227,9 +227,42 @@ export default {
             .evaluateAll((x) =>
               x.map((y) => y.getBoundingClientRect().toJSON())
             )
-          t.eq(Math.round((await t.rect("@fit")).w), 288, `${mode} fit 너비`)
+          t.eq(Math.round((await t.rect("@fit")).w), 308, `${mode} fit 너비`)
           t.eq(a.y, b.y, `${mode} 한 줄`)
-          t.eq(Math.round(b.x - a.right), 8, `${mode} 사이 8`)
+          t.eq(Math.round(b.x - a.right), 28, `${mode} 사이 8 + 「~」 12 + 8`)
+          // 필터 바의 칸은 입력 상자 위끝이 한 줄 — 라벨 없는 검색 칸과 맞음(보이는 라벨은 숨기고 이름은 그대로)
+          const tops = await t.page
+            .locator(
+              '[data-testid="fit-bar"] :is([data-slot="search-field"] .kui-box, [data-slot="date-field"] .kui-box)'
+            )
+            .evaluateAll((x) =>
+              x.map((y) => Math.round(y.getBoundingClientRect().top))
+            )
+          t.eq(tops.length, 3, `${mode} 상자 셋`)
+          t.eq(new Set(tops).size, 1, `${mode} 상자 위끝 한 줄 ${tops}`)
+          t.eq(
+            await t.page
+              .locator('[data-testid="fit"] .kui-field-label')
+              .count(),
+            0,
+            `${mode} 보이는 라벨 없음`
+          )
+          for (const name of ["시작일", "종료일"])
+            t.eq(
+              await t.page
+                .locator('[data-testid="fit"]')
+                .getByRole("group", { name, exact: true })
+                .count(),
+              1,
+              `${mode} 이름 ${name}`
+            )
+          t.eq(
+            await t.page
+              .locator('[data-testid="fit"] .kui-date-range-sep')
+              .evaluate((x) => [x.textContent, x.getAttribute("aria-hidden")]),
+            ["~", "true"],
+            `${mode} 사이 글 「~」 · 읽지 않음`
+          )
           await open(t, "drp")
           t.eq(
             await axeViolations(t.page, { root: PANEL }),
