@@ -31,7 +31,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "그래프 이름"
     },
     "formatValue": {
       "required": false,

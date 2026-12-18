@@ -20,6 +20,7 @@ export type BannerMedia = {
 type BannerBlockBase = {
     variant?: "block";
     title: ReactNode;
+    /** 제목 아래 설명 — href가 있으면 링크 이름에 제목과 함께 들어간다 */
     description?: ReactNode;
     headingLevel?: HeadingLevel;
     /** 제목 위 짧은 분류 글(20자 안쪽 — Carbon eyebrow) */
@@ -41,6 +42,7 @@ export type BannerProps = DomProps & ((BannerBlockBase & {
     text: string;
     /** 좁은 글(부모 640 이하). 없으면 text */
     shortText?: string;
+    /** 글 끝 링크 하나 — isNewTab이면 새 탭으로 열고, hint(없고 새 탭이면 「(새 탭)」)는 설명으로 읽힌다 */
     action?: BannerAction;
     "aria-label": string;
 });

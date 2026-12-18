@@ -6,6 +6,7 @@ export type CopyOverrides = {
 export declare function mergeCopy(over: CopyOverrides, base?: Copy): Copy;
 /** 글을 통째로 바꾼다 — 함수 값이 있어 앱의 클라이언트 파일에서 쓴다 */
 export declare function CopyProvider({ copy, children, }: {
+    /** 바꿀 화면 기본 문구 — 묶음마다 준 키만 바뀌고 나머지는 바깥 값(기본 ko) 그대로. 함수 값은 통째로 바뀐다 */
     copy: CopyOverrides;
     children: ReactNode;
 }): import("react").JSX.Element;

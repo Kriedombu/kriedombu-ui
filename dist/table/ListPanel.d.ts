@@ -13,6 +13,7 @@ export type ListPanelProps = DomProps & {
     total?: number;
     /** 서버가 주면 「결과 n건 / 전체 n건」 */
     allTotal?: number;
+    /** 결과 수 뒤 단위 — 기본 「건」 */
     unit?: string;
     /** 불러오는 동안 결과 수는 앞 수를 지키고 다 온 뒤 한 번 읽음(05 30-35) */
     isLoading?: boolean;

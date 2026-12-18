@@ -24,13 +24,15 @@
       "required": true,
       "tsType": {
         "name": "readonly NavItem[]"
-      }
+      },
+      "description": "메뉴 항목 — 지금 주소에 맞는 항목이 현재 페이지(aria-current=\"page\")"
     },
     "current": {
       "required": false,
       "tsType": {
         "name": "string | null"
-      }
+      },
+      "description": "지금 주소 — 안 주면 지금 주소로 고른다(currentHref)"
     },
     "wideFrom": {
       "required": false,
@@ -39,25 +41,29 @@
       },
       "defaultValue": {
         "value": "1024"
-      }
+      },
+      "description": "이 너비부터 가로 메뉴(NavLinks와 NavDrawer가 같은 값)"
     },
     "label": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "nav 이름 — 기본 nav.main"
     },
     "title": {
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "드로어 헤더"
     },
     "children": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "메뉴 아래 그룹 — 항목 형태는 NavDrawer.Row(모드 한 줄은 ThemeToggle variant=\"row\")"
     },
     "isOpen": {
       "required": false,

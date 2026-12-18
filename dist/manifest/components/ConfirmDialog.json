@@ -62,13 +62,15 @@
       "required": false,
       "tsType": {
         "name": "readonly ReactNode[]"
-      }
+      },
+      "description": "되돌릴 수 없음 같은 줄"
     },
     "icon": {
       "required": false,
       "tsType": {
         "name": "StatusKind | null"
-      }
+      },
+      "description": "헤더 그림 — null이면 없음"
     },
     "tone": {
       "required": false,
@@ -94,13 +96,15 @@
       "required": false,
       "tsType": {
         "name": "SpinnerPlacement"
-      }
+      },
+      "description": "처리 중 글 옆 스피너의 위치(primary 버튼 · 중단 버튼 — 1 Button spinnerPlacement)"
     },
     "cancel": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "닫는 글"
     },
     "onConfirm": {
       "required": true,
@@ -113,19 +117,22 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "쓰는 쪽이 정하면 안의 상태를 쓰지 않는다 — 처리 중이 끝나면(error가 없으면) 닫힌다"
     },
     "busyNote": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "처리 중의 진행 글. 나중에 생기는 글이면 null로 자리를 비워 둔다"
     },
     "onAbort": {
       "required": false,
       "tsType": {
         "name": "() => void"
-      }
+      },
+      "description": "있으면 처리 중에 닫는 버튼이 「중단」"
     },
     "abortLabel": {
       "required": false,
@@ -137,7 +144,8 @@
       "required": false,
       "tsType": {
         "name": "DialogError | null"
-      }
+      },
+      "description": "거절 이유"
     },
     "isConfirmDisabled": {
       "required": false,
@@ -149,13 +157,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "이름을 쳐야 하는 삭제 — 다르면 누를 때 오류로 알린다"
     },
     "returnFocus": {
       "required": false,
       "tsType": {
         "name": "RefObject<HTMLElement | null>"
-      }
+      },
+      "description": "연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문)"
     }
   },
   "passthrough": [

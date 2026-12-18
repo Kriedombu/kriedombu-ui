@@ -7,5 +7,5 @@ export { ListDetailPage, type ListDetailPageProps } from "./ListDetailPage.tsx";
 export { ListPage, ListPageFilterToggle, type ListPageFilterToggleProps, type ListPageProps, } from "./ListPage.tsx";
 export { OverviewPage, type OverviewPageProps } from "./OverviewPage.tsx";
 export { PlainFrame, type PlainFrameProps } from "./PlainFrame.tsx";
-export { SiteFrame, type SiteFrameAccount, type SiteFrameAction, type SiteFrameFooter, type SiteFrameFooterGroup, type SiteFrameProps, type SiteFrameSearch, type SiteFrameTool, type SiteFrameTop, } from "./SiteFrame.tsx";
+export { SiteFrame, type SiteFrameAccount, type SiteFrameAction, type SiteFrameFooter, type SiteFrameFooterGroup, type SiteFrameProps, type SiteFrameSearch, type SiteFrameSectionNav, type SiteFrameSectionNavGroup, type SiteFrameSettingGroup, type SiteFrameSettingOption, type SiteFrameSettings, type SiteFrameTool, type SiteFrameTop, } from "./SiteFrame.tsx";
 export type { HeroAction, LinkAction, MenuAction, PageAction, PageBack, PageHeader, PageHeadSlots, PageHero, PageHeroMedia, PageWidth, PressAction, PrintAction, SecondaryAction, SubmitAction, UserMenuGroup, UserMenuItem, } from "./types.ts";

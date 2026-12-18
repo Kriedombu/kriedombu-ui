@@ -15,6 +15,7 @@ export type EditFormState = {
 export type EditableSectionProps = DomProps & {
     /** 그룹 안의 이름 */
     id: string;
+    /** 섹션 제목 — 제목(headingLevel, 기본 h3)이자 섹션 이름. 「수정」 버튼 · 수정 폼의 이름 「{title} 수정」에도 쓴다 */
     title: string;
     headingLevel?: HeadingLevel;
     /** 보기와 수정 모두 보임 */

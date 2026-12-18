@@ -24,10 +24,12 @@ export type QuantityFieldProps = DomProps & {
     isPending?: boolean;
     isRequired?: boolean;
     isInvalid?: boolean;
+    /** 오류 글 — 필드 아래에 나오고, 주면 isInvalid 없이도 오류 상태. hint는 그 아래 그대로 */
     errorMessage?: ReactNode;
     fullWidth?: boolean;
     /** 아래 안내 — true면 「최소 n묶음 · n묶음 단위」 */
     hint?: ReactNode;
+    /** 빈 필드의 안내 글 — 기본 「수량」 */
     placeholder?: string;
     name?: string;
     form?: string;

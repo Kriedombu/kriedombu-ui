@@ -64,7 +64,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "안내 내용 — 로그인 주소의 next는 앱이 정함"
     },
     "isPending": {
       "required": false,

@@ -827,10 +827,17 @@
     padding-inline-start: 32px;
     padding-top: 2px;
   }
+  /* 아래 슬롯 — 좌우는 메뉴(.kui-side-scroll)와 같은 16: 사람(88)의 얼굴 왼쪽 끝 = 메뉴 항목 상자 왼쪽 끝,
+     사용자 메뉴 버튼(AdminFrame user.items · data-row 행 버튼) 상자 = 메뉴 항목 상자. 버튼 안 여백은 0(원본 칸 px-3 · 트리거 px-2를 바꿈) */
   .kui-side-foot {
     flex: none;
-    padding: 8px 12px;
+    padding: 8px 16px;
     border-top: 1px solid var(--chrome-line);
+  }
+  /* 행 버튼의 시작 정렬만 받고, 높이는 버튼 기본(행 높이 --list-row-h를 쓰지 않음 — 사람 두 줄 36) */
+  .kui-side-foot .kui-button[data-row] {
+    min-height: var(--kui-c-h);
+    padding-inline: 0;
   }
   /* 접힘 — 아래 영역의 사람(88)은 얼굴 32만 가운데, 이름 · 역할은 숨은 글(대런 어드민 user-menu 접힘) */
   .kui-side-panel[data-rail] .kui-side-foot {
@@ -854,7 +861,25 @@
   /* 접힘 — 사용자 메뉴 버튼(셸 템플릿 AdminFrame user.items)도 아바타 32가 영역 40 가운데: 버튼 좌우 안 여백을 빼야
      얼굴이 안 여백 밖으로 밀리지 않는다(「얼굴 가운데」) */
   .kui-side-panel[data-rail] .kui-side-foot .kui-button {
+    justify-content: center;
     padding-inline: 0;
+  }
+  /* 좁은 너비 드로어(SideNav.Trigger) — 드로어 몸통 여백 없이 패널이 가장자리까지: 구분선이 끝까지 닿고 메뉴 · 아래 슬롯이 사이드바와 같은 선
+     (원본 어드민 mobile-menu Drawer.Dialog p-0). 제목 줄만 제 여백(--gut — × 자리는 끝 --space-7). 바탕은 드로어 바탕(--overlay) 하나로,
+     화면 아래 안전 영역은 패널이 비운다 */
+  .kui-sheet[data-fill] > .kui-sheet-in {
+    padding: 0;
+  }
+  .kui-sheet[data-fill] .kui-dialog-header[data-close] {
+    padding: var(--kui-gut) var(--kui-space-7) 0 var(--kui-gut);
+  }
+  .kui-sheet[data-fill] .kui-sheet-body {
+    margin: 0;
+    padding: 0;
+  }
+  .kui-side-panel[data-fill] {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: transparent;
   }
 
   /* 접힘 하위 패널 — 버튼 바로 뒤 DOM · popover="manual"로 맨 위 레이어. 패널 모양은 우리 Menu 패널(바탕 overlay · 그림자 · radius 카드 · 안 4),

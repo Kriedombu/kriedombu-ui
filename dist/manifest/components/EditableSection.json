@@ -18,13 +18,15 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "그룹 안의 이름"
     },
     "title": {
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "섹션 제목 — 제목(headingLevel, 기본 h3)이자 섹션 이름. 「수정」 버튼 · 수정 폼의 이름 「{title} 수정」에도 쓴다"
     },
     "headingLevel": {
       "required": false,
@@ -39,7 +41,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "보기와 수정 모두 보임"
     },
     "view": {
       "required": true,
@@ -66,7 +69,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "조절할 때"
     },
     "onEditingChange": {
       "required": false,
@@ -91,13 +95,15 @@
       "required": false,
       "tsType": {
         "name": "() => void"
-      }
+      },
+      "description": "성공 뒤 값을 다시 받기(앱)"
     },
     "defaultErrors": {
       "required": false,
       "tsType": {
         "name": "SaveErrors"
-      }
+      },
+      "description": "서버가 준 필드 오류 — 있으면 열린 채 시작하고 첫 오류 필드에 포커스(05 40-14)"
     }
   },
   "passthrough": [

@@ -24,19 +24,22 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "갈 주소 — 그림 링크(AppLink)"
     },
     "label": {
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "이름(「장바구니」) — 수는 뒤에 읽는다(「장바구니 4개」)"
     },
     "icon": {
       "required": true,
       "tsType": {
         "name": "ReactElement"
-      }
+      },
+      "description": "그림 20"
     },
     "count": {
       "required": false,
@@ -55,7 +58,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "좁은 너비(1024 아래)에서 접힌다 — 찜. 견적함 · 장바구니는 남는다"
     }
   },
   "passthrough": [

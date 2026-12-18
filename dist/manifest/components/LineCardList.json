@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "목록 이름"
     },
     "lines": {
       "required": true,
@@ -51,7 +52,8 @@
       "required": true,
       "tsType": {
         "name": "(id: string) => Promise<Result> | Result"
-      }
+      },
+      "description": "false(또는 던짐)면 복원하지 않고 실패를 얼럿에 보인다(05 30-17)"
     },
     "busyId": {
       "required": false,
@@ -60,13 +62,15 @@
       },
       "defaultValue": {
         "value": "null"
-      }
+      },
+      "description": "저장 중인 항목 — 모든 항목의 수량은 읽기 전용(앱이 useLineCard().isBusy로), 삭제는 aria-disabled(05 30-16)"
     },
     "empty": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "항목이 0개일 때 목록 대신 그릴 것 — 기본값 없음(주지 않으면 비어 있다)"
     }
   },
   "passthrough": [

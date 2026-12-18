@@ -31,7 +31,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "목록 이름"
     },
     "layout": {
       "required": false,
@@ -61,7 +62,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "다 지웠을 때(자리의 글이 남아 있는 동안은 나오지 않음)"
     }
   },
   "passthrough": [

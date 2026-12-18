@@ -41,19 +41,22 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "제목 — 없으면 code 404 · 403 · 500의 기본 제목, 그 밖이면 기본 문구(errorState.unknown)"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "제목 아래 설명 — 없으면 code 404 · 403 · 500의 기본 설명, 그 밖이면 나오지 않음"
     },
     "actions": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "뒤로(테두리) → 다시 시도 · 홈으로(주)"
     },
     "onRetry": {
       "required": false,
@@ -66,7 +69,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "다시 시도 글 — 기본 retry.label"
     },
     "retryIconPlacement": {
       "required": false,
@@ -91,13 +95,15 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "나중에 생긴 실패면 role=\"alert\""
     },
     "overline": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "제목 위 작은 글(4A 완료 형태의 「접수번호 A-012」 — --x · muted · tabular-nums). 큰 숫자(code)와 함께 쓰지 않는다"
     },
     "inShell": {
       "required": false,
@@ -106,13 +112,15 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "page를 셸(헤더 · 사이드바) 안에 놓을 때 — 전체 높이 대신 최소 높이 420(70 4A)"
     },
     "children": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "덧붙임 — 설명 아래 · 버튼 그룹 위(성공 + 경고의 65 얼럿 · 불러오는 중의 71 등)"
     },
     "focusTitle": {
       "required": false,
@@ -121,7 +129,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "그려지면 제목에 포커스(tabIndex -1) — 전체 페이지 안내(05 정한 것 34 「4A는 제목에 포커스」) · 앱 오류 화면(error.tsx · global-error.tsx · not-found.tsx).\n그리다 던져 화면이 바뀌면 누른 버튼이 사라져 포커스가 body로 떨어지고 스크린 리더는 말하지 않는다(세 엔진 잼)"
     }
   },
   "passthrough": [

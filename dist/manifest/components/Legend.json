@@ -31,7 +31,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "목록 이름(화면 읽기)"
     },
     "activeIndex": {
       "required": false,

@@ -21,6 +21,7 @@ export type NavItem = {
     icon?: ReactNode;
 };
 type NavListProps = DomProps & {
+    /** 메뉴 항목 — 지금 주소에 맞는 항목이 현재 페이지(aria-current="page") */
     items: readonly NavItem[];
     /** 지금 주소 — 안 주면 지금 주소로 고른다(currentHref) */
     current?: string | null;
@@ -29,6 +30,10 @@ type NavListProps = DomProps & {
     /** nav 이름 — 기본 nav.main */
     label?: string;
 };
+/** 굵어져도 너비가 그대로 — 굵은 글을 같은 셀에 숨겨 너비를 잡는다(content: attr(data-t) — 두 번 읽히지 않음) */
+export declare const NavLabel: ({ text }: {
+    text: string;
+}) => import("react").JSX.Element;
 export type NavLinksProps = NavListProps;
 export declare function NavLinks({ items, current, wideFrom, label, ...rest }: NavLinksProps): import("react").JSX.Element;
 export type NavDrawerProps = NavListProps & {
@@ -42,7 +47,9 @@ export type NavDrawerProps = NavListProps & {
 };
 declare function NavDrawerRoot({ items, current, wideFrom, label, title, children, isOpen, defaultOpen, onOpenChange, ...rest }: NavDrawerProps): import("react").JSX.Element;
 export type NavDrawerRowProps = DomProps & {
+    /** 갈 주소 — 앱 링크(AppLink) */
     href: string;
+    /** 글 앞 그림(장식 — 읽지 않음) */
     icon?: ReactNode;
     children: string;
 };
@@ -52,6 +59,7 @@ export declare const NavDrawer: typeof NavDrawerRoot & {
     Row: typeof NavDrawerRow;
 };
 export type HeaderIconLinkProps = DomProps & {
+    /** 갈 주소 — 그림 링크(AppLink) */
     href: string;
     /** 이름(「장바구니」) — 수는 뒤에 읽는다(「장바구니 4개」) */
     label: string;

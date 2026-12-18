@@ -40,7 +40,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3)"
     },
     "name": {
       "required": false,
@@ -79,7 +80,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "도움말 — 필드 아래 글 자리. 오류 · 주의 글이 있으면 그 글이 대신 나온다"
     },
     "errorMessage": {
       "required": false,
@@ -107,7 +109,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "숫자 글(제어됨) — 숫자 아닌 글자는 버리고 maxLength 자리까지만 쓴다"
     },
     "defaultValue": {
       "required": false,
@@ -122,7 +125,8 @@
       "required": false,
       "tsType": {
         "name": "(v: string) => void"
-      }
+      },
+      "description": "자리가 바뀔 때 숫자만 남긴 글 — 저장 중 · 비활성이면 부르지 않음"
     },
     "maxLength": {
       "required": false,

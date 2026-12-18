@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 export type DetailItem = {
+    /** 이름 — 이름 · 값 목록의 dt(값은 value) */
     label: ReactNode;
     /** null · undefined · 빈 글이면 「—」 */
     value?: ReactNode;

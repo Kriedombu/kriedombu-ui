@@ -67,19 +67,22 @@
       "required": false,
       "tsType": {
         "name": "(page: number) => string"
-      }
+      },
+      "description": "클라이언트에서 — 페이지마다 주소"
     },
     "label": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "한 화면에 둘이면 다르게"
     },
     "unit": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "요약의 단위(기본 「건」)"
     },
     "siblings": {
       "required": false,
@@ -88,19 +91,22 @@
       },
       "defaultValue": {
         "value": "1"
-      }
+      },
+      "description": "지금 앞뒤 번호 수"
     },
     "onNavigate": {
       "required": false,
       "tsType": {
         "name": "(page: number, event: MouseEvent<HTMLAnchorElement>) => void"
-      }
+      },
+      "description": "같은 탭 이동만(보조 키 · 가운데 버튼은 호출하지 않음)"
     },
     "scrollTargetId": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "넘긴 뒤 맨 위를 맞출 목록 — 없으면 문서 순서로 바로 앞의 39 · 42"
     },
     "pageSizes": {
       "required": false,

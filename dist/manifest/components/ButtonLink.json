@@ -39,7 +39,8 @@
       "required": false,
       "tsType": {
         "name": "\"danger\""
-      }
+      },
+      "description": "outline · ghost · text에서 글만 위험색"
     },
     "fullWidth": {
       "required": false,
@@ -48,7 +49,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "true 늘 꽉 · narrow 부모 480 이하에서만"
     },
     "startIcon": {
       "required": false,
@@ -83,7 +85,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "false면 이동 뒤 위치 그대로"
     },
     "target": {
       "required": false,
@@ -96,7 +99,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "새 탭일 때 화면 읽기에만"
     },
     "download": {
       "required": false,
@@ -109,13 +113,15 @@
       "required": false,
       "tsType": {
         "name": "() => void"
-      }
+      },
+      "description": "내려받기를 누를 때 한 번 — 시작 알림은 앱"
     },
     "describedBy": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "옆의 안내 글 id"
     }
   },
   "passthrough": [

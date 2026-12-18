@@ -47,7 +47,8 @@
       "required": false,
       "tsType": {
         "name": "(value: BankValue) => void"
-      }
+      },
+      "description": "은행을 고르거나 기타 이름을 칠 때 — 둘을 함께 담은 새 값"
     },
     "otherMaxLength": {
       "required": false,
@@ -63,13 +64,15 @@
       },
       "defaultValue": {
         "value": "{}"
-      }
+      },
+      "description": "필드마다의 오류 — 한 번에 하나만 보인다(기타면 이름 쪽)"
     },
     "label": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "기본 「은행」"
     },
     "isRequired": {
       "required": false,
@@ -84,7 +87,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "고르기 필드의 폼 이름 — 이름 필드는 {name}Other"
     },
     "form": {
       "required": false,
@@ -102,7 +106,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "31을 따른다(react-aria Select에는 읽기 전용이 없어 31이 막는다)"
     },
     "isPending": {
       "required": false,

@@ -305,7 +305,9 @@ function SideNavBase(props) {
 export function SideNavTrigger(rest) {
     const copy = useCopy();
     const { props } = useSideNav("SideNav.Trigger(SideNavTrigger)");
-    return (_jsx("span", { ...domProps(rest, "side-nav-trigger"), "data-wide-from": props.wideFrom ?? 768, className: "kui-side-trigger", children: _jsx(Drawer, { placement: "left", size: "menu", title: copy.nav.dialog, closeLabel: copy.nav.close, trigger: _jsx(IconButton, { variant: "ghost", tooltip: false, label: copy.nav.open, icon: _jsx(MenuIcon, { size: 20 }) }), children: _jsx(Panel, { fill: true }) }) }));
+    return (_jsx("span", { ...domProps(rest, "side-nav-trigger"), "data-wide-from": props.wideFrom ?? 768, className: "kui-side-trigger", children: _jsx(Drawer
+        // 패널이 드로어 가장자리까지 — 드로어 몸통 여백 없이 사이드바와 같은 모양(원본 어드민 mobile-menu p-0)
+        , { "data-fill": "", placement: "left", size: "menu", title: copy.nav.dialog, closeLabel: copy.nav.close, trigger: _jsx(IconButton, { variant: "ghost", tooltip: false, label: copy.nav.open, icon: _jsx(MenuIcon, { size: 20 }) }), children: _jsx(Panel, { fill: true }) }) }));
 }
 /** 상단 바 접기 · 펼치기 버튼 — 넓은 너비에서만. SideNav.RailToggle과 같다 */
 export function SideNavRailToggle(rest) {

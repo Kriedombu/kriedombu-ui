@@ -3,9 +3,12 @@ import type { DomProps } from "../core/dom-props.ts";
 export type SliderProps = DomProps & {
     label?: ReactNode;
     "aria-label"?: string;
+    /** 도움말 — 슬라이더 아래 글, 설명으로 이어 읽힌다 */
     description?: ReactNode;
+    /** 지금 값(제어됨) — 없으면 defaultValue(기본 minValue)에서 시작해 안에서 든다 */
     value?: number;
     defaultValue?: number;
+    /** 끄는 동안 · 키마다 바뀐 값 — 저장 중이면 부르지 않음. 놓았을 때만 알려면 onChangeEnd */
     onChange?: (v: number) => void;
     /** 끌기를 놓았을 때 · 키 한 번마다 */
     onChangeEnd?: (v: number) => void;

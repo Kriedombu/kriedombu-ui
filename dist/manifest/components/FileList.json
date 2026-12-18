@@ -31,7 +31,8 @@
       "required": false,
       "tsType": {
         "name": "RefObject<HTMLElement | null>"
-      }
+      },
+      "description": "항목을 다 지웠을 때 포커스 — 올리기 버튼"
     }
   },
   "passthrough": [

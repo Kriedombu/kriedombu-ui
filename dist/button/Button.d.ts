@@ -28,5 +28,7 @@ export type ButtonProps = DomProps & {
     startIcon?: ReactNode;
     endIcon?: ReactNode;
     ref?: Ref<HTMLButtonElement>;
-} & Pick<AriaButtonProps, "type" | "name" | "value" | "form" | "formAction" | "isDisabled" | "onPress" | "autoFocus" | "slot">;
+    /** 폼으로 보낼 때 name과 짝이 되는 값 — 같은 name의 제출 버튼 여럿 가운데 누른 것을 받는 쪽이 가린다 */
+    value?: AriaButtonProps["value"];
+} & Pick<AriaButtonProps, "type" | "name" | "form" | "formAction" | "isDisabled" | "onPress" | "autoFocus" | "slot">;
 export declare function Button({ children, variant, tone, size, fullWidth, isPending: ownPending, pendingLabel, showPendingLabel, spinnerPlacement, labels, startIcon, endIcon, type, name, value, form, formAction, isDisabled: ownDisabled, onPress, autoFocus, slot, ref, ...rest }: ButtonProps): import("react").JSX.Element;

@@ -47,7 +47,8 @@
       "required": false,
       "tsType": {
         "name": "(value: number) => void"
-      }
+      },
+      "description": "이전 · 다음 버튼을 누를 때 새 번호(1 – total) — 끝을 넘지 않는다. prevHref · nextHref를 주면 링크라 부르지 않음"
     },
     "prevHref": {
       "required": false,

@@ -1,6 +1,10 @@
 import { type AnchorHTMLAttributes, type ElementType, type ReactNode, type Ref } from "react";
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
     ref?: Ref<HTMLAnchorElement>;
+    /** <a>의 title — 포인터를 올리면 브라우저가 띄우는 보조 글. 링크의 이름은 안쪽 글이 정한다(이 값으로 대신하지 않는다) */
+    title?: AnchorHTMLAttributes<HTMLAnchorElement>["title"];
+    /** <a>로 그대로 넘긴다 — HTML 속성 형에서 물려받았고 링크에는 바뀌는 값이 없어 쓸 일이 없다 */
+    onChange?: AnchorHTMLAttributes<HTMLAnchorElement>["onChange"];
     /** 앱 링크의 이동 뒤 위치(Next의 scroll) — 기본 링크에는 전달하지 않는다 */
     scroll?: boolean;
     prefetch?: boolean;

@@ -24,7 +24,8 @@
       "required": false,
       "tsType": {
         "name": "Omit<PageHeader, \"band\"> & { band?: never }"
-      }
+      },
+      "description": "헤더 행 — 밴드 헤더(band)는 받지 않음: 화면 높이 템플릿이라 헤더 영역이 목록 영역 위 한 줄(밴드 헤더는 목록 · 상세 · 폼 · 개요 템플릿)"
     },
     "list": {
       "required": true,
@@ -61,7 +62,8 @@
       "required": false,
       "tsType": {
         "name": "Ref<HTMLDivElement>"
-      }
+      },
+      "description": "루트 요소(너비를 측정하는 앱 — ResizeObserver)"
     }
   },
   "passthrough": [

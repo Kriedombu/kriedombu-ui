@@ -18,19 +18,22 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "값 아래 설명"
     },
     "label": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 — 이름 · 값 목록의 dt(값은 value)"
     },
     "value": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "null · undefined · 빈 글이면 「—」"
     },
     "action": {
       "required": false,
@@ -43,7 +46,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "화면에서만(배송 메모)"
     },
     "id": {
       "required": false,

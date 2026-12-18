@@ -61,7 +61,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "card의 제목 위 짧은 글(분류 · 상태)"
     },
     "orientation": {
       "required": false,
@@ -74,19 +75,22 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "tile의 그림(24 · 선 1.6)"
     },
     "status": {
       "required": false,
       "tsType": {
         "name": "\"todo\" | \"done\""
-      }
+      },
+      "description": "할 일 · 끝남(05 여쭘-5) — 할 일은 흰 바탕 + 선, 끝남은 회색 + 체크와 글"
     },
     "statusText": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "상태 글(「완료」) — 앱. 링크 이름에 들어간다"
     },
     "isPending": {
       "required": false,
@@ -95,7 +99,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "이동 중 — 흐리지 않고, 다시 눌러도 나가지 않는다"
     }
   },
   "passthrough": [

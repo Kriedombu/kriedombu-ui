@@ -27,13 +27,15 @@
       },
       "defaultValue": {
         "value": "320"
-      }
+      },
+      "description": "사이드 영역 너비"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "두 열 — 둘째가 비면 한 열(filter는 첫째가 왼쪽 패널 · aside asideAt=\"start\"는 첫째가 시작 쪽 사이드 영역)"
     },
     "layout": {
       "required": false,
@@ -53,6 +55,7 @@
       "defaultValue": {
         "value": "\"end\""
       },
+      "description": "사이드 영역 쪽 — end 끝(기본 · 둘째 자식) · start 시작(첫째 자식 — 좁은 그림 + 글. DOM 순서 = 보이는 순서 · 너비 · 임계값은 그대로 · 쌓이면 시작 열이 위에서 제 너비 그대로 시작선 맞춤 — Primer PageLayout.Pane position)\n사이드 영역 쪽은 aside만",
       "only": "유니언 멤버 1"
     }
   },

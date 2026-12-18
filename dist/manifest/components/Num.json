@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "앱이 쉼표까지 만든 글"
     },
     "isStrong": {
       "required": false,

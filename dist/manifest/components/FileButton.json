@@ -33,7 +33,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 겉모습은 그대로, 키만 막는다(05 20-3)"
     },
     "isDisabled": {
       "required": false,
@@ -66,13 +67,15 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "도움말 — 필드 아래 글 자리. 오류 · 주의 글이 있으면 그 글이 대신 나온다"
     },
     "errorMessage": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "오류 글 — 도움말 자리에 나오고, 주면 isInvalid 없이도 필드가 오류 상태. 주의 · 도움말보다 먼저"
     },
     "isRequired": {
       "required": false,
@@ -100,13 +103,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "형식 오류 글에 쓸 이름 — 없으면 accept"
     },
     "maxSize": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "한 파일 최대 크기(바이트)"
     },
     "buttonLabel": {
       "required": false,
@@ -150,7 +155,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "처리 중에 읽는 글 — 없으면 「{이름} 읽는 중…」"
     }
   },
   "passthrough": [

@@ -22,6 +22,7 @@ export type SearchFieldProps = DomProps & {
     autoFocus?: boolean;
     /** 자바스크립트 없이 GET으로 갈 때 */
     name?: string;
+    /** 폼이 GET으로 갈 주소 — onSearch가 없을 때만 폼이 그대로 나간다(검색어는 앞뒤 빈칸을 뗌 · keep은 숨은 값으로) */
     action?: string;
     keep?: Record<string, string | undefined>;
 };

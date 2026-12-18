@@ -1,6 +1,8 @@
 import { type ReactElement, type ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 import { type NavItem } from "../nav/TopNav.tsx";
+import { type SiteFrameSettings } from "./site-settings.tsx";
+import { type SiteFrameSectionNav } from "./site-section-nav.tsx";
 import type { UserMenuGroup } from "./types.ts";
 /** 헤더 오른쪽 아이콘 링크(장바구니 · 견적함 — 수가 붙음) */
 export type SiteFrameTool = {
@@ -48,8 +50,10 @@ export type SiteBarProps = {
     tools: readonly SiteFrameTool[];
     themeToggle: boolean;
     search?: SiteFrameSearch;
+    settings?: SiteFrameSettings;
+    sectionNav?: SiteFrameSectionNav;
     action?: SiteFrameAction;
     account?: SiteFrameAccount;
 };
 /** 웹 셸 헤더 — 슬롯 · 순서 · 좁은 너비 옮김은 템플릿이 정하고 앱은 데이터만 전달한다 */
-export declare function SiteBar({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, action, account, }: SiteBarProps): import("react").JSX.Element;
+export declare function SiteBar({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, settings, sectionNav, action, account, }: SiteBarProps): import("react").JSX.Element;

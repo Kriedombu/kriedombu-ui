@@ -25,13 +25,15 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "갈 주소 — 앱 링크(AppLink)"
     },
     "icon": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "글 앞 그림(장식 — 읽지 않음)"
     },
     "children": {
       "required": true,

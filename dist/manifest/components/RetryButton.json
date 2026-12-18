@@ -40,7 +40,8 @@
       },
       "defaultValue": {
         "value": "\"outline\""
-      }
+      },
+      "description": "오류 화면의 주요 액션은 primary"
     },
     "size": {
       "required": false,
@@ -49,7 +50,8 @@
       },
       "defaultValue": {
         "value": "\"md\""
-      }
+      },
+      "description": "md 버튼 높이(--kui-c-h) · sm 얇은 버튼(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 다이얼로그(66)은 sm"
     },
     "iconPlacement": {
       "required": false,

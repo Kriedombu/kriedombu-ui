@@ -31,7 +31,8 @@
       "required": false,
       "tsType": {
         "name": "StatusTone"
-      }
+      },
+      "description": "주면 69 배지 형태"
     }
   },
   "passthrough": [

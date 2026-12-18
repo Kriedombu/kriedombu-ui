@@ -52,7 +52,8 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "사이드바 56으로 접힘(제어) — SideNav isRail"
     },
     "defaultIsRail": {
       "required": false,
@@ -65,19 +66,22 @@
       "required": false,
       "tsType": {
         "name": "(isRail: boolean) => void"
-      }
+      },
+      "description": "접기 · 펼치기를 바꿀 때 — 앱이 쿠키에 적는다(패키지는 저장하지 않음)"
     },
     "current": {
       "required": false,
       "tsType": {
         "name": "string | null"
-      }
+      },
+      "description": "사이드 내비게이션의 지금 위치(href) — 안 주면 NavLocation 주소로 가장 구체적인 링크 하나 · null이면 없음"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "본문(템플릿 — ListPage · DetailPage …)"
     }
   },
   "passthrough": [

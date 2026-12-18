@@ -1156,7 +1156,7 @@
     background: var(--sel);
   }
   /* 38 지금 것 — 옅은 강조 바탕(accent-soft) · 강조 선(accent) · 600. 중립(sel + sel-border)은 회색이라 다른 칩과 구별되지 않았다
-     (사용자 판정 2026-12-07 「회색 말고 배경색은 옅은 포인트컬러, 테두리도 포인트컬러」). 글은 본문색 그대로 */
+     (사용자 판정 2026-12-07). 글은 본문색 그대로 */
   .kui-chip[aria-current="page"] {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -1271,7 +1271,7 @@
     min-width: 0;
     max-width: 100%;
   }
-  /* 38 칩 높이 24 — 37 필터 칩과 같은 값(밀도마다 그대로). 32는 두꺼웠다(사용자 판정 2026-12-07 「버튼도 더 얇게」) */
+  /* 38 칩 높이 24 — 37 필터 칩과 같은 값(밀도마다 그대로). 32는 두꺼웠다(사용자 판정 2026-12-07) */
   .kui-status-tabs .kui-chip {
     min-height: var(--kui-space-5);
   }

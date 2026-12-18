@@ -31,7 +31,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "메뉴 이름"
     },
     "sections": {
       "required": true,
@@ -44,7 +45,8 @@
       "required": false,
       "tsType": {
         "name": "{ label: string; badge?: ReactNode }"
-      }
+      },
+      "description": "맨 위 이름 항목(눌리지 않음)"
     },
     "onAction": {
       "required": false,

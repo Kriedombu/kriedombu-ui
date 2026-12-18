@@ -34,7 +34,7 @@ function AdminUser({ user }) {
     const { name, description, avatar, items } = user;
     if (!items?.length)
         return _jsx(Person, { name: name, description: description, src: avatar });
-    const button = (_jsx(Button, { variant: "ghost", fullWidth: true, "aria-label": copy.userMenuFor([name, description].filter(Boolean).join(" ")), "data-slot": "admin-user", children: _jsx(Person, { size: "sm", name: name, description: description, src: avatar }) }));
+    const button = (_jsx(Button, { variant: "ghost", fullWidth: true, "data-row": "", "aria-label": copy.userMenuFor([name, description].filter(Boolean).join(" ")), "data-slot": "admin-user", children: _jsx(Person, { size: "sm", name: name, description: description, src: avatar }) }));
     return (_jsx(UserMenu, { items: items, placement: "top start", trigger: isRail ? (_jsx(Tooltip, { content: name, delay: 0, describes: false, placement: "end", offset: 8, children: button })) : (button) }));
 }
 /** 사이드바에 내린 만큼(--_scrolled)을 적는다 — 템플릿 위 밴드(--kui-top-h)가 보이는 동안 사이드바를 그만큼 줄이는 데 쓴다(templates.css).

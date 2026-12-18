@@ -8,7 +8,7 @@
 | [컴포넌트 매니페스트](#component-manifest) | 컴포넌트마다 사용할 때, 속성, 코드 예, 놓일 위치 | `dist/manifest/` |
 | [예제 페이지](#example-pages) | 템플릿마다 정답 예 페이지 | `dist/examples/` |
 | [앱 AGENTS.md 샘플](#sample-app-agentsmd) | 읽을 경로와 끝내기 전 검사 명령 | `dist/manifest/AGENTS.md` |
-| [컴포지션 린트](./checks.md#composition-lint) | 16규칙 — 메시지마다 대신 쓸 컴포넌트 | `kriedombu-ui/eslint` |
+| [컴포지션 린트](./checks.md#composition-lint) | 17규칙 — 메시지마다 대신 쓸 컴포넌트 | `kriedombu-ui/eslint` |
 | [컴포지션 검사, 렌더 검사](./checks.md#composition-check) | 컴포넌트 오버라이드, 그려진 페이지 | `kriedombu-ui check`, `render` |
 | [Claude Code 훅](#claude-code-hooks) | 고칠 때마다 린트, 끝낼 때 검사 | `kriedombu-ui/claude-settings.json` |
 

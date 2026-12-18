@@ -12,6 +12,7 @@ export type SegmentedControlProps = ChoiceFieldProps & {
     /** null이면 아무것도 선택하지 않음 */
     value?: string | null;
     defaultValue?: string | null;
+    /** 고른 세그먼트가 바뀔 때 새 값 — 하이드레이션 전에 누른 세그먼트는 붙은 직후 받는다. 읽기 전용 · 저장 중에는 바뀌지 않음 */
     onChange?: (value: string | null) => void;
     /** 같은 너비로 채움 */
     fullWidth?: boolean;

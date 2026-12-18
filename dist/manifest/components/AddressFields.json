@@ -40,7 +40,8 @@
       "required": false,
       "tsType": {
         "name": "(v: AddressValue) => void"
-      }
+      },
+      "description": "우편번호 · 주소 · 상세 주소 가운데 하나가 바뀔 때 세 칸을 함께 담은 새 값 — 검색 다이얼로그에서 고르면 우편번호 · 주소가 한 번에"
     },
     "postcode": {
       "required": true,
@@ -56,7 +57,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "false(회사 주소) — 주소 필드는 눌러도 열리지 않고 Tab에서 빠진다"
     },
     "errors": {
       "required": false,
@@ -75,7 +77,8 @@
       },
       "defaultValue": {
         "value": "NAMES"
-      }
+      },
+      "description": "폼 이름"
     },
     "form": {
       "required": false,
@@ -87,13 +90,15 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "주소 필드의 라벨(회사 꼴은 앱의 글)"
     },
     "maxLengths": {
       "required": false,
       "tsType": {
         "name": "{ address?: number; detail?: number }"
-      }
+      },
+      "description": "길이 상한 — 앱"
     },
     "isRequired": {
       "required": false,
@@ -130,7 +135,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "저장 중 — 모양 그대로, 다이얼로그가 열리지 않는다"
     }
   },
   "passthrough": [

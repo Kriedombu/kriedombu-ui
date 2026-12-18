@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "DomProps & { name: string; href: string; logo?: ReactNode }"
-      }
+      },
+      "description": "로고 — 이름 · 첫 화면 주소 · 그림(장식)"
     },
     "nav": {
       "required": true,
@@ -37,7 +38,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "드로어 헤더"
     },
     "navWideFrom": {
       "required": false,
@@ -46,7 +48,8 @@
       },
       "defaultValue": {
         "value": "1024"
-      }
+      },
+      "description": "가로 메뉴가 보이기 시작하는 컨테이너 너비(기본 1024). 이 아래는 메뉴 · 모드 · 계정이 드로어로 간다"
     },
     "tools": {
       "required": false,
@@ -55,7 +58,8 @@
       },
       "defaultValue": {
         "value": "[]"
-      }
+      },
+      "description": "헤더 오른쪽 아이콘 링크"
     },
     "themeToggle": {
       "required": false,
@@ -64,7 +68,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "라이트 · 다크 버튼(기본 보임 — 좁으면 드로어 항목)"
     },
     "search": {
       "required": false,
@@ -72,6 +77,20 @@
         "name": "SiteFrameSearch"
       },
       "description": "헤더 검색 데이터(action 결과 주소 — 질의 없이 · label · placeholder · name) — 영역 1024부터 넓은 필드, 아래는 돋보기 → 위 드로어"
+    },
+    "settings": {
+      "required": false,
+      "tsType": {
+        "name": "SiteFrameSettings"
+      },
+      "description": "보기 설정 — 헤더 아이콘 버튼 → 팝오버(좁으면 드로어 안 같은 묶음). 선택지는 주소를 바꾸는 링크(기록을 더하지 않음 · 스크롤 그대로) — 데이터만 받는다"
+    },
+    "sectionNav": {
+      "required": false,
+      "tsType": {
+        "name": "SiteFrameSectionNav"
+      },
+      "description": "영역 문서 메뉴 — 좁은 너비의 메뉴 드로어 안 주 메뉴 아래(지금 영역의 문서 목록 · 묶음은 접힘, 지금 위치를 품은 묶음만 펼침). 넓은 너비의 문서 사이드바는 화면이 그린다 — 데이터만 받는다"
     },
     "action": {
       "required": false,
@@ -91,7 +110,8 @@
       "required": false,
       "tsType": {
         "name": "SiteFrameTop"
-      }
+      },
+      "description": "헤더 위 밴드 — 붙은 헤더 밖, 내리면 사라짐"
     },
     "footer": {
       "required": true,
@@ -104,7 +124,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "본문(템플릿 — ListPage · DetailPage …)"
     }
   },
   "passthrough": [

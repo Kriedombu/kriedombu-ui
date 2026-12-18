@@ -49,7 +49,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "다이얼로그 제목 — 다이얼로그의 이름"
     },
     "children": {
       "required": true,
@@ -68,7 +69,8 @@
       "required": false,
       "tsType": {
         "name": "RefObject<HTMLElement | null>"
-      }
+      },
+      "description": "연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문)"
     },
     "kind": {
       "required": false,
@@ -90,6 +92,7 @@
       "tsType": {
         "name": "boolean"
       },
+      "description": "참이면 닫을 때 이탈 확인",
       "only": "kind=form"
     },
     "isPending": {
@@ -97,6 +100,7 @@
       "tsType": {
         "name": "boolean"
       },
+      "description": "쓰는 쪽이 정하면 안의 상태를 쓰지 않는다 — 처리 중이 끝나면(error가 없으면) 닫힌다",
       "only": "kind=form"
     },
     "pendingLabel": {
@@ -111,6 +115,7 @@
       "tsType": {
         "name": "SpinnerPlacement"
       },
+      "description": "처리 중 글 옆 스피너의 위치(1 Button spinnerPlacement)",
       "only": "kind=form"
     },
     "submitLabel": {
@@ -132,6 +137,7 @@
       "tsType": {
         "name": "\"primary\" | \"danger\""
       },
+      "description": "되돌릴 수 없는 입력(정지 · 취소 요청)은 danger",
       "only": "kind=form"
     },
     "error": {
@@ -139,6 +145,7 @@
       "tsType": {
         "name": "DialogError | null"
       },
+      "description": "거절 이유({ title · detail · action }) — 본문 끝 위험 얼럿. 실패했는데 없으면 오류 필드로 포커스, 오류 필드도 없으면 기본 실패 글",
       "only": "kind=form"
     }
   },

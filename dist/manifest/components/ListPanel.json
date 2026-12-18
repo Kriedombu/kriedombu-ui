@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "툴바와 검색 필드의 이름(05 30-33) — 「주문 필터」"
     },
     "toolbar": {
       "required": false,
@@ -37,7 +38,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "오른쪽 끝의 정렬(31 SortMenu)"
     },
     "conditions": {
       "required": false,
@@ -57,13 +59,15 @@
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "서버가 주면 「결과 n건 / 전체 n건」"
     },
     "unit": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "결과 수 뒤 단위 — 기본 「건」"
     },
     "isLoading": {
       "required": false,
@@ -72,13 +76,15 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "불러오는 동안 결과 수는 앞 수를 지키고 다 온 뒤 한 번 읽음(05 30-35)"
     },
     "children": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "표(39 variant=\"flush\")"
     },
     "pagination": {
       "required": false,

@@ -1,5 +1,6 @@
 import { type DomProps } from "../core/dom-props.ts";
 export type MeterProps = DomProps & {
+    /** 이름 — 바의 읽는 이름. hideLabel이면 보이지 않고 읽기만 */
     label: string;
     value: number;
     maxValue?: number;

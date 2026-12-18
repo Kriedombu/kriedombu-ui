@@ -25,31 +25,36 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "항목 이름 — 한 줄 말줄임(잘렸을 때만 툴팁). −/+ · 제거 버튼의 읽는 이름에도 들어간다"
     },
     "href": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "이름을 누르면 가는 곳"
     },
     "note": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "재고 적음 같은 보조 텍스트"
     },
     "amount": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "금액"
     },
     "quantity": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "「2묶음」"
     },
     "onLess": {
       "required": false,
@@ -67,7 +72,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "더 줄일 수 없는 이유 — 있으면 눌러도 나가지 않고 이름에 붙는다"
     },
     "moreLock": {
       "required": false,

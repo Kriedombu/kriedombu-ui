@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "켜짐과 꺼짐이 같은 글(「알림 받기」)"
     },
     "isSelected": {
       "required": false,
@@ -91,7 +92,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "켜졌을 때 폼에 나갈 값(name과 함께) — 없으면 「on」"
     }
   },
   "passthrough": [

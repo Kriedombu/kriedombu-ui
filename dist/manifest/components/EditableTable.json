@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "표 이름(숨은 caption)"
     },
     "columns": {
       "required": true,
@@ -44,7 +45,8 @@
       "required": true,
       "tsType": {
         "name": "(rowId: string, colId: string, value: string) => void"
-      }
+      },
+      "description": "글자마다"
     },
     "onCommit": {
       "required": false,
@@ -64,7 +66,8 @@
       "required": false,
       "tsType": {
         "name": "{ label: string }"
-      }
+      },
+      "description": "행 끝 버튼 — 있으면 그 버튼과 마지막 셀의 Enter가 onSubmitRow(05 30-29)"
     },
     "onSubmitRow": {
       "required": false,
@@ -94,7 +97,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "행이 0개일 때 표 대신 — 기본 「표시할 항목이 없습니다」 빈 상태(line)"
     }
   },
   "passthrough": [

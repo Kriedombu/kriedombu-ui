@@ -69,19 +69,22 @@
       "required": false,
       "tsType": {
         "name": "boolean"
-      }
+      },
+      "description": "안의 링크를 누르거나 폼을 보내면 닫힘"
     },
     "closeLabel": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "× 이름"
     },
     "count": {
       "required": false,
       "tsType": {
         "name": "number"
-      }
+      },
+      "description": "트리거에 붙는 걸린 조건 수 — 0이면 없음"
     },
     "hasHandle": {
       "required": false,

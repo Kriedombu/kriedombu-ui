@@ -34,13 +34,15 @@
       },
       "defaultValue": {
         "value": "2"
-      }
+      },
+      "description": "기본 2"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "제목 아래 보조 글"
     },
     "action": {
       "required": false,
@@ -53,7 +55,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "버튼 이름 앞말 — 없으면 글 제목, 그것도 없으면 「슬라이드」"
     },
     "controls": {
       "required": false,
@@ -82,7 +85,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "이전 · 다음 버튼(기본 켬 — 터치에서는 점만)"
     },
     "hasDots": {
       "required": false,
@@ -98,7 +102,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "항목마다 li"
     }
   },
   "passthrough": [

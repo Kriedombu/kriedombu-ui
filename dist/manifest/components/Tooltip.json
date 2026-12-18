@@ -25,7 +25,8 @@
       "required": true,
       "tsType": {
         "name": "ReactElement<{ \"aria-describedby\"?: string }>"
-      }
+      },
+      "description": "포커스를 받는 요소 하나"
     },
     "placement": {
       "required": false,
@@ -82,7 +83,8 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "터치로 눌러도 연다(잘린 글)"
     }
   },
   "passthrough": [],

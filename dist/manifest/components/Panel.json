@@ -52,7 +52,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "제목이 없을 때의 이름"
     },
     "as": {
       "required": false,
@@ -65,7 +66,8 @@
       "required": false,
       "tsType": {
         "name": "Ref<HTMLHeadingElement>"
-      }
+      },
+      "description": "앱이 제목에 포커스를 보낼 때 — 주면 제목이 tabIndex=-1"
     },
     "children": {
       "required": false,

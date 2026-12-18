@@ -39,7 +39,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "상품 이름 = 링크의 읽는 이름"
     },
     "headingLevel": {
       "required": false,
@@ -54,13 +55,15 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 위 짧은 글(분류 · 상태 칩) — 링크 영역"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "규격 아래 설명 — 두 줄까지 · 링크 영역"
     },
     "code": {
       "required": false,
@@ -78,25 +81,29 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "재고 배지 · 신상품 · 반품 불가 — 값 영역(링크 밖), 링크의 설명으로 이어진다(05 40-5). 모두 티켓으로 그린다(글만 전달하면 무채 티켓).\n세로 형태 photo는 사진 안 오른쪽 위, media · 가로 형태는 값 다음 줄(그림 위 글을 가리지 않게)"
     },
     "price": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "값 그룹(84 Price) 또는 손님 · 승인 전 안내"
     },
     "action": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "값 아래(수량 필드 등) — 링크 밖"
     },
     "variant": {
       "required": false,
       "tsType": {
         "name": "ProductCardVariant"
-      }
+      },
+      "description": "variant — flush 사진 위 끝까지(기본) · inset 안쪽 여백 둘레. 94 CardGrid 안에서는 적지 않는다(그리드 cardVariant를 따름)"
     },
     "ratio": {
       "required": false,

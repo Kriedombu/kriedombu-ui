@@ -4,6 +4,10 @@ import { type DomProps } from "../core/dom-props.ts";
 import { type FooterLink } from "../nav/Footer.tsx";
 import { type NavItem } from "../nav/TopNav.tsx";
 import { type SiteFrameAccount, type SiteFrameAction, type SiteFrameSearch, type SiteFrameTool } from "./site-bar.tsx";
+import type { SiteFrameSectionNav } from "./site-section-nav.tsx";
+import type { SiteFrameSettings } from "./site-settings.tsx";
+export type { SiteFrameSectionNav, SiteFrameSectionNavGroup, } from "./site-section-nav.tsx";
+export type { SiteFrameSettingGroup, SiteFrameSettingOption, SiteFrameSettings, } from "./site-settings.tsx";
 export type { SiteFrameAccount, SiteFrameAction, SiteFrameSearch, SiteFrameTool, } from "./site-bar.tsx";
 /** 헤더 위 밴드 — 55 Banner strip 데이터. 사이트 공지 · 체험 안내처럼 모든 페이지에 같은 한 줄 */
 export type SiteFrameTop = {
@@ -50,6 +54,10 @@ export type SiteFrameProps = DomProps & {
     themeToggle?: boolean;
     /** 헤더 검색 — 넓으면 필드, 좁으면 돋보기 → 위 드로어 */
     search?: SiteFrameSearch;
+    /** 보기 설정 — 헤더 아이콘 버튼 → 팝오버(좁으면 드로어 안 같은 묶음). 선택지는 주소를 바꾸는 링크(기록을 더하지 않음 · 스크롤 그대로) — 데이터만 받는다 */
+    settings?: SiteFrameSettings;
+    /** 영역 문서 메뉴 — 좁은 너비의 메뉴 드로어 안 주 메뉴 아래(지금 영역의 문서 목록 · 묶음은 접힘, 지금 위치를 품은 묶음만 펼침). 넓은 너비의 문서 사이드바는 화면이 그린다 — 데이터만 받는다 */
+    sectionNav?: SiteFrameSectionNav;
     /** 주요 액션 — solid 버튼 하나(컨테이너 640부터 헤더, 아래는 드로어 항목) */
     action?: SiteFrameAction;
     /** 계정 메뉴(로그인한 때) — 이니셜 + 이름 메뉴 버튼 */
@@ -62,4 +70,4 @@ export type SiteFrameProps = DomProps & {
     children: ReactNode;
 };
 /** 웹 셸 템플릿 */
-export declare function SiteFrame({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, action, account, top, footer, children, ...rest }: SiteFrameProps): import("react").JSX.Element;
+export declare function SiteFrame({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, settings, sectionNav, action, account, top, footer, children, ...rest }: SiteFrameProps): import("react").JSX.Element;

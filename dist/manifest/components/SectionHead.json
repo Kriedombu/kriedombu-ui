@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "섹션 제목 — 제목 요소(level, 기본 h2)"
     },
     "level": {
       "required": false,
@@ -33,13 +34,15 @@
       },
       "defaultValue": {
         "value": "2"
-      }
+      },
+      "description": "기본 h2"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "제목 아래 보조 글(문단)"
     },
     "action": {
       "required": false,

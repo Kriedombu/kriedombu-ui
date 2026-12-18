@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "그림 이름(svg title)이기도 하다"
     },
     "headingLevel": {
       "required": false,
@@ -46,7 +47,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "데이터가 없을 때 이미지 영역에(앱 — 빈 화면 67)"
     },
     "children": {
       "required": true,

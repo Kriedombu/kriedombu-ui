@@ -34,7 +34,8 @@
       },
       "defaultValue": {
         "value": "2"
-      }
+      },
+      "description": "그룹 제목 단계 — 기본 2"
     },
     "replace": {
       "required": false,
@@ -43,7 +44,8 @@
       },
       "defaultValue": {
         "value": "true"
-      }
+      },
+      "description": "링크는 기록을 더하지 않는다(05 70-7)"
     }
   },
   "passthrough": [

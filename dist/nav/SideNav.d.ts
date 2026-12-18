@@ -15,6 +15,7 @@ export type SideNavGroup = {
     items: readonly SideNavItem[];
 };
 export type SideNavProps = DomProps & {
+    /** 메뉴 그룹 목록 — 그룹마다 제목(있으면 묶음 이름)과 항목, 항목에 children이 있으면 펼치는 그룹 */
     items: readonly SideNavGroup[];
     /** 56으로 접힘 — 앱이 쿠키에 적어 첫 렌더부터 맞춘다 */
     isRail?: boolean;

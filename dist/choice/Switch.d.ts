@@ -14,6 +14,7 @@ export type SwitchProps = DomProps & {
     isPending?: boolean;
     name?: string;
     form?: string;
+    /** 켜졌을 때 폼에 나갈 값(name과 함께) — 없으면 「on」 */
     value?: string;
 };
 export declare function Switch({ children, isSelected, defaultSelected, onChange, description, isDisabled, isReadOnly, isPending, name, form, value, ...rest }: SwitchProps): import("react").JSX.Element;

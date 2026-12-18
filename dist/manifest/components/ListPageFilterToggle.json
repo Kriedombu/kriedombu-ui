@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "필터 드로어 버튼(36 FilterDrawer)"
     }
   },
   "passthrough": [

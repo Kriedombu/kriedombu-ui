@@ -31,7 +31,8 @@
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "이름만 링크(공지) — 올리면 밑줄"
     },
     "title": {
       "required": true,
@@ -44,7 +45,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 아래 보조 글"
     },
     "meta": {
       "required": false,
@@ -60,13 +62,15 @@
       },
       "defaultValue": {
         "value": "false"
-      }
+      },
+      "description": "오른쪽 값이 열쇠 금액이면 600"
     },
     "note": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "아래 안내 한 줄 — noteTone(warning · danger)을 주면 상태 아이콘이 앞에 붙는다"
     },
     "noteTone": {
       "required": false,
@@ -87,7 +91,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 앞(「중요」)"
     }
   },
   "passthrough": [

@@ -13,6 +13,7 @@ export declare function FormFrame({ notice, actions, requiredMark, children, onS
 export type FormSectionProps = DomProps & {
     /** 그룹 제목 — 없으면 필드만 묶는다 */
     title?: ReactNode;
+    /** 제목 아래 보조 글(문단) — 필드 위에 나온다 */
     description?: ReactNode;
     /** 한 폼에서는 하나만 — 별표(기본) 또는 「(선택)」(05 20-2) */
     requiredMark?: RequiredMark;

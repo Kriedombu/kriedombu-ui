@@ -24,49 +24,57 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "사진(89)"
     },
     "code": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "작은 번호(상품 코드)"
     },
     "title": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "항목 이름 — href가 있으면 링크"
     },
     "href": {
       "required": false,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "주면 이름이 그 주소로 가는 앱 링크"
     },
     "description": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "이름 아래 보조 글"
     },
     "mark": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "표시 줄(반품 불가 등)"
     },
     "notice": {
       "required": false,
       "tsType": {
         "name": "{ tone: \"warning\" | \"danger\"; text: ReactNode }"
-      }
+      },
+      "description": "이름 아래 안내 한 줄 — tone(warning · danger) 아이콘과 글. danger면 항목 전체가 문제 상태(data-bad)"
     },
     "error": {
       "required": false,
       "tsType": {
         "name": "{ title: ReactNode; text?: ReactNode; onRetry?: () => void }"
-      }
+      },
+      "description": "저장 실패 메시지 — 다시 시도는 실패한 그 값을 다시 보낸다"
     },
     "quantity": {
       "required": false,
@@ -79,7 +87,8 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      }
+      },
+      "description": "맞춤 안내(정중히 읽음)"
     },
     "amount": {
       "required": false,

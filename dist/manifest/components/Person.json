@@ -24,7 +24,8 @@
       "required": true,
       "tsType": {
         "name": "string"
-      }
+      },
+      "description": "사람 이름 — 글로 한 번 읽히고, 아바타의 첫 글자로도 쓴다(아바타는 읽지 않음)"
     },
     "src": {
       "required": false,
@@ -43,7 +44,8 @@
       "required": false,
       "tsType": {
         "name": "AvatarSize"
-      }
+      },
+      "description": "기본은 보조 글이 있으면 두 줄 높이(text), 없으면 sm"
     }
   },
   "passthrough": [

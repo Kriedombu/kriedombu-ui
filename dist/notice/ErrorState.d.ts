@@ -4,7 +4,9 @@ export type ErrorStateProps = DomProps & {
     /** page 전체 페이지 가운데 · block 카드나 셸 안(왼쪽 + 점선) */
     variant?: "page" | "block";
     code?: string | number;
+    /** 제목 — 없으면 code 404 · 403 · 500의 기본 제목, 그 밖이면 기본 문구(errorState.unknown) */
     title?: string;
+    /** 제목 아래 설명 — 없으면 code 404 · 403 · 500의 기본 설명, 그 밖이면 나오지 않음 */
     description?: string;
     /** 뒤로(테두리) → 다시 시도 · 홈으로(주) */
     actions?: ReactNode;

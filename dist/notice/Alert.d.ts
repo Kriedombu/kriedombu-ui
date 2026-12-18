@@ -25,6 +25,7 @@ export declare function AlertActions({ children, ...rest }: DomProps & {
 }): import("react").JSX.Element;
 /** 얼럿 안 목록 — 앞 점 없음. 없으면 그리지 않는다 */
 export declare function AlertList({ items, ...rest }: DomProps & {
+    /** 목록 항목 — 앞 점 없는 목록. 빈 배열이면 아무것도 그리지 않음 */
     items: readonly ReactNode[];
 }): import("react").JSX.Element | null;
 export type AlertReject = {
@@ -42,6 +43,7 @@ export type AlertReject = {
     name: string;
 });
 export type AlertRejectsProps = DomProps & {
+    /** 항목마다 글과 「제거」 버튼 — 누른 항목이 사라지면 다음(없으면 앞) 항목의 버튼으로, 다 사라지면 그룹으로 포커스 */
     items: readonly AlertReject[];
     onRemoveAll?: () => void;
     /** 기본 「담지 못한 품목 n개 제거」 */
