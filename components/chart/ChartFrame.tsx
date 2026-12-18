@@ -77,19 +77,36 @@ export function ChartFrame({
  *  보이는 그림은 그대로 · 스크린 리더는 표 탐색으로 값마다(W3C WAI Complex Images 「자료 표」) */
 export function ChartData({
   rows,
+  head,
 }: {
-  rows: readonly { label: string; value: string }[]
+  rows: readonly { label: string; value: string; more?: readonly string[] }[]
+  /** 열 헤더 — 열이 둘을 넘을 때(비교 시리즈) 무엇의 값인지 읽힌다 */
+  head?: readonly string[]
 }) {
   const frame = useChartFrame("ChartData")
   return (
     <div data-slot="chart-data" className="kui-sr-block">
       <table>
         <caption>{frame.title}</caption>
+        {head && (
+          <thead>
+            <tr>
+              {head.map((h, i) => (
+                <th key={i} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        )}
         <tbody>
           {rows.map((r, i) => (
             <tr key={`${r.label}-${i}`}>
               <th scope="row">{r.label}</th>
               <td>{r.value}</td>
+              {r.more?.map((m, j) => (
+                <td key={j}>{m}</td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -100,12 +117,15 @@ export function ChartData({
 
 export type LegendRow = {
   label: string
-  value: number | string
+  /** 값 — 없으면 이름만(시리즈 범례) */
+  value?: number | string
   /** 비율(%) */
   share?: number
   tone?: ChartTone
   /** 정한 색(도넛의 tone 없는 조각) — 안에서만 */
   color?: string
+  /** 색 점 대신 선 모양(시리즈 범례 — 실선 · 점선). 색만으로 시리즈를 가르지 않는다(WCAG 1.4.1) */
+  line?: "solid" | "dotted"
 }
 
 export type LegendProps = DomProps & {
@@ -137,15 +157,24 @@ export function Legend({
           onPointerEnter={() => onActiveChange?.(i)}
           onPointerLeave={() => onActiveChange?.(null)}
         >
-          <i
-            aria-hidden="true"
-            className="kui-chart-swatch"
-            style={{ background: r.color ?? TONE_FILL[r.tone ?? "accent"] }}
-          />
+          {r.line ? (
+            <LineKey
+              color={r.color ?? TONE_FILL[r.tone ?? "accent"]}
+              line={r.line}
+            />
+          ) : (
+            <i
+              aria-hidden="true"
+              className="kui-chart-swatch"
+              style={{ background: r.color ?? TONE_FILL[r.tone ?? "accent"] }}
+            />
+          )}
           <span className="kui-chart-legend-label">{r.label}</span>
-          <b className="kui-chart-legend-value">
-            {typeof r.value === "number" ? comma(r.value) : r.value}
-          </b>
+          {r.value !== undefined && (
+            <b className="kui-chart-legend-value">
+              {typeof r.value === "number" ? comma(r.value) : r.value}
+            </b>
+          )}
           {r.share !== undefined && (
             <span className="kui-chart-legend-share">{r.share}%</span>
           )}
@@ -155,7 +184,41 @@ export function Legend({
   )
 }
 
-export type TipRow = { color: string; label: string; value: string }
+/** 점선 간격 — 지름 2 점 사이 4(Polaris Viz 비교 시리즈 꼴) */
+export const DOTTED = "0.1 4"
+
+/** 범례 · 툴팁의 선 모양 — 그림의 선과 같은 굵기 · 끝 모양(장식) */
+function LineKey({ color, line }: { color: string; line: "solid" | "dotted" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="kui-chart-key"
+      data-line={line}
+      width={16}
+      height={4}
+      viewBox="0 0 16 4"
+    >
+      <line
+        x1={1}
+        x2={15}
+        y1={2}
+        y2={2}
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeDasharray={line === "dotted" ? DOTTED : undefined}
+      />
+    </svg>
+  )
+}
+
+export type TipRow = {
+  color: string
+  label: string
+  value: string
+  /** 색 점 대신 선 모양 */
+  line?: "solid" | "dotted"
+}
 
 /** 툴팁 — 그림 밖 div(읽지 않음). 기준점 위에 띄우고 패널 밖으로 나가지 않게 붙든다 */
 export function ChartTip({
@@ -191,7 +254,11 @@ export function ChartTip({
       <div className="kui-chart-tip-title">{title}</div>
       {rows.map((r) => (
         <div key={r.label} className="kui-chart-tip-row">
-          <i className="kui-chart-swatch" style={{ background: r.color }} />
+          {r.line ? (
+            <LineKey color={r.color} line={r.line} />
+          ) : (
+            <i className="kui-chart-swatch" style={{ background: r.color }} />
+          )}
           <span>{r.label}</span>
           <b>{r.value}</b>
         </div>

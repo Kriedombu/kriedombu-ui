@@ -461,7 +461,7 @@ export const ko = {
     cancel: "닫기",
     empty: "이미지가 없습니다.",
   },
-  chart: { total: "전체" },
+  chart: { total: "전체", period: "기간", legend: "범례" },
   // ── 40 끝
   // ── 50 다이얼로그 · 알림 · 상태
   confirm: {

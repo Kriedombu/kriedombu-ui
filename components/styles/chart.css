@@ -166,6 +166,24 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  /* 비교 시리즈 — 칠 없는 점선(지름 2 · 사이 4) · muted(그림 바탕과 3:1 이상 — WCAG 1.4.11) */
+  .kui-chart-compare {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .kui-chart-compare-dot {
+    fill: var(--muted);
+    stroke: var(--surface);
+    stroke-width: 2;
+  }
+  /* 범례 · 툴팁의 선 모양(장식) */
+  .kui-chart-key {
+    display: block;
+    flex: none;
+  }
   .kui-chart-cursor {
     stroke: var(--border);
     stroke-width: 1;
@@ -329,8 +347,16 @@
       opacity: 0.3;
     }
     .kui-chart-line,
-    .kui-radar-value {
+    .kui-radar-value,
+    .kui-chart-key[data-line="solid"] line {
       stroke: CanvasText;
+    }
+    .kui-chart-compare,
+    .kui-chart-key[data-line="dotted"] line {
+      stroke: GrayText;
+    }
+    .kui-chart-compare-dot {
+      fill: GrayText;
     }
     .kui-chart-axis,
     .kui-chart-center,

@@ -29,6 +29,19 @@ const center = (t, id) =>
   t.page
     .locator(q(id, ":is(.kui-chart-center, .kui-chart-center-label)"))
     .allTextContents()
+/** WCAG 상대 휘도 대비 — rgb() 문자열 둘 */
+const contrast = (a, b) => {
+  const lum = (c) => {
+    const [r, g, bl] = c
+      .match(/[\d.]+/g)
+      .slice(0, 3)
+      .map((x) => Number(x) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
 /** animate 호출을 센다 */
 const countAnimate = (t) =>
   t.page.addInitScript(() => {
@@ -435,6 +448,153 @@ export default {
           t.eq(r.svg, h, `${id} svg 높이`)
           t.ok(r.inside, `${id} 축 글이 영역 안`)
         }
+      },
+    "영역 비교 시리즈(compare) — 칠 없는 점선 muted · 지금 선 아래 · 선 모양 범례 · 숨은 표 4열 · 툴팁 두 줄 · 읽는 글 둘":
+      async (t) => {
+        await t.open()
+        await ready(t, "area-cmp")
+        const c = q("area-cmp", '[data-slot="chart-compare"]')
+        t.eq(await t.page.locator(c).count(), 1, "비교 선 하나")
+        t.eq(await t.css(c, "fill"), "none", "칠 없음")
+        t.eq(
+          await t.css(c, "stroke"),
+          await t.token("@area-cmp", "muted"),
+          "muted"
+        )
+        t.eq(await t.$(c).getAttribute("stroke-dasharray"), "0.1 4", "점선")
+        t.eq(await t.css(c, "stroke-width"), "2px", "선 2")
+        const order = await t.page.evaluate(() => {
+          const g = document.querySelector(
+            '[data-testid="area-cmp"] [data-slot="chart-compare"]'
+          ).parentElement
+          return [...g.children].map((e) => e.getAttribute("class"))
+        })
+        t.eq(
+          order,
+          ["kui-chart-compare", "kui-chart-area", "kui-chart-line"],
+          "비교 선이 맨 아래"
+        )
+        t.eq(
+          (await t.rect(q("area-cmp", '[data-slot="area-chart"]'))).h,
+          224,
+          "범례는 그림 영역 밖"
+        )
+        const legend = q("area-cmp", '[data-slot="chart-legend"]')
+        t.eq(
+          await t.page
+            .locator(`${legend} .kui-chart-legend-label`)
+            .allTextContents(),
+          ["이번 달", "지난달"],
+          "범례 이름"
+        )
+        t.eq(
+          await t.page
+            .locator(`${legend} .kui-chart-key`)
+            .evaluateAll((els) => els.map((e) => e.dataset.line)),
+          ["solid", "dotted"],
+          "범례 선 모양"
+        )
+        t.eq(
+          await t.page.locator(`${legend} .kui-chart-legend-value`).count(),
+          0,
+          "범례 값 없음"
+        )
+        t.eq(
+          await t.$(legend).getAttribute("aria-label"),
+          "일별 주문 — 이번 달과 지난달 범례",
+          "범례 이름(읽기)"
+        )
+        const table = q("area-cmp", '[data-slot="chart-data"]')
+        t.eq(
+          await t.page.locator(`${table} thead th`).allTextContents(),
+          ["기간", "이번 달", "지난달 기간", "지난달"],
+          "표 헤더"
+        )
+        t.eq(
+          await t.page.locator(`${table} tbody tr`).count(),
+          30,
+          "표 행 = 지금 시리즈 점"
+        )
+        t.eq(
+          await t.page
+            .locator(`${table} tbody tr`)
+            .first()
+            .locator("th, td")
+            .allTextContents(),
+          ["2026.11.01", "50건", "2026.10.01", "15건"],
+          "첫 행 4열"
+        )
+        const top = Math.max(
+          ...(await t.page
+            .locator(q("area-cmp", "[data-tick]"))
+            .evaluateAll((els) => els.map((e) => Number(e.dataset.tick))))
+        )
+        t.ok(top >= 111, `눈금이 두 시리즈를 덮음(지난달 5일 111) ${top}`)
+        const b = await t.rect(svg("area-cmp"))
+        await t.page.mouse.move(b.right - 10, b.y + 100)
+        const tip = q("area-cmp", '[data-slot="chart-tip"]')
+        await t.$(tip).waitFor()
+        t.eq(await out(t, "area-cmp"), "29", "마지막 칸")
+        t.eq(
+          await t.page.locator(`${tip} .kui-chart-tip-row`).allTextContents(),
+          ["이번 달58건", "지난달 · 2026.10.3016건"],
+          "툴팁 두 줄"
+        )
+        t.eq(
+          await t.page
+            .locator(`${tip} .kui-chart-key`)
+            .evaluateAll((els) => els.map((e) => e.dataset.line)),
+          ["solid", "dotted"],
+          "툴팁 선 모양"
+        )
+        t.eq(
+          await t.page
+            .locator(q("area-cmp", '[data-slot="chart-compare-dot"]'))
+            .count(),
+          1,
+          "비교 점"
+        )
+        await t.page.mouse.move(0, 0)
+        await t.$(svg("area-cmp")).focus()
+        await t.page.keyboard.press("Home")
+        t.eq(
+          await live(t, "area-cmp"),
+          "2026.11.01 50건, 지난달 2026.10.01 15건",
+          "읽는 글 둘"
+        )
+        t.eq(
+          await t.page
+            .locator(
+              q(
+                "area",
+                ':is([data-slot="chart-compare"], [data-slot="chart-legend"], thead)'
+              )
+            )
+            .count(),
+          0,
+          "compare 없으면 그대로"
+        )
+      },
+    "영역 비교 선 대비 — 네 테마에서 surface · background와 3:1 이상(WCAG 1.4.11)":
+      async (t) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme, mode })
+            await ready(t, "area-cmp")
+            const fg = await t.css(
+              q("area-cmp", '[data-slot="chart-compare"]'),
+              "stroke"
+            )
+            // 그림이 놓이는 바탕 — 패널(surface) · 페이지(background)
+            for (const bg of ["surface", "background"]) {
+              const c = await t.token("@area-cmp", bg)
+              const r = contrast(fg, c)
+              t.ok(
+                r >= 3,
+                `${theme} ${mode} ${bg} ${fg} / ${c} = ${r.toFixed(2)}`
+              )
+            }
+          }
       },
   },
 }

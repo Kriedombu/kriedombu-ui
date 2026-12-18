@@ -25,7 +25,7 @@
       "tsType": {
         "name": "readonly LegendRow[]"
       },
-      "description": "범례 항목"
+      "description": "범례 항목 — line(solid · dotted)이면 색 점 대신 선 모양(시리즈 범례 · 값 없이 이름만)"
     },
     "label": {
       "required": true,

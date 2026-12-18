@@ -26,6 +26,16 @@ const DAYS: AreaDatum[] = Array.from({ length: 30 }, (_, i) => {
     value: 20 + ((i * 37) % 45) + (i % 7 === 0 ? 30 : 0),
   }
 })
+/** 비교 시리즈 — 지난달(10월 31일 — 31번째 점은 짝이 없어 그리지 않음) */
+const PREV: AreaDatum[] = Array.from({ length: 31 }, (_, i) => {
+  const day = `2026-10-${String(i + 1).padStart(2, "0")}`
+  return {
+    label: dateText(day, { style: "short", today: TODAY }),
+    range: dateText(day),
+    // 5일은 이번 달 최댓값(84)보다 높다 — 눈금이 두 시리즈를 덮는지
+    value: 15 + ((i * 29) % 40) + (i === 4 ? 60 : 0),
+  }
+})
 const STATUS: DonutDatum[] = [
   { id: "wait", label: "승인 대기", value: 5 },
   { id: "ready", label: "출고 준비", value: 3 },
@@ -36,6 +46,7 @@ const BOX = { maxWidth: 560 }
 export default function AreaDonutDemo() {
   const [area, setArea] = useState<number | null>(null)
   const [donut, setDonut] = useState<number | null>(null)
+  const [cmp, setCmp] = useState<number | null>(null)
   return (
     <>
       <Section id="area" title="영역 — 일별 주문 30일">
@@ -181,6 +192,27 @@ export default function AreaDonutDemo() {
               format={num}
             />
           </ChartFrame>
+        </div>
+      </Section>
+      <Section
+        id="compare"
+        title="비교 시리즈 — 지난달(compare · 칠 없는 점선)"
+      >
+        <div data-testid="area-cmp" style={{ maxWidth: 720 }}>
+          <ChartFrame
+            title="일별 주문 — 이번 달과 지난달"
+            summary="이번 달 합계는 1,527건으로 지난달보다 많습니다."
+          >
+            <AreaChart
+              data={DAYS}
+              name="이번 달"
+              compare={{ name: "지난달", data: PREV }}
+              format={(v) => `${num(v)}건`}
+              isInteger
+              onActiveChange={setCmp}
+            />
+          </ChartFrame>
+          <TestOut data-testid="area-cmp-active">{String(cmp)}</TestOut>
         </div>
       </Section>
       <Section id="height" title="높이 300 — 대시보드 한 칸(height · 기본 224)">

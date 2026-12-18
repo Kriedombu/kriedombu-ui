@@ -17,7 +17,12 @@ export const CHART: Record<string, Usage> = {
         note: '막대 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: "short", today }) 「10.12」(다른 해만 「2025.12.29」), 툴팁 · 글 요약의 기간 range는 dateRangeText 「11.16 - 11.22」',
       },
       { name: "format", of: "Bars", note: "값 표시 형식(「1.2만원」)" },
-      { name: "rows", of: "Legend", note: "범례 항목" },
+      { name: "height", of: "Bars", note: "그림 영역 높이(px · 기본 224)" },
+      {
+        name: "rows",
+        of: "Legend",
+        note: "범례 항목 — line(solid · dotted)이면 색 점 대신 선 모양(시리즈 범례 · 값 없이 이름만)",
+      },
     ],
     code: `import { Bars, ChartFrame, dateRangeText, dateText } from "kriedombu-ui"
 
@@ -36,6 +41,11 @@ const week = { label: dateText(from, axis), range: dateRangeText(from, to, axis)
         name: "data",
         of: "AreaChart",
         note: '점 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: "short", today }) 「11.01」 · 툴팁 range는 dateText(날)',
+      },
+      {
+        name: "compare",
+        of: "AreaChart",
+        note: "비교 시리즈 — { name, data }(지난 기간 등 · 같은 순번끼리 짝). 칠 없는 muted 점선으로 지금 선 아래 · 선 모양 범례 · 툴팁 두 줄 · 숨은 표 4열",
       },
       { name: "data", of: "DonutChart", note: "조각 — { id, label, value }" },
       { name: "totalLabel", of: "DonutChart", note: "가운데 합계 이름" },

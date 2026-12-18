@@ -83,6 +83,13 @@
         "name": "readonly AreaDatum[]"
       },
       "description": "점 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: \"short\", today }) 「11.01」 · 툴팁 range는 dateText(날)"
+    },
+    "compare": {
+      "required": false,
+      "tsType": {
+        "name": "{ name: string; data: readonly AreaDatum[] }"
+      },
+      "description": "비교 시리즈 — { name, data }(지난 기간 등 · 같은 순번끼리 짝). 칠 없는 muted 점선으로 지금 선 아래 · 선 모양 범례 · 툴팁 두 줄 · 숨은 표 4열"
     }
   },
   "passthrough": [

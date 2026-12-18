@@ -329,6 +329,8 @@
     "cell-link",
     "cell-stack",
     "character-count",
+    "chart-compare",
+    "chart-compare-dot",
     "chart-data",
     "chart-dot",
     "chart-frame",
