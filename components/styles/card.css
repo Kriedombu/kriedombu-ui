@@ -662,6 +662,10 @@
     }
   }
   /* 불러오는 중 — 값 자리의 스켈레톤은 값 글줄 높이(--kui-t-lh) · 이름 자리는 이름 글줄 높이(자리가 밀리지 않음) */
+  /* 링크 꼴은 세로 flex(align-items: flex-start)라 값 칸이 내용 너비(0)로 줄어 40% 스켈레톤이 사라졌다 — 칸을 늘린다 */
+  .kui-stat-value[data-loading] {
+    align-self: stretch;
+  }
   .kui-stat-value[data-loading] > .kui-skeleton {
     display: block;
     height: var(--kui-t-lh);

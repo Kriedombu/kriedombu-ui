@@ -35,7 +35,10 @@ export default async function ProductsPage({
         <CardGrid size={size}>
           {Array.from({ length: 8 }, (_, i) => (
             <div key={i} className="flex flex-col gap-(--kui-k)">
-              <Skeleton shape="box" />
+              {/* 네모는 감싼 것이 높이를 정함 — 상품 사진 기본 비율 1:1 */}
+              <div className="aspect-square">
+                <Skeleton shape="box" />
+              </div>
               <Skeleton lines={2} />
             </div>
           ))}

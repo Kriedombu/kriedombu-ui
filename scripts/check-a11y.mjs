@@ -10,6 +10,7 @@
 // 이어 읽힘(결정 194): 장마다 tests/sr-joins.mjs — 크롬이 트리에서 뺀 flex · grid 셀의 글이 공백 없이 이웃함(NVDA 「재고 있음신상품」)
 // 빈줄(결정 183 N2): 장마다 tests/sr-blanks.mjs — 숨긴 블록 싸개 · 블록 사이 빈 숨긴 요소(NVDA 「빈줄」)
 // 읽기 전용 이름(결정 184): 장마다 tests/sr-readonly.mjs — 편집창 · 체크박스 · 스위치 밖 역할의 읽기 전용은 이름에 「읽기 전용」
+// 크기 0 스켈레톤(2026-12-19): 장마다 tests/skeleton-size.mjs — 불러오는 중 자리가 접혀 그려지지 않음
 // 사용: pnpm build:review 뒤 `pnpm check:a11y`(상태 경로는 검토 빌드에서만 그 상태를 그린다)
 import { chromium } from "playwright"
 
@@ -26,6 +27,7 @@ import { srGaps } from "../tests/sr-gaps.mjs"
 import { srJoins } from "../tests/sr-joins.mjs"
 import { srBlanks } from "../tests/sr-blanks.mjs"
 import { srReadOnly } from "../tests/sr-readonly.mjs"
+import { flatSkeletons } from "../tests/skeleton-size.mjs"
 import { appQuiet, openReady, trackApp } from "../tests/lib.mjs"
 
 const argPaths = process.argv.slice(2).filter((a) => a.startsWith("/"))
@@ -141,6 +143,14 @@ async function measure(own, browser, base, [path, width, mode]) {
             : b.kind === "focus"
               ? `✗ ${at} — 빈줄(빈 포커스 자리) ${b.where} — 비었을 때는 tabindex를 떼고 포커스를 옮길 때만 붙임`
               : `✗ ${at} — 빈줄(블록 사이 빈 숨긴 요소) ${b.where} — 지우거나 뒤 블록의 글 첫머리로`
+        )
+      }
+    // 크기 0 스켈레톤(tests/skeleton-size.mjs) — 상태 경로(?state=loading)의 불러오는 중 자리가 그려지는지. 너비마다 첫 모드에서만
+    if (mode === MODES[0])
+      for (const f of await flatSkeletons(page)) {
+        count++
+        lines.push(
+          `✗ ${at} — 크기 0 스켈레톤 ${f.where} — %(너비 · 네모 높이)가 내용 맞춤 부모 안에서 접힘 · 네모는 높이 있는 래퍼 안에`
         )
       }
     for (const v of result) {

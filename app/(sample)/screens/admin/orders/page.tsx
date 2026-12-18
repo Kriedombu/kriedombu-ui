@@ -42,7 +42,7 @@ export default async function OrdersPage({
         loading={{ label: c.loading, "data-testid": "loading" }}
       >
         <div className="grid gap-(--kui-k)">
-          <Skeleton shape="box" />
+          <Skeleton />
           <Skeleton lines={6} />
         </div>
       </ListPage>

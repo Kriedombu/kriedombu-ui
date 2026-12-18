@@ -1,7 +1,7 @@
 // 모든 컴포넌트의 공통 테스트(명세 00-공통 10) — 등록표의 컴포넌트 페이지마다
 //  ① axe WCAG 2.2 AA 0 — 네 테마 × 세 밀도 전부 + 뽑은 15종 × 두 모드는 색 대비(촘촘) ② 너비 320 · 360 · 768 · 1280 × 세 밀도 가로 넘침 0
 //  ③ 한 줄이어야 할 것의 두 줄 꺾임 · 같은 줄 세로 가운데 1px(C-027 — data-one-line · data-align-row) ④ 올림 크기 변화 0 ⑤ 포커스가 보임(Tab마다 outline 2px)
-//  ⑥ 터치 영역 24 ⑦ 강제 색상 · 동작 줄이기에서 오류 0 ⑧ 페이지를 열기만 했을 때 포커스는 body 그대로
+//  ⑥ 터치 영역 24 ⑦ 강제 색상 · 동작 줄이기에서 오류 0 ⑧ 페이지를 열기만 했을 때 포커스는 body 그대로 ⑨ 보이는 스켈레톤의 너비 · 높이 0 없음(② 너비마다)
 // 환경: ONLY=slug,… · PART=1/3 · FAST=1(네 테마 · 촘촘만) · KUI_BASE
 import { readFileSync } from "node:fs"
 import { chromium } from "playwright"
@@ -14,6 +14,7 @@ import {
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 import { axeViolations } from "../tests/axe.mjs"
+import { flatSkeletons } from "../tests/skeleton-size.mjs"
 import {
   injectLate,
   openReady,
@@ -192,6 +193,12 @@ try {
               }).length
               return { over, who, two, row }
             })
+            // ⑨ 보이는 스켈레톤의 너비 · 높이 0 없음(tests/skeleton-size.mjs)
+            const flat = await flatSkeletons(page)
+            if (flat.length)
+              failures.push(
+                `${slug} ${w}px ${d} — 크기 0 스켈레톤 ${flat.length} ${[...new Set(flat.map((f) => f.where))].slice(0, 3).join(" · ")}`
+              )
             if (m.over > 0)
               failures.push(
                 `${slug} ${w}px ${d} — 가로 넘침 ${m.over} ${m.who}`

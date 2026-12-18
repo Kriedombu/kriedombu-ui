@@ -31,10 +31,10 @@ export default async function SettingsPage({
         loading={{ label: c.loading, "data-testid": "loading" }}
       >
         <Columns kind="section">
-          <Skeleton shape="box" />
-          <Skeleton shape="box" />
-          <Skeleton shape="box" />
-          <Skeleton shape="box" />
+          <Skeleton lines={4} />
+          <Skeleton lines={4} />
+          <Skeleton lines={4} />
+          <Skeleton lines={4} />
         </Columns>
       </OverviewPage>
     )

@@ -1969,6 +1969,14 @@ export const SITES = [
     "`flex: 1 1 96px`",
   ],
   [
+    "templates.css",
+    '.kui-page-main > .kui-skeleton[data-shape="box"], .kui-page-aside > .kui-skeleton[data-shape="box"]',
+    "height",
+    "6.25rem",
+    "docs/명세/50-창-알림-상태.md:587",
+    "`height: 6.25rem`",
+  ],
+  [
     "table.css",
     ".kui-compare-table",
     "min-width",

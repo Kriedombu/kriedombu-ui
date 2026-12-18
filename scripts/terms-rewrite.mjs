@@ -313,9 +313,20 @@ const ANY = new RegExp(FIXED.map(([o]) => `(?:${o})`).join("|"), "u")
 
 /** 레포 전체 셈(막는 검사 check:terms ⑤도 부름) — { changed, count, lines: [「파일:줄」 · 옛 · 새], renames } */
 export function scanRepo({ write = false } = {}) {
-  const all = execFileSync("git", ["-c", "core.quotepath=false", "ls-files"], {
-    encoding: "utf8",
-  })
+  const all = execFileSync(
+    "git",
+    [
+      "-c",
+      "core.quotepath=false",
+      "ls-files",
+      "--cached",
+      "--others",
+      "--exclude-standard",
+    ],
+    {
+      encoding: "utf8",
+    }
+  )
     .trim()
     .split("\n")
   const files = all.filter((f) => TEXT_EXT.test(f) && !SKIP_FILES.has(f))

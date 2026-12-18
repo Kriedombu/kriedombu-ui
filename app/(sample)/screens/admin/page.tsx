@@ -80,8 +80,11 @@ function Loading() {
     >
       <div className="grid gap-(--kui-sec)">
         <Skeleton width="30%" />
-        <Skeleton shape="box" width="100%" />
-        <Skeleton shape="box" width="100%" />
+        {/* 타일 패널 높이의 스켈레톤(화면7) · 차트 그림 높이 224 */}
+        <StatTiles label={c.tilesLabel} tiles={[]} isLoading />
+        <div className="h-56">
+          <Skeleton shape="box" />
+        </div>
       </div>
     </OverviewPage>
   )

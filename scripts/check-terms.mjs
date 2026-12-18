@@ -155,10 +155,17 @@ if (scan.count || scan.renames.length) {
   )
 }
 
-// 패키지로 나가는 글 — 코드 주석도 dist(.js · .d.ts)에 남는다
+// 패키지로 나가는 글 — 코드 주석도 dist(.js · .d.ts)에 남는다. 추적 안 된 새 파일도 본다(커밋 전 gate:fast가 새 파일을 건너뛰어 Gantt.tsx가 커밋 뒤에야 걸림 · 2026-12-19)
 const tracked = execFileSync(
   "git",
-  ["-c", "core.quotepath=false", "ls-files"],
+  [
+    "-c",
+    "core.quotepath=false",
+    "ls-files",
+    "--cached",
+    "--others",
+    "--exclude-standard",
+  ],
   {
     cwd: root,
     encoding: "utf8",

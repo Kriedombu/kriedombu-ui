@@ -22,6 +22,12 @@
     gap: var(--kui-k);
     min-width: 0;
   }
+  /* 불러오는 중(loading) — 본문 · 사이드 영역에 바로 넣은 네모 스켈레톤. 네모는 감싼 것의 높이를 채우는데(71) 영역은 높이가 없어 0으로 접혔다 —
+     템플릿이 불러오는 중 모양을 정하므로(Polaris SkeletonPage) 여기서 네모 하나의 높이를 준다: Carbon SkeletonPlaceholder 기본 100px */
+  .kui-page-main > .kui-skeleton[data-shape="box"],
+  .kui-page-aside > .kui-skeleton[data-shape="box"] {
+    height: 6.25rem;
+  }
   /* 액션 바 넘침(Polaris Page rollup): 넓은 줄(보조 둘 + 「더보기」)과 좁은 줄(「더보기」 하나)을 다 그리고 부모 480 아래에서 좁은 줄만.
      래퍼는 상자를 만들지 않는다(display: contents — 안의 버튼이 버튼 그룹의 항목) */
   .kui-page-fold {

@@ -1,9 +1,9 @@
 "use client"
 
 // 99-2 Gantt — 작업마다 시작 · 끝을 시간 눈금 위 가로 막대로(명세 40의 99-2). 진짜 표 — 행 헤더 = 작업 이름 · 칸 = 시작 · 종료 · 진행(글) · 마지막 칸 = 눈금 · 막대(장식)
-// 근거: Carbon 간트 지침(작업 정보 열 + 막대) · Ant Design Charts / G2 간트 예제(작업 20개 이하) · APG grid(편집 · 상호작용이 없으면 표로 충분 — 추정) ·
+// 근거: Carbon 간트 지침(작업 정보 열 + 막대) · Ant Design Charts / AntV 간트 예제(작업 20개 이하) · APG grid(편집 · 상호작용이 없으면 표로 충분 — 추정) ·
 // WCAG 1.4.1(막대 · 색만으로 뜻을 전하지 않음 — 날짜 · 진행이 글). 숨은 표 대신 보이는 표 자체가 값을 읽힘(ChartData와 같은 W3C WAI Complex Images 「자료 표」)
-// 눈금 단위는 기간 길이로 저절로(31일까지 일 · 182일까지 주 · 넘으면 달) · 좁으면 가로 스크롤(ScrollShadow — 넘칠 때만 Tab). 종속선 · 끌어 편집 · 오늘 선 없음(결정 226)
+// 눈금 단위는 기간 길이로 저절로(31일까지 일 · 182일까지 주 · 넘으면 달) · 좁으면 가로 스크롤(ScrollShadow — 넘칠 때만 Tab). 종속선 · 끌어 편집 · 오늘 선 없음
 import type { CSSProperties } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
@@ -13,7 +13,7 @@ import { EmptyValue } from "../text/Num.tsx"
 import { cleanValue } from "./chart-math.ts"
 import { TONE_FILL, useChartFrame, type ChartTone } from "./ChartFrame.tsx"
 
-/** 기계가 읽는 날(ISO 2026-12-01 — 앞 10자만 씀)과 보이는 글(「12.01」 — 앱이 만듦) — 46 Timeline의 `at`과 같은 꼴 */
+/** 기계가 읽는 날(ISO 2026-12-01 — 앞 10자만 씀)과 보이는 글(「12.01」 — 앱이 만듦) — 46 Timeline의 `at`과 같은 모양 */
 export type GanttDate = { dateTime: string; text: string }
 
 export type GanttRow = {
@@ -30,7 +30,7 @@ export type GanttRow = {
 }
 
 export type GanttProps = DomProps & {
-  /** 작업 — 20개 이하(G2) */
+  /** 작업 — 20개 이하(AntV 간트 예제) */
   rows: readonly GanttRow[]
   /** 눈금 처음 날(ISO) — 없으면 가장 이른 시작을 눈금 단위의 처음(주는 월요일 · 달은 1일)으로 내림 */
   from?: string
