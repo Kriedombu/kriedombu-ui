@@ -15,6 +15,12 @@ export {
   type DonutDatum,
 } from "./DonutChart.tsx"
 export {
+  Gantt,
+  type GanttDate,
+  type GanttProps,
+  type GanttRow,
+} from "./Gantt.tsx"
+export {
   RadarChart,
   type RadarChartProps,
   type RadarDatum,

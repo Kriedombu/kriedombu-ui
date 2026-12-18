@@ -468,6 +468,14 @@ export const ko = {
     empty: "이미지가 없습니다.",
   },
   chart: { total: "전체", period: "기간", legend: "범례" },
+  gantt: {
+    task: "작업",
+    start: "시작",
+    end: "종료",
+    progress: "진행",
+    schedule: "일정",
+    month: (m: number) => `${m}월`,
+  },
   // ── 40 끝
   // ── 50 다이얼로그 · 알림 · 상태
   confirm: {

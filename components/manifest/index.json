@@ -898,6 +898,14 @@
       "layer": "유기체",
       "manifest": "dist/manifest/components/Gallery.json"
     },
+    "gantt": {
+      "id": "gantt",
+      "name": "Gantt",
+      "import": "import { Gantt } from \"kriedombu-ui\"",
+      "summary": "작업마다 시작 · 끝을 시간 눈금에 맞춘 가로 막대로 — 일정표 · 공사 · 출시 계획(작업 20개 이하)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Gantt.json"
+    },
     "header-icon-link": {
       "id": "header-icon-link",
       "name": "HeaderIconLink",

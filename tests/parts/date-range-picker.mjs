@@ -3,7 +3,7 @@ import { axeViolations } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 import { focusIs, settle } from "../overlay-lib.mjs"
 
-/** 서울 2026.12.07 10시 — 미리 정한 범위 · 오늘이 견본과 같은 날 */
+/** 서울 2026.12.07 10시 — 미리 정한 범위 · 오늘이 데모와 같은 날 */
 const T0 = new Date("2026-12-07T01:00:00Z")
 const PANEL = '[data-slot="date-range-picker-panel"]'
 const panel = (t) => t.page.locator(PANEL)

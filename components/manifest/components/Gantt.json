@@ -1,0 +1,74 @@
+{
+  "id": "gantt",
+  "name": "Gantt",
+  "path": "dist/chart/Gantt.d.ts",
+  "import": "import { Gantt } from \"kriedombu-ui\"",
+  "summary": "작업마다 시작 · 끝을 시간 눈금에 맞춘 가로 막대로 — 일정표 · 공사 · 출시 계획(작업 20개 이하)",
+  "avoid": "지난 일의 이력은 Timeline · 값 추이는 Bars · AreaChart · 작업을 끌어 편집하거나 종속선이 필요하면 쓰지 않음",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "gantt",
+    "title": "간트 — 작업 일정 막대"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "rows": {
+      "required": true,
+      "tsType": {
+        "name": "readonly GanttRow[]"
+      },
+      "description": "작업 — { id, label, start, end, progress?, tone? }. start · end는 { dateTime: ISO, text } — text는 dateText(날, { style: \"short\", today }) 「12.01」"
+    },
+    "from": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "눈금 처음 날(ISO) — 없으면 가장 이른 시작을 단위의 처음(월요일 · 1일)으로 내림"
+    },
+    "to": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "눈금 끝 날(ISO · 포함)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "gantt--1",
+      "name": "사용법",
+      "snippet": "import { ChartFrame, Gantt, dateText } from \"kriedombu-ui\"\n\nconst at = (iso: string) => ({ dateTime: iso, text: dateText(iso, { style: \"short\", today }) })\n\n<ChartFrame title=\"12월 출시 일정\" summary=\"개발이 20%로 늦습니다\">\n  <Gantt\n    rows={[\n      { id: \"plan\", label: \"기획\", start: at(\"2026-12-01\"), end: at(\"2026-12-03\"), progress: 100 },\n      { id: \"build\", label: \"개발\", start: at(\"2026-12-07\"), end: at(\"2026-12-12\"), progress: 20, tone: \"warning\" },\n    ]}\n  />\n</ChartFrame>"
+    },
+    {
+      "id": "gantt--2",
+      "name": "데모 앱 /parts/gantt",
+      "snippet": "import { Gantt } from \"kriedombu-ui\"\n\n<Gantt rows={SPRINT} />"
+    },
+    {
+      "id": "gantt--3",
+      "name": "데모 앱 /parts/gantt",
+      "snippet": "import { Gantt } from \"kriedombu-ui\"\n\n<Gantt rows={QUARTER} />"
+    }
+  ]
+}

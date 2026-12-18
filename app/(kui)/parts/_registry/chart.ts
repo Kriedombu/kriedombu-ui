@@ -29,4 +29,13 @@ export const CHART: Part[] = [
     layer: "분자",
     load: () => import("../_demos/radar-chart"),
   },
+  {
+    no: "99-2",
+    slug: "gantt",
+    name: "Gantt",
+    title: "간트 — 작업 일정 막대",
+    group,
+    layer: "유기체",
+    load: () => import("../_demos/gantt"),
+  },
 ]

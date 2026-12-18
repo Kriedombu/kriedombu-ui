@@ -311,6 +311,105 @@
     text-align: end;
   }
 
+  /* 99-2 Gantt — 표는 117과 같음(셀 여백 8 / 12 · 헤더 --x 500 muted · 값 --b · 행 사이 separator) · 글 칸은 줄을 꺾지 않음 ·
+     마지막 열 = 눈금(헤더) · 막대(행) — 눈금 한 칸 최소 너비는 단위마다 간격 토큰(Gantt.tsx UNIT_W) · 넘치면 ScrollShadow가 가로 스크롤 */
+  .kui-gantt {
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-gantt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-gantt-table :is(th, td) {
+    padding: var(--kui-space-2) var(--kui-space-3);
+    border-bottom: 1px solid var(--separator);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-gantt-table tbody tr:last-child > :is(th, td) {
+    border-bottom: 0;
+  }
+  .kui-gantt-table thead th {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+    color: var(--muted);
+  }
+  .kui-gantt-table tbody th {
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-gantt-table .kui-gantt-num {
+    text-align: end;
+  }
+  /* 막대 열이 남은 너비를 모두 받는다 · 눈금과 막대가 같은 x에서 시작하게 좌우 여백 0 */
+  .kui-gantt-table .kui-gantt-lane {
+    position: relative;
+    width: 100%;
+    padding-inline: 0;
+  }
+  /* 두 줄 눈금 — 위 큰 단위(달 · 해) · 아래 작은 단위. 글은 제 칸 안에서 잘림(마지막 칸이 짧을 때) */
+  .kui-gantt-scale {
+    display: block;
+  }
+  .kui-gantt-row {
+    position: relative;
+    display: block;
+    height: var(--kui-x-lh);
+    overflow: hidden;
+  }
+  .kui-gantt-major {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--_x) * 100%);
+    padding-inline-start: var(--kui-space-1);
+    border-inline-start: 1px solid var(--border);
+    color: var(--foreground);
+  }
+  .kui-gantt-tick {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--_x) * 100%);
+    padding-inline-start: var(--kui-space-1);
+    border-inline-start: 1px solid var(--separator);
+  }
+  .kui-gantt-track {
+    display: block;
+    height: var(--kui-space-3);
+  }
+  .kui-gantt-grid {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--_x) * 100%);
+    border-inline-start: 1px solid var(--separator);
+  }
+  /* 막대 = tone 테두리 + 진행만큼 tone 채움(나머지 surface) — 진행 없으면 다 채움. 날짜 · 진행은 글 칸이 전한다(1.4.1) */
+  .kui-gantt-bar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--_s) * 100%);
+    width: calc(var(--_w) * 100%);
+    min-width: var(--kui-space-1);
+    height: var(--kui-space-3);
+    margin-block: auto;
+    border-radius: var(--kui-ch-r);
+    box-shadow: inset 0 0 0 1px var(--_c);
+    background: var(--surface);
+    overflow: hidden;
+    transform-origin: left center;
+    animation: kui-axis-grow var(--kui-motion-slow-02) var(--kui-ease-enter);
+  }
+  .kui-gantt-done {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--_p) * 100%);
+    background: var(--_c);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .kui-chart-bar,
     .kui-chart-slice,
@@ -318,6 +417,7 @@
       transition: none;
     }
     .kui-axis-fill,
+    .kui-gantt-bar,
     .kui-radar-value {
       animation: none;
     }
@@ -327,13 +427,24 @@
     .kui-chart-slice,
     .kui-chart-dot,
     .kui-radar-dot,
-    .kui-axis-fill {
+    .kui-axis-fill,
+    .kui-gantt-done {
       fill: CanvasText;
       background: CanvasText;
       forced-color-adjust: none;
     }
     .kui-chart-slice {
       stroke: Canvas;
+    }
+    .kui-gantt-bar {
+      box-shadow: inset 0 0 0 1px CanvasText;
+      background: Canvas;
+      forced-color-adjust: none;
+    }
+    .kui-gantt-major,
+    .kui-gantt-tick,
+    .kui-gantt-grid {
+      border-color: GrayText;
     }
     .kui-chart-grid,
     .kui-chart-cursor {

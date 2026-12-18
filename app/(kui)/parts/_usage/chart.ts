@@ -78,4 +78,39 @@ const week = { label: dateText(from, axis), range: dateRangeText(from, to, axis)
 
 <RadarChart label="맛 지표" data={taste} />`,
   },
+  gantt: {
+    when: "작업마다 시작 · 끝을 시간 눈금에 맞춘 가로 막대로 — 일정표 · 공사 · 출시 계획(작업 20개 이하)",
+    avoid:
+      "지난 일의 이력은 Timeline · 값 추이는 Bars · AreaChart · 작업을 끌어 편집하거나 종속선이 필요하면 쓰지 않음",
+    props: [
+      {
+        name: "rows",
+        of: "Gantt",
+        note: '작업 — { id, label, start, end, progress?, tone? }. start · end는 { dateTime: ISO, text } — text는 dateText(날, { style: "short", today }) 「12.01」',
+      },
+      {
+        name: "from",
+        of: "Gantt",
+        note: "눈금 처음 날(ISO) — 없으면 가장 이른 시작을 단위의 처음(월요일 · 1일)으로 내림",
+      },
+      { name: "to", of: "Gantt", note: "눈금 끝 날(ISO · 포함)" },
+      {
+        name: "summary",
+        of: "ChartFrame",
+        note: "글 요약 — 기간 · 늦은 작업을 글로",
+      },
+    ],
+    code: `import { ChartFrame, Gantt, dateText } from "kriedombu-ui"
+
+const at = (iso: string) => ({ dateTime: iso, text: dateText(iso, { style: "short", today }) })
+
+<ChartFrame title="12월 출시 일정" summary="개발이 20%로 늦습니다">
+  <Gantt
+    rows={[
+      { id: "plan", label: "기획", start: at("2026-12-01"), end: at("2026-12-03"), progress: 100 },
+      { id: "build", label: "개발", start: at("2026-12-07"), end: at("2026-12-12"), progress: 20, tone: "warning" },
+    ]}
+  />
+</ChartFrame>`,
+  },
 }
