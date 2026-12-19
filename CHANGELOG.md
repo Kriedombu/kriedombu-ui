@@ -2,6 +2,18 @@
 
 버전 번호는 메이저.마이너.패치를 따릅니다. 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.11.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.11.0) — 2026-12-19
+
+`EmptyState`에 패널과 같은 서피스로 그리는 선택지를 더했습니다. 속성 값이 더해지기만 했고, 지우거나 이름을 바꾼 것은 없습니다. 기본값 `box`와 `line`의 모양은 바뀌지 않았습니다.
+
+출시 2026-12-19 · 마이너 버전(기능) — 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있음
+
+### Features
+
+- **`EmptyState`의 `variant="card"`**: 바탕 · 테두리 · radius · 안쪽 여백이 `Panel`과 같은 서피스(바탕 `surface` · 1px 실선 `separator` · `--kui-card-r` · `--kui-card-p`)입니다. 패널이 늘어선 페이지에서 페이지 전체의 빈 상태가 「채워질 칸」으로 보이고, 패널과 나란히 두면 글 시작선이 같습니다. 글 크기와 사이 간격은 `box`와 같고, 강제 색상에서도 둘레 선이 보입니다. 다른 서피스(패널 · 얼럿 · 표 칸) 안에서는 `box`처럼 테두리 · 바탕을 떼고, 렌더 검사(`checkRender`)는 겹침을 그대로 「서피스 안 서피스」로 경고합니다. 사용법: `<EmptyState variant="card" title="아직 받은 데이터가 없습니다" description="…" actions={…} />`.
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.10.1...v0.11.0
+
 ## [0.10.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.10.1) — 2026-12-19
 
 페이지 템플릿 액션 바의 좁은 너비 꼴 하나를 고쳤습니다. 내보내는 이름 · 속성 · 타입 · 화면 문구는 바뀌지 않았고, 쓰는 쪽 코드는 바꿀 것이 없습니다.

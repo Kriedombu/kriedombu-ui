@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: kriedombu-ui — 컴포넌트 공개 API · 토큰 이름
-  version: 0.10.1
+  version: 0.11.0
   description: |
     웹 · 어드민이 같이 쓰는 디자인 시스템 패키지 `kriedombu-ui`의 약속 파일이다(액션플랜 W1 「공개 API와 토큰 이름」 · CLAUDE.md 파생 기록 7).
     HTTP API는 없다 — 데모 앱의 목 API와 그 `paths` 계약은 뺐다(결정 97). 그래서 `paths`는 비어 있다.
