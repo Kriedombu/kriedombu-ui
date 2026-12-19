@@ -1983,7 +1983,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        variant: { type: "\"page\" | \"block\"", required: false, default: "\"block\"" }
+        variant: { type: "\"page\" | \"block\" | \"card\"", required: false, default: "\"block\"" }
         code: { type: "string | number", required: false }
         title: { type: "string", required: false }
         description: { type: "string", required: false }

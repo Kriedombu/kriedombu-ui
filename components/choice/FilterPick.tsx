@@ -14,6 +14,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
 import { useScopeAttrs } from "../core/scope.tsx"
+import { PopoverDialogScope } from "../overlay/popover-dialog-scope.tsx"
 import { EmptyLine, OptionLine, type SelectOption } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
 
@@ -73,55 +74,57 @@ export function FilterPick({
           )}
         </span>
       </Button>
-      <HeroPopover.Content
-        {...scope}
-        data-slot="filter-pick-panel"
-        placement="bottom start"
-        className="kui-list-panel kui-filter-pick-panel"
-      >
-        <HeroPopover.Dialog
-          aria-label={copy.pick(label)}
-          className="kui-filter-pick-dialog"
+      <PopoverDialogScope>
+        <HeroPopover.Content
+          {...scope}
+          data-slot="filter-pick-panel"
+          placement="bottom start"
+          className="kui-list-panel kui-filter-pick-panel"
         >
-          <ListBox
-            aria-label={label}
-            className="kui-list"
-            selectionMode="single"
-            // react-aria 기본은 Esc가 고른 것을 지운다 — 패널만 닫히게(toolbar.tsx:251)
-            escapeKeyBehavior="none"
-            // 열면 고른 항목(없으면 첫 항목)에 포커스 — 방향키 · Enter가 바로 목록에 닿게
-            autoFocus
-            selectedKeys={current ? [current.value] : []}
-            onSelectionChange={(keys) => {
-              if (keys === "all") return
-              const k = [...keys][0]
-              // 고른 것을 다시 누르면 react-aria가 선택을 푼다 — 해제할 수 있으면 해제, 아니면 그대로 닫음
-              pick(k == null ? (clearable ? null : picked) : String(k))
-            }}
-            renderEmptyState={EmptyLine}
+          <HeroPopover.Dialog
+            aria-label={copy.pick(label)}
+            className="kui-filter-pick-dialog"
           >
-            {options.map((o) => (
-              <OptionLine
-                key={o.value}
-                value={o.value}
-                text={o.label}
-                isDisabled={o.isDisabled}
-              >
-                {o.label}
-              </OptionLine>
-            ))}
-          </ListBox>
-          {clearable && current && (
-            // react-aria Button — 누르면 포커스를 받아 창이 닫힐 때 포커스가 필터 버튼으로 돌아온다(check:overlay-buttons)
-            <AriaButton
-              className="kui-filter-pick-off"
-              onPress={() => pick(null)}
+            <ListBox
+              aria-label={label}
+              className="kui-list"
+              selectionMode="single"
+              // react-aria 기본은 Esc가 고른 것을 지운다 — 패널만 닫히게(toolbar.tsx:251)
+              escapeKeyBehavior="none"
+              // 열면 고른 항목(없으면 첫 항목)에 포커스 — 방향키 · Enter가 바로 목록에 닿게
+              autoFocus
+              selectedKeys={current ? [current.value] : []}
+              onSelectionChange={(keys) => {
+                if (keys === "all") return
+                const k = [...keys][0]
+                // 고른 것을 다시 누르면 react-aria가 선택을 푼다 — 해제할 수 있으면 해제, 아니면 그대로 닫음
+                pick(k == null ? (clearable ? null : picked) : String(k))
+              }}
+              renderEmptyState={EmptyLine}
             >
-              {clearLabel ?? copy.clearOne(label)}
-            </AriaButton>
-          )}
-        </HeroPopover.Dialog>
-      </HeroPopover.Content>
+              {options.map((o) => (
+                <OptionLine
+                  key={o.value}
+                  value={o.value}
+                  text={o.label}
+                  isDisabled={o.isDisabled}
+                >
+                  {o.label}
+                </OptionLine>
+              ))}
+            </ListBox>
+            {clearable && current && (
+              // react-aria Button — 누르면 포커스를 받아 창이 닫힐 때 포커스가 필터 버튼으로 돌아온다(check:overlay-buttons)
+              <AriaButton
+                className="kui-filter-pick-off"
+                onPress={() => pick(null)}
+              >
+                {clearLabel ?? copy.clearOne(label)}
+              </AriaButton>
+            )}
+          </HeroPopover.Dialog>
+        </HeroPopover.Content>
+      </PopoverDialogScope>
     </HeroPopover>
   )
 }

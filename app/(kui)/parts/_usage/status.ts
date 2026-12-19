@@ -121,7 +121,7 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
       {
         name: "variant",
         of: "ErrorState",
-        note: "page(화면 전체) · block(카드 안)",
+        note: "page(화면 전체) · block(카드 안 — 점선 · 바탕은 놓인 서피스) · card(Panel과 같은 서피스 — 패널이 늘어선 페이지에서 패널 한 칸 자리)",
       },
       { name: "code", of: "ErrorState", note: "404 · 403 · 500 — 글이 정해짐" },
       { name: "onRetry", of: "ErrorState", note: "다시 시도 버튼을 붙임" },

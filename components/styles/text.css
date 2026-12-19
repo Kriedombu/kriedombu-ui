@@ -348,6 +348,10 @@
     line-height: inherit;
     font-weight: inherit;
   }
+  /* 첫 글자 — CSS 생성 글(Avatar.tsx — 보이는 글 · 이름 어긋남을 막음) */
+  .kui-avatar-fallback[data-initial]::before {
+    content: attr(data-initial);
+  }
   .kui-avatar-fallback svg {
     width: min(var(--kui-space-4), 66%);
     height: min(var(--kui-space-4), 66%);

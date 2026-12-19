@@ -93,7 +93,8 @@ function Screen() {
             co !== o.co ? (
               <a
                 href={nav.hrefWith({ co: o.co })}
-                aria-label={`${o.co}만 보기`}
+                // 같은 글 링크가 여럿 — 이름은 보이는 글로 시작하고 대상을 덧붙인다(WCAG 2.5.3 · axe label-content-name-mismatch)
+                aria-label={`이 거래처만 보기: ${o.co}`}
                 onClick={(e) => {
                   e.preventDefault()
                   nav.set({ co: o.co })

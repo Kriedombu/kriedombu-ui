@@ -49,8 +49,14 @@ export function Avatar({
         : { "aria-hidden": true })}
     >
       {src && <HeroAvatar.Image src={src} alt="" className="kui-avatar-img" />}
-      <HeroAvatar.Fallback className="kui-avatar-fallback">
-        {first || <User aria-hidden="true" />}
+      {/* 첫 글자는 DOM 글이 아니라 CSS 생성 글(data-initial) — 그림은 장식(aria-hidden)이거나 role=img 이름이라 읽히지 않는데,
+          DOM 글이면 사람 버튼 · 링크의 「보이는 글」에 섞여 이름과 어긋난다(axe label-content-name-mismatch · WCAG 2.5.3 — 「정 정하늘 관리자」 ≠ 「사용자 메뉴: 정하늘 관리자」).
+          axe는 보이는 글을 셀 때 aria-hidden을 보지 않고 글 노드만 센다 */}
+      <HeroAvatar.Fallback
+        className="kui-avatar-fallback"
+        data-initial={first || undefined}
+      >
+        {first ? null : <User aria-hidden="true" />}
       </HeroAvatar.Fallback>
     </HeroAvatar>
   )

@@ -212,7 +212,7 @@ export default [
       "셀 끝 「이 거래처만 보기」 — 조건 하나 더 · 앞 조건 남음 · 1페이지(UC-화면2r-13)":
         async (t) => {
           await t.open({ st: "승인 대기" })
-          const a = `[data-testid="table"] .kui-table-wide [aria-label="나란상사만 보기"]`
+          const a = `[data-testid="table"] .kui-table-wide [aria-label="이 거래처만 보기: 나란상사"]`
           await hydrated(t, a)
           await t.page.locator(a).first().click()
           await t.page.waitForURL(/co=/)

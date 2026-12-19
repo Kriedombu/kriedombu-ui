@@ -498,56 +498,56 @@ function Panel({ fill = false }: { fill?: boolean }) {
       data-rail={isRail ? "" : undefined}
       data-fill={fill ? "" : undefined}
     >
-      {(props.brand || props.logo) && (
-        <div className="kui-side-brand">
-          {props.logo && (
-            <span className="kui-side-logo" aria-hidden="true">
-              {props.logo}
-            </span>
-          )}
-          {props.brand && (
-            <span className={isRail ? "kui-sr-only" : "kui-side-brand-name"}>
-              {props.brand}
-            </span>
-          )}
-        </div>
-      )}
-      <nav
-        aria-label={props.label ?? copy.nav.main}
-        className="kui-side-scroll"
-      >
-        {props.items.map((g, gi) => (
-          <div key={gi} className="kui-side-group">
-            {g.title && (
-              <p
-                id={`${baseId}-${gi}`}
-                className={isRail ? "kui-sr-only" : "kui-side-group-title"}
-              >
-                {g.title}
-              </p>
+      {/* 로고 행도 nav 「주 메뉴」 안 — 랜드마크 밖에 글이 남지 않게(axe region). 두 번째 banner(header)는 만들지 않는다(APG Landmark Regions — banner 하나) */}
+      <nav aria-label={props.label ?? copy.nav.main} className="kui-side-menu">
+        {(props.brand || props.logo) && (
+          <div className="kui-side-brand">
+            {props.logo && (
+              <span className="kui-side-logo" aria-hidden="true">
+                {props.logo}
+              </span>
             )}
-            <ul
-              className="kui-side-list"
-              aria-labelledby={g.title ? `${baseId}-${gi}` : undefined}
-            >
-              {g.items.map((it) => (
-                <li key={it.href + it.label}>
-                  {it.children?.length ? (
-                    <Branch item={it} now={now} isRail={isRail} />
-                  ) : (
-                    <ItemLink
-                      href={it.href}
-                      label={it.label}
-                      icon={it.icon}
-                      current={it.href === now ? "page" : undefined}
-                      isRail={isRail}
-                    />
-                  )}
-                </li>
-              ))}
-            </ul>
+            {props.brand && (
+              <span className={isRail ? "kui-sr-only" : "kui-side-brand-name"}>
+                {props.brand}
+              </span>
+            )}
           </div>
-        ))}
+        )}
+        <div className="kui-side-scroll">
+          {props.items.map((g, gi) => (
+            <div key={gi} className="kui-side-group">
+              {g.title && (
+                <p
+                  id={`${baseId}-${gi}`}
+                  className={isRail ? "kui-sr-only" : "kui-side-group-title"}
+                >
+                  {g.title}
+                </p>
+              )}
+              <ul
+                className="kui-side-list"
+                aria-labelledby={g.title ? `${baseId}-${gi}` : undefined}
+              >
+                {g.items.map((it) => (
+                  <li key={it.href + it.label}>
+                    {it.children?.length ? (
+                      <Branch item={it} now={now} isRail={isRail} />
+                    ) : (
+                      <ItemLink
+                        href={it.href}
+                        label={it.label}
+                        icon={it.icon}
+                        current={it.href === now ? "page" : undefined}
+                        isRail={isRail}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </nav>
       {props.footer && (
         <div className="kui-side-foot">

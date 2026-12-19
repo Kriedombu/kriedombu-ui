@@ -79,7 +79,9 @@ function TopBar({ crumbs }: { crumbs: readonly Crumb[] }) {
 }
 
 /** 아래 영역의 사람 — items가 있으면 사용자 메뉴 버튼(Person sm · 접근 가능한 이름 「사용자 메뉴: 이름 보조」 — WCAG 2.5.3 · 메뉴는 버튼 위로).
- *  접힌 사이드바(56)에서는 얼굴만 보이고 올리면 이름 툴팁(기다림 0 — 사이드바 항목과 같은 툴팁) */
+ *  접힌 사이드바(56)에서는 얼굴만 보이고 올리면 이름 툴팁(기다림 0 — 사이드바 항목과 같은 툴팁).
+ *  이름은 aria-label이 아니라 버튼 안 숨긴 글(보이는 사람 줄은 aria-hidden) — aria-label이면 axe label-content-name-mismatch가 보이는 글을
+ *  「이름보조」(인라인 칸 사이 공백 없이)로 세어 이름에 담기지 않는다고 본다. 읽히는 이름은 같다 */
 function AdminUser({ user }: { user: AdminFrameUser }) {
   const copy = useCopy()
   const isRail = useSideFootRail()
@@ -92,12 +94,18 @@ function AdminUser({ user }: { user: AdminFrameUser }) {
       fullWidth
       // 행 버튼 — 시작 정렬(가운데 아님 · check:row-buttons). 안 여백은 아래 슬롯이 0으로(얼굴 = 메뉴 항목 상자 왼쪽 끝)
       data-row=""
-      aria-label={copy.userMenuFor(
-        [name, description].filter(Boolean).join(" ")
-      )}
       data-slot="admin-user"
     >
-      <Person size="sm" name={name} description={description} src={avatar} />
+      <span className="kui-sr-only">
+        {copy.userMenuFor([name, description].filter(Boolean).join(" "))}
+      </span>
+      <Person
+        size="sm"
+        name={name}
+        description={description}
+        src={avatar}
+        aria-hidden="true"
+      />
     </Button>
   )
   return (

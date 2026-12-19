@@ -5,6 +5,7 @@ import { ScrollTop } from "kriedombu-ui/next"
 import type { Me } from "@/lib/screens/types"
 
 import { ScreensReview } from "../../_sample/review"
+import { ReviewStack } from "../../_sample/review-top"
 import { getJson } from "../../_sample/server-api"
 
 export default async function BareLayout({
@@ -14,12 +15,11 @@ export default async function BareLayout({
 }) {
   const me = await getJson<Me>("/me?area=admin")
   return (
-    <>
-      <ScreensReview me={me.ok ? me.data : null} />
+    <ReviewStack review={<ScreensReview me={me.ok ? me.data : null} />}>
       <PlainFrame data-demo="bare">
         <ScrollTop />
         {children}
       </PlainFrame>
-    </>
+    </ReviewStack>
   )
 }

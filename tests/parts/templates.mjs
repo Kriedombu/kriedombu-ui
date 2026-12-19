@@ -16,6 +16,11 @@ import {
 } from "../overlay-lib.mjs"
 
 // ── 액션 바(결정 161 G3) ──
+/** 브라우저가 센 접근 가능한 이름(aria-label이든 내용 · 숨긴 글이든) — ariaSnapshot 첫 줄 */
+const accName = async (t, sel) =>
+  (await t.page.locator(sel).first().ariaSnapshot()).match(
+    /^- '?\w+ "(.*?)"/
+  )?.[1] ?? ""
 const MENU = '[role="menu"]'
 const PANEL = ".kui-menu-popover"
 /** 액션 바에 보이는 버튼 — 글 · 슬롯 이름 · variant · 글 앞/뒤 아이콘 슬롯 · 메뉴 여는가 · 상자 */
@@ -697,15 +702,15 @@ const siteSlots = {
         await t.open()
         await hydrated(t, SF.account)
         const btn = t.page.locator(SF.account)
-        t.eq(
-          (await named(t, SF.account)).name,
-          "사용자 메뉴: 김담당",
-          "버튼 이름"
-        )
+        t.eq(await accName(t, SF.account), "사용자 메뉴: 김담당", "버튼 이름")
         t.eq(
           await btn.locator('[data-slot="avatar"]').evaluate((e) => {
             const r = e.getBoundingClientRect()
-            return [r.width, r.height, e.textContent.trim()]
+            return [
+              r.width,
+              r.height,
+              e.querySelector("[data-initial]")?.getAttribute("data-initial"),
+            ]
           }),
           [32, 32, "김"],
           "이니셜 32"
@@ -741,7 +746,7 @@ const siteSlots = {
         )
         t.ok(true, "로그아웃 누름")
       },
-    "site-frame 헤더 위 밴드(결정 161 G1-6) — 붙은 헤더 밖 위(note · 헤더 앞) · --kui-top-h = 밴드 높이 · 내리면 밴드는 사라지고 헤더는 화면 위에 붙음":
+    "site-frame 헤더 위 밴드(결정 161 G1-6) — 붙은 헤더 밖 위(region · 헤더 앞) · --kui-top-h = 밴드 높이 · 내리면 밴드는 사라지고 헤더는 화면 위에 붙음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 700 })
         await t.open({ shell: "long" })
@@ -766,7 +771,7 @@ const siteSlots = {
             topH,
           }
         })
-        t.eq(top.role, "note", "밴드 note")
+        t.eq(top.role, "region", "밴드 region(이름 있는 랜드마크 — axe region)")
         t.eq(top.inHeader, false, "헤더 밖")
         t.eq(top.before, true, "헤더 앞")
         t.ok(top.h > 0, "밴드 높이")
@@ -1133,7 +1138,7 @@ const adminSlots = {
         await hydrated(t, AF.user)
         const btn = t.page.locator(AF.user)
         t.eq(
-          (await named(t, AF.user)).name,
+          await accName(t, AF.user),
           "사용자 메뉴: 김담당 관리자",
           "버튼 이름"
         )
@@ -1214,7 +1219,7 @@ const adminSlots = {
         t.near(face.mid, 0, 0.5, "얼굴 가운데(W2 판정 3-2)")
         t.ok(face.text[0] <= 1 && face.text[1] <= 1, "이름 · 보조는 숨은 글")
         t.eq(
-          (await named(t, AF.user)).name,
+          await accName(t, AF.user),
           "사용자 메뉴: 김담당 관리자",
           "접혀도 이름"
         )
@@ -2659,8 +2664,9 @@ const documentPage = {
           await t.page
             .locator(`${bar} [data-slot="back-button"][data-icon-only]`)
             .hover()
+          // 툴팁은 aria-hidden(글은 연 요소의 이름 · 설명) — 역할 질의가 아니라 요소 + 글로 찾는다
           await t.page
-            .getByRole("tooltip", { name: b.name })
+            .locator('[role="tooltip"]', { hasText: b.name })
             .waitFor({ state: "visible" })
           await t.page.mouse.move(0, 0)
         }

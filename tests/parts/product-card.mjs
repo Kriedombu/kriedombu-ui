@@ -12,6 +12,10 @@ const tab = (t) =>
   t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
 const hash = (t) => t.page.evaluate(() => location.hash)
 
+/** 브라우저가 센 링크 이름 — ariaSnapshot 첫 줄(쌍점이 있으면 줄이 따옴표로 감싸임) */
+const linkName = async (loc) =>
+  (await loc.ariaSnapshot()).match(/^- '?link "(.*?)"/)?.[1] ?? ""
+
 export default [
   {
     slug: "product-card",
@@ -125,11 +129,18 @@ export default [
         async (t) => {
           await t.open()
           const link = t.$("@long").locator("a").first()
+          // 이름은 aria-label이 아니라 안의 제목(덮으면 이름이 보이는 글을 담지 못함 — WCAG 2.5.3) · 위 글 · 코드 · 규격 · 설명은 aria-hidden
+          t.eq(await link.getAttribute("aria-label"), null, "aria-label 없음")
           t.eq(
-            (await link.getAttribute("aria-label")).length >= 60,
+            (await linkName(link)) ===
+              (await t
+                .$("@long")
+                .locator(".kui-product-name")
+                .evaluate((e) => e.textContent.trim())),
             true,
-            "이름"
+            "이름 = 제목"
           )
+          t.eq((await linkName(link)).length >= 60, true, "이름 길이")
           t.eq(
             await link.evaluate(
               (e) =>
@@ -195,9 +206,9 @@ export default [
               ?.hasAttribute("data-cut")
           )
           await t.$("@long").locator(".kui-product-name").hover()
-          await t.page.getByRole("tooltip").waitFor()
+          await t.page.locator('[role="tooltip"]').waitFor()
           t.ok(
-            (await t.page.getByRole("tooltip").innerText()).length >= 60,
+            (await t.page.locator('[role="tooltip"]').innerText()).length >= 60,
             "툴팁에 전체"
           )
         },
@@ -637,11 +648,7 @@ export default [
           await t.$("@m-book").getByRole("button", { name: "예약" }).click()
           t.eq(await hash(t), "", "버튼을 눌러도 이동 0")
           t.eq(
-            await t
-              .$("@m-book")
-              .locator("a")
-              .first()
-              .getAttribute("aria-label"),
+            await linkName(t.$("@m-book").locator("a").first()),
             "달빛 아래 도서관",
             "링크 이름은 name만"
           )

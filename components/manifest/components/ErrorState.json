@@ -23,12 +23,12 @@
     "variant": {
       "required": false,
       "tsType": {
-        "name": "\"page\" | \"block\""
+        "name": "\"page\" | \"block\" | \"card\""
       },
       "defaultValue": {
         "value": "\"block\""
       },
-      "description": "page(화면 전체) · block(카드 안)"
+      "description": "page(화면 전체) · block(카드 안 — 점선 · 바탕은 놓인 서피스) · card(Panel과 같은 서피스 — 패널이 늘어선 페이지에서 패널 한 칸 자리)"
     },
     "code": {
       "required": false,

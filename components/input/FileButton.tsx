@@ -124,6 +124,13 @@ export function FileButton({
           )}
         </span>
       )}
+      {/* 라벨이 없으면 앱의 aria-label을 숨긴 이름 조각으로 — 버튼 이름 = 그 글 + 보이는 버튼 글(라벨이 있을 때와 같은 aria-labelledby 꼴).
+          aria-label로 덮으면 이름이 보이는 글(「파일 선택」)을 담지 못한다(WCAG 2.5.3 · axe label-content-name-mismatch) */}
+      {!label && ariaLabel && (
+        <span id={ids.label} hidden>
+          {ariaLabel}
+        </span>
+      )}
       <div className="kui-file-row">
         <input
           ref={input}
@@ -146,8 +153,9 @@ export function FileButton({
           isPending={isPending}
           onPress={() => input.current?.click()}
           data-focus-target=""
-          aria-label={label ? undefined : ariaLabel}
-          aria-labelledby={label ? `${ids.label} ${ids.button}` : undefined}
+          aria-labelledby={
+            label || ariaLabel ? `${ids.label} ${ids.button}` : undefined
+          }
           aria-describedby={`${ids.side} ${ids.error}`}
         >
           {buttonLabel ?? copy.choose}

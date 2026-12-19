@@ -12,7 +12,9 @@ import {
 import { OverlayTriggerStateContext } from "react-aria-components"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { observeSize } from "../core/observe-size.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
+import { PopoverDialogScope } from "./popover-dialog-scope.tsx"
 
 export type PopoverProps = DomProps & {
   /** 패널을 여는 버튼(Button · IconButton처럼 press를 받는 요소) — 패널은 그 옆 placement 자리에 뜬다 */
@@ -79,6 +81,30 @@ function CloseOnOutsidePress({
   return <span ref={ref} hidden />
 }
 
+/** 몸통 — 칸이 react-aria가 준 높이(max-height)를 넘으면 몸통만 스크롤하고 제목은 남는다(Polaris Popover 「안쪽 스크롤은 section으로」).
+ *  넘치는 동안만 Tab이 선다 — 키로 스크롤(axe scrollable-region-focusable · WCAG 2.1.1 · SplitPane 칸과 같은 식) */
+function PopoverBody({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [over, setOver] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => setOver(el.scrollHeight > el.clientHeight + 1)
+    measure()
+    return observeSize([el, ...el.children], measure)
+  }, [])
+  return (
+    <div
+      ref={ref}
+      className="kui-popover-body"
+      data-slot="popover-body"
+      tabIndex={over ? 0 : undefined}
+    >
+      {children}
+    </div>
+  )
+}
+
 /** popover 패널 — 짧은 설명 · 도면 · 지도 위 대상 하나의 제어 카드(isNonModal)(명세 62). 제목이 없으면 aria-label을 준다 */
 export function Popover({
   trigger,
@@ -110,28 +136,30 @@ export function Popover({
       onOpenChange={change}
     >
       {trigger}
-      <HeroPopover.Content
-        {...scope}
-        data-slot="popover-panel"
-        placement={placement}
-        isNonModal={isNonModal || undefined}
-        className="kui-popover"
-      >
-        <HeroPopover.Dialog
-          {...domProps(rest, "popover")}
-          className="kui-popover-dialog"
+      <PopoverDialogScope>
+        <HeroPopover.Content
+          {...scope}
+          data-slot="popover-panel"
+          placement={placement}
+          isNonModal={isNonModal || undefined}
+          className="kui-popover"
         >
-          {title && (
-            <HeroPopover.Heading className="kui-popover-title">
-              {title}
-            </HeroPopover.Heading>
-          )}
-          <div className="kui-popover-body">{children}</div>
-          {isNonModal && (
-            <CloseOnOutsidePress pressingTrigger={pressingTrigger} />
-          )}
-        </HeroPopover.Dialog>
-      </HeroPopover.Content>
+          <HeroPopover.Dialog
+            {...domProps(rest, "popover")}
+            className="kui-popover-dialog"
+          >
+            {title && (
+              <HeroPopover.Heading className="kui-popover-title">
+                {title}
+              </HeroPopover.Heading>
+            )}
+            <PopoverBody>{children}</PopoverBody>
+            {isNonModal && (
+              <CloseOnOutsidePress pressingTrigger={pressingTrigger} />
+            )}
+          </HeroPopover.Dialog>
+        </HeroPopover.Content>
+      </PopoverDialogScope>
     </HeroPopover>
   )
 }

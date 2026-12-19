@@ -125,8 +125,13 @@ export default {
           "이름"
         )
         t.ok(
-          await t.page.getByRole("button", { name: "라벨 없는 파일" }).count(),
-          "aria-label"
+          await t.page
+            .getByRole("button", {
+              name: "라벨 없는 파일 파일 선택",
+              exact: true,
+            })
+            .count(),
+          "aria-label + 보이는 글(이름이 보이는 글을 담음 — WCAG 2.5.3)"
         )
         const d = await button(t, "error").evaluate((x) =>
           x

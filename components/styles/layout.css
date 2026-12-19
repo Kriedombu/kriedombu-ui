@@ -570,16 +570,52 @@
     border-color: transparent;
     box-shadow: none;
   }
-  /* 빈 화면 카드 꼴은 다른 서피스 안에서 box와 같이 — 바탕도 뗀다(바깥 서피스의 바탕이 보인다) */
-  .kui-panel .kui-empty[data-variant="card"],
-  .kui-alert .kui-empty[data-variant="card"],
-  .kui-empty .kui-empty[data-variant="card"],
-  .kui-error-in .kui-empty[data-variant="card"],
-  .kui-banner .kui-empty[data-variant="card"],
-  .kui-line .kui-empty[data-variant="card"],
-  .kui-link-card .kui-empty[data-variant="card"],
-  .kui-product .kui-empty[data-variant="card"],
-  .kui-choice-card .kui-empty[data-variant="card"] {
+  /* 빈 화면 · 오류 카드 꼴은 다른 서피스 안에서 box · block과 같이 — 바탕도 뗀다(바깥 서피스의 바탕이 보인다) */
+  .kui-panel
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-alert
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-empty
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-error-in
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-banner
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-line
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-link-card
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-product
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-choice-card
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ) {
     background: transparent;
   }
 }

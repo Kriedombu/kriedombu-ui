@@ -95,7 +95,9 @@ function Strip({
       className="kui-strip-box"
       data-print-hide=""
     >
-      <div {...domProps(dom)} role="note" className="kui-strip">
+      {/* 이름 있는 영역(region) — 헤더 위 밴드는 랜드마크 밖에 놓여 글이 어느 영역에도 들지 않았다(axe region · note는 랜드마크가 아님).
+          사이트 공지 밴드를 이름 붙은 region으로 두는 것은 GOV.UK 쿠키 배너와 같은 패턴 */}
+      <div {...domProps(dom)} role="region" className="kui-strip">
         <span className="kui-strip-text" data-when="wide">
           <Truncate>{text}</Truncate>
         </span>

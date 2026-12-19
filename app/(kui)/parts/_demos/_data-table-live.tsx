@@ -62,7 +62,7 @@ function baseColumns(
         only ? (
           <CellEnd
             action={
-              <a href={only(o.co)} aria-label={`${o.co}만 보기`}>
+              <a href={only(o.co)} aria-label={`이 거래처만 보기: ${o.co}`}>
                 이 거래처만 보기
               </a>
             }

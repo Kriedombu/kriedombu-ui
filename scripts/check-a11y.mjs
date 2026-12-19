@@ -22,7 +22,11 @@ import {
 } from "./lib/line-timeout.mjs"
 import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
-import { AXE_TAGS as TAGS, axeViolations } from "../tests/axe.mjs"
+import {
+  AXE_EXTRA_RULES,
+  AXE_TAGS as TAGS,
+  axeViolations,
+} from "../tests/axe.mjs"
 import { srGaps } from "../tests/sr-gaps.mjs"
 import { srJoins } from "../tests/sr-joins.mjs"
 import { srBlanks } from "../tests/sr-blanks.mjs"
@@ -201,5 +205,5 @@ if (violations) {
   process.exit(1)
 }
 console.log(
-  `접근성 게이트 통과${process.env.A11Y_PART ? `(몫 ${process.env.A11Y_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px × 모드 ${MODES.join(" · ")} = ${tasks.length}장 (axe ${TAGS.join(" · ")} · 동시 ${CONCURRENCY})`
+  `접근성 게이트 통과${process.env.A11Y_PART ? `(몫 ${process.env.A11Y_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px × 모드 ${MODES.join(" · ")} = ${tasks.length}장 (axe ${TAGS.join(" · ")} + ${AXE_EXTRA_RULES.join(" · ")} · 동시 ${CONCURRENCY})`
 )

@@ -41,6 +41,11 @@ export type TooltipProps = {
   opensOnTouch?: boolean
 }
 
+/** 툴팁 요소를 낭독 트리에서 뺀다 — 콜백 ref(그려질 때 한 번) */
+const hideFromReaders = (el: HTMLDivElement | null) => {
+  el?.setAttribute("aria-hidden", "true")
+}
+
 export function Tooltip({
   content,
   children,
@@ -214,6 +219,10 @@ export function Tooltip({
             {...scope}
             // 타입에는 없지만 루트에 적힌다(filterDOMProps)
             {...{ id }}
+            // 툴팁 글은 연 요소의 설명(aria-describedby — 직접 가리킨 숨은 요소도 설명에 든다)이거나 이름과 같은 글(describes false) —
+            // 툴팁 자체는 낭독 트리에서 뺀다(Primer Tooltip과 같음). body 끝 포털이라 빼지 않으면 랜드마크 밖 글이 된다(axe region).
+            // react-aria Tooltip은 aria-hidden 속성을 걸러 내므로(filterDOMProps) 붙은 요소에 직접 적는다
+            ref={hideFromReaders}
             data-slot="tooltip"
             className="tooltip kui-tooltip"
             triggerRef={trigger}

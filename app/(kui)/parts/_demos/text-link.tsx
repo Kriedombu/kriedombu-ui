@@ -77,7 +77,7 @@ export default function TextLinkDemo() {
                         data-testid={`sub-${i}`}
                         variant="sub"
                         href={`#only-${i}`}
-                        aria-label={`${co.slice(0, 4)}만 보기`}
+                        aria-label={`이 거래처만 보기: ${co.slice(0, 4)}`}
                       >
                         이 거래처만 보기
                       </TextLink>

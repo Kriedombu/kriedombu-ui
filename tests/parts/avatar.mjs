@@ -13,7 +13,14 @@ const face = (t, id) =>
       color: s.color,
       size: s.fontSize,
       weight: s.fontWeight,
-      text: el.textContent,
+      // 첫 글자는 CSS 생성 글(::before content: attr(data-initial)) — 그려진 글을 읽는다
+      text: (() => {
+        const f = el.querySelector("[data-initial]")
+        if (!f) return ""
+        const c = getComputedStyle(f, "::before").content
+        return c === "none" ? "" : c.replace(/^"|"$/g, "")
+      })(),
+      dom: el.textContent,
       svg: Boolean(el.querySelector("svg")),
     }
   })
@@ -64,6 +71,15 @@ export default {
       const m = await face(t, "@missing")
       t.eq([m.w, m.h, m.text], [40, 40, "박"], "첫 글자")
     },
+    "첫 글자는 DOM 글이 아님(CSS 생성 글) — 사람 버튼 · 링크의 보이는 글에 섞이지 않음(axe label-content-name-mismatch · WCAG 2.5.3)":
+      async (t) => {
+        await t.open()
+        for (const id of ["@one", "@missing"]) {
+          const f = await face(t, id)
+          t.ok(f.text.length > 0, `${id} 그려진 첫 글자`)
+          t.eq(f.dom, "", `${id} DOM 글 0`)
+        }
+      },
     "이름 — 한 글자 · 빈 이름은 사람 그림 · 이모지는 그림 글자 하나 · 앞 빈칸을 뗌":
       async (t) => {
         await t.open()
@@ -107,7 +123,7 @@ export default {
     },
     "서버 첫 렌더는 첫 글자(하이드레이션 경고 0)": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/avatar`)
-      t.ok((await res.text()).includes(">김<"), "서버 첫 글자")
+      t.ok((await res.text()).includes('data-initial="김"'), "서버 첫 글자")
       await t.open()
     },
     "강제 색상 — 테두리로 칸이 보임": Object.assign(

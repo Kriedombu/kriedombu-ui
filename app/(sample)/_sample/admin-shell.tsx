@@ -22,6 +22,7 @@ import type { Me } from "@/lib/screens/types"
 
 import { ADMIN_RAIL_COOKIE } from "./admin-rail"
 import { LogoRing } from "./logo-ring"
+import { ReviewStack } from "./review-top"
 
 const N = copy.shell.adminNav
 const A = "/screens/admin"
@@ -109,44 +110,45 @@ export function AdminShell({
   const router = useRouter()
   return (
     <NextNavLocation>
-      {review}
-      <Scope theme="admin" radius="base">
-        <AdminFrame
-          data-testid="admin-shell"
-          data-demo="admin"
-          // 로고 — 고리 24 + 14/20 · 600(어드민 그대로 · W2 판정 7). 접히면 고리만(이름은 숨은 글 — W2 판정 11)
-          brand={{
-            name: copy.site.admin,
-            logo: <LogoRing />,
-            "data-slot": "demo-brand",
-          }}
-          nav={GROUPS}
-          user={
-            me
-              ? {
-                  name: me.name,
-                  description: copy.users[me.role],
-                  items: [
-                    [{ label: copy.shell.myAccount, href: `${A}/settings` }],
-                    [
-                      {
-                        label: copy.shell.logout,
-                        onPress: () => router.push("/screens/login"),
-                      },
+      <ReviewStack review={review}>
+        <Scope theme="admin" radius="base">
+          <AdminFrame
+            data-testid="admin-shell"
+            data-demo="admin"
+            // 로고 — 고리 24 + 14/20 · 600(어드민 그대로 · W2 판정 7). 접히면 고리만(이름은 숨은 글 — W2 판정 11)
+            brand={{
+              name: copy.site.admin,
+              logo: <LogoRing />,
+              "data-slot": "demo-brand",
+            }}
+            nav={GROUPS}
+            user={
+              me
+                ? {
+                    name: me.name,
+                    description: copy.users[me.role],
+                    items: [
+                      [{ label: copy.shell.myAccount, href: `${A}/settings` }],
+                      [
+                        {
+                          label: copy.shell.logout,
+                          onPress: () => router.push("/screens/login"),
+                        },
+                      ],
                     ],
-                  ],
-                }
-              : undefined
-          }
-          defaultIsRail={rail}
-          onRailChange={rememberRail}
-          crumbs={crumbsOf(pathname)}
-        >
-          <ScrollTop />
-          <BackForwardRefresh />
-          {children}
-        </AdminFrame>
-      </Scope>
+                  }
+                : undefined
+            }
+            defaultIsRail={rail}
+            onRailChange={rememberRail}
+            crumbs={crumbsOf(pathname)}
+          >
+            <ScrollTop />
+            <BackForwardRefresh />
+            {children}
+          </AdminFrame>
+        </Scope>
+      </ReviewStack>
     </NextNavLocation>
   )
 }

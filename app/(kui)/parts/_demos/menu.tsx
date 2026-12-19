@@ -290,6 +290,27 @@ export default function MenuDemo() {
         </div>
       </Section>
       <Section
+        id="tall-popover"
+        title="몸통이 긴 패널 — 칸 높이를 넘으면 몸통만 스크롤(제목은 남음) · 넘칠 때만 Tab이 섬"
+      >
+        <div className="demo-row">
+          <Popover
+            trigger={
+              <Button variant="outline" data-testid="tall-popover">
+                이용 안내
+              </Button>
+            }
+            title="이용 안내"
+          >
+            {Array.from({ length: 14 }, (_, i) => (
+              <p key={i} style={{ margin: 0 }}>
+                {i + 1}. {KO60}
+              </p>
+            ))}
+          </Popover>
+        </div>
+      </Section>
+      <Section
         id="non-modal"
         title="비모달 제어 카드 — 도면 · 지도 위 대상 하나(isNonModal)"
       >

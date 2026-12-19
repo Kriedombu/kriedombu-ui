@@ -51,12 +51,12 @@
     {
       "id": "cell-end--1",
       "name": "데모 앱 /parts/data-table-live",
-      "snippet": "import { CellEnd, CellText } from \"kriedombu-ui\"\n\n<CellEnd\n  action={\n    <a href={only(o.co)} aria-label={`${o.co}만 보기`}>\n      이 거래처만 보기\n    </a>\n  }\n>\n  <CellText>{o.co}</CellText>\n</CellEnd>"
+      "snippet": "import { CellEnd, CellText } from \"kriedombu-ui\"\n\n<CellEnd\n  action={\n    <a href={only(o.co)} aria-label={`이 거래처만 보기: ${o.co}`}>\n      이 거래처만 보기\n    </a>\n  }\n>\n  <CellText>{o.co}</CellText>\n</CellEnd>"
     },
     {
       "id": "cell-end--2",
       "name": "데모 앱 /parts/list-panel",
-      "snippet": "import { CellEnd } from \"kriedombu-ui\"\n\n<CellEnd\n  action={\n    co !== o.co ? (\n      <a\n        href={nav.hrefWith({ co: o.co })}\n        aria-label={`${o.co}만 보기`}\n        onClick={(e) => {\n          e.preventDefault()\n          nav.set({ co: o.co })\n        }}\n      >\n        이 거래처만 보기\n      </a>\n    ) : null\n  }\n>\n  {o.co}\n</CellEnd>"
+      "snippet": "import { CellEnd } from \"kriedombu-ui\"\n\n<CellEnd\n  action={\n    co !== o.co ? (\n      <a\n        href={nav.hrefWith({ co: o.co })}\n        // 같은 글 링크가 여럿 — 이름은 보이는 글로 시작하고 대상을 덧붙인다(WCAG 2.5.3 · axe label-content-name-mismatch)\n        aria-label={`이 거래처만 보기: ${o.co}`}\n        onClick={(e) => {\n          e.preventDefault()\n          nav.set({ co: o.co })\n        }}\n      >\n        이 거래처만 보기\n      </a>\n    ) : null\n  }\n>\n  {o.co}\n</CellEnd>"
     },
     {
       "id": "cell-end--3",

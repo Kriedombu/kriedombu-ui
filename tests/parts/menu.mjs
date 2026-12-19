@@ -72,6 +72,86 @@ export default [
         await closed(t)
         await t.page.waitForURL("**/parts/menu?to=2")
       },
+      "popover 칸 — 역할 없는 바깥 칸에 이름 없음(이름은 안의 대화상자) · 모달 · 비모달":
+        async (t) => {
+          await t.open({ theme: "web" })
+          for (const [id, card] of [
+            ["popover", POP],
+            ["dev-light", '[data-testid="card-light"]'],
+          ]) {
+            await hydrated(t, `[data-testid="${id}"]`)
+            await t.$(`@${id}`).click()
+            await t.page.locator(card).waitFor()
+            const got = await t.page
+              .locator('[data-slot="popover-panel"]')
+              .evaluate((p) => [
+                p.getAttribute("role"),
+                p.getAttribute("aria-labelledby"),
+                p.querySelector('[role="dialog"]') !== null,
+              ])
+            t.eq(got, [null, null, true], `${id} 칸 역할 · 이름 · 안 대화상자`)
+            const n = await named(t, card)
+            t.eq(n.role, "dialog", `${id} 대화상자`)
+            t.ok(n.name.length > 0, `${id} 대화상자 이름`)
+            await t.page.keyboard.press("Escape")
+            await t.page
+              .locator('[data-slot="popover-panel"]')
+              .waitFor({ state: "detached" })
+          }
+        },
+      "popover 몸통 — 칸 높이를 넘으면 몸통만 스크롤 · 제목은 칸 안 · 넘칠 때만 Tab이 서고 키로 스크롤 · 짧은 패널은 Tab 없음":
+        async (t) => {
+          await t.open({ theme: "web" })
+          await t.page.setViewportSize({ width: 1280, height: 500 })
+          for (const [id, over] of [
+            ["tall-popover", true],
+            ["popover", false],
+          ]) {
+            await hydrated(t, `[data-testid="${id}"]`)
+            await t.$(`@${id}`).click()
+            await t.page.locator(POP).waitFor()
+            await settle(t)
+            const g = await t.page
+              .locator('[data-slot="popover-panel"]')
+              .evaluate((p) => {
+                const R = (e) => e.getBoundingClientRect()
+                const b = p.querySelector('[data-slot="popover-body"]')
+                return {
+                  panel: [R(p).top, R(p).bottom],
+                  dialog: R(p.querySelector(".kui-popover-dialog")).bottom,
+                  title: R(p.querySelector(".kui-popover-title")).top,
+                  over: b.scrollHeight > b.clientHeight + 1,
+                  oy: getComputedStyle(b).overflowY,
+                  tab: b.getAttribute("tabindex"),
+                }
+              })
+            t.eq(g.over, over, `${id} 몸통 넘침`)
+            t.ok(
+              g.dialog <= g.panel[1] + 0.5,
+              `${id} 내용이 칸 밖으로 넘치지 않음`
+            )
+            t.ok(g.title >= g.panel[0], `${id} 제목 칸 안`)
+            t.eq(g.oy, "auto", `${id} 몸통 스크롤 칸`)
+            t.eq(g.tab, over ? "0" : null, `${id} 넘칠 때만 Tab`)
+            if (over) {
+              // 대화상자(첫 포커스) → Tab → 몸통 · 키로 스크롤
+              await t.page.keyboard.press("Tab")
+              await t.page.waitForFunction(
+                () =>
+                  document.activeElement?.getAttribute("data-slot") ===
+                  "popover-body"
+              )
+              await t.page.keyboard.press("PageDown")
+              await t.page.waitForFunction(
+                () =>
+                  document.querySelector('[data-slot="popover-body"]')
+                    .scrollTop > 0
+              )
+            }
+            await t.page.keyboard.press("Escape")
+            await t.page.locator(POP).waitFor({ state: "detached" })
+          }
+        },
       "popover 패널 — role=dialog · 이름 = 제목 · 바깥 · Esc로 닫히고 트리거로(UC-62-02)":
         async (t) => {
           await t.open({ theme: "web" })
@@ -525,6 +605,17 @@ export default [
       "열린 채 axe — popover 패널": openAxe(async (t) => {
         await hydrated(t, '[data-testid="popover"]')
         await t.$("@popover").click()
+        await t.page.locator(POP).waitFor()
+      }),
+      "열린 채 axe — 비모달 popover 카드(isNonModal)": openAxe(async (t) => {
+        await hydrated(t, '[data-testid="dev-light"]')
+        await t.$("@dev-light").click()
+        await t.$("@card-light").waitFor()
+      }),
+      "열린 채 axe — 몸통이 넘치는 popover 패널": openAxe(async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 500 })
+        await hydrated(t, '[data-testid="tall-popover"]')
+        await t.$("@tall-popover").click()
         await t.page.locator(POP).waitFor()
       }),
     },

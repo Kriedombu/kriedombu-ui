@@ -230,7 +230,7 @@ const linkCard = {
     "UC-49-08 · 12 잘린 타일 이름에만 툴팁(올림 · 포커스 · Esc) · 너비가 바뀌면 다시 잼":
       async (t) => {
         await t.open()
-        const tip = t.page.getByRole("tooltip")
+        const tip = t.page.locator('[role="tooltip"]')
         await t.$("@tiles-7").hover()
         await tip.waitFor()
         t.ok((await tip.innerText()).length >= 60, "전체 이름")

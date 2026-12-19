@@ -8,11 +8,110 @@ const heading = (t, k) =>
   title(t, k).evaluate((el) => [el.tagName, el.textContent])
 const body = (t, k) => t.$(`[data-testid="${k}"] .kui-error-text`).textContent()
 const ICON = '[data-testid="retry"] .kui-retry-icon'
+/** 상자(block · card는 안쪽 .kui-error-in이 그린다) */
+const BOX = (k) => `[data-testid="${k}"] > .kui-error-in`
+const CLEAR = "rgba(0, 0, 0, 0)"
+const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 
 export default [
   {
     slug: "error-state",
     tests: {
+      "block 바탕은 칠하지 않음 — 놓인 서피스의 바탕(점선 · card-r · 투명)":
+        async (t) => {
+          await t.open({ theme: "web" })
+          t.eq(
+            await t.css(BOX("block"), "background-color"),
+            CLEAR,
+            "바탕 투명"
+          )
+          t.eq(await t.css(BOX("block"), "border-top-style"), "dashed", "점선")
+        },
+      "카드 꼴(variant card) — Panel과 같은 서피스: 바탕 surface · 1px 실선 separator · radius · 여백(card-p) 같음 · 글 시작선이 패널과 같음(밀도 셋 × 라이트 · 다크)":
+        async (t) => {
+          for (const density of ["compact", "regular", "roomy"])
+            for (const mode of ["light", "dark"]) {
+              await t.open({ theme: "web", mode, density })
+              const k = `${density} ${mode}`
+              const box = BOX("card")
+              t.eq(
+                await t.css(box, "background-color"),
+                await t.token(box, "surface"),
+                `${k} 바탕 surface`
+              )
+              t.eq(
+                await t.css(box, "background-color"),
+                await t.css("@card-beside", "background-color"),
+                `${k} 바탕 = 패널`
+              )
+              t.eq(await t.css(box, "border-top-style"), "solid", `${k} 실선`)
+              t.eq(await t.css(box, "border-top-width"), "1px", `${k} 1px`)
+              t.eq(
+                await t.css(box, "border-top-color"),
+                await t.css("@card-beside", "border-top-color"),
+                `${k} 선 색 = 패널`
+              )
+              t.eq(
+                await t.css(box, "border-top-left-radius"),
+                await t.css("@card-beside", "border-top-left-radius"),
+                `${k} radius = 패널`
+              )
+              t.eq(
+                await t.css(box, "padding-left"),
+                await t.css("@card-beside", "padding-left"),
+                `${k} 여백 = 패널`
+              )
+              t.near(
+                (await t.rect('[data-testid="card"] .kui-error-title')).x -
+                  (await t.rect(box)).x,
+                (await t.rect('[data-testid="card-beside"] h3')).x -
+                  (await t.rect("@card-beside")).x,
+                0.6,
+                `${k} 글 시작선 = 패널 제목`
+              )
+              t.eq(
+                await t.css(
+                  '[data-testid="card"] .kui-error-title',
+                  "font-size"
+                ),
+                await t.css(
+                  '[data-testid="block"] .kui-error-title',
+                  "font-size"
+                ),
+                `${k} 제목 = block`
+              )
+            }
+        },
+      "카드 꼴 패널 안 — block처럼 스스로 평평(테두리 · 바탕 투명) · 바깥 패널은 그대로":
+        async (t) => {
+          await t.open({ theme: "web" })
+          t.eq(
+            await t.css(BOX("card-in-panel"), "border-top-color"),
+            CLEAR,
+            "선 투명"
+          )
+          t.eq(
+            await t.css(BOX("card-in-panel"), "background-color"),
+            CLEAR,
+            "바탕 투명"
+          )
+          t.eq(
+            await t.css("@card-outer", "border-top-color"),
+            await t.token("@card-outer", "separator"),
+            "바깥 패널 선"
+          )
+        },
+      "카드 꼴 강제 색상 — 둘레 선이 보임": forced(async (t) => {
+        await t.open()
+        const box = BOX("card")
+        t.eq(await t.css(box, "border-top-style"), "solid", "선")
+        t.eq(await t.css(box, "border-top-width"), "1px", "두께")
+        t.eq(
+          await t.css(box, "border-top-color"),
+          await t.css("@card-beside", "border-top-color"),
+          "선 색 = 패널"
+        )
+      }),
       "404 · 403 · 500 — 기본 글 · 큰 숫자는 장식 · 제목 한 번": async (t) => {
         await t.open()
         for (const [k, code, head, text] of [

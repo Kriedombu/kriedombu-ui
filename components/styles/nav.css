@@ -683,6 +683,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /* nav 「주 메뉴」 = 로고 행 + 스크롤 칸(로고 행이 랜드마크 안 — axe region). 패널의 세로 flex를 그대로 잇는다 */
+  .kui-side-menu {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
   .kui-side-scroll {
     flex: 1;
     min-height: 0;

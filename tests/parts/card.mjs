@@ -538,9 +538,9 @@ const banner = {
               ?.hasAttribute("data-cut")
           )
           await cut.focus()
-          await t.page.getByRole("tooltip").waitFor()
+          await t.page.locator('[role="tooltip"]').waitFor()
           t.ok(
-            (await t.page.getByRole("tooltip").innerText()).length >= 60,
+            (await t.page.locator('[role="tooltip"]').innerText()).length >= 60,
             `${w} 툴팁에 전체 글`
           )
           t.eq(await t.overflow(), 0, `${w} 넘침`)
@@ -571,10 +571,10 @@ const banner = {
         "높이"
       )
     },
-    "UC-55-06 · 07 role note + 이름 · 링크 이름은 보이는 글 · 안내는 설명 · 알림 영역 아님":
+    "UC-55-06 · 07 role region + 이름(랜드마크 밖에 글이 남지 않게 — axe region · 앞은 note) · 링크 이름은 보이는 글 · 안내는 설명 · 알림 영역 아님":
       async (t) => {
         await t.open()
-        t.eq(await t.$("@strip").getAttribute("role"), "note", "역할")
+        t.eq(await t.$("@strip").getAttribute("role"), "region", "역할")
         t.eq(
           await t.$("@strip").getAttribute("aria-label"),
           "데모 사이트",

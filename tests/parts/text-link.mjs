@@ -94,7 +94,7 @@ export default {
         // 표 행 높이를 늘리지 않고 터치 영역은 24
         t.ok((await t.rect("@cell-0")).h >= 23.5, "cell 24")
       },
-    "sub — --x · 줄 24 · 띄움 2 · 줄바꿈 없음 · 같은 글이 여럿이면 앱의 aria-label":
+    "sub — --x · 줄 24 · 띄움 2 · 줄바꿈 없음 · 같은 글이 여럿이면 앱의 aria-label(보이는 글로 시작 — WCAG 2.5.3)":
       async (t) => {
         await t.open()
         t.eq((await t.rect("@sub-0")).h, 24, "높이")
@@ -103,7 +103,10 @@ export default {
         t.eq(await t.css("@sub-0", "text-underline-offset"), "2px", "띄움")
         t.eq(
           await t.page
-            .getByRole("link", { name: "한빛식품만 보기", exact: true })
+            .getByRole("link", {
+              name: "이 거래처만 보기: 한빛식품",
+              exact: true,
+            })
             .count(),
           1,
           "이름"

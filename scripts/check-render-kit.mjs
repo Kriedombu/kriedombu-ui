@@ -155,6 +155,25 @@ const CASES = [
       : [/panel › empty-state/],
   ],
   [
+    "error-state card(Panel과 같은 서피스) — 페이지 본문에 패널과 나란히는 0",
+    doc(
+      PANEL() +
+        `<section data-slot="error-state" data-variant="card" class="s">실패</section>`
+    ),
+    [],
+  ],
+  [
+    "error-state card를 패널 안에 — 서피스 안 서피스",
+    doc(
+      PANEL(
+        `<section data-slot="error-state" data-variant="card" class="s">실패</section>`
+      )
+    ),
+    NESTING_ALLOWED.includes("panel › error-state")
+      ? []
+      : [/panel › error-state/],
+  ],
+  [
     "radius 둘",
     doc(PANEL() + PANEL("", "s12")),
     [/서피스 radius 값 2가지 — 8px\(panel\) · 12px\(panel\)/],

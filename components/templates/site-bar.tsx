@@ -158,12 +158,14 @@ function AccountMenu({
         <Button
           variant="ghost"
           fullWidth={variant === "row"}
-          aria-label={copy.userMenuFor(named)}
           data-slot="site-account"
           data-row={variant === "row" ? "" : undefined}
         >
+          {/* 이름은 숨긴 글(보이는 얼굴 · 이름 줄은 aria-hidden) — aria-label이면 axe label-content-name-mismatch가
+              보이는 글을 인라인 칸 사이 공백 없이 세어 이름에 담기지 않는다고 본다(AdminFrame 사람 버튼과 같음) */}
+          <span className="kui-sr-only">{copy.userMenuFor(named)}</span>
           {variant === "bar" ? (
-            <span className="kui-site-account">
+            <span className="kui-site-account" aria-hidden="true">
               <Avatar name={account.name} src={account.avatar} size="md" />
               <span className="kui-site-account-name">{account.name}</span>
             </span>
@@ -172,6 +174,7 @@ function AccountMenu({
               name={account.name}
               src={account.avatar}
               description={account.description}
+              aria-hidden="true"
             />
           )}
         </Button>

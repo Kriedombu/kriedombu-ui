@@ -8,8 +8,25 @@ export function ReviewTop({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-top-h", ref)
   return (
-    <div ref={ref} data-print-hide="" data-review-top="">
+    <div ref={ref} data-print-hide="" data-review-top="" style={{ order: -1 }}>
       {children}
+    </div>
+  )
+}
+
+/** 검토 바는 보이기는 맨 위(ReviewTop order -1) · DOM은 셸 뒤 — 셸의 「본문 바로 가기」가 페이지의 첫 링크 · 첫 Tab이게(WCAG 2.4.1).
+ *  바가 DOM 앞이면 axe region은 건너뛰기 링크를 건너뛰기 링크로 보지 않는다(첫 바깥 링크 앞의 같은 페이지 링크만 — axe isSkipLink) */
+export function ReviewStack({
+  review,
+  children,
+}: {
+  review?: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column" }}>
+      {children}
+      {review}
     </div>
   )
 }

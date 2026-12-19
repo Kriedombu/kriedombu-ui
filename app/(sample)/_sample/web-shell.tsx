@@ -14,6 +14,7 @@ import { copy } from "@/lib/screens/copy"
 import type { Me } from "@/lib/screens/types"
 
 import { LogoRing } from "./logo-ring"
+import { ReviewStack } from "./review-top"
 
 const NAV = copy.shell.webNav.map((n) => ({ ...n }))
 
@@ -30,52 +31,53 @@ export function WebShell({
   const router = useRouter()
   return (
     <NextNavLocation>
-      {review}
-      <SiteFrame
-        data-testid="web-shell"
-        data-demo="web"
-        // 로고 — 어드민 사이드바 로고와 같은 값: 고리 24 + 14/20 · 600 · 고리↔글 12(W2 판정 7 — 템플릿이 정함)
-        brand={{
-          name: copy.site.web,
-          href: "/screens/products",
-          logo: <LogoRing />,
-          "data-slot": "demo-brand",
-        }}
-        nav={NAV}
-        navTitle={copy.shell.webDrawerTitle}
-        tools={[
-          {
-            href: "/screens/checkout",
-            label: copy.shell.cart,
-            icon: <ShoppingCart />,
-          },
-        ]}
-        account={
-          me
-            ? {
-                name: me.name,
-                description: me.email,
-                items: [
-                  [
-                    {
-                      label: copy.shell.logout,
-                      onPress: () => router.push("/screens/login"),
-                    },
+      <ReviewStack review={review}>
+        <SiteFrame
+          data-testid="web-shell"
+          data-demo="web"
+          // 로고 — 어드민 사이드바 로고와 같은 값: 고리 24 + 14/20 · 600 · 고리↔글 12(W2 판정 7 — 템플릿이 정함)
+          brand={{
+            name: copy.site.web,
+            href: "/screens/products",
+            logo: <LogoRing />,
+            "data-slot": "demo-brand",
+          }}
+          nav={NAV}
+          navTitle={copy.shell.webDrawerTitle}
+          tools={[
+            {
+              href: "/screens/checkout",
+              label: copy.shell.cart,
+              icon: <ShoppingCart />,
+            },
+          ]}
+          account={
+            me
+              ? {
+                  name: me.name,
+                  description: me.email,
+                  items: [
+                    [
+                      {
+                        label: copy.shell.logout,
+                        onPress: () => router.push("/screens/login"),
+                      },
+                    ],
                   ],
-                ],
-              }
-            : undefined
-        }
-        footer={{
-          lines: [copy.shell.footerName, copy.shell.footerInfo],
-          links: copy.shell.footerLinks,
-          logo: true,
-        }}
-      >
-        <ScrollTop />
-        <BackForwardRefresh />
-        {children}
-      </SiteFrame>
+                }
+              : undefined
+          }
+          footer={{
+            lines: [copy.shell.footerName, copy.shell.footerInfo],
+            links: copy.shell.footerLinks,
+            logo: true,
+          }}
+        >
+          <ScrollTop />
+          <BackForwardRefresh />
+          {children}
+        </SiteFrame>
+      </ReviewStack>
     </NextNavLocation>
   )
 }

@@ -1,6 +1,6 @@
 // 템플릿 · 웹 셸(상단 내비게이션 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 보기 설정 → 모드 → 주요 액션 → 계정 → 드로어) → main → footer
 // 80 StickyHeader · NavLinks · NavDrawer · HeaderIconLink · 82 Footer를 한 페이지 레이아웃으로. 셸만 컨테이너 너비(640 · 768 · 1024)로 바뀐다(Shell 컨테이너로 잼 — 00-공통 8)
-// 랜드마크 순서 = DOM 순서 = Tab 순서: [위 밴드 note] → banner(header) → navigation → main(id="main" · tabIndex -1) → contentinfo(footer)
+// 랜드마크 순서 = DOM 순서 = Tab 순서: [위 밴드 region] → banner(header) → navigation → main(id="main" · tabIndex -1) → contentinfo(footer)
 // 로고 글은 14/20 · 600 · 고리↔글 12(어드민 사이드바 로고와 같은 값). 앱은 지금 위치 공급자(kriedombu-ui/next NextNavLocation)로 감싼다
 // 닫힌 패턴 — 헤더 · 푸터 슬롯은 데이터(글 · 주소 · 켬/끔)만 받고 그리기 · 슬롯 순서 · 좁은 너비 옮김은 템플릿이 한다. 요소(ReactNode) 슬롯을 열지 않는다
 //   (Polaris TopBar.UserMenu · GOV.UK footer navigation · meta · Atlassian 슬롯 고정 · Primer SubdomainNavBar.Search · PrimaryAction)
@@ -44,7 +44,7 @@ export type {
 
 /** 헤더 위 밴드 — 55 Banner strip 데이터. 사이트 공지 · 체험 안내처럼 모든 페이지에 같은 한 줄 */
 export type SiteFrameTop = {
-  /** 밴드의 이름(role="note" — 「사이트 안내」) */
+  /** 밴드의 이름(role="region" — 「사이트 안내」 · 랜드마크 밖에 글이 남지 않게) */
   label: string
   /** 넓은 글 — 늘 한 줄, 넘치면 말줄임 + 툴팁 */
   text: string

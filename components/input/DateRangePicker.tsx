@@ -20,6 +20,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
 import { useScopeAttrs } from "../core/scope.tsx"
+import { PopoverDialogScope } from "../overlay/popover-dialog-scope.tsx"
 import { dateRangeText, readDate } from "./date-text.ts"
 import { dayCell, WeekKeys } from "./DateField.tsx"
 import { DateRange, type DateRangeValue } from "./DateRange.tsx"
@@ -206,112 +207,114 @@ export function DateRangePicker({
             )}
           </span>
         </Button>
-        <HeroPopover.Content
-          {...scope}
-          data-slot="date-range-picker-panel"
-          placement="bottom start"
-          className="kui-popover kui-range-panel"
-        >
-          <HeroPopover.Dialog
-            aria-label={label}
-            className="kui-range-dialog"
-            data-wide={wide ? "" : undefined}
-            data-list={wide && presets.length > 0 ? "" : undefined}
+        <PopoverDialogScope>
+          <HeroPopover.Content
+            {...scope}
+            data-slot="date-range-picker-panel"
+            placement="bottom start"
+            className="kui-popover kui-range-panel"
           >
-            {presetList}
-            <div className="kui-range-main">
-              <DateRange
-                label={label}
-                value={draft}
-                onChange={take}
-                minValue={minValue}
-                maxValue={maxValue}
-                errorMessage={error || undefined}
-              />
-              {now && (
-                <RangeCalendar
-                  aria-label={label}
-                  className="kui-calendar kui-range-calendar"
-                  value={cal}
-                  onChange={(r) =>
-                    r &&
-                    take({ from: r.start.toString(), to: r.end.toString() })
-                  }
-                  focusedValue={focused ?? now}
-                  onFocusChange={setFocused}
-                  minValue={readDate(minValue) ?? undefined}
-                  maxValue={readDate(maxValue) ?? undefined}
-                  visibleDuration={{ months: wide ? 2 : 1 }}
-                >
-                  {/* 바뀐 달을 읽는 제목(react-aria 라이브 영역)은 숨기고, 보이는 제목은 달마다 */}
-                  <RangeCalendar.Heading className="kui-sr-only" />
-                  <WeekKeys state={RANGE_STATE}>
-                    <div className="kui-range-months">
-                      {(wide ? [0, 1] : [0]).map((m, i, all) => (
-                        <div key={m} className="kui-range-month">
-                          <div className="kui-range-month-head">
-                            {i === 0 && (
-                              <RangeCalendar.NavButton
-                                slot="previous"
-                                className="kui-calendar-nav"
-                              />
-                            )}
-                            <MonthTitle offset={m} />
-                            {i === all.length - 1 && (
-                              <RangeCalendar.NavButton
-                                slot="next"
-                                className="kui-calendar-nav"
-                              />
-                            )}
-                          </div>
-                          <RangeCalendar.Grid
-                            offset={m ? { months: m } : undefined}
-                          >
-                            <RangeCalendar.GridHeader>
-                              {(d) => (
-                                <RangeCalendar.HeaderCell className="kui-calendar-day">
-                                  {d}
-                                </RangeCalendar.HeaderCell>
-                              )}
-                            </RangeCalendar.GridHeader>
-                            <RangeCalendar.GridBody>
-                              {(d) => (
-                                <RangeCalendar.Cell
-                                  date={d}
-                                  className="kui-calendar-cell kui-range-cell"
-                                  render={dayCell(d, now, copy.date.today)}
+            <HeroPopover.Dialog
+              aria-label={label}
+              className="kui-range-dialog"
+              data-wide={wide ? "" : undefined}
+              data-list={wide && presets.length > 0 ? "" : undefined}
+            >
+              {presetList}
+              <div className="kui-range-main">
+                <DateRange
+                  label={label}
+                  value={draft}
+                  onChange={take}
+                  minValue={minValue}
+                  maxValue={maxValue}
+                  errorMessage={error || undefined}
+                />
+                {now && (
+                  <RangeCalendar
+                    aria-label={label}
+                    className="kui-calendar kui-range-calendar"
+                    value={cal}
+                    onChange={(r) =>
+                      r &&
+                      take({ from: r.start.toString(), to: r.end.toString() })
+                    }
+                    focusedValue={focused ?? now}
+                    onFocusChange={setFocused}
+                    minValue={readDate(minValue) ?? undefined}
+                    maxValue={readDate(maxValue) ?? undefined}
+                    visibleDuration={{ months: wide ? 2 : 1 }}
+                  >
+                    {/* 바뀐 달을 읽는 제목(react-aria 라이브 영역)은 숨기고, 보이는 제목은 달마다 */}
+                    <RangeCalendar.Heading className="kui-sr-only" />
+                    <WeekKeys state={RANGE_STATE}>
+                      <div className="kui-range-months">
+                        {(wide ? [0, 1] : [0]).map((m, i, all) => (
+                          <div key={m} className="kui-range-month">
+                            <div className="kui-range-month-head">
+                              {i === 0 && (
+                                <RangeCalendar.NavButton
+                                  slot="previous"
+                                  className="kui-calendar-nav"
                                 />
                               )}
-                            </RangeCalendar.GridBody>
-                          </RangeCalendar.Grid>
-                        </div>
-                      ))}
-                    </div>
-                  </WeekKeys>
-                </RangeCalendar>
-              )}
-            </div>
-            <div className="kui-range-actions">
-              {hasValue && (
-                <span className="kui-range-clear">
-                  <Button variant="text" data-range="clear" onPress={clear}>
-                    {copy.filter.clearOne(label)}
-                  </Button>
-                </span>
-              )}
-              <Button
-                variant="outline"
-                data-range="cancel"
-                onPress={() => setOpen(false)}
-              >
-                {copy.action.cancel}
-              </Button>
-              <Button data-range="apply" onPress={apply}>
-                {copy.dateRange.apply}
-              </Button>
-            </div>
-          </HeroPopover.Dialog>
-        </HeroPopover.Content>
+                              <MonthTitle offset={m} />
+                              {i === all.length - 1 && (
+                                <RangeCalendar.NavButton
+                                  slot="next"
+                                  className="kui-calendar-nav"
+                                />
+                              )}
+                            </div>
+                            <RangeCalendar.Grid
+                              offset={m ? { months: m } : undefined}
+                            >
+                              <RangeCalendar.GridHeader>
+                                {(d) => (
+                                  <RangeCalendar.HeaderCell className="kui-calendar-day">
+                                    {d}
+                                  </RangeCalendar.HeaderCell>
+                                )}
+                              </RangeCalendar.GridHeader>
+                              <RangeCalendar.GridBody>
+                                {(d) => (
+                                  <RangeCalendar.Cell
+                                    date={d}
+                                    className="kui-calendar-cell kui-range-cell"
+                                    render={dayCell(d, now, copy.date.today)}
+                                  />
+                                )}
+                              </RangeCalendar.GridBody>
+                            </RangeCalendar.Grid>
+                          </div>
+                        ))}
+                      </div>
+                    </WeekKeys>
+                  </RangeCalendar>
+                )}
+              </div>
+              <div className="kui-range-actions">
+                {hasValue && (
+                  <span className="kui-range-clear">
+                    <Button variant="text" data-range="clear" onPress={clear}>
+                      {copy.filter.clearOne(label)}
+                    </Button>
+                  </span>
+                )}
+                <Button
+                  variant="outline"
+                  data-range="cancel"
+                  onPress={() => setOpen(false)}
+                >
+                  {copy.action.cancel}
+                </Button>
+                <Button data-range="apply" onPress={apply}>
+                  {copy.dateRange.apply}
+                </Button>
+              </div>
+            </HeroPopover.Dialog>
+          </HeroPopover.Content>
+        </PopoverDialogScope>
       </HeroPopover>
       {name && (
         <>

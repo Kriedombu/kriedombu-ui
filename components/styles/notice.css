@@ -355,9 +355,10 @@
     overflow-wrap: anywhere;
   }
 
-  /* 67 빈 화면 · 68 block — 왼쪽 + 점선(6B) */
+  /* 67 빈 화면 · 68 block — 왼쪽 + 점선(6B). 바탕은 칠하지 않는다 — 놓인 서피스(패널 · 페이지)의 바탕이 그대로 보이는 「채워질 자리」(Primer Blankslate border · Ant Design Empty와 같음).
+     패널이 늘어선 페이지에서 패널 한 칸 자리면 card(아래 — 바탕 surface) */
   .kui-empty,
-  .kui-error[data-variant="block"] > .kui-error-in {
+  .kui-error:is([data-variant="block"], [data-variant="card"]) > .kui-error-in {
     display: grid;
     justify-items: start;
     align-content: start;
@@ -419,7 +420,8 @@
   }
   /* card — 패널 사이의 빈 칸(페이지 전체의 빈 상태가 패널 그리드의 한 칸일 때 · Carbon 「빈 상태는 원래 보일 요소의 자리를 대신」 · Polaris EmptyState in Card).
      바탕 · 선 · radius · 안쪽 여백이 48 Panel과 같은 서피스(바탕 surface · 1px 실선 separator · card-r · card-p — 패널과 나란히 둘 때 글 시작선이 같다 · Polaris EmptyState in Card는 카드 여백). 글 · 사이 8은 box와 같다 */
-  .kui-empty[data-variant="card"] {
+  .kui-empty[data-variant="card"],
+  .kui-error[data-variant="card"] > .kui-error-in {
     padding: var(--kui-card-p);
     border-style: solid;
     border-color: var(--separator);
@@ -513,7 +515,8 @@
 
   /* 강제 색상 — 그림자와 바탕이 사라져도 경계와 막대가 보인다(05 20-6) */
   @media (forced-colors: active) {
-    .kui-empty[data-variant="card"] {
+    .kui-empty[data-variant="card"],
+    .kui-error[data-variant="card"] > .kui-error-in {
       border-color: CanvasText;
     }
     .kui-toast[data-look="card"],

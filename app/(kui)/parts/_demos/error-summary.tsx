@@ -70,7 +70,9 @@ function Form() {
           type="button"
           data-focus-target=""
           data-testid="kind-button"
-          aria-labelledby="f-kind-label"
+          id="kind-button"
+          // 이름 = 라벨 + 보이는 글(「분류 선택해 주십시오」 — 이름이 보이는 글을 담음 · WCAG 2.5.3)
+          aria-labelledby="f-kind-label kind-button"
           className="border px-2 py-1"
           onClick={() => fix("kind")}
         >

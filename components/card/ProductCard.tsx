@@ -161,9 +161,10 @@ export function ProductCard({
     >
       {/* eyebrow는 링크 앞에 한 번 — 링크 이름은 상품 이름만이라(05 40-5) 그 안의 eyebrow가 읽히지 않았다 */}
       {eyebrow && <span className="kui-sr-only">{eyebrow}</span>}
+      {/* 링크 이름 = 안의 제목(상품 이름) — aria-label로 덮지 않는다. 덮으면 이름이 보이는 글(위 글 · 코드 · 규격 · 설명)을 담지 못해
+          WCAG 2.5.3 · axe label-content-name-mismatch에 걸린다. 그 글들은 aria-hidden이라 이름은 그대로 상품 이름만(05 40-5) */}
       <AppLink
         href={href}
-        aria-label={name}
         aria-describedby={badges ? badgeId : undefined}
         className="kui-product-link"
         data-slot="product-link"
@@ -183,21 +184,36 @@ export function ProductCard({
             ref={mediaRef}
             className="kui-product-media"
             data-slot="product-media"
+            aria-hidden="true"
           >
             {media}
           </div>
         )}
         <div className="kui-product-info">
-          {eyebrow && <span className="kui-product-eyebrow">{eyebrow}</span>}
-          {code && <span className="kui-product-sub">{code}</span>}
+          {eyebrow && (
+            <span className="kui-product-eyebrow" aria-hidden="true">
+              {eyebrow}
+            </span>
+          )}
+          {code && (
+            <span className="kui-product-sub" aria-hidden="true">
+              {code}
+            </span>
+          )}
           <Heading className="kui-product-name">
             <Truncate lines={2} isFocusable={false}>
               {name}
             </Truncate>
           </Heading>
-          {spec && <span className="kui-product-sub">{spec}</span>}
+          {spec && (
+            <span className="kui-product-sub" aria-hidden="true">
+              {spec}
+            </span>
+          )}
           {description && (
-            <span className="kui-product-desc">{description}</span>
+            <span className="kui-product-desc" aria-hidden="true">
+              {description}
+            </span>
           )}
         </div>
       </AppLink>
