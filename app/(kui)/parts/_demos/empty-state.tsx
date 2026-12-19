@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Button, ButtonLink, EmptyState, useCopy } from "kriedombu-ui"
+import { Button, ButtonLink, EmptyState, Panel, useCopy } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
@@ -104,6 +104,48 @@ export default function EmptyStateDemo() {
           title="최근 활동이 없습니다."
         />
       </Section>
+      <Section
+        id="card"
+        title="카드 꼴(card) — 페이지 본문에 바로 · 패널 사이의 빈 칸"
+        note="바탕 · 테두리 · radius가 Panel과 같은 서피스(바탕 surface · 1px 실선 separator · card-r). 글 · 여백 24는 box와 같음"
+      >
+        <div
+          data-testid="card-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: 12,
+          }}
+        >
+          <Panel title="일별 매출" headingLevel={3} data-testid="card-beside">
+            <p style={{ margin: 0 }}>그래프 자리</p>
+          </Panel>
+          <EmptyState
+            variant="card"
+            data-testid="card"
+            level={3}
+            title="아직 받은 데이터가 없습니다"
+            description="판매 채널을 연결하면 여기에 매출이 보입니다."
+            actions={
+              <ButtonLink href="/parts/button" variant="outline">
+                채널 연결
+              </ButtonLink>
+            }
+          />
+        </div>
+      </Section>
+      <Section
+        id="card-in-panel"
+        title="패널 안의 카드 꼴 — box처럼 스스로 평평(테두리 · 바탕 뗌). 겹친 컴포지션은 렌더 검사가 경고"
+      >
+        <Panel title="바깥 패널" data-testid="card-outer">
+          <EmptyState
+            variant="card"
+            data-testid="card-in-panel"
+            title="데이터가 없습니다"
+          />
+        </Panel>
+      </Section>
       <Section id="table" title="표 안">
         <div className="demo-scroll" data-scroll-x="">
           <table
@@ -165,6 +207,12 @@ export default function EmptyStateDemo() {
         />
         <EmptyState title={EN60} description={KO60} />
         <EmptyState variant="line" title={KO60} />
+        <EmptyState
+          variant="card"
+          data-testid="card-long"
+          title={KO60}
+          description={EN60}
+        />
       </Section>
     </>
   )

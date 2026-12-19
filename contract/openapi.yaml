@@ -1966,7 +1966,7 @@ x-kui:
         description: { type: "ReactNode", required: false }
         children: { type: "ReactNode", required: false }
         actions: { type: "ReactNode", required: false }
-        variant: { type: "\"box\" | \"line\"", required: false, default: "\"box\"" }
+        variant: { type: "\"box\" | \"card\" | \"line\"", required: false, default: "\"box\"" }
         level: { type: "2 | 3 | 4 | 5 | 6", required: false }
     EmptyValue:
       entry: "."

@@ -101,7 +101,11 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
       { name: "title", of: "EmptyState", note: "무엇이 없나" },
       { name: "description", of: "EmptyState", note: "무엇을 하면 되나" },
       { name: "actions", of: "EmptyState", note: "갈 길 버튼" },
-      { name: "variant", of: "EmptyState", note: "line이면 한 문장 형태" },
+      {
+        name: "variant",
+        of: "EmptyState",
+        note: "box(기본 · 점선 상자) · card(Panel과 같은 서피스 — 패널이 늘어선 페이지에서 페이지 전체가 빈 칸) · line(점선 · 여백 없이 한 문장 — 표 · 패널 안). 다른 서피스 안에서 box · card는 스스로 평평",
+      },
     ],
     code: `import { ButtonLink, EmptyState } from "kriedombu-ui"
 

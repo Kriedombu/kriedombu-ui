@@ -417,6 +417,18 @@
     border-color: transparent;
     border-radius: 0;
   }
+  /* card — 패널 사이의 빈 칸(페이지 전체의 빈 상태가 패널 그리드의 한 칸일 때 · Carbon 「빈 상태는 원래 보일 요소의 자리를 대신」 · Polaris EmptyState in Card).
+     바탕 · 선 · radius가 48 Panel과 같은 서피스(바탕 surface · 1px 실선 separator · card-r) · 글 · 여백 24는 box와 같다 */
+  .kui-empty[data-variant="card"] {
+    border-style: solid;
+    border-color: var(--separator);
+    background: var(--surface);
+  }
+  :is(td, th, [role="gridcell"], [role="rowheader"])
+    > .kui-empty[data-variant="card"] {
+    border-color: transparent;
+    background: transparent;
+  }
   .kui-empty[data-variant="line"] {
     padding: 0;
     border: 0;
@@ -500,6 +512,9 @@
 
   /* 강제 색상 — 그림자와 바탕이 사라져도 경계와 막대가 보인다(05 20-6) */
   @media (forced-colors: active) {
+    .kui-empty[data-variant="card"] {
+      border-color: CanvasText;
+    }
     .kui-toast[data-look="card"],
     .kui-toast-pill {
       border: 1px solid CanvasText;

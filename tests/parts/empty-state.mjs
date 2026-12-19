@@ -1,4 +1,6 @@
 // 67 EmptyState — 명세 50의 테스트 케이스 · UC-67
+import { checkRender } from "../../components/testing/index.ts"
+
 const focusables = (t, s) =>
   t
     .$(s)
@@ -8,6 +10,14 @@ const focusables = (t, s) =>
         .map((x) => x.textContent.trim())
     )
 const at = (t) => t.page.evaluate(() => window.scrollY)
+/** 데모 섹션 하나만 보이게(null이면 모두 숨김) — 렌더 검사가 그 섹션만 본다 */
+const only = (t, id) =>
+  t.page.evaluate((keep) => {
+    for (const s of document.querySelectorAll("[data-demo]"))
+      s.style.display = s.getAttribute("data-demo") === keep ? "" : "none"
+  }, id)
+const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
+const CLEAR = "rgba(0, 0, 0, 0)"
 
 export default [
   {
@@ -159,6 +169,108 @@ export default [
           "굵지 않음"
         )
       },
+      "카드 꼴(variant card) — Panel과 같은 서피스: 바탕 surface · 1px 실선 separator · radius 같음 · 글 · 여백 24 · 사이 8은 box와 같음(밀도 셋 × 라이트 · 다크)":
+        async (t) => {
+          for (const density of ["compact", "regular", "roomy"])
+            for (const mode of ["light", "dark"]) {
+              await t.open({ theme: "web", mode, density })
+              const k = `${density} ${mode}`
+              t.eq(
+                await t.css("@card", "background-color"),
+                await t.token("@card", "surface"),
+                `${k} 바탕 surface`
+              )
+              t.eq(
+                await t.css("@card", "background-color"),
+                await t.css("@card-beside", "background-color"),
+                `${k} 바탕 = 패널`
+              )
+              t.eq(
+                await t.css("@card", "border-top-style"),
+                "solid",
+                `${k} 실선`
+              )
+              t.eq(await t.css("@card", "border-top-width"), "1px", `${k} 1px`)
+              t.eq(
+                await t.css("@card", "border-top-color"),
+                await t.token("@card", "separator"),
+                `${k} 선 색 separator`
+              )
+              t.eq(
+                await t.css("@card", "border-top-color"),
+                await t.css("@card-beside", "border-top-color"),
+                `${k} 선 색 = 패널`
+              )
+              t.eq(
+                await t.css("@card", "border-top-left-radius"),
+                await t.css("@card-beside", "border-top-left-radius"),
+                `${k} radius = 패널`
+              )
+              t.eq(await t.css("@card", "padding-left"), "24px", `${k} 여백 24`)
+              t.eq(await t.css("@card", "row-gap"), "8px", `${k} 사이 8`)
+              t.eq(
+                await t.css(
+                  '[data-testid="card"] .kui-empty-title',
+                  "font-size"
+                ),
+                await t.css(
+                  '[data-testid="none"] .kui-empty-title',
+                  "font-size"
+                ),
+                `${k} 제목 = box`
+              )
+              t.eq(
+                await t.css("@card", "box-shadow"),
+                "none",
+                `${k} 그림자 없음`
+              )
+            }
+        },
+      "카드 꼴 패널 안 — box처럼 스스로 평평(테두리 · 바탕 투명) · 바깥 패널은 그대로":
+        async (t) => {
+          await t.open({ theme: "web" })
+          t.eq(
+            await t.css("@card-in-panel", "border-top-color"),
+            CLEAR,
+            "선 투명"
+          )
+          t.eq(
+            await t.css("@card-in-panel", "background-color"),
+            CLEAR,
+            "바탕 투명"
+          )
+          t.eq(
+            await t.css("@card-outer", "border-top-color"),
+            await t.token("@card-outer", "separator"),
+            "바깥 패널 선"
+          )
+        },
+      "카드 꼴 렌더 검사 — 페이지 본문(패널 옆)은 서피스 안 서피스 0 · 패널 안은 panel › empty-state 경고":
+        async (t) => {
+          await t.open()
+          await only(t, null)
+          const base = await checkRender(t.page, { font: false })
+          await only(t, "card")
+          const page = await checkRender(t.page, { font: false })
+          t.eq(page.nested, base.nested, "페이지 본문 — 겹침 0")
+          await only(t, "card-in-panel")
+          const inner = await checkRender(t.page, { font: false })
+          t.eq(
+            inner.nested.filter((x) => !base.nested.includes(x)),
+            ["panel › empty-state"],
+            "패널 안 — 서피스 안 서피스"
+          )
+        },
+      "카드 꼴 강제 색상 — 둘레 선이 보임": forced(async (t) => {
+        await t.open()
+        t.eq(await t.css("@card", "border-top-style"), "solid", "선")
+        t.eq(await t.css("@card", "border-top-width"), "1px", "두께")
+        t.eq(
+          await t.css("@card", "border-top-color"),
+          await t.css("@card-beside", "border-top-color"),
+          "선 색 = 패널"
+        )
+      }),
       "표 안 — 너비를 채우고 바깥 여백 없음 · 선이 두 줄로 보이지 않음": async (
         t
       ) => {

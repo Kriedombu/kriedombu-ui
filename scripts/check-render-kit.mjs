@@ -136,6 +136,25 @@ const CASES = [
       : [/panel › empty-state/],
   ],
   [
+    "empty-state card(Panel과 같은 서피스) — 페이지 본문에 패널과 나란히는 0",
+    doc(
+      PANEL() +
+        `<div data-slot="empty-state" data-variant="card" class="s">없음</div>`
+    ),
+    [],
+  ],
+  [
+    "empty-state card를 패널 안에 — 서피스 안 서피스",
+    doc(
+      PANEL(
+        `<div data-slot="empty-state" data-variant="card" class="s">없음</div>`
+      )
+    ),
+    NESTING_ALLOWED.includes("panel › empty-state")
+      ? []
+      : [/panel › empty-state/],
+  ],
+  [
     "radius 둘",
     doc(PANEL() + PANEL("", "s12")),
     [/서피스 radius 값 2가지 — 8px\(panel\) · 12px\(panel\)/],
