@@ -418,8 +418,9 @@
     border-radius: 0;
   }
   /* card — 패널 사이의 빈 칸(페이지 전체의 빈 상태가 패널 그리드의 한 칸일 때 · Carbon 「빈 상태는 원래 보일 요소의 자리를 대신」 · Polaris EmptyState in Card).
-     바탕 · 선 · radius가 48 Panel과 같은 서피스(바탕 surface · 1px 실선 separator · card-r) · 글 · 여백 24는 box와 같다 */
+     바탕 · 선 · radius · 안쪽 여백이 48 Panel과 같은 서피스(바탕 surface · 1px 실선 separator · card-r · card-p — 패널과 나란히 둘 때 글 시작선이 같다 · Polaris EmptyState in Card는 카드 여백). 글 · 사이 8은 box와 같다 */
   .kui-empty[data-variant="card"] {
+    padding: var(--kui-card-p);
     border-style: solid;
     border-color: var(--separator);
     background: var(--surface);

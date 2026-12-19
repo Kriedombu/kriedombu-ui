@@ -169,7 +169,7 @@ export default [
           "굵지 않음"
         )
       },
-      "카드 꼴(variant card) — Panel과 같은 서피스: 바탕 surface · 1px 실선 separator · radius 같음 · 글 · 여백 24 · 사이 8은 box와 같음(밀도 셋 × 라이트 · 다크)":
+      "카드 꼴(variant card) — Panel과 같은 서피스: 바탕 surface · 1px 실선 separator · radius · 여백(card-p) 같음 · 글 시작선이 패널과 같음 · 글 · 사이 8은 box와 같음(밀도 셋 × 라이트 · 다크)":
         async (t) => {
           for (const density of ["compact", "regular", "roomy"])
             for (const mode of ["light", "dark"]) {
@@ -206,7 +206,19 @@ export default [
                 await t.css("@card-beside", "border-top-left-radius"),
                 `${k} radius = 패널`
               )
-              t.eq(await t.css("@card", "padding-left"), "24px", `${k} 여백 24`)
+              t.eq(
+                await t.css("@card", "padding-left"),
+                await t.css("@card-beside", "padding-left"),
+                `${k} 여백 = 패널`
+              )
+              t.near(
+                (await t.rect('[data-testid="card"] .kui-empty-title')).x -
+                  (await t.rect("@card")).x,
+                (await t.rect('[data-testid="card-beside"] h3')).x -
+                  (await t.rect("@card-beside")).x,
+                0.6,
+                `${k} 글 시작선 = 패널 제목`
+              )
               t.eq(await t.css("@card", "row-gap"), "8px", `${k} 사이 8`)
               t.eq(
                 await t.css(

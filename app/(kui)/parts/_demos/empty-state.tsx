@@ -107,7 +107,7 @@ export default function EmptyStateDemo() {
       <Section
         id="card"
         title="카드 꼴(card) — 페이지 본문에 바로 · 패널 사이의 빈 칸"
-        note="바탕 · 테두리 · radius가 Panel과 같은 서피스(바탕 surface · 1px 실선 separator · card-r). 글 · 여백 24는 box와 같음"
+        note="바탕 · 테두리 · radius가 Panel과 같은 서피스(바탕 surface · 1px 실선 separator · card-r · 여백 card-p — 패널과 글 시작선이 같음). 글은 box와 같음"
       >
         <div
           data-testid="card-grid"
