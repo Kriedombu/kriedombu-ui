@@ -94,7 +94,7 @@
       "tsType": {
         "name": "readonly SecondaryAction[]"
       },
-      "description": "보조 액션 데이터 — 테두리 버튼(위험 글 tone: \"danger\" · 꺼짐 isDisabled) · 인쇄({ print: true }) · 이름 붙은 메뉴({ label, menu, onAction } — 꺾쇠 버튼). 넓으면 둘까지 보이고 나머지 · 좁으면(부모 480 아래) 모두 템플릿이 「더보기」로 접음. onPress · onAction은 연 버튼(opener)을 받음 — 확인 다이얼로그가 닫히면 포커스를 돌려줄 위치",
+      "description": "보조 액션 데이터 — 테두리 버튼(위험 글 tone: \"danger\" · 꺼짐 isDisabled) · 인쇄({ print: true }) · 이름 붙은 메뉴({ label, menu, onAction } — 꺾쇠 버튼). 넓으면 둘까지 보이고 나머지 · 좁으면(부모 480 아래) 모두 템플릿이 「더보기」로 접음. 보조가 하나면 접지 않고 버튼 그대로(칸에 안 들어가면 한 열로 쌓음). onPress · onAction은 연 버튼(opener)을 받음 — 확인 다이얼로그가 닫히면 포커스를 돌려줄 위치",
       "only": "headerAt=top"
     },
     "notice": {

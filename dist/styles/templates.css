@@ -29,6 +29,7 @@
     height: 6.25rem;
   }
   /* 액션 바 넘침(Polaris Page rollup): 넓은 줄(보조 둘 + 「더보기」)과 좁은 줄(「더보기」 하나)을 다 그리고 부모 480 아래에서 좁은 줄만.
+     보조가 하나면 래퍼 없이 버튼 그대로(항목 하나짜리 메뉴를 만들지 않음).
      래퍼는 상자를 만들지 않는다(display: contents — 안의 버튼이 버튼 그룹의 항목) */
   .kui-page-fold {
     display: contents;

@@ -5,7 +5,7 @@ type AnyAction = PageAction | SecondaryAction;
 export declare function actionOf(a: AnyAction, variant: "primary" | "outline", printIcon: boolean, key: string, 
 /** 이유 글의 id — 있으면 흐린 채 포커스를 받는 비활성(aria-disabled · aria-describedby) */
 reasonId?: string): import("react").JSX.Element;
-/** 액션 바 — 보조가 있으면 ButtonGroup(primary 버튼이 처리 중이면 보조 잠김), 주 하나면 버튼 하나. fold면 넘친 보조를 「더보기」로 접는다 */
+/** 액션 바 — 보조가 있으면 ButtonGroup(primary 버튼이 처리 중이면 보조 잠김), 주 하나면 버튼 하나. fold면 넘친 보조를 「더보기」로 접는다(보조 둘 이상일 때만) */
 export declare function actionsOf({ primaryAction, secondaryActions, fold, }: Pick<PageHeadSlots, "primaryAction" | "secondaryActions"> & {
     fold?: boolean;
 }): ReactNode;

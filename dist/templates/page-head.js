@@ -3,7 +3,9 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 // 액션이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주요 액션 하나면 버튼 하나
 // 넘침(Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 너비는 보조 둘까지 버튼 · 나머지는
 //   「더보기」 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 형태를 다 그리고 CSS(@container kui)가 하나만 보인다 —
-//   서버 그림 · 하이드레이션 전과 같은 형태(너비를 측정하지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
+//   서버 그림 · 하이드레이션 전과 같은 형태(너비를 측정하지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임).
+//   보조가 하나면 접지 않는다 — 항목 하나짜리 메뉴는 누름만 하나 늘린다(Carbon overflow menu 「limited space」 ·
+//   PatternFly overflow menu 「2 or fewer actions」 · Polaris Page는 늘 접지만 따르지 않음). 나눈 칸에 글이 안 들어가면 9 ButtonGroup이 한 열로 쌓는다
 // 아이콘: 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 아이콘은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react";
 import { Children, Fragment, isValidElement, useId, } from "react";
@@ -83,7 +85,7 @@ function moreOf(a, rowIcons) {
         onPress: p.onPress,
     };
 }
-/** 액션 바 — 보조가 있으면 ButtonGroup(primary 버튼이 처리 중이면 보조 잠김), 주 하나면 버튼 하나. fold면 넘친 보조를 「더보기」로 접는다 */
+/** 액션 바 — 보조가 있으면 ButtonGroup(primary 버튼이 처리 중이면 보조 잠김), 주 하나면 버튼 하나. fold면 넘친 보조를 「더보기」로 접는다(보조 둘 이상일 때만) */
 export function actionsOf({ primaryAction, secondaryActions, fold = true, }) {
     const secs = secondaryActions ?? [];
     const all = primaryAction ? [...secs, primaryAction] : [...secs];
@@ -119,7 +121,8 @@ function actionsRow(primaryAction, secs, fold, printIcon, rowIcons, reasonId) {
         ? Boolean(primaryAction.isPending)
         : false;
     const buttons = secs.map((a, i) => actionOf(a, "outline", printIcon, `s${i}`));
-    if (!fold)
+    // 보조 하나는 접지 않는다 — 넓을 때와 같은 [보조][주]
+    if (!fold || secs.length === 1)
         return (_jsxs(ButtonGroup, { isPending: pending, children: [buttons, primary] }));
     const items = secs.map((a) => moreOf(a, rowIcons));
     // 래퍼(.kui-page-fold — 상자 없음)의 data-fold: wide는 부모 480 아래에서 숨고 narrow는 그 위에서 숨는다(templates.css). 9 ButtonGroup은 wide를 좁은 칸 수에 넣지 않는다
