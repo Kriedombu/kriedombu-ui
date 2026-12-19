@@ -1949,7 +1949,7 @@ const detailPage = {
           "보조 왼쪽 · 주 오른쪽"
         )
       },
-    "detail-page 액션 넘침(결정 161 G3-5 · 6) — 1280 보조 둘 + 「더보기」(글 + 꺾쇠) + 주 한 줄 · 360 보조는 모두 「더보기」 하나 · [더보기][주] 같은 너비 · 넘침 0":
+    "detail-page 액션 넘침(결정 161 G3-5 · 6) — 1280 보조 둘 + 「더보기」(글 + 꺾쇠) + 주 한 줄 · 360 보조 둘 이상은 모두 「더보기」 하나 · [더보기][주] 같은 너비 · 넘침 0":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -1978,14 +1978,13 @@ const detailPage = {
         await t.open()
         for (const [id, want] of [
           ["dp-more", ["더보기", "초대 다시 보내기"]],
-          ["dp-320", ["더보기", "승인"]],
           ["dp-status", ["더보기"]],
         ]) {
           const r = await actionRow(t, id)
           t.eq(
             r.map((b) => b.text),
             want,
-            `${id} 좁으면 보조는 모두 더보기 · 주는 남음`
+            `${id} 좁으면 보조 둘 이상은 모두 더보기 · 주는 남음`
           )
           t.ok(
             r.every((b) => Math.abs(b.y - r[0].y) < 0.5),
@@ -1999,6 +1998,67 @@ const detailPage = {
           '[data-testid="dp-status"] [data-slot="page-head"]'
         )
         t.near(one.w, head.w, 1, "더보기 하나면 줄을 채움")
+        t.eq(await t.overflow(), 0, "넘침")
+      },
+    "detail-page 보조 하나는 접지 않음(결정 227) — 360에서도 버튼 그대로 · 「더보기」 없음 · [보조][주] 같은 너비 한 줄 · 칸에 안 들어가는 글은 한 열로 쌓음 · 보조만 하나면 줄을 채움 · Tab은 보조 → 주":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        for (const id of [
+          "dp-320",
+          "dp-blocked",
+          "dp-one-menu",
+          "dp-one-long",
+          "dp-one-only",
+        ])
+          t.eq(
+            await t.page
+              .locator(`[data-testid="${id}"] [data-slot="page-more"]`)
+              .count(),
+            0,
+            `${id} 더보기 없음`
+          )
+        for (const [id, want] of [
+          ["dp-320", ["인쇄", "승인"]],
+          ["dp-blocked", ["복사", "승인"]],
+          ["dp-one-menu", ["상태 변경", "승인"]],
+        ]) {
+          const r = await actionRow(t, id)
+          t.eq(
+            r.map((b) => b.text),
+            want,
+            `${id} 보조 하나는 버튼 그대로`
+          )
+          t.ok(
+            r.every((b) => Math.abs(b.y - r[0].y) < 0.5),
+            `${id} 한 줄`
+          )
+          t.near(r[0].w, r[1].w, 1, `${id} 같은 너비 두 칸`)
+        }
+        const long = await actionRow(t, "dp-one-long")
+        t.eq(
+          long.map((b) => b.text),
+          ["거래처에 보낼 견적서 다시 만들기", "승인"],
+          "긴 글 보조도 버튼 그대로"
+        )
+        t.ok(long[1].y > long[0].y + 1, "칸에 안 들어가면 한 열로 쌓음")
+        t.near(long[0].w, long[1].w, 1, "쌓인 두 버튼 같은 너비")
+        const only = await actionRow(t, "dp-one-only")
+        t.eq(
+          only.map((b) => b.text),
+          ["데모 안내"],
+          "보조만 하나 — 버튼 그대로"
+        )
+        const head = await box(
+          t,
+          '[data-testid="dp-one-only"] [data-slot="page-head"]'
+        )
+        t.near(only[0].w, head.w, 1, "보조만 하나면 줄을 채움")
+        const print = '[data-testid="dp-320"] [data-slot="print-button"]'
+        await hydrated(t, print)
+        await t.page.locator(print).focus()
+        await t.page.keyboard.press("Tab")
+        t.eq(await activeText(t), "승인", "Tab — 보조 → 주(DOM 순서)")
         t.eq(await t.overflow(), 0, "넘침")
       },
     "detail-page 아이콘(G3-1 · 2) · 메뉴 버튼(G3-3) — 글 앞 · 줄 전체 아니면 없음 · 인쇄 그림은 줄을 따름 · 메뉴 버튼은 테두리 + 글 + 꺾쇠 · 넘친 메뉴 항목도 아이콘":

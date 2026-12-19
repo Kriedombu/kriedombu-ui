@@ -218,6 +218,58 @@ function ActionRows() {
           <InfoPanel title="요청 내용" />
         </DetailPage>
       </Section>
+      <Section
+        id="one-secondary"
+        title="보조 하나 — 좁아도 「더보기」로 접지 않음"
+        note="항목 하나짜리 메뉴는 누름만 하나 늘린다(Carbon · PatternFly 오버플로 메뉴) — 부모 480 아래에서도 버튼 그대로. 나눈 칸에 글이 안 들어가면 한 열로 쌓음(ButtonGroup) · 보조만 하나면 줄을 채움"
+      >
+        <DetailPage
+          data-testid="dp-one-menu"
+          header={{ title: "견적 요청서 Q-2042" }}
+          secondaryActions={[
+            {
+              label: "상태 변경",
+              menu: [
+                {
+                  id: "status",
+                  selectionMode: "single",
+                  items: STATUSES.map((x) => ({
+                    id: x,
+                    label: x,
+                    isSelected: x === "대기",
+                  })),
+                },
+              ],
+              onAction: (id) => setLog(`상태 ${id}`),
+            },
+          ]}
+          primaryAction={{ label: "승인", onPress: () => setLog("승인") }}
+        >
+          <InfoPanel title="요청 내용" />
+        </DetailPage>
+        <DetailPage
+          data-testid="dp-one-long"
+          header={{ title: "견적 요청서 Q-2043" }}
+          secondaryActions={[
+            {
+              label: "거래처에 보낼 견적서 다시 만들기",
+              onPress: () => setLog("다시 만들기"),
+            },
+          ]}
+          primaryAction={{ label: "승인", onPress: () => setLog("승인") }}
+        >
+          <InfoPanel title="요청 내용" />
+        </DetailPage>
+        <DetailPage
+          data-testid="dp-one-only"
+          header={{ title: "공지 N-0107" }}
+          secondaryActions={[
+            { label: "데모 안내", onPress: () => setLog("데모 안내") },
+          ]}
+        >
+          <InfoPanel title="공지 내용" />
+        </DetailPage>
+      </Section>
       <ConfirmDialog
         isOpen={ask !== null}
         onOpenChange={(o) => !o && setAsk(null)}
