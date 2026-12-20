@@ -2,6 +2,37 @@
 
 버전 번호는 메이저.마이너.패치를 따릅니다. 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.12.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.12.0) — 2026-12-20
+
+쓰는 앱의 axe와 비텍스트 대비 검사가 짚은 결함을 고치고, 대화 컴포넌트 `Conversation`과 속성 몇 가지를 더했습니다. 내보내는 이름 · 속성은 더해지기만 했고, 지우거나 이름을 바꾼 것은 없습니다. 모양이 바뀌는 곳은 아래 「Changes」입니다.
+
+출시 2026-12-20 · 마이너 버전(기능) — 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있음
+
+### Changes
+
+- **`Switch` 꺼진 트랙**: `field-border` 색입니다. 트랙과 페이지 바탕, 흰 손잡이와 트랙이 모두 3:1 이상입니다(WCAG 1.4.11 — 앞에서는 1.1:1). 테마 생성기가 이 두 쌍을 검사합니다.
+- **`Tabs` 상자의 고른 칸**: 둘레에 1px `muted` 선을 그립니다. 칸 바탕만으로는 목록 바탕과 1.1:1이었습니다. 테마 생성기가 `muted`/`default` 3:1을 검사합니다.
+- **`ProgressBar` · `Meter` 채움**: `accent`입니다. 다크의 `action`은 트랙과 1.3:1이었습니다. 라이트 값은 같습니다.
+- **대화상자 · 드로어 안 패널**: `FormDialog` · `Drawer` · `ConfirmDialog` · `BottomSheet` 안의 `Panel` · `EmptyState` · `ErrorState`는 선과 바탕을 떼어 창의 한 구역이 됩니다. `Alert`은 상태 색 바탕을 그대로 둡니다. 렌더 검사(`checkRender`)는 창 안 `Panel`을 「서피스 안 서피스」로 세고, 창 안 `Alert` · `ErrorSummary`는 허용합니다.
+
+### Features
+
+- **`Conversation` · `ConversationMessage`**: 질문 · 답 버블 목록입니다(`role="log"`). `align="end"`는 내 말(끝 쪽) · `align="start"`는 상대 말(시작 쪽), 버블 최대 너비 80%, 보낸 이(`author`)는 말 앞에 숨은 글로 읽힙니다(`isAuthorVisible`이면 버블 위에 보임). `isPending`은 점 표시와 글 · `aria-busy`입니다. 서버 컴포넌트에서는 `ConversationMessage` 이름으로 import합니다.
+- **`SideNav` 항목의 `description` · `isDisabled`**: 이름 아래 보조 글 한 줄(설명으로 읽힘 · 접히면 숨은 설명)과 흐린 항목(이동하지 않음 · 포커스는 받아 이유를 읽힘)입니다.
+- **`DataTable`의 `listBelow`**: `400`(기본) · `640` · `800` — `narrow="list"`가 리스트로 바뀌는 부모 너비입니다. 열이 많은 표에 씁니다.
+- **`ErrorState`의 `variant="card"`**: `EmptyState` card와 같은 `Panel` 서피스입니다. `block`은 그대로 바탕을 칠하지 않습니다(놓인 서피스를 따름).
+
+### Fixes
+
+- **이름 = 보이는 글**: 사람 버튼(`AdminFrame` · `SiteFrame` 사람 메뉴) · `ProductCard` 링크 · `FileButton`의 접근 가능한 이름이 보이는 글로 시작합니다. `Avatar` 첫 글자는 CSS 생성 글입니다(WCAG 2.5.3).
+- **랜드마크 밖 글 없음**: `SideNav` 로고 행은 `nav` 안, `Banner`는 이름 붙은 `region`, 열린 `Tooltip` 칸은 `aria-hidden`(글은 설명으로 읽힘)입니다(axe region).
+- **`Popover`**: 바깥 칸에 역할 없는 이름이 붙지 않습니다(`DateRangePicker` · `FilterPick`도 — axe aria-prohibited-attr). 내용이 칸 높이를 넘으면 제목은 남고 몸통만 스크롤하며, 넘칠 때만 몸통이 Tab을 받습니다.
+- **`ListDetailPage` 좁은 너비**: 부모 800 아래에서 상세를 보일 때 헤더를 숨은 글로 남겨 `h1`이 읽힙니다(axe page-has-heading-one). 헤더 안 조작은 Tab에 서지 않습니다.
+- **불러오는 중**: 페이지 템플릿 `loading`의 본문은 `inert`입니다(axe aria-hidden-focus). `DataTable` 뼈대 줄은 `aria-hidden` + `inert`입니다(axe empty-table-header).
+- **인쇄**: `[data-slot="page-actions"]`도 숨깁니다(헤더 액션 줄의 `data-print-hide`와 함께).
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.11.0...v0.12.0
+
 ## [0.11.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.11.0) — 2026-12-19
 
 `EmptyState`에 패널과 같은 서피스로 그리는 선택지를 더했습니다. 속성 값이 더해지기만 했고, 지우거나 이름을 바꾼 것은 없습니다. 기본값 `box`와 `line`의 모양은 바뀌지 않았습니다.
