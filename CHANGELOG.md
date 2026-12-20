@@ -2,6 +2,18 @@
 
 버전 번호는 메이저.마이너.패치를 따릅니다. 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.12.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.12.1) — 2026-12-21
+
+`CardGrid`의 접근성 결함 하나를 고쳤습니다. 내보내는 이름 · 속성 · 타입 · 화면 문구는 바뀌지 않았고, 쓰는 쪽 코드는 바꿀 것이 없습니다.
+
+출시 2026-12-21 · 패치 버전(고침)
+
+### Fixes
+
+- **`CardGrid`의 이름**: `aria-label` · `aria-labelledby`를 카드 목록(`ul`)에 답니다. 앞에서는 역할 없는 바깥 `div`에 붙어 스크린 리더가 이름을 읽지 않았고, axe가 aria-prohibited-attr로 짚었습니다. 이름 있는 목록(「추천 상품」 목록, 항목 n개)으로 읽힙니다.
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.12.0...v0.12.1
+
 ## [0.12.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.12.0) — 2026-12-20
 
 쓰는 앱의 axe와 비텍스트 대비 검사가 짚은 결함을 고치고, 대화 컴포넌트 `Conversation`과 속성 몇 가지를 더했습니다. 내보내는 이름 · 속성은 더해지기만 했고, 지우거나 이름을 바꾼 것은 없습니다. 모양이 바뀌는 곳은 아래 「Changes」입니다.

@@ -24,7 +24,7 @@ export type CardGridProps = DomProps & {
     photoRatio?: never;
 });
 /** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
-export declare function CardGrid({ size, cardVariant, photoRatio, orientation, children, ...rest }: CardGridProps): import("react").JSX.Element;
+export declare function CardGrid({ size, cardVariant, photoRatio, orientation, children, "aria-label": label, "aria-labelledby": labelledBy, ...rest }: CardGridProps): import("react").JSX.Element;
 export type ColumnsProps = DomProps & {
     count?: 2 | 3;
     /** panel 패널 그룹(부모 640 · 16) · field 폼 필드(560 · --k) · section 설정 섹션 카드(760 · --card-p) — 접힘 임계값과 사이의 기본 */

@@ -7,8 +7,9 @@ import { Children } from "react";
 import { ProductCardScope, } from "../card/card-variant.js";
 import { domProps } from "../core/dom-props.js";
 /** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
-export function CardGrid({ size = "md", cardVariant = "flush", photoRatio = "1:1", orientation = "vertical", children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest, "card-grid"), "data-size": size, className: "kui-grid-box", children: _jsx("ul", { className: "kui-card-grid", "data-size": size, "data-card": cardVariant, "data-photo-ratio": photoRatio, "data-orientation": orientation, children: _jsx(ProductCardScope, { variant: cardVariant, ratio: photoRatio, orientation: orientation, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
+export function CardGrid({ size = "md", cardVariant = "flush", photoRatio = "1:1", orientation = "vertical", children, "aria-label": label, "aria-labelledby": labelledBy, ...rest }) {
+    // 이름(aria-label · aria-labelledby)은 목록(ul)에 — 바깥 div는 역할이 없어 이름을 받을 수 없다(ARIA 1.2 「이름 금지」 · axe aria-prohibited-attr)
+    return (_jsx("div", { ...domProps(rest, "card-grid"), "data-size": size, className: "kui-grid-box", children: _jsx("ul", { "aria-label": label, "aria-labelledby": labelledBy, className: "kui-card-grid", "data-size": size, "data-card": cardVariant, "data-photo-ratio": photoRatio, "data-orientation": orientation, children: _jsx(ProductCardScope, { variant: cardVariant, ratio: photoRatio, orientation: orientation, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
 }
 const KIND_COLLAPSE = {
     panel: 640,
