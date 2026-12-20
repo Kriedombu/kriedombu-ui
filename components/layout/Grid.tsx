@@ -43,8 +43,11 @@ export function CardGrid({
   photoRatio = "1:1",
   orientation = "vertical",
   children,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
   ...rest
 }: CardGridProps) {
+  // 이름(aria-label · aria-labelledby)은 목록(ul)에 — 바깥 div는 역할이 없어 이름을 받을 수 없다(ARIA 1.2 「이름 금지」 · axe aria-prohibited-attr)
   return (
     <div
       {...domProps(rest, "card-grid")}
@@ -52,6 +55,8 @@ export function CardGrid({
       className="kui-grid-box"
     >
       <ul
+        aria-label={label as string | undefined}
+        aria-labelledby={labelledBy as string | undefined}
         className="kui-card-grid"
         data-size={size}
         data-card={cardVariant}

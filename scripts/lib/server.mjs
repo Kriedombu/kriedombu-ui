@@ -8,8 +8,10 @@
 //   SIGKILL은 받을 수 없다 — 그때는 남는다(이 약속을 재던 check:server는 D1 ②로 뺐다)
 // - 사본 ↔ 패키지: KUI_SOURCE=pack이면 패키지 앱(`pnpm pkg:app`)에서 띄운다 — 모든 검사가 같은 스위치 하나로 패키지를 검사한다(scripts/lib/source.mjs)
 import { spawn } from "node:child_process"
+import { existsSync, readFileSync } from "node:fs"
 import net from "node:net"
 import os from "node:os"
+import path from "node:path"
 
 import { cmdArgs, killTree } from "../../bin/platform.mjs"
 import { SOURCE, appDir } from "./source.mjs"
@@ -55,6 +57,24 @@ export async function startServer(envName, { dev = false, cwd } = {}) {
       process.exit(2)
     }
   }
+  // 검사는 검토 빌드(pnpm build:review — /parts 캔버스 · 상태 스위치)를 잰다. 일반 빌드(pnpm build)는 문서 사이트라 /parts/<slug>를
+  //   /components/<slug>로 308 — 띄우면 줄마다 「칸 없음」 · 60초 멈춤이 쌓인다(2026-12-20 check:tokens 228줄 · 판정 표 사본 30/30). 띄우기 전에 이유 하나로 멈춘다
+  if (!dev && !cwd) {
+    const manifest = path.join(
+      appDir(),
+      process.env.KUI_DIST_DIR || ".next",
+      "routes-manifest.json"
+    )
+    if (existsSync(manifest)) {
+      const { redirects = [] } = JSON.parse(readFileSync(manifest, "utf8"))
+      if (redirects.some((r) => /^\/parts(\/|$)/.test(r.source))) {
+        console.error(
+          `${manifest}가 일반 빌드(문서 사이트 — /parts 리다이렉트)다. 검사는 검토 빌드에서 돈다 — ${SOURCE === "pack" ? "pnpm pkg:app" : "pnpm build:review"} 뒤에 다시`
+        )
+        process.exit(2)
+      }
+    }
+  }
   const port = fixed ?? (await freePort())
   const child = spawn(
     ...cmdArgs(
@@ -89,7 +109,7 @@ export async function startServer(envName, { dev = false, cwd } = {}) {
     ? "같은 폴더에 next dev가 이미 떠 있는가(개발 서버는 폴더마다 하나 — 끄고 다시)"
     : SOURCE === "pack"
       ? "pnpm pkg:app을 했는가"
-      : "pnpm build를 했는가"
+      : "pnpm build:review를 했는가"
   for (let i = 0; i < 120; i++) {
     if (child.exitCode !== null || child.signalCode !== null)
       throw new Error(`띄운 서버가 끝나 버렸다(포트 ${port}) — ${hint}`)

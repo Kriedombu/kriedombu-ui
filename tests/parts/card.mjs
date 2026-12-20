@@ -1,6 +1,6 @@
 // 48 Panel · 54 SummaryPanel · AsidePanel · ActivityPanel · 55 Banner — 명세 40의 테스트 케이스와 유즈케이스
 import { checkRender } from "../../components/testing/index.ts"
-import { SZ } from "../lib.mjs"
+import { SZ, avatarInitials } from "../lib.mjs"
 
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const DENS = [
@@ -374,7 +374,7 @@ const summary = {
         t.eq(await items.count(), 3, "항목 수")
         const face = items.first().locator('[data-slot="avatar"]')
         t.eq(await face.getAttribute("aria-hidden"), "true", "장식")
-        t.eq(await face.innerText(), "김", "첫 글자")
+        t.eq(await avatarInitials(face), ["김"], "첫 글자")
         t.eq(
           await items.nth(2).locator('[data-slot="avatar"] svg').count(),
           1,

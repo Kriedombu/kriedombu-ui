@@ -94,7 +94,7 @@ export default function GridDemo() {
         </div>
       </Section>
       <Section id="few" title="카드 두 장 — 늘어나지 않음">
-        <CardGrid data-testid="few">
+        <CardGrid data-testid="few" aria-label="추천 상품">
           <Card n={1} />
           <Card n={2} />
         </CardGrid>

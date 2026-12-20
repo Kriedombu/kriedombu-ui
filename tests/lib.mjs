@@ -1292,6 +1292,21 @@ export function tools({ page, engine, base, slug, path }) {
 }
 
 /** WCAG 상대 휘도 대비 — 계산된 색 rgb(...) 둘(알파는 보지 않음 · 불투명 색끼리) */
+
+/**
+ * 88 Avatar의 그려진 첫 글자 — 첫 글자는 DOM 글이 아니라 CSS 생성 글(::before content: attr(data-initial))이다(이름 = 보이는 글 · axe label-content-name-mismatch).
+ * innerText · textContent · allTextContents로 읽으면 ""가 나온다 — 첫 글자는 이 도우미로 읽는다(check:test-waits ㉜). locator는 [data-slot="avatar"] 여럿이어도 됨
+ */
+export const avatarInitials = (locator) =>
+  locator.evaluateAll((els) =>
+    els.map((el) => {
+      const f = el.querySelector("[data-initial]")
+      if (!f) return ""
+      const c = getComputedStyle(f, "::before").content
+      return c === "none" ? "" : c.replace(/^"|"$/g, "")
+    })
+  )
+
 export const contrast = (a, b) => {
   const lum = (c) => {
     const [r, g, bl] = c

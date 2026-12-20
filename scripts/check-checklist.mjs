@@ -10,12 +10,15 @@
 //   ④ 테스트가 있는데 표가 모른다 — 테스트 이름에 항목의 낱말(REVERSE)이 든 테스트는 그 페이지 그 항목 셀에 있어야 한다(「빼는 테스트」에 이유를 적은 것은 뺌)
 //   ⑤ 시계 표 — 행마다 코드의 값(파일에 그 글)과 검사하는 테스트 · 판정 행이 있다
 //   ⑥ docs/점검-표.md · docs/시계-표.md가 지금 만든 것과 같다(파일:줄이 밀리면 다시 만든다)
+//   ⑦ 판정 표(docs/판정-표.json)의 형식 — 컴포넌트 페이지마다 종류 넷(가장자리 · 동시 요청 · 시간 · 기준 주소) · 줄마다 칸(tests/judgement.mjs checkShape).
+//      check:judgement(브라우저 단계)에서야 걸리던 것을 커밋 전에 — 새 컴포넌트 셋(gantt · date-range-picker · conversation)이 행 없이 판을 낸 일(2026-12-20)
 // 사용: `pnpm check:checklist`(서버 없이 돈다) · 고친 뒤 `node scripts/check-checklist.mjs --write`로 두 문서를 다시 쓴다
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 import { parts, screens } from "./lib/paths.mjs"
+import { checkShape, loadTable } from "../tests/judgement.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const DATA = process.env.CHECKLIST_FILE ?? "docs/점검-표.json"
@@ -402,6 +405,12 @@ if (WRITE && !failures.length) {
         `${f}이 지금 만든 것과 다름 — node scripts/check-checklist.mjs --write`
       )
   }
+}
+
+// ⑦ 판정 표 형식(브라우저 없이)
+{
+  const slugs = parts().map((p) => p.slug)
+  for (const e of checkShape(loadTable(), slugs)) fail(`판정 표 — ${e}`)
 }
 
 if (failures.length) {

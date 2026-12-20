@@ -1,5 +1,5 @@
 // 42 List · 44 DetailList · 45 TotalsList · 46 Timeline — 명세 30의 테스트 · UC-42 · 44 · 45 · 46
-import { K } from "../lib.mjs"
+import { K, avatarInitials } from "../lib.mjs"
 const css = (t, sel, p) =>
   t.page
     .locator(sel)
@@ -874,7 +874,7 @@ export default [
             "글 accent-soft-foreground"
           )
           t.eq(await css(t, FACE, "borderTopLeftRadius"), "8px", "radius 8")
-          const faces = await t.page.locator(FACE).allTextContents()
+          const faces = await avatarInitials(t.page.locator(FACE))
           t.eq(faces.slice(0, 2), ["김", "박"], "빈칸을 뗀 첫 글자")
           t.eq(
             await t.page

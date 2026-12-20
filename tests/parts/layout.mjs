@@ -592,6 +592,19 @@ const grid = {
         ]
       })
       t.ok(one < all / 2 - 8, `두 장이 반을 넘지 않음 ${one}/${all}`)
+      // 이름은 목록(ul)에 — 역할 없는 바깥 div에 두면 이름이 읽히지 않는다(axe aria-prohibited-attr)
+      t.eq(
+        await t.page.evaluate(() => {
+          const box = document.querySelector('[data-testid="few"]')
+          return [
+            box.getAttribute("aria-label"),
+            box.querySelector("ul").getAttribute("aria-label"),
+          ]
+        }),
+        [null, "추천 상품"],
+        "이름은 ul에"
+      )
+      t.ok(/list "추천 상품"/.test(await t.aria("@few")), "이름 있는 목록")
     },
     "UC-94-05 Columns — panel 639 → 640 · field 559 → 560 · section 759 → 760":
       async (t) => {

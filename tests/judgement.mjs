@@ -9,7 +9,7 @@
 //   막대쥠: 토스트 남은 시간 바를 쥔다(t.holdToasts — 수명은 Web Animation이라 page.clock 밖) · 막대: 쥔 바를 ms 옮긴다(t.toastTick — 끝에 닿으면 닫힘)
 //   모션쥠: 곳 — 그 요소(와 안)의 CSS 모션을 걸리는 그 자리에서 멈춰 둔다(속성 · 자식이 바뀔 때마다 — 누르기 전에) · 모션놓음: 곳 — 멈춰 둔 것을 다시 돌린다.
 //     CSS 모션의 끝(animationiteration 같은 사건)을 기다리는 컴포넌트를 쥔 시계(시각)로 검사할 때 — 모션은 page.clock 밖이라 실제 시간에 끝난다(모션 붙잡기)
-//   보기: [{ 글 | 그린글(시각적으로 숨긴 텍스트 .kui-sr-only · .kui-sr-block을 뺀 글 — 결정 174 C 뒤 「6」+숨긴 「6개」) | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 포커스 | 포커스id | 스크롤 | 창 | 기록 | 요청 | 용어 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
+//   보기: [{ 글 | 첫글자(88 Avatar의 ::before 첫 글자 — Avatar에 글 · 그린글 · 보이는글은 실패) | 그린글(시각적으로 숨긴 텍스트 .kui-sr-only · .kui-sr-block을 뺀 글 — 결정 174 C 뒤 「6」+숨긴 「6개」) | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 포커스 | 포커스id | 스크롤 | 창 | 기록 | 요청 | 용어 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
 // 곳: "@아이디"는 data-testid, 그 뒤는 Playwright 고르개(" >> "로 잇기) — 예: "@live >> role=link[name=\"다음 페이지\"]"
 // 보기마다 실제 값을 남긴다 — 사본과 패키지의 값을 check-judgement가 맞대어 본다(같지 않으면 결함)
 import { readFileSync } from "node:fs"
@@ -49,7 +49,26 @@ const norm = (v) => (v ?? "").replace(/\s+/g, " ").trim()
 async function observe(t, check) {
   const { page } = t
   const loc = (s) => page.locator(sel(s)).first()
+  // 글 · 그린글 · 보이는글이 Avatar 자체를 가리키면 멈춤 대신 이유 하나로 실패 — 첫 글자는 CSS 생성 글(::before)이라 DOM 글이 아니다(「첫글자」로)
+  for (const k of ["글", "그린글", "보이는글"])
+    if (
+      k in check &&
+      (await loc(check[k]).evaluate((el) => el.matches('[data-slot="avatar"]')))
+    )
+      throw new Fail(
+        `${k} ${check[k]} — Avatar 첫 글자는 CSS 생성 글(::before)이라 DOM 글이 아니다. 「첫글자」 보기로`
+      )
   if ("글" in check) return norm(await loc(check.글).textContent())
+  // 첫글자 — 88 Avatar의 그린 첫 글자(::before content: attr(data-initial) — 이름 = 보이는 글 · axe label-content-name-mismatch). 사진 · 사람 그림이면 ""
+  if ("첫글자" in check)
+    return loc(check.첫글자).evaluate((el) => {
+      const f = el.matches("[data-initial]")
+        ? el
+        : el.querySelector("[data-initial]")
+      if (!f) return ""
+      const c = getComputedStyle(f, "::before").content
+      return c === "none" ? "" : c.replace(/^"|"$/g, "")
+    })
   // 그린글 — 화면에 그린 글만(시각적으로 숨긴 텍스트 빼고). 「글」(textContent)은 시각적으로 숨긴 텍스트까지 붙여 읽는다 — 결정 174 C(24ced16)가 개수 배지 · 빈 값 · 차트에
   //   시각적으로 숨긴 텍스트를 더한 뒤 「6」이 「66개」로 읽혀 판정 7행이 실패(2026-12-11). 시각적으로 숨긴 텍스트는 check:a11y · 컴포넌트 테스트 srText가 검사한다
   if ("그린글" in check)
@@ -441,6 +460,15 @@ export function checkShape(table, parts, cover = parts) {
         )
     }
   }
+  // Avatar 페이지의 아바타 칸(@person… 말고 — Person은 이름 글이 있음)을 글 · 그린글 · 보이는글로 읽지 않는다 — 첫 글자는 CSS 생성 글(「첫글자」로)
+  for (const r of table.줄)
+    if (r.컴포넌트?.쪽 === "avatar")
+      for (const b of r.테스트?.보기 ?? [])
+        for (const k of ["글", "그린글", "보이는글"])
+          if (k in b && !/^@person/.test(b[k]))
+            errors.push(
+              `${r.id} — ${k} ${b[k]}: Avatar 첫 글자는 CSS 생성 글(::before)이라 DOM 글로 읽히지 않는다 — 「첫글자」 보기로`
+            )
   // 컴포넌트 페이지마다 종류 넷이 모두 있어야 한다 — 해당 없으면 「해당없음」 행으로
   for (const slug of cover)
     for (const g of GROUPS)

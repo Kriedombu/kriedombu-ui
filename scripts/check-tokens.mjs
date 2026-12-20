@@ -13,7 +13,7 @@
 //   ① 역할 변수: 자리 표시자 바탕 = surface-secondary · 자리 표시자 그림과 글 = muted(명세 40 「라. 사진」) ② 글 대비 4.5:1(글 --x — WCAG 1.4.3)
 //   ③ 자리 표시자 그림 대비 3:1(흐림 0.8을 겹친 색 — WCAG 1.4.11) ④ 자리 표시자 바탕이 페이지 바탕과 갈림(명세 89 테스트 「다크에서 자리 바탕과 쪽이 갈림」을 모든 범위 · 두 모드로)
 //   — 기준 ②-④의 수와 범위는 05 「89 자리표시 검사」 [권고]. 검사할 영역이 없으면(데모가 바뀜) 실패
-// 사용: pnpm build 뒤 `pnpm check:tokens` · THEMES=web,seed-3 처럼 범위를 좁힌다
+// 사용: pnpm build:review 뒤 `pnpm check:tokens`(일반 빌드는 문서 사이트라 /parts 캔버스가 없다 — 열자마자 그 이유 하나로 멈춤) · THEMES=web,seed-3 처럼 범위를 좁힌다
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { chromium } from "playwright"
 
@@ -275,6 +275,17 @@ const unit = (name, fn) =>
 
 const server = await startServer("TOKENS_PORT")
 try {
+  // 일반 빌드(문서 사이트)는 /parts/<slug>를 /components/<slug>로 308 — 잴 데모가 없다. 228줄 「칸 없음」 대신 이유 하나로 멈춘다
+  {
+    const r = await fetch(server.base + PHOTO_PATH, { redirect: "manual" })
+    if (r.status !== 200) {
+      console.error(
+        `토큰 검사 실패 — ${PHOTO_PATH}가 ${r.status}${r.headers.get("location") ? ` → ${r.headers.get("location")}` : ""}. 검토 빌드(pnpm build:review)에서 돌린다 — 일반 빌드는 문서 사이트라 /parts 캔버스가 없다`
+      )
+      await server.stop()
+      process.exit(1)
+    }
+  }
   const browser = await chromium.launch()
   const page = await browser.newPage()
   // 하이드레이션 후에 테마 속성을 바꾼다 — 하이드레이션 전에 바꾸면 테마 공급자가 하이드레이션되며 오버라이드한다(check:test-waits ⑰)

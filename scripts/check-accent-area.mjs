@@ -83,9 +83,10 @@ const PLACES = [
     slots: ["slider"],
   },
   {
-    place: "막대 · 영역 · 도넛 · 축 막대 차트",
+    place: "막대 · 영역 · 도넛 · 축 막대 · 간트 차트",
     tier: "공통",
-    basis: "00-공통 4 「막대 차트」 · 05 40-9 · 16 · 05 「40」 34",
+    basis:
+      "00-공통 4 「막대 차트」 · 05 40-9 · 16 · 05 「40」 34 · 40 99-2 Gantt 「진행만큼 tone 채움」(결정 226 — 축 막대와 같은 tone)",
     slots: [
       "bars",
       "chart-legend",
@@ -94,6 +95,7 @@ const PLACES = [
       "chart-dot",
       "radar-chart",
       "axis-bars",
+      "gantt",
     ],
   },
   {

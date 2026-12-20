@@ -49,18 +49,17 @@ const SPLIT = ["check:parts", "check:judgement"]
 const DECK_CHAIN = ["build:review", "pkg:app"]
 const CHAIN = new Set(["build:review", "pkg:app", "build"])
 /** 앞 단계가 실패하면 뜻이 없는 단계 — 그 단계가 기대는 앞 단계(사슬)
- *  검토 빌드(.next-review)를 띄워 검사하는 브라우저 단계 → build:review · 패키지 앱을 검사하는 단계(예제 페이지 앱 · 판정의 pack) → pkg:app ·
- *  check:tokens → build. pkg:app은 패키지 앱 안에서 스스로 검토 빌드를 한다(레포 build:review에 기대지 않음) */
+ *  검토 빌드(.next-review)를 띄워 검사하는 브라우저 단계(check:tokens 포함) → build:review · 패키지 앱을 검사하는 단계(예제 페이지 앱 · 판정의 pack) → pkg:app.
+ *  pkg:app은 패키지 앱 안에서 스스로 검토 빌드를 한다(레포 build:review에 기대지 않음).
+ *  check:tokens는 일반 빌드 뒤에 돌았으나, 일반 빌드가 문서 사이트(308 리다이렉트 · /parts 캔버스 없음 — 결정 217)가 된 뒤로 잴 페이지가 없어 검토 빌드로 옮겼다(2026-12-20) */
 const NEEDS_PACK = new Set(["check:examples-app", "check:judgement"])
 const NO_REVIEW = new Set([
   "build:review",
   "pkg:app",
   "build",
-  "check:tokens",
   "check:examples-app",
 ])
 function needs(stage, stages) {
-  if (stage === "check:tokens") return stages.includes("build") ? ["build"] : []
   const out = []
   if (NEEDS_PACK.has(stage) && stages.includes("pkg:app")) out.push("pkg:app")
   if (!NO_REVIEW.has(stage) && stages.includes("build:review"))

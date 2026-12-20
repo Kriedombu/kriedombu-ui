@@ -109,6 +109,9 @@
 //      같은 evaluate 안에서 계산된 색 · 글자 크기만 읽는 곳은 바로 위 3줄 안에 「// 크기 안 읽음: 이유」
 //   ㉛ (겹침이 닫힌 뒤 포커스를 한 번만 읽음) closed( · waitFor({ state: "detached" }) 뒤 다섯 줄 안의 t.eq(await t.focused(), …) — 포커스 되돌림은
 //      닫힌 뒤 늦게 올 수 있어 부하에서 body를 읽었다(DateRangePicker REPEAT=10 · 2026-12-19). focusIs(t, 기대, 이름 — 자리 잡을 때까지 읽음)로
+//   ㉜ (Avatar 첫 글자를 DOM 글로 읽음) avatar 선택자(또는 그것을 받은 이름)에 innerText · textContent · allTextContents · allInnerTexts — 첫 글자는
+//      CSS 생성 글(::before)이라 ""를 읽는다(요청 A 이름 = 보이는 글 뒤 summary-panel · timeline 테스트가 세 엔진 모두 실패 — 2026-12-20 브라우저 게이트).
+//      avatarInitials(locator)로 그려진 글을 읽는다
 //   ㉚ (크기 단언이 위치까지 비교) t.eq(await t.rect(…) · t.box(…), 앞 값, "…크기 · 너비…") — 화면 기준 상자 전체(x · y 포함)를 비교하면 실패.
 //      키보드 포커스 · hover가 건 스크롤은 부하에서 몇 프레임 뒤에 와 y만 바뀐다(filter 포커스 링 webkit 「항목 크기 그대로」 y 856 ≠ 466 —
 //      2026-12-02 프레임 3 기다림으로 고쳤다고 적었으나 12-18 다시 남). 크기 · 너비는 t.size(너비 · 높이만)로 비교한다
@@ -1488,11 +1491,41 @@ for (const file of files) {
   })
 }
 
+// ㉜ Avatar 첫 글자는 avatarInitials로(헤더 ㉜)
+let avatarReads = 0
+for (const file of files) {
+  const rel = relPath(process.cwd(), file)
+  const lines = readFileSync(file, "utf8")
+    .split("\n")
+    .map((l) => (/^\s*(\/\/|\*)/.test(l) ? "" : l))
+  // avatar 선택자를 받은 이름(const FACE = '…[data-slot="avatar"]' · const face = ….locator('…avatar…'))
+  const names = new Set()
+  for (const l of lines) {
+    const m = l.match(/\b(?:const|let)\s+(\w+)\s*=.*avatar/i)
+    if (m) names.add(m[1])
+  }
+  const who = [
+    "[\"'`][^\"'`]*avatar[^\"'`]*[\"'`]",
+    ...[...names].map((n) => `\\b${n}\\b`),
+  ].join("|")
+  const read = new RegExp(
+    `(?:${who})[^\\n;]*?\\.(innerText|textContent|allTextContents|allInnerTexts)\\(`
+  )
+  lines.forEach((l, i) => {
+    if (/\bavatarInitials\(/.test(l)) avatarReads++
+    const m = l.match(read)
+    if (m)
+      bad.push(
+        `${rel}:${i + 1} ㉜ Avatar 첫 글자를 DOM 글(${m[1]})로 읽는다 — 첫 글자는 CSS 생성 글(::before)이라 ""가 나온다. avatarInitials(locator)로`
+      )
+  })
+}
+
 if (bad.length) {
   console.error(`테스트가 재는 때 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 console.log(
-  `테스트가 측정하는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 패턴 여섯(① 보임만 뒤 위치 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 클릭 ⑤ --k 수 ⑥ React 키로 하이드레이션) · ⑦ 브라우저를 띄우는 테스트 도구 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(테스트 ${files.length} + 테스트 도구 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 클릭 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 직접 goto ${gotoReady + gotoBefore}곳(하이드레이션 기다림 ${gotoReady} · 「하이드레이션 전」 ${gotoBefore}) · ⑱ 하이드레이션 기다림은 드러냄까지 · 직접 하이드레이션 표시 기다림 ${rawMarkWaits} · ⑲ 너비 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 래퍼 · ㉑ networkidle ${idleWaits}곳 모두 이유 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(모션 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 이유 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ㉘ 날 시계 옮김 ${rawClockRuns}(t.tick · clockRun만) · ㉚ 크기 단언 ${sizeAsserts}곳 모두 t.size · ㉛ 닫힌 뒤 포커스 ${focusAfterClose}곳 모두 focusIs · ㉙ 날 밀도 · 테마 바꾸기 ${rawLooks}(setLook · 「크기 안 읽음」 ${lookReasons}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `테스트가 측정하는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 패턴 여섯(① 보임만 뒤 위치 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 클릭 ⑤ --k 수 ⑥ React 키로 하이드레이션) · ⑦ 브라우저를 띄우는 테스트 도구 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(테스트 ${files.length} + 테스트 도구 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 클릭 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 직접 goto ${gotoReady + gotoBefore}곳(하이드레이션 기다림 ${gotoReady} · 「하이드레이션 전」 ${gotoBefore}) · ⑱ 하이드레이션 기다림은 드러냄까지 · 직접 하이드레이션 표시 기다림 ${rawMarkWaits} · ⑲ 너비 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 래퍼 · ㉑ networkidle ${idleWaits}곳 모두 이유 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(모션 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 이유 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ㉘ 날 시계 옮김 ${rawClockRuns}(t.tick · clockRun만) · ㉚ 크기 단언 ${sizeAsserts}곳 모두 t.size · ㉛ 닫힌 뒤 포커스 ${focusAfterClose}곳 모두 focusIs · ㉜ Avatar 첫 글자 ${avatarReads}곳 모두 avatarInitials · ㉙ 날 밀도 · 테마 바꾸기 ${rawLooks}(setLook · 「크기 안 읽음」 ${lookReasons}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

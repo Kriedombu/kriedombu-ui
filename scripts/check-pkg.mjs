@@ -11,6 +11,10 @@
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
 //  ⑩ 에이전트 지식(D10 ⑤)이 패키지에 — 컴포넌트 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 컴포넌트마다 · 원본과 같은 글자) ·
 //     예제 페이지 dist/examples/<slug>.tsx(examples/examples.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 위치에 있음
+//  ⑫ 패키지 앱(pkg:app)의 package.json에 데모 앱이 레포 package.json에서 읽는 칸이 모두 있다 — app/의 `import <이름> from "…/package.json"` 뒤 `<이름>.<칸>`
+//     (쇼케이스가 version · peerDependencies를 읽기 시작했는데 패키지 앱에 그 칸이 없어 브라우저 게이트의 pkg:app 빌드에서야 걸림 — 2026-12-20)
+//  ⑬ 데모 앱(문서 사이트)이 빌드 때 fs로 읽는 레포 경로(`path.join(process.cwd() | ROOT, "…")`)가 패키지 앱에 옮긴 것(APP_COPY ∪ SHOWCASE_DATA) 안 —
+//     existsSync로 없음을 받는 자리는 뺀다(문서 사이트의 매니페스트 · 토큰 · 명세 읽기가 패키지 앱 빌드에서 ENOENT — 2026-12-20)
 //  ⑪ (결정 198 · D18) 트리 셰이킹 — 패키지 package.json의 sideEffects = CSS만 · dist의 .js에 맨 import(가져오기만 하는 import "x" — sideEffects가 지우는 것) 0
 import { PKG_DOCS } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
@@ -38,6 +42,14 @@ import {
   packedManifest,
   SIDE_EFFECTS,
 } from "./lib/pkg-manifest.mjs"
+import {
+  APP_COPY,
+  appPackageFields,
+  appReadPaths,
+  coveredBy,
+  packAppPackageJson,
+  SHOWCASE_DATA,
+} from "./lib/pack-app-pkg.mjs"
 import { cmdArgs, extractTar, linkDir, relPath } from "../bin/platform.mjs"
 
 const fail = []
@@ -708,6 +720,45 @@ try {
           `AGENTS.md 샘플의 경로가 패키지 파일에 없다 — node_modules/kriedombu-ui/${r}`
         )
     }
+  }
+
+  // ⑫ 패키지 앱 package.json ⊇ 데모 앱이 읽는 칸
+  {
+    const walkApp = (dir) =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+        d.isDirectory()
+          ? walkApp(path.join(dir, d.name))
+          : /\.(tsx?|mjs)$/.test(d.name)
+            ? [path.join(dir, d.name)]
+            : []
+      )
+    const repoPkg = JSON.parse(
+      readFileSync(path.join(REPO, "package.json"), "utf8")
+    )
+    const packApp = packAppPackageJson(repoPkg, "kriedombu-ui.tgz")
+    for (const [f, field] of appPackageFields(
+      [
+        ...walkApp(path.join(REPO, "app")),
+        ...walkApp(path.join(REPO, "examples")),
+      ],
+      (x) => readFileSync(x, "utf8")
+    ))
+      if (!(field in packApp))
+        fail.push(
+          `패키지 앱 package.json에 「${field}」가 없다 — ${relPath(REPO, f)}가 읽는다(scripts/lib/pack-app-pkg.mjs에 더함)`
+        )
+    // ⑬ 빌드 때 읽는 레포 경로 ⊆ 패키지 앱에 옮긴 것
+    for (const [f, p, , guarded] of appReadPaths(
+      [
+        ...walkApp(path.join(REPO, "app")),
+        ...walkApp(path.join(REPO, "examples")),
+      ],
+      (x) => readFileSync(x, "utf8")
+    ))
+      if (!guarded && !coveredBy(p, [...APP_COPY, ...SHOWCASE_DATA]))
+        fail.push(
+          `패키지 앱에 옮기지 않은 레포 경로를 빌드 때 읽는다 — ${relPath(REPO, f)}: ${p}(scripts/lib/pack-app-pkg.mjs SHOWCASE_DATA에 더함)`
+        )
   }
 
   if (fail.length) {
