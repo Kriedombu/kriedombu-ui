@@ -1290,3 +1290,17 @@ export function tools({ page, engine, base, slug, path }) {
     wait: (ms) => page.waitForTimeout(ms),
   }
 }
+
+/** WCAG 상대 휘도 대비 — 계산된 색 rgb(...) 둘(알파는 보지 않음 · 불투명 색끼리) */
+export const contrast = (a, b) => {
+  const lum = (c) => {
+    const [r, g, bl] = c
+      .match(/[\d.]+/g)
+      .slice(0, 3)
+      .map((x) => Number(x) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}

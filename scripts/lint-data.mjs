@@ -20,6 +20,7 @@ import {
   REPLACES,
   slotOf,
   surfacesOf,
+  OVERLAY_SURFACES,
 } from "../components/lint/assembly.ts"
 import { read, walk } from "./lib/css-walk.mjs"
 import { entries, roles } from "./lib/contract-read.mjs"
@@ -44,6 +45,14 @@ for (const f of walk(path.join(root, "components"), /\.(tsx|ts)$/)) {
     /(?:data-slot[=:]\s*\{?\s*|domProps\([^,()]*,\s*|\bslot\s*=\s*\{?\s*)["'`]([\w-]+)["'`]/g
   ))
     slots.add(m[1])
+}
+const overlays = {}
+for (const n of OVERLAY_SURFACES) {
+  const s = slotOf(n)
+  if (!all.has(n)) fail.push(`창 서피스 ${n}이 계약에 없다(OVERLAY_SURFACES)`)
+  if (!slots.has(s))
+    fail.push(`창 서피스 ${n}의 슬롯 이름 ${s}가 components/에 없다`)
+  overlays[n] = s
 }
 const surfaces = {}
 for (const n of surfacesOf(components)) {
@@ -132,6 +141,7 @@ const json = {
   slots: [...slots].sort(),
   shadows: [...shadows].sort(),
   surfaces,
+  overlays,
   placement,
 }
 const text = JSON.stringify(json, null, 2) + "\n"

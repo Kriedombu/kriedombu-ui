@@ -138,7 +138,7 @@ export const NAV: Record<string, Usage> = {
       {
         name: "items",
         of: "SideNav",
-        note: "그룹 목록 — { title?, items: [{ href, label, icon(필수), children? }] }",
+        note: "그룹 목록 — { title?, items: [{ href, label, icon(필수), description?, isDisabled?, children? }] } · description은 이름 아래 보조 글(설명으로 읽힘) · isDisabled는 흐린 항목(이동 0 · 포커스는 받음 — 이유는 description)",
       },
       {
         name: "isRail",

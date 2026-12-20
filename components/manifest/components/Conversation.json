@@ -1,0 +1,67 @@
+{
+  "id": "conversation",
+  "name": "Conversation",
+  "path": "dist/text/Conversation.d.ts",
+  "import": "import { Conversation } from \"kriedombu-ui\"",
+  "summary": "질문 · 답이 쌓이는 대화(AI에게 묻는 드로어 · 문의 내역) — 내 말은 오른쪽(줄의 끝), 상대 말은 왼쪽(줄의 시작) 버블",
+  "avoid": "한 번 보이는 안내는 Alert · 옮긴 글은 Quote · 활동 기록(누가 언제 무엇)은 ActivityPanel",
+  "description": "대화 — `Conversation.Message`로도 쓴다(서버 컴포넌트에서는 이름 `ConversationMessage`로 import)",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "conversation",
+    "title": "대화 — 질문 · 답 버블"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "목록 이름(role=\"log\") — 새 말이 붙으면 스크린 리더가 읽음"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "ConversationMessage 여럿 — 오래된 말이 위"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "conversation--1",
+      "name": "사용법",
+      "snippet": "import { Conversation, Prose } from \"kriedombu-ui\"\n\n<Conversation label=\"AI에게 묻기\">\n  <Conversation.Message align=\"end\" author=\"나\">\n    이번 달 회의실 예약이 가장 많은 날은?\n  </Conversation.Message>\n  <Conversation.Message align=\"start\" author=\"도우미\">\n    <Prose>12월 18일 목요일, 14건입니다.</Prose>\n  </Conversation.Message>\n  <Conversation.Message align=\"start\" author=\"도우미\" isPending />\n</Conversation>"
+    },
+    {
+      "id": "conversation--2",
+      "name": "데모 앱 /parts/conversation",
+      "snippet": "import { Conversation, Prose } from \"kriedombu-ui\"\n\n<Conversation label=\"AI에게 묻기\">\n  <Conversation.Message align=\"end\" author=\"나\">\n    지난달 가장 많이 팔린 상품은 무엇입니까?\n  </Conversation.Message>\n  <Conversation.Message align=\"start\" author=\"도우미\">\n    <Prose>\n      <p>지난달 가장 많이 팔린 상품은 사과 5kg 상자입니다.</p>\n      <ul>\n        <li>판매 1,240개</li>\n        <li>매출 3,720만 원</li>\n      </ul>\n    </Prose>\n  </Conversation.Message>\n  <Conversation.Message align=\"start\" author=\"도우미\" isPending />\n</Conversation>"
+    },
+    {
+      "id": "conversation--3",
+      "name": "데모 앱 /parts/conversation",
+      "snippet": "import { Conversation } from \"kriedombu-ui\"\n\n<Conversation.Message align=\"end\" author=\"나\">\n  지난달 가장 많이 팔린 상품은 무엇입니까?\n</Conversation.Message>"
+    }
+  ]
+}

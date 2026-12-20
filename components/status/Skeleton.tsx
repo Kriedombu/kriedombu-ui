@@ -63,7 +63,8 @@ export function SkeletonGroup({
       <span role="status" className="kui-sr-only">
         {label ?? copy.skeleton.label}
       </span>
-      <div aria-hidden="true" className="kui-skeleton-body">
+      {/* 불러오는 동안 안쪽은 읽지도 누르지도 않음 — aria-hidden만이면 안쪽 버튼 · 링크가 Tab을 받는다(axe aria-hidden-focus · Chrome 스켈레톤 지침 aria-busy + inert + aria-hidden) */}
+      <div aria-hidden="true" inert className="kui-skeleton-body">
         {children}
       </div>
     </div>

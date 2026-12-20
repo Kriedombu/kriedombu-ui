@@ -43,11 +43,19 @@ import { Drawer } from "../overlay/Drawer.tsx"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 import { useCurrent } from "./current.ts"
 
-export type SideNavLink = { href: string; label: string }
+export type SideNavLink = {
+  href: string
+  label: string
+  /** 이름 아래 보조 글(Atlassian side-nav-items description) — 예 「관리자만」. 접힌 사이드바에서는 숨은 글(설명으로 읽힘) */
+  description?: string
+  /** 흐리게 · 이동하지 않음 — 포커스는 받고 「사용할 수 없음」으로 읽힌다(aria-disabled · APG 「비활성 항목은 포커스를 받아야 찾는다」).
+   *  이유를 description에 적는다(Carbon disabled states · Smashing 「Explain why a feature is disabled」). 사용자가 바꿀 수 없는 권한이면 항목을 빼는 편이 낫다(Carbon) */
+  isDisabled?: boolean
+}
 export type SideNavItem = SideNavLink & {
   /** 그림 20 */
   icon: ReactNode
-  /** 있으면 펼치는 그룹(Branch) */
+  /** 있으면 펼치는 그룹(Branch) — 그룹 버튼에는 description · isDisabled를 그리지 않는다(하위 항목에 준다) */
   children?: readonly SideNavLink[]
 }
 export type SideNavGroup = { title?: string; items: readonly SideNavItem[] }
@@ -156,29 +164,66 @@ function useSideNav(what: string) {
 function ItemLink({
   href,
   label,
+  description,
+  isDisabled = false,
   icon,
   current,
   isRail,
-}: {
-  href: string
-  label: string
+}: SideNavLink & {
   icon?: ReactNode
   current?: "page" | "true"
   isRail: boolean
 }) {
-  const link = (
-    <AppLink
-      href={href}
-      aria-current={current}
-      className="kui-side-item"
-      prefetch={false}
-    >
+  const descId = useId()
+  const body = (
+    <>
       {icon && (
         <span className="kui-side-icon" aria-hidden="true">
           {icon}
         </span>
       )}
-      <span className={isRail ? "kui-sr-only" : "kui-side-label"}>{label}</span>
+      {description && !isRail ? (
+        <span className="kui-side-text">
+          <span className="kui-side-label">{label}</span>
+          {/* 보조 글은 이름에 넣지 않고 설명으로만(aria-describedby는 숨은 요소도 읽는다) — 이름 = 메뉴 이름 */}
+          <span id={descId} className="kui-side-desc" aria-hidden="true">
+            {description}
+          </span>
+        </span>
+      ) : (
+        <span className={isRail ? "kui-sr-only" : "kui-side-label"}>
+          {label}
+        </span>
+      )}
+      {description && isRail && (
+        <span id={descId} hidden>
+          {description}
+        </span>
+      )}
+    </>
+  )
+  const describedBy = description ? descId : undefined
+  // 비활성 — 이동하지 않는 링크 역할(href 없음). 포커스는 받는다(APG) · 누르기 · Enter는 아무것도 하지 않음
+  const link = isDisabled ? (
+    <span
+      role="link"
+      aria-disabled="true"
+      aria-describedby={describedBy}
+      tabIndex={0}
+      className="kui-side-item"
+      data-disabled=""
+    >
+      {body}
+    </span>
+  ) : (
+    <AppLink
+      href={href}
+      aria-current={current}
+      aria-describedby={describedBy}
+      className="kui-side-item"
+      prefetch={false}
+    >
+      {body}
     </AppLink>
   )
   if (!isRail) return link
@@ -473,8 +518,7 @@ function Branch({
           {kids.map((c) => (
             <li key={c.href + c.label}>
               <ItemLink
-                href={c.href}
-                label={c.label}
+                {...c}
                 current={c.href === now ? "page" : undefined}
                 isRail={false}
               />
@@ -537,6 +581,8 @@ function Panel({ fill = false }: { fill?: boolean }) {
                       <ItemLink
                         href={it.href}
                         label={it.label}
+                        description={it.description}
+                        isDisabled={it.isDisabled}
                         icon={it.icon}
                         current={it.href === now ? "page" : undefined}
                         isRail={isRail}

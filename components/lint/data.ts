@@ -11,6 +11,8 @@ export const KUI_SHADOWS: ReadonlySet<string> = new Set(NAMES.shadows)
 export const KUI_SLOTS: ReadonlySet<string> = new Set(NAMES.slots)
 /** 서피스 컴포넌트 이름 → 루트 슬롯 이름 */
 export const KUI_SURFACES: Readonly<Record<string, string>> = NAMES.surfaces
+/** 창 · 드로어 이름 → 루트 슬롯 이름 — 겹침의 바깥으로만 센다(assembly.ts OVERLAY_SURFACES) */
+export const KUI_OVERLAYS: Readonly<Record<string, string>> = NAMES.overlays
 /** 서피스 컴포넌트 이름 */
 export const KUI_SURFACE_NAMES: ReadonlySet<string> = new Set(
   Object.keys(NAMES.surfaces)

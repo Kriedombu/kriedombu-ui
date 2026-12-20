@@ -35,13 +35,20 @@ export type AssemblyField = {
  *  「바깥 › 안쪽」로 바꿔 읽음 · assembly.ts NESTING_ALLOWED) · 컴포지션 측정 스크립트(중첩 서피스 — 이 짝은 count에서 빼고 allowed로 셈) ·
  *  컴포넌트 매니페스트(안쪽 컴포넌트의 allowedIn에 바깥)가 읽는다(측정기 정의 글이 「Panel 안 EmptyState는 허용 짝」이라 하고
  *  렌더 검사는 위반으로 셌음). 서피스 컴포넌트의 allowedIn에 서피스 컴포넌트를 적지 않는다(겹침 허용은 여기만 — assembly.ts가 막음).
- *  지금 0 — 근거: 권고 「렌더 검사 — 평평하게 그린 겹침도 서피스 안 서피스 경고」(지시 「중첩 경고는 그대로」) · 보고서 3단계 「서피스 컴포넌트 안의 서피스 컴포넌트 0개」 ·
+ *  서피스끼리는 0 — 근거: 권고 「렌더 검사 — 평평하게 그린 겹침도 서피스 안 서피스 경고」(지시 「중첩 경고는 그대로」) · 보고서 3단계 「서피스 컴포넌트 안의 서피스 컴포넌트 0개」 ·
  *  docs/checks.md 렌더 검사 「서피스 안 서피스 0」 · 데모 앱(예제 페이지 · 샘플 화면 14)이 쓰는 짝 0. 패널 안 빈 화면은 짝이 아니라 EmptyState variant="line"(notSurface).
- *  평평하게 그리는 넷(패널 · 얼럿 · 빈 화면 · 오류 덩어리가 상자 서피스 안)을 짝으로 올릴지는 사람 판정 */
+ *  평평하게 그리는 넷(패널 · 얼럿 · 빈 화면 · 오류 덩어리가 상자 서피스 안)을 짝으로 올릴지는 사람 판정. 창 · 드로어(바깥으로만 세는 서피스)는 얼럿 · 오류 요약만 짝 */
 export const NESTING_ALLOWED_PAIRS: readonly (readonly [
   outer: string,
   inner: string,
-])[] = []
+])[] = [
+  // 창 · 드로어가 품는 얼럿(실패 알림 — 창이 스스로 그림)과 폼 오류 요약 — 창 안에서도 제 모양(assembly.ts OVERLAY_SURFACES)
+  ...(
+    ["BottomSheet", "ConfirmDialog", "Drawer", "FormDialog"] as const
+  ).flatMap((outer) =>
+    (["Alert", "ErrorSummary"] as const).map((inner) => [outer, inner] as const)
+  ),
+]
 
 /** 그룹 — 매니페스트 · 렌더 검사가 원소로 편다 */
 export const GROUPS: Readonly<Record<string, string>> = {

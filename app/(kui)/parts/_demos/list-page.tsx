@@ -95,6 +95,19 @@ export default function ListPageDemo() {
         >
           <Skeleton lines={4} />
         </ListPage>
+        <ListPage
+          data-testid="lp-loading-kept"
+          header={{ title: "주문 관리(이전 결과를 남긴 채)" }}
+          loading={{
+            label: "주문을 다시 불러오는 중",
+            "data-testid": "lp-sk-kept",
+          }}
+        >
+          <Button data-testid="lp-kept-button" variant="outline">
+            내보내기
+          </Button>
+          <Rows label="이전 주문" />
+        </ListPage>
       </Section>
       <Section
         id="parent"

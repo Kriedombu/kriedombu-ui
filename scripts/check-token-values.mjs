@@ -125,6 +125,27 @@ const ALLOW = [
     "05 「108」 「앵커 여백은 --kui-header-h + 12」",
   ],
   [
+    "스위치 꺼짐 올림 섞음",
+    /^\.kui-switch$/,
+    /^--switch-control-bg-hover$/,
+    /^15%$/,
+    "10 34 「꺼짐 올림은 `field-border`에 본문색 15% 섞음」",
+  ],
+  [
+    "목록-상세 좁은 너비 헤더 숨은 글 꼴",
+    /\.kui-list-detail-head$/,
+    /^clip-path$/,
+    /^50%$/,
+    "templates.md ListDetailPage 「상세를 보이면 헤더는 숨은 글로 남아 h1이 읽힙니다」 — 숨은 글 꼴 clip-path inset(50%)(사이드 내비게이션 접힘 사람 글과 같음)",
+  ],
+  [
+    "대화 버블 최대 너비",
+    /^\.kui-msg-bubble$/,
+    /^max-width$/,
+    /^80%$/,
+    "60 122 「버블 최대 너비 80%」",
+  ],
+  [
     "고정 열 그림자 색",
     null,
     /^(box-shadow|--[\w-]+)$/,

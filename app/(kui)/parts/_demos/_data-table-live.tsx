@@ -421,6 +421,25 @@ export function NarrowTables() {
           />
         </div>
       ))}
+      {(
+        [
+          [640, 639],
+          [640, 640],
+          [800, 799],
+          [800, 800],
+        ] as const
+      ).map(([below, w]) => (
+        <div key={`${below}-${w}`} className="demo-box" style={{ width: w }}>
+          <DataTable
+            data-testid={`below${below}-${w}`}
+            label={`목록 전환 ${below} · 너비 ${w}`}
+            listBelow={below}
+            columns={cols}
+            rows={ORDERS.slice(0, 3)}
+            rowName={(o) => o.id}
+          />
+        </div>
+      ))}
       <div className="demo-box" style={{ width: 639 }}>
         <DataTable
           data-testid="pin-639"

@@ -85,7 +85,7 @@ export default [
                 '[data-testid="seats"] .kui-progress-fill',
                 "background-color"
               ),
-              await t.token("@seats", "action"),
+              await t.token("@seats", "accent"),
               "채움"
             )
             t.eq(

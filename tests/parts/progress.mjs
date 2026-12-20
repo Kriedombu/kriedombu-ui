@@ -1,6 +1,6 @@
 // 72 NavProgress · ProgressBar · BusyNote — 명세 50의 테스트 · UC-72
 import { axe } from "../axe.mjs"
-import { WAIT_MS, busyBeside } from "../lib.mjs"
+import { contrast, WAIT_MS, busyBeside } from "../lib.mjs"
 import { focusIsHeld } from "../overlay-lib.mjs"
 
 const BAR = '[data-slot="nav-progress"]'
@@ -495,7 +495,7 @@ export default [
         const f = '[data-testid="v-60"] .kui-progress-fill'
         t.eq(
           await t.css(f, "background-color"),
-          await t.token("@v-60", "action"),
+          await t.token("@v-60", "accent"),
           "채움"
         )
         t.eq(
@@ -515,6 +515,23 @@ export default [
           "60%"
         )
       },
+      "채움/트랙 비텍스트 대비 3:1 이상 — 네 테마(다크 action은 트랙과 1.3:1이라 accent · WCAG 1.4.11)":
+        async (t) => {
+          for (const theme of ["web", "admin"])
+            for (const mode of ["light", "dark"]) {
+              await t.open({ theme, mode })
+              const [fill, track] = await Promise.all(
+                [".kui-progress-fill", ".kui-progress-track"].map((c) =>
+                  t.css(`[data-testid="v-60"] ${c}`, "background-color")
+                )
+              )
+              const r = contrast(fill, track)
+              t.ok(
+                r >= 3,
+                `${theme} ${mode} ${r.toFixed(2)} (${fill} · ${track})`
+              )
+            }
+        },
       "정해지지 않음 — 흐르고 값 속성이 없음": async (t) => {
         await t.open()
         const b = await bar(t, "unknown")

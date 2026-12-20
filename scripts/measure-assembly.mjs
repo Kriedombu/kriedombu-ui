@@ -26,6 +26,7 @@ import {
   SVG_COLOR_ATTRS as SVG_COLOR_LIST,
   arbitraryWidthOf,
   isSurfacePart,
+  OVERLAY_SURFACES,
   offThemeClass,
   radiusOf,
   surfaceOf,
@@ -817,7 +818,12 @@ export function measureFiles(files, contract) {
             `${pair}${viaApp || appOuter ? " (앱 컴포넌트 경계)" : ""}`
           )
         }
-        const nextOuter = isSurface ? label : outer
+        // 창 · 드로어는 서피스 수에 넣지 않고 바깥으로만(assembly.ts OVERLAY_SURFACES — 렌더 검사와 같음)
+        const overlay =
+          src === "kui" &&
+          ts.isIdentifier(tag) &&
+          OVERLAY_SURFACES.includes(imported)
+        const nextOuter = isSurface || overlay ? label : outer
         const nextApp = appOuter || (isSurface && viaApp)
         ts.forEachChild(n, (c) => walk(c, nextOuter, nextApp))
         return

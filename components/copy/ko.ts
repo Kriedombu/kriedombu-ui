@@ -619,6 +619,7 @@ export const ko = {
   userMenuFor: (name: string) => `사용자 메뉴: ${name}`,
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },
+  conversation: { pending: "답을 만드는 중입니다" },
   codeBlock: {
     /** 복사 버튼이 읽는 이름 — 보이는 글 「복사」를 담는다(WCAG 2.5.3) */
     copyName: (lang: string) => `${lang} 코드 복사`,

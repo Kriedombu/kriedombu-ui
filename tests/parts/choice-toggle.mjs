@@ -1,5 +1,5 @@
 // 28 Checkbox · CheckboxGroup · 29 RadioGroup · 30 ChoiceCard · 34 Switch — 명세 10의 테스트 케이스와 유즈케이스
-import { K } from "../lib.mjs"
+import { K, contrast } from "../lib.mjs"
 import { beforeHydration } from "../input-tools.mjs"
 
 const DENS = ["compact", "regular", "roomy"]
@@ -1165,8 +1165,8 @@ const sw = {
         t.eq([th.w, th.h], [22, 16], "손잡이 22×16")
         t.eq(
           await t.css(track, "background-color"),
-          await t.token("@base", "default"),
-          "꺼짐"
+          await t.token("@base", "field-border"),
+          "꺼짐 — 입력 칸 선 색(비텍스트 대비 3:1)"
         )
         await t.$(track).click()
         t.ok(await on(t, input("base")), "손잡이")
@@ -1403,6 +1403,37 @@ const sw = {
       )
       t.ok(parseFloat(d) < 0.001, d)
     }),
+    "UC-34-12 꺼짐 비텍스트 대비 — 트랙/페이지 · 손잡이/트랙 3:1 이상(네 테마 · WCAG 1.4.11)":
+      async (t) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme, mode })
+            const [track, thumb, page] = await t.page.evaluate(() => {
+              const bg = (e) => getComputedStyle(e).backgroundColor
+              const sw = document.querySelector('[data-testid="base"]')
+              const i = document.createElement("i")
+              i.style.background = "var(--page)"
+              sw.closest(".kui-scope").append(i)
+              const p = bg(i)
+              i.remove()
+              return [
+                bg(sw.querySelector(".kui-switch-track")),
+                bg(sw.querySelector(".kui-switch-thumb")),
+                p,
+              ]
+            })
+            const a = contrast(track, page)
+            const b = contrast(thumb, track)
+            t.ok(
+              a >= 3,
+              `${theme} ${mode} 트랙/페이지 ${a.toFixed(2)} (${track} · ${page})`
+            )
+            t.ok(
+              b >= 3,
+              `${theme} ${mode} 손잡이/트랙 ${b.toFixed(2)} (${thumb} · ${track})`
+            )
+          }
+      },
   },
 }
 

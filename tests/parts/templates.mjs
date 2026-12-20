@@ -3,7 +3,8 @@
 //       Atlassian navigation-system(영역 순서 = 화면 읽기 · Tab 순서) · Primer PageLayout · Polaris s-page · 70 템플릿 공통
 // 셸 템플릿 셋은 main을 그리므로 컴포넌트 페이지(main 안)이 아니라 /frame-demo/<slug>를 iframe으로 본다 — 안쪽은 frameLocator로 검사한다
 
-import { axe } from "../axe.mjs"
+import { axe, axeViolations } from "../axe.mjs"
+import { openReady } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   focusIs,
@@ -1628,6 +1629,35 @@ const listPage = {
           "읽는 글"
         )
       },
+    "list-page 불러오는 중 — 남긴 본문은 inert(Tab · 누름 0 · axe aria-hidden-focus 0)":
+      async (t) => {
+        await t.open()
+        const body = '[data-testid="lp-sk-kept"] .kui-skeleton-body'
+        t.eq(await t.$(body).evaluate((e) => e.inert), true, "inert")
+        t.eq(await t.$(body).getAttribute("aria-hidden"), "true", "aria-hidden")
+        await t.$("@lp-kept-button").focus()
+        t.eq(
+          await t
+            .$("@lp-kept-button")
+            .evaluate((e) => e === document.activeElement),
+          false,
+          "포커스 못 받음"
+        )
+        const n = await t.page
+          .locator(
+            '[data-testid="lp-loading-kept"] a, [data-testid="lp-loading-kept"] button'
+          )
+          .count()
+        t.ok(n >= 1, `안쪽 조작 ${n}`)
+        if (t.engine === "chromium")
+          t.eq(
+            (await axeViolations(t.page, { rules: ["aria-hidden-focus"] }))
+              .map((v) => `${v.id} ${v.target}`)
+              .join(),
+            "",
+            "axe"
+          )
+      },
   },
 }
 
@@ -2617,6 +2647,44 @@ const listDetailPage = {
           "목록 숨음"
         )
         t.eq(await t.overflow(), 0, "넘침")
+      },
+    "list-detail-page 360 showDetail — 헤더는 보이지 않되 h1은 읽힘 · 헤더 안은 Tab에 서지 않음(axe page-has-heading-one)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open({ detail: "1" })
+        const head = '[data-testid="ld-basic"] .kui-list-detail-head'
+        const r = await t.rect(head)
+        t.ok(r.w <= 1 && r.h <= 1, `헤더 안 보임 ${r.w}×${r.h}`)
+        t.eq(
+          await t.page
+            .locator('[data-testid="ld-basic"]')
+            .getByRole("heading", { level: 1, name: "신청서" })
+            .count(),
+          1,
+          "h1 읽힘"
+        )
+        const inHead = await t.page
+          .locator(`${head} a, ${head} button, ${head} [tabindex]`)
+          .evaluateAll(
+            (a) =>
+              a.filter((e) => getComputedStyle(e).visibility !== "hidden")
+                .length
+          )
+        t.eq(inHead, 0, "헤더 안 조작은 숨음(visibility)")
+      },
+    "list-detail-page 예제 페이지 360 · 고른 행 — h1 하나 · axe page-has-heading-one 0":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await openReady(t.page, `${t.base}/examples/list-detail-page?id=ap-001`)
+        t.eq(await t.page.getByRole("heading", { level: 1 }).count(), 1, "h1")
+        if (t.engine === "chromium")
+          t.eq(
+            (await axeViolations(t.page, { rules: ["page-has-heading-one"] }))
+              .map((v) => v.id)
+              .join(),
+            "",
+            "axe"
+          )
       },
   },
 }

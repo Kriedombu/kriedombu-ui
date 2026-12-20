@@ -166,4 +166,47 @@ export const TEXT: Record<string, Usage> = {
 
 <Quote source={source}>배송 전 연락 부탁드립니다.</Quote>`,
   },
+  conversation: {
+    when: "질문 · 답이 쌓이는 대화(AI에게 묻는 드로어 · 문의 내역) — 내 말은 오른쪽(줄의 끝), 상대 말은 왼쪽(줄의 시작) 버블",
+    avoid:
+      "한 번 보이는 안내는 Alert · 옮긴 글은 Quote · 활동 기록(누가 언제 무엇)은 ActivityPanel",
+    props: [
+      {
+        name: "label",
+        of: "Conversation",
+        note: '목록 이름(role="log") — 새 말이 붙으면 스크린 리더가 읽음',
+      },
+      {
+        name: "align",
+        of: "ConversationMessage",
+        note: "end = 내 말 · start = 상대 말",
+      },
+      {
+        name: "author",
+        of: "ConversationMessage",
+        note: "보낸 이 — 말 앞에 숨은 글로 읽힘",
+      },
+      {
+        name: "isAuthorVisible",
+        of: "ConversationMessage",
+        note: "보낸 이를 버블 위에 보임",
+      },
+      {
+        name: "isPending",
+        of: "ConversationMessage",
+        note: "답을 만드는 중 — 점 표시 · 글 · aria-busy",
+      },
+    ],
+    code: `import { Conversation, Prose } from "kriedombu-ui"
+
+<Conversation label="AI에게 묻기">
+  <Conversation.Message align="end" author="나">
+    이번 달 회의실 예약이 가장 많은 날은?
+  </Conversation.Message>
+  <Conversation.Message align="start" author="도우미">
+    <Prose>12월 18일 목요일, 14건입니다.</Prose>
+  </Conversation.Message>
+  <Conversation.Message align="start" author="도우미" isPending />
+</Conversation>`,
+  },
 }

@@ -22,7 +22,7 @@ export const TABLE: Record<string, Usage> = {
       {
         name: "narrow",
         of: "DataTable",
-        note: "좁을 때 형태 — 리스트(기본) · 가로 스크롤",
+        note: "좁을 때 형태 — 리스트(기본) · 가로 스크롤 · 리스트로 바뀌는 부모 너비는 listBelow(400 기본 · 640 · 800)",
       },
     ],
     code: `import { CellLink, DataTable, type Column } from "kriedombu-ui"

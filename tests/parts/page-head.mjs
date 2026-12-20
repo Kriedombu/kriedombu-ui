@@ -1,5 +1,5 @@
 // 83 PageHead · SectionHead — 명세 60의 테스트 케이스 · UC-83 · 05 60·70-1
-import { K } from "../lib.mjs"
+import { K, openReady } from "../lib.mjs"
 import { axe } from "../axe.mjs"
 
 export default {
@@ -264,6 +264,39 @@ export default {
       t.ok(await t.$('[data-testid="full"] h1').isVisible(), "제목")
       t.ok(await t.$("@badge").isVisible(), "배지")
     },
+    "인쇄 — 페이지 템플릿 넷(목록 · 상세 · 폼 · 개요)의 머리에 보이는 버튼 · 링크 0 · 제목은 남음":
+      async (t) => {
+        for (const slug of [
+          "list-page",
+          "detail-page",
+          "form-page",
+          "overview-page",
+        ]) {
+          await openReady(t.page, `${t.base}/parts/${slug}`)
+          await t.page.emulateMedia({ media: "print" })
+          const r = await t.page.evaluate(() => {
+            const heads = [
+              ...document.querySelectorAll('[data-slot="page-head"]'),
+            ]
+            const shown = heads.flatMap((h) =>
+              [...h.querySelectorAll("button, a")].filter(
+                (b) => b.getBoundingClientRect().width > 0
+              )
+            )
+            return {
+              heads: heads.length,
+              shown: shown.map((b) => b.textContent.trim()).join(" · "),
+              titles: heads.filter(
+                (h) => h.querySelector("h1")?.getBoundingClientRect().width > 0
+              ).length,
+            }
+          })
+          t.ok(r.heads > 0, `${slug} 머리 있음`)
+          t.eq(r.shown, "", `${slug} 보이는 버튼 · 링크`)
+          t.ok(r.titles > 0, `${slug} 제목`)
+          await t.page.emulateMedia({ media: null })
+        }
+      },
     "상위 링크 — 링크 하나 · 이름 = 상위 화면 이름(화살표는 숨은 그림) · 누르는 상자 24×24 이상 · 옛 back도 같은 위치":
       async (t) => {
         await t.open()

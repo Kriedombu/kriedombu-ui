@@ -53,9 +53,14 @@ test("계약 읽기 — 테스트 계약 · 이 레포 계약", () => {
   assert.deepEqual([...contract.components].sort(), [
     "Alert",
     "AsidePanel",
+    "BottomSheet",
     "Button",
+    "ConfirmDialog",
+    "Drawer",
     "EmptyState",
     "ErrorState",
+    "ErrorSummary",
+    "FormDialog",
     "LinkCard",
     "NextRouter",
     "Panel",
@@ -74,6 +79,7 @@ test("계약 읽기 — 테스트 계약 · 이 레포 계약", () => {
     "Alert",
     "EmptyState",
     "ErrorState",
+    "ErrorSummary",
     "LinkCard",
     "Panel",
   ])

@@ -92,4 +92,13 @@ export const TEXT: Part[] = [
     layer: "분자",
     load: () => import("../_demos/quote"),
   },
+  {
+    no: "122",
+    slug: "conversation",
+    name: "Conversation · ConversationMessage",
+    title: "대화 — 질문 · 답 버블",
+    group,
+    layer: "유기체",
+    load: () => import("../_demos/conversation"),
+  },
 ]

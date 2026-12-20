@@ -367,6 +367,14 @@
     min-width: 0;
     max-width: 100%;
     cursor: default;
+    /* 꺼진 트랙 = field-border — 테마가 패널 · 페이지 바탕과 3:1 · 흰 손잡이와 3:1을 보장한다(WCAG 1.4.11 · Carbon toggle-off처럼 진한 트랙에 흰 손잡이).
+       HeroUI 기본(default)은 바탕과 1.1:1이라 꺼진 스위치가 보이지 않았다. 올림은 본문색 쪽으로 15% — 투명하게 섞으면 대비가 떨어진다 */
+    --switch-control-bg: var(--field-border);
+    --switch-control-bg-hover: color-mix(
+      in oklab,
+      var(--field-border),
+      var(--foreground) 15%
+    );
   }
   .kui-switch-track {
     box-sizing: border-box;

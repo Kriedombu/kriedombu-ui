@@ -76,6 +76,7 @@ export type DataTableViewProps = DomProps & {
   isLoading?: boolean
   skeletonRows?: number
   narrow?: "list" | "scroll"
+  listBelow?: 400 | 640 | 800
   minWidth?: number
   currentId?: string
   selectionMode: "none" | "multiple"
@@ -149,6 +150,12 @@ const pressGuard = (e: PointerEvent<HTMLDivElement>) => {
     e.stopPropagation()
 }
 
+/** 뼈대 줄은 읽지 않는다 — 머리 열 칸이 글 없는 rowheader라(axe empty-table-header · Carbon DataTableSkeleton도 같은 패턴) 줄을 접근성 트리에서 뺀다.
+ *  표 이름 · 상태 글이 「불러오는 중」을 알린다. react-aria Row는 aria-hidden 속성을 걸러 내서(filterDOMProps) 요소에 직접 단다 — inert는 통과(포커스도 받지 않음) */
+const hideSkeletonRow = (el: HTMLTableRowElement | null) => {
+  el?.setAttribute("aria-hidden", "true")
+}
+
 export function DataTableView({
   label,
   columns,
@@ -163,6 +170,7 @@ export function DataTableView({
   isLoading = false,
   skeletonRows = 10,
   narrow = "list",
+  listBelow = 400,
   minWidth = 760,
   currentId,
   selectionMode,
@@ -309,7 +317,13 @@ export function DataTableView({
   })
 
   const skeletonRowsWide = Array.from({ length: skeletonRows }, (_, i) => (
-    <Table.Row key={`sk-${i}`} id={`sk-${i}`} className="kui-table-tr">
+    <Table.Row
+      key={`sk-${i}`}
+      id={`sk-${i}`}
+      className="kui-table-tr"
+      inert
+      ref={hideSkeletonRow}
+    >
       {[
         ...(selection
           ? [<Table.Cell key="__select" className="kui-table-td" />]
@@ -634,6 +648,9 @@ export function DataTableView({
       ref={root}
       data-variant={variant}
       data-narrow={narrow}
+      data-list-below={
+        narrow === "list" && listBelow !== 400 ? listBelow : undefined
+      }
       data-has-pin={hasPin ? "" : undefined}
       data-has-menu={hasMenu ? "" : undefined}
       className="kui-table"

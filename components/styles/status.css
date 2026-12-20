@@ -217,7 +217,8 @@
     inset-inline-start: 0;
     height: 100%;
     border-radius: var(--kui-space-1);
-    background: var(--action);
+    /* 채움은 그림 표시라 트랙 대비 3:1(WCAG 1.4.11) — --accent. --action(버튼 바탕)은 다크에서 글을 얹는 짙은 색이라 트랙과 1.3:1 */
+    background: var(--accent);
   }
   .kui-progress[data-size="sm"] .kui-progress-track {
     height: var(--kui-space-1);

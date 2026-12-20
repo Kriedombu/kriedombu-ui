@@ -1,5 +1,6 @@
 // 77 Tabs — 명세 60의 테스트 · UC-77 · 05 60-2 · 60·70-36
 import { axe } from "../axe.mjs"
+import { contrast } from "../lib.mjs"
 
 const tabs = (t, id) => t.page.locator(`[data-testid="${id}"] [role="tab"]`)
 const sel = (t, id) =>
@@ -52,6 +53,29 @@ export default {
             "내용 좌우 0"
           )
         }
+      },
+    "상자 — 고른 칸 둘레 1px muted · 선/목록 바탕 3:1 이상(네 테마 · WCAG 1.4.11 — 칸 바탕만으로는 1.1:1)":
+      async (t) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme, mode })
+            const ind = '[data-testid="box"] [data-slot="tabs-indicator"]'
+            const ring = await t.token("@box", "muted")
+            const sh = await t.css(ind, "box-shadow")
+            t.ok(
+              sh.includes(ring) && sh.includes("inset") && sh.includes("1px"),
+              `${theme} ${mode} 선 ${sh}`
+            )
+            const list = await t.css(
+              '[data-testid="box"] [role="tablist"]',
+              "background-color"
+            )
+            const r = contrast(ring, list)
+            t.ok(
+              r >= 3,
+              `${theme} ${mode} 선/목록 ${r.toFixed(2)} (${ring} · ${list})`
+            )
+          }
       },
     "밑줄 — 아래 1px --separator · 고른 줄 2px 본문색(강조색 아님)": async (
       t

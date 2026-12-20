@@ -4,11 +4,13 @@ import { useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Filter, Menu as MenuIcon, Search } from "lucide-react"
 import {
+  Alert,
   AppLink,
   Button,
   Checkbox,
   Drawer,
   IconButton,
+  Panel,
   Scope,
   SearchField,
   ThemeToggle,
@@ -313,6 +315,31 @@ export default function DrawerDemo() {
       </Section>
       <Section id="outside" title="바깥에서 연 드로어">
         <Controlled />
+      </Section>
+      <Section
+        id="inner"
+        title="드로어 안의 패널 · 얼럿"
+        note="패널은 선 · 바탕을 떼어 드로어의 한 구역이 됩니다. 얼럿은 상태 색 바탕을 그대로 둡니다"
+      >
+        <Drawer
+          trigger={
+            <Button variant="outline" data-testid="inner">
+              패널이 든 드로어
+            </Button>
+          }
+          size="panel"
+          title="주문 상세"
+          data-testid="inner-drawer"
+        >
+          <Alert
+            data-testid="inner-alert"
+            tone="info"
+            title="결제 대기 중입니다"
+          />
+          <Panel data-testid="inner-panel" title="배송지">
+            서울시 중구 세종대로 110
+          </Panel>
+        </Drawer>
       </Section>
       <Section id="long" title="긴 본문">
         <div className="demo-row">

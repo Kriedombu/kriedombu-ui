@@ -199,13 +199,17 @@
     outline-offset: -2px;
     box-shadow: none;
   }
+  /* 고른 칸은 둘레 1px muted — 칸 바탕(segment)만으로는 목록 바탕과 1.1:1이라 고른 상태가 3:1로 보이지 않는다(WCAG 1.4.11 · Radix SegmentedControl도 칸에 선 · 그림자).
+     field-border는 목록 바탕(default)과 2.8:1이라 muted(테마 검사가 default와 3:1을 보장) */
   .kui-tab-indicator {
     border-radius: calc(var(--kui-c-r) - 2px);
     background: var(--segment);
+    box-shadow: inset 0 0 0 1px var(--muted);
   }
   /* 하이드레이션 전에는 표시가 없다 — 고른 탭이 같은 칸을 스스로 칠한다 */
   .kui-tabs:not([data-ready]) .kui-tab[data-selected="true"] {
     background: var(--segment);
+    box-shadow: inset 0 0 0 1px var(--muted);
   }
   .kui-tab-panel {
     padding-inline: 0;
@@ -782,6 +786,37 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  /* 보조 글(description) — 이름 아래 작은 글 한 줄(Atlassian side-nav-items) */
+  .kui-side-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding-block: var(--kui-space-1);
+  }
+  .kui-side-text > .kui-side-label {
+    flex: none;
+  }
+  .kui-side-desc {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 비활성 — 그림 · 이름만 흐리게(0.5 — 메뉴 비활성과 같음). 이유인 보조 글은 그대로 읽히게 */
+  .kui-side-item[data-disabled] {
+    cursor: not-allowed;
+  }
+  .kui-side-item[data-disabled]:hover {
+    background: none;
+  }
+  .kui-side-item[data-disabled] :is(.kui-side-icon, .kui-side-label) {
+    opacity: 0.5;
   }
   .kui-side-chevron {
     flex: none;

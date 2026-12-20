@@ -613,6 +613,33 @@ const suites = [
         await t.page.locator(`${DLG} [data-slot="alert"]`).waitFor()
       }),
       "열린 채 axe — 안내 다이얼로그": openAxe((t) => open(t, "info")),
+      "안의 패널은 선 · 바탕 없음 · 얼럿은 상태 바탕 그대로(네 테마 — 다이얼로그 바탕과 패널 바탕이 다크에서 다름)":
+        async (t) => {
+          for (const theme of ["web", "admin"])
+            for (const mode of ["light", "dark"]) {
+              await t.open({ theme, mode })
+              await open(t, "inner")
+              const p = '[data-testid="inner-panel"]'
+              const a = '[data-testid="inner-alert"]'
+              const k = `${theme} ${mode}`
+              t.eq(
+                await t.css(p, "background-color"),
+                "rgba(0, 0, 0, 0)",
+                `${k} 패널 바탕`
+              )
+              t.eq(
+                await t.css(p, "border-top-color"),
+                "rgba(0, 0, 0, 0)",
+                `${k} 패널 선`
+              )
+              t.eq(await t.css(p, "box-shadow"), "none", `${k} 그림자`)
+              const bg = await t.css(a, "background-color")
+              t.ok(bg !== "rgba(0, 0, 0, 0)", `${k} 얼럿 바탕 ${bg}`)
+              await t.page.keyboard.press("Escape")
+              await gone(t, S)
+            }
+        },
+      "열린 채 axe — 안의 패널 · 얼럿": openAxe((t) => open(t, "inner")),
       "터치로 — 열고 ×로 닫음": Object.assign(
         async (t) => {
           await t.open()

@@ -173,6 +173,33 @@ const CASES = [
       ? []
       : [/panel › error-state/],
   ],
+  // 겹침 서피스(대화상자 · 드로어 — OVERLAY_SURFACES): 바깥으로만 센다 — 안의 패널은 서피스 안 서피스 · 얼럿 · 오류 요약은 허용 짝 · radius 검사에는 들지 않음
+  [
+    "form-dialog 안 panel — 서피스 안 서피스",
+    doc(`<div data-slot="form-dialog" class="s">${PANEL()}</div>`),
+    [/서피스 안 서피스 1 — form-dialog › panel/],
+  ],
+  [
+    "drawer 안 panel — 서피스 안 서피스",
+    doc(`<div data-slot="drawer" class="s">${PANEL()}</div>`),
+    [/서피스 안 서피스 1 — drawer › panel/],
+  ],
+  [
+    "form-dialog · drawer 안 alert — 허용 짝",
+    doc(
+      `<div data-slot="form-dialog" class="s"><div data-slot="alert" class="s">경고</div></div>` +
+        `<div data-slot="drawer" class="s"><div data-slot="alert" class="s">안내</div></div>`
+    ),
+    NESTING_ALLOWED.includes("form-dialog › alert") &&
+    NESTING_ALLOWED.includes("drawer › alert")
+      ? []
+      : [/form-dialog › alert/],
+  ],
+  [
+    "겹침 서피스의 radius는 페이지 서피스 radius와 따로 — 패널 8 · 다이얼로그 12는 0",
+    doc(PANEL() + `<div data-slot="form-dialog" class="s s12">창</div>`),
+    [],
+  ],
   [
     "radius 둘",
     doc(PANEL() + PANEL("", "s12")),

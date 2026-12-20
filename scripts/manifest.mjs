@@ -435,12 +435,13 @@ const GROUP_MEMBERS = {
 }
 const SKELETON_HTML = new Set(["main"])
 
-// 겹침 허용 짝 — 두 이름 모두 계약의 서피스 컴포넌트
+// 겹침 허용 짝 — 안쪽은 계약의 서피스 컴포넌트 · 바깥은 서피스이거나 겹침 서피스(OVERLAY_SURFACES — 바깥으로만 세는 대화상자 · 드로어)
+const OVERLAYS = new Set(Object.keys(KUI.overlays ?? {}))
 for (const [outer, inner] of NESTING_ALLOWED_PAIRS)
   for (const n of [outer, inner])
-    if (!SURFACES.has(n))
+    if (!SURFACES.has(n) && !(n === outer && OVERLAYS.has(n)))
       fail(
-        `겹침 허용 짝 ${outer} › ${inner} — 「${n}」가 계약의 서피스 컴포넌트가 아니다(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS)`
+        `겹침 허용 짝 ${outer} › ${inner} — 「${n}」가 계약의 서피스 컴포넌트${n === outer ? "도 겹침 서피스도" : ""} 아니다(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS)`
       )
 // 컴포지션 필드 대조 — 이름이 계약 컴포넌트 · 그룹 · 레이아웃 요소에 있는가
 for (const [name, f] of Object.entries(ASSEMBLY_FIELDS)) {

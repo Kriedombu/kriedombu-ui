@@ -1,0 +1,100 @@
+{
+  "id": "conversation-message",
+  "name": "ConversationMessage",
+  "path": "dist/text/Conversation.d.ts",
+  "import": "import { ConversationMessage } from \"kriedombu-ui\"",
+  "summary": "질문 · 답이 쌓이는 대화(AI에게 묻는 드로어 · 문의 내역) — 내 말은 오른쪽(줄의 끝), 상대 말은 왼쪽(줄의 시작) 버블",
+  "avoid": "한 번 보이는 안내는 Alert · 옮긴 글은 Quote · 활동 기록(누가 언제 무엇)은 ActivityPanel",
+  "description": "대화의 말 하나",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "conversation",
+    "title": "대화 — 질문 · 답 버블"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "align": {
+      "required": true,
+      "tsType": {
+        "name": "\"start\" | \"end\""
+      },
+      "description": "end = 내 말 · start = 상대 말"
+    },
+    "author": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "보낸 이 — 말 앞에 숨은 글로 읽힘"
+    },
+    "isAuthorVisible": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "보낸 이를 버블 위에 보임"
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "답을 만드는 중 — 점 표시 · 글 · aria-busy"
+    },
+    "pendingLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "말 내용 — 글 · Prose · 목록"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "conversation-message--1",
+      "name": "사용법 추가 코드 예 1",
+      "snippet": "import { Conversation, ConversationMessage } from \"kriedombu-ui\"\n\n// 서버 컴포넌트에서는 점 이름(Conversation.Message) 대신 이름으로 import한다\n<Conversation label=\"AI에게 묻기\">\n  {turns.map((turn: ChatTurn) => (\n    <ConversationMessage\n      key={turn.id}\n      align={turn.mine ? \"end\" : \"start\"}\n      author={turn.mine ? \"나\" : \"도우미\"}\n    >\n      {turn.text}\n    </ConversationMessage>\n  ))}\n</Conversation>"
+    },
+    {
+      "id": "conversation-message--2",
+      "name": "사용법 추가 코드 예 2",
+      "snippet": "import { Conversation, ConversationMessage } from \"kriedombu-ui\"\n\n// 답을 만드는 동안 — 내용 대신 점 표시와 글 · 그 말에 aria-busy\n<Conversation label=\"AI에게 묻기\">\n  <ConversationMessage align=\"end\" author=\"나\">\n    {question}\n  </ConversationMessage>\n  <ConversationMessage align=\"start\" author=\"도우미\" isPending />\n</Conversation>"
+    },
+    {
+      "id": "conversation-message--3",
+      "name": "사용법 추가 코드 예 3",
+      "snippet": "import { Conversation, ConversationMessage } from \"kriedombu-ui\"\n\n// 여럿이 말하는 문의 내역 — 보낸 이를 버블 위에 보인다\n<Conversation label=\"문의 내역\">\n  {messages.map((m: InquiryMessage) => (\n    <ConversationMessage\n      key={m.id}\n      align={m.fromCustomer ? \"end\" : \"start\"}\n      author={m.author}\n      isAuthorVisible\n    >\n      {m.body}\n    </ConversationMessage>\n  ))}\n</Conversation>"
+    }
+  ]
+}

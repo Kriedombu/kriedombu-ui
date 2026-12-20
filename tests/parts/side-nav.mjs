@@ -812,6 +812,80 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
+    "보조 글 · 비활성(description · isDisabled) — 이름은 메뉴 이름 · 보조 글은 설명 · 한 줄 --x muted · 비활성은 aria-disabled 링크 · 포커스 받음 · 눌러도 Enter도 이동 0 · 흐림 0.5":
+      async (t) => {
+        await t.open()
+        const S = '[data-testid="side-state"]'
+        const dash = t.page
+          .locator(S)
+          .getByRole("link", { name: "대시보드", exact: true })
+        t.eq(await dash.count(), 1, "이름 = 메뉴 이름")
+        const descOf = (loc) =>
+          loc.evaluate((e) =>
+            (e.getAttribute("aria-describedby") ?? "")
+              .split(" ")
+              .map((id) => document.getElementById(id)?.textContent ?? "")
+              .join(" ")
+          )
+        t.eq(await descOf(dash), "오늘 매출 · 주문", "설명")
+        const d = `${S} .kui-side-desc >> nth=0`
+        t.eq(await t.css(d, "color"), await t.token(S, "muted"), "보조 글 색")
+        t.eq(await t.css(d, "white-space"), "nowrap", "한 줄")
+        t.ok(
+          (await t.rect(d)).y >
+            (await t.rect(`${S} .kui-side-label >> nth=0`)).y,
+          "이름 아래"
+        )
+        const off = t.page
+          .locator(S)
+          .getByRole("link", { name: "정산 설정", exact: true })
+        t.eq(await off.getAttribute("aria-disabled"), "true", "aria-disabled")
+        t.eq(await off.getAttribute("href"), null, "주소 없음")
+        t.eq(await descOf(off), "관리자만", "이유가 설명")
+        t.eq(
+          await t.css(`${S} [data-disabled] .kui-side-label`, "opacity"),
+          "0.5",
+          "흐림"
+        )
+        const url = t.page.url()
+        await off.click({ force: true }) // aria-disabled — Playwright는 눌 수 있을 때까지 기다리므로 force
+        await off.focus()
+        t.ok(await off.evaluate((e) => e === document.activeElement), "포커스")
+        await t.page.keyboard.press("Enter")
+        t.eq(t.page.url(), url, "이동 0")
+        // Tab 순서 — 대시보드 다음이 비활성 항목(APG: 메뉴의 비활성 항목도 포커스를 받는다)
+        await dash.focus()
+        await t.page.keyboard.press("Tab")
+        t.ok(
+          await off.evaluate((e) => e === document.activeElement),
+          "Tab에 섬"
+        )
+      },
+    "보조 글 · 비활성 — 접힘: 보조 글은 숨은 설명 · 비활성은 흐린 아이콘 · 이름은 메뉴 이름":
+      async (t) => {
+        await t.open()
+        const S = '[data-testid="side-state-rail"]'
+        t.eq(
+          await t.page.locator(`${S} .kui-side-desc`).count(),
+          0,
+          "보이는 보조 글 0"
+        )
+        const off = t.page
+          .locator(S)
+          .getByRole("link", { name: "정산 설정", exact: true })
+        t.eq(await off.getAttribute("aria-disabled"), "true", "비활성")
+        const desc = await off.evaluate(
+          (e) =>
+            document.getElementById(e.getAttribute("aria-describedby"))
+              ?.textContent
+        )
+        t.eq(desc, "관리자만", "숨은 설명")
+        t.eq(
+          await t.css(`${S} [data-disabled] .kui-side-icon`, "opacity"),
+          "0.5",
+          "흐린 아이콘"
+        )
+      },
     "인쇄에서 사라짐": async (t) => {
       await t.open()
       await t.page.emulateMedia({ media: "print" })

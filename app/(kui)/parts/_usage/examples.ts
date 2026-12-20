@@ -113,6 +113,46 @@ const columns: Column<Order>[] = [
   { id: "memo", label: "요청 사항", cell: (o) => <CellText maxWidth="12rem">{o.memo}</CellText> },
 ]`,
   ],
+  ConversationMessage: [
+    `import { Conversation, ConversationMessage } from "kriedombu-ui"
+
+// 서버 컴포넌트에서는 점 이름(Conversation.Message) 대신 이름으로 import한다
+<Conversation label="AI에게 묻기">
+  {turns.map((turn: ChatTurn) => (
+    <ConversationMessage
+      key={turn.id}
+      align={turn.mine ? "end" : "start"}
+      author={turn.mine ? "나" : "도우미"}
+    >
+      {turn.text}
+    </ConversationMessage>
+  ))}
+</Conversation>`,
+    `import { Conversation, ConversationMessage } from "kriedombu-ui"
+
+// 답을 만드는 동안 — 내용 대신 점 표시와 글 · 그 말에 aria-busy
+<Conversation label="AI에게 묻기">
+  <ConversationMessage align="end" author="나">
+    {question}
+  </ConversationMessage>
+  <ConversationMessage align="start" author="도우미" isPending />
+</Conversation>`,
+    `import { Conversation, ConversationMessage } from "kriedombu-ui"
+
+// 여럿이 말하는 문의 내역 — 보낸 이를 버블 위에 보인다
+<Conversation label="문의 내역">
+  {messages.map((m: InquiryMessage) => (
+    <ConversationMessage
+      key={m.id}
+      align={m.fromCustomer ? "end" : "start"}
+      author={m.author}
+      isAuthorVisible
+    >
+      {m.body}
+    </ConversationMessage>
+  ))}
+</Conversation>`,
+  ],
   CountBadgeAnchor: [
     `import { Bell } from "lucide-react"
 import { CountBadgeAnchor, IconButton } from "kriedombu-ui"

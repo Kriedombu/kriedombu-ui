@@ -1,6 +1,7 @@
 // 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 테스트 케이스 · UC-0 · UC-39 · UC-40
 import { focusIsHeld, hydrated, settle } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
+import { axeViolations } from "../axe.mjs"
 
 const W = (id) => `[data-testid="${id}"] .kui-table-wide`
 const row = (id, key) => `${W(id)} [data-row-id="${key}"]`
@@ -620,6 +621,37 @@ export default [
             "busy 사라짐"
           )
         },
+      "불러오는 중 — 뼈대 줄은 읽지도 누르지도 않음(aria-hidden · inert) · 빈 rowheader 0(axe empty-table-header)":
+        async (t) => {
+          await t.open()
+          const rows = await t.page
+            .locator(`${W("loading")} tbody .kui-table-tr`)
+            .evaluateAll((a) =>
+              a.map((r) => [r.getAttribute("aria-hidden"), r.inert])
+            )
+          t.ok(rows.length >= 5, `줄 ${rows.length}`)
+          t.ok(
+            rows.every(([h, i]) => h === "true" && i === true),
+            `aria-hidden · inert ${JSON.stringify(rows)}`
+          )
+          if (t.engine === "chromium")
+            t.eq(
+              (
+                await axeViolations(t.page, {
+                  rules: [
+                    "empty-table-header",
+                    "aria-required-children",
+                    "aria-hidden-focus",
+                  ],
+                  root: '[data-testid="loading"]',
+                })
+              )
+                .map((v) => `${v.id} ${v.target}`)
+                .join(),
+              "",
+              "axe"
+            )
+        },
       "빈 행 — 헤더는 남고 빈 화면 · 필터 초기화 · 첫 페이지로 · 기본 글(UC-0-10)":
         async (t) => {
           await t.open()
@@ -750,6 +782,34 @@ export default [
               .locator('[data-testid="select"] .kui-table-all')
               .isVisible(),
             "위에 전체 선택 행"
+          )
+        },
+      "목록 전환 너비(listBelow) — 640이면 639는 목록 · 640은 표 · 800이면 799는 목록 · 800은 표 · 숨은 벌은 화면 읽기에도 없음":
+        async (t) => {
+          await t.open()
+          for (const [id, list] of [
+            ["below640-639", true],
+            ["below640-640", false],
+            ["below800-799", true],
+            ["below800-800", false],
+          ]) {
+            const wide = await t.page.locator(W(id)).isVisible()
+            const ul = t.page.locator(`[data-testid="${id}"] .kui-table-list`)
+            t.eq(wide, !list, `${id} 표`)
+            t.eq(await ul.isVisible(), list, `${id} 목록`)
+            t.eq(
+              await t.page
+                .locator(`[data-testid="${id}"]`)
+                .getByRole(list ? "table" : "list")
+                .count(),
+              0,
+              `${id} 숨은 벌 안 읽힘`
+            )
+          }
+          t.eq(
+            await t.$("@below640-639").getAttribute("data-list-below"),
+            "640",
+            "속성"
           )
         },
       "좁은 너비 — 399는 리스트(이름 label) · 400 · 639 · 640은 표(639는 열이 넘쳐 가로 스크롤 — W2 판정 3-5) · 숨은 벌은 화면 읽기에도 없음 · 같은 id 0(UC-0-06 · UC-39-11)":

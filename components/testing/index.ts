@@ -31,7 +31,7 @@
 //   자르는 상자 자신이나 그 위의 transform은 글과 상자를 함께 옮기므로 잘림을 바꾸지 않는다 — 기운 표지 안 글은 통과, 기운 상자 안 진짜 넘친 글은 위반
 // 서피스 · 슬롯 이름 · 위치 규칙은 린트 · 컴포지션 측정 스크립트 · 컴포넌트 매니페스트와 같은 데이터(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.ts"
-import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
+import { KUI_OVERLAYS, KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
 
 /** page.evaluate가 있는 것(Playwright Page · Frame — playwright를 import하지 않고 형태만). 메서드 형식이라 매개변수를 양쪽으로 맞춰 본다 —
  *  화살표 형식(evaluate: (fn …) => …)로 쓰면 Playwright Page를 넘길 때 형 오류(2026-12-03 tsc로 잼) */
@@ -77,6 +77,8 @@ export type RenderReport = {
 
 type Arg = {
   surfaces: Record<string, string>
+  /** 창 · 드로어 루트 슬롯 — 겹침의 바깥으로만 센다(radius 값 · 서피스 수에 넣지 않음) */
+  overlays: readonly string[]
   notSurface: Record<string, Record<string, string>>
   controls: readonly string[]
   allow: readonly string[]
@@ -271,14 +273,23 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       if (owner && !kuiSurface(owner)) return null
       return r >= el.getBoundingClientRect().height / 2 - 0.5 ? "필" : "카드"
     }
+    const overlaySlot = new Set(arg.overlays)
     const label = (el: Element) =>
-      kuiSurface(el) ? el.getAttribute("data-slot")! : `손(${el.localName})`
+      kuiSurface(el) || overlaySlot.has(el.getAttribute("data-slot") ?? "")
+        ? el.getAttribute("data-slot")!
+        : `손(${el.localName})`
 
     const surfaces: Element[] = []
     for (const el of document.body.querySelectorAll("*"))
       if (shown(el) && (kuiSurface(el) || handSurface(el) === "카드"))
         surfaces.push(el)
-    const set = new Set(surfaces)
+    // 창 · 드로어는 바깥으로만 — 안에 둔 서피스는 「창 › 서피스」(KUI_OVERLAYS · assembly.ts OVERLAY_SURFACES)
+    const overlayEls = [
+      ...document.body.querySelectorAll(
+        arg.overlays.map((s) => `[data-slot="${s}"]`).join(",") || ":not(*)"
+      ),
+    ].filter(shown)
+    const set = new Set([...surfaces, ...overlayEls])
     const violations: string[] = []
     const nested: string[] = []
     for (const el of surfaces) {
@@ -800,6 +811,7 @@ export async function checkRender(
       notSurface[KUI_SURFACES[name]] = { ...not }
   const arg: Arg = {
     surfaces: { ...KUI_SURFACES },
+    overlays: Object.values(KUI_OVERLAYS),
     notSurface,
     controls: CONTROL_TAGS,
     allow: [...NESTING_ALLOWED, ...(options.allowNested ?? [])],

@@ -2,9 +2,11 @@
 
 import { useState } from "react"
 import {
+  Alert,
   Button,
   Checkbox,
   FormDialog,
+  Panel,
   Scope,
   Select,
   notify,
@@ -188,6 +190,31 @@ export default function FormDialogDemo() {
             내용을 읽어 주십시오.
           </FormDialog>
         </div>
+      </Section>
+      <Section
+        id="inner"
+        title="다이얼로그 안의 패널 · 얼럿"
+        note="패널은 선 · 바탕을 떼어 다이얼로그의 한 구역이 됩니다. 얼럿은 상태 색 바탕을 그대로 둡니다"
+      >
+        <FormDialog
+          kind="info"
+          trigger={
+            <Button variant="outline" data-testid="inner">
+              패널이 든 다이얼로그
+            </Button>
+          }
+          title="주문 요약"
+          data-testid="inner-dialog"
+        >
+          <Alert
+            data-testid="inner-alert"
+            tone="warning"
+            title="재고가 3개 남았습니다"
+          />
+          <Panel data-testid="inner-panel" title="배송지">
+            서울시 중구 세종대로 110
+          </Panel>
+        </FormDialog>
       </Section>
       <Section id="long" title="긴 글 · 많은 필드">
         <div className="demo-row">
