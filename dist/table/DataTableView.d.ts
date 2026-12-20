@@ -20,6 +20,7 @@ export type DataTableViewProps = DomProps & {
     isLoading?: boolean;
     skeletonRows?: number;
     narrow?: "list" | "scroll";
+    listBelow?: 400 | 640 | 800;
     minWidth?: number;
     currentId?: string;
     selectionMode: "none" | "multiple";
@@ -28,5 +29,5 @@ export type DataTableViewProps = DomProps & {
     onSelectionChange?: (keys: string[]) => void;
     variant?: "card" | "flush";
 };
-export declare function DataTableView({ label, columns, rows, hasMenu, canSort, sort, defaultSort, onSortChange, sortHrefs, empty, isLoading, skeletonRows, narrow, minWidth, currentId, selectionMode, selectedKeys, defaultSelectedKeys, onSelectionChange, variant, ...rest }: DataTableViewProps): import("react").JSX.Element;
+export declare function DataTableView({ label, columns, rows, hasMenu, canSort, sort, defaultSort, onSortChange, sortHrefs, empty, isLoading, skeletonRows, narrow, listBelow, minWidth, currentId, selectionMode, selectedKeys, defaultSelectedKeys, onSelectionChange, variant, ...rest }: DataTableViewProps): import("react").JSX.Element;
 export {};

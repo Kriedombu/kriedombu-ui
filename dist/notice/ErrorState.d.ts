@@ -1,8 +1,8 @@
 import { type ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 export type ErrorStateProps = DomProps & {
-    /** page 전체 페이지 가운데 · block 카드나 셸 안(왼쪽 + 점선) */
-    variant?: "page" | "block";
+    /** page 전체 페이지 가운데 · block 카드나 셸 안(왼쪽 + 점선 · 바탕 없음 — 놓인 서피스의 바탕) · card는 block 글에 Panel과 같은 서피스(바탕 · 실선 · radius — 패널이 늘어선 페이지에서 패널 한 칸 자리 · EmptyState card와 같음) */
+    variant?: "page" | "block" | "card";
     code?: string | number;
     /** 제목 — 없으면 code 404 · 403 · 500의 기본 제목, 그 밖이면 기본 문구(errorState.unknown) */
     title?: string;

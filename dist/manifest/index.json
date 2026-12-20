@@ -538,6 +538,22 @@
       "layer": "원자",
       "manifest": "dist/manifest/components/Container.json"
     },
+    "conversation": {
+      "id": "conversation",
+      "name": "Conversation",
+      "import": "import { Conversation } from \"kriedombu-ui\"",
+      "summary": "질문 · 답이 쌓이는 대화(AI에게 묻는 드로어 · 문의 내역) — 내 말은 오른쪽(줄의 끝), 상대 말은 왼쪽(줄의 시작) 버블",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Conversation.json"
+    },
+    "conversation-message": {
+      "id": "conversation-message",
+      "name": "ConversationMessage",
+      "import": "import { ConversationMessage } from \"kriedombu-ui\"",
+      "summary": "질문 · 답이 쌓이는 대화(AI에게 묻는 드로어 · 문의 내역) — 내 말은 오른쪽(줄의 끝), 상대 말은 왼쪽(줄의 시작) 버블",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ConversationMessage.json"
+    },
     "copy-button": {
       "id": "copy-button",
       "name": "CopyButton",

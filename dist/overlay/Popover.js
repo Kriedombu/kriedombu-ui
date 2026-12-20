@@ -4,7 +4,9 @@ import { Popover as HeroPopover } from "@heroui/react";
 import { useContext, useEffect, useRef, useState, } from "react";
 import { OverlayTriggerStateContext } from "react-aria-components";
 import { domProps } from "../core/dom-props.js";
+import { observeSize } from "../core/observe-size.js";
 import { useScopeAttrs } from "../core/scope.js";
+import { PopoverDialogScope } from "./popover-dialog-scope.js";
 /**
  * 비모달 팝오버의 바깥 누름 닫기 — react-aria는 비모달에서 바깥 누름 닫기를 끈다(isDismissable false).
  * 누름이 끝나기 전(pointerdown)에 닫아, 다른 대상의 누름(pointerup)이 연 것을 뒤에서 닫지 않게 한다.
@@ -48,6 +50,21 @@ function CloseOnOutsidePress({ pressingTrigger, }) {
     }, [isOpen, state, pressingTrigger]);
     return _jsx("span", { ref: ref, hidden: true });
 }
+/** 몸통 — 칸이 react-aria가 준 높이(max-height)를 넘으면 몸통만 스크롤하고 제목은 남는다(Polaris Popover 「안쪽 스크롤은 section으로」).
+ *  넘치는 동안만 Tab이 선다 — 키로 스크롤(axe scrollable-region-focusable · WCAG 2.1.1 · SplitPane 칸과 같은 식) */
+function PopoverBody({ children }) {
+    const ref = useRef(null);
+    const [over, setOver] = useState(false);
+    useEffect(() => {
+        const el = ref.current;
+        if (!el)
+            return;
+        const measure = () => setOver(el.scrollHeight > el.clientHeight + 1);
+        measure();
+        return observeSize([el, ...el.children], measure);
+    }, []);
+    return (_jsx("div", { ref: ref, className: "kui-popover-body", "data-slot": "popover-body", tabIndex: over ? 0 : undefined, children: children }));
+}
 /** popover 패널 — 짧은 설명 · 도면 · 지도 위 대상 하나의 제어 카드(isNonModal)(명세 62). 제목이 없으면 aria-label을 준다 */
 export function Popover({ trigger, title, children, placement = "bottom", isOpen, defaultOpen, onOpenChange, isNonModal = false, ...rest }) {
     const scope = useScopeAttrs();
@@ -63,5 +80,5 @@ export function Popover({ trigger, title, children, placement = "bottom", isOpen
             onOpenChange?.(v);
         }
         : onOpenChange;
-    return (_jsxs(HeroPopover, { isOpen: open, defaultOpen: isNonModal ? undefined : defaultOpen, onOpenChange: change, children: [trigger, _jsx(HeroPopover.Content, { ...scope, "data-slot": "popover-panel", placement: placement, isNonModal: isNonModal || undefined, className: "kui-popover", children: _jsxs(HeroPopover.Dialog, { ...domProps(rest, "popover"), className: "kui-popover-dialog", children: [title && (_jsx(HeroPopover.Heading, { className: "kui-popover-title", children: title })), _jsx("div", { className: "kui-popover-body", children: children }), isNonModal && (_jsx(CloseOnOutsidePress, { pressingTrigger: pressingTrigger }))] }) })] }));
+    return (_jsxs(HeroPopover, { isOpen: open, defaultOpen: isNonModal ? undefined : defaultOpen, onOpenChange: change, children: [trigger, _jsx(PopoverDialogScope, { children: _jsx(HeroPopover.Content, { ...scope, "data-slot": "popover-panel", placement: placement, isNonModal: isNonModal || undefined, className: "kui-popover", children: _jsxs(HeroPopover.Dialog, { ...domProps(rest, "popover"), className: "kui-popover-dialog", children: [title && (_jsx(HeroPopover.Heading, { className: "kui-popover-title", children: title })), _jsx(PopoverBody, { children: children }), isNonModal && (_jsx(CloseOnOutsidePress, { pressingTrigger: pressingTrigger }))] }) }) })] }));
 }

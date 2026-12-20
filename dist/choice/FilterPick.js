@@ -13,6 +13,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { SrGap } from "../core/sr-gap.js";
 import { useScopeAttrs } from "../core/scope.js";
+import { PopoverDialogScope } from "../overlay/popover-dialog-scope.js";
 import { EmptyLine, OptionLine } from "./select-base.js";
 import { useControlled } from "./use-controlled.js";
 export function FilterPick({ label, options, value, defaultValue = null, onChange, clearable = true, clearLabel, isDisabled = false, ...rest }) {
@@ -26,17 +27,17 @@ export function FilterPick({ label, options, value, defaultValue = null, onChang
         setOpen(false);
         setPicked(v);
     };
-    return (_jsxs(HeroPopover, { isOpen: isOpen, onOpenChange: setOpen, children: [_jsx(Button, { ...domProps(rest, "filter-pick"), "data-picked": current ? "" : undefined, variant: "outline", startIcon: _jsx(CirclePlus, {}), isDisabled: isDisabled || !ready, children: _jsxs("span", { className: "kui-filter-pick-in", children: [_jsx("span", { className: "kui-filter-pick-name", children: label }), current && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-filter-pick-bar", "aria-hidden": "true" }), _jsx(SrGap, {}), _jsx("span", { className: "kui-filter-pick-value", children: current.label })] }))] }) }), _jsx(HeroPopover.Content, { ...scope, "data-slot": "filter-pick-panel", placement: "bottom start", className: "kui-list-panel kui-filter-pick-panel", children: _jsxs(HeroPopover.Dialog, { "aria-label": copy.pick(label), className: "kui-filter-pick-dialog", children: [_jsx(ListBox, { "aria-label": label, className: "kui-list", selectionMode: "single", 
-                            // react-aria 기본은 Esc가 고른 것을 지운다 — 패널만 닫히게(toolbar.tsx:251)
-                            escapeKeyBehavior: "none", 
-                            // 열면 고른 항목(없으면 첫 항목)에 포커스 — 방향키 · Enter가 바로 목록에 닿게
-                            autoFocus: true, selectedKeys: current ? [current.value] : [], onSelectionChange: (keys) => {
-                                if (keys === "all")
-                                    return;
-                                const k = [...keys][0];
-                                // 고른 것을 다시 누르면 react-aria가 선택을 푼다 — 해제할 수 있으면 해제, 아니면 그대로 닫음
-                                pick(k == null ? (clearable ? null : picked) : String(k));
-                            }, renderEmptyState: EmptyLine, children: options.map((o) => (_jsx(OptionLine, { value: o.value, text: o.label, isDisabled: o.isDisabled, children: o.label }, o.value))) }), clearable && current && (
-                        // react-aria Button — 누르면 포커스를 받아 창이 닫힐 때 포커스가 필터 버튼으로 돌아온다(check:overlay-buttons)
-                        _jsx(AriaButton, { className: "kui-filter-pick-off", onPress: () => pick(null), children: clearLabel ?? copy.clearOne(label) }))] }) })] }));
+    return (_jsxs(HeroPopover, { isOpen: isOpen, onOpenChange: setOpen, children: [_jsx(Button, { ...domProps(rest, "filter-pick"), "data-picked": current ? "" : undefined, variant: "outline", startIcon: _jsx(CirclePlus, {}), isDisabled: isDisabled || !ready, children: _jsxs("span", { className: "kui-filter-pick-in", children: [_jsx("span", { className: "kui-filter-pick-name", children: label }), current && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-filter-pick-bar", "aria-hidden": "true" }), _jsx(SrGap, {}), _jsx("span", { className: "kui-filter-pick-value", children: current.label })] }))] }) }), _jsx(PopoverDialogScope, { children: _jsx(HeroPopover.Content, { ...scope, "data-slot": "filter-pick-panel", placement: "bottom start", className: "kui-list-panel kui-filter-pick-panel", children: _jsxs(HeroPopover.Dialog, { "aria-label": copy.pick(label), className: "kui-filter-pick-dialog", children: [_jsx(ListBox, { "aria-label": label, className: "kui-list", selectionMode: "single", 
+                                // react-aria 기본은 Esc가 고른 것을 지운다 — 패널만 닫히게(toolbar.tsx:251)
+                                escapeKeyBehavior: "none", 
+                                // 열면 고른 항목(없으면 첫 항목)에 포커스 — 방향키 · Enter가 바로 목록에 닿게
+                                autoFocus: true, selectedKeys: current ? [current.value] : [], onSelectionChange: (keys) => {
+                                    if (keys === "all")
+                                        return;
+                                    const k = [...keys][0];
+                                    // 고른 것을 다시 누르면 react-aria가 선택을 푼다 — 해제할 수 있으면 해제, 아니면 그대로 닫음
+                                    pick(k == null ? (clearable ? null : picked) : String(k));
+                                }, renderEmptyState: EmptyLine, children: options.map((o) => (_jsx(OptionLine, { value: o.value, text: o.label, isDisabled: o.isDisabled, children: o.label }, o.value))) }), clearable && current && (
+                            // react-aria Button — 누르면 포커스를 받아 창이 닫힐 때 포커스가 필터 버튼으로 돌아온다(check:overlay-buttons)
+                            _jsx(AriaButton, { className: "kui-filter-pick-off", onPress: () => pick(null), children: clearLabel ?? copy.clearOne(label) }))] }) }) })] }));
 }

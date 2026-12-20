@@ -342,6 +342,17 @@ export function displayStepOf(token) {
         return token;
     return null;
 }
+/**
+ * 창 · 드로어 — 겹침의 바깥으로만 세는 서피스(렌더 검사 「서피스 안 서피스」 · CSS 서피스 컨텍스트). 창 radius는 카드 radius와 다른 단계라
+ * 「서피스 radius 값」에는 넣지 않는다. 안에 둔 패널 · 빈 화면 · 오류 덩어리는 스스로 평평해지고 겹침은 경고 — 안쪽은 섹션 제목 · Stack으로
+ * (Polaris s-modal 「Replace Modal.Section with semantic content」 · 겹친 s-section은 제 테두리 없음). 얼럿 · 오류 요약은 창이 품는 것이라 허용 짝(NESTING_ALLOWED_PAIRS · Primer Dialog 안 Banner)
+ */
+export const OVERLAY_SURFACES = [
+    "BottomSheet",
+    "ConfirmDialog",
+    "Drawer",
+    "FormDialog",
+];
 /** 계약 컴포넌트 이름 → 서피스 컴포넌트(이름 패턴 · NOT_SURFACE가 늘 아님인 것 뺌) */
 export const surfacesOf = (components) => [...components]
     .filter((n) => SURFACE_SUFFIX.test(n) && NOT_SURFACE[n] !== true)

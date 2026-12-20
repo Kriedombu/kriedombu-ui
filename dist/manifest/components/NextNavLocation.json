@@ -40,7 +40,7 @@
     {
       "id": "next-nav-location--3",
       "name": "샘플 셸 admin-shell",
-      "snippet": "import { Scope } from \"kriedombu-ui\"\nimport { NextNavLocation } from \"kriedombu-ui/next\"\n\n<NextNavLocation>\n  {review}\n  <Scope theme=\"admin\" radius=\"base\">\n    <>{/* … */}</>\n  </Scope>\n</NextNavLocation>"
+      "snippet": "import { NextNavLocation } from \"kriedombu-ui/next\"\n\n<NextNavLocation>\n  <>{/* … */}</>\n</NextNavLocation>"
     }
   ]
 }

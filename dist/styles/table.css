@@ -235,6 +235,23 @@
       display: block;
     }
   }
+  /* 앱이 리스트로 바뀌는 너비를 올림(listBelow 640 · 800) — 열이 많아 반 화면에서도 가로로 많이 밀리는 표 */
+  @container kui (max-width: 639.98px) {
+    .kui-table[data-narrow="list"][data-list-below="640"] .kui-table-wide {
+      display: none;
+    }
+    .kui-table[data-narrow="list"][data-list-below="640"] .kui-table-list {
+      display: block;
+    }
+  }
+  @container kui (max-width: 799.98px) {
+    .kui-table[data-narrow="list"][data-list-below="800"] .kui-table-wide {
+      display: none;
+    }
+    .kui-table[data-narrow="list"][data-list-below="800"] .kui-table-list {
+      display: block;
+    }
+  }
   .kui-table-list-sort {
     display: flex;
     justify-content: flex-end;
@@ -1344,9 +1361,9 @@
   /* 부모 640 아래 — 사진 | 내용 두 열, 오른쪽 그룹은 아래 한 줄(금액은 오른쪽 끝 · 수량 필드는 줄지 않음) */
   @container kui (max-width: 639.98px) {
     .kui-line {
-      grid-template-columns: calc(
-          var(--kui-c-h) * 2 + var(--kui-space-2)
-        ) minmax(0, 1fr);
+      grid-template-columns:
+        calc(var(--kui-c-h) * 2 + var(--kui-space-2))
+        minmax(0, 1fr);
       align-items: start;
     }
     .kui-line-side {

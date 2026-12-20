@@ -429,6 +429,9 @@ export function measure(R, mode, ctx) {
         ["warning-soft-foreground", "page", "주의 글(페이지 바탕)", 4.5],
         ["danger-soft-foreground", "page", "위험 글(페이지 바탕)", 4.5],
         ["field-border", "surface", "입력 칸 선", 3],
+        // 꺼진 스위치 트랙 · 고른 탭 칸 선도 field-border — 페이지 바탕 위에도 놓인다(WCAG 1.4.11)
+        ["field-border", "page", "입력 칸 선(페이지 바탕)", 3],
+        ["muted", "default", "고른 탭 칸 선(탭 목록 바탕)", 3],
         ["focus", "page", "포커스 링", 3],
         // 반전 패널(inverse.ts) — 패널 위 글 · 보조 글 · 링크 4.5 · 포커스 3
         ["inverse-foreground", "inverse", "반전 서피스 글", 4.5],
@@ -441,6 +444,12 @@ export function measure(R, mode, ctx) {
         if (x < m)
             P.push(["대비", `${t} ${x.toFixed(2)}`]);
     }
+    // 꺼진 스위치는 field-border 트랙 위 흰 손잡이(HeroUI 손잡이 bg-white) — 손잡이 위치가 상태라 3:1
+    if (contrast(WHITE, R["field-border"]) < 3)
+        P.push([
+            "대비",
+            `스위치 손잡이와 꺼진 트랙 ${contrast(WHITE, R["field-border"]).toFixed(2)}`,
+        ]);
     return P;
 }
 /** 테스트와 데모에 쓰는 시드 15종(팔레트 판정 화면과 같다) */

@@ -120,6 +120,12 @@ export declare const LINK_REPLACES = "\uAE00 \uC18D \uB9C1\uD06C\uB294 TextLink(
 export declare const STAT_REPLACES = "\uC774\uB984\uACFC \uAC12 \uD55C \uCE78\uC740 StatTiles(value\uC5D0 \uAE00 \uAC12 \u00B7 \uB2E8\uC704\uB294 unit), \uC774\uB984-\uAC12 \uC5EC\uB7FF\uC740 DetailList";
 /** 디스플레이 스케일을 앱이 바로 참조함 — --kui-display-* 토큰(클래스 · style 글 · 템플릿 글 어디든) · 패키지 클래스 kui-display-*. 닫힌 형식이라 쓰는 길은 템플릿 데이터뿐 */
 export declare function displayStepOf(token: string): string | null;
+/**
+ * 창 · 드로어 — 겹침의 바깥으로만 세는 서피스(렌더 검사 「서피스 안 서피스」 · CSS 서피스 컨텍스트). 창 radius는 카드 radius와 다른 단계라
+ * 「서피스 radius 값」에는 넣지 않는다. 안에 둔 패널 · 빈 화면 · 오류 덩어리는 스스로 평평해지고 겹침은 경고 — 안쪽은 섹션 제목 · Stack으로
+ * (Polaris s-modal 「Replace Modal.Section with semantic content」 · 겹친 s-section은 제 테두리 없음). 얼럿 · 오류 요약은 창이 품는 것이라 허용 짝(NESTING_ALLOWED_PAIRS · Primer Dialog 안 Banner)
+ */
+export declare const OVERLAY_SURFACES: readonly string[];
 /** 계약 컴포넌트 이름 → 서피스 컴포넌트(이름 패턴 · NOT_SURFACE가 늘 아님인 것 뺌) */
 export declare const surfacesOf: (components: Iterable<string>) => string[];
 /** 컴포넌트 이름 → 루트 슬롯 이름(data-slot) — 컴포넌트가 domProps(…, "이름")에 주는 형식(PascalCase → kebab-case) */

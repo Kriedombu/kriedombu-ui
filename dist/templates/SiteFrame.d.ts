@@ -11,7 +11,7 @@ export type { SiteFrameSettingGroup, SiteFrameSettingOption, SiteFrameSettings, 
 export type { SiteFrameAccount, SiteFrameAction, SiteFrameSearch, SiteFrameTool, } from "./site-bar.tsx";
 /** 헤더 위 밴드 — 55 Banner strip 데이터. 사이트 공지 · 체험 안내처럼 모든 페이지에 같은 한 줄 */
 export type SiteFrameTop = {
-    /** 밴드의 이름(role="note" — 「사이트 안내」) */
+    /** 밴드의 이름(role="region" — 「사이트 안내」 · 랜드마크 밖에 글이 남지 않게) */
     label: string;
     /** 넓은 글 — 늘 한 줄, 넘치면 말줄임 + 툴팁 */
     text: string;

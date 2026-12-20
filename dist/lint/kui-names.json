@@ -48,6 +48,8 @@
     "CommandResultSlot",
     "ConfirmDialog",
     "Container",
+    "Conversation",
+    "ConversationMessage",
     "CopyButton",
     "CopyProvider",
     "CountBadge",
@@ -357,6 +359,8 @@
     "confirm-dialog",
     "confirm-type",
     "container",
+    "conversation",
+    "conversation-message",
     "copy-button",
     "count-badge",
     "count-badge-anchor",
@@ -482,6 +486,7 @@
     "photo-upload",
     "plain-frame",
     "popover",
+    "popover-body",
     "popover-panel",
     "prev-next",
     "previous",
@@ -624,6 +629,12 @@
     "ProductCard": "product-card",
     "StatTiles": "stat-tiles",
     "SummaryPanel": "summary-panel"
+  },
+  "overlays": {
+    "BottomSheet": "bottom-sheet",
+    "ConfirmDialog": "confirm-dialog",
+    "Drawer": "drawer",
+    "FormDialog": "form-dialog"
   },
   "placement": {
     "shell": {

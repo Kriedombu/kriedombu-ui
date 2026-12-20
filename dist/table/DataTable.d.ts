@@ -25,6 +25,9 @@ export type DataTableProps<T extends {
     skeletonRows?: number;
     /** 좁을 때 — list: 부모 400 아래(폰) 리스트 · 400-639는 표 그대로 가로 스크롤 / scroll: 늘 가로 스크롤 */
     narrow?: "list" | "scroll";
+    /** narrow="list"에서 리스트로 바뀌는 부모 너비(이 값 아래) — 기본 400(폰). 열이 많아 반 화면(400-639)에서도 많이 밀리면 640 · 목록 옆 상세와 같은 단으로 800.
+     *  값은 단계 셋(PatternFly Table gridBreakPoint처럼 이름 단계 — 컨테이너 쿼리라 임의 값을 받지 않음) */
+    listBelow?: 400 | 640 | 800;
     /** 리스트 한 항목 — 없으면 열에서 만든다 */
     listItem?: (row: T) => ReactNode;
     /** 이보다 좁으면 표 안에서 넘김 */

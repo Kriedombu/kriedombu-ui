@@ -60,7 +60,12 @@
     "aria-*",
     "data-*"
   ],
-  "allowedIn": [],
+  "allowedIn": [
+    "BottomSheet",
+    "ConfirmDialog",
+    "Drawer",
+    "FormDialog"
+  ],
   "mustNotContain": [
     "@surface"
   ],

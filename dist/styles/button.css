@@ -474,7 +474,8 @@
     [data-slot="filter-bar"],
     [data-slot="filter-drawer"],
     [data-slot="filter-chips"],
-    [data-slot="status-tabs"] {
+    [data-slot="status-tabs"],
+    [data-slot="page-actions"] {
       display: none !important;
     }
     [data-slot="text-link"] {

@@ -52,7 +52,7 @@ function AccountMenu({ account, variant, }) {
     const named = [account.name, variant === "row" ? account.description : ""]
         .filter(Boolean)
         .join(" ");
-    return (_jsx(UserMenu, { items: account.items, placement: variant === "bar" ? "bottom end" : "bottom start", trigger: _jsx(Button, { variant: "ghost", fullWidth: variant === "row", "aria-label": copy.userMenuFor(named), "data-slot": "site-account", "data-row": variant === "row" ? "" : undefined, children: variant === "bar" ? (_jsxs("span", { className: "kui-site-account", children: [_jsx(Avatar, { name: account.name, src: account.avatar, size: "md" }), _jsx("span", { className: "kui-site-account-name", children: account.name })] })) : (_jsx(Person, { name: account.name, src: account.avatar, description: account.description })) }) }));
+    return (_jsx(UserMenu, { items: account.items, placement: variant === "bar" ? "bottom end" : "bottom start", trigger: _jsxs(Button, { variant: "ghost", fullWidth: variant === "row", "data-slot": "site-account", "data-row": variant === "row" ? "" : undefined, children: [_jsx("span", { className: "kui-sr-only", children: copy.userMenuFor(named) }), variant === "bar" ? (_jsxs("span", { className: "kui-site-account", "aria-hidden": "true", children: [_jsx(Avatar, { name: account.name, src: account.avatar, size: "md" }), _jsx("span", { className: "kui-site-account-name", children: account.name })] })) : (_jsx(Person, { name: account.name, src: account.avatar, description: account.description, "aria-hidden": "true" }))] }) }));
 }
 /** 웹 셸 헤더 — 슬롯 · 순서 · 좁은 너비 옮김은 템플릿이 정하고 앱은 데이터만 전달한다 */
 export function SiteBar({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, settings, sectionNav, action, account, }) {

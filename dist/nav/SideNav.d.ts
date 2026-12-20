@@ -3,11 +3,16 @@ import { type DomProps } from "../core/dom-props.ts";
 export type SideNavLink = {
     href: string;
     label: string;
+    /** 이름 아래 보조 글(Atlassian side-nav-items description) — 예 「관리자만」. 접힌 사이드바에서는 숨은 글(설명으로 읽힘) */
+    description?: string;
+    /** 흐리게 · 이동하지 않음 — 포커스는 받고 「사용할 수 없음」으로 읽힌다(aria-disabled · APG 「비활성 항목은 포커스를 받아야 찾는다」).
+     *  이유를 description에 적는다(Carbon disabled states · Smashing 「Explain why a feature is disabled」). 사용자가 바꿀 수 없는 권한이면 항목을 빼는 편이 낫다(Carbon) */
+    isDisabled?: boolean;
 };
 export type SideNavItem = SideNavLink & {
     /** 그림 20 */
     icon: ReactNode;
-    /** 있으면 펼치는 그룹(Branch) */
+    /** 있으면 펼치는 그룹(Branch) — 그룹 버튼에는 description · isDisabled를 그리지 않는다(하위 항목에 준다) */
     children?: readonly SideNavLink[];
 };
 export type SideNavGroup = {

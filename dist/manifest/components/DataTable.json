@@ -106,7 +106,14 @@
       "tsType": {
         "name": "\"list\" | \"scroll\""
       },
-      "description": "좁을 때 형태 — 리스트(기본) · 가로 스크롤"
+      "description": "좁을 때 형태 — 리스트(기본) · 가로 스크롤 · 리스트로 바뀌는 부모 너비는 listBelow(400 기본 · 640 · 800)"
+    },
+    "listBelow": {
+      "required": false,
+      "tsType": {
+        "name": "400 | 640 | 800"
+      },
+      "description": "narrow=\"list\"에서 리스트로 바뀌는 부모 너비(이 값 아래) — 기본 400(폰). 열이 많아 반 화면(400-639)에서도 많이 밀리면 640 · 목록 옆 상세와 같은 단으로 800.\n값은 단계 셋(PatternFly Table gridBreakPoint처럼 이름 단계 — 컨테이너 쿼리라 임의 값을 받지 않음)"
     },
     "listItem": {
       "required": false,

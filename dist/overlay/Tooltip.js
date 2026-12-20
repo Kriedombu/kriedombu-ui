@@ -8,6 +8,10 @@ import { useScopeAttrs } from "../core/scope.js";
 let active = null;
 /** 툴팁으로 옮겨 가는 사이(위아래 틈) 닫지 않고 기다리는 때(ms) — WCAG 1.4.13 */
 const GRACE_MS = 100;
+/** 툴팁 요소를 낭독 트리에서 뺀다 — 콜백 ref(그려질 때 한 번) */
+const hideFromReaders = (el) => {
+    el?.setAttribute("aria-hidden", "true");
+};
 export function Tooltip({ content, children, placement = "top", offset = 3, delay = 200, describes = true, isDisabled = false, opensOnTouch = false, }) {
     const id = useId();
     const scope = useScopeAttrs();
@@ -153,5 +157,9 @@ export function Tooltip({ content, children, placement = "top", offset = 3, dela
                     // 스크롤(true)은 바로(포커스로 연 것은 스크롤이 지난 뒤 다시 엶 — scrolled), 툴팁에서 나간 것은 잠깐 기다린다
                     close: (now) => (now ? scrolled() : leave()),
                     shouldSkipAnimation: skip,
-                }, children: _jsx(AriaTooltip, { ...scope, id, "data-slot": "tooltip", className: "tooltip kui-tooltip", triggerRef: trigger, placement: placement, offset: offset, children: content }) }))] }));
+                }, children: _jsx(AriaTooltip, { ...scope, id, 
+                    // 툴팁 글은 연 요소의 설명(aria-describedby — 직접 가리킨 숨은 요소도 설명에 든다)이거나 이름과 같은 글(describes false) —
+                    // 툴팁 자체는 낭독 트리에서 뺀다(Primer Tooltip과 같음). body 끝 포털이라 빼지 않으면 랜드마크 밖 글이 된다(axe region).
+                    // react-aria Tooltip은 aria-hidden 속성을 걸러 내므로(filterDOMProps) 붙은 요소에 직접 적는다
+                    ref: hideFromReaders, "data-slot": "tooltip", className: "tooltip kui-tooltip", triggerRef: trigger, placement: placement, offset: offset, children: content }) }))] }));
 }

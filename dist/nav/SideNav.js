@@ -1,5 +1,5 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 // 81 사이드 내비게이션 — 뼈대(명세 60의 81 · 05 60-4 · 60-5 · 60·70-2 · 3 · 9). 대런 어드민 그대로라 크기가 토큰이 아닌 고정 값이다
 // - 펼침 256 · 접힘 56(패널 안 좌우 8 + 메뉴 항목 40×40 정사각형 + 8). 너비 전환 200ms는 바깥 aside만 움직이고 패널은 고정 너비(글이 세로로 서지 않음). 동작 줄이기면 전환 없음
 // - 접히면 이름은 숨은 글, 툴팁은 기다림 0(앞 툴팁은 바로 치움 · Esc와 포커스 이탈에 닫힘 · 터치에는 안 뜸 · aria-describedby로 잇지 않음)
@@ -79,8 +79,12 @@ function useSideNav(what) {
     return NO_ROOT;
 }
 /** 한 항목 — 접히면 그림만 + 숨은 이름 + 기다림 0 툴팁 */
-function ItemLink({ href, label, icon, current, isRail, }) {
-    const link = (_jsxs(AppLink, { href: href, "aria-current": current, className: "kui-side-item", prefetch: false, children: [icon && (_jsx("span", { className: "kui-side-icon", "aria-hidden": "true", children: icon })), _jsx("span", { className: isRail ? "kui-sr-only" : "kui-side-label", children: label })] }));
+function ItemLink({ href, label, description, isDisabled = false, icon, current, isRail, }) {
+    const descId = useId();
+    const body = (_jsxs(_Fragment, { children: [icon && (_jsx("span", { className: "kui-side-icon", "aria-hidden": "true", children: icon })), description && !isRail ? (_jsxs("span", { className: "kui-side-text", children: [_jsx("span", { className: "kui-side-label", children: label }), _jsx("span", { id: descId, className: "kui-side-desc", "aria-hidden": "true", children: description })] })) : (_jsx("span", { className: isRail ? "kui-sr-only" : "kui-side-label", children: label })), description && isRail && (_jsx("span", { id: descId, hidden: true, children: description }))] }));
+    const describedBy = description ? descId : undefined;
+    // 비활성 — 이동하지 않는 링크 역할(href 없음). 포커스는 받는다(APG) · 누르기 · Enter는 아무것도 하지 않음
+    const link = isDisabled ? (_jsx("span", { role: "link", "aria-disabled": "true", "aria-describedby": describedBy, tabIndex: 0, className: "kui-side-item", "data-disabled": "", children: body })) : (_jsx(AppLink, { href: href, "aria-current": current, "aria-describedby": describedBy, className: "kui-side-item", prefetch: false, children: body }));
     if (!isRail)
         return link;
     return (_jsx(Tooltip, { content: label, delay: 0, describes: false, placement: "end", offset: 8, children: link }));
@@ -279,7 +283,7 @@ function Branch({ item, now, isRail, }) {
     return (_jsxs(Disclosure, { "data-slot": "side-nav-branch", className: "kui-side-branch", isExpanded: open || inside, onExpandedChange: (v) => {
             if (!inside)
                 setOpen(v);
-        }, children: [_jsxs(Disclosure.Trigger, { className: "kui-side-item", "aria-current": inside ? "true" : undefined, children: [_jsx("span", { className: "kui-side-icon", "aria-hidden": "true", children: item.icon }), _jsx("span", { className: "kui-side-label", children: item.label }), _jsx(ChevronRight, { size: 16, "aria-hidden": "true", className: "kui-side-chevron" })] }), _jsx(Disclosure.Content, { className: "kui-side-sub", children: _jsx("ul", { className: "kui-side-list", "data-sub": "", children: kids.map((c) => (_jsx("li", { children: _jsx(ItemLink, { href: c.href, label: c.label, current: c.href === now ? "page" : undefined, isRail: false }) }, c.href + c.label))) }) })] }));
+        }, children: [_jsxs(Disclosure.Trigger, { className: "kui-side-item", "aria-current": inside ? "true" : undefined, children: [_jsx("span", { className: "kui-side-icon", "aria-hidden": "true", children: item.icon }), _jsx("span", { className: "kui-side-label", children: item.label }), _jsx(ChevronRight, { size: 16, "aria-hidden": "true", className: "kui-side-chevron" })] }), _jsx(Disclosure.Content, { className: "kui-side-sub", children: _jsx("ul", { className: "kui-side-list", "data-sub": "", children: kids.map((c) => (_jsx("li", { children: _jsx(ItemLink, { ...c, current: c.href === now ? "page" : undefined, isRail: false }) }, c.href + c.label))) }) })] }));
 }
 /** 패널 — 로고 행 · 주 메뉴 · 아래 슬롯. fill이면 드로어 너비를 채운다(늘 펼침) */
 function Panel({ fill = false }) {
@@ -287,7 +291,7 @@ function Panel({ fill = false }) {
     const { props, isRail: rail, now } = useSideNav("SideNav");
     const isRail = rail && !fill;
     const baseId = useId();
-    return (_jsxs("div", { className: "kui-side-panel", "data-rail": isRail ? "" : undefined, "data-fill": fill ? "" : undefined, children: [(props.brand || props.logo) && (_jsxs("div", { className: "kui-side-brand", children: [props.logo && (_jsx("span", { className: "kui-side-logo", "aria-hidden": "true", children: props.logo })), props.brand && (_jsx("span", { className: isRail ? "kui-sr-only" : "kui-side-brand-name", children: props.brand }))] })), _jsx("nav", { "aria-label": props.label ?? copy.nav.main, className: "kui-side-scroll", children: props.items.map((g, gi) => (_jsxs("div", { className: "kui-side-group", children: [g.title && (_jsx("p", { id: `${baseId}-${gi}`, className: isRail ? "kui-sr-only" : "kui-side-group-title", children: g.title })), _jsx("ul", { className: "kui-side-list", "aria-labelledby": g.title ? `${baseId}-${gi}` : undefined, children: g.items.map((it) => (_jsx("li", { children: it.children?.length ? (_jsx(Branch, { item: it, now: now, isRail: isRail })) : (_jsx(ItemLink, { href: it.href, label: it.label, icon: it.icon, current: it.href === now ? "page" : undefined, isRail: isRail })) }, it.href + it.label))) })] }, gi))) }), props.footer && (_jsx("div", { className: "kui-side-foot", children: _jsx(FootRailContext.Provider, { value: isRail, children: props.footer }) }))] }));
+    return (_jsxs("div", { className: "kui-side-panel", "data-rail": isRail ? "" : undefined, "data-fill": fill ? "" : undefined, children: [_jsxs("nav", { "aria-label": props.label ?? copy.nav.main, className: "kui-side-menu", children: [(props.brand || props.logo) && (_jsxs("div", { className: "kui-side-brand", children: [props.logo && (_jsx("span", { className: "kui-side-logo", "aria-hidden": "true", children: props.logo })), props.brand && (_jsx("span", { className: isRail ? "kui-sr-only" : "kui-side-brand-name", children: props.brand }))] })), _jsx("div", { className: "kui-side-scroll", children: props.items.map((g, gi) => (_jsxs("div", { className: "kui-side-group", children: [g.title && (_jsx("p", { id: `${baseId}-${gi}`, className: isRail ? "kui-sr-only" : "kui-side-group-title", children: g.title })), _jsx("ul", { className: "kui-side-list", "aria-labelledby": g.title ? `${baseId}-${gi}` : undefined, children: g.items.map((it) => (_jsx("li", { children: it.children?.length ? (_jsx(Branch, { item: it, now: now, isRail: isRail })) : (_jsx(ItemLink, { href: it.href, label: it.label, description: it.description, isDisabled: it.isDisabled, icon: it.icon, current: it.href === now ? "page" : undefined, isRail: isRail })) }, it.href + it.label))) })] }, gi))) })] }), props.footer && (_jsx("div", { className: "kui-side-foot", children: _jsx(FootRailContext.Provider, { value: isRail, children: props.footer }) }))] }));
 }
 function Aside(rest) {
     const { props, isRail, panelId } = useSideNav("SideNav");

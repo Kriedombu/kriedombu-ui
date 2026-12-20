@@ -86,7 +86,12 @@ const pressGuard = (e) => {
     if (!t.closest('a, button, input, label, [role="button"], [role="checkbox"], [slot="selection"]'))
         e.stopPropagation();
 };
-export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, defaultSort, onSortChange, sortHrefs, empty, isLoading = false, skeletonRows = 10, narrow = "list", minWidth = 760, currentId, selectionMode, selectedKeys, defaultSelectedKeys = NONE, onSelectionChange, variant = "card", ...rest }) {
+/** 뼈대 줄은 읽지 않는다 — 머리 열 칸이 글 없는 rowheader라(axe empty-table-header · Carbon DataTableSkeleton도 같은 패턴) 줄을 접근성 트리에서 뺀다.
+ *  표 이름 · 상태 글이 「불러오는 중」을 알린다. react-aria Row는 aria-hidden 속성을 걸러 내서(filterDOMProps) 요소에 직접 단다 — inert는 통과(포커스도 받지 않음) */
+const hideSkeletonRow = (el) => {
+    el?.setAttribute("aria-hidden", "true");
+};
+export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, defaultSort, onSortChange, sortHrefs, empty, isLoading = false, skeletonRows = 10, narrow = "list", listBelow = 400, minWidth = 760, currentId, selectionMode, selectedKeys, defaultSelectedKeys = NONE, onSelectionChange, variant = "card", ...rest }) {
     const copy = useCopy();
     const ready = useReady();
     const root = useRef(null);
@@ -144,7 +149,7 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
         "data-nowrap": c.isNowrap ? "" : undefined,
         "data-pinned": c.pin ? "" : undefined,
     });
-    const skeletonRowsWide = Array.from({ length: skeletonRows }, (_, i) => (_jsx(Table.Row, { id: `sk-${i}`, className: "kui-table-tr", children: [
+    const skeletonRowsWide = Array.from({ length: skeletonRows }, (_, i) => (_jsx(Table.Row, { id: `sk-${i}`, className: "kui-table-tr", inert: true, ref: hideSkeletonRow, children: [
             ...(selection
                 ? [_jsx(Table.Cell, { className: "kui-table-td" }, "__select")]
                 : []),
@@ -226,5 +231,5 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
                             return (_jsxs("li", { className: "kui-table-item", "data-row-id": r.id, "data-current": r.id === currentId ? "" : undefined, "aria-current": r.id === currentId ? "true" : undefined, "data-selected": selection && on ? "" : undefined, children: [selection &&
                                         check(copy.table.selectRow(r.name ?? r.id), on, (v) => toggle(r.id, v)), _jsx("div", { className: "kui-table-item-body", children: item(r) })] }, r.id));
                         }) })] })) : (_jsx("div", { className: "kui-table-empty", children: emptyNode }))] }));
-    return (_jsxs("div", { ...domProps(rest, "data-table"), ref: root, "data-variant": variant, "data-narrow": narrow, "data-has-pin": hasPin ? "" : undefined, "data-has-menu": hasMenu ? "" : undefined, className: "kui-table", children: [_jsxs("div", { className: "kui-table-box", children: [wide, list] }), _jsx("p", { role: "status", className: "kui-sr-only", children: said })] }));
+    return (_jsxs("div", { ...domProps(rest, "data-table"), ref: root, "data-variant": variant, "data-narrow": narrow, "data-list-below": narrow === "list" && listBelow !== 400 ? listBelow : undefined, "data-has-pin": hasPin ? "" : undefined, "data-has-menu": hasMenu ? "" : undefined, className: "kui-table", children: [_jsxs("div", { className: "kui-table-box", children: [wide, list] }), _jsx("p", { role: "status", className: "kui-sr-only", children: said })] }));
 }

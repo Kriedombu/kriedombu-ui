@@ -579,6 +579,9 @@ export declare const useCopy: () => {
     quote: {
         gone: string;
     };
+    conversation: {
+        pending: string;
+    };
     codeBlock: {
         copyName: (lang: string) => string;
     };

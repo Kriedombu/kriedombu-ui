@@ -600,6 +600,9 @@ export declare const ko: {
     quote: {
         gone: string;
     };
+    conversation: {
+        pending: string;
+    };
     codeBlock: {
         /** 복사 버튼이 읽는 이름 — 보이는 글 「복사」를 담는다(WCAG 2.5.3) */
         copyName: (lang: string) => string;

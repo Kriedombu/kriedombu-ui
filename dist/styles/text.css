@@ -348,6 +348,10 @@
     line-height: inherit;
     font-weight: inherit;
   }
+  /* 첫 글자 — CSS 생성 글(Avatar.tsx — 보이는 글 · 이름 어긋남을 막음) */
+  .kui-avatar-fallback[data-initial]::before {
+    content: attr(data-initial);
+  }
   .kui-avatar-fallback svg {
     width: min(var(--kui-space-4), 66%);
     height: min(var(--kui-space-4), 66%);
@@ -581,5 +585,60 @@
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer;
+  }
+
+  /* 122 대화 — 버블 목록. 말 사이 --kui-k · 버블 최대 80%(AI 채팅 버블 컴포넌트의 흔한 값) · 안 여백 8 × 12 · radius card-r에 말하는 쪽 위 radius만 0(Carbon AI Chat)
+     상대 말 바탕 surface-secondary · 내 말 accent-soft(글 accent-soft-foreground — 테마가 4.5:1을 보장) */
+  .kui-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-msg {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--kui-space-1);
+    min-width: 0;
+  }
+  .kui-msg[data-align="end"] {
+    align-items: flex-end;
+  }
+  .kui-msg-author {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-msg-bubble {
+    box-sizing: border-box;
+    max-width: 80%;
+    min-width: 0;
+    padding: var(--kui-space-2) var(--kui-space-3);
+    border-radius: var(--kui-card-r);
+    border-start-start-radius: 0;
+    background: var(--surface-secondary);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-msg[data-align="end"] .kui-msg-bubble {
+    border-start-start-radius: var(--kui-card-r);
+    border-start-end-radius: 0;
+    background: var(--accent-soft);
+    color: var(--accent-soft-foreground);
+  }
+  .kui-msg-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+  }
+  @media (forced-colors: active) {
+    .kui-msg-bubble {
+      border: 1px solid CanvasText;
+    }
   }
 }

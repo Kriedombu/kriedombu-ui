@@ -1,5 +1,6 @@
 export { Avatar, Person, firstGrapheme, } from "./Avatar.js";
 export { Code, Kbd } from "./Code.js";
+export { Conversation, ConversationMessage, } from "./Conversation.js";
 export { CodeBlock } from "./CodeBlock.js";
 export { BulletList, NumberList, } from "./List.js";
 export { EmptyValue, Num } from "./Num.js";

@@ -25,10 +25,18 @@
     box-shadow: var(--overlay-shadow);
     max-width: min(320px, 90vw);
   }
+  /* Popover 칸 — react-aria가 준 높이(max-height) 안에서 제목은 남고 몸통만 스크롤(Polaris Popover 「안쪽 스크롤은 section으로」).
+     칸을 세로 flex로, 대화상자는 줄어들 수 있게(min-height 0) — 앞은 칸이 넘침 처리 없이 내용이 칸 밖으로 넘쳤다 */
+  .kui-popover[data-slot="popover-panel"] {
+    display: flex;
+    flex-direction: column;
+  }
   .kui-popover-dialog {
     padding: var(--kui-card-p);
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--kui-space-1);
+    min-height: 0;
     outline: none;
   }
   .kui-popover-title {
@@ -37,9 +45,23 @@
     line-height: var(--kui-s-lh);
     font-weight: var(--kui-weight-strong);
   }
+  .kui-popover-title {
+    flex: none;
+  }
+  /* 스크롤 칸은 안 요소의 포커스 고리(2 + 띄움 2)를 자른다 — 고리 자리 4만큼 안쪽 여백 + 같은 음수 바깥 여백(글 위치는 그대로) */
   .kui-popover-body {
+    min-height: 0;
+    margin: calc(var(--kui-space-1) * -1);
+    padding: var(--kui-space-1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
+  }
+  /* 넘칠 때만 Tab이 선다(Popover.tsx) — 고리는 글 밖 2(고리 자리 안쪽) */
+  .kui-popover-body:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
   }
   .kui-menu-popover {
     min-width: 208px;

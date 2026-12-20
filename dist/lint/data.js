@@ -10,6 +10,8 @@ export const KUI_SHADOWS = new Set(NAMES.shadows);
 export const KUI_SLOTS = new Set(NAMES.slots);
 /** 서피스 컴포넌트 이름 → 루트 슬롯 이름 */
 export const KUI_SURFACES = NAMES.surfaces;
+/** 창 · 드로어 이름 → 루트 슬롯 이름 — 겹침의 바깥으로만 센다(assembly.ts OVERLAY_SURFACES) */
+export const KUI_OVERLAYS = NAMES.overlays;
 /** 서피스 컴포넌트 이름 */
 export const KUI_SURFACE_NAMES = new Set(Object.keys(NAMES.surfaces));
 /** 슬롯 규칙(컴포지션 필드 allowedIn · mustNotContain을 슬롯 이름으로 편 것) — 렌더 검사 ⑤ */

@@ -19,7 +19,7 @@ export function Avatar({ name, src, size = "lg", isAlone = false, ...rest }) {
     const first = firstGrapheme(name);
     return (_jsxs(HeroAvatar, { ...domProps(rest, "avatar"), "data-size": size, className: "kui-avatar", ...(isAlone
             ? { role: "img", "aria-label": name.trim() || undefined }
-            : { "aria-hidden": true }), children: [src && _jsx(HeroAvatar.Image, { src: src, alt: "", className: "kui-avatar-img" }), _jsx(HeroAvatar.Fallback, { className: "kui-avatar-fallback", children: first || _jsx(User, { "aria-hidden": "true" }) })] }));
+            : { "aria-hidden": true }), children: [src && _jsx(HeroAvatar.Image, { src: src, alt: "", className: "kui-avatar-img" }), _jsx(HeroAvatar.Fallback, { className: "kui-avatar-fallback", "data-initial": first || undefined, children: first ? null : _jsx(User, { "aria-hidden": "true" }) })] }));
 }
 /** 아바타 + 이름 + 보조 — 이름은 글로 한 번만 읽힌다 */
 export function Person({ name, src, description, size, ...rest }) {

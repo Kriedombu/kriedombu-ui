@@ -53,7 +53,7 @@
     {
       "id": "cell-text--1",
       "name": "데모 앱 /parts/data-table-live",
-      "snippet": "import { CellEnd, CellText } from \"kriedombu-ui\"\n\n<CellEnd\n  action={\n    <a href={only(o.co)} aria-label={`${o.co}만 보기`}>\n      이 거래처만 보기\n    </a>\n  }\n>\n  <CellText>{o.co}</CellText>\n</CellEnd>"
+      "snippet": "import { CellEnd, CellText } from \"kriedombu-ui\"\n\n<CellEnd\n  action={\n    <a href={only(o.co)} aria-label={`이 거래처만 보기: ${o.co}`}>\n      이 거래처만 보기\n    </a>\n  }\n>\n  <CellText>{o.co}</CellText>\n</CellEnd>"
     },
     {
       "id": "cell-text--2",

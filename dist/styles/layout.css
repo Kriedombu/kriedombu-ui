@@ -526,6 +526,7 @@
 }
 
 /* 서피스 단계 컨텍스트 — 서피스 안에 놓인 읽는 패널 · 얼럿 서피스는 스스로 평평해진다(테두리 · 그림자를 뗌 · 바탕 · 안쪽 여백 · radius는 그대로).
+   창 · 드로어(.kui-dialog · .kui-sheet)도 바깥 서피스 — 안의 패널 · 빈 화면 · 오류 덩어리가 평평해진다. 얼럿은 창이 품는 실패 알림이라 제 모양(렌더 검사 허용 짝).
    Polaris s-section이 겹치면 스스로 모양을 바꾸는 패턴(보고서 「에이전트 화면 컴포지션 안정화」 3단계). 조상 서피스는 상자를 그리는 kui 서피스 모두,
    평평해지는 것은 담는 서피스(패널 · 얼럿 · 빈 화면 · 오류 덩어리)뿐 — 누르는 카드 · 고르는 카드 · 가로 카드의 테두리는 클릭 영역 · 고른 상태라 남긴다.
    캐스케이드 레이어 kriedombu.context는 kriedombu.components 뒤(layers.css)라 컴포넌트의 상태 규칙(특정도)과 상관없이 이긴다.
@@ -566,20 +567,78 @@
   .kui-choice-card .kui-panel,
   .kui-choice-card .kui-alert,
   .kui-choice-card .kui-empty,
-  .kui-choice-card .kui-error-in {
+  .kui-choice-card .kui-error-in,
+  .kui-dialog .kui-panel,
+  .kui-dialog .kui-empty,
+  .kui-dialog .kui-error-in,
+  .kui-sheet .kui-panel,
+  .kui-sheet .kui-empty,
+  .kui-sheet .kui-error-in {
     border-color: transparent;
     box-shadow: none;
   }
-  /* 빈 화면 카드 꼴은 다른 서피스 안에서 box와 같이 — 바탕도 뗀다(바깥 서피스의 바탕이 보인다) */
-  .kui-panel .kui-empty[data-variant="card"],
-  .kui-alert .kui-empty[data-variant="card"],
-  .kui-empty .kui-empty[data-variant="card"],
-  .kui-error-in .kui-empty[data-variant="card"],
-  .kui-banner .kui-empty[data-variant="card"],
-  .kui-line .kui-empty[data-variant="card"],
-  .kui-link-card .kui-empty[data-variant="card"],
-  .kui-product .kui-empty[data-variant="card"],
-  .kui-choice-card .kui-empty[data-variant="card"] {
+  /* 빈 화면 · 오류 카드 꼴은 다른 서피스 안에서 box · block과 같이 — 바탕도 뗀다(바깥 서피스의 바탕이 보인다) */
+  .kui-panel
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-alert
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-empty
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-error-in
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-banner
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-line
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-link-card
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-product
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-choice-card
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-dialog
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ),
+  .kui-sheet
+    :is(
+      .kui-empty[data-variant="card"],
+      .kui-error[data-variant="card"] > .kui-error-in
+    ) {
+    background: transparent;
+  }
+  /* 대화상자 · 드로어 안 패널도 바탕을 뗀다 — 겹침 바탕(--overlay)과 패널 바탕(--surface)이 다크에서 달라 선만 떼면 다른 색 상자가 남는다.
+     얼럿은 상태 색(정보 · 경고 · 위험) 바탕이 뜻이라 남긴다(Primer Dialog 안 Banner) */
+  .kui-dialog .kui-panel,
+  .kui-sheet .kui-panel {
     background: transparent;
   }
 }
