@@ -19,14 +19,17 @@ import { cmdArgs, extractTar, relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const push = process.argv.includes("--push")
+// stdio를 "inherit"로 넘기면 execFileSync는 null을 돌려준다 — 그때 .trim()이 던져, 다 된 릴리스 노트를 「실패」로 알렸다(v0.12.1 · 2026-12-21)
 const sh = (cmd, args, o = {}) =>
-  execFileSync(
-    ...cmdArgs(cmd, args, {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      ...o,
-    })
+  (
+    execFileSync(
+      ...cmdArgs(cmd, args, {
+        cwd: root,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+        ...o,
+      })
+    ) ?? ""
   ).trim()
 const git = (args, o) => sh("git", args, o)
 const die = (m) => {
