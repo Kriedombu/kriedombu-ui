@@ -621,6 +621,35 @@ export default [
             "busy 사라짐"
           )
         },
+      "불러오는 중 앱 글(loadingLabel) — 표 이름 · 리스트 이름 · 읽는 상태 글 셋에 · 다 오면 건수 글은 그대로":
+        async (t) => {
+          await t.open()
+          const APP = "거래처 주문을 가져오는 중입니다"
+          const grid = `${W("loading-label")} [role="grid"]`
+          const st = '[data-testid="loading-label"] > [role="status"]'
+          t.eq(
+            [
+              await t.page.locator(grid).getAttribute("aria-label"),
+              await t.page
+                .locator('[data-testid="loading-label"] .kui-table-items')
+                .getAttribute("aria-label"),
+              await t.page.locator(st).textContent(),
+            ],
+            [APP, APP, APP],
+            "표 이름 · 리스트 이름 · 상태 글"
+          )
+          await t.$("@toggle-loading-label").click()
+          await t.page.waitForFunction(
+            (s) =>
+              document.querySelector(s)?.textContent === "거래처 주문 — 3건",
+            st
+          )
+          t.eq(
+            await t.page.locator(grid).getAttribute("aria-label"),
+            "거래처 주문",
+            "다 오면 이름은 label"
+          )
+        },
       "불러오는 중 — 뼈대 줄은 읽지도 누르지도 않음(aria-hidden · inert) · 빈 rowheader 0(axe empty-table-header)":
         async (t) => {
           await t.open()

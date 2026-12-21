@@ -1704,6 +1704,7 @@ x-kui:
         rowName: { type: "(row: T) => string", required: false }
         empty: { type: "ReactNode", required: false }
         isLoading: { type: "boolean", required: false }
+        loadingLabel: { type: "string", required: false }
         skeletonRows: { type: "number", required: false }
         narrow: { type: "\"list\" | \"scroll\"", required: false }
         listBelow: { type: "400 | 640 | 800", required: false }

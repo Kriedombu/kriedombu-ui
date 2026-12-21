@@ -271,6 +271,31 @@ export function LoadingTable() {
   )
 }
 
+/** 불러오는 동안의 이름을 앱 글로(loadingLabel) — 표 · 리스트 이름과 읽는 상태 글 셋에. 다 불러오면 건수 글은 그대로 */
+export function LoadingLabelTable() {
+  const [loading, setLoading] = useState(true)
+  return (
+    <>
+      <Button
+        variant="outline"
+        data-testid="toggle-loading-label"
+        onPress={() => setLoading((v) => !v)}
+      >
+        불러오기 전환
+      </Button>
+      <DataTable
+        data-testid="loading-label"
+        label="거래처 주문"
+        loadingLabel="거래처 주문을 가져오는 중입니다"
+        columns={baseColumns((o) => `${PATH}?current=${o.id}`)}
+        rows={ORDERS.slice(0, 3)}
+        isLoading={loading}
+        skeletonRows={3}
+      />
+    </>
+  )
+}
+
 export function EmptyTables() {
   const [cleared, setCleared] = useState(0)
   const cols = baseColumns((o) => `${PATH}?current=${o.id}`)
@@ -535,6 +560,13 @@ export function Sections() {
       </Section>
       <Section id="loading" title="불러오는 중 — 스켈레톤 행">
         <LoadingTable />
+      </Section>
+      <Section
+        id="loading-label"
+        title="불러오는 중 이름을 앱 글로(loadingLabel)"
+        note="표 · 리스트의 이름과 읽는 상태 글에 함께 씀 · 다 불러온 뒤 읽는 건수 글은 그대로"
+      >
+        <LoadingLabelTable />
       </Section>
       <Section id="empty" title="빈 행 세 가지 · 기본 · 한 줄">
         <EmptyTables />

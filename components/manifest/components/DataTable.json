@@ -39,7 +39,7 @@
       "tsType": {
         "name": "readonly T[]"
       },
-      "description": "행 데이터"
+      "description": "행 데이터 — 불러오는 동안은 isLoading(이름 · 읽는 글은 「label — 불러오는 중」, 앱 글은 loadingLabel)"
     },
     "sort": {
       "required": false,
@@ -93,6 +93,13 @@
       "tsType": {
         "name": "boolean"
       }
+    },
+    "loadingLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "불러오는 동안 표 · 리스트의 이름이자 읽는 상태 글 — 없으면 「label — 불러오는 중」. 다 불러온 뒤 읽는 건수 글(「label — n건」)은 그대로"
     },
     "skeletonRows": {
       "required": false,

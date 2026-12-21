@@ -74,6 +74,7 @@ export type DataTableViewProps = DomProps & {
   sortHrefs?: SortHrefs
   empty?: ReactNode
   isLoading?: boolean
+  loadingLabel?: string
   skeletonRows?: number
   narrow?: "list" | "scroll"
   listBelow?: 400 | 640 | 800
@@ -168,6 +169,7 @@ export function DataTableView({
   sortHrefs,
   empty,
   isLoading = false,
+  loadingLabel,
   skeletonRows = 10,
   narrow = "list",
   listBelow = 400,
@@ -204,20 +206,16 @@ export function DataTableView({
   const sortable = (c: ViewColumn) =>
     canSort && Boolean(c.isSortable) && !isLoading
   const emptyNode = empty ?? <EmptyState title={copy.table.empty} />
-  const busyLabel = copy.table.loadingLabel(label)
+  // 불러오는 동안의 이름 = 읽는 상태 글 — 앱 글(loadingLabel)이 있으면 셋(표 · 리스트 이름 · 상태 글)에 같은 글
+  const busyLabel = loadingLabel ?? copy.table.loadingLabel(label)
+  const busyStatus = loadingLabel ?? copy.table.loadingStatus(label)
 
   // 다 불러오면 건수를 한 번 읽는다(05 30-43). 숨은 role=status는 늘 있다
   const [wasLoading, setWasLoading] = useState(isLoading)
-  const [said, setSaid] = useState(
-    isLoading ? copy.table.loadingStatus(label) : ""
-  )
+  const [said, setSaid] = useState(isLoading ? busyStatus : "")
   if (wasLoading !== isLoading) {
     setWasLoading(isLoading)
-    setSaid(
-      isLoading
-        ? copy.table.loadingStatus(label)
-        : copy.table.loaded(label, rows.length)
-    )
+    setSaid(isLoading ? busyStatus : copy.table.loaded(label, rows.length))
   }
 
   /** 링크 정렬 — 갈 곳의 링크를 누른다(앱의 링크 컴포넌트가 replace로 옮긴다) */

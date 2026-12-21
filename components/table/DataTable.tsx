@@ -30,6 +30,8 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   /** 행이 없을 때 — 기본 67 */
   empty?: ReactNode
   isLoading?: boolean
+  /** 불러오는 동안 표 · 리스트의 이름이자 읽는 상태 글 — 없으면 「label — 불러오는 중」. 다 불러온 뒤 읽는 건수 글(「label — n건」)은 그대로 */
+  loadingLabel?: string
   /** 스켈레톤 행 수 — 페이지 크기를 전달한다(대런 10) */
   skeletonRows?: number
   /** 좁을 때 — list: 부모 400 아래(폰) 리스트 · 400-639는 표 그대로 가로 스크롤 / scroll: 늘 가로 스크롤 */

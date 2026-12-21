@@ -12,7 +12,11 @@ export const TABLE: Record<string, Usage> = {
         of: "DataTable",
         note: "열 정의 — { id, label, cell(row) }",
       },
-      { name: "rows", of: "DataTable", note: "행 데이터" },
+      {
+        name: "rows",
+        of: "DataTable",
+        note: "행 데이터 — 불러오는 동안은 isLoading(이름 · 읽는 글은 「label — 불러오는 중」, 앱 글은 loadingLabel)",
+      },
       {
         name: "sortHref",
         of: "DataTable",
