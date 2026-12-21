@@ -99,12 +99,12 @@
     "size": {
       "required": false,
       "tsType": {
-        "name": "\"menu\" | \"panel\""
+        "name": "\"menu\" | \"panel\" | \"wide\""
       },
       "defaultValue": {
         "value": "\"panel\""
       },
-      "description": "menu 288(좁으면 85%) · panel 320(384까지, 화면 85%). top은 너비 100%라 쓰지 않음"
+      "description": "menu 288 · panel 320-384(기본) · wide 640(표 · 긴 상세). 좁은 화면은 85%"
     }
   },
   "passthrough": [

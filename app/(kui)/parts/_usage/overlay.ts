@@ -72,6 +72,11 @@ export const OVERLAY: Record<string, Usage> = {
       },
       { name: "footer", of: "Drawer", note: "아래 버튼 그룹(「결과 보기」)" },
       {
+        name: "size",
+        of: "Drawer",
+        note: "menu 288 · panel 320-384(기본) · wide 640(표 · 긴 상세). 좁은 화면은 85%",
+      },
+      {
         name: "closeOnLink",
         of: "Drawer",
         note: "안의 링크를 누르면 닫힘(메뉴 드로어)",

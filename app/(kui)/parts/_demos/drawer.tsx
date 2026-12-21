@@ -317,6 +317,28 @@ export default function DrawerDemo() {
         <Controlled />
       </Section>
       <Section
+        id="wide"
+        title="넓은 드로어(size wide)"
+        note="640 · 좁은 화면은 85%. 표 · 긴 상세처럼 panel이 좁을 때"
+      >
+        <div className="demo-row">
+          <Drawer
+            trigger={
+              <Button variant="outline" data-testid="size-wide">
+                넓은 상세
+              </Button>
+            }
+            placement="right"
+            size="wide"
+            title="주문 상세"
+          >
+            {Array.from({ length: 8 }, (_, i) => (
+              <p key={i}>{`${KO60} ${EN60}`}</p>
+            ))}
+          </Drawer>
+        </div>
+      </Section>
+      <Section
         id="inner"
         title="드로어 안의 패널 · 얼럿"
         note="패널은 선 · 바탕을 떼어 드로어의 한 구역이 됩니다. 얼럿은 상태 색 바탕을 그대로 둡니다"

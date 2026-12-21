@@ -13,6 +13,10 @@
     --kui-phone-max: 480px;
     --kui-column-max: 560px;
     --kui-panel-w: 400px;
+    --kui-sheet-menu: 288px;
+    --kui-sheet-panel: 320px;
+    --kui-sheet-panel-up: 384px;
+    --kui-sheet-wide: 640px;
     --kui-sheet-handle-w: 36px;
     --kui-sheet-handle-h: 4px;
     --kui-weight-title: 700;

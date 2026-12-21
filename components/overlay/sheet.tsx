@@ -95,7 +95,7 @@ export function Sheet({
 }: SheetProps & {
   slot: "drawer" | "bottom-sheet"
   placement: "left" | "right" | "top" | "bottom"
-  size?: "menu" | "panel"
+  size?: "menu" | "panel" | "wide"
   hasHandle?: boolean
 }) {
   const copy = useCopy()

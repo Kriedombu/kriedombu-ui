@@ -1928,7 +1928,7 @@ x-kui:
         closeLabel: { type: "string", required: false }
         count: { type: "number", required: false }
         placement: { type: "\"left\" | \"right\" | \"top\"", required: false, default: "\"left\"" }
-        size: { type: "\"menu\" | \"panel\"", required: false, default: "\"panel\"" }
+        size: { type: "\"menu\" | \"panel\" | \"wide\"", required: false, default: "\"panel\"" }
     DueText:
       entry: "."
       source: "components/status/DueText.tsx"
@@ -4195,6 +4195,10 @@ x-kui-tokens:
     - "--kui-phone-max"
     - "--kui-column-max"
     - "--kui-panel-w"
+    - "--kui-sheet-menu"
+    - "--kui-sheet-panel"
+    - "--kui-sheet-panel-up"
+    - "--kui-sheet-wide"
     - "--kui-sheet-handle-w"
     - "--kui-sheet-handle-h"
     - "--kui-weight-title"

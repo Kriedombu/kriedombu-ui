@@ -463,14 +463,6 @@ export const SITES = [
     "min-width:208px",
   ],
   [
-    "overlay.css",
-    '.kui-sheet[data-size="menu"]',
-    "width",
-    "288px",
-    "research/데모/컴포넌트.css:292",
-    "width:288px",
-  ],
-  [
     "photo.css",
     ".kui-photo-icon",
     "width",
@@ -1379,14 +1371,6 @@ export const SITES = [
   [
     "overlay.css",
     '.kui-sheet[data-size="panel"]',
-    "width",
-    "320px",
-    "@heroui/styles@3.2.6/dist/components/drawer.css:177",
-    "w-80 max-w-[85vw] sm:w-96",
-  ],
-  [
-    "overlay.css",
-    '.kui-sheet[data-size="panel"]',
     "max-width",
     "85vw",
     "@heroui/styles@3.2.6/dist/components/drawer.css:177",
@@ -1402,11 +1386,11 @@ export const SITES = [
   ],
   [
     "overlay.css",
-    '.kui-sheet[data-size="panel"]',
-    "width",
-    "384px",
+    '.kui-sheet[data-size="wide"]',
+    "max-width",
+    "85vw",
     "@heroui/styles@3.2.6/dist/components/drawer.css:177",
-    "w-80 max-w-[85vw] sm:w-96",
+    "max-w-[85vw]",
   ],
   [
     "overlay.css",

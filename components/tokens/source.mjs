@@ -81,6 +81,12 @@ export const FIXED = {
   "phone-max": [480, "px"],
   "column-max": [560, "px"],
   "panel-w": [400, "px"],
+  // 58 드로어 너비 — menu 288(데모 컴포넌트.css:292) · panel 320 → 640 위 너비에서 384(HeroUI drawer.css w-80 · sm:w-96) ·
+  //   wide 640(Carbon SidePanel lg 640 · Atlassian Drawer wide 600 근처 — 표 · 긴 상세). 좁은 화면은 모두 화면 85%까지
+  "sheet-menu": [288, "px"],
+  "sheet-panel": [320, "px"],
+  "sheet-panel-up": [384, "px"],
+  "sheet-wide": [640, "px"],
   // 59 bottom sheet 손잡이 줄 — HeroUI drawer 손잡이 값(h-1 · w-9) 그대로. 밀도와 상관없음
   "sheet-handle-w": [36, "px"],
   "sheet-handle-h": [4, "px"],

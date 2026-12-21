@@ -207,17 +207,22 @@
     outline: none;
   }
   .kui-sheet[data-size="panel"] {
-    width: 320px;
+    width: var(--kui-sheet-panel);
     max-width: 85vw;
   }
   .kui-sheet[data-size="menu"] {
-    width: 288px;
+    width: var(--kui-sheet-menu);
     max-width: 85vw;
   }
-  /* 640 · 384는 HeroUI가 굳힌 값(drawer.css) */
+  /* 넓은 드로어 — 표 · 긴 상세. 좁은 화면은 다른 크기와 같게 85% */
+  .kui-sheet[data-size="wide"] {
+    width: var(--kui-sheet-wide);
+    max-width: 85vw;
+  }
+  /* 640 위 너비에서 panel 384 — HeroUI가 굳힌 값(drawer.css sm:w-96). 미디어 조건에는 변수를 쓸 수 없어 640은 수로 */
   @media (min-width: 640px) {
     .kui-sheet[data-size="panel"] {
-      width: 384px;
+      width: var(--kui-sheet-panel-up);
     }
   }
   .kui-sheet[data-place="bottom"] {
