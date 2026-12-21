@@ -1378,22 +1378,6 @@ export const SITES = [
   ],
   [
     "overlay.css",
-    ".kui-dialog-x",
-    "width",
-    "28px",
-    "docs/명세/50-창-알림-상태.md:130",
-    "× 영역 28 정사각",
-  ],
-  [
-    "overlay.css",
-    ".kui-dialog-x",
-    "height",
-    "28px",
-    "docs/명세/50-창-알림-상태.md:130",
-    "× 영역 28 정사각",
-  ],
-  [
-    "overlay.css",
     '.kui-sheet[data-size="panel"]',
     "width",
     "320px",

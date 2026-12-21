@@ -1,4 +1,5 @@
 // 58 Drawer — 명세 50의 테스트 케이스 · UC-58
+import { SZ } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -296,6 +297,24 @@ const suites = [
         await gone(t, S)
         await focusIs(t, "outside")
       },
+      "넉넉 밀도 스코프 — × c-h-sm 정사각 · 위와 끝에서 8 · 헤더 행이 ×를 비킴":
+        async (t) => {
+          await t.open({ density: "compact" })
+          await open(t, "scoped")
+          const r = SZ.roomy
+          const x = await t.rect(X)
+          t.eq([x.w, x.h], [r["c-h-sm"], r["c-h-sm"]], "×")
+          const d = await t.rect(DLG)
+          t.near(x.y - d.y, 8, 0.6, "위 8")
+          t.near(d.right - x.right, 8, 0.6, "끝 8")
+          t.eq(
+            await t.css(`${DLG} .kui-dialog-header`, "padding-right"),
+            `${8 + r["c-h-sm"] + 4 - r.dlg}px`,
+            "헤더 행 끝 여백"
+          )
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+        },
       "뒤로 가기에 화면이 옮겨지고 닫힘": async (t) => {
         await comeFrom(t, "drawer")
         await open(t, "filter")

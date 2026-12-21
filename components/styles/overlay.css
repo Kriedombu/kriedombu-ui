@@ -36,9 +36,15 @@
     gap: var(--kui-space-2);
     min-width: 0;
   }
-  /* × 위치 — 위와 끝에서 8 · 28 정사각 */
+  /* × 위치 — 위와 끝에서 8 · c-h-sm 정사각(밀도별 28 · 32 · 40). 헤더 행은 × 자리(8 + × + 사이 4)에서 다이얼로그 여백을 뺀 만큼 비운다 */
   .kui-dialog-header[data-close] {
-    padding-inline-end: max(0px, calc(var(--kui-space-7) - var(--kui-dlg)));
+    padding-inline-end: max(
+      0px,
+      calc(
+        var(--kui-space-2) + var(--kui-c-h-sm) + var(--kui-space-1) -
+          var(--kui-dlg)
+      )
+    );
   }
   .kui-dialog-icon {
     flex: none;
@@ -153,8 +159,8 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    width: 28px;
-    height: 28px;
+    width: var(--kui-c-h-sm);
+    height: var(--kui-c-h-sm);
     padding: 0;
     border: 1px solid transparent;
     border-radius: var(--kui-c-r);
@@ -250,7 +256,13 @@
   .kui-sheet[data-size="menu"] .kui-dialog-header[data-close],
   .kui-sheet[data-place="top"] .kui-dialog-header[data-close],
   .kui-sheet[data-place="bottom"] .kui-dialog-header[data-close] {
-    padding-inline-end: max(0px, calc(var(--kui-space-7) - var(--kui-gut)));
+    padding-inline-end: max(
+      0px,
+      calc(
+        var(--kui-space-2) + var(--kui-c-h-sm) + var(--kui-space-1) -
+          var(--kui-gut)
+      )
+    );
   }
   /* 본문은 세로 스크롤 — 끌어 닫기는 헤더 · 손잡이 · 아래 줄에서만(HeroUI drawer-body) */
   .kui-sheet-body {
@@ -258,6 +270,11 @@
   }
   .kui-sheet-handle {
     flex: none;
+  }
+  /* 손잡이 줄 — 밀도와 상관없는 고정 크기(HeroUI drawer 손잡이 값 그대로) */
+  .kui-sheet-handle [data-slot="drawer-handle-bar"] {
+    width: var(--kui-sheet-handle-w);
+    height: var(--kui-sheet-handle-h);
   }
   .kui-sheet .kui-dialog-header {
     min-height: 24px;

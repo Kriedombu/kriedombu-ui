@@ -81,6 +81,9 @@ export const FIXED = {
   "phone-max": [480, "px"],
   "column-max": [560, "px"],
   "panel-w": [400, "px"],
+  // 59 bottom sheet 손잡이 줄 — HeroUI drawer 손잡이 값(h-1 · w-9) 그대로. 밀도와 상관없음
+  "sheet-handle-w": [36, "px"],
+  "sheet-handle-h": [4, "px"],
   "weight-title": [700, "number"],
   "weight-strong": [600, "number"],
   "weight-control": [500, "number"],

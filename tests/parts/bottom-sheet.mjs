@@ -1,4 +1,6 @@
 // 59 BottomSheet — 명세 50의 테스트 케이스 · UC-59
+import { FIXED } from "../../components/tokens/source.mjs"
+import { SZ } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   count,
@@ -277,6 +279,38 @@ const suites = [
         t.ok((await t.css(DLG, "background-color")) !== bg, "새 바탕")
         t.eq(await count(t, S), 1, "열린 채")
       }),
+      "넉넉 밀도 스코프 — × c-h-sm 정사각 · 헤더 행이 ×를 비킴 · 손잡이 토큰 36×4":
+        onPhone(async (t) => {
+          await t.open({ density: "compact" })
+          await open(t, "scoped")
+          const r = SZ.roomy
+          const x = await t.rect(X)
+          t.eq([x.w, x.h], [r["c-h-sm"], r["c-h-sm"]], "×")
+          t.eq(
+            await t.css(`${DLG} .kui-dialog-header`, "padding-right"),
+            `${8 + r["c-h-sm"] + 4 - r.gut}px`,
+            "헤더 행 끝 여백"
+          )
+          const bar = await t.rect(`${HANDLE} [data-slot="drawer-handle-bar"]`)
+          t.eq(
+            [bar.w, bar.h],
+            [FIXED["sheet-handle-w"][0], FIXED["sheet-handle-h"][0]],
+            "손잡이"
+          )
+          t.eq(
+            await t.page.evaluate(() =>
+              ["w", "h"].map((k) =>
+                getComputedStyle(document.documentElement)
+                  .getPropertyValue(`--kui-sheet-handle-${k}`)
+                  .trim()
+              )
+            ),
+            ["w", "h"].map((k) => `${FIXED[`sheet-handle-${k}`]?.[0]}px`),
+            "손잡이 토큰"
+          )
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+        }),
       "열린 채 axe": openAxe((t) => open(t, "filter")),
       "열린 채 axe — 긴 본문": openAxe((t) => open(t, "long")),
       "터치로 — 열고 손잡이 · × · 터치 영역 24": onPhone(

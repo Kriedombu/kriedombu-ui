@@ -4195,6 +4195,8 @@ x-kui-tokens:
     - "--kui-phone-max"
     - "--kui-column-max"
     - "--kui-panel-w"
+    - "--kui-sheet-handle-w"
+    - "--kui-sheet-handle-h"
     - "--kui-weight-title"
     - "--kui-weight-strong"
     - "--kui-weight-control"
