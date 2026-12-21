@@ -1253,6 +1253,7 @@ x-kui:
         closeOnLink: { type: "boolean", required: false }
         closeLabel: { type: "string", required: false }
         count: { type: "number", required: false }
+        returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
         hasHandle: { type: "boolean", required: false, default: "true" }
     Breadcrumb:
       entry: "."
@@ -1927,6 +1928,7 @@ x-kui:
         closeOnLink: { type: "boolean", required: false }
         closeLabel: { type: "string", required: false }
         count: { type: "number", required: false }
+        returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
         placement: { type: "\"left\" | \"right\" | \"top\"", required: false, default: "\"left\"" }
         size: { type: "\"menu\" | \"panel\" | \"wide\"", required: false, default: "\"panel\"" }
     DueText:

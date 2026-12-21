@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import {
   AppLink,
   BottomSheet,
@@ -48,6 +48,57 @@ function Filters({ id, hasHandle }: { id: string; hasHandle?: boolean }) {
         </AppLink>
       </div>
     </BottomSheet>
+  )
+}
+
+/** 목록 항목에서 연 시트 — 닫으며 그 항목을 삭제하면 연 버튼이 사라진다. 포커스는 returnFocus(지금 탭) */
+function RowsReturn() {
+  const [rows, setRows] = useState(["가", "나"])
+  const [openRow, setOpenRow] = useState<string | null>(null)
+  const tab = useRef<HTMLButtonElement>(null)
+  return (
+    <div className="demo-col">
+      <div className="demo-row">
+        <Button ref={tab} variant="outline" data-testid="rows-tab">
+          전체 주문
+        </Button>
+      </div>
+      {rows.map((r) => (
+        <div key={r} className="demo-row">
+          <span>{r} 주문</span>
+          <Button
+            variant="outline"
+            size="sm"
+            data-testid={`rows-${r}`}
+            onPress={() => setOpenRow(r)}
+          >
+            {r} 상세
+          </Button>
+        </div>
+      ))}
+      <BottomSheet
+        isOpen={openRow !== null}
+        onOpenChange={(v) => {
+          if (!v) setOpenRow(null)
+        }}
+        title={`${openRow ?? ""} 주문 상세`}
+        returnFocus={tab}
+        footer={
+          <Button
+            variant="danger"
+            data-testid="rows-remove"
+            onPress={() => {
+              setRows((x) => x.filter((y) => y !== openRow))
+              setOpenRow(null)
+            }}
+          >
+            주문 삭제
+          </Button>
+        }
+      >
+        주문 내용
+      </BottomSheet>
+    </div>
   )
 }
 
@@ -104,6 +155,13 @@ export default function BottomSheetDemo() {
             <DemoField label="이름" name="never-name" />
           </FormDialog>
         </div>
+      </Section>
+      <Section
+        id="rows-return"
+        title="목록 항목에서 연 시트 — 항목이 지워지면 returnFocus"
+        note="연 버튼이 사라지면 포커스는 returnFocus로 갑니다(없으면 첫 메뉴 링크 · 본문)"
+      >
+        <RowsReturn />
       </Section>
       <Section id="scope" title="roomy 스코프에서 연 시트">
         <Scope density="roomy">

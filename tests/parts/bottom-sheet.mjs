@@ -279,6 +279,16 @@ const suites = [
         t.ok((await t.css(DLG, "background-color")) !== bg, "새 바탕")
         t.eq(await count(t, S), 1, "열린 채")
       }),
+      "목록 항목에서 연 시트 — 닫으며 그 항목을 삭제하면 returnFocus(첫 메뉴 링크가 아님)":
+        onPhone(async (t) => {
+          await t.open()
+          await open(t, "rows-가")
+          await t.$("@rows-remove").click()
+          await gone(t, S)
+          t.eq(await t.page.locator('[data-testid="rows-가"]').count(), 0, "줄")
+          await focusIs(t, "rows-tab", "returnFocus")
+          t.eq(await isCovered(t), false, "표지")
+        }),
       "넉넉 밀도 스코프 — × c-h-sm 정사각 · 헤더 행이 ×를 비킴 · 손잡이 토큰 36×4":
         onPhone(async (t) => {
           await t.open({ density: "compact" })
