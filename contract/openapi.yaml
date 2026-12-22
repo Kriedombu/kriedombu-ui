@@ -42,6 +42,7 @@ x-kui:
         - "BankField"
         - "Banner"
         - "Bars"
+        - "BottomNav"
         - "BottomSheet"
         - "Breadcrumb"
         - "BulletList"
@@ -291,6 +292,8 @@ x-kui:
         - "BannerProps"
         - "BarDatum"
         - "BarsProps"
+        - "BottomNavItem"
+        - "BottomNavProps"
         - "BottomSheetProps"
         - "BreadcrumbProps"
         - "BulletListProps"
@@ -1240,6 +1243,16 @@ x-kui:
         activeIndex: { type: "number | null", required: false }
         onActiveChange: { type: "(i: number | null) => void", required: false }
         height: { type: "number", required: false, default: "CHART_H" }
+    BottomNav:
+      entry: "."
+      source: "components/nav/BottomNav.tsx"
+      props: "BottomNavProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        items: { type: "readonly BottomNavItem[]", required: true }
+        current: { type: "string | null", required: false }
     BottomSheet:
       entry: "."
       source: "components/overlay/BottomSheet.tsx"
@@ -3429,6 +3442,7 @@ x-kui:
         account: { type: "SiteFrameAccount", required: false }
         top: { type: "SiteFrameTop", required: false }
         footer: { type: "SiteFrameFooter", required: true }
+        bottomNav: { type: "BottomNavProps", required: false }
         children: { type: "ReactNode", required: true }
     Skeleton:
       entry: "."

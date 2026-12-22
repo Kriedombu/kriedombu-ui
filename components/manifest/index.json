@@ -338,6 +338,14 @@
       "layer": "유기체",
       "manifest": "dist/manifest/components/Bars.json"
     },
+    "bottom-nav": {
+      "id": "bottom-nav",
+      "name": "BottomNav",
+      "import": "import { BottomNav } from \"kriedombu-ui\"",
+      "summary": "휴대폰 화면 아래에 붙는 내비게이션 바 — 자주 가는 최상위 화면 셋에서 다섯(아이콘 + 이름 · 지금 위치). 셸 템플릿 SiteFrame의 bottomNav 칸으로 주고, 넓은 너비(navWideFrom부터)는 숨어 위 가로 메뉴가 대신함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/BottomNav.json"
+    },
     "bottom-sheet": {
       "id": "bottom-sheet",
       "name": "BottomSheet",

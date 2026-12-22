@@ -1,6 +1,7 @@
 {
   "layout": [
     "/frame-demo/site-frame",
+    "/frame-demo/site-frame?shell=bottom",
     "/frame-demo/admin-frame",
     "/frame-demo/plain-frame",
     "/frame-demo/plain-frame?bottom=bar",
@@ -11,6 +12,7 @@
   ],
   "a11y": [
     "/frame-demo/site-frame",
+    "/frame-demo/site-frame?shell=bottom",
     "/frame-demo/admin-frame",
     "/frame-demo/plain-frame",
     "/frame-demo/plain-frame?bottom=bar",

@@ -1069,4 +1069,97 @@
     display: inline-flex;
     visibility: hidden;
   }
+
+  /* 123 아래 내비게이션 바(셸) — 화면 아래에 고정 · 항목 셋에서 다섯이 너비를 똑같이 나눔. 높이 56(48 + 8) + 안전 영역 아래 여백.
+     바탕 overlay(떠 있는 막대) · 위 1px separator · 층은 sticky(30 — 헤더 40 아래). 높이는 --kui-bottom-h에 적어 패키지가 문서 끝 여백 ·
+     포커스 여백 · 화면 높이를 맞춘다(114 · bottom-nav-bar.tsx). 지금 항목은 필 64×32 nav-active + 글 foreground 600(굵어져도 너비 그대로 — NavLabel),
+     나머지는 muted. 근거: Material 3 Navigation bar(높이 · 필 64×32 · 아이콘 24 · 이름 아래) · Apple HIG Tab bars · 안전 영역은 81 드로어 · 58과 같은 식 */
+  .kui-bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: var(--kui-z-sticky);
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--separator);
+    background: var(--overlay);
+  }
+  .kui-bottom-nav-list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-bottom-nav-item {
+    display: flex;
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .kui-bottom-nav-link {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kui-space-1);
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: calc(var(--kui-space-8) + var(--kui-space-2));
+    padding-inline: var(--kui-space-1);
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+    text-align: center;
+    text-decoration: none;
+  }
+  .kui-bottom-nav-link .kui-nav-label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .kui-bottom-nav-icon {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--kui-space-9);
+    height: var(--kui-space-6);
+    border-radius: var(--kui-space-4);
+  }
+  .kui-bottom-nav-icon svg {
+    width: var(--kui-space-5);
+    height: var(--kui-space-5);
+  }
+  .kui-bottom-nav-link:hover .kui-bottom-nav-icon {
+    background: var(--hover);
+  }
+  .kui-bottom-nav-link[aria-current="page"] {
+    color: var(--foreground);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-bottom-nav-link[aria-current="page"] .kui-bottom-nav-icon {
+    background: var(--nav-active);
+  }
+  .kui-bottom-nav-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  /* 넓은 너비 — 위 가로 메뉴(NavLinks)가 대신한다(셸 템플릿 navWideFrom와 같은 값) */
+  @container kui-shell (width >= 1024px) {
+    .kui-bottom-nav[data-wide-from="1024"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width >= 768px) {
+    .kui-bottom-nav[data-wide-from="768"] {
+      display: none;
+    }
+  }
+  /* 강제 색상 — 바탕이 사라지므로 지금 필은 테두리(Highlight)로 */
+  @media (forced-colors: active) {
+    .kui-bottom-nav-link[aria-current="page"] .kui-bottom-nav-icon {
+      border: 2px solid Highlight;
+    }
+  }
 }

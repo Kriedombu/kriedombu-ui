@@ -1,6 +1,6 @@
-// 템플릿 · 웹 셸(상단 내비게이션 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 보기 설정 → 모드 → 주요 액션 → 계정 → 드로어) → main → footer
+// 템플릿 · 웹 셸(상단 내비게이션 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 보기 설정 → 모드 → 주요 액션 → 계정 → 드로어) → main → footer → [아래 내비게이션 바]
 // 80 StickyHeader · NavLinks · NavDrawer · HeaderIconLink · 82 Footer를 한 페이지 레이아웃으로. 셸만 컨테이너 너비(640 · 768 · 1024)로 바뀐다(Shell 컨테이너로 잼 — 00-공통 8)
-// 랜드마크 순서 = DOM 순서 = Tab 순서: [위 밴드 region] → banner(header) → navigation → main(id="main" · tabIndex -1) → contentinfo(footer)
+// 랜드마크 순서 = DOM 순서 = Tab 순서: [위 밴드 region] → banner(header) → navigation → main(id="main" · tabIndex -1) → contentinfo(footer) → [navigation(아래 내비게이션 바 — 좁은 너비만)]
 // 로고 글은 14/20 · 600 · 고리↔글 12(어드민 사이드바 로고와 같은 값). 앱은 지금 위치 공급자(kriedombu-ui/next NextNavLocation)로 감싼다
 // 닫힌 패턴 — 헤더 · 푸터 슬롯은 데이터(글 · 주소 · 켬/끔)만 받고 그리기 · 슬롯 순서 · 좁은 너비 옮김은 템플릿이 한다. 요소(ReactNode) 슬롯을 열지 않는다
 //   (Polaris TopBar.UserMenu · GOV.UK footer navigation · meta · Atlassian 슬롯 고정 · Primer SubdomainNavBar.Search · PrimaryAction)
@@ -12,6 +12,7 @@ import type { ReactNode } from "react"
 import { Banner, type BannerAction } from "../card/Banner.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container } from "../layout/Container.tsx"
+import { BottomNav, type BottomNavProps } from "../nav/BottomNav.tsx"
 import { Footer, type FooterLink } from "../nav/Footer.tsx"
 import { TextLink } from "../nav/TextLink.tsx"
 import { Shell, type NavItem } from "../nav/TopNav.tsx"
@@ -98,6 +99,9 @@ export type SiteFrameProps = DomProps & {
   top?: SiteFrameTop
   /** 푸터 — 여러 열 링크 · 로고 행 · 상호 · 사업자 정보 줄 · 하단 메뉴 */
   footer: SiteFrameFooter
+  /** 아래 내비게이션 바(123 BottomNav) — 좁은 너비(navWideFrom 아래)에서 화면 아래에 붙는 내비게이션 바(항목 셋에서 다섯). 넓으면 숨고 위 가로 메뉴가 대신한다.
+   *  막대 높이만큼 문서 끝 여백이 늘어 마지막 내용이 가리지 않는다 */
+  bottomNav?: BottomNavProps
   /** 본문(템플릿 — ListPage · DetailPage …) */
   children: ReactNode
 }
@@ -117,6 +121,7 @@ export function SiteFrame({
   account,
   top,
   footer,
+  bottomNav,
   children,
   ...rest
 }: SiteFrameProps) {
@@ -190,6 +195,7 @@ export function SiteFrame({
           </Footer>
         </Container>
       </div>
+      {bottomNav && <BottomNav data-wide-from={navWideFrom} {...bottomNav} />}
     </Shell>
   )
 }

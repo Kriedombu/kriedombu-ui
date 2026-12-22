@@ -4,6 +4,11 @@ export {
   type AnchorNavProps,
 } from "./AnchorNav.tsx"
 export {
+  BottomNav,
+  type BottomNavItem,
+  type BottomNavProps,
+} from "./BottomNav.tsx"
+export {
   Breadcrumb,
   SetCrumb,
   clipText,
