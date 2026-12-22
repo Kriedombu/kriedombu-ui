@@ -2841,6 +2841,43 @@ const focusPage = {
         for (const g of at.gaps) t.near(g, 16, 0.5, "사이 16")
         t.eq(at.inPanel, 0, "패널 안 얼럿 없음")
       },
+    "focus-page 아래(bottom) — 패널 밖 · 패널 바로 아래 사이 16 · 서피스 아님 · 360도 넘침 0":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const at = await t.page
+            .locator('[data-testid="fo-bottom"] [data-slot="focus-main"]')
+            .evaluate((m) => {
+              const R = (e) => e.getBoundingClientRect()
+              const kids = [...m.children]
+              const bottom = m.querySelector('[data-slot="focus-bottom"]')
+              const panel = m.querySelector(':scope > [data-slot="panel"]')
+              const cs = bottom && getComputedStyle(bottom)
+              return {
+                order: kids.map(
+                  (e) => e.getAttribute("data-slot") ?? e.tagName
+                ),
+                gap: bottom ? R(bottom).top - R(panel).bottom : null,
+                inPanel: panel.contains(bottom),
+                surface: cs && [
+                  cs.backgroundColor,
+                  cs.borderTopWidth,
+                  cs.paddingTop,
+                ],
+              }
+            })
+          t.eq(at.order, ["P", "panel", "focus-bottom"], `${width} 순서`)
+          t.near(at.gap, 16, 0.5, `${width} 패널 아래 사이 16`)
+          t.eq(at.inPanel, false, `${width} 패널 밖`)
+          t.eq(
+            at.surface,
+            ["rgba(0, 0, 0, 0)", "0px", "0px"],
+            `${width} 서피스 아님`
+          )
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
     "focus-page split — 넓으면 소개 왼쪽 · 360은 위아래": async (t) => {
       await t.page.setViewportSize({ width: 1280, height: 900 })
       await t.open()

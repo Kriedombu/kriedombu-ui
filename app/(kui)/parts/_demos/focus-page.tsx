@@ -1,4 +1,4 @@
-import { Alert, Button, Field, FocusPage } from "kriedombu-ui"
+import { Alert, Button, Field, FocusPage, TextLink } from "kriedombu-ui"
 
 import { Section } from "./_section"
 
@@ -45,6 +45,24 @@ export default function FocusPageDemo() {
               title="메일이나 비밀번호가 맞지 않습니다"
               description="3번 더 틀리면 10분 동안 로그인할 수 없습니다."
             />
+          }
+        >
+          <Form />
+        </FocusPage>
+      </Section>
+      <Section
+        id="bottom"
+        title="패널 아래(bottom) — 가입 링크 · 도움말 · 패널 밖 · 사이 16"
+        note="패널 밑 앱 노드 — 서피스가 아니라 패널을 하나 더 두지 않음(top과 짝)"
+      >
+        <FocusPage
+          data-testid="fo-bottom"
+          header={HEADER}
+          top={<p>데모 관리</p>}
+          bottom={
+            <p data-testid="fo-bottom-text">
+              계정이 없으면 <TextLink href="#bottom">가입 신청</TextLink>
+            </p>
           }
         >
           <Form />

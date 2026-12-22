@@ -378,11 +378,15 @@ import { ListPage } from "kriedombu-ui"
         of: "FocusPage",
         note: "패널 밖 위 얼럿 슬롯(로그인 실패 Alert) — 패널 안에 얼럿을 두지 않음",
       },
-      { name: "layout", of: "FocusPage", note: "center(기본) · split" },
+      {
+        name: "bottom",
+        of: "FocusPage",
+        note: "패널 아래 앱 노드(가입 링크 · 도움말) — 패널 밖 · 사이 16 · 패널을 하나 더 두지 않음",
+      },
       {
         name: "aside",
         of: "FocusPage",
-        note: "split의 소개 영역 — 이름(label)과 내용(center에는 없음)",
+        note: "layout split(기본은 center)의 소개 영역 — 이름(label)과 내용(center에는 없음)",
       },
     ],
     code: `import { Alert, FocusPage, PlainFrame } from "kriedombu-ui"
