@@ -265,6 +265,11 @@ const columns: Column<Order>[] = [
         note: "오른쪽 열 이름(「저장된 값」)",
       },
       { name: "showSame", of: "ValueCompare", note: "같은 행도 보임" },
+      {
+        name: "narrow",
+        of: "ValueCompare",
+        note: "좁을 때 형태 — list(기본 · 부모 480 아래 항목마다 이름 · 두 값 · 같음/다름 글) · scroll(늘 표 · 가로 스크롤)",
+      },
     ],
     code: `import { ValueCompare } from "kriedombu-ui"
 

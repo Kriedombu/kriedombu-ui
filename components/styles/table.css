@@ -1399,9 +1399,53 @@
   }
 
   /* ── 117 ValueCompare — 셀 여백 8 / 12 · 헤더 --x 500 muted(05 30-30) · 값 --b · 행 사이 separator · 위 정렬 */
+  /* 루트가 이름 kui의 컨테이너 — 부모 너비 480(표 최소 너비)으로 표 ↔ 목록(narrow list · 39 DataTable 좁은 리스트와 같은 두 벌 패턴) */
   .kui-compare {
+    container: kui / inline-size;
     width: 100%;
     min-width: 0;
+  }
+  .kui-compare-list {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @container kui (max-width: 479.98px) {
+    .kui-compare[data-narrow="list"] > .kui-compare-wide {
+      display: none;
+    }
+    .kui-compare[data-narrow="list"] > .kui-compare-list {
+      display: block;
+    }
+  }
+  /* 목록 한 항목 — 표 셀과 같은 여백 8 / 12 · 항목 사이 separator · 이름은 행 머리(th)와 같은 굵기 · 같음/다름 글은 이름 줄 끝 */
+  .kui-compare-item {
+    display: grid;
+    gap: var(--kui-space-1);
+    min-width: 0;
+    padding: var(--kui-space-2) var(--kui-space-3);
+    border-bottom: 1px solid var(--separator);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    overflow-wrap: anywhere;
+  }
+  .kui-compare-item:last-child {
+    border-bottom: 0;
+  }
+  .kui-compare-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-compare-item-name {
+    min-width: 0;
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-compare-list [data-strong] {
+    font-weight: var(--kui-weight-strong);
   }
   .kui-compare-table {
     width: 100%;

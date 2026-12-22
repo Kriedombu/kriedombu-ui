@@ -3912,6 +3912,7 @@ x-kui:
         showSame: { type: "boolean", required: false, default: "true" }
         emphasize: { type: "\"right\" | \"left\" | \"both\"", required: false, default: "\"right\"" }
         empty: { type: "ReactNode", required: false }
+        narrow: { type: "\"list\" | \"scroll\"", required: false, default: "\"list\"" }
     Wrap:
       entry: "."
       source: "components/text/Truncate.tsx"

@@ -251,6 +251,59 @@ export default [
             t.eq(await t.overflow(), 0, `${w}`)
           }
         },
+      "좁은 칸 384(드로어 패널) — 기본 narrow list: 가로 넘침 0 · 항목마다 같음/다름 글이 칸 안에 보임 · 표는 읽기에도 없음 · 480부터는 표":
+        async (t) => {
+          await t.page.setViewportSize({ width: 1280, height: 900 })
+          await t.open()
+          const m = await t.$("@drawer").evaluate((root) => {
+            const box = root.getBoundingClientRect()
+            const shown = (e) => e.getClientRects().length > 0
+            // 넘쳐 스크롤되는 상자(가로) — 칸 안 어디든
+            const scrolls = [root, ...root.querySelectorAll("*")].filter(
+              (e) =>
+                shown(e) &&
+                ["auto", "scroll"].includes(getComputedStyle(e).overflowX) &&
+                e.scrollWidth - e.clientWidth > 1
+            ).length
+            // 보이는 같음/다름 배지(열 너비를 잡는 숨은 겹침은 빼고)
+            const badges = [
+              ...root.querySelectorAll('[data-slot="status-badge"]'),
+            ].filter((b) => shown(b) && !b.closest('[aria-hidden="true"]'))
+            const out = badges.filter(
+              (b) => b.getBoundingClientRect().right > box.right + 0.5
+            ).length
+            return {
+              scrolls,
+              badges: badges.map((b) => b.textContent.trim()),
+              out,
+              w: box.width,
+            }
+          })
+          t.near(m.w, 384, 0.5, "칸 384")
+          t.eq(m.scrolls, 0, "가로로 넘쳐 스크롤되는 상자 0")
+          t.eq(
+            m.badges,
+            ["다름", "다름", "한쪽에 없음", "한쪽에 없음", "같음"],
+            "항목마다 같음/다름 글"
+          )
+          t.eq(m.out, 0, "배지가 칸 밖으로 나가지 않음")
+          t.eq(
+            await t.$("@drawer").getByRole("table").count(),
+            0,
+            "384 표는 읽기에도 없음"
+          )
+          t.eq(
+            await t.$("@drawer").getByRole("listitem").count(),
+            5,
+            "384 목록 항목"
+          )
+          t.eq(await t.$("@at480").getByRole("table").count(), 1, "480 표")
+          t.eq(
+            await t.$("@at480").getByRole("listitem").count(),
+            0,
+            "480 목록은 읽기에도 없음"
+          )
+        },
       "인쇄 — 넘침 풀림 · 바램 없음(UC-117-09)": async (t) => {
         await t.open()
         await t.page.emulateMedia({ media: "print" })

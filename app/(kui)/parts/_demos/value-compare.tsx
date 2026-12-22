@@ -140,10 +140,38 @@ export default function ValueCompareDemo() {
           ]}
         />
       </Section>
-      <Section id="narrow" title="부모 360 — 표 안에서 스크롤">
+      <Section
+        id="narrow-list"
+        title="좁은 칸(부모 480 아래) — 항목마다 이름 · 두 값 · 같음/다름 글(기본 narrow list)"
+        note="드로어 패널 너비 384 · 480부터는 표"
+      >
+        <div className="demo-box" style={{ maxWidth: 384 }}>
+          <ValueCompare
+            data-testid="drawer"
+            label="드로어 안 비교"
+            leftLabel="내 입력"
+            rightLabel="저장된 값"
+            items={CONFLICT}
+          />
+        </div>
+        <div className="demo-box" style={{ maxWidth: 480 }}>
+          <ValueCompare
+            data-testid="at480"
+            label="480 비교"
+            leftLabel="내 입력"
+            rightLabel="저장된 값"
+            items={CONFLICT}
+          />
+        </div>
+      </Section>
+      <Section
+        id="narrow"
+        title="부모 360 · narrow scroll — 늘 표 · 표 안에서 스크롤"
+      >
         <div className="demo-box" style={{ maxWidth: 360 }}>
           <ValueCompare
             data-testid="narrow"
+            narrow="scroll"
             label="좁은 비교"
             leftLabel="내 입력"
             rightLabel="저장된 값"
