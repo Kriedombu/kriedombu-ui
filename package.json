@@ -122,7 +122,7 @@
     "check:short-classes": "node scripts/check-short-classes.mjs",
     "check:overrides": "node scripts/check-overrides.mjs",
     "lint-data": "node scripts/lint-data.mjs",
-    "check:kit": "node scripts/lint-data.mjs --check && node --test scripts/lint-kit.test.mjs scripts/measure-assembly.test.mjs scripts/gate-run.test.mjs scripts/line-timeout.test.mjs scripts/date-text.test.mjs scripts/product-ratio.test.mjs scripts/bottom-nav-items.test.mjs scripts/vivid-count.test.mjs",
+    "check:kit": "node scripts/lint-data.mjs --check && node --test scripts/lint-kit.test.mjs scripts/measure-assembly.test.mjs scripts/gate-run.test.mjs scripts/line-timeout.test.mjs scripts/date-text.test.mjs scripts/product-ratio.test.mjs scripts/bottom-nav-items.test.mjs scripts/vivid-count.test.mjs scripts/visual-shot.test.mjs",
     "check:render-kit": "node scripts/check-render-kit.mjs",
     "check:examples-app": "node scripts/check-examples-app.mjs",
     "measure:assembly": "node scripts/measure-assembly.mjs",

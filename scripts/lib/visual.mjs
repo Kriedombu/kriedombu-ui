@@ -347,7 +347,7 @@ const scrollState = (locator) =>
  *  스크롤 직후에 넣으면 72장 중 11장, 두 프레임(settle) 뒤에 넣으면 616장 중 1장이 옛 그림이었다(게이트 기록 2026-11-29). 그래서 같은 차례를 직접 밟는다:
  *  ① 스크롤해 보이게(locator.screenshot 안의 것과 같은 Playwright 스크롤) ② 무엇이 굴렀으면 SCROLL_REST_MS 쉼 + settle
  *  ③ 다시 그리기(repaint) ④ 상자 + 창 스크롤로 문서 위치(Playwright와 같은 정수 상자 — enclosingIntRect)
- *  ⑤ Page.captureScreenshot(창에 들어가면 창 밖 찍기 없음 · 배율 1 — scale "css" · 기기 배율 1). 모션 끄기 · 글자 커서 숨기기는 FREEZE_CSS가 이미 함 */
+ *  ⑤ Page.captureScreenshot(요소가 창 안에 다 있으면 창 밖 찍기 없음 · 배율 1 — scale "css" · 기기 배율 1). 모션 끄기 · 글자 커서 숨기기는 FREEZE_CSS가 이미 함 */
 async function capture(locator) {
   const page = locator.page()
   if (page.context().browser()?.browserType().name() !== "chromium")
@@ -364,7 +364,14 @@ async function capture(locator) {
   if (!box || !box.width || !box.height)
     throw new Error("찍을 요소가 보이지 않거나 크기가 0이다")
   const view = page.viewportSize() ?? VIEWPORT
-  const fits = box.width <= view.width && box.height <= view.height
+  // 크기만이 아니라 위치도 — 끝이 창 밖이면 창 밖 찍기. 문서 위 여백(scroll-padding-top — 데모 셸의 붙은 머리줄)이 있으면 브라우저는
+  //   위 끝을 그 여백에 맞춰 굴려, 창보다 작은 요소도 아래가 창 밖에 남는다. 창 밖 찍기 없이 찍으면 그 부분(특히 iframe)이 흰 채 찍혔다
+  //   (123 bottom-nav 360 — y 76 + 높이 773 > 창 800 → 아래 49px의 막대가 잘림 · 결정 239 · scripts/visual-shot.test.mjs)
+  const fits =
+    box.x >= 0 &&
+    box.y >= 0 &&
+    Math.ceil(box.x + box.width) <= view.width &&
+    Math.ceil(box.y + box.height) <= view.height
   const [sx, sy] = await page.evaluate(() => [scrollX, scrollY])
   const x = Math.floor(box.x + sx + 1e-3)
   const y = Math.floor(box.y + sy + 1e-3)
