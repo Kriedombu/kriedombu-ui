@@ -86,6 +86,13 @@
       },
       "description": "트리거에 붙는 걸린 조건 수 — 0이면 없음"
     },
+    "returnFocus": {
+      "required": false,
+      "tsType": {
+        "name": "RefObject<HTMLElement | null>"
+      },
+      "description": "연 요소가 사라졌을 때 포커스가 갈 위치 — 없으면 첫 메뉴 링크 · 본문"
+    },
     "hasHandle": {
       "required": false,
       "tsType": {
@@ -125,7 +132,7 @@
     {
       "id": "bottom-sheet--3",
       "name": "데모 앱 /parts/bottom-sheet",
-      "snippet": "import { BottomSheet, Button } from \"kriedombu-ui\"\n\n<BottomSheet\n  trigger={<Button variant=\"outline\">100줄</Button>}\n  title={KO60}\n  footer={\n    <>\n      <Button variant=\"outline\">초기화</Button>\n      <Button slot=\"close\">100개 보기</Button>\n    </>\n  }\n>\n  {Array.from({ length: 100 }, (_, i) => (\n    <p key={i}>{i % 10 ? `줄 ${i + 1}` : `${KO60} ${EN60}`}</p>\n  ))}\n</BottomSheet>"
+      "snippet": "import { BottomSheet, Button } from \"kriedombu-ui\"\n\n<BottomSheet\n  isOpen={openRow !== null}\n  onOpenChange={(v) => {\n    if (!v) setOpenRow(null)\n  }}\n  title={`${openRow ?? \"\"} 주문 상세`}\n  returnFocus={tab}\n  footer={\n    <Button\n      variant=\"danger\"\n      onPress={() => {\n        setRows((x) => x.filter((y) => y !== openRow))\n        setOpenRow(null)\n      }}\n    >\n      주문 삭제\n    </Button>\n  }\n>\n  주문 내용\n</BottomSheet>"
     }
   ]
 }

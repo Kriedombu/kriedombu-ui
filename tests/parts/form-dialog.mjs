@@ -1,5 +1,5 @@
 // 57 FormDialog — 명세 50의 테스트 케이스 · UC-57 · UC-가-09 · 10
-import { K, WAIT_MS, busyBeside } from "../lib.mjs"
+import { K, SZ, WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -94,7 +94,11 @@ const suites = [
         t.near(x.y - d.y, 8, 0.6, "위 8")
         t.near(d.right - x.right, 8, 0.6, "끝 8")
         t.eq(await t.css(X, "border-top-left-radius"), "4px", "radius")
-        t.eq(await t.$(X).getAttribute("aria-label"), "창 닫기", "이름")
+        t.eq(
+          await t.$(X).getAttribute("aria-label"),
+          "담당자 정보 닫기",
+          "이름"
+        )
         await t.$(X).hover()
         await t.wait(200)
         t.eq(
@@ -113,6 +117,109 @@ const suites = [
         await t.page.keyboard.press("Shift+Tab")
         t.eq(await t.css(X, "outline-width"), "2px", "포커스 링")
       },
+      "× 이름 — 「제목 닫기」 · closeLabel · 이름이 「닫기」뿐인 버튼 0":
+        async (t) => {
+          await t.open()
+          for (const [id, want] of [
+            ["described", "예약 닫기"],
+            ["blocked", "권한 창 닫기"],
+          ]) {
+            await open(t, id)
+            t.eq(await t.$(X).getAttribute("aria-label"), want, id)
+            t.eq(
+              await t.page
+                .locator(DLG)
+                .getByRole("button", { name: "닫기", exact: true })
+                .count(),
+              0,
+              `${id} 「닫기」 0`
+            )
+            await t.page.keyboard.press("Escape")
+            await gone(t, S)
+          }
+        },
+      "설명 — 제목 아래 한 줄 · x 크기 · muted · 다이얼로그의 설명": async (
+        t
+      ) => {
+        await t.open({ theme: "web", density: "compact" })
+        await open(t, "described")
+        const n = await named(t, DLG)
+        t.eq(
+          [n.role, n.name, n.description],
+          ["dialog", "예약", "예약은 방문 하루 전까지 바꿀 수 있습니다."],
+          "역할 · 이름 · 설명"
+        )
+        const D = `${DLG} [data-slot="dialog-description"]`
+        t.eq(await t.css(D, "font-size"), `${SZ.compact.x}px`, "크기")
+        t.eq(await t.css(D, "color"), await t.token(D, "muted"), "색")
+        const title = await t.rect(`${DLG} .kui-dialog-title`)
+        const d = await t.rect(D)
+        t.ok(d.y >= title.bottom - 0.5, "제목 아래")
+        t.near(d.x, title.x, 0.6, "제목과 같은 시작")
+        t.ok(d.bottom <= (await t.rect(`${DLG} form`)).y + 0.5, "본문 위")
+        await t.page.keyboard.press("Escape")
+        await gone(t, S)
+      },
+      "보내기 잠금 — 이유 글 · 버튼이 포커스를 받고 이유로 읽힘 · Enter · 누름 모두 onSubmit 0":
+        async (t) => {
+          await t.open({ theme: "web" })
+          await open(t, "blocked")
+          const R = `${DLG} [data-slot="form-submit-reason"]`
+          const why = "관리자만 담당자를 바꿀 수 있습니다."
+          t.ok(await t.$(R).isVisible(), "이유 보임")
+          t.eq((await t.$(R).textContent()).trim(), why, "이유 글")
+          t.eq(await t.$(SAVE).getAttribute("aria-disabled"), "true", "흐림")
+          t.eq((await named(t, SAVE)).description, why, "설명")
+          t.ok((await t.rect(R)).y >= (await t.rect(SAVE)).bottom, "버튼 아래")
+          // 필드에서 Enter(암묵 제출) · 버튼 누름 · 버튼에서 Enter — 셋 다 보내지 않는다. 보냈으면 닫혀 아래 포커스 확인이 실패한다
+          await t.$("@blocked-name").focus()
+          await t.page.keyboard.press("Enter")
+          await t.$(SAVE).click({ force: true })
+          await t.$(CAN).focus()
+          await t.page.keyboard.press("Tab")
+          t.eq(await focus(t), "form-submit", "포커스 받음")
+          await t.page.keyboard.press("Enter")
+          t.eq(await count(t, S), 1, "열린 채")
+          // 닫기를 울타리로 — 보낸 것이 있었으면 그 갱신이 닫기보다 먼저 그려진다
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+          t.eq(await num(t, "blocked-n"), "0", "onSubmit 0")
+          await open(t, "blocked-plain")
+          t.eq(
+            await t.$(SAVE).evaluate((e) => e.disabled),
+            true,
+            "이유 없으면 네이티브 비활성"
+          )
+          t.eq(
+            await t.page
+              .locator(`${DLG} [data-slot="form-submit-reason"]`)
+              .count(),
+            0,
+            "이유 글 없음"
+          )
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+        },
+      "보내기 잠금 — 좁은 너비 360에서 버튼 같은 너비 · 이유 글 넘침 0":
+        Object.assign(
+          async (t) => {
+            await t.open()
+            await open(t, "blocked")
+            t.eq(await t.overflow(), 0, "넘침")
+            t.near(
+              (await t.rect(SAVE)).w,
+              (await t.rect(CAN)).w,
+              0.6,
+              "같은 너비"
+            )
+            const f = await t.rect(`${DLG} .kui-dialog-footer`)
+            const g = await t.rect(`${DLG} .kui-button-group`)
+            t.near(g.w, f.w, 0.6, "버튼 그룹이 너비를 채움")
+          },
+          { context: { viewport: { width: 360, height: 800 } } }
+        ),
+      "열린 채 axe — 설명": openAxe((t) => open(t, "described")),
+      "열린 채 axe — 보내기 잠금": openAxe((t) => open(t, "blocked")),
       "안 바꿈 — 넷 다 바로 닫힘 · 안내 0 · 포커스 연 버튼(UC-57-02)": async (
         t
       ) => {

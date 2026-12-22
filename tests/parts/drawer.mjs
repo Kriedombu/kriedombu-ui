@@ -1,4 +1,6 @@
 // 58 Drawer — 명세 50의 테스트 케이스 · UC-58
+import { FIXED } from "../../components/tokens/source.mjs"
+import { SZ } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -296,6 +298,66 @@ const suites = [
         await gone(t, S)
         await focusIs(t, "outside")
       },
+      "넉넉 밀도 스코프 — × c-h-sm 정사각 · 위와 끝에서 8 · 헤더 행이 ×를 비킴":
+        async (t) => {
+          await t.open({ density: "compact" })
+          await open(t, "scoped")
+          const r = SZ.roomy
+          const x = await t.rect(X)
+          t.eq([x.w, x.h], [r["c-h-sm"], r["c-h-sm"]], "×")
+          const d = await t.rect(DLG)
+          t.near(x.y - d.y, 8, 0.6, "위 8")
+          t.near(d.right - x.right, 8, 0.6, "끝 8")
+          t.eq(
+            await t.css(`${DLG} .kui-dialog-header`, "padding-right"),
+            `${8 + r["c-h-sm"] + 4 - r.dlg}px`,
+            "헤더 행 끝 여백"
+          )
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+        },
+      "넓은 드로어(size wide) — 1280에서 640 · 360에서 화면 85% · 너비 토큰":
+        async (t) => {
+          for (const [w, want] of [
+            [1280, FIXED["sheet-wide"][0]],
+            [360, 306],
+          ]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            await open(t, "size-wide")
+            const d = await t.rect(DLG)
+            t.near(d.w, want, 0.6, `${w} 너비`)
+            t.near(d.right, w, 0.5, `${w} 오른쪽`)
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+            t.eq(await t.$(DLG).getAttribute("data-size"), "wide", "data-size")
+            await t.page.keyboard.press("Escape")
+            await gone(t, S)
+          }
+          const SIZES = ["menu", "panel", "panel-up", "wide"]
+          t.eq(
+            await t.page.evaluate(
+              (ks) =>
+                ks.map((k) =>
+                  getComputedStyle(document.documentElement)
+                    .getPropertyValue(`--kui-sheet-${k}`)
+                    .trim()
+                ),
+              SIZES
+            ),
+            SIZES.map((k) => `${FIXED[`sheet-${k}`]?.[0]}px`),
+            "너비 토큰"
+          )
+        },
+      "목록 항목에서 연 드로어 — 닫으며 그 항목을 삭제하면 returnFocus(첫 메뉴 링크가 아님)":
+        async (t) => {
+          await t.open()
+          await open(t, "rows-가")
+          await t.$("@rows-remove").click()
+          await gone(t, S)
+          t.eq(await t.page.locator('[data-testid="rows-가"]').count(), 0, "줄")
+          await focusIs(t, "rows-tab", "returnFocus")
+          t.eq(await isCovered(t), false, "표지")
+        },
       "뒤로 가기에 화면이 옮겨지고 닫힘": async (t) => {
         await comeFrom(t, "drawer")
         await open(t, "filter")
@@ -510,6 +572,7 @@ const suites = [
       "열린 채 axe — 필터": openAxe((t) => open(t, "filter")),
       "열린 채 axe — 메뉴": openAxe((t) => open(t, "menu")),
       "열린 채 axe — 긴 본문": openAxe((t) => open(t, "long-panel")),
+      "열린 채 axe — 넓은 드로어": openAxe((t) => open(t, "size-wide")),
       "안의 패널은 선 · 바탕 없음 · 얼럿은 상태 바탕 그대로(네 테마 — 드로어 바탕과 패널 바탕이 다크에서 다름)":
         async (t) => {
           for (const theme of ["web", "admin"])

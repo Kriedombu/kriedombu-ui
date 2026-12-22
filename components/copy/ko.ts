@@ -497,6 +497,8 @@ export const ko = {
     cancel: "취소",
     pending: "저장 중",
     close: "창 닫기",
+    /** × 이름 — 제목이 글일 때(58 드로어의 drawer.close와 같은 패턴) */
+    closeOf: (title: string) => `${title} 닫기`,
     leaveTitle: "이 창을 닫으시겠습니까?",
     leaveBody: "입력한 내용은 저장되지 않습니다.",
     leaveStay: "계속 입력",

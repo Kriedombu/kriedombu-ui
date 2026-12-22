@@ -5,6 +5,7 @@
 import { Modal } from "@heroui/react"
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type FormEvent,
@@ -15,6 +16,7 @@ import {
 import { holdAsk, useLeaveGuard } from "../behavior/leave-guard-store.ts"
 import { Button, type SpinnerPlacement } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
+import { WithReason } from "../button/with-reason.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
@@ -45,6 +47,10 @@ type Common = DomProps &
     footer?: ReactNode
     /** 연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문) */
     returnFocus?: RefObject<HTMLElement | null>
+    /** 제목 아래 한 줄 설명 — 다이얼로그의 설명(aria-describedby · Radix Dialog.Description) */
+    description?: ReactNode
+    /** × 이름 — 없으면 제목이 글이면 「{제목} 닫기」, 아니면 「창 닫기」 */
+    closeLabel?: string
   }
 export type FormDialogProps = Common &
   (
@@ -65,10 +71,16 @@ export type FormDialogProps = Common &
         tone?: "primary" | "danger"
         /** 거절 이유 — 본문 끝 */
         error?: DialogError | null
+        /** 보내기 잠금 — 저장 버튼 누름 · 필드의 Enter 모두 보내지 않음 */
+        isSubmitDisabled?: boolean
+        /** 잠근 이유 — 저장 버튼 아래 보이는 글. 있으면 버튼은 흐린 채 포커스를 받고 이유와 함께 읽힘(없으면 비활성) */
+        disabledReason?: string
       }
     | { kind: "info"; onSubmit?: undefined }
   )
 type FormProps = Extract<FormDialogProps, { kind?: "form" }>
+
+const isDev = process.env.NODE_ENV !== "production"
 
 const FIELD = [
   "[data-focus-target]",
@@ -90,6 +102,8 @@ function FormContent({
   cancel,
   tone = "primary",
   error,
+  isSubmitDisabled = false,
+  disabledReason,
   isWorking,
   setBusy,
   onDone,
@@ -124,7 +138,8 @@ function FormContent({
     // 안에서 연 다른 다이얼로그의 폼이 낸 것은 이 폼의 일이 아니다(포털도 React 트리로 올라온다)
     if (e.target !== e.currentTarget) return
     e.preventDefault()
-    if (running.current || isWorking) return
+    // 잠금 — aria-disabled 버튼의 누름 · 필드의 Enter(암묵 제출)도 여기로 온다
+    if (isSubmitDisabled || running.current || isWorking) return
     running.current = true
     failure.start()
     setBusy(true)
@@ -147,6 +162,39 @@ function FormContent({
     else failure.fail()
   }
 
+  // 잠근 이유가 있으면 페이지 템플릿 주요 액션과 같은 패턴 — 흐린 채 포커스를 받고 이유와 함께 읽힘. 이유가 없으면 비활성
+  const reason = isSubmitDisabled && disabledReason ? disabledReason : undefined
+  const buttons = (reasonId?: string) => (
+    <ButtonGroup>
+      <Button
+        variant="outline"
+        data-slot="form-cancel"
+        isDisabled={isWorking}
+        onPress={onCancel}
+      >
+        {cancel ?? copy.form.cancel}
+      </Button>
+      <Button
+        type="submit"
+        variant={tone === "danger" ? "danger" : "primary"}
+        data-slot="form-submit"
+        {...(reasonId
+          ? {
+              "aria-disabled": "true",
+              "aria-describedby": reasonId,
+              "data-blocked": "",
+            }
+          : { isDisabled: (isSubmitDisabled && !isWorking) || undefined })}
+        isPending={isWorking}
+        pendingLabel={pendingLabel ?? copy.form.pending}
+        showPendingLabel
+        spinnerPlacement={spinnerPlacement}
+      >
+        {submitLabel ?? copy.form.save}
+      </Button>
+    </ButtonGroup>
+  )
+
   return (
     <form
       noValidate
@@ -164,27 +212,15 @@ function FormContent({
       </DialogBody>
       <Modal.Footer className="kui-dialog-footer">
         {footer && <div className="kui-dialog-extra">{footer}</div>}
-        <ButtonGroup>
-          <Button
-            variant="outline"
-            data-slot="form-cancel"
-            isDisabled={isWorking}
-            onPress={onCancel}
-          >
-            {cancel ?? copy.form.cancel}
-          </Button>
-          <Button
-            type="submit"
-            variant={tone === "danger" ? "danger" : "primary"}
-            data-slot="form-submit"
-            isPending={isWorking}
-            pendingLabel={pendingLabel ?? copy.form.pending}
-            showPendingLabel
-            spinnerPlacement={spinnerPlacement}
-          >
-            {submitLabel ?? copy.form.save}
-          </Button>
-        </ButtonGroup>
+        {reason ? (
+          <WithReason
+            slot="form-submit-reason"
+            reason={reason}
+            render={buttons}
+          />
+        ) : (
+          buttons()
+        )}
       </Modal.Footer>
     </form>
   )
@@ -201,6 +237,8 @@ export function FormDialog(props: FormDialogProps) {
     children,
     footer,
     returnFocus,
+    description,
+    closeLabel,
     ...rest
   } = props
   const form = props.kind === "info" ? null : props
@@ -209,6 +247,25 @@ export function FormDialog(props: FormDialogProps) {
   const [busy, setBusy] = useState(false)
   const [isAsking, setAsking] = useRenderState(false)
   const lastField = useRef<HTMLElement | null>(null)
+  const descId = useId()
+  // × 이름 — 스크린 리더 목록에서 바닥의 취소와 갈리게 제목을 붙인다(58 드로어와 같은 패턴)
+  const xLabel =
+    closeLabel ??
+    (typeof title === "string" ? copy.form.closeOf(title) : copy.form.close)
+  const cancelText = form?.cancel
+  useEffect(() => {
+    if (!isDev || cancelText === undefined) return
+    // 보내지 않고 닫는 버튼은 「취소」(Carbon Modal) — ×의 이름 · 이탈 확인의 닫기와 같은 글이면 둘이 한 이름으로 걸린다
+    if (cancelText === xLabel || cancelText === copy.form.leaveGo)
+      console.warn(
+        `kriedombu-ui FormDialog: cancel 「${cancelText}」이 × 이름(「${xLabel}」) · 이탈 확인의 「${copy.form.leaveGo}」와 겹칩니다 — 보내지 않고 닫는 버튼은 기본 「${copy.form.cancel}」을 쓰십시오(Carbon Modal).`
+      )
+  }, [cancelText, xLabel, copy])
+  // 앱이 준 설명 이름 뒤에 제목 아래 설명
+  const describedBy =
+    [rest["aria-describedby"], description ? descId : undefined]
+      .filter((x) => x !== undefined && x !== false && x !== "")
+      .join(" ") || undefined
   const isLeaving = useRef(false)
   const isWorking = form ? (form.isPending ?? busy) : false
   const isDirty = Boolean(form?.isDirty)
@@ -257,16 +314,26 @@ export function FormDialog(props: FormDialogProps) {
         <Modal.Container placement="center" className="kui-dialog-container">
           <Modal.Dialog
             {...domProps(rest, "form-dialog")}
+            aria-describedby={describedBy}
             data-kind={form ? "form" : "info"}
             className="kui-dialog"
           >
             <DialogLife onElement={overlay.setDialog} />
-            <DialogX label={copy.form.close} isDisabled={isWorking} />
+            <DialogX label={xLabel} isDisabled={isWorking} />
             <Modal.Header className="kui-dialog-header" data-close="">
               <Modal.Heading className="kui-dialog-title">
                 {title}
               </Modal.Heading>
             </Modal.Header>
+            {description && (
+              <p
+                id={descId}
+                className="kui-dialog-desc"
+                data-slot="dialog-description"
+              >
+                {description}
+              </p>
+            )}
             {form ? (
               <FormContent
                 {...form}

@@ -36,9 +36,15 @@
     gap: var(--kui-space-2);
     min-width: 0;
   }
-  /* × 위치 — 위와 끝에서 8 · 28 정사각 */
+  /* × 위치 — 위와 끝에서 8 · c-h-sm 정사각(밀도별 28 · 32 · 40). 헤더 행은 × 자리(8 + × + 사이 4)에서 다이얼로그 여백을 뺀 만큼 비운다 */
   .kui-dialog-header[data-close] {
-    padding-inline-end: max(0px, calc(var(--kui-space-7) - var(--kui-dlg)));
+    padding-inline-end: max(
+      0px,
+      calc(
+        var(--kui-space-2) + var(--kui-c-h-sm) + var(--kui-space-1) -
+          var(--kui-dlg)
+      )
+    );
   }
   .kui-dialog-icon {
     flex: none;
@@ -64,6 +70,16 @@
     line-height: var(--kui-s-lh);
     font-weight: var(--kui-weight-strong);
     color: var(--foreground);
+    overflow-wrap: anywhere;
+  }
+  /* 57 설명 — 제목 아래 한 줄 · 보조 글(Radix Themes Dialog.Description · 필드 설명과 같은 x · muted) */
+  .kui-dialog-desc {
+    flex: none;
+    min-width: 0;
+    margin: var(--kui-space-1) 0 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
     overflow-wrap: anywhere;
   }
   .kui-dialog-form,
@@ -138,8 +154,16 @@
     margin-top: var(--kui-space-4);
     padding: 0;
   }
-  .kui-dialog-footer > .kui-button-group {
+  .kui-dialog-footer > .kui-button-group,
+  .kui-dialog-footer > .kui-page-reason-wrap {
     flex: 0 1 auto;
+  }
+  /* 잠근 이유가 있는 버튼 그룹 — 좁으면 버튼 그룹이 다른 다이얼로그처럼 너비를 채운다 */
+  @container kui (max-width: 480px) {
+    .kui-dialog-footer > .kui-page-reason-wrap {
+      flex: 1 1 100%;
+      align-items: stretch;
+    }
   }
   .kui-dialog-extra {
     margin-inline-end: auto;
@@ -153,8 +177,8 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    width: 28px;
-    height: 28px;
+    width: var(--kui-c-h-sm);
+    height: var(--kui-c-h-sm);
     padding: 0;
     border: 1px solid transparent;
     border-radius: var(--kui-c-r);
@@ -201,17 +225,22 @@
     outline: none;
   }
   .kui-sheet[data-size="panel"] {
-    width: 320px;
+    width: var(--kui-sheet-panel);
     max-width: 85vw;
   }
   .kui-sheet[data-size="menu"] {
-    width: 288px;
+    width: var(--kui-sheet-menu);
     max-width: 85vw;
   }
-  /* 640 · 384는 HeroUI가 굳힌 값(drawer.css) */
+  /* 넓은 드로어 — 표 · 긴 상세. 좁은 화면은 다른 크기와 같게 85% */
+  .kui-sheet[data-size="wide"] {
+    width: var(--kui-sheet-wide);
+    max-width: 85vw;
+  }
+  /* 640 위 너비에서 panel 384 — HeroUI가 굳힌 값(drawer.css sm:w-96). 미디어 조건에는 변수를 쓸 수 없어 640은 수로 */
   @media (min-width: 640px) {
     .kui-sheet[data-size="panel"] {
-      width: 384px;
+      width: var(--kui-sheet-panel-up);
     }
   }
   .kui-sheet[data-place="bottom"] {
@@ -250,7 +279,13 @@
   .kui-sheet[data-size="menu"] .kui-dialog-header[data-close],
   .kui-sheet[data-place="top"] .kui-dialog-header[data-close],
   .kui-sheet[data-place="bottom"] .kui-dialog-header[data-close] {
-    padding-inline-end: max(0px, calc(var(--kui-space-7) - var(--kui-gut)));
+    padding-inline-end: max(
+      0px,
+      calc(
+        var(--kui-space-2) + var(--kui-c-h-sm) + var(--kui-space-1) -
+          var(--kui-gut)
+      )
+    );
   }
   /* 본문은 세로 스크롤 — 끌어 닫기는 헤더 · 손잡이 · 아래 줄에서만(HeroUI drawer-body) */
   .kui-sheet-body {
@@ -258,6 +293,11 @@
   }
   .kui-sheet-handle {
     flex: none;
+  }
+  /* 손잡이 줄 — 밀도와 상관없는 고정 크기(HeroUI drawer 손잡이 값 그대로) */
+  .kui-sheet-handle [data-slot="drawer-handle-bar"] {
+    width: var(--kui-sheet-handle-w);
+    height: var(--kui-sheet-handle-h);
   }
   .kui-sheet .kui-dialog-header {
     min-height: 24px;
