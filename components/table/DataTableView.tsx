@@ -203,6 +203,11 @@ export function DataTableView({
   const fadeEdge = hasPin && width > 0 && width < NARROW ? "start" : "both"
   const head = columns.find((c) => c.isRowHeader) ?? columns[0]
   const headIndex = columns.indexOf(head)
+  // 열 숨김(hideBelow) — 첫 렌더(서버 · 하이드레이션 전 — 너비 0)는 모든 열을 그리고 CSS(컨테이너 쿼리)가 숨긴다.
+  // 너비를 잰 뒤에는 그 열을 react-aria 컬렉션에서도 뺀다 — display:none 셀에 화살표 포커스가 가지 않게. 정렬 상태(sortNow)는 그대로 둔다
+  const shown = columns.filter(
+    (c) => !(c.hideBelow && width > 0 && width < c.hideBelow)
+  )
   const sortable = (c: ViewColumn) =>
     canSort && Boolean(c.isSortable) && !isLoading
   const emptyNode = empty ?? <EmptyState title={copy.table.empty} />
@@ -263,6 +268,7 @@ export function DataTableView({
         className="kui-table-th"
         data-numeric={c.isNumeric ? "" : undefined}
         data-pinned={c.pin ? "" : undefined}
+        data-hide-below={c.hideBelow}
         style={c.width ? { width: c.width } : undefined}
       >
         {({ sortDirection }) => (
@@ -312,6 +318,7 @@ export function DataTableView({
     "data-numeric": c.isNumeric ? "" : undefined,
     "data-nowrap": c.isNowrap ? "" : undefined,
     "data-pinned": c.pin ? "" : undefined,
+    "data-hide-below": c.hideBelow,
   })
 
   const skeletonRowsWide = Array.from({ length: skeletonRows }, (_, i) => (
@@ -326,11 +333,11 @@ export function DataTableView({
         ...(selection
           ? [<Table.Cell key="__select" className="kui-table-td" />]
           : []),
-        ...columns.map((c, ci) => (
+        ...shown.map((c) => (
           <Table.Cell key={c.id} {...cellAttrs(c)}>
             <span className="kui-table-skeleton">
               <Skeleton
-                width={`${ci === headIndex ? SKELETON_W[i % SKELETON_W.length] : c.isNumeric ? 40 : 56}%`}
+                width={`${c === head ? SKELETON_W[i % SKELETON_W.length] : c.isNumeric ? 40 : 56}%`}
               />
             </span>
           </Table.Cell>
@@ -410,7 +417,7 @@ export function DataTableView({
                         </Table.Column>,
                       ]
                     : []),
-                  ...columns.map(header),
+                  ...shown.map(header),
                   ...(hasMenu
                     ? [
                         <Table.Column
@@ -463,9 +470,9 @@ export function DataTableView({
                                 </Table.Cell>,
                               ]
                             : []),
-                          ...columns.map((c, ci) => (
+                          ...shown.map((c) => (
                             <Table.Cell key={c.id} {...cellAttrs(c)}>
-                              {r.cells[ci]}
+                              {r.cells[columns.indexOf(c)]}
                             </Table.Cell>
                           )),
                           ...(hasMenu

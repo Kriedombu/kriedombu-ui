@@ -546,6 +546,47 @@ export function ClientSort() {
   )
 }
 
+/** 좁은 칸에서 덜 중요한 열을 숨김(hideBelow) — 표의 부모가 799면 800 아래에서 숨는 열(거래처)이 빠지고 화살표도 건너뜀 · 1024면 보임.
+ *  정렬 중인 열(금액)을 숨겨도 정렬 상태는 그대로 — 다시 넓어지면 같은 방향 표시 */
+export function HideBelowTables() {
+  const cols = baseColumns((o) => `${PATH}?current=${o.id}`)
+  const [sort, setSort] = useState<TableSort>({
+    column: "amt",
+    direction: "descending",
+  })
+  const hide = (id: string): Column<Order>[] =>
+    cols.map((c) => (c.id === id ? { ...c, hideBelow: 800 } : c))
+  const hideCo = hide("co")
+  const hideAmt = hide("amt")
+  return (
+    <>
+      <div className="demo-scroll" data-scroll-x="">
+        {[799, 1024].map((w) => (
+          <div key={w} className="demo-box" style={{ width: w }}>
+            <DataTable
+              data-testid={`hide-${w}`}
+              label={`덜 중요한 열 숨김 · 너비 ${w}`}
+              columns={hideCo}
+              rows={ORDERS.slice(0, 3)}
+            />
+          </div>
+        ))}
+      </div>
+      {/* 칸 너비 = 섹션 너비(최대 1024) — 화면을 좁히면 800 아래로 */}
+      <div className="demo-box" style={{ maxWidth: 1024 }}>
+        <DataTable
+          data-testid="hide-sorted"
+          label="정렬 중인 열 숨김"
+          columns={hideAmt}
+          rows={sortRows(ORDERS.slice(0, 4), sort)}
+          sort={sort}
+          onSortChange={setSort}
+        />
+      </div>
+    </>
+  )
+}
+
 export function Sections() {
   return (
     <>
@@ -576,6 +617,13 @@ export function Sections() {
       </Section>
       <Section id="narrow" title="좁은 너비 — 리스트 · 가로 스크롤 · 고정 열">
         <NarrowTables />
+      </Section>
+      <Section
+        id="hide-below"
+        title="덜 중요한 열 숨김(hideBelow) — 표의 부모 너비가 그 값 아래면 열이 빠짐"
+        note="숨긴 값은 상세 화면에도 있어야 합니다 · 행 머리 열 · 고정 열은 숨기지 않음"
+      >
+        <HideBelowTables />
       </Section>
       <Section id="flush" title="패널 안(flush)">
         <FlushTable />

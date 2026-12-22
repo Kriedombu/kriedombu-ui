@@ -138,12 +138,21 @@ const APPLICATIONS = Array.from({ length: 30 }, (_, i) => ({
   title: `신청서 ${i + 1}`,
 }))
 
-/** 목록 옆 상세(800부터 화면 높이 템플릿 · 영역마다 따로 스크롤) */
+/** 목록 옆 상세(800부터 화면 높이 템플릿 · 영역마다 따로 스크롤) — 머리 액션(보조 셋 — 좁으면 「더보기」 하나)이 셸 안에서도 접히는지 */
 function ListDetail() {
   return (
     <ListDetailPage
       data-testid="list-detail"
       header={{ title: "신청서", meta: `전체 ${APPLICATIONS.length}건` }}
+      primaryAction={{
+        label: "신청서 등록",
+        href: HERE("admin-frame", "?at=new"),
+      }}
+      secondaryActions={[
+        { label: "내보내기", onPress: () => {} },
+        { label: "일괄 승인", onPress: () => {} },
+        { label: "보관함", href: HERE("admin-frame", "?at=archive") },
+      ]}
       list={{
         label: "신청서 목록",
         children: (
@@ -561,9 +570,34 @@ export function FrameDemo({
         </Scope>
       </NextNavLocation>
     )
+  const footer = q.body?.startsWith("footer")
   return (
-    <PlainFrame data-testid="frame">
-      {q.body === "error" ? (
+    <PlainFrame
+      data-testid="frame"
+      footer={
+        footer
+          ? {
+              "data-testid": "plain-footer",
+              children: "데모 상점 · 고객센터 1588-0000",
+              strip: {
+                label: "데모 안내",
+                text: "체험판입니다 — 입력한 값은 저장되지 않습니다",
+                shortText: "체험판 — 저장되지 않습니다",
+              },
+            }
+          : undefined
+      }
+    >
+      {q.body === "footer-long" ? (
+        <FocusPage header={{ title: "긴 안내" }}>
+          {Array.from({ length: 24 }, (_, i) => (
+            <p key={i}>
+              안내 {i + 1} — 바닥은 내용 뒤에 섭니다. 내용이 화면보다 길면
+              내려야 바닥이 보입니다.
+            </p>
+          ))}
+        </FocusPage>
+      ) : q.body === "error" || q.body === "footer-error" ? (
         <ErrorState
           variant="page"
           code={404}

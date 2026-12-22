@@ -1537,8 +1537,88 @@ const plainFrame = {
     "plain-frame 영역 순서 main — main 하나 · id=main · 컴포넌트 페이지 main도 하나":
       regionOrder(["main"]),
     "plain-frame 너비 360 — 템플릿 안 가로 넘침 0": narrowNoOverflow,
+    "plain-frame 바닥(footer) 짧은 내용 — 1280×800(FocusPage · 오류 페이지) · 1920×1080: 바닥 아래 끝 = 화면 아래 끝 · 세로 넘침 0 · 밴드는 칸 끝까지 · 줄은 --gut 안":
+      async (t) => {
+        for (const [w, h, bodies] of [
+          [1280, 800, ["footer", "footer-error"]],
+          [1920, 1080, ["footer"]],
+        ]) {
+          await t.page.setViewportSize({ width: w, height: h })
+          for (const body of bodies) {
+            await openReady(
+              t.page,
+              `${t.base}/frame-demo/plain-frame?body=${body}`
+            )
+            const m = await plainFoot(t)
+            const at = `${w}×${h} ${body}`
+            t.near(m.bottom, m.vh, 1, `${at} 바닥 아래 끝 = 화면 아래 끝`)
+            t.ok(m.over <= 0, `${at} 세로 넘침 ${m.over}`)
+            t.ok(
+              m.overlap <= 0.5,
+              `${at} 바닥이 내용과 겹치지 않음 ${m.overlap}`
+            )
+            t.near(m.stripL, 0, 0.5, `${at} 밴드 왼쪽 = 칸 끝`)
+            t.near(m.stripR, m.vw, 0.5, `${at} 밴드 오른쪽 = 칸 끝`)
+            t.near(m.linePad, m.gut, 0.5, `${at} 줄 왼쪽 여백 = --gut`)
+          }
+        }
+      },
+    "plain-frame 바닥(footer) 긴 내용 — 바닥은 내용 뒤(겹침 없음) · 내려야 보임 · 바닥이 없으면 지금 그림 그대로(flex 아님)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await openReady(
+          t.page,
+          `${t.base}/frame-demo/plain-frame?body=footer-long`
+        )
+        const m = await plainFoot(t)
+        t.ok(m.over > 0, `긴 내용은 내림 ${m.over}`)
+        t.ok(m.top >= m.vh, `바닥은 첫 화면 밖 ${m.top} ≥ ${m.vh}`)
+        t.ok(m.overlap <= 0.5, `겹침 없음 ${m.overlap}`)
+        t.near(m.docBottom, m.bottom, 1, "바닥 = 문서 끝")
+        await openReady(t.page, `${t.base}/frame-demo/plain-frame`)
+        t.eq(
+          await t.page
+            .locator('[data-slot="plain-frame"]')
+            .evaluate((e) => [
+              getComputedStyle(e).display,
+              e.hasAttribute("data-footer"),
+            ]),
+          ["block", false],
+          "바닥 없음 — 그대로"
+        )
+      },
   },
 }
+
+/** 셸 없는 템플릿 바닥의 자리 — 문서 기준 위 · 아래(스크롤 0) · 앞 내용과 겹침 · 밴드 좌우 · 줄 여백 · 세로 넘침 */
+const plainFoot = (t) =>
+  t.page.evaluate(() => {
+    const d = document.documentElement
+    const foot = document.querySelector('[data-testid="plain-footer"]')
+    const f = foot.getBoundingClientRect()
+    const prev = foot.previousElementSibling.getBoundingClientRect()
+    const strip = foot.querySelector('[role="region"]').getBoundingClientRect()
+    const line = foot.querySelector(".kui-plain-foot-line")
+    const probe = document.createElement("i")
+    probe.style.cssText =
+      "position:absolute;visibility:hidden;width:var(--kui-gut)"
+    line.append(probe)
+    const gut = probe.getBoundingClientRect().width
+    probe.remove()
+    return {
+      top: f.top + scrollY,
+      bottom: f.bottom + scrollY,
+      docBottom: d.scrollHeight,
+      overlap: prev.bottom - f.top,
+      vh: innerHeight,
+      vw: d.clientWidth,
+      over: d.scrollHeight - d.clientHeight,
+      stripL: strip.left,
+      stripR: strip.right,
+      linePad: parseFloat(getComputedStyle(line).paddingLeft),
+      gut,
+    }
+  })
 
 const listPage = {
   slug: "list-page",
@@ -2686,8 +2766,125 @@ const listDetailPage = {
             "axe"
           )
       },
+    "list-detail-page 상세 칸 안쪽 여백(detail.variant 기본 inset) — 예제 페이지 1280 · 768 · 360 첫 자식 왼쪽 · 위 · 오른쪽 틈 ≥ card-p":
+      async (t) => {
+        for (const w of [1280, 768, 360]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await openReady(
+            t.page,
+            `${t.base}/examples/list-detail-page?id=ap-001`
+          )
+          const g = await panelGap(t, '[data-slot="list-detail-panel"]')
+          t.ok(g.cardP > 0, `${w} card-p ${g.cardP}`)
+          for (const k of ["left", "top", "right"])
+            t.ok(
+              g[k] >= g.cardP - 0.5,
+              `${w} ${k} 틈 ${g[k]} ≥ card-p ${g.cardP}`
+            )
+        }
+        // flush는 안쪽 여백 0 — 앱이 안에서 스크롤 칸 · 칸 끝까지 닿는 선을 그림
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open()
+        t.eq(
+          await t.css('[data-testid="ld-flush-panel"]', "padding-left"),
+          "0px",
+          "flush 여백 0"
+        )
+        const inset = await panelGap(t, '[data-testid="ld-panel"]')
+        t.near(
+          inset.left - 1,
+          inset.cardP,
+          0.5,
+          "inset 왼쪽 = 세로선 1 + card-p"
+        )
+      },
+    "list-detail-page 머리 액션 · 얼럿 1280 — 주요 액션은 헤더 행 · 보조 둘 + 「더보기」 · 얼럿은 머리 아래 전체 너비 칸(목록 · 상세 위)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        t.eq(
+          (await actionRow(t, "ld-actions")).map((b) => b.text),
+          ["내보내기", "일괄 승인", "더보기", "신청서 등록"],
+          "보조 둘 → 더보기 → 주"
+        )
+        const id = '[data-testid="ld-actions"]'
+        const head = await box(t, `${id} [data-slot="page-head"]`)
+        const notice = await box(t, `${id} [data-slot="list-detail-notice"]`)
+        const list = await box(t, `${id} [data-slot="list-detail-list"]`)
+        const panel = await box(t, '[data-testid="ld-actions-panel"]')
+        const grid = await box(t, `${id} .kui-list-detail-grid`)
+        t.ok(notice.y >= head.y + head.h - 0.5, "얼럿은 머리 아래")
+        t.ok(list.y >= notice.y + notice.h - 0.5, "목록은 얼럿 아래")
+        t.ok(panel.y >= notice.y + notice.h - 0.5, "상세는 얼럿 아래")
+        t.near(notice.w, grid.w, 0.5, "얼럿 칸은 전체 너비")
+        t.ok(
+          (await t.$("@ld-notice").textContent()).includes(
+            "AP-002를 승인했습니다"
+          ),
+          "얼럿 글"
+        )
+      },
+    "list-detail-page 머리 액션 · 얼럿 360 — 보조 셋은 「더보기」 하나 + 주 · showDetail이면 머리 칸은 숨되 얼럿은 보임":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        t.eq(
+          (await actionRow(t, "ld-actions")).map((b) => b.text),
+          ["더보기", "신청서 등록"],
+          "좁으면 보조 셋은 더보기 하나"
+        )
+        await t.open({ detail: "1" })
+        const head = await t.rect(
+          '[data-testid="ld-actions"] .kui-list-detail-head'
+        )
+        t.ok(head.w <= 1 && head.h <= 1, `머리 칸 숨음 ${head.w}×${head.h}`)
+        const n = await t.rect('[data-testid="ld-notice"]')
+        t.ok(n.w > 200 && n.h > 0, `얼럿 보임 ${n.w}×${n.h}`)
+        t.eq(await shown(t, '[data-testid="ld-actions-panel"]'), true, "상세")
+        t.eq(await t.overflow(), 0, "넘침")
+      },
+    "list-detail-page 셸(AdminFrame) 안 머리 액션 — 1280 보조 둘 + 「더보기」 · 360 보조 셋은 「더보기」 하나 + 주(접기 규칙이 셸 안에서도 걸림)":
+      async (t) => {
+        for (const [w, want] of [
+          [1280, ["내보내기", "일괄 승인", "더보기", "신청서 등록"]],
+          [360, ["더보기", "신청서 등록"]],
+        ]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await openReady(
+            t.page,
+            `${t.base}/frame-demo/admin-frame?body=list-detail`
+          )
+          t.eq(
+            (await actionRow(t, "list-detail")).map((b) => b.text),
+            want,
+            `${w} 액션 줄`
+          )
+        }
+      },
   },
 }
+
+/** 상세 칸 안 첫 자식과 칸 경계 사이 틈 · 그 자리의 --kui-card-p 값(px) */
+const panelGap = (t, sel) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((p) => {
+      const probe = document.createElement("i")
+      probe.style.cssText =
+        "position:absolute;visibility:hidden;width:var(--kui-card-p)"
+      p.append(probe)
+      const cardP = probe.getBoundingClientRect().width
+      probe.remove()
+      const r = p.getBoundingClientRect()
+      const c = p.firstElementChild.getBoundingClientRect()
+      return {
+        cardP,
+        left: c.left - r.left,
+        top: c.top - r.top,
+        right: r.right - c.right,
+      }
+    })
 
 const documentPage = {
   slug: "document-page",

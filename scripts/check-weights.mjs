@@ -72,6 +72,7 @@ const PLACES = [
       ".kui-num[data-strong]",
       ".kui-rows-meta[data-strong]",
       ".kui-compare-table td[data-strong]",
+      ".kui-compare-list [data-strong]",
       ".kui-chart-center",
       '.kui-error[data-variant="page"] .kui-error-code',
     ],

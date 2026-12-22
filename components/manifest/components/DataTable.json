@@ -32,7 +32,7 @@
       "tsType": {
         "name": "Column<T>[]"
       },
-      "description": "열 정의 — { id, label, cell(row) }"
+      "description": "열 정의 — { id, label, cell(row) }. hideBelow(640 · 800 · 1024)는 표의 부모 너비가 그 값 아래면 그 열을 뺌(덜 중요한 열 — 숨긴 값은 상세에도 있을 것 · 행 머리 열 · 고정 열은 안 됨)"
     },
     "rows": {
       "required": true,

@@ -20,6 +20,13 @@
         "name": "string"
       }
     },
+    "footer": {
+      "required": false,
+      "tsType": {
+        "name": "DomProps & { children?: ReactNode; strip?: SiteFrameTop }"
+      },
+      "description": "바닥(고정 크기 화면의 아래 줄) — children(바닥 줄) · strip(데모 밴드 — SiteFrame top과 같은 데이터). 짧은 화면에서도 화면 아래 끝 · 긴 화면은 내용 뒤"
+    },
     "children": {
       "required": true,
       "tsType": {

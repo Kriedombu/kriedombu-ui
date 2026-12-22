@@ -2561,9 +2561,12 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
+        notice: { type: "ReactNode", required: false }
+        primaryAction: { type: "PageAction", required: false }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false }
         header: { type: "Omit<PageHeader, \"band\"> & { band?: never }", required: false }
         list: { type: "{ label: string; children: ReactNode; isEmpty?: boolean }", required: true }
-        detail: { type: "DomProps & { label: string; children: ReactNode }", required: false }
+        detail: { type: "DomProps & { label: string children: ReactNode variant?: \"inset\" | \"flush\" }", required: false }
         showDetail: { type: "boolean", required: false, default: "false" }
         announce: { type: "string", required: false }
         ref: { type: "Ref<HTMLDivElement>", required: false }
@@ -2974,6 +2977,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
+        footer: { type: "DomProps & { children?: ReactNode; strip?: SiteFrameTop }", required: false }
         children: { type: "ReactNode", required: true }
     Popover:
       entry: "."
@@ -3928,6 +3932,7 @@ x-kui:
         showSame: { type: "boolean", required: false, default: "true" }
         emphasize: { type: "\"right\" | \"left\" | \"both\"", required: false, default: "\"right\"" }
         empty: { type: "ReactNode", required: false }
+        narrow: { type: "\"list\" | \"scroll\"", required: false, default: "\"list\"" }
     Wrap:
       entry: "."
       source: "components/text/Truncate.tsx"

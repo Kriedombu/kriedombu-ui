@@ -281,10 +281,22 @@
     grid-template-rows: auto minmax(0, 1fr);
     min-width: 0;
   }
+  /* 얼럿 칸이 있으면 줄 하나 더 — 머리 · 얼럿 · 목록과 상세(남은 높이) */
+  .kui-list-detail-grid[data-notice] {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  /* 머리 칸 — 위아래 --sec. 좌우 --gut은 안의 Container(full — 이름 kui의 컨테이너)가 쥔다: 다른 페이지 템플릿처럼 액션 바 넘침(「더보기」 접기 ·
+     @container kui)과 머리 안 컴포넌트가 이 너비로 바뀐다. 템플릿 루트는 kui-page라 셸(AdminFrame 등) 안에서는 kui 컨테이너가 없어 480 아래에서도 접히지 않았다 */
   .kui-list-detail-head {
     grid-column: 1 / -1;
     min-width: 0;
-    padding: var(--kui-sec) var(--kui-gut);
+    padding-block: var(--kui-sec);
+  }
+  /* 얼럿 칸 — 머리 칸 밖 전체 너비(좁은 너비에서 상세만 보일 때 머리 칸은 숨어도 결과 알림은 남음). 머리 칸 아래 여백(--sec)을 이어받아 위 0 · 목록과 사이 --sec */
+  .kui-list-detail-notice {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 0 var(--kui-gut) var(--kui-sec);
   }
   .kui-list-detail-list {
     min-width: 0;
@@ -303,6 +315,10 @@
     min-height: 0;
     border: 0 solid var(--border);
     background: var(--surface);
+  }
+  /* 상세 칸 안쪽 여백 — inset(기본)은 카드 안쪽 여백 --kui-card-p · flush는 0(안에서 스크롤 칸 · 칸 끝까지 닿는 선을 앱이 그림) */
+  .kui-list-detail-panel[data-variant="inset"] {
+    padding: var(--kui-card-p);
   }
   @container kui-page (min-width: 800px) {
     .kui-list-detail-grid {
@@ -337,6 +353,10 @@
     .kui-list-detail[data-show-detail] .kui-list-detail-list,
     .kui-list-detail:not([data-show-detail]) .kui-list-detail-panel {
       display: none;
+    }
+    /* 머리 칸이 숨으면 얼럿 칸이 맨 위 — 위 여백을 머리 칸 대신 갖는다 */
+    .kui-list-detail[data-show-detail] .kui-list-detail-notice {
+      padding-top: var(--kui-sec);
     }
   }
 
@@ -710,5 +730,36 @@
   .kui-plain-frame {
     min-width: 0;
     background: var(--page, var(--background));
+  }
+  /* 바닥이 있을 때만 — 짧은 화면에서도 화면 높이(− 앱의 상단 바 = --kui-top-h)를 채워 바닥이 화면 아래 끝에(SiteFrame 셸 높이와 같은 식).
+     바닥이 없으면 지금 그림 그대로 */
+  .kui-plain-frame[data-footer] {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+  }
+  /* 스스로 화면 높이를 채우는 안쪽(FocusPage 칸 · ErrorState page)은 남은 높이만 — 바닥만큼 넘치지 않게. 가운데 놓기는 그대로 */
+  .kui-plain-frame[data-footer] > .kui-focus-page {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .kui-plain-frame[data-footer] > .kui-focus-page > .kui-focus-grid {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+  .kui-plain-frame[data-footer] > .kui-error[data-variant="page"] {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+  .kui-plain-foot {
+    min-width: 0;
+    margin-block-start: auto;
+  }
+  /* 바닥 줄 — 좌우 --kui-gut · 위아래 --kui-k. 데모 밴드(strip)는 칸 끝까지 */
+  .kui-plain-foot-line {
+    min-width: 0;
+    padding: var(--kui-k) var(--kui-gut);
+    overflow-wrap: anywhere;
   }
 }

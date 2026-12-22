@@ -650,4 +650,43 @@ export const cases = [
   <PlainFrame key="17" style={{ padding: 0 }}>
     x
   </PlainFrame>,
+  // 목록 옆 상세 머리 — 다른 페이지 템플릿과 같은 이름의 주요 · 보조 액션과 얼럿 슬롯 · 상세 칸 안쪽 여백(inset 기본 · flush)
+  <ListDetailPage
+    key="ld-actions"
+    header={{ title: "신청서" }}
+    primaryAction={{ label: "신청서 등록", href: "/new" }}
+    secondaryActions={secs}
+    notice={<i />}
+    list={{ label: "l", children: "x" }}
+    detail={{ label: "d", variant: "flush", children: "x" }}
+  />,
+  <ListDetailPage
+    key="ld-variant"
+    list={{ label: "l", children: "x" }}
+    // @ts-expect-error 상세 칸 안쪽 여백은 inset · flush만 — 크기 값은 받지 않음
+    detail={{ label: "d", variant: "card", children: "x" }}
+  />,
+  <ListDetailPage
+    key="ld-primary"
+    list={{ label: "l", children: "x" }}
+    // @ts-expect-error 주요 액션은 데이터 — 요소는 받지 않음
+    primaryAction={<button />}
+  />,
+  // 셸 없는 템플릿의 바닥 — 줄(children) · 데모 밴드(strip — SiteFrame top과 같은 데이터)
+  <PlainFrame
+    key="pf-footer"
+    footer={{
+      children: "x",
+      strip: { label: "사이트 안내", text: "체험판입니다" },
+    }}
+  >
+    x
+  </PlainFrame>,
+  <PlainFrame
+    key="pf-footer-style"
+    // @ts-expect-error 바닥도 style을 받지 않음(DomProps)
+    footer={{ children: "x", style: { padding: 0 } }}
+  >
+    x
+  </PlainFrame>,
 ]
