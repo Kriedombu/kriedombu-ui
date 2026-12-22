@@ -37,7 +37,8 @@ export const OVERLAY: Record<string, Usage> = {
   },
   "form-dialog": {
     when: "다이얼로그 안에서 필드 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
-    avoid: "필드가 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
+    avoid:
+      "필드가 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog · cancel에 「닫기」를 쓰지 않음 — 보내지 않고 닫는 것은 「취소」(Carbon Modal · ×의 이름은 「{제목} 닫기」)",
     props: [
       { name: "trigger", of: "FormDialog", note: "다이얼로그를 여는 버튼" },
       { name: "kind", of: "FormDialog", note: "form(기본) · info(읽기만)" },

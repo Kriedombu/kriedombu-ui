@@ -94,7 +94,11 @@ const suites = [
         t.near(x.y - d.y, 8, 0.6, "위 8")
         t.near(d.right - x.right, 8, 0.6, "끝 8")
         t.eq(await t.css(X, "border-top-left-radius"), "4px", "radius")
-        t.eq(await t.$(X).getAttribute("aria-label"), "창 닫기", "이름")
+        t.eq(
+          await t.$(X).getAttribute("aria-label"),
+          "담당자 정보 닫기",
+          "이름"
+        )
         await t.$(X).hover()
         await t.wait(200)
         t.eq(
@@ -113,6 +117,27 @@ const suites = [
         await t.page.keyboard.press("Shift+Tab")
         t.eq(await t.css(X, "outline-width"), "2px", "포커스 링")
       },
+      "× 이름 — 「제목 닫기」 · closeLabel · 이름이 「닫기」뿐인 버튼 0":
+        async (t) => {
+          await t.open()
+          for (const [id, want] of [
+            ["described", "예약 닫기"],
+            ["blocked", "권한 창 닫기"],
+          ]) {
+            await open(t, id)
+            t.eq(await t.$(X).getAttribute("aria-label"), want, id)
+            t.eq(
+              await t.page
+                .locator(DLG)
+                .getByRole("button", { name: "닫기", exact: true })
+                .count(),
+              0,
+              `${id} 「닫기」 0`
+            )
+            await t.page.keyboard.press("Escape")
+            await gone(t, S)
+          }
+        },
       "설명 — 제목 아래 한 줄 · x 크기 · muted · 다이얼로그의 설명": async (
         t
       ) => {

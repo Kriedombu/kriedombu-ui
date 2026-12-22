@@ -157,6 +157,7 @@ function Blocked() {
           </Button>
         }
         title="담당자 권한"
+        closeLabel="권한 창 닫기"
         isSubmitDisabled
         disabledReason="관리자만 담당자를 바꿀 수 있습니다."
         onSubmit={() => setN((x) => x + 1)}
@@ -198,7 +199,7 @@ export default function FormDialogDemo() {
       <Section
         id="described"
         title="설명이 있는 다이얼로그"
-        note="제목 아래 한 줄 · 다이얼로그의 설명으로 읽힘"
+        note="제목 아래 한 줄 · 다이얼로그의 설명으로 읽힘. × 이름은 「제목 닫기」"
       >
         <div className="demo-row">
           <FormDialog

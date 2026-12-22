@@ -49,6 +49,8 @@ type Common = DomProps &
     returnFocus?: RefObject<HTMLElement | null>
     /** 제목 아래 한 줄 설명 — 다이얼로그의 설명(aria-describedby · Radix Dialog.Description) */
     description?: ReactNode
+    /** × 이름 — 없으면 제목이 글이면 「{제목} 닫기」, 아니면 「창 닫기」 */
+    closeLabel?: string
   }
 export type FormDialogProps = Common &
   (
@@ -77,6 +79,8 @@ export type FormDialogProps = Common &
     | { kind: "info"; onSubmit?: undefined }
   )
 type FormProps = Extract<FormDialogProps, { kind?: "form" }>
+
+const isDev = process.env.NODE_ENV !== "production"
 
 const FIELD = [
   "[data-focus-target]",
@@ -234,6 +238,7 @@ export function FormDialog(props: FormDialogProps) {
     footer,
     returnFocus,
     description,
+    closeLabel,
     ...rest
   } = props
   const form = props.kind === "info" ? null : props
@@ -243,6 +248,19 @@ export function FormDialog(props: FormDialogProps) {
   const [isAsking, setAsking] = useRenderState(false)
   const lastField = useRef<HTMLElement | null>(null)
   const descId = useId()
+  // × 이름 — 스크린 리더 목록에서 바닥의 취소와 갈리게 제목을 붙인다(58 드로어와 같은 패턴)
+  const xLabel =
+    closeLabel ??
+    (typeof title === "string" ? copy.form.closeOf(title) : copy.form.close)
+  const cancelText = form?.cancel
+  useEffect(() => {
+    if (!isDev || cancelText === undefined) return
+    // 보내지 않고 닫는 버튼은 「취소」(Carbon Modal) — ×의 이름 · 이탈 확인의 닫기와 같은 글이면 둘이 한 이름으로 걸린다
+    if (cancelText === xLabel || cancelText === copy.form.leaveGo)
+      console.warn(
+        `kriedombu-ui FormDialog: cancel 「${cancelText}」이 × 이름(「${xLabel}」) · 이탈 확인의 「${copy.form.leaveGo}」와 겹칩니다 — 보내지 않고 닫는 버튼은 기본 「${copy.form.cancel}」을 쓰십시오(Carbon Modal).`
+      )
+  }, [cancelText, xLabel, copy])
   // 앱이 준 설명 이름 뒤에 제목 아래 설명
   const describedBy =
     [rest["aria-describedby"], description ? descId : undefined]
@@ -301,7 +319,7 @@ export function FormDialog(props: FormDialogProps) {
             className="kui-dialog"
           >
             <DialogLife onElement={overlay.setDialog} />
-            <DialogX label={copy.form.close} isDisabled={isWorking} />
+            <DialogX label={xLabel} isDisabled={isWorking} />
             <Modal.Header className="kui-dialog-header" data-close="">
               <Modal.Heading className="kui-dialog-title">
                 {title}
