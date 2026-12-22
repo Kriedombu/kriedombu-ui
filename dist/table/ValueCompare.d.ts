@@ -22,5 +22,7 @@ export type ValueCompareProps = DomProps & {
     emphasize?: "right" | "left" | "both";
     /** 보일 행이 없을 때 대신(showSame=false로 같은 항목을 빼 0개가 된 때도) — 기본 「표시할 항목이 없습니다」 빈 상태(line) */
     empty?: ReactNode;
+    /** 좁을 때 — list: 부모 480(표 최소 너비) 아래 항목마다 이름 · 두 값 · 같음/다름 글 목록 / scroll: 늘 표(넘치면 가로 스크롤) */
+    narrow?: "list" | "scroll";
 };
-export declare function ValueCompare({ label, items, leftLabel, rightLabel, showSame, emphasize, empty, ...rest }: ValueCompareProps): import("react").JSX.Element;
+export declare function ValueCompare({ label, items, leftLabel, rightLabel, showSame, emphasize, empty, narrow, ...rest }: ValueCompareProps): import("react").JSX.Element;

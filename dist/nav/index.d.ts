@@ -1,4 +1,5 @@
 export { AnchorNav, type AnchorNavItem, type AnchorNavProps, } from "./AnchorNav.tsx";
+export { BottomNav, type BottomNavItem, type BottomNavProps, } from "./BottomNav.tsx";
 export { Breadcrumb, SetCrumb, clipText, useCrumbLast, type BreadcrumbProps, type Crumb, } from "./Breadcrumb.tsx";
 export { NavLocation, currentHref, useNavLocation, type NavLocationValue, } from "./current.ts";
 export { Footer, type FooterLink, type FooterProps } from "./Footer.tsx";

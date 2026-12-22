@@ -431,6 +431,7 @@ export declare const useCopy: () => {
         cancel: string;
         pending: string;
         close: string;
+        closeOf: (title: string) => string;
         leaveTitle: string;
         leaveBody: string;
         leaveStay: string;

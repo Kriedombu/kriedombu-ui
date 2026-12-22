@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { type BannerAction } from "../card/Banner.tsx";
 import { type DomProps } from "../core/dom-props.ts";
+import { type BottomNavProps } from "../nav/BottomNav.tsx";
 import { type FooterLink } from "../nav/Footer.tsx";
 import { type NavItem } from "../nav/TopNav.tsx";
 import { type SiteFrameAccount, type SiteFrameAction, type SiteFrameSearch, type SiteFrameTool } from "./site-bar.tsx";
@@ -66,8 +67,11 @@ export type SiteFrameProps = DomProps & {
     top?: SiteFrameTop;
     /** 푸터 — 여러 열 링크 · 로고 행 · 상호 · 사업자 정보 줄 · 하단 메뉴 */
     footer: SiteFrameFooter;
+    /** 아래 내비게이션 바(123 BottomNav) — 좁은 너비(navWideFrom 아래)에서 화면 아래에 붙는 내비게이션 바(항목 셋에서 다섯). 넓으면 숨고 위 가로 메뉴가 대신한다.
+     *  막대 높이만큼 문서 끝 여백이 늘어 마지막 내용이 가리지 않는다 */
+    bottomNav?: BottomNavProps;
     /** 본문(템플릿 — ListPage · DetailPage …) */
     children: ReactNode;
 };
 /** 웹 셸 템플릿 */
-export declare function SiteFrame({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, settings, sectionNav, action, account, top, footer, children, ...rest }: SiteFrameProps): import("react").JSX.Element;
+export declare function SiteFrame({ brand, nav, navTitle, navWideFrom, tools, themeToggle, search, settings, sectionNav, action, account, top, footer, bottomNav, children, ...rest }: SiteFrameProps): import("react").JSX.Element;

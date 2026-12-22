@@ -46,5 +46,13 @@ export type BannerProps = DomProps & ((BannerBlockBase & {
     action?: BannerAction;
     "aria-label": string;
 });
+type StripProps = Extract<BannerProps, {
+    variant: "strip";
+}>;
 export declare function Banner(props: BannerProps): import("react").JSX.Element;
+/** 템플릿 안쪽(패키지 밖으로 내보내지 않음) — 위 밴드가 아닌 자리의 strip(셸 없는 템플릿 바닥 밴드). 모양 · 읽기는 Banner strip 그대로이고
+ *  셸 밖 최소 높이(--kui-top-h)에 제 높이를 적지 않는다 — 바닥 밴드는 그 최소 높이 안에 든다 */
+export declare function BottomStrip(props: Omit<StripProps, "variant"> & {
+    "aria-label": string;
+}): import("react").JSX.Element;
 export {};

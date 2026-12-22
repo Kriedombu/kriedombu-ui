@@ -4,7 +4,7 @@
   "path": "dist/status/StatusBadge.d.ts",
   "import": "import { StatusBadge } from \"kriedombu-ui\"",
   "summary": "StatusBadge — 상태를 아이콘 + 글로 · Tag — 상태가 아닌 짧은 말(분류 · 날짜)",
-  "avoid": "누르는 것은 StatusTabs · FilterChips · 수는 CountBadge",
+  "avoid": "누르는 것은 StatusTabs · FilterChips · 수는 CountBadge · 멀리서 읽는 상태 밴드(사이니지)는 Alert이 아니라 StatusBadge xl — Alert은 알림 종류를 앞에 읽으므로 상태 이름 표시에 쓰지 않음",
   "description": "",
   "jsDocTags": {},
   "layer": "원자",
@@ -36,6 +36,16 @@
         "name": "IconType | null"
       },
       "description": "아이콘을 바꿈 · null이면 없음"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "StatusBadgeSize"
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      },
+      "description": "md(기본) · lg(본문 글 크기) · xl(멀리서 읽는 상태 밴드 — 글 28 굵게)"
     },
     "children": {
       "required": true,

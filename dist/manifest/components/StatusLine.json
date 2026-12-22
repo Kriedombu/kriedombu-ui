@@ -33,6 +33,13 @@
         "name": "StatusTone"
       },
       "description": "주면 69 배지 형태"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "StatusBadgeSize"
+      },
+      "description": "배지 크기(tone이 있을 때) — md(기본) · lg · xl(멀리서 읽는 상태 밴드)"
     }
   },
   "passthrough": [
@@ -60,8 +67,8 @@
     },
     {
       "id": "status-line--3",
-      "name": "사용법 추가 코드 예 1",
-      "snippet": "import { StatusLine } from \"kriedombu-ui\"\n\n<StatusLine tone=\"danger\">{error ? \"저장하지 못했습니다\" : null}</StatusLine>"
+      "name": "데모 앱 /parts/command-result",
+      "snippet": "import { StatusLine } from \"kriedombu-ui\"\n\n<StatusLine tone=\"info\" size=\"xl\">\n  3번 승강장 · 곧 도착\n</StatusLine>"
     }
   ]
 }

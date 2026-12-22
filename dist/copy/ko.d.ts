@@ -449,6 +449,8 @@ export declare const ko: {
         cancel: string;
         pending: string;
         close: string;
+        /** × 이름 — 제목이 글일 때(58 드로어의 drawer.close와 같은 패턴) */
+        closeOf: (title: string) => string;
         leaveTitle: string;
         leaveBody: string;
         leaveStay: string;

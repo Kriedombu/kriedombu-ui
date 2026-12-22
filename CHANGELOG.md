@@ -2,6 +2,43 @@
 
 버전 번호는 메이저.마이너.패치를 따릅니다. 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.13.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.13.0) — 2026-12-22
+
+쓰는 앱 요청으로 새 컴포넌트 둘(`BottomNav` · `RowItem`), 큰 표 창 그리기(`DataTable` `virtualize`)와 속성 여러 가지를 더했습니다. 내보내는 이름 · 속성은 더해지기만 했고, 지우거나 이름을 바꾼 것은 없습니다. 모양 · 기본값이 바뀌는 곳은 아래 「Changes」입니다.
+
+출시 2026-12-22 · 마이너 버전(기능) — 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있음
+
+### Changes
+
+- **`ListDetailPage` 상세 칸 안쪽 여백**: 기본이 `detail.variant="inset"`(안쪽 여백 `--kui-card-p`)입니다. 지금까지 상세 칸은 여백이 없었습니다 — 상세 안에 여백을 직접 둔 앱은 `detail={{ variant: "flush" }}`를 주십시오.
+- **`ValueCompare` 좁은 칸**: 기본 `narrow="list"`는 부모 480 아래에서 항목마다 이름 · 두 값 · 같음/다름 글 목록입니다(드로어 패널 안에서 가로로 넘치던 것). 지금처럼 늘 표로 두려면 `narrow="scroll"`입니다.
+- **닫기 × 크기**: 다이얼로그 · 드로어 · bottom sheet의 ×가 밀도를 따라 `--kui-c-h-sm`(촘촘 28 · 보통 32 · 넉넉 40)입니다. 촘촘 밀도의 모양은 같습니다.
+- **`FormDialog` 닫기 × 이름**: 「{제목} 닫기」입니다(제목이 글일 때 · 앞은 「창 닫기」). 이름으로 ×를 찾는 앱 테스트는 바꾸거나 `closeLabel`로 정합니다. `cancel`에 「닫기」를 주면 개발 모드에서 경고합니다 — 보내지 않고 닫는 버튼은 「취소」입니다.
+
+### Features
+
+- **`BottomNav`**: 휴대폰 화면 아래에 붙는 내비게이션 바입니다. 항목 셋에서 다섯(아이콘 + 이름 · 아이콘 위 수), 지금 위치는 필 + 굵은 글, `nav` 랜드마크 + 링크 + `aria-current="page"`(탭 역할 아님), 안전 영역 아래 여백. `SiteFrame`의 `bottomNav` 칸으로 쓰고 `navWideFrom` 아래에서만 보입니다. 막대 높이만큼 문서 끝 여백이 늘어 마지막 내용이 가리지 않습니다.
+- **`DataTable`의 `virtualize`**(`true` · `{ overscan }`): 보이는 행과 앞뒤 여유 행(기본 10)만 그립니다. 행은 그대로 표의 행이고 `aria-rowcount` · `aria-rowindex`를 달며, 화살표 · Page Up/Down · Home/End가 그리지 않은 행으로 넘어가며 스크롤합니다. 서버 첫 렌더와 인쇄는 모든 행을 그립니다. 스크린 리더 읽기 모드와 브라우저 찾기는 그린 행만 보므로 기본은 꺼짐이고 큰 표(수백 행 이상)에서만 씁니다. 1,000행을 100ms마다 갱신할 때 가장 긴 작업의 가운데값이 920ms에서 55ms로 줄었습니다(크로미엄).
+- **`DataTable` 열의 `hideBelow`**(`640` · `800` · `1024`): 표의 부모 너비가 그 값 아래면 덜 중요한 열을 표에서 뺍니다. 행 머리 열 · 고정 열에는 쓸 수 없습니다.
+- **`DataTable`의 `loadingLabel`**: 불러오는 동안 표 · 리스트의 이름과 읽는 상태 글을 앱 글로 바꿉니다.
+- **`ListDetailPage`의 `primaryAction` · `secondaryActions` · `notice`**: 다른 페이지 템플릿과 같은 이름의 머리 액션과 머리 아래 얼럿입니다. 얼럿은 좁은 너비에서 상세만 보여도 남습니다.
+- **`PlainFrame`의 `footer`**(`children` · `strip`): 고정 크기 화면의 바닥 줄과 데모 밴드입니다. 짧은 화면에서도 화면 아래 끝에 섭니다.
+- **`FormDialog`의 `description` · `isSubmitDisabled` · `disabledReason` · `closeLabel`**: 제목 아래 설명(`aria-describedby`), 보내기 잠금(누름 · Enter 모두 보내지 않음 · 이유를 주면 버튼 아래 보이는 글 + 흐린 채 포커스), × 이름.
+- **`Drawer`의 `size="wide"`**: 너비 640px(좁은 화면은 85%까지). 드로어 너비 고정 토큰 `--kui-sheet-menu` · `--kui-sheet-panel` · `--kui-sheet-panel-up` · `--kui-sheet-wide`와 손잡이 토큰 `--kui-sheet-handle-w` · `--kui-sheet-handle-h`(값은 그대로)를 더했습니다.
+- **`Drawer` · `BottomSheet`의 `returnFocus`**: 닫힌 뒤 연 요소가 사라졌으면 앱이 정한 위치로 포커스가 돌아갑니다(`ConfirmDialog` · `FormDialog`와 같은 이름).
+- **`StatusBadge`의 `size`**: `md`(기본) · `lg`(본문 글 크기) · `xl`(멀리서 읽는 상태 밴드 — 글 28 굵게). `StatusLine`도 `size`를 넘깁니다.
+- **`RowItem`**: `Row` 한 칸의 너비 — `auto`(기본) · `content`(줄지 않음) · `fill`(남는 자리를 채우고 줄바꿈).
+- **`Switch`를 `aria-label`만으로**: 표 셀 안처럼 보이는 글 없이 쓸 수 있습니다(글 칸을 그리지 않음 · 터치 영역 24 이상). 글과 `aria-label` 가운데 하나는 있어야 합니다(형 · 개발 때 던짐).
+- **`Skeleton`의 `height`**: 네모(`shape="box"`)의 높이입니다.
+- **`FocusPage`의 `bottom`**: 패널 밖 아래 앱 노드(가입 링크 · 도움말). `top`과 짝입니다.
+
+### Fixes
+
+- **`DataTable` 선택 표의 정렬**: 여러 행 선택 표에서 열 머리를 눌러도 정렬되지 않던 것을 고쳤습니다.
+- **`ListDetailPage` 보조 액션 접기**: 셸 안에서도 부모 480 아래 보조 액션이 「더보기」 하나로 접힙니다.
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.12.1...v0.13.0
+
 ## [0.12.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.12.1) — 2026-12-21
 
 `CardGrid`의 접근성 결함 하나를 고쳤습니다. 내보내는 이름 · 속성 · 타입 · 화면 문구는 바뀌지 않았고, 쓰는 쪽 코드는 바꿀 것이 없습니다.

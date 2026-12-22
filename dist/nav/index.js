@@ -1,4 +1,5 @@
 export { AnchorNav, } from "./AnchorNav.js";
+export { BottomNav, } from "./BottomNav.js";
 export { Breadcrumb, SetCrumb, clipText, useCrumbLast, } from "./Breadcrumb.js";
 export { NavLocation, currentHref, useNavLocation, } from "./current.js";
 export { Footer } from "./Footer.js";

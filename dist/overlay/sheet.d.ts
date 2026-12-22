@@ -1,4 +1,4 @@
-import { type ReactElement, type ReactNode } from "react";
+import { type ReactElement, type ReactNode, type RefObject } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 import { type OverlayProps } from "./use-overlay.ts";
 export type SheetProps = DomProps & Omit<OverlayProps, "trigger"> & {
@@ -15,10 +15,12 @@ export type SheetProps = DomProps & Omit<OverlayProps, "trigger"> & {
     closeLabel?: string;
     /** 트리거에 붙는 걸린 조건 수 — 0이면 없음 */
     count?: number;
+    /** 연 요소가 사라졌을 때 포커스가 갈 위치 — 없으면 첫 메뉴 링크 · 본문 */
+    returnFocus?: RefObject<HTMLElement | null>;
 };
-export declare function Sheet({ slot, placement, size, hasHandle, trigger, isOpen, defaultOpen, onOpenChange, title, children, footer, closeOnLink, closeLabel, count, ...rest }: SheetProps & {
+export declare function Sheet({ slot, placement, size, hasHandle, trigger, isOpen, defaultOpen, onOpenChange, title, children, footer, closeOnLink, closeLabel, count, returnFocus, ...rest }: SheetProps & {
     slot: "drawer" | "bottom-sheet";
     placement: "left" | "right" | "top" | "bottom";
-    size?: "menu" | "panel";
+    size?: "menu" | "panel" | "wide";
     hasHandle?: boolean;
 }): import("react").JSX.Element;

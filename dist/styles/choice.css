@@ -376,6 +376,11 @@
       var(--foreground) 15%
     );
   }
+  /* 보이는 글 없는 스위치(표 셀 안 — 이름은 aria-label) — 루트 · 터치 영역(행)이 트랙 너비. 칸 끝까지 눌리지 않고 오른쪽에 빈 글 칸이 없다.
+     높이는 행 최소 24(WCAG 2.2 2.5.8) · 너비는 트랙(--kui-space-7) */
+  .kui-switch[data-control-only] {
+    width: fit-content;
+  }
   .kui-switch-track {
     box-sizing: border-box;
     width: var(--kui-space-7);

@@ -120,6 +120,13 @@
       },
       "description": "푸터 — groups(여러 열 · 열 제목 + 링크) · logo(로고 행) · lines(글 줄) · links(하단 메뉴)"
     },
+    "bottomNav": {
+      "required": false,
+      "tsType": {
+        "name": "BottomNavProps"
+      },
+      "description": "아래 내비게이션 바(123 BottomNav) — 좁은 너비(navWideFrom 아래)에서 화면 아래에 붙는 내비게이션 바(항목 셋에서 다섯). 넓으면 숨고 위 가로 메뉴가 대신한다.\n막대 높이만큼 문서 끝 여백이 늘어 마지막 내용이 가리지 않는다"
+    },
     "children": {
       "required": true,
       "tsType": {
@@ -142,7 +149,8 @@
     "skeleton": [
       "main",
       "Shell",
-      "StickyHeader"
+      "StickyHeader",
+      "BottomNav"
     ]
   },
   "surface": false,

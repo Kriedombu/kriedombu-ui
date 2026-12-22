@@ -24,7 +24,7 @@ function Counted({ trigger, count }) {
 }
 /** 감춰진 트리거의 너비에서 쓰는 메뉴 — 첫 메뉴 링크(05 50-7) */
 const firstNavLink = () => [...document.querySelectorAll("nav a[href]")].find((a) => a.checkVisibility?.() !== false && !a.closest(".kui-backdrop")) ?? null;
-export function Sheet({ slot, placement, size, hasHandle = false, trigger, isOpen, defaultOpen = false, onOpenChange, title, children, footer, closeOnLink = true, closeLabel, count = 0, ...rest }) {
+export function Sheet({ slot, placement, size, hasHandle = false, trigger, isOpen, defaultOpen = false, onOpenChange, title, children, footer, closeOnLink = true, closeLabel, count = 0, returnFocus, ...rest }) {
     const copy = useCopy();
     const scope = useScopeAttrs();
     const overlay = useOverlay({
@@ -33,6 +33,8 @@ export function Sheet({ slot, placement, size, hasHandle = false, trigger, isOpe
         // 처음 그림 뒤 트리거가 보일 때만 연다 — 너비마다 다른 드로어가 있을 때 숨긴 쪽이 열리지 않게
         defaultOpen: trigger ? false : defaultOpen,
         onOpenChange,
+        // 연 요소 → returnFocus → 첫 메뉴 링크(감춰진 트리거의 너비에서 쓰는 메뉴)
+        returnFocus,
         fallback: firstNavLink,
     });
     const { open, anchor } = overlay;

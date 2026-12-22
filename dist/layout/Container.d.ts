@@ -41,3 +41,12 @@ export type RowProps = DomProps & {
 };
 /** 가로 행 */
 export declare function Row({ gap, align, justify, isWrap, collapseBelow, children, ...rest }: RowProps): import("react").JSX.Element;
+/** Row 한 칸의 너비 — auto 내용 너비에서 줄어듦(기본 · 칸 없이 둔 자식과 같음) · content 내용 너비 그대로(줄지 않고 쪼개지지 않음) · fill 남는 자리를 채움 */
+export type RowItemWidth = "auto" | "content" | "fill";
+export type RowItemProps = DomProps & {
+    /** auto(기본) · content(시각 · 수 · 버튼처럼 쪼개지면 안 되는 끝 칸) · fill(긴 글 칸 — 남는 자리를 채우고 그 안에서 줄바꿈) */
+    width?: RowItemWidth;
+    children: ReactNode;
+};
+/** Row 안 한 칸 — 칸이 늘어나고 줄어드는 방식을 정한다(Braid Columns의 Column width 「content」 · 「fill」). 칸 사이는 Row의 gap */
+export declare function RowItem({ width, children, ...rest }: RowItemProps): import("react").JSX.Element;

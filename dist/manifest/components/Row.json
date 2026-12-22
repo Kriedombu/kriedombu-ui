@@ -3,8 +3,8 @@
   "name": "Row",
   "path": "dist/layout/Container.d.ts",
   "import": "import { Row } from \"kriedombu-ui\"",
-  "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
-  "avoid": "열 나누기는 Columns · Split",
+  "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행 · RowItem은 Row 한 칸이 늘고 줄어드는 방식",
+  "avoid": "열 나누기는 Columns · Split · 쪼개지면 안 되는 끝 칸(시각 · 수 · 버튼)을 칸 없이 두지 않음 — 좁으면 함께 줄어 쪼개짐(RowItem width content)",
   "description": "가로 행",
   "jsDocTags": {},
   "layer": "원자",
@@ -46,8 +46,7 @@
       },
       "defaultValue": {
         "value": "\"start\""
-      },
-      "description": "가로 정렬"
+      }
     },
     "isWrap": {
       "required": false,
@@ -57,7 +56,7 @@
       "defaultValue": {
         "value": "true"
       },
-      "description": "넘치면 다음 줄로"
+      "description": "넘치면 다음 줄로(기본) · 가로 정렬은 justify"
     },
     "collapseBelow": {
       "required": false,

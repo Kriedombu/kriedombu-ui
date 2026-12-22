@@ -17,12 +17,12 @@ import { SrGap } from "../core/sr-gap.js";
 import { usePageVar } from "../layout/page-vars.js";
 import { Photo } from "../photo/Photo.js";
 import { Truncate } from "../text/Truncate.js";
-function Strip({ text, shortText, action, ...rest }) {
+function Strip({ text, shortText, action, isTop = true, ...rest }) {
     const copy = useCopy();
     const ref = useRef(null);
     const hintId = useId();
-    // 문서 흐름 안이고 고정하지 않는다 — 셸 밖 최소 높이에서만 뺀다(--kui-top-h)
-    usePageVar("--kui-top-h", ref);
+    // 문서 흐름 안이고 고정하지 않는다 — 셸 밖 최소 높이에서만 뺀다(--kui-top-h). 위 밴드가 아닌 자리(바닥 밴드)는 적지 않는다
+    usePageVar("--kui-top-h", ref, isTop);
     const { variant: _v, ...dom } = rest;
     void _v;
     const hint = action?.hint ?? (action?.isNewTab ? copy.link.newTab : "");
@@ -53,4 +53,9 @@ export function Banner(props) {
     };
     // 패널 너비(640)를 측정하는 영역. 패널 자신은 제 너비를 질의할 수 없어 감싼다(strip의 .kui-strip-box와 같은 패턴)
     return (_jsx("div", { className: "kui-banner-box", children: href ? (_jsx(AppLink, { ...domProps(rest, "banner"), href: href, ...attrs, children: body })) : (_jsx("div", { ...domProps(rest, "banner"), ...attrs, children: body })) }));
+}
+/** 템플릿 안쪽(패키지 밖으로 내보내지 않음) — 위 밴드가 아닌 자리의 strip(셸 없는 템플릿 바닥 밴드). 모양 · 읽기는 Banner strip 그대로이고
+ *  셸 밖 최소 높이(--kui-top-h)에 제 높이를 적지 않는다 — 바닥 밴드는 그 최소 높이 안에 든다 */
+export function BottomStrip(props) {
+    return _jsx(Strip, { ...props, variant: "strip", isTop: false });
 }

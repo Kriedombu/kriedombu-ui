@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
-import { type StatusTone } from "../status/StatusBadge.tsx";
+import { type StatusBadgeSize, type StatusTone } from "../status/StatusBadge.tsx";
 export type CommandResult = {
     kind: "success" | "error";
     /** 오류에서 비우면 command.failed · command.failedBody */
@@ -38,8 +38,10 @@ export declare const useCommandResult: () => ShowResult;
 /** 결과 슬롯 — 목록 위에 둔다. 늘 있어야 바뀔 때 읽힌다. 비었으면 흐름에서 빠진다 */
 export declare function CommandResultSlot({ id, ...rest }: DomProps): import("react").JSX.Element;
 /** 한 줄 상태 글 — 빈 때도 한 줄을 비워 두어 글이 떠도 아래를 밀지 않는다 */
-export declare function StatusLine({ children, tone, ...rest }: DomProps & {
+export declare function StatusLine({ children, tone, size, ...rest }: DomProps & {
     children?: ReactNode;
     /** 주면 69 배지 형태 */
     tone?: StatusTone;
+    /** 배지 크기(tone이 있을 때) — md(기본) · lg · xl(멀리서 읽는 상태 밴드) */
+    size?: StatusBadgeSize;
 }): import("react").JSX.Element;

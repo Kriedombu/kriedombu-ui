@@ -11,6 +11,8 @@ export type FocusPageProps = DomProps & {
     top?: ReactNode;
     /** 패널 밖 위 얼럿 슬롯(Alert — 로그인 실패). 비면 그리지 않음 */
     notice?: ReactNode;
+    /** 패널 아래 앱 노드(가입 링크 · 도움말 · 약관 글) — 패널 밖 · 한 열 사이 16. 서피스가 아니다(패널을 하나 더 두지 않음) */
+    bottom?: ReactNode;
     /** header가 있으면 패널 안 내용(폼 — 제목 아래 사이 --kui-k), 없으면 한 열 */
     children: ReactNode;
 } & ({
@@ -26,4 +28,4 @@ export type FocusPageProps = DomProps & {
     };
 });
 /** 가운데 패널 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다 */
-export declare function FocusPage({ layout, aside, header, top, notice, children, ...rest }: FocusPageProps): import("react").JSX.Element;
+export declare function FocusPage({ layout, aside, header, top, notice, bottom, children, ...rest }: FocusPageProps): import("react").JSX.Element;

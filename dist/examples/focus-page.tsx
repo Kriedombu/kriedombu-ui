@@ -1,6 +1,6 @@
 // 예제 페이지 · 가운데 한 페이지 템플릿 FocusPage — 셸 밖에서 한 가지 일만 하는 화면(로그인 · split). 셸은 PlainFrame(plain-frame.tsx)
 // split: 부모 760부터 소개 영역과 반반, 아래는 위아래. 한 열은 최대 400(--kui-focus-max) — 너비를 직접 정하지 않는다
-// 패널 · 페이지 제목(h1 — 패널 안 맨 위)은 템플릿이 그린다(header). 앱은 패널 안 폼만 · 로고 행은 top · 실패 얼럿은 notice(패널 밖 위)
+// 패널 · 페이지 제목(h1 — 패널 안 맨 위)은 템플릿이 그린다(header). 앱은 패널 안 폼만 · 로고 행은 top · 실패 얼럿은 notice(패널 밖 위) · 패널 밑 링크는 bottom(패널 밖 아래)
 import {
   Button,
   Checkbox,
@@ -17,6 +17,7 @@ export default function LoginPage() {
     <FocusPage
       layout="split"
       header={{ title: "로그인", description: "관리자 계정으로 들어갑니다." }}
+      bottom={<TextLink href="/examples/list-page">처음 화면으로</TextLink>}
       aside={{
         label: "자재몰 관리 소개",
         children: (
@@ -42,7 +43,6 @@ export default function LoginPage() {
           <Button type="submit" fullWidth>
             로그인
           </Button>
-          <TextLink href="/examples/list-page">처음 화면으로</TextLink>
         </Stack>
       </form>
     </FocusPage>

@@ -21,6 +21,22 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
+  /* 크기 — Polaris Badge size(base · large · large-100)처럼 세 단계. md는 위(칩 토큰 · 밀도마다)
+     lg: 본문 글(--kui-b) · 안 여백 4/12 · 아이콘 16
+     xl: 멀리서 읽는 상태 밴드(사이니지 · 대기 화면) — 글 --kui-display-7(28/36) 굵게 · 안 여백 8/16 · 아이콘은 글 크기(--kui-display-7 — 아래 svg 규칙) */
+  .kui-badge[data-size="lg"] {
+    padding: var(--kui-space-1) var(--kui-space-3);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-badge[data-size="xl"] {
+    gap: var(--kui-space-2);
+    padding: var(--kui-space-2) var(--kui-space-4);
+    font-size: var(--kui-display-7);
+    line-height: var(--kui-display-7-lh);
+    letter-spacing: var(--kui-display-7-ls);
+    font-weight: var(--kui-weight-strong);
+  }
   .kui-badge[data-tone="info"] {
     --chip-bg: var(--info-soft);
     --chip-fg: var(--info-foreground);
@@ -42,7 +58,15 @@
     height: var(--kui-space-3);
     flex: none;
   }
-  /* 느낌표 · i는 좁은 상자 — 너비는 viewBox 비율(높이 12 → 7 · 양옆 약 2.5). 50 69 */
+  .kui-badge[data-size="lg"] > svg {
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+  }
+  .kui-badge[data-size="xl"] > svg {
+    width: var(--kui-display-7);
+    height: var(--kui-display-7);
+  }
+  /* 느낌표 · i는 좁은 상자 — 너비는 viewBox 비율(높이 12 → 7 · 양옆 약 2.5 · lg · xl도 높이의 7/12). 50 69 */
   .kui-badge > svg.kui-status-icon[data-narrow] {
     width: auto;
   }

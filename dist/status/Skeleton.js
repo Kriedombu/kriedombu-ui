@@ -4,8 +4,13 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Skeleton as HeroSkeleton } from "@heroui/react";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
-export function Skeleton({ shape = "line", width = "100%", lines = 1, ...rest }) {
-    const bar = (w, key) => (_jsx(HeroSkeleton, { ...(key === undefined && { ...domProps(rest, "skeleton") }), animationType: "none", "aria-hidden": "true", "data-shape": shape, className: "kui-skeleton", style: { width: w } }, key));
+export function Skeleton({ shape = "line", width = "100%", height, lines = 1, ...rest }) {
+    // 높이는 네모만 — 줄은 글 줄 높이(--kui-b-lh) · 원은 너비가 정한다
+    if (process.env.NODE_ENV !== "production" &&
+        height !== undefined &&
+        shape !== "box")
+        console.warn(`Skeleton: height는 shape="box"에서만 씁니다(${shape}는 무시)`);
+    const bar = (w, key) => (_jsx(HeroSkeleton, { ...(key === undefined && { ...domProps(rest, "skeleton") }), animationType: "none", "aria-hidden": "true", "data-shape": shape, className: "kui-skeleton", style: { width: w, height: shape === "box" ? height : undefined } }, key));
     if (shape !== "line" || lines <= 1)
         return bar(width);
     return (_jsx("div", { ...domProps(rest, "skeleton"), "aria-hidden": "true", className: "kui-skeleton-lines", style: { width }, children: Array.from({ length: lines }, (_, i) => bar(i === lines - 1 ? "60%" : "100%", i)) }));

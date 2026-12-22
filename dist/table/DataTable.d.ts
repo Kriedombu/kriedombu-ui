@@ -21,6 +21,8 @@ export type DataTableProps<T extends {
     /** 행이 없을 때 — 기본 67 */
     empty?: ReactNode;
     isLoading?: boolean;
+    /** 불러오는 동안 표 · 리스트의 이름이자 읽는 상태 글 — 없으면 「label — 불러오는 중」. 다 불러온 뒤 읽는 건수 글(「label — n건」)은 그대로 */
+    loadingLabel?: string;
     /** 스켈레톤 행 수 — 페이지 크기를 전달한다(대런 10) */
     skeletonRows?: number;
     /** 좁을 때 — list: 부모 400 아래(폰) 리스트 · 400-639는 표 그대로 가로 스크롤 / scroll: 늘 가로 스크롤 */
@@ -40,6 +42,11 @@ export type DataTableProps<T extends {
     onSelectionChange?: (keys: string[]) => void;
     /** card = 바깥 테두리 + radius · flush = 패널 안 */
     variant?: "card" | "flush";
+    /** 큰 표(수백 행 이상)의 창 그리기 — 보이는 행 + 앞뒤 여유(overscan · 기본 10행) + 포커스 행만 그린다. 행은 그대로 tr · li.
+     *  스크린 리더 읽기 모드 · 브라우저 찾기(Ctrl+F)는 그린 행만 본다 — 기본 꺼짐 · 앱의 검색 · 필터와 함께 쓴다 */
+    virtualize?: boolean | {
+        overscan?: number;
+    };
 };
 export declare function DataTable<T extends {
     id: string;

@@ -7,7 +7,7 @@ import { ReloadButton } from "../button/ReloadButton.js";
 import { RetryButton } from "../button/RetryButton.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
-import { StatusBadge } from "../status/StatusBadge.js";
+import { StatusBadge, } from "../status/StatusBadge.js";
 import { StatusIcon } from "../status/StatusIcon.js";
 import { AlertActions, AlertFrame } from "./Alert.js";
 const DEFAULT = "";
@@ -66,6 +66,6 @@ export function CommandResultSlot({ id, ...rest }) {
         _jsxs(AlertFrame, { tone: isError ? "danger" : "success", titleId: titleId, descriptionId: textId, title: title, description: text, "data-result": r.kind, children: [r.warning && (_jsxs("p", { className: "kui-command-warning", children: [_jsx(StatusIcon, { kind: "warning", size: 14 }), _jsx("span", { children: r.warning })] })), (r.action || r.retry || r.reload) && (_jsxs(AlertActions, { children: [r.retry && (_jsx(RetryButton, { onRetry: r.retry, label: copy.command.retry, size: "sm", "data-slot": "command-retry" })), r.reload && (_jsx(ReloadButton, { size: "sm", "data-slot": "command-reload" })), r.action] }))] }, n)) }));
 }
 /** 한 줄 상태 글 — 빈 때도 한 줄을 비워 두어 글이 떠도 아래를 밀지 않는다 */
-export function StatusLine({ children, tone, ...rest }) {
-    return (_jsx("p", { ...domProps(rest, "status-line"), role: "status", className: "kui-status-line", children: children && tone ? (_jsx(StatusBadge, { tone: tone, children: children })) : (children) }));
+export function StatusLine({ children, tone, size, ...rest }) {
+    return (_jsx("p", { ...domProps(rest, "status-line"), role: "status", className: "kui-status-line", children: children && tone ? (_jsx(StatusBadge, { tone: tone, size: size, children: children })) : (children) }));
 }

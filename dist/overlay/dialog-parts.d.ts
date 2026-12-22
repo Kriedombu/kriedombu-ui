@@ -15,7 +15,7 @@ export declare function DialogAlert({ error }: {
 export declare function DialogLife({ onElement, }: {
     onElement: (el: HTMLElement | null) => void;
 }): import("react").JSX.Element;
-/** × — 28 정사각. 닫는 것은 다이얼로그의 컨텍스트(slot="close")가 한다 */
+/** × — c-h-sm 정사각(밀도별 28 · 32 · 40). 닫는 것은 다이얼로그의 컨텍스트(slot="close")가 한다 */
 export declare function DialogX({ label, isDisabled, }: {
     label: string;
     isDisabled?: boolean;

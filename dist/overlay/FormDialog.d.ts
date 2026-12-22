@@ -11,6 +11,10 @@ type Common = DomProps & OverlayProps & {
     footer?: ReactNode;
     /** 연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문) */
     returnFocus?: RefObject<HTMLElement | null>;
+    /** 제목 아래 한 줄 설명 — 다이얼로그의 설명(aria-describedby · Radix Dialog.Description) */
+    description?: ReactNode;
+    /** × 이름 — 없으면 제목이 글이면 「{제목} 닫기」, 아니면 「창 닫기」 */
+    closeLabel?: string;
 };
 export type FormDialogProps = Common & ({
     kind?: "form";
@@ -29,6 +33,10 @@ export type FormDialogProps = Common & ({
     tone?: "primary" | "danger";
     /** 거절 이유 — 본문 끝 */
     error?: DialogError | null;
+    /** 보내기 잠금 — 저장 버튼 누름 · 필드의 Enter 모두 보내지 않음 */
+    isSubmitDisabled?: boolean;
+    /** 잠근 이유 — 저장 버튼 아래 보이는 글. 있으면 버튼은 흐린 채 포커스를 받고 이유와 함께 읽힘(없으면 비활성) */
+    disabledReason?: string;
 } | {
     kind: "info";
     onSubmit?: undefined;

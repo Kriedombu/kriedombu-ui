@@ -118,7 +118,7 @@ export const ASSEMBLY_FIELDS = {
     SiteFrame: {
         template: "frame",
         slot: "shell",
-        replaces: { skeleton: ["main", "Shell", "StickyHeader"] },
+        replaces: { skeleton: ["main", "Shell", "StickyHeader", "BottomNav"] },
         mustNotContain: ["@frame"],
     },
     AdminFrame: {
@@ -168,6 +168,7 @@ export const ASSEMBLY_FIELDS = {
     // 템플릿 안에서만 그리는 페이지 레이아웃(앱 코드는 템플릿을 쓴다)
     Shell: SKELETON_PART,
     StickyHeader: SKELETON_PART,
+    BottomNav: SKELETON_PART,
     SideNavRoot: SKELETON_PART,
     SideNav: SKELETON_PART,
     Container: SKELETON_PART,

@@ -4,7 +4,7 @@
   "path": "dist/status/Skeleton.d.ts",
   "import": "import { SkeletonGroup } from \"kriedombu-ui\"",
   "summary": "위치가 정해진 것을 기다리는 동안 그 영역을 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
-  "avoid": "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress",
+  "avoid": "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress · 높이를 정하지 않은 칸에 height 없는 네모를 두지 않음(높이 0)",
   "description": "그룹 — 읽는 글 하나, 조각은 모두 장식",
   "jsDocTags": {},
   "layer": "원자",

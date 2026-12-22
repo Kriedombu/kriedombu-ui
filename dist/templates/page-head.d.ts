@@ -27,6 +27,8 @@ export declare function Banded({ band, children, }: {
     band: ReactNode;
     children: ReactNode;
 }): string | number | bigint | boolean | Iterable<ReactNode> | Promise<string | number | bigint | boolean | import("react").ReactPortal | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | import("react").JSX.Element | null | undefined;
+/** 조각(<>…</>)을 풀어 그릴 것이 있는지 — 조건부 얼럿이 모두 false인 조각은 빈 슬롯 */
+export declare function hasContent(node: ReactNode): boolean;
 /** 헤더 아래 얼럿 슬롯 — 비면(조각 안이 모두 비어도) 그리지 않음 */
 export declare function NoticeSlot({ notice }: {
     notice?: ReactNode;
