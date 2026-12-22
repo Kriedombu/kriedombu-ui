@@ -291,6 +291,8 @@ export function ApplicationsView({
           ? undefined
           : {
               label: c.title,
+              // 안에서 스크롤 칸 · 칸 끝까지 닿는 버튼 그룹(border-t)을 이 화면이 그린다 — 칸 안쪽 여백 없음
+              variant: "flush",
               "data-testid": "panel",
               children: current ? (
                 <>

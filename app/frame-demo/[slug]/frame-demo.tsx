@@ -131,12 +131,21 @@ const APPLICATIONS = Array.from({ length: 30 }, (_, i) => ({
   title: `신청서 ${i + 1}`,
 }))
 
-/** 목록 옆 상세(800부터 화면 높이 템플릿 · 영역마다 따로 스크롤) */
+/** 목록 옆 상세(800부터 화면 높이 템플릿 · 영역마다 따로 스크롤) — 머리 액션(보조 셋 — 좁으면 「더보기」 하나)이 셸 안에서도 접히는지 */
 function ListDetail() {
   return (
     <ListDetailPage
       data-testid="list-detail"
       header={{ title: "신청서", meta: `전체 ${APPLICATIONS.length}건` }}
+      primaryAction={{
+        label: "신청서 등록",
+        href: HERE("admin-frame", "?at=new"),
+      }}
+      secondaryActions={[
+        { label: "내보내기", onPress: () => {} },
+        { label: "일괄 승인", onPress: () => {} },
+        { label: "보관함", href: HERE("admin-frame", "?at=archive") },
+      ]}
       list={{
         label: "신청서 목록",
         children: (

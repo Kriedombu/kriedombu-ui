@@ -385,7 +385,7 @@ export function Banded({
 }
 
 /** 조각(<>…</>)을 풀어 그릴 것이 있는지 — 조건부 얼럿이 모두 false인 조각은 빈 슬롯 */
-function hasContent(node: ReactNode): boolean {
+export function hasContent(node: ReactNode): boolean {
   return Children.toArray(node).some((x) =>
     isValidElement<{ children?: ReactNode }>(x) && x.type === Fragment
       ? hasContent(x.props.children)

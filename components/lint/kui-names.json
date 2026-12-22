@@ -438,6 +438,7 @@
     "link-tiles",
     "list",
     "list-detail-list",
+    "list-detail-notice",
     "list-detail-page",
     "list-detail-panel",
     "list-filter",

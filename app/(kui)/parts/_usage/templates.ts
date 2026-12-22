@@ -310,17 +310,22 @@ import { ListPage } from "kriedombu-ui"
       {
         name: "detail",
         of: "ListDetailPage",
-        note: "상세 영역 — 이름 · 내용(없으면 한 열)",
+        note: "상세 영역 — 이름 · 내용(없으면 한 열) · variant(inset 기본 — 안쪽 여백 --kui-card-p · flush 0 — 안에서 스크롤 칸 · 칸 끝까지 닿는 선을 앱이 그릴 때)",
       },
       {
         name: "showDetail",
         of: "ListDetailPage",
-        note: "좁은 너비에서 상세만 보임(헤더 · 목록 숨음)",
+        note: "좁은 너비에서 상세만 보임(헤더 · 목록 숨음 · 얼럿은 보임). 넓은 너비에서 행을 바꿨을 때 읽을 글은 announce",
       },
       {
-        name: "announce",
+        name: "primaryAction",
         of: "ListDetailPage",
-        note: "행을 바꿨을 때 한 번 읽는 글",
+        note: "헤더 행 주요 액션 — 다른 페이지 템플릿과 같은 데이터. 보조는 secondaryActions(넘치면 「더보기」 · 부모 480 아래는 「더보기」 하나)",
+      },
+      {
+        name: "notice",
+        of: "ListDetailPage",
+        note: "머리 아래 얼럿(결과 알림) — 머리 칸 밖 전체 너비라 좁은 너비에서 상세만 보여도 남음",
       },
     ],
     code: `import { ListDetailPage } from "kriedombu-ui"

@@ -20,6 +20,26 @@
         "name": "string"
       }
     },
+    "notice": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "머리 아래 얼럿(결과 알림) — 머리 칸 밖 전체 너비라 좁은 너비에서 상세만 보여도 남음"
+    },
+    "primaryAction": {
+      "required": false,
+      "tsType": {
+        "name": "PageAction"
+      },
+      "description": "헤더 행 주요 액션 — 다른 페이지 템플릿과 같은 데이터. 보조는 secondaryActions(넘치면 「더보기」 · 부모 480 아래는 「더보기」 하나)"
+    },
+    "secondaryActions": {
+      "required": false,
+      "tsType": {
+        "name": "readonly SecondaryAction[]"
+      }
+    },
     "header": {
       "required": false,
       "tsType": {
@@ -37,9 +57,9 @@
     "detail": {
       "required": false,
       "tsType": {
-        "name": "DomProps & { label: string; children: ReactNode }"
+        "name": "DomProps & { label: string children: ReactNode variant?: \"inset\" | \"flush\" }"
       },
-      "description": "상세 영역 — 이름 · 내용(없으면 한 열)"
+      "description": "상세 영역 — 이름 · 내용(없으면 한 열) · variant(inset 기본 — 안쪽 여백 --kui-card-p · flush 0 — 안에서 스크롤 칸 · 칸 끝까지 닿는 선을 앱이 그릴 때)"
     },
     "showDetail": {
       "required": false,
@@ -49,14 +69,14 @@
       "defaultValue": {
         "value": "false"
       },
-      "description": "좁은 너비에서 상세만 보임(헤더 · 목록 숨음)"
+      "description": "좁은 너비에서 상세만 보임(헤더 · 목록 숨음 · 얼럿은 보임). 넓은 너비에서 행을 바꿨을 때 읽을 글은 announce"
     },
     "announce": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "description": "행을 바꿨을 때 한 번 읽는 글"
+      "description": "한 번 읽을 글(role=status — 넓은 너비에서 행을 바꿨을 때)"
     },
     "ref": {
       "required": false,
@@ -102,8 +122,8 @@
     },
     {
       "id": "list-detail-page--3",
-      "name": "데모 앱 /frame-demo/[slug]",
-      "snippet": "import { DetailList, List, ListDetailPage, ListRow, Panel } from \"kriedombu-ui\"\n\n<ListDetailPage\n  header={{ title: \"신청서\", meta: `전체 ${APPLICATIONS.length}건` }}\n  list={{\n    label: \"신청서 목록\",\n    children: (\n      <List label=\"신청서\" variant=\"flush\">\n        {APPLICATIONS.map((a) => (\n          <ListRow key={a.id} title={a.title} meta={a.id} />\n        ))}\n      </List>\n    ),\n  }}\n  detail={{\n    label: \"신청서 상세\",\n    children: (\n      <Panel title=\"AP-001\" headingLevel={2}>\n        <DetailList\n          items={[\n            { label: \"거래처\", value: \"온누리상사\" },\n            { label: \"담당\", value: \"김담당\" },\n          ]}\n        />\n      </Panel>\n    ),\n  }}\n/>"
+      "name": "사용법 추가 코드 예 1",
+      "snippet": "import { DataTable, DetailList, EmptyState, ListDetailPage } from \"kriedombu-ui\"\n\n<ListDetailPage\n  header={{ title: \"문의\", meta: `전체 ${total}건` }}\n  list={{ label: \"문의 목록\", isEmpty: total === 0, children: <DataTable label=\"문의 목록\" columns={columns} rows={rows} /> }}\n  detail={{\n    label: \"문의 상세\",\n    children: current ? <DetailList items={current.fields} /> : <EmptyState title=\"문의를 고르십시오\" variant=\"line\" />,\n  }}\n  showDetail={Boolean(current)}\n  announce={current ? `${current.title} 상세를 열었습니다` : \"\"}\n/>"
     }
   ]
 }

@@ -281,10 +281,22 @@
     grid-template-rows: auto minmax(0, 1fr);
     min-width: 0;
   }
+  /* 얼럿 칸이 있으면 줄 하나 더 — 머리 · 얼럿 · 목록과 상세(남은 높이) */
+  .kui-list-detail-grid[data-notice] {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  /* 머리 칸 — 위아래 --sec. 좌우 --gut은 안의 Container(full — 이름 kui의 컨테이너)가 쥔다: 다른 페이지 템플릿처럼 액션 바 넘침(「더보기」 접기 ·
+     @container kui)과 머리 안 컴포넌트가 이 너비로 바뀐다. 템플릿 루트는 kui-page라 셸(AdminFrame 등) 안에서는 kui 컨테이너가 없어 480 아래에서도 접히지 않았다 */
   .kui-list-detail-head {
     grid-column: 1 / -1;
     min-width: 0;
-    padding: var(--kui-sec) var(--kui-gut);
+    padding-block: var(--kui-sec);
+  }
+  /* 얼럿 칸 — 머리 칸 밖 전체 너비(좁은 너비에서 상세만 보일 때 머리 칸은 숨어도 결과 알림은 남음). 머리 칸 아래 여백(--sec)을 이어받아 위 0 · 목록과 사이 --sec */
+  .kui-list-detail-notice {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 0 var(--kui-gut) var(--kui-sec);
   }
   .kui-list-detail-list {
     min-width: 0;
@@ -303,6 +315,10 @@
     min-height: 0;
     border: 0 solid var(--border);
     background: var(--surface);
+  }
+  /* 상세 칸 안쪽 여백 — inset(기본)은 카드 안쪽 여백 --kui-card-p · flush는 0(안에서 스크롤 칸 · 칸 끝까지 닿는 선을 앱이 그림) */
+  .kui-list-detail-panel[data-variant="inset"] {
+    padding: var(--kui-card-p);
   }
   @container kui-page (min-width: 800px) {
     .kui-list-detail-grid {
@@ -337,6 +353,10 @@
     .kui-list-detail[data-show-detail] .kui-list-detail-list,
     .kui-list-detail:not([data-show-detail]) .kui-list-detail-panel {
       display: none;
+    }
+    /* 머리 칸이 숨으면 얼럿 칸이 맨 위 — 위 여백을 머리 칸 대신 갖는다 */
+    .kui-list-detail[data-show-detail] .kui-list-detail-notice {
+      padding-top: var(--kui-sec);
     }
   }
 
