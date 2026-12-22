@@ -17,6 +17,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
+import { countVivid } from "./lib/vivid-count.mjs"
 import { openReady, setLook } from "../tests/lib.mjs"
 
 const VIVID = [
@@ -324,7 +325,7 @@ try {
       }, VIVID)
       const shot = await page.screenshot({ fullPage: true, type: "png" })
       const ratio = await page.evaluate(
-        async ([b64, colors]) => {
+        async ([b64, colors, src]) => {
           const img = new Image()
           img.src = `data:image/png;base64,${b64}`
           await img.decode()
@@ -334,23 +335,12 @@ try {
           const x = c.getContext("2d", { willReadFrequently: true })
           x.drawImage(img, 0, 0)
           const d = x.getImageData(0, 0, c.width, c.height).data
-          const want = colors.map((h) =>
-            [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
-          )
-          let hit = 0
-          for (let i = 0; i < d.length; i += 4)
-            for (const [r, g, b] of want)
-              if (
-                Math.abs(d[i] - r) <= 2 &&
-                Math.abs(d[i + 1] - g) <= 2 &&
-                Math.abs(d[i + 2] - b) <= 2
-              ) {
-                hit++
-                break
-              }
+          // 셈은 scripts/lib/vivid-count.mjs 하나(화소마다 표 한 번 — 노드 테스트 vivid-count.test.mjs)
+          const count = new Function(`return (${src})`)()
+          const hit = count(d, colors, 2)
           return { hit, total: d.length / 4, w: c.width, h: c.height }
         },
-        [shot.toString("base64"), colors]
+        [shot.toString("base64"), colors, countVivid.toString()]
       )
       areas.push({
         slug,
