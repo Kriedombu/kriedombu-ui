@@ -1,4 +1,6 @@
 // 69 StatusBadge · Tag · 공통 마 — 명세 50의 테스트 · UC-69 · UC-마
+import { srText } from "../lib.mjs"
+
 const ROLE = {
   info: ["info-soft", "info-foreground"],
   success: ["success-soft", "success-soft-foreground"],
@@ -78,6 +80,57 @@ export default [
           )
         }
       },
+      "크기 md · lg · xl — 글 12 · --b · 28/36 굵게 · 여백 · 아이콘 12 · 16 · 1em(느낌표 · i는 7/12) · 이름 = 보이는 글":
+        async (t) => {
+          const look = (s) =>
+            t.$(s).evaluate((el) => {
+              const cs = getComputedStyle(el)
+              const R = (e) => e.getBoundingClientRect()
+              const svg = el.querySelector("svg")
+              return {
+                font: [cs.fontSize, cs.lineHeight, cs.fontWeight],
+                pad: [cs.paddingTop, cs.paddingLeft],
+                icon: [R(svg).width, R(svg).height],
+              }
+            })
+          for (const [density, b, blh] of [
+            ["compact", "14px", "20px"],
+            ["regular", "16px", "24px"],
+          ]) {
+            await t.open({ density })
+            const md = await look("@size-md")
+            t.eq(md.font.slice(0, 2), ["12px", "16px"], `${density} md 글`)
+            t.eq(md.icon, [12, 12], `${density} md 아이콘`)
+            const lg = await look("@size-lg")
+            t.eq(
+              [...lg.font, ...lg.pad],
+              [b, blh, "500", "4px", "12px"],
+              `${density} lg 글 · 여백`
+            )
+            t.eq(lg.icon, [16, 16], `${density} lg 아이콘`)
+            const xl = await look("@size-xl")
+            t.eq(
+              [...xl.font, ...xl.pad],
+              ["28px", "36px", "600", "8px", "16px"],
+              `${density} xl 글 · 여백`
+            )
+            t.eq(xl.icon, [28, 28], `${density} xl 아이콘 1em`)
+            const xi = await look("@size-xl-i")
+            t.near(xi.icon[0], (28 * 7) / 12, 0.05, `${density} xl i 상자 7/12`)
+            t.eq(xi.icon[1], 28, `${density} xl i 높이`)
+          }
+          t.eq(
+            await t.$("@size-xl").evaluate(srText),
+            "운행 중",
+            "이름 = 보이는 글(종류 글 없음)"
+          )
+          t.eq(
+            await t.$("@size-xl").evaluate((el) => el.getAttribute("role")),
+            null,
+            "역할 없음"
+          )
+          t.eq(await t.overflow(), 0, "넘침")
+        },
       "아이콘 12(느낌표 · i는 상자 7 — W2 판정 3) — 기본 · 앱의 것 · null이면 없음 · 늘 장식":
         async (t) => {
           await t.open()

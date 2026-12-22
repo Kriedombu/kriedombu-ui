@@ -20,6 +20,7 @@ export {
   Tag,
   type IconType,
   type StatusBadgeProps,
+  type StatusBadgeSize,
   type StatusTone,
 } from "./StatusBadge.tsx"
 export { StatusIcon, type StatusKind } from "./StatusIcon.tsx"

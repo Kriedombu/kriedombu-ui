@@ -552,6 +552,7 @@ x-kui:
         - "StatTile"
         - "StatTilesProps"
         - "StatusBadgeProps"
+        - "StatusBadgeSize"
         - "StatusKind"
         - "StatusTab"
         - "StatusTabsProps"
@@ -3541,6 +3542,7 @@ x-kui:
         id: { type: "string", required: false }
         tone: { type: "StatusTone", required: false, default: "\"neutral\"" }
         icon: { type: "IconType | null", required: false }
+        size: { type: "StatusBadgeSize", required: false, default: "\"md\"" }
         children: { type: "ReactNode", required: true }
     StatusIcon:
       entry: "."
@@ -3555,12 +3557,13 @@ x-kui:
     StatusLine:
       entry: "."
       source: "components/notice/CommandResult.tsx"
-      props: "DomProps & { children?: ReactNode /** 주면 69 배지 형태 */ tone?: StatusTone }"
+      props: "DomProps & { children?: ReactNode /** 주면 69 배지 형태 */ tone?: StatusTone /** 배지 크기(tone이 있을 때) — md(기본) · lg · xl(멀리서 읽는 상태 밴드) */ size?: StatusBadgeSize }"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
         children: { type: "ReactNode", required: false }
         tone: { type: "StatusTone", required: false }
+        size: { type: "StatusBadgeSize", required: false }
     StatusTabs:
       entry: "."
       source: "components/choice/StatusTabs.tsx"

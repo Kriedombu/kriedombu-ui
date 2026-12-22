@@ -396,6 +396,23 @@ export default [
             )
           }
         },
+      "한 줄 상태 size — 배지에 그대로 넘김(xl 글 28)": async (t) => {
+        await t.open()
+        await t.$("@line-on").click()
+        const b = '[data-testid="line-xl"] [data-slot="status-badge"]'
+        t.eq(
+          [await t.$(b).getAttribute("data-size"), await t.css(b, "font-size")],
+          ["xl", "28px"],
+          "xl"
+        )
+        t.eq(
+          await t
+            .$('[data-testid="badge"] [data-slot="status-badge"]')
+            .getAttribute("data-size"),
+          null,
+          "주지 않으면 md(속성 없음)"
+        )
+      },
       "긴 글 — 320 · 360에서 줄바꿈 · 넘침 0": async (t) => {
         for (const w of [320, 360]) {
           await t.page.setViewportSize({ width: w, height: 800 })

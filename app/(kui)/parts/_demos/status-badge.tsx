@@ -53,6 +53,29 @@ export default function StatusBadgeDemo() {
           </Spaced>
         </div>
       </Section>
+      <Section
+        id="sizes"
+        title="크기 — md(기본) · lg · xl(멀리서 읽는 상태 밴드)"
+        note="xl은 사이니지 · 대기 화면의 상태 이름 — 알림 종류를 앞에 읽는 Alert 대신 · 글 28 굵게 · 아이콘은 글 크기"
+      >
+        <div className="demo-col">
+          {(["md", "lg", "xl"] as const).map((s) => (
+            <div key={s} className="demo-row">
+              <Spaced>
+                <StatusBadge size={s} tone="success" data-testid={`size-${s}`}>
+                  운행 중
+                </StatusBadge>
+                <StatusBadge size={s} tone="info" data-testid={`size-${s}-i`}>
+                  곧 도착
+                </StatusBadge>
+                <StatusBadge size={s} tone="warning" icon={Clock}>
+                  지연
+                </StatusBadge>
+              </Spaced>
+            </div>
+          ))}
+        </div>
+      </Section>
       <Section id="tags" title="태그">
         <div className="demo-row">
           <Spaced>

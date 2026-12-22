@@ -218,6 +218,9 @@ export default function CommandResultDemo() {
           {line}
         </StatusLine>
         <p data-testid="after-badge">배지 variant 아래의 줄</p>
+        <StatusLine data-testid="line-xl" tone="info" size="xl">
+          3번 승강장 · 곧 도착
+        </StatusLine>
       </Section>
     </>
   )

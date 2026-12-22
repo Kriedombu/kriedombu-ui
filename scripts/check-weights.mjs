@@ -186,6 +186,13 @@ const PLACES = [
     sel: ['[data-slot="demo-sales-figure"]'],
   },
   {
+    place: "상태 배지 xl(멀리서 읽는 상태 밴드)",
+    tier: "컴포넌트 명세",
+    basis:
+      "50:524 69 StatusBadge size 「xl … 28/36 · 600」 — 쓰는 앱 요청(사이니지 상태 이름 · Polaris Badge large-100) · 00-공통 3에 없음",
+    sel: ['.kui-badge[data-size="xl"]'],
+  },
+  {
     place: "글 버튼 · 안 읽음 · 겹친 수 배지 · 오류 첫 문장",
     tier: "컴포넌트 명세",
     basis:

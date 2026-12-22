@@ -17,7 +17,11 @@ import { ReloadButton } from "../button/ReloadButton.tsx"
 import { RetryButton } from "../button/RetryButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
-import { StatusBadge, type StatusTone } from "../status/StatusBadge.tsx"
+import {
+  StatusBadge,
+  type StatusBadgeSize,
+  type StatusTone,
+} from "../status/StatusBadge.tsx"
 import { StatusIcon } from "../status/StatusIcon.tsx"
 import { AlertActions, AlertFrame } from "./Alert.tsx"
 
@@ -187,11 +191,14 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
 export function StatusLine({
   children,
   tone,
+  size,
   ...rest
 }: DomProps & {
   children?: ReactNode
   /** 주면 69 배지 형태 */
   tone?: StatusTone
+  /** 배지 크기(tone이 있을 때) — md(기본) · lg · xl(멀리서 읽는 상태 밴드) */
+  size?: StatusBadgeSize
 }) {
   return (
     <p
@@ -200,7 +207,9 @@ export function StatusLine({
       className="kui-status-line"
     >
       {children && tone ? (
-        <StatusBadge tone={tone}>{children}</StatusBadge>
+        <StatusBadge tone={tone} size={size}>
+          {children}
+        </StatusBadge>
       ) : (
         children
       )}
