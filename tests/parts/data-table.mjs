@@ -50,6 +50,128 @@ const at = (name, p) =>
   })
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 
+/** 창 그리기(virtualize) 표의 지금 상태 — 페이지 안에서 한 번에 읽는다(창 = 보이는 높이 ÷ 가장 낮은 행 + 1 + 앞뒤 여유 10씩 + 포커스 행 1) */
+const vstate = (id) => {
+  const root = document.querySelector(`[data-testid="${id}"]`)
+  const table = root?.querySelector(".kui-table-wide table")
+  const tb = table?.querySelector("tbody")
+  const rows = tb ? [...tb.querySelectorAll(":scope > tr[data-row-id]")] : []
+  const items = [
+    ...(root?.querySelectorAll(".kui-table-items > li[data-row-id]") ?? []),
+  ]
+  const drawn = rows.length ? rows : items
+  const box = root?.closest('[data-testid$="-box"]')
+  const own = box && getComputedStyle(box).overflowY !== "visible"
+  const c = own ? box.getBoundingClientRect() : { top: 0, bottom: innerHeight }
+  const top = Math.max(c.top, 0)
+  const bottom = Math.min(c.bottom, innerHeight)
+  const h = Math.min(...drawn.map((r) => r.getBoundingClientRect().height))
+  const fr = document.activeElement?.closest?.("[data-row-id]")
+  const inView = (el) => {
+    const r = el.getBoundingClientRect()
+    return r.top >= top - 1 && r.bottom <= bottom + 1
+  }
+  return {
+    rows: drawn.length,
+    st: Math.round(box?.scrollTop ?? scrollY),
+    trs: tb ? tb.querySelectorAll(":scope > tr").length : 0,
+    win: Math.ceil((bottom - top) / h) + 1 + 2 * 10 + 1,
+    tags: [
+      table?.tagName,
+      rows[0]?.tagName,
+      rows[0]?.firstElementChild?.tagName,
+    ].join(" "),
+    rowcount: table?.getAttribute("aria-rowcount") ?? null,
+    headIndex:
+      table
+        ?.querySelector(":scope > thead > tr")
+        ?.getAttribute("aria-rowindex") ?? null,
+    first: drawn[0]?.dataset.rowId ?? null,
+    firstIndex: rows[0]?.getAttribute("aria-rowindex") ?? null,
+    spacers: [
+      ...(tb?.querySelectorAll(":scope > tr:not([data-row-id])") ?? []),
+      ...(root?.querySelectorAll(".kui-table-items > li:not([data-row-id])") ??
+        []),
+    ].map((s) => s.getAttribute("aria-hidden")),
+    ids: drawn.map((r) => r.dataset.rowId),
+    // 다 보이는 행 수(Page Down 한 번의 기준)
+    full: drawn.filter(inView).length,
+    focus: fr?.dataset.rowId ?? null,
+    focusIndex: fr?.getAttribute("aria-rowindex") ?? null,
+    focusIn: fr ? inView(fr) : false,
+    wide: root?.querySelectorAll(".kui-table-wide").length ?? 0,
+    setsize: items[0]?.getAttribute("aria-setsize") ?? null,
+    posinset: items.map((li) => Number(li.getAttribute("aria-posinset"))),
+  }
+}
+/** 주문 번호 OR-1xxxx → 행 번호(0부터) */
+const vno = (id) => Number(String(id).slice(3)) - 10000
+/** 붙은 뒤 창으로 줄어들 때까지 — 첫 렌더(서버 · 하이드레이션)는 모든 행 */
+const vwindowed = (t, id = "virtual") =>
+  at(
+    `창 ${id}`,
+    t.page.waitForFunction(
+      (i) => {
+        const r = document.querySelector(`[data-testid="${i}"]`)
+        const n = r?.querySelectorAll(
+          ".kui-table-body > tr[data-row-id], .kui-table-items > li[data-row-id]"
+        ).length
+        return n > 0 && n < 100
+      },
+      id,
+      { timeout: WAIT_MS }
+    )
+  )
+/** 칸을 화면에 넣고 창이 그 자리를 덮을 때까지 */
+const vshow = async (t, id = "virtual") => {
+  await t.page.locator(`[data-testid="${id}-box"]`).scrollIntoViewIfNeeded()
+  return vuntil(t, `보임 ${id}`, "(s) => s.full > 0", id)
+}
+/**
+ * 문서에 붙은 tbody에 tr을 하나씩 넣고 뺀 수(표마다 · data-testid) — 웹킷은 셀이 많은 문서에서 한 번에 30–40ms가 들어
+ * (HeroUI 범위 달력 td:has(+ …) 무효화) 모든 행 ↔ 창이 바뀌는 그림은 tbody를 떼어 놓고 바꾼다(virtual-rows.tsx Detach)
+ */
+const countRowMutations = (t) =>
+  t.page.addInitScript(() => {
+    const w = /** @type {any} */ (window)
+    w.__trMut = {}
+    const count = (parent, node) => {
+      if (parent?.nodeName !== "TBODY" || !parent.isConnected) return
+      if (node?.nodeName !== "TR") return
+      const id = parent.closest("[data-testid]")?.getAttribute("data-testid")
+      if (id) w.__trMut[id] = (w.__trMut[id] ?? 0) + 1
+    }
+    for (const name of ["removeChild", "appendChild", "insertBefore"]) {
+      const o = Node.prototype[name]
+      Node.prototype[name] = function (node, ...rest) {
+        count(this, node)
+        return o.call(this, node, ...rest)
+      }
+    }
+  })
+const rowMutations = (t) =>
+  t.page.evaluate(() => {
+    const w = /** @type {any} */ (window)
+    const v = w.__trMut
+    w.__trMut = {}
+    return v
+  })
+/** 맨 아래 · 맨 위 행 — react-aria는 맥에서 Ctrl 없이 End · Home(행 포커스면 표 끝 행), 그 밖에서 Ctrl+End · Ctrl+Home(APG grid) */
+const CTRL = process.platform === "darwin" ? "" : "Control+"
+/** 포커스 행이 want(함수 — 상태를 받아 참 · 거짓)가 될 때까지 · 그 상태 */
+const vuntil = async (t, what, want, id = "virtual") => {
+  // 판정 식은 페이지 안에서 돈다 — 상태 읽기(vstate)와 판정(want)을 글로 합친다
+  const src = `(${want})((${vstate})(${JSON.stringify(id)}))`
+  await at(what, t.page.waitForFunction(src, null, { timeout: WAIT_MS })).catch(
+    async (e) => {
+      throw new Error(
+        `${e.message} — ${JSON.stringify(await t.page.evaluate(vstate, id))}`
+      )
+    }
+  )
+  return t.page.evaluate(vstate, id)
+}
+
 export default [
   {
     slug: "data-table",
@@ -1325,6 +1447,315 @@ export default [
             "넘침 풀림"
           )
           t.ok(await t.page.locator(W("list-399")).isVisible(), "인쇄는 표로")
+        },
+      "창 그리기 — 1,000행 중 보이는 행만 · 요소는 table · tr 그대로 · aria-rowcount · aria-rowindex · 자리 행 aria-hidden · axe 0(쓰는 앱 요청 C-57)":
+        async (t) => {
+          await t.open()
+          await hydrated(t, `${W("virtual")} [role="grid"]`)
+          await vwindowed(t)
+          await vshow(t)
+          const v = await t.page.evaluate(vstate, "virtual")
+          t.ok(v.rows <= v.win, `그린 행 ${v.rows} ≤ 창 ${v.win}`)
+          t.ok(v.trs <= v.win + 2, `tbody tr ${v.trs} ≤ 창 + 자리 행 2`)
+          t.eq(v.tags, "TABLE TR TD", "표 요소 그대로(div 아님)")
+          t.eq(v.rowcount, "1001", "aria-rowcount = 행 + 머리")
+          t.eq(v.headIndex, "1", "머리 행 aria-rowindex")
+          t.eq(
+            [v.first, v.firstIndex],
+            ["OR-10000", "2"],
+            "첫 행 aria-rowindex"
+          )
+          t.ok(
+            v.spacers.length >= 1 && v.spacers.every((h) => h === "true"),
+            `자리 행 aria-hidden ${JSON.stringify(v.spacers)}`
+          )
+          if (t.engine === "chromium")
+            t.eq(
+              (await axeViolations(t.page, { root: '[data-demo="virtual"]' }))
+                .map((x) => `${x.id} ${x.target}`)
+                .join(),
+              "",
+              "axe"
+            )
+        },
+      "창 그리기 — 자바스크립트 끔이면 모든 행(서버 첫 렌더)": noJs(
+        async (t) => {
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML만 본다(데모는 ?vssr=1에서만 큰 표를 서버에서 그림)
+          await t.page.goto(`${t.base}/parts/data-table?vssr=1`, {
+            waitUntil: "load",
+          })
+          t.eq(
+            await t.page
+              .locator(`${W("virtual")} tbody > tr[data-row-id]`)
+              .count(),
+            1000,
+            "표 행"
+          )
+        }
+      ),
+      "창 그리기 — 서버가 그린 모든 행에서 창으로(하이드레이션 뒤) — 붙은 tbody에서 행을 하나씩 빼지 않음":
+        async (t) => {
+          await countRowMutations(t)
+          await t.page.goto(`${t.base}/parts/data-table?vssr=1`, {
+            waitUntil: "load",
+          })
+          await hydrated(t, `${W("virtual")} [role="grid"]`)
+          await vwindowed(t)
+          const m = await rowMutations(t)
+          t.ok(
+            (m.virtual ?? 0) < 100,
+            `붙은 tbody의 tr 넣고 빼기 ${JSON.stringify(m)} < 100`
+          )
+          const s = await vshow(t)
+          t.eq(s.rowcount, "1001", "aria-rowcount")
+          t.ok(s.rows <= s.win, `창 ${s.rows} ≤ ${s.win}`)
+        },
+      "창 그리기 — 키보드: Ctrl+End · Ctrl+Home · Page Down · 창 끝 아래 화살표가 창 밖 행으로 넘어가며 스크롤":
+        async (t) => {
+          await t.open()
+          await hydrated(t, `${W("virtual")} [role="grid"]`)
+          await vwindowed(t)
+          await vshow(t)
+          await t.page
+            .locator(`${W("virtual")} tr[data-row-id="OR-10000"]`)
+            .focus()
+          await vuntil(t, "첫 행", '(s) => s.focus === "OR-10000"')
+          await t.page.keyboard.press(`${CTRL}End`)
+          const end = await vuntil(
+            t,
+            "Ctrl+End",
+            '(s) => s.focus === "OR-10999" && s.focusIn'
+          )
+          t.eq(end.focusIndex, "1001", "마지막 행 aria-rowindex")
+          t.ok(end.rows <= end.win, `끝에서도 창 ${end.rows} ≤ ${end.win}`)
+          await t.page.keyboard.press(`${CTRL}Home`)
+          const home = await vuntil(
+            t,
+            "Ctrl+Home",
+            '(s) => s.focus === "OR-10000" && s.focusIn && s.first === "OR-10000" && s.full > 3'
+          )
+          // Page Down 한 번 = 다 보이는 행 수 정도(GridKeyboardDelegate — 보이는 높이만큼 아래 행)
+          await t.page.keyboard.press("PageDown")
+          const pd = await vuntil(
+            t,
+            "Page Down",
+            '(s) => s.focus !== "OR-10000" && s.focusIn'
+          )
+          t.ok(
+            Math.abs(vno(pd.focus) - home.full) <= 2,
+            `Page Down ${vno(pd.focus)}행 ≈ 보이는 ${home.full}행`
+          )
+          // 처음 창(0-30) 밖까지 — 다섯 번 더
+          let at0 = pd.focus
+          for (let i = 0; i < 5; i++) {
+            await t.page.keyboard.press("PageDown")
+            const s = await vuntil(
+              t,
+              `Page Down ${i + 2}`,
+              `(s) => s.focus !== ${JSON.stringify(at0)} && s.focusIn`
+            )
+            at0 = s.focus
+          }
+          t.ok(vno(at0) > 40, `창 밖으로 ${at0}`)
+          // Page Up은 되돌아옴
+          await t.page.keyboard.press("PageUp")
+          const pu = await vuntil(
+            t,
+            "Page Up",
+            `(s) => s.focus !== ${JSON.stringify(at0)} && s.focusIn`
+          )
+          t.ok(vno(pu.focus) < vno(at0), `Page Up ${pu.focus}`)
+          // 창 끝 아래 화살표 — 그린 마지막 행 다음은 아직 없는 행
+          const now = await t.page.evaluate(vstate, "virtual")
+          const last = now.ids.at(-1)
+          const next = `OR-${10000 + vno(last) + 1}`
+          t.ok(!now.ids.includes(next), `다음 행 ${next}은 창 밖`)
+          await t.page
+            .locator(`${W("virtual")} tr[data-row-id="${last}"]`)
+            .focus()
+          await vuntil(
+            t,
+            "창 끝 행",
+            `(s) => s.focus === ${JSON.stringify(last)}`
+          )
+          await t.page.keyboard.press("ArrowDown")
+          const down = await vuntil(
+            t,
+            "아래 화살표",
+            `(s) => s.focus === ${JSON.stringify(next)} && s.focusIn`
+          )
+          t.eq(down.focusIndex, String(vno(next) + 2), "다음 행 aria-rowindex")
+        },
+      "창 그리기 — 멀리 스크롤해도 포커스 행은 남음 · 창 밖으로 간 행의 메뉴 Esc는 ⋯로":
+        async (t) => {
+          await t.open()
+          await hydrated(t, `${W("virtual")} [role="grid"]`)
+          await vwindowed(t)
+          await vshow(t)
+          await t.page
+            .locator(`${W("virtual")} tr[data-row-id="OR-10002"]`)
+            .focus()
+          await vuntil(t, "포커스", '(s) => s.focus === "OR-10002"')
+          // 휠로 멀리 — 창이 옮겨 가도 포커스 행은 DOM에 남고 포커스 그대로
+          await t.page.locator('[data-testid="virtual-box"]').hover()
+          // 파이어폭스는 휠 한 번에 한 쪽(약 440)만 — 9000을 넘을 때까지 굴린다
+          for (let i = 0; i < 60; i++) {
+            await t.page.mouse.wheel(0, 3000)
+            const y = await t.page
+              .locator('[data-testid="virtual-box"]')
+              .evaluate((b) => b.scrollTop)
+            if (y > 9000) break
+          }
+          const far = await vuntil(
+            t,
+            "휠",
+            "(s) => s.ids.some((id) => Number(id.slice(3)) - 10000 > 200)"
+          )
+          t.eq(far.focus, "OR-10002", "포커스 행 포커스 그대로")
+          t.ok(far.ids.includes("OR-10002"), "포커스 행 DOM 유지")
+          t.ok(far.rows <= far.win, `창 ${far.rows} ≤ ${far.win}`)
+          // 맨 위로 — 행 메뉴를 열고, 열린 동안 칸이 멀리 스크롤돼도(앱의 새 행 알림 등) Esc는 ⋯로
+          await t.page.keyboard.press(`${CTRL}Home`)
+          await vuntil(t, "맨 위", '(s) => s.focus === "OR-10000" && s.focusIn')
+          const trig = `${W("virtual")} [data-testid="vmenu-OR-10001"] button`
+          const menu = t.page.locator('[role="menu"]')
+          await t.page.locator(trig).click()
+          await at("메뉴", menu.waitFor())
+          await t.page.evaluate(() => {
+            document.querySelector('[data-testid="virtual-box"]').scrollTop =
+              30000
+          })
+          await vuntil(
+            t,
+            "메뉴 열린 채 스크롤",
+            '(s) => s.ids.some((id) => Number(id.slice(3)) - 10000 > 400) && s.ids.includes("OR-10001")'
+          )
+          await t.page.keyboard.press("Escape")
+          await at("메뉴 닫힘", menu.waitFor({ state: "detached" }))
+          await at(
+            "⋯로",
+            t.page.waitForFunction(
+              () =>
+                document.activeElement?.closest("[data-testid]")?.dataset
+                  .testid === "vmenu-OR-10001",
+              null,
+              { timeout: WAIT_MS }
+            )
+          )
+        },
+      "창 그리기 — 정렬 · 전체 선택 · 인쇄는 모든 행 · 좁은 칸 목록도 창(Tab이 다음 항목으로) · 문서 스크롤":
+        async (t) => {
+          await countRowMutations(t)
+          await t.open()
+          await hydrated(t, `${W("virtual")} [role="grid"]`)
+          await vwindowed(t)
+          await vshow(t)
+          await vwindowed(t, "virtual-list")
+          await vshow(t, "virtual-list")
+          // 좁은 칸(360) — 목록만 그린다(숨은 표 없음) · 전체 수 · 순서 · 자리 항목 aria-hidden
+          const l = await t.page.evaluate(vstate, "virtual-list")
+          t.eq(l.wide, 0, "숨은 표를 그리지 않음")
+          t.ok(l.rows <= l.win, `목록 창 ${l.rows} ≤ ${l.win}`)
+          t.eq(l.setsize, "1000", "aria-setsize")
+          t.eq(l.posinset[0], 1, "aria-posinset")
+          t.ok(
+            l.spacers.length >= 1 && l.spacers.every((h) => h === "true"),
+            "자리 항목 aria-hidden"
+          )
+          // Tab — 그린 마지막 항목의 마지막 Tab 정지점에서 다음 항목으로(아직 없던 항목).
+          // 행 메뉴 버튼 뒤에 말줄임 글(tabindex 0)이 오기도 한다 — 말줄임 여부는 엔진의 글꼴 너비에 따라 다름
+          const lastItem = l.ids.at(-1)
+          const nextItem = `OR-${10000 + vno(lastItem) + 1}`
+          await t.page
+            .locator(
+              `[data-testid="virtual-list"] li[data-row-id="${lastItem}"] :is(a[href], button, [tabindex="0"])`
+            )
+            .last()
+            .focus()
+          await t.page.keyboard.press("Tab")
+          await vuntil(
+            t,
+            "목록 Tab",
+            `(s) => s.focus === ${JSON.stringify(nextItem)}`,
+            "virtual-list"
+          )
+          // 정렬 — 주문번호 내림차순(창은 맨 위)
+          await t.page
+            .locator(`${W("virtual")} .kui-table-th`, { hasText: "주문번호" })
+            .click()
+          await vuntil(
+            t,
+            "정렬",
+            '(s) => s.first === "OR-10999" && s.firstIndex === "2"'
+          )
+          // 전체 선택 — 그리지 않은 행도
+          await t.page
+            .locator(`${W("virtual")} .kui-table-th .kui-choice-row`)
+            .click()
+          await at(
+            "전체 선택",
+            t.page.waitForFunction(
+              () =>
+                document.querySelector('[data-testid="virtual-selected"]')
+                  ?.textContent === "1000",
+              null,
+              { timeout: WAIT_MS }
+            )
+          )
+          // 인쇄 — 모든 행(좁은 칸도 인쇄는 표로 · table.css @media print) · 앞뒤로 포커스는 같은 행에 · 붙은 tbody에서 행을 하나씩 바꾸지 않음
+          const focused = await t.page
+            .locator(`${W("virtual")} .kui-table-body > tr[data-row-id]`)
+            .first()
+            .getAttribute("data-row-id")
+          await t.page
+            .locator(`${W("virtual")} tr[data-row-id="${focused}"]`)
+            .focus()
+          await vuntil(t, "인쇄 전 포커스", `(s) => s.focus === "${focused}"`)
+          await rowMutations(t)
+          await t.page.emulateMedia({ media: "print" })
+          await t.page.evaluate(() => dispatchEvent(new Event("beforeprint")))
+          await at(
+            "인쇄",
+            t.page.waitForFunction(
+              (s) =>
+                document.querySelectorAll(
+                  `${s} .kui-table-body > tr[data-row-id]`
+                ).length === 1000 &&
+                document.querySelectorAll(
+                  '[data-testid="virtual-list"] .kui-table-body > tr[data-row-id]'
+                ).length === 1000,
+              W("virtual"),
+              { timeout: WAIT_MS }
+            )
+          )
+          await t.page.evaluate(() => dispatchEvent(new Event("afterprint")))
+          await t.page.emulateMedia({ media: null })
+          await vwindowed(t)
+          await vuntil(t, "인쇄 뒤 포커스", `(s) => s.focus === "${focused}"`)
+          const printMut = await rowMutations(t)
+          t.ok(
+            (printMut.virtual ?? 0) < 100,
+            `인쇄 앞뒤 붙은 tbody의 tr 넣고 빼기 ${JSON.stringify(printMut)} < 100`
+          )
+          // 문서 스크롤 — 칸 높이를 푼 표(가장 가까운 스크롤 조상이 문서)
+          await t.open({ vpage: "1" })
+          await hydrated(t, `${W("virtual")} [role="grid"]`)
+          await vwindowed(t)
+          const top = await t.page
+            .locator(W("virtual"))
+            .evaluate((e) => e.getBoundingClientRect().top + scrollY)
+          await t.scrolledTo(top + 20000)
+          const pg = await vuntil(
+            t,
+            "문서 스크롤",
+            `(s) => s.ids.some((id) => {
+              const el = document.querySelector('[data-testid="virtual"] tr[data-row-id="' + id + '"]')
+              const r = el.getBoundingClientRect()
+              return r.top <= innerHeight / 2 && r.bottom >= innerHeight / 2
+            })`
+          )
+          t.ok(pg.rows <= pg.win, `문서 스크롤 창 ${pg.rows} ≤ ${pg.win}`)
+          t.ok(vno(pg.first) > 300, `창이 옮겨 감 ${pg.first}`)
         },
       "강제 색상 — 지금 행은 왼쪽 2px 테두리(05 20-6)": Object.assign(
         async (t) => {

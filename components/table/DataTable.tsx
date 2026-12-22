@@ -51,6 +51,9 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   onSelectionChange?: (keys: string[]) => void
   /** card = 바깥 테두리 + radius · flush = 패널 안 */
   variant?: "card" | "flush"
+  /** 큰 표(수백 행 이상)의 창 그리기 — 보이는 행 + 앞뒤 여유(overscan · 기본 10행) + 포커스 행만 그린다. 행은 그대로 tr · li.
+   *  스크린 리더 읽기 모드 · 브라우저 찾기(Ctrl+F)는 그린 행만 본다 — 기본 꺼짐 · 앱의 검색 · 필터와 함께 쓴다 */
+  virtualize?: boolean | { overscan?: number }
 }
 
 export function DataTable<T extends { id: string }>({

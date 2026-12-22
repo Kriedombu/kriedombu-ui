@@ -1734,6 +1734,7 @@ x-kui:
         defaultSelectedKeys: { type: "readonly string[]", required: false }
         onSelectionChange: { type: "(keys: string[]) => void", required: false }
         variant: { type: "\"card\" | \"flush\"", required: false }
+        virtualize: { type: "boolean | { overscan?: number }", required: false }
     DateField:
       entry: "."
       source: "components/input/DateField.tsx"

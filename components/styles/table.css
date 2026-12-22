@@ -125,6 +125,13 @@
   .kui-table-tr:last-child > .kui-table-td.kui-table-td {
     border-bottom: 0;
   }
+  /* 창 그리기(virtualize)의 자리 행 — 그리지 않은 행의 높이만 채움(선 · 여백 · 바탕 없음 · aria-hidden) */
+  .kui-table-spacer > td,
+  li.kui-table-spacer {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
   .kui-table-td[data-numeric] {
     text-align: end;
     font-variant-numeric: tabular-nums;

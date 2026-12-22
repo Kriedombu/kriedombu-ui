@@ -93,8 +93,8 @@
     },
     {
       "id": "row-menu--3",
-      "name": "데모 앱 /parts/print-button",
-      "snippet": "import { RowMenu } from \"kriedombu-ui\"\n\n<RowMenu label={r.id} items={[{ id: \"copy\", label: \"복제\" }]} />"
+      "name": "데모 앱 /parts/data-table-live",
+      "snippet": "import { RowMenu } from \"kriedombu-ui\"\n\n<RowMenu\n  label={o.id}\n  items={[\n    { id: \"copy\", label: \"복제\" },\n    { id: \"del\", label: \"삭제\", isDanger: true },\n  ]}\n  onAction={(id) => setLog(`${o.id} ${id}`)}\n/>"
     }
   ]
 }
