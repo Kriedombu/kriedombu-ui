@@ -2283,6 +2283,7 @@ x-kui:
         children: { type: "ReactNode", required: true }
         footer: { type: "ReactNode", required: false }
         returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
+        description: { type: "ReactNode", required: false }
         kind: { type: "\"form\" | \"info\"", required: false }
         onSubmit: { type: "(e: FormEvent<HTMLFormElement>) => void | Promise<unknown>", required: true, only: "kind=form" }
         isDirty: { type: "boolean", required: false, only: "kind=form" }
@@ -2293,6 +2294,8 @@ x-kui:
         cancel: { type: "string", required: false, only: "kind=form" }
         tone: { type: "\"primary\" | \"danger\"", required: false, only: "kind=form" }
         error: { type: "DialogError | null", required: false, only: "kind=form" }
+        isSubmitDisabled: { type: "boolean", required: false, only: "kind=form" }
+        disabledReason: { type: "string", required: false, only: "kind=form" }
     FormFrame:
       entry: "."
       source: "components/input/FormFrame.tsx"

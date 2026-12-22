@@ -7,18 +7,13 @@
 //   PatternFly overflow menu 「2 or fewer actions」 · Polaris Page는 늘 접지만 따르지 않음). 나눈 칸에 글이 안 들어가면 9 ButtonGroup이 한 열로 쌓는다
 // 아이콘: 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 아이콘은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react"
-import {
-  Children,
-  Fragment,
-  isValidElement,
-  useId,
-  type ReactNode,
-} from "react"
+import { Children, Fragment, isValidElement, type ReactNode } from "react"
 
 import { BackButton } from "../button/BackButton.tsx"
 import { Button } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { ButtonLink } from "../button/ButtonLink.tsx"
+import { WithReason } from "../button/with-reason.tsx"
 import { domProps } from "../core/dom-props.ts"
 import { Container, type ContainerSize } from "../layout/Container.tsx"
 import { Menu } from "../overlay/Menu.tsx"
@@ -217,25 +212,6 @@ export function actionsOf({
       />
     )
   return actionsRow(primaryAction, secs, fold, printIcon, rowIcons)
-}
-
-/** 주요 액션의 비활성 이유 — 액션 바 아래 보이는 글(보통 대비 · 흐리지 않음 — WCAG 1.4.3은 비활성 컴포넌트만 뺌) · 버튼이 aria-describedby로 잇는다 */
-function WithReason({
-  reason,
-  render,
-}: {
-  reason: string
-  render: (id: string) => ReactNode
-}) {
-  const id = useId()
-  return (
-    <span className="kui-page-reason-wrap">
-      {render(id)}
-      <span id={id} className="kui-page-reason" data-slot="page-action-reason">
-        {reason}
-      </span>
-    </span>
-  )
 }
 
 function actionsRow(

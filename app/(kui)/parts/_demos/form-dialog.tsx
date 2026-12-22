@@ -145,6 +145,41 @@ function Outside() {
   )
 }
 
+/** 보내기 잠금 — 권한이 없어 저장할 수 없음. 저장 버튼은 포커스를 받고 이유와 함께 읽힌다 */
+function Blocked() {
+  const [n, setN] = useState(0)
+  return (
+    <div className="demo-row">
+      <FormDialog
+        trigger={
+          <Button variant="outline" data-testid="blocked">
+            권한 없는 수정
+          </Button>
+        }
+        title="담당자 권한"
+        isSubmitDisabled
+        disabledReason="관리자만 담당자를 바꿀 수 있습니다."
+        onSubmit={() => setN((x) => x + 1)}
+      >
+        <DemoField label="이름" name="blocked-name" />
+      </FormDialog>
+      <FormDialog
+        trigger={
+          <Button variant="outline" data-testid="blocked-plain">
+            이유 없는 잠금
+          </Button>
+        }
+        title="담당자 메모"
+        isSubmitDisabled
+        onSubmit={() => setN((x) => x + 1)}
+      >
+        <DemoField label="메모" name="blocked-plain-memo" />
+      </FormDialog>
+      <TestOut data-testid="blocked-n">{n}</TestOut>
+    </div>
+  )
+}
+
 export default function FormDialogDemo() {
   return (
     <>
@@ -159,6 +194,33 @@ export default function FormDialogDemo() {
       </Section>
       <Section id="danger" title="되돌릴 수 없는 입력">
         <Person id="danger" mode="danger" />
+      </Section>
+      <Section
+        id="described"
+        title="설명이 있는 다이얼로그"
+        note="제목 아래 한 줄 · 다이얼로그의 설명으로 읽힘"
+      >
+        <div className="demo-row">
+          <FormDialog
+            trigger={
+              <Button variant="outline" data-testid="described">
+                예약 변경
+              </Button>
+            }
+            title="예약"
+            description="예약은 방문 하루 전까지 바꿀 수 있습니다."
+            onSubmit={() => {}}
+          >
+            <DemoField label="방문 날짜" name="described-date" />
+          </FormDialog>
+        </div>
+      </Section>
+      <Section
+        id="blocked"
+        title="보내기 잠금 — 이유 글"
+        note="저장 버튼은 흐린 채 포커스를 받고 이유와 함께 읽힙니다. 누름 · Enter 모두 보내지 않음"
+      >
+        <Blocked />
       </Section>
       <Section id="outside" title="바깥에서 연 다이얼로그">
         <Outside />

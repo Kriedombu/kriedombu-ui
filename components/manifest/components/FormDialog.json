@@ -72,6 +72,13 @@
       },
       "description": "연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문)"
     },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "제목 아래 한 줄 설명 — 다이얼로그의 설명(aria-describedby · Radix Dialog.Description)"
+    },
     "kind": {
       "required": false,
       "tsType": {
@@ -147,6 +154,22 @@
       },
       "description": "거절 이유({ title · detail · action }) — 본문 끝 위험 얼럿. 실패했는데 없으면 오류 필드로 포커스, 오류 필드도 없으면 기본 실패 글",
       "only": "kind=form"
+    },
+    "isSubmitDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "보내기 잠금 — 저장 버튼 누름 · 필드의 Enter 모두 보내지 않음",
+      "only": "kind=form"
+    },
+    "disabledReason": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "잠근 이유 — 저장 버튼 아래 보이는 글. 있으면 버튼은 흐린 채 포커스를 받고 이유와 함께 읽힘(없으면 비활성)",
+      "only": "kind=form"
     }
   },
   "passthrough": [
@@ -178,7 +201,7 @@
     {
       "id": "form-dialog--3",
       "name": "데모 앱 /parts/form-dialog",
-      "snippet": "import { Button, FormDialog } from \"kriedombu-ui\"\n\n<FormDialog\n  kind=\"info\"\n  trigger={<Button variant=\"outline\">배송비 기준 보기</Button>}\n  title=\"배송비 기준\"\n>\n  30만 원이 넘으면 배송비가 없습니다. 도서 산간은 따로 안내합니다.\n</FormDialog>"
+      "snippet": "import { Button, FormDialog } from \"kriedombu-ui\"\n\n<FormDialog\n  trigger={<Button variant=\"outline\">권한 없는 수정</Button>}\n  title=\"담당자 권한\"\n  isSubmitDisabled\n  disabledReason=\"관리자만 담당자를 바꿀 수 있습니다.\"\n  onSubmit={() => setN((x) => x + 1)}\n>\n  <>{/* … */}</>\n</FormDialog>"
     }
   ]
 }

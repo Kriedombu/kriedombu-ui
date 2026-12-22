@@ -72,6 +72,16 @@
     color: var(--foreground);
     overflow-wrap: anywhere;
   }
+  /* 57 설명 — 제목 아래 한 줄 · 보조 글(Radix Themes Dialog.Description · 필드 설명과 같은 x · muted) */
+  .kui-dialog-desc {
+    flex: none;
+    min-width: 0;
+    margin: var(--kui-space-1) 0 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
   .kui-dialog-form,
   .kui-sheet-links {
     display: flex;
@@ -144,8 +154,16 @@
     margin-top: var(--kui-space-4);
     padding: 0;
   }
-  .kui-dialog-footer > .kui-button-group {
+  .kui-dialog-footer > .kui-button-group,
+  .kui-dialog-footer > .kui-page-reason-wrap {
     flex: 0 1 auto;
+  }
+  /* 잠근 이유가 있는 버튼 그룹 — 좁으면 버튼 그룹이 다른 다이얼로그처럼 너비를 채운다 */
+  @container kui (max-width: 480px) {
+    .kui-dialog-footer > .kui-page-reason-wrap {
+      flex: 1 1 100%;
+      align-items: stretch;
+    }
   }
   .kui-dialog-extra {
     margin-inline-end: auto;
