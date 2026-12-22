@@ -935,6 +935,17 @@ export default [
             "위에 전체 선택 행"
           )
         },
+      "최소 너비 기본 760 — 목록 · 상세 템플릿 목록 칸 밖 표는 minWidth를 주지 않아도 760 · 주면 그 값":
+        async (t) => {
+          await t.open()
+          const min = (id) =>
+            t.page
+              .locator(`[data-testid="${id}"] .kui-table-grid`)
+              .evaluate((e) => getComputedStyle(e).minWidth)
+          t.eq(await min("hide-1024"), "760px", "기본 760")
+          t.eq(await min("scroll-900"), "640px", "minWidth 640")
+          t.eq(await min("flush"), "320px", "패널 안 minWidth 320")
+        },
       "열 숨김(hideBelow) — 799 칸에서 800 아래 숨는 열(거래처)은 머리 · 셀 모두 없음 · → 는 숨은 열을 건너뜀 · 1024 칸은 보임":
         async (t) => {
           await t.page.setViewportSize({ width: 1280, height: 900 })

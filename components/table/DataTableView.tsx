@@ -198,7 +198,7 @@ export function DataTableView({
   skeletonRows = 10,
   narrow = "list",
   listBelow = 400,
-  minWidth = 760,
+  minWidth,
   currentId,
   selectionMode,
   selectedKeys,
@@ -459,7 +459,8 @@ export function DataTableView({
               <Table.Content
                 aria-label={isLoading ? busyLabel : label}
                 className="kui-table-grid"
-                style={{ minWidth }}
+                // 최소 너비 — 앱 값이 있으면 인라인(놓인 자리 기본보다 이김). 없으면 CSS 기본(760 · 목록 · 상세 템플릿 목록 칸 안은 0 — table.css)
+                style={minWidth === undefined ? undefined : { minWidth }}
                 sortDescriptor={sortNow as SortDescriptor | undefined}
                 onSortChange={
                   isLoading

@@ -41,7 +41,8 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   listBelow?: 400 | 640 | 800
   /** 리스트 한 항목 — 없으면 열에서 만든다 */
   listItem?: (row: T) => ReactNode
-  /** 이보다 좁으면 표 안에서 넘김 */
+  /** 표의 최소 너비(px) — 칸이 이보다 좁으면 표 안에서 가로로 넘김. 기본은 놓인 자리가 정한다: 760 ·
+   *  목록 · 상세 템플릿(ListDetailPage)의 목록 칸 안은 0(칸을 따름 — 열 너비는 보이는 열의 내용으로 정해짐). 주면 그 값이 이김 */
   minWidth?: number
   /** 지금 행(상세 패널과 이어진 행) */
   currentId?: string

@@ -1,14 +1,78 @@
 "use client"
 
 import { useSearchParams } from "next/navigation"
-import { Alert, EmptyState, ListDetailPage, TextLink } from "kriedombu-ui"
+import {
+  Alert,
+  CellLink,
+  DataTable,
+  EmptyState,
+  ListDetailPage,
+  TextLink,
+  type Column,
+} from "kriedombu-ui"
 
 import { Section } from "./_section"
 import { InfoPanel, Rows } from "./_page-fill"
 
+/** 목록 칸 안 표(열 넷 — 이름 · 역할 · 구역 요약 · 연결 수) */
+type Space = {
+  id: string
+  name: string
+  role: string
+  zones: string
+  links: number
+}
+const SPACES: Space[] = [
+  {
+    id: "sp-1",
+    name: "대회의실",
+    role: "회의",
+    zones: "동관 3층 · 창가",
+    links: 12,
+  },
+  {
+    id: "sp-2",
+    name: "고객 상담실",
+    role: "상담",
+    zones: "본관 1층",
+    links: 4,
+  },
+  {
+    id: "sp-3",
+    name: "제품 시연과 교육을 함께 하는 다목적 강당",
+    role: "교육",
+    zones: "본관 2층 · 무대 · 객석",
+    links: 28,
+  },
+  { id: "sp-4", name: "자료실", role: "보관", zones: "서관 지하", links: 0 },
+]
+const SPACE_COLUMNS: Column<Space>[] = [
+  {
+    id: "name",
+    label: "이름",
+    isRowHeader: true,
+    cell: (s) => (
+      <CellLink href={`/parts/list-detail-page?space=${s.id}`}>
+        {s.name}
+      </CellLink>
+    ),
+  },
+  { id: "role", label: "역할", cell: (s) => s.role },
+  { id: "zones", label: "구역 요약", cell: (s) => s.zones },
+  {
+    id: "links",
+    label: "연결 수",
+    isNumeric: true,
+    cell: (s) => s.links.toLocaleString("ko-KR"),
+  },
+]
+
 export default function ListDetailPageDemo() {
+  const params = useSearchParams()
   // ?detail=1 — 좁은 너비(부모 800 아래)에서 상세만 보이는 형태
-  const show = useSearchParams().get("detail") === "1"
+  const show = params.get("detail") === "1"
+  // ?tablemin=760 — 목록 칸 안 표에 앱이 minWidth를 준 형태(테스트 — 앱 값이 이김)
+  const tableMin = Number(params.get("tablemin")) || undefined
   const back = show && (
     <TextLink href="/parts/list-detail-page" variant="sub" isStandalone>
       목록으로
@@ -72,6 +136,38 @@ export default function ListDetailPageDemo() {
               <div style={{ display: "grid", gap: 12 }}>
                 {back}
                 <InfoPanel title="AP-002" />
+              </div>
+            ),
+          }}
+        />
+      </Section>
+      <Section
+        id="table"
+        title="목록 칸 안 표 — 최소 너비 기본 0(칸을 따름)"
+        note="목록 칸에 놓인 DataTable은 minWidth를 주지 않으면 칸 너비를 따름(다른 자리 기본 760) — 열 너비는 보이는 열의 내용으로 정해짐 · 앱이 minWidth를 주면 그 값"
+      >
+        <ListDetailPage
+          data-testid="ld-table"
+          header={{ title: "공간", meta: `전체 ${SPACES.length}곳` }}
+          showDetail={show}
+          list={{
+            label: "공간 목록",
+            children: (
+              <DataTable
+                data-testid="ld-table-table"
+                label="공간 목록"
+                columns={SPACE_COLUMNS}
+                rows={SPACES}
+                minWidth={tableMin}
+              />
+            ),
+          }}
+          detail={{
+            label: "공간 상세",
+            children: (
+              <div style={{ display: "grid", gap: 12 }}>
+                {back}
+                <InfoPanel title="대회의실" />
               </div>
             ),
           }}

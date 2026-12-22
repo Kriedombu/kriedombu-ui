@@ -28,6 +28,11 @@ export const TABLE: Record<string, Usage> = {
         of: "DataTable",
         note: "좁을 때 형태 — 리스트(기본) · 가로 스크롤 · 리스트로 바뀌는 부모 너비는 listBelow(400 기본 · 640 · 800)",
       },
+      {
+        name: "minWidth",
+        of: "DataTable",
+        note: "표 최소 너비 — 칸이 더 좁으면 표 안 가로 스크롤. 기본 760 · ListDetailPage 목록 칸 안은 0(칸을 따름 — 열 너비는 보이는 열의 내용으로 정해짐) · 주면 그 값",
+      },
     ],
     code: `import { CellLink, DataTable, type Column } from "kriedombu-ui"
 
