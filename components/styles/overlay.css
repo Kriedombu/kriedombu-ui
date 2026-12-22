@@ -28,6 +28,10 @@
     outline: none;
     overflow: clip;
   }
+  /* 57 넓은 다이얼로그 — 그림 · 움직이는 예시를 보이는 안내(Atlassian Modal large 800 · Carbon Modal lg). 좁은 화면은 위 너비 100% 그대로 */
+  .kui-dialog[data-size="wide"] {
+    max-width: var(--kui-dialog-wide);
+  }
   .kui-dialog-header {
     flex: none;
     display: flex;

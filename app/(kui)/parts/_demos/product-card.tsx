@@ -10,12 +10,13 @@ import {
   QuantityField,
   StatusBadge,
   useCopy,
+  type PhotoRatio,
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 비율 여섯(110 PhotoRatio) */
+/** 비율 여섯(110 PhotoRatio — 16:10은 아래 따로 섹션) */
 const RATIOS = ["1:1", "4:5", "2:3", "3:4", "4:3", "16:9"] as const
 
 /** 값 슬롯은 84 Price — 설명(묶음 · 부가세)은 카드가 늘 다음 줄에 둔다(50 · 84 isStacked) */
@@ -63,6 +64,43 @@ function Qty({ name, out }: { name: string; out?: boolean }) {
         {n}
       </TestOut>
     </>
+  )
+}
+
+/** 그리드 하나 — 사진 카드 · 이미지 영역 카드(비율 r) */
+function RatioGrid({ r, i }: { r: PhotoRatio; i: number }) {
+  return (
+    <CardGrid
+      size="sm"
+      photoRatio={r}
+      data-testid={`r-${r}`}
+      aria-label={`비율 ${r}`}
+    >
+      <ProductCard
+        data-testid={`r-${r}-photo`}
+        href={`#p-r-${i}-photo`}
+        name={`사진 ${r}`}
+        photo={{ src: "/icon.svg" }}
+        price={<Won value={12000} />}
+      />
+      <ProductCard
+        data-testid={`r-${r}-media`}
+        href={`#p-r-${i}-media`}
+        name={`표지 ${r}`}
+        eyebrow="도서"
+        media={
+          <Photo
+            src={null}
+            alt=""
+            ratio={r}
+            placeholder="tone"
+            seed={`ratio-${i}`}
+            cover={{ title: `표지 ${r}` }}
+          />
+        }
+        price={<Won value={9000} unit="권" />}
+      />
+    </CardGrid>
   )
 }
 
@@ -356,38 +394,7 @@ export default function ProductCardDemo() {
       >
         <div style={{ display: "grid", gap: 24 }}>
           {RATIOS.map((r, i) => (
-            <CardGrid
-              key={r}
-              size="sm"
-              photoRatio={r}
-              data-testid={`r-${r}`}
-              aria-label={`비율 ${r}`}
-            >
-              <ProductCard
-                data-testid={`r-${r}-photo`}
-                href={`#p-r-${i}-photo`}
-                name={`사진 ${r}`}
-                photo={{ src: "/icon.svg" }}
-                price={<Won value={12000} />}
-              />
-              <ProductCard
-                data-testid={`r-${r}-media`}
-                href={`#p-r-${i}-media`}
-                name={`표지 ${r}`}
-                eyebrow="도서"
-                media={
-                  <Photo
-                    src={null}
-                    alt=""
-                    ratio={r}
-                    placeholder="tone"
-                    seed={`ratio-${i}`}
-                    cover={{ title: `표지 ${r}` }}
-                  />
-                }
-                price={<Won value={9000} unit="권" />}
-              />
-            </CardGrid>
+            <RatioGrid key={r} r={r} i={i} />
           ))}
           <div
             style={{
@@ -441,6 +448,13 @@ export default function ProductCardDemo() {
             </CardGrid>
           </div>
         </div>
+      </Section>
+      <Section
+        id="ratio-screen"
+        title="그림 비율 16:10 — 화면 · 녹화"
+        note="CardGrid photoRatio=16:10 — 화면 캡처 · 움직이는 예시를 담는 카드"
+      >
+        <RatioGrid r="16:10" i={RATIOS.length} />
       </Section>
     </>
   )

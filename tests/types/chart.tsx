@@ -12,6 +12,6 @@ export const cases = [
   </ChartFrame>,
   // @ts-expect-error 89 대체 글은 필수(""면 장식)
   <Photo key="3" src={null} />,
-  // @ts-expect-error 89 비율은 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 여섯뿐(D9)
+  // @ts-expect-error 89 비율은 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10 일곱뿐(D9 · 쓰는 앱 요청)
   <Photo key="4" src={null} alt="" ratio="21:9" />,
 ]

@@ -1,10 +1,11 @@
-// 110 이미지 영역 비율 — 1:1 · 4:5(기초 5) + 2:3 · 3:4 · 4:3 · 16:9(표지 · 세로 사진 · 가로 사진 · 동영상 형태). 안의 것 하나를 꽉 채우고 넘친 것은 자른다. 서버 컴포넌트에서도 쓴다
+// 110 이미지 영역 비율 — 1:1 · 4:5(기초 5) + 2:3 · 3:4 · 4:3 · 16:9 · 16:10(표지 · 세로 사진 · 가로 사진 · 동영상 형태 · 화면 녹화). 안의 것 하나를 꽉 채우고 넘친 것은 자른다. 서버 컴포넌트에서도 쓴다
 import type { ReactNode, Ref } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
-/** 비율 여섯 — 1:1 · 4:5(기초 5 상품 사진) · 2:3 · 3:4 · 4:3 · 16:9(표지 · 안내 · 배너 이미지 영역). 상품 카드 이미지 영역은 그리드 하나가 이 가운데 하나를 고른다(94 CardGrid photoRatio · 기본 1:1) */
-export type PhotoRatio = "1:1" | "4:5" | "2:3" | "3:4" | "4:3" | "16:9"
+/** 비율 일곱 — 1:1 · 4:5(기초 5 상품 사진) · 2:3 · 3:4 · 4:3 · 16:9(표지 · 안내 · 배너 이미지 영역) · 16:10(화면 · 녹화 — 화면 캡처 · 움직이는 예시). 상품 카드 이미지 영역은 그리드 하나가 이 가운데 하나를 고른다(94 CardGrid photoRatio · 기본 1:1) */
+export type PhotoRatio =
+  "1:1" | "4:5" | "2:3" | "3:4" | "4:3" | "16:9" | "16:10"
 
 export type AspectRatioProps = DomProps & {
   ratio?: PhotoRatio
@@ -19,7 +20,7 @@ export function AspectRatio(props: AspectRatioProps) {
   return <RatioFrame {...props} />
 }
 
-/** 이미지 영역의 몸 — 89 Photo는 ratio="fill"(부모 높이를 채움)도 전달한다. 공개 진입점에는 없다(110은 비율 여섯만) */
+/** 이미지 영역의 몸 — 89 Photo는 ratio="fill"(부모 높이를 채움)도 전달한다. 공개 진입점에는 없다(110은 비율 일곱만) */
 export function RatioFrame({
   ratio = "1:1",
   radius = "photo",

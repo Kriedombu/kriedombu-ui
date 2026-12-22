@@ -2305,6 +2305,7 @@ x-kui:
         returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
         description: { type: "ReactNode", required: false }
         closeLabel: { type: "string", required: false }
+        size: { type: "\"default\" | \"wide\"", required: false }
         kind: { type: "\"form\" | \"info\"", required: false }
         onSubmit: { type: "(e: FormEvent<HTMLFormElement>) => void | Promise<unknown>", required: true, only: "kind=form" }
         isDirty: { type: "boolean", required: false, only: "kind=form" }
@@ -4240,6 +4241,7 @@ x-kui-tokens:
     - "--kui-phone-max"
     - "--kui-column-max"
     - "--kui-panel-w"
+    - "--kui-dialog-wide"
     - "--kui-sheet-menu"
     - "--kui-sheet-panel"
     - "--kui-sheet-panel-up"

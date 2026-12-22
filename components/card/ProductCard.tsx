@@ -11,7 +11,7 @@
 // 웹 보일러플레이트 ItemCard에서 가져옴: photo 대신 이미지 영역 media(아무 그림 — 89 시드 색 플레이스홀더 등) · 위 글 eyebrow · 설명 description(두 줄) ·
 //   가로 형태 orientation="horizontal"(그림 열 96 왼쪽 · 글 오른쪽 · 두 형태 모두 안쪽 여백 둘레 — flush의 「사진 위 끝까지」는 세로에서만)
 //   세로 이미지 영역은 템플릿 · 가로는 두 열(그림 열 · 글 열 — 글 열 위 링크 글 · 아래 값 영역)
-// 이미지 영역 비율(계산은 product-ratio.ts): 그리드 하나가 정함 — 94 CardGrid photoRatio(기본 1:1 · PhotoRatio 여섯) · 그리드 밖 카드는 ratio.
+// 이미지 영역 비율(계산은 product-ratio.ts): 그리드 하나가 정함 — 94 CardGrid photoRatio(기본 1:1 · PhotoRatio 일곱) · 그리드 밖 카드는 ratio.
 //   세로 이미지 영역은 사진 · media 모두 그 비율이고 카드 너비를 다 씀(세로로 긴 2:3 · 3:4도 — 길면 그리드 size로 카드 너비를 줄임). 넣은 그림의 제 비율이 다르면 이미지 영역이 이김 · 개발 경고.
 //   가로 형태는 그리드 비율을 따르지 않음 — media는 안 그림 비율 그대로 · 사진 종류는 카드 제 비율(근거: Shopify Dawn 섹션 image_ratio · Carbon AspectRatio 열거형 기본 1x1)
 // 배지 위치(웹 보일러플레이트에서 가로 형태 배지가 eyebrow를 가림): 사진 위에 겹치는 것은 세로 형태의 photo(글 없는 상품 사진)일 때만.

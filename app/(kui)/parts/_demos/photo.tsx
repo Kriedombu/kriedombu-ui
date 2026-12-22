@@ -5,7 +5,7 @@ import { Wine } from "lucide-react"
 import { Button, Photo } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
-import { BOTTLE, BROKEN, MISSING, SHOTS, SLOW } from "./_photos"
+import { BOTTLE, BROKEN, MISSING, SCREEN, SHOTS, SLOW } from "./_photos"
 
 const W = (w: number) => ({ width: w, maxWidth: "100%" })
 /** 시드 여섯 — 색 1-6이 하나씩 나오는 시드(components/photo/tone.ts) · 표지 글 */
@@ -190,6 +190,41 @@ export default function PhotoDemo() {
               />
             </div>
           ))}
+        </div>
+      </Section>
+      <Section
+        id="ratio-screen"
+        title="16:10 — 화면 · 녹화 비율"
+        note="화면 캡처 · 움직이는 예시(800×500 등). contain이어도 빈 띠가 없음 — 16:9 contain과 견줌"
+      >
+        <div className="demo-row">
+          <div style={W(320)}>
+            <Photo
+              data-testid="r-16-10"
+              src={SCREEN}
+              alt="목록 화면 예시"
+              ratio="16:10"
+              fit="contain"
+            />
+          </div>
+          <div style={W(320)}>
+            <Photo
+              data-testid="r-16-9-contain"
+              src={SCREEN}
+              alt="목록 화면 예시 16:9"
+              ratio="16:9"
+              fit="contain"
+            />
+          </div>
+          <div style={W(160)}>
+            <Photo
+              data-testid="r-16-10-stripes"
+              src={null}
+              alt=""
+              ratio="16:10"
+              placeholder="stripes"
+            />
+          </div>
         </div>
       </Section>
       <Section

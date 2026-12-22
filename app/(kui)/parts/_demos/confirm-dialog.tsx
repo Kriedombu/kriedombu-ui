@@ -85,6 +85,37 @@ function Basic() {
   )
 }
 
+/** 확인 잠금 — 다시 맞추는 중이라 끝낼 수 없음. 확인 버튼은 포커스를 받고 이유와 함께 읽힌다 · 닫기로는 닫힘 */
+function Locked() {
+  const [n, setN] = useState(0)
+  const [closes, setCloses] = useState(0)
+  return (
+    <div className="demo-row">
+      <ConfirmDialog
+        trigger={
+          <Button variant="outline" data-testid="locked">
+            지금 끝내기
+          </Button>
+        }
+        title="지금 끝내시겠습니까?"
+        tone="primary"
+        icon="warning"
+        action="지금 끝내기"
+        isConfirmDisabled
+        disabledReason="다시 맞추는 중이라 지금은 끝낼 수 없습니다."
+        onConfirm={() => setN((x) => x + 1)}
+        onOpenChange={(v) => {
+          if (!v) setCloses((x) => x + 1)
+        }}
+      >
+        남은 체크인을 모두 마감합니다.
+      </ConfirmDialog>
+      <TestOut data-testid="locked-n">{n}</TestOut>
+      <TestOut data-testid="locked-closes">{closes}</TestOut>
+    </div>
+  )
+}
+
 function Errors() {
   const [error, setError] = useState<DialogError | null>(null)
   const [tries, setTries] = useState(0)
@@ -454,6 +485,13 @@ export default function ConfirmDialogDemo() {
             onConfirm={() => {}}
           />
         </div>
+      </Section>
+      <Section
+        id="locked"
+        title="확인 잠금 — 이유 글"
+        note="확인 버튼은 흐린 채 포커스를 받고 이유와 함께 읽힙니다. 누름 · Enter 모두 확인하지 않음 · 닫기로 닫힘"
+      >
+        <Locked />
       </Section>
       <Section
         id="outside"

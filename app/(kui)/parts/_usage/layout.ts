@@ -57,7 +57,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "cardVariant",
         of: "CardGrid",
-        note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함. 이미지 영역 비율은 photoRatio(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 — 그리드 하나에 하나)",
+        note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함. 이미지 영역 비율은 photoRatio(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10 — 그리드 하나에 하나)",
       },
       {
         name: "count",

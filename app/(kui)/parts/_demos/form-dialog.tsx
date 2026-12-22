@@ -7,6 +7,7 @@ import {
   Checkbox,
   FormDialog,
   Panel,
+  Photo,
   Scope,
   Select,
   notify,
@@ -15,6 +16,7 @@ import {
 } from "kriedombu-ui"
 
 import { DemoField } from "./_field"
+import { SCREEN } from "./_photos"
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
@@ -251,6 +253,33 @@ export default function FormDialogDemo() {
             footer={<Button slot="close">확인</Button>}
           >
             내용을 읽어 주십시오.
+          </FormDialog>
+        </div>
+      </Section>
+      <Section
+        id="wide"
+        title="넓은 안내 다이얼로그 — size wide 800"
+        note="그림 · 움직이는 예시(800×500)를 보이는 안내. 좁은 화면은 다른 크기처럼 화면 안"
+      >
+        <div className="demo-row">
+          <FormDialog
+            kind="info"
+            size="wide"
+            trigger={
+              <Button variant="outline" data-testid="wide">
+                화면 예시 보기
+              </Button>
+            }
+            title="목록 화면 둘러보기"
+            data-testid="wide-dialog"
+          >
+            <Photo
+              data-testid="wide-shot"
+              src={SCREEN}
+              alt="목록 화면 — 왼쪽 메뉴 · 오른쪽 목록 셋 · 아래 단추"
+              ratio="16:10"
+              fit="contain"
+            />
           </FormDialog>
         </div>
       </Section>

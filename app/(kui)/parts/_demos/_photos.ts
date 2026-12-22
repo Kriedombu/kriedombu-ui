@@ -37,6 +37,13 @@ export const BOTTLE = draw(
   400,
   800
 )
+/** 화면 캡처 · 움직이는 예시 한 장 — 800×500(16:10). 창 틀 · 목록 · 단추가 있는 화면 그림 */
+export const SCREEN = draw(
+  `<rect x="40" y="40" width="720" height="420" rx="12" fill="#fbfaf7" stroke="${LN}" stroke-width="4"/><path d="M40 92h720" stroke="${LN}" stroke-width="4"/><g fill="${C2}"><circle cx="74" cy="66" r="9"/><circle cx="102" cy="66" r="9"/><circle cx="130" cy="66" r="9"/></g><rect x="72" y="124" width="200" height="304" rx="8" fill="${C3}"/><g fill="${C1}"><rect x="304" y="124" width="424" height="40" rx="6"/><rect x="304" y="184" width="424" height="40" rx="6"/><rect x="304" y="244" width="424" height="40" rx="6"/></g><rect x="568" y="372" width="160" height="56" rx="8" fill="${LN}"/>`,
+  "#e9eef0",
+  800,
+  500
+)
 /** 하이드레이션 전에 깨지는 주소(바로 실패) */
 export const BROKEN = "data:image/png;base64,iVBORw0KGgo="
 /** 404 — 서버가 없다고 답한다 */

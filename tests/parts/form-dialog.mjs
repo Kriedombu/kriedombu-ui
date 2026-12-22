@@ -1,4 +1,5 @@
 // 57 FormDialog — 명세 50의 테스트 케이스 · UC-57 · UC-가-09 · 10
+import { FIXED } from "../../components/tokens/source.mjs"
 import { K, SZ, WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
@@ -720,6 +721,53 @@ const suites = [
         await t.page.locator(`${DLG} [data-slot="alert"]`).waitFor()
       }),
       "열린 채 axe — 안내 다이얼로그": openAxe((t) => open(t, "info")),
+      "넓은 다이얼로그(size wide · 쓰는 앱 요청) — 1280에서 800 · 그림이 본문 너비 · 360에서 화면 안(둘레 16) · 넘침 0 · 기본은 448 · 너비 토큰":
+        async (t) => {
+          const wide = FIXED["dialog-wide"][0]
+          for (const [w, want] of [
+            [1280, wide],
+            [768, wide],
+            [360, 360 - 32],
+          ]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open({ density: "compact" })
+            await open(t, "wide")
+            const d = await t.rect(DLG)
+            t.eq(await t.$(DLG).getAttribute("data-size"), "wide", "data-size")
+            t.near(d.w, want, 0.6, `${w} 너비`)
+            t.near(d.x + d.w / 2, w / 2, 1, `${w} 가운데`)
+            t.ok(d.x >= 16 - 0.5 && d.right <= w - 16 + 0.5, `${w} 화면 안`)
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+            // 그림은 본문 너비 그대로(다이얼로그 여백 안) · 16:10
+            const shot = await t.rect("@wide-shot")
+            t.near(shot.w, want - 2 * SZ.compact.dlg, 0.6, `${w} 그림 너비`)
+            t.near(shot.h, (shot.w * 10) / 16, 0.6, `${w} 그림 16:10`)
+            await t.page.keyboard.press("Escape")
+            await gone(t, S)
+          }
+          // 기본 크기는 그대로 448
+          await t.page.setViewportSize({ width: 1280, height: 800 })
+          await t.open()
+          await open(t, "info")
+          t.near((await t.rect(DLG)).w, FIXED["form-max"][0], 0.6, "기본 448")
+          t.eq(
+            await t.$(DLG).getAttribute("data-size"),
+            "default",
+            "기본 data-size"
+          )
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+          t.eq(
+            await t.page.evaluate(() =>
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--kui-dialog-wide")
+                .trim()
+            ),
+            `${wide}px`,
+            "너비 토큰"
+          )
+        },
+      "열린 채 axe — 넓은 안내": openAxe((t) => open(t, "wide")),
       "안의 패널은 선 · 바탕 없음 · 얼럿은 상태 바탕 그대로(네 테마 — 다이얼로그 바탕과 패널 바탕이 다크에서 다름)":
         async (t) => {
           for (const theme of ["web", "admin"])
