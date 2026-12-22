@@ -534,7 +534,7 @@
       "id": "container",
       "name": "Container",
       "import": "import { Container } from \"kriedombu-ui\"",
-      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
+      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행 · RowItem은 Row 한 칸이 늘고 줄어드는 방식",
       "layer": "원자",
       "manifest": "dist/manifest/components/Container.json"
     },
@@ -1390,9 +1390,17 @@
       "id": "row",
       "name": "Row",
       "import": "import { Row } from \"kriedombu-ui\"",
-      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
+      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행 · RowItem은 Row 한 칸이 늘고 줄어드는 방식",
       "layer": "원자",
       "manifest": "dist/manifest/components/Row.json"
+    },
+    "row-item": {
+      "id": "row-item",
+      "name": "RowItem",
+      "import": "import { RowItem } from \"kriedombu-ui\"",
+      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행 · RowItem은 Row 한 칸이 늘고 줄어드는 방식",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/RowItem.json"
     },
     "row-menu": {
       "id": "row-menu",
@@ -1582,7 +1590,7 @@
       "id": "stack",
       "name": "Stack",
       "import": "import { Stack } from \"kriedombu-ui\"",
-      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
+      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행 · RowItem은 Row 한 칸이 늘고 줄어드는 방식",
       "layer": "원자",
       "manifest": "dist/manifest/components/Stack.json"
     },

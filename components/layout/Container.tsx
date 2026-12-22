@@ -1,4 +1,4 @@
-// 93 Container · Stack · Row — 페이지 너비 · 세로 스택 · 가로 행(명세 40의 93 · 05 40-25). 서버 컴포넌트에서도 그린다
+// 93 Container · Stack · Row · RowItem — 페이지 너비 · 세로 스택 · 가로 행(명세 40의 93 · 05 40-25). 서버 컴포넌트에서도 그린다
 // 원본: 대런 웹 components/site/container.tsx:6-17(--page-max · 좌우 16)
 import type { ReactNode } from "react"
 
@@ -92,6 +92,28 @@ export function Row({
       data-wrap={isWrap ? "" : undefined}
       data-collapse={collapseBelow}
       className="kui-row"
+    >
+      {children}
+    </div>
+  )
+}
+
+/** Row 한 칸의 너비 — auto 내용 너비에서 줄어듦(기본 · 칸 없이 둔 자식과 같음) · content 내용 너비 그대로(줄지 않고 쪼개지지 않음) · fill 남는 자리를 채움 */
+export type RowItemWidth = "auto" | "content" | "fill"
+
+export type RowItemProps = DomProps & {
+  /** auto(기본) · content(시각 · 수 · 버튼처럼 쪼개지면 안 되는 끝 칸) · fill(긴 글 칸 — 남는 자리를 채우고 그 안에서 줄바꿈) */
+  width?: RowItemWidth
+  children: ReactNode
+}
+
+/** Row 안 한 칸 — 칸이 늘어나고 줄어드는 방식을 정한다(Braid Columns의 Column width 「content」 · 「fill」). 칸 사이는 Row의 gap */
+export function RowItem({ width = "auto", children, ...rest }: RowItemProps) {
+  return (
+    <div
+      {...domProps(rest, "row-item")}
+      data-width={width}
+      className="kui-row-item"
     >
       {children}
     </div>

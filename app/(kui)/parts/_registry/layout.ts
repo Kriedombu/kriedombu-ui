@@ -5,7 +5,7 @@ export const LAYOUT: Part[] = [
   {
     no: "93",
     slug: "container",
-    name: "Container · Stack · Row",
+    name: "Container · Stack · Row · RowItem",
     title: "페이지 너비 · 스택",
     group,
     layer: "원자",

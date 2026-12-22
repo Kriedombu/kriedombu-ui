@@ -7753,7 +7753,7 @@
       "id": "container/가1",
       "컴포넌트": {
         "번호": "93",
-        "이름": "Container · Stack · Row",
+        "이름": "Container · Stack · Row · RowItem",
         "쪽": "container"
       },
       "갈래": "가장자리",
@@ -7778,7 +7778,7 @@
       "id": "container/가2",
       "컴포넌트": {
         "번호": "93",
-        "이름": "Container · Stack · Row",
+        "이름": "Container · Stack · Row · RowItem",
         "쪽": "container"
       },
       "갈래": "가장자리",
@@ -7799,7 +7799,7 @@
       "id": "container/동1",
       "컴포넌트": {
         "번호": "93",
-        "이름": "Container · Stack · Row",
+        "이름": "Container · Stack · Row · RowItem",
         "쪽": "container"
       },
       "갈래": "동시 요청",
@@ -7812,7 +7812,7 @@
       "id": "container/시1",
       "컴포넌트": {
         "번호": "93",
-        "이름": "Container · Stack · Row",
+        "이름": "Container · Stack · Row · RowItem",
         "쪽": "container"
       },
       "갈래": "시간",
@@ -7825,7 +7825,7 @@
       "id": "container/기1",
       "컴포넌트": {
         "번호": "93",
-        "이름": "Container · Stack · Row",
+        "이름": "Container · Stack · Row · RowItem",
         "쪽": "container"
       },
       "갈래": "기준 주소",

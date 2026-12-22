@@ -169,6 +169,7 @@ x-kui:
         - "ReloadButton"
         - "RetryButton"
         - "Row"
+        - "RowItem"
         - "RowMenu"
         - "SaveToggle"
         - "Scope"
@@ -501,6 +502,8 @@ x-kui:
         - "RequiredMark"
         - "ResolvedMode"
         - "RetryButtonProps"
+        - "RowItemProps"
+        - "RowItemWidth"
         - "RowMenuItem"
         - "RowMenuProps"
         - "RowProps"
@@ -3175,6 +3178,15 @@ x-kui:
         justify: { type: "\"start\" | \"center\" | \"end\" | \"between\"", required: false, default: "\"start\"" }
         isWrap: { type: "boolean", required: false, default: "true" }
         collapseBelow: { type: "CollapseBelow", required: false }
+        children: { type: "ReactNode", required: true }
+    RowItem:
+      entry: "."
+      source: "components/layout/Container.tsx"
+      props: "RowItemProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        width: { type: "RowItemWidth", required: false, default: "\"auto\"" }
         children: { type: "ReactNode", required: true }
     RowMenu:
       entry: "."

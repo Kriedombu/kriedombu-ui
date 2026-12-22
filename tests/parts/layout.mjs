@@ -137,6 +137,41 @@ const container = {
           t.near(b.kids[0].top, b.kids[1].top, 0.5, `${w} 720 한 줄`)
         }
       },
+    "RowItem — 360에서 끝 칸 시각(content)은 한 줄 · 가운데 긴 글(fill)만 줄바꿈 · RowItem 없는 같은 마크업은 시각이 쪼개짐 · fill은 남는 자리를 채움":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        /** 칸 안 글이 몇 줄인가 — 글 노드(요소 상자는 빼고)의 줄 상자 위치 수 */
+        const lines = (s) =>
+          t.$(s).evaluate((el) => {
+            const r = document.createRange()
+            r.selectNodeContents(
+              document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode()
+            )
+            return new Set(
+              [...r.getClientRects()].map((b) => Math.round(b.top))
+            ).size
+          })
+        t.eq(await lines("@ri-new-end"), 1, "RowItem content — 한 줄")
+        t.ok(
+          (await lines('[data-testid="ri-new"] > :nth-child(2)')) > 1,
+          "fill — 가운데 긴 글이 줄바꿈"
+        )
+        t.ok(
+          (await lines("@ri-old-end")) > 1,
+          "RowItem 없는 같은 마크업 — 시각이 쪼개짐(옛 꼴)"
+        )
+        t.eq(
+          await t.$("@ri-new-end").getAttribute("data-slot"),
+          "row-item",
+          "data-slot"
+        )
+        t.eq(await t.overflow(), 0, "넘침")
+        const row = await t.rect("@ri-fill")
+        const main = await t.rect("@ri-fill-main")
+        const end = await t.rect('[data-testid="ri-fill"] > :last-child')
+        t.near(main.w, row.w - end.w - 8, 0.5, "fill — 남는 자리를 채움")
+      },
     "UC-93-08 · 09 역할 없음 · 포커스 없음": async (t) => {
       await t.open()
       for (const s of ["@here", "@s-item", "@r-tight"]) {

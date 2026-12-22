@@ -82,6 +82,16 @@
   .kui-row > * {
     min-width: 0;
   }
+  /* RowItem — 칸이 늘고 줄어드는 방식(Braid Columns의 Column width). auto는 위 기본(내용 너비에서 줄어듦)
+     content: 줄지 않는다 — 시각 · 수 · 버튼처럼 쪼개지면 안 되는 칸(Braid width="content" = flex-shrink 0)
+     fill: 남는 자리를 채우고 그 안에서 줄바꿈(Braid 기본 Column = flex 1 1 0 · 최소 너비 0) */
+  .kui-row-item[data-width="content"] {
+    flex: none;
+  }
+  .kui-row-item[data-width="fill"] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
   /* Row collapseBelow — 부모(이름 kui의 컨테이너) 너비가 임계값보다 좁으면 세로로 쌓고 항목이 너비를 꽉 채운다(Braid Inline collapseBelow · Every Layout Switcher).
      화면 너비(@media)가 아니라 그릇 너비 */
   @container kui (max-width: 479.98px) {

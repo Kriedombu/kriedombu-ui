@@ -3,8 +3,9 @@ import type { Usage } from "../usage.ts"
 
 export const LAYOUT: Record<string, Usage> = {
   container: {
-    when: "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
-    avoid: "열 나누기는 Columns · Split",
+    when: "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행 · RowItem은 Row 한 칸이 늘고 줄어드는 방식",
+    avoid:
+      "열 나누기는 Columns · Split · 쪼개지면 안 되는 끝 칸(시각 · 수 · 버튼)을 칸 없이 두지 않음 — 좁으면 함께 줄어 쪼개짐(RowItem width content)",
     props: [
       {
         name: "size",
@@ -16,8 +17,16 @@ export const LAYOUT: Record<string, Usage> = {
         of: "Stack",
         note: "사이 — none · tight · item · card · section. 간격은 부모가 쥔다: 형제 사이는 이것으로만 주고 컴포넌트에 바깥 여백을 붙이지 않음",
       },
-      { name: "justify", of: "Row", note: "가로 정렬" },
-      { name: "isWrap", of: "Row", note: "넘치면 다음 줄로" },
+      {
+        name: "isWrap",
+        of: "Row",
+        note: "넘치면 다음 줄로(기본) · 가로 정렬은 justify",
+      },
+      {
+        name: "width",
+        of: "RowItem",
+        note: "칸 너비 — auto(기본 · 내용 너비에서 줄어듦) · content(줄지 않음 — 시각 · 수 · 버튼) · fill(남는 자리를 채우고 그 안에서 줄바꿈)",
+      },
       {
         name: "collapseBelow",
         of: "Row",

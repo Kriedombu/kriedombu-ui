@@ -522,6 +522,19 @@ export function AppProgress() {
   onReload={reload}
 />`,
   ],
+  RowItem: [
+    `import { Button, Row, RowItem } from "kriedombu-ui"
+
+// 남는 자리를 채우는 제목 칸과 줄지 않는 버튼 칸 — 좁아지면 제목만 줄바꿈
+<Row isWrap={false} gap="item">
+  <RowItem width="fill">{title}</RowItem>
+  <RowItem width="content">
+    <Button variant="outline" onPress={edit}>
+      고치기
+    </Button>
+  </RowItem>
+</Row>`,
+  ],
   ScrollTop: [
     `import { NextRouter, ScrollTop } from "kriedombu-ui/next"
 
