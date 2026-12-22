@@ -163,6 +163,13 @@ export default [
           t.eq(await t.css("@circle", "border-radius"), "50%", "둥글게")
         }
       },
+      "네모 height — 높이를 정하지 않은 칸 안에서 6.25rem = 100 · 너비는 칸 100%":
+        async (t) => {
+          await t.open()
+          const b = await t.rect("@box-h")
+          t.eq([b.w, b.h], [360, 100], "너비 360 · 높이 100")
+          t.eq((await t.rect("@box-free")).h, 100, "칸 높이도 100")
+        },
       "줄 여럿 — 1 · 3 · 100 · 사이 --k · 마지막이 짧음": async (t) => {
         for (const [density, k] of Object.entries(K).map(([d, v]) => [
           d,

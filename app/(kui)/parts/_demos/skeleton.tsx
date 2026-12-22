@@ -100,6 +100,15 @@ export default function SkeletonDemo() {
           <Skeleton shape="circle" width="40px" data-testid="circle" />
         </div>
       </Section>
+      <Section
+        id="height"
+        title="높이를 정하지 않은 칸의 네모 — height"
+        note="네모는 감싼 칸의 높이를 채운다 — 칸에 높이가 없으면(카드 이미지 영역 · 목록 셀) height로 정한다"
+      >
+        <div style={{ maxWidth: 360 }} data-testid="box-free">
+          <Skeleton shape="box" height="6.25rem" data-testid="box-h" />
+        </div>
+      </Section>
       <Section id="lines" title="줄 여럿">
         <div style={{ maxWidth: 360 }} className="demo-col">
           <Skeleton lines={1} data-testid="l-1" />

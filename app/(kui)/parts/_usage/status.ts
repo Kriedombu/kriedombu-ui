@@ -191,11 +191,17 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
   },
   skeleton: {
     when: "위치가 정해진 것을 기다리는 동안 그 영역을 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
-    avoid: "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress",
+    avoid:
+      "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress · 높이를 정하지 않은 칸에 height 없는 네모를 두지 않음(높이 0)",
     props: [
       { name: "shape", of: "Skeleton", note: "line · box · circle" },
       { name: "lines", of: "Skeleton", note: "글 줄 수" },
       { name: "width", of: "Skeleton", note: "너비" },
+      {
+        name: "height",
+        of: "Skeleton",
+        note: "네모(box)의 높이 — 네모는 감싼 칸의 높이를 채우므로 높이를 정하지 않은 칸이면 height(줄 · 원은 무시)",
+      },
       {
         name: "label",
         of: "SkeletonGroup",

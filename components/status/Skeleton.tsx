@@ -11,6 +11,8 @@ export type SkeletonProps = DomProps & {
   shape?: "line" | "box" | "circle"
   /** CSS 너비 */
   width?: string
+  /** CSS 높이 — box만(줄 · 원은 무시). 없으면 감싼 칸의 100%라 높이를 정하지 않은 칸에서는 0이 된다 */
+  height?: string
   /** 줄 여럿 — 마지막 줄은 짧다 */
   lines?: number
 }
@@ -18,9 +20,17 @@ export type SkeletonProps = DomProps & {
 export function Skeleton({
   shape = "line",
   width = "100%",
+  height,
   lines = 1,
   ...rest
 }: SkeletonProps) {
+  // 높이는 네모만 — 줄은 글 줄 높이(--kui-b-lh) · 원은 너비가 정한다
+  if (
+    process.env.NODE_ENV !== "production" &&
+    height !== undefined &&
+    shape !== "box"
+  )
+    console.warn(`Skeleton: height는 shape="box"에서만 씁니다(${shape}는 무시)`)
   const bar = (w: string, key?: number) => (
     <HeroSkeleton
       key={key}
@@ -29,7 +39,7 @@ export function Skeleton({
       aria-hidden="true"
       data-shape={shape}
       className="kui-skeleton"
-      style={{ width: w }}
+      style={{ width: w, height: shape === "box" ? height : undefined }}
     />
   )
   if (shape !== "line" || lines <= 1) return bar(width)

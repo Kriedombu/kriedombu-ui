@@ -3419,6 +3419,7 @@ x-kui:
         id: { type: "string", required: false }
         shape: { type: "\"line\" | \"box\" | \"circle\"", required: false, default: "\"line\"" }
         width: { type: "string", required: false, default: "\"100%\"" }
+        height: { type: "string", required: false }
         lines: { type: "number", required: false, default: "1" }
     SkeletonGroup:
       entry: "."
