@@ -118,6 +118,12 @@ const CASES = [
     `<StickyHeader>x</StickyHeader>`,
     `import { StickyHeader } from "kriedombu-ui"\n`,
   ],
+  // 123 아래 내비게이션 바 — 셸 칸(SiteFrame bottomNav)으로만
+  [
+    "no-page-skeleton",
+    `<BottomNav label="주요 메뉴" items={[]} />`,
+    `import { BottomNav } from "kriedombu-ui"\n`,
+  ],
   ["no-runtime-date-format", `<DateSegment segment={s} />`],
   // 결정 161 ④ 린트 구멍 — 원인 패턴 「배치 · 글 컴포넌트가 있는데 직접 같은 일」
   // 1 네이티브 h1(페이지 제목은 템플릿이 그림)

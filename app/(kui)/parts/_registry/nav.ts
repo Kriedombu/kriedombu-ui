@@ -66,6 +66,15 @@ export const NAV: Part[] = [
     load: () => import("../_demos/side-nav"),
   },
   {
+    no: "123",
+    slug: "bottom-nav",
+    name: "BottomNav",
+    title: "아래 내비게이션 바(셸)",
+    group,
+    layer: "유기체",
+    load: () => import("../_demos/bottom-nav"),
+  },
+  {
     no: "82",
     slug: "footer",
     name: "Footer",

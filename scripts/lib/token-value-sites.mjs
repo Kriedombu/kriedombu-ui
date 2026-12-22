@@ -320,6 +320,14 @@ export const SITES = [
   ],
   [
     "nav.css",
+    '.kui-bottom-nav-link[aria-current="page"] .kui-bottom-nav-icon',
+    "border",
+    "2px",
+    "docs/명세/60-이동-글.md:518",
+    "지금 필은 2px `Highlight` 테두리",
+  ],
+  [
+    "nav.css",
     '.kui-text-link[data-variant="cell"]',
     "max-width",
     "18rem",

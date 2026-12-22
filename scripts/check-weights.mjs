@@ -126,7 +126,7 @@ const PLACES = [
     place: "선택 · 지금 위치 표시",
     tier: "컴포넌트 명세",
     basis:
-      "10:658 점수 선택 · 20:239 달력 선택한 날 · 20:298 범위 달력 시작 · 끝 날 · 30:147 지금 페이지 · 60:17-21 헤더 · 드로어 · 단계 · 60:67 위치 줄 지금 · 60:135 단계 now — 00-공통 3에 없음",
+      "10:658 점수 선택 · 20:239 달력 선택한 날 · 20:298 범위 달력 시작 · 끝 날 · 30:147 지금 페이지 · 60:17-21 헤더 · 드로어 · 단계 · 60:67 위치 줄 지금 · 60:135 단계 now · 60 123 아래 내비게이션 바 지금 항목 — 00-공통 3에 없음",
     sel: [
       '.kui-seg[data-scale="score"] .kui-seg-item[data-selected="true"]',
       '.kui-calendar-cell[data-selected="true"]',
@@ -140,6 +140,8 @@ const PLACES = [
       '.kui-nav-link[aria-current="page"]',
       ".kui-nav-label::after",
       '.kui-nav-row[aria-current="page"]',
+      // 123 아래 내비게이션 바 지금 항목(명세 60 123 상태 「지금 = 필 nav-active + 글 foreground 600」)
+      '.kui-bottom-nav-link[aria-current="page"]',
     ],
   },
   {

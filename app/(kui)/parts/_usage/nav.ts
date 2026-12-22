@@ -1,4 +1,4 @@
-// 사용법 — 이동(75-82 · 120) · 원문 docs/명세/60-이동-글.md
+// 사용법 — 이동(75-82 · 120 · 123) · 원문 docs/명세/60-이동-글.md
 import type { Usage } from "../usage.ts"
 
 export const NAV: Record<string, Usage> = {
@@ -168,6 +168,44 @@ const groups: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", ic
     code: `import { Footer } from "kriedombu-ui"
 
 <Footer links={[{ href: "/terms", label: "이용 약관" }]}>{company}</Footer>`,
+  },
+  "bottom-nav": {
+    when: "휴대폰 화면 아래에 붙는 내비게이션 바 — 자주 가는 최상위 화면 셋에서 다섯(아이콘 + 이름 · 지금 위치). 셸 템플릿 SiteFrame의 bottomNav 칸으로 주고, 넓은 너비(navWideFrom부터)는 숨어 위 가로 메뉴가 대신함",
+    avoid:
+      "같은 페이지 안 보기 전환은 Tabs · 주소가 바뀌는 상태 칸 줄은 StatusTabs · 동작(만들기 · 보내기)을 넣지 않음 — 이동만 · 넓은 화면은 SiteFrame nav(NavLinks) · 어드민은 SideNav · 여섯 이상은 드로어 메뉴 · BottomNav를 직접 그리지 않음(kui/no-page-skeleton)",
+    props: [
+      { name: "label", of: "BottomNav", note: "nav 이름(「주요 메뉴」)" },
+      {
+        name: "items",
+        of: "BottomNav",
+        note: "셋에서 다섯 — { href, label, icon(아이콘 컴포넌트 — 24로 그림), count?(아이콘 위 수) }",
+      },
+      {
+        name: "current",
+        of: "BottomNav",
+        note: "지금 위치 주소 — 안 주면 지금 주소로 고름",
+      },
+    ],
+    code: `import { Home, Package, ShoppingCart, User } from "lucide-react"
+import { SiteFrame } from "kriedombu-ui"
+
+<SiteFrame
+  brand={{ name: "자재몰", href: "/" }}
+  nav={[{ href: "/products", label: "상품" }]}
+  navTitle="자재몰"
+  footer={{ lines: ["상호 · 사업자 정보"] }}
+  bottomNav={{
+    label: "주요 메뉴",
+    items: [
+      { href: "/", label: "홈", icon: Home },
+      { href: "/products", label: "상품", icon: Package },
+      { href: "/cart", label: "장바구니", icon: ShoppingCart, count: 3 },
+      { href: "/me", label: "내 정보", icon: User },
+    ],
+  }}
+>
+  {children}
+</SiteFrame>`,
   },
   "prev-next": {
     when: "같은 목록의 이전 · 다음 항목으로 옮길 때",

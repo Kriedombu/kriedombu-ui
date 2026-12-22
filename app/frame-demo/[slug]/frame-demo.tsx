@@ -6,7 +6,14 @@
 // ?bottom= · ?body= — 하단 고정 바 사례(결정 161 G14 · check:layout 10): 화면 높이 템플릿(FocusPage · 오류 페이지 · 목록 옆 상세 800+) 옆에
 //   StickyBar(bar) · 앱 바 + 저장 바(two — 스택). 짧은 페이지가 바 높이만큼 헛 스크롤되거나 영역 아래 끝이 바에 가리면 실패
 import { useEffect, useRef } from "react"
-import { BarChart3, Home, Package, ShoppingCart } from "lucide-react"
+import {
+  BarChart3,
+  ClipboardList,
+  Home,
+  Package,
+  ShoppingCart,
+  User,
+} from "lucide-react"
 import {
   AdminFrame,
   Button,
@@ -329,6 +336,35 @@ function OpenOnLoad({ open }: { open?: FrameQuery["open"] }) {
   return null
 }
 
+/** 아래 내비게이션 바(shell=bottom — 123 BottomNav) — 항목 다섯 · 장바구니에 수. 첫 줄이 지금 주소라 홈이 지금 위치 */
+const BOTTOM_NAV = {
+  label: "주요 메뉴",
+  items: [
+    { href: HERE("site-frame", "?shell=bottom"), label: "홈", icon: Home },
+    {
+      href: HERE("site-frame", "?shell=bottom&at=items"),
+      label: "상품",
+      icon: Package,
+    },
+    {
+      href: HERE("site-frame", "?shell=bottom&at=cart"),
+      label: "장바구니",
+      icon: ShoppingCart,
+      count: 3,
+    },
+    {
+      href: HERE("site-frame", "?shell=bottom&at=orders"),
+      label: "주문",
+      icon: ClipboardList,
+    },
+    {
+      href: HERE("site-frame", "?shell=bottom&at=me"),
+      label: "내 정보",
+      icon: User,
+    },
+  ],
+}
+
 const SITE_ALL = {
   search: {
     action: HERE("site-frame"),
@@ -421,7 +457,8 @@ export function FrameDemo({
   rail?: boolean
 }) {
   if (slug === "site-frame") {
-    const all = q.shell !== "bare" && q.shell !== "settings"
+    const all =
+      q.shell !== "bare" && q.shell !== "settings" && q.shell !== "bottom"
     return (
       <NextNavLocation>
         <SiteFrame
@@ -445,6 +482,10 @@ export function FrameDemo({
           {...(q.shell === "settings" && {
             settings: siteSettings(q.set),
             sectionNav: SECTION_NAV,
+          })}
+          {...(q.shell === "bottom" && {
+            navWideFrom: 768,
+            bottomNav: BOTTOM_NAV,
           })}
           footer={{
             lines: ["데모 상점", "사업자 정보 데모 줄"],
@@ -475,7 +516,11 @@ export function FrameDemo({
             }),
           }}
         >
-          {q.shell === "long" ? <LongBody /> : <SiteBody q={q} />}
+          {q.shell === "long" || q.shell === "bottom" ? (
+            <LongBody />
+          ) : (
+            <SiteBody q={q} />
+          )}
           <OpenOnLoad open={q.open} />
         </SiteFrame>
       </NextNavLocation>
