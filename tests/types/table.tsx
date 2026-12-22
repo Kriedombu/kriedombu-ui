@@ -12,6 +12,21 @@ const cols: Column<Row>[] = [
 
 export const cases = [
   <DataTable key="1" label="주문" columns={cols} rows={[]} />,
+  <DataTable
+    key="v"
+    label="주문"
+    columns={cols}
+    rows={[]}
+    virtualize={{ overscan: 5 }}
+  />,
+  <DataTable
+    key="v2"
+    label="주문"
+    columns={cols}
+    rows={[]}
+    // @ts-expect-error 39 창 그리기 여유 행 수는 숫자
+    virtualize={{ overscan: "5" }}
+  />,
   <ValueCompare
     key="2"
     label="비교"

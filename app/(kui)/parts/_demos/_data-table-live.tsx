@@ -1,8 +1,9 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { CreditCard } from "lucide-react"
+import { useReady } from "kriedombu-ui/app"
 import {
   Button,
   ButtonLink,
@@ -587,6 +588,89 @@ export function HideBelowTables() {
   )
 }
 
+/** 큰 표(1,000행) — 줄바꿈이 있는 행(긴 거래처 · 상품)이 섞여 행 높이가 다르다 */
+const BIG: Order[] = Array.from({ length: 1000 }, (_, i) => {
+  const o = ORDERS[i % ORDERS.length]
+  return { ...o, id: `OR-${String(10000 + i)}` }
+})
+
+/**
+ * 창 그리기(virtualize) — 칸 안 스크롤(높이 480)과 좁은 목록(360). 테스트는 ?vpage=1로 칸 높이를 풀어 문서 스크롤도 본다.
+ * 큰 표는 하이드레이션 뒤에만 그린다 — 서버 HTML에 3,000줄이 실리면 같은 페이지의 다른 예가 모두 늦게 열린다(WebKit 첫 열림 14초).
+ * 서버 첫 렌더(모든 행)는 ?vssr=1에서만 본다(위 표 하나)
+ */
+export function VirtualTables() {
+  const params = useSearchParams()
+  const page = params.get("vpage") === "1"
+  const ready = useReady()
+  const draw = ready || params.get("vssr") === "1"
+  const [sort, setSort] = useState<TableSort>({
+    column: "id",
+    direction: "ascending",
+  })
+  const [keys, setKeys] = useState<string[]>([])
+  const [log, setLog] = useState("")
+  const rows = useMemo(() => sortRows(BIG, sort), [sort])
+  const cols = baseColumns((o) => `${PATH}?current=${o.id}`)
+  const menu = (o: Order) => (
+    <RowMenu
+      data-testid={`vmenu-${o.id}`}
+      label={o.id}
+      items={[
+        { id: "copy", label: "복제" },
+        { id: "del", label: "삭제", isDanger: true },
+      ]}
+      onAction={(id) => setLog(`${o.id} ${id}`)}
+    />
+  )
+  return (
+    <div className="demo-col">
+      <div
+        className="demo-box"
+        data-testid="virtual-box"
+        style={page ? undefined : { height: 480, overflowY: "auto" }}
+      >
+        {draw && (
+          <DataTable
+            data-testid="virtual"
+            label="큰 주문 목록"
+            virtualize
+            columns={cols}
+            rows={rows}
+            sort={sort}
+            onSortChange={setSort}
+            selectionMode="multiple"
+            selectedKeys={keys}
+            onSelectionChange={setKeys}
+            rowName={(o) => o.id}
+            rowMenu={menu}
+            currentId="OR-10003"
+          />
+        )}
+      </div>
+      <TestOut data-testid="virtual-selected">{keys.length}</TestOut>
+      <TestOut data-testid="virtual-log">{log}</TestOut>
+      <div
+        className="demo-box"
+        data-testid="virtual-list-box"
+        style={{ width: "100%", maxWidth: 360, height: 480, overflowY: "auto" }}
+      >
+        {ready && (
+          <DataTable
+            data-testid="virtual-list"
+            label="큰 주문 목록(좁은 칸)"
+            virtualize
+            columns={cols}
+            rows={BIG}
+            rowName={(o) => o.id}
+            rowMenu={menu}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function Sections() {
   return (
     <>
@@ -624,6 +708,13 @@ export function Sections() {
         note="숨긴 값은 상세 화면에도 있어야 합니다 · 행 머리 열 · 고정 열은 숨기지 않음"
       >
         <HideBelowTables />
+      </Section>
+      <Section
+        id="virtual"
+        title="큰 표 창 그리기(virtualize) — 1,000행 중 보이는 행만"
+        note="행은 그대로 표의 행 · 화살표 · Page Up/Down · Home/End가 창 밖 행으로 넘어가며 스크롤 · 스크린 리더 읽기 모드와 브라우저 찾기는 그린 행만 봄"
+      >
+        <VirtualTables />
       </Section>
       <Section id="flush" title="패널 안(flush)">
         <FlushTable />

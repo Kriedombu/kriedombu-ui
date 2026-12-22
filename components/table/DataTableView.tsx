@@ -6,6 +6,8 @@
 import { Checkbox as HeroCheckbox, Table } from "@heroui/react"
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
 import {
+  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ComponentPropsWithRef,
@@ -14,6 +16,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react"
+import { flushSync } from "react-dom"
 import type { Selection, SortDescriptor } from "react-aria-components"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -33,6 +36,13 @@ import type {
   ViewColumn,
   ViewRow,
 } from "./table-types.ts"
+import {
+  OVERSCAN,
+  RowWindow,
+  VirtualRows,
+  useRowWindow,
+  windowed,
+} from "./virtual-rows.tsx"
 
 /** 스켈레톤 첫 열 너비(%) — 돌려 쓴다(대런 :61 · 명세 0.4) */
 const SKELETON_W = [72, 56, 64, 48, 80, 60]
@@ -85,6 +95,7 @@ export type DataTableViewProps = DomProps & {
   defaultSelectedKeys?: readonly string[]
   onSelectionChange?: (keys: string[]) => void
   variant?: "card" | "flush"
+  virtualize?: boolean | { overscan?: number }
 }
 
 const NONE: readonly string[] = []
@@ -116,6 +127,19 @@ const rowKey = (selection: boolean) => (e: KeyboardEvent<HTMLDivElement>) => {
 }
 
 const CELLS = new Set(["row", "gridcell", "rowheader", "columnheader"])
+
+/** 창 그리기에서 Home · End(· Page Up/Down)의 브라우저 기본 스크롤을 막는다 — react-aria는 Home · End로 포커스만 옮기고 기본 동작을 두어(useSelectableCollection home · end가 false)
+ *  칸이 부드럽게 맨 위 · 맨 아래로 굴러가는 동안 react-aria가 포커스 행으로 스크롤해 둘이 엇갈린다(창이 굴러간 쪽을 그려 포커스 행이 화면 밖에 남음 · 크로미움 측정).
+ *  스크롤은 react-aria가 포커스 행으로만 한다 */
+const SCROLL_KEYS = new Set(["Home", "End", "PageUp", "PageDown"])
+const NAV_KEYS = new Set([...SCROLL_KEYS, "ArrowUp", "ArrowDown"])
+const holdScrollKeys = (e: KeyboardEvent<HTMLDivElement>, win: RowWindow) => {
+  const role = (e.target as HTMLElement).getAttribute?.("role")
+  if (!role || !CELLS.has(role)) return
+  if (SCROLL_KEYS.has(e.key)) e.preventDefault()
+  // 옮긴 포커스 행이 그려진 뒤 다 보이게(virtual-rows.tsx ensure)
+  if (NAV_KEYS.has(e.key)) win.markNav()
+}
 const OVERLAY =
   '[role="menu"], [role="dialog"], [role="alertdialog"], [data-slot="popover"]'
 
@@ -140,12 +164,13 @@ const useReturnFocus = () => {
   }
 }
 
-/** 선택 표에서 행을 마우스로 누르면 선택되는 react-aria 동작을 막는다 — 글 선택이 막히고 누르는 것은 링크 · 체크뿐(명세 0.2) */
+/** 선택 표에서 행을 마우스로 누르면 선택되는 react-aria 동작을 막는다 — 글 선택이 막히고 누르는 것은 링크 · 체크뿐(명세 0.2).
+ *  머리 칸은 막지 않는다 — 정렬하는 선택 표에서 머리를 눌러도 정렬되지 않던 것 */
 const pressGuard = (e: PointerEvent<HTMLDivElement>) => {
   const t = e.target as Element
   if (
     !t.closest(
-      'a, button, input, label, [role="button"], [role="checkbox"], [slot="selection"]'
+      'a, button, input, label, [role="button"], [role="checkbox"], [slot="selection"], [role="columnheader"]'
     )
   )
     e.stopPropagation()
@@ -180,6 +205,7 @@ export function DataTableView({
   defaultSelectedKeys = NONE,
   onSelectionChange,
   variant = "card",
+  virtualize = false,
   ...rest
 }: DataTableViewProps) {
   const copy = useCopy()
@@ -198,6 +224,54 @@ export function DataTableView({
     onSelectionChange && ((k) => onSelectionChange([...k]))
   )
   const selection = selectionMode === "multiple"
+  // 창 그리기(virtualize) — 하이드레이션 뒤에는 보이는 한 벌(표 또는 목록)만, 그 안에서도 보이는 행만(virtual-rows.tsx)
+  const virtual = Boolean(virtualize)
+  const [tableWin] = useState(() => new RowWindow())
+  const [listWin] = useState(() => new RowWindow())
+  const [printing, setPrinting] = useState(false)
+  const listOn = narrow === "list" && width > 0 && width < listBelow
+  const settled = virtual && ready && width > 0 && !printing
+  // 모든 행 — 서버 · 하이드레이션 · 인쇄(virtual-rows.tsx RowWindow.whole)
+  const whole = !ready || printing
+  const overscan =
+    (typeof virtualize === "object" && virtualize.overscan) || OVERSCAN
+  tableWin.setMode(whole, overscan)
+  listWin.setMode(whole, overscan)
+  const drawWide = !settled || !listOn
+  const drawList = narrow === "list" && (!settled || listOn)
+  useLayoutEffect(() => {
+    if (!virtual) return
+    // 하이드레이션 전(서버 · 하이드레이션)은 모든 행 — 자바스크립트 없이도 다 보이고 하이드레이션이 맞는다
+    tableWin.setHost(root.current)
+    tableWin.attach(
+      ready ? root.current?.querySelector<HTMLElement>(".kui-table-body") : null
+    )
+    tableWin.refocus()
+    listWin.attach(
+      ready && !isLoading
+        ? root.current?.querySelector<HTMLElement>(".kui-table-items")
+        : null
+    )
+  })
+  useEffect(() => {
+    if (!virtual) return
+    // 인쇄는 모든 행(인쇄 CSS는 목록 너비에서도 표를 찍는다 — table.css @media print)
+    const swap = (v: boolean) => {
+      tableWin.keep()
+      listWin.keep()
+      flushSync(() => setPrinting(v))
+    }
+    const before = () => swap(true)
+    const after = () => swap(false)
+    window.addEventListener("beforeprint", before)
+    window.addEventListener("afterprint", after)
+    return () => {
+      window.removeEventListener("beforeprint", before)
+      window.removeEventListener("afterprint", after)
+      tableWin.detach()
+      listWin.detach()
+    }
+  }, [virtual, tableWin, listWin])
   const hasPin = columns.some((c) => c.pin === "end")
   // 붙지 않은 너비에서는 양쪽, 붙으면 왼쪽만 바랜다(05 30-2)
   const fadeEdge = hasPin && width > 0 && width < NARROW ? "start" : "both"
@@ -355,7 +429,16 @@ export function DataTableView({
     </Table.Row>
   ))
 
-  const wide = (
+  const wrapRows = (n: ReactNode) =>
+    virtual ? (
+      <VirtualRows win={tableWin} counted={!isLoading}>
+        {n}
+      </VirtualRows>
+    ) : (
+      n
+    )
+
+  const wide = drawWide && (
     <div className="kui-table-wide">
       <Table
         variant="secondary"
@@ -365,132 +448,141 @@ export function DataTableView({
         <ScrollShadow orientation="horizontal" size={24} fadeEdge={fadeEdge}>
           <div
             className="kui-table-keys"
-            onKeyDownCapture={rowKey(selection)}
+            onKeyDownCapture={(e) => {
+              if (virtual) holdScrollKeys(e, tableWin)
+              rowKey(selection)(e)
+            }}
             onFocusCapture={returnFocus}
             onPointerDownCapture={selection ? pressGuard : undefined}
           >
-            <Table.Content
-              aria-label={isLoading ? busyLabel : label}
-              className="kui-table-grid"
-              style={{ minWidth }}
-              sortDescriptor={sortNow as SortDescriptor | undefined}
-              onSortChange={
-                isLoading
-                  ? undefined
-                  : (d) =>
-                      changeSort({
-                        column: String(d.column),
-                        direction: d.direction,
-                      })
-              }
-              selectionMode={selection ? "multiple" : "none"}
-              selectionBehavior="toggle"
-              selectedKeys={selection ? new Set(picked) : undefined}
-              onSelectionChange={
-                selection
-                  ? (s: Selection) =>
-                      setPicked(
-                        s === "all" ? rows.map((r) => r.id) : [...s].map(String)
-                      )
-                  : undefined
-              }
-            >
-              <Table.Header className="kui-table-head">
-                {[
-                  ...(selection
-                    ? [
-                        <Table.Column
-                          key="__select"
-                          id="__select"
-                          className="kui-table-th kui-table-check"
-                          textValue={copy.table.selectColumn}
-                          render={plainHead(copy.table.selectColumn)}
-                        >
-                          <HeroCheckbox
-                            slot="selection"
-                            aria-label={copy.table.selectAll}
-                            className="kui-choice kui-choice-alone"
-                            isDisabled={!ready || isLoading || !rows.length}
-                          >
-                            <Box />
-                          </HeroCheckbox>
-                        </Table.Column>,
-                      ]
-                    : []),
-                  ...shown.map(header),
-                  ...(hasMenu
-                    ? [
-                        <Table.Column
-                          key="__menu"
-                          id="__menu"
-                          className="kui-table-th kui-table-menu"
-                          render={plainHead()}
-                          data-pinned={hasPin ? "" : undefined}
-                        >
-                          <span className="kui-sr-only">{copy.table.more}</span>
-                        </Table.Column>,
-                      ]
-                    : []),
-                ]}
-              </Table.Header>
-              <Table.Body
-                className="kui-table-body"
-                renderEmptyState={() => (
-                  <div className="kui-table-empty">{emptyNode}</div>
-                )}
+            {wrapRows(
+              <Table.Content
+                aria-label={isLoading ? busyLabel : label}
+                className="kui-table-grid"
+                style={{ minWidth }}
+                sortDescriptor={sortNow as SortDescriptor | undefined}
+                onSortChange={
+                  isLoading
+                    ? undefined
+                    : (d) =>
+                        changeSort({
+                          column: String(d.column),
+                          direction: d.direction,
+                        })
+                }
+                selectionMode={selection ? "multiple" : "none"}
+                selectionBehavior="toggle"
+                selectedKeys={selection ? new Set(picked) : undefined}
+                onSelectionChange={
+                  selection
+                    ? (s: Selection) =>
+                        setPicked(
+                          s === "all"
+                            ? rows.map((r) => r.id)
+                            : [...s].map(String)
+                        )
+                    : undefined
+                }
               >
-                {isLoading
-                  ? skeletonRowsWide
-                  : rows.map((r) => (
-                      <Table.Row
-                        key={r.id}
-                        id={r.id}
-                        className="kui-table-tr"
-                        data-row-id={r.id}
-                        data-current={r.id === currentId ? "" : undefined}
-                        render={r.id === currentId ? currentRow : undefined}
-                      >
-                        {[
-                          ...(selection
-                            ? [
-                                <Table.Cell
-                                  key="__select"
-                                  className="kui-table-td kui-table-check"
-                                >
-                                  <HeroCheckbox
-                                    slot="selection"
-                                    aria-label={copy.table.selectRow(
-                                      r.name ?? r.id
-                                    )}
-                                    className="kui-choice kui-choice-alone"
-                                    isDisabled={!ready}
+                <Table.Header className="kui-table-head">
+                  {[
+                    ...(selection
+                      ? [
+                          <Table.Column
+                            key="__select"
+                            id="__select"
+                            className="kui-table-th kui-table-check"
+                            textValue={copy.table.selectColumn}
+                            render={plainHead(copy.table.selectColumn)}
+                          >
+                            <HeroCheckbox
+                              slot="selection"
+                              aria-label={copy.table.selectAll}
+                              className="kui-choice kui-choice-alone"
+                              isDisabled={!ready || isLoading || !rows.length}
+                            >
+                              <Box />
+                            </HeroCheckbox>
+                          </Table.Column>,
+                        ]
+                      : []),
+                    ...shown.map(header),
+                    ...(hasMenu
+                      ? [
+                          <Table.Column
+                            key="__menu"
+                            id="__menu"
+                            className="kui-table-th kui-table-menu"
+                            render={plainHead()}
+                            data-pinned={hasPin ? "" : undefined}
+                          >
+                            <span className="kui-sr-only">
+                              {copy.table.more}
+                            </span>
+                          </Table.Column>,
+                        ]
+                      : []),
+                  ]}
+                </Table.Header>
+                <Table.Body
+                  className="kui-table-body"
+                  renderEmptyState={() => (
+                    <div className="kui-table-empty">{emptyNode}</div>
+                  )}
+                >
+                  {isLoading
+                    ? skeletonRowsWide
+                    : rows.map((r) => (
+                        <Table.Row
+                          key={r.id}
+                          id={r.id}
+                          className="kui-table-tr"
+                          data-row-id={r.id}
+                          data-current={r.id === currentId ? "" : undefined}
+                          render={r.id === currentId ? currentRow : undefined}
+                        >
+                          {[
+                            ...(selection
+                              ? [
+                                  <Table.Cell
+                                    key="__select"
+                                    className="kui-table-td kui-table-check"
                                   >
-                                    <Box />
-                                  </HeroCheckbox>
-                                </Table.Cell>,
-                              ]
-                            : []),
-                          ...shown.map((c) => (
-                            <Table.Cell key={c.id} {...cellAttrs(c)}>
-                              {r.cells[columns.indexOf(c)]}
-                            </Table.Cell>
-                          )),
-                          ...(hasMenu
-                            ? [
-                                <Table.Cell
-                                  key="__menu"
-                                  className="kui-table-td kui-table-menu"
-                                  data-pinned={hasPin ? "" : undefined}
-                                >
-                                  {r.menu}
-                                </Table.Cell>,
-                              ]
-                            : []),
-                        ]}
-                      </Table.Row>
-                    ))}
-              </Table.Body>
-            </Table.Content>
+                                    <HeroCheckbox
+                                      slot="selection"
+                                      aria-label={copy.table.selectRow(
+                                        r.name ?? r.id
+                                      )}
+                                      className="kui-choice kui-choice-alone"
+                                      isDisabled={!ready}
+                                    >
+                                      <Box />
+                                    </HeroCheckbox>
+                                  </Table.Cell>,
+                                ]
+                              : []),
+                            ...shown.map((c) => (
+                              <Table.Cell key={c.id} {...cellAttrs(c)}>
+                                {r.cells[columns.indexOf(c)]}
+                              </Table.Cell>
+                            )),
+                            ...(hasMenu
+                              ? [
+                                  <Table.Cell
+                                    key="__menu"
+                                    className="kui-table-td kui-table-menu"
+                                    data-pinned={hasPin ? "" : undefined}
+                                  >
+                                    {r.menu}
+                                  </Table.Cell>,
+                                ]
+                              : []),
+                          ]}
+                        </Table.Row>
+                      ))}
+                </Table.Body>
+              </Table.Content>
+            )}
           </div>
         </ScrollShadow>
       </Table>
@@ -592,7 +684,29 @@ export function DataTableView({
         )}
       </>
     )
-  const list = narrow === "list" && (
+  const itemLi = (r: ViewRow, i: number, windowedNow: boolean) => {
+    const on = picked.includes(r.id)
+    return (
+      <li
+        key={r.id}
+        className="kui-table-item"
+        data-row-id={r.id}
+        data-current={r.id === currentId ? "" : undefined}
+        aria-current={r.id === currentId ? "true" : undefined}
+        data-selected={selection && on ? "" : undefined}
+        // 창 그리기 중에는 전체 수 · 순서를 알린다(그린 항목만 세지 않게)
+        aria-setsize={windowedNow ? rows.length : undefined}
+        aria-posinset={windowedNow ? i + 1 : undefined}
+      >
+        {selection &&
+          check(copy.table.selectRow(r.name ?? r.id), on, (v) =>
+            toggle(r.id, v)
+          )}
+        <div className="kui-table-item-body">{item(r)}</div>
+      </li>
+    )
+  }
+  const list = drawList && (
     <div className="kui-table-list" aria-busy={isLoading || undefined}>
       {listSort}
       {isLoading ? (
@@ -619,27 +733,13 @@ export function DataTableView({
               <span aria-hidden="true">{copy.table.selectAll}</span>
             </div>
           )}
-          <ul className="kui-table-items" aria-label={label}>
-            {rows.map((r) => {
-              const on = picked.includes(r.id)
-              return (
-                <li
-                  key={r.id}
-                  className="kui-table-item"
-                  data-row-id={r.id}
-                  data-current={r.id === currentId ? "" : undefined}
-                  aria-current={r.id === currentId ? "true" : undefined}
-                  data-selected={selection && on ? "" : undefined}
-                >
-                  {selection &&
-                    check(copy.table.selectRow(r.name ?? r.id), on, (v) =>
-                      toggle(r.id, v)
-                    )}
-                  <div className="kui-table-item-body">{item(r)}</div>
-                </li>
-              )
-            })}
-          </ul>
+          {virtual ? (
+            <ListItems win={listWin} rows={rows} label={label} li={itemLi} />
+          ) : (
+            <ul className="kui-table-items" aria-label={label}>
+              {rows.map((r, i) => itemLi(r, i, false))}
+            </ul>
+          )}
         </>
       ) : (
         <div className="kui-table-empty">{emptyNode}</div>
@@ -668,5 +768,62 @@ export function DataTableView({
         {said}
       </p>
     </div>
+  )
+}
+
+/** 창 그리기 목록 — 이 칸만 스크롤에 따라 다시 그린다. Tab이 그린 끝 항목을 넘어가면 다음 항목을 먼저 그린다 */
+function ListItems({
+  win,
+  rows,
+  label,
+  li,
+}: {
+  win: RowWindow
+  rows: ViewRow[]
+  label: string
+  li: (r: ViewRow, i: number, windowedNow: boolean) => ReactNode
+}) {
+  useRowWindow(win)
+  win.setKeys(rows.map((r) => r.id))
+  // 창을 옮긴 그림 뒤 — 스크롤 위치를 되돌리고 그린 항목 높이를 재 다음 창(표 본문과 같음 · virtual-rows.tsx)
+  useLayoutEffect(() => {
+    win.restore()
+    win.refresh()
+  })
+  const on = !win.whole
+  return (
+    <ul
+      className="kui-table-items"
+      aria-label={label}
+      onKeyDown={(e) => {
+        if (e.key !== "Tab" || !on) return
+        const item = (e.target as Element).closest<HTMLElement>("[data-row-id]")
+        const i = win.indexOf(item?.dataset.rowId ?? "")
+        if (i === undefined) return
+        const next = win.keyAt(i + (e.shiftKey ? -1 : 1))
+        if (
+          next !== undefined &&
+          !e.currentTarget.querySelector(
+            `:scope > [data-row-id="${CSS.escape(next)}"]`
+          )
+        )
+          flushSync(() => win.pin(next))
+      }}
+    >
+      {on
+        ? windowed(
+            win,
+            (i) => li(rows[i], i, true),
+            (key, height) => (
+              <li
+                key={key}
+                className="kui-table-spacer"
+                aria-hidden="true"
+                style={{ height }}
+              />
+            )
+          )
+        : rows.map((r, i) => li(r, i, false))}
+    </ul>
   )
 }

@@ -1597,7 +1597,7 @@ export const SITES = [
     ".kui-detail",
     "grid-template-columns",
     "160px",
-    "docs/명세/30-표와-목록.md:253",
+    "docs/명세/30-표와-목록.md:254",
     "최대 160과 40% 가운데 작은 쪽",
   ],
   [
@@ -1637,7 +1637,7 @@ export const SITES = [
     '.kui-etable-msg[data-tone="saving"] .kui-busy-dot',
     "width",
     "14px",
-    "docs/명세/30-표와-목록.md:337",
+    "docs/명세/30-표와-목록.md:338",
     "아이콘 14",
   ],
   [
@@ -1645,7 +1645,7 @@ export const SITES = [
     '.kui-etable-msg[data-tone="saving"] .kui-busy-dot',
     "height",
     "14px",
-    "docs/명세/30-표와-목록.md:337",
+    "docs/명세/30-표와-목록.md:338",
     "아이콘 14",
   ],
   [
@@ -1973,7 +1973,7 @@ export const SITES = [
     ".kui-pager-link",
     "border-radius",
     "9999px",
-    "docs/명세/30-표와-목록.md:145",
+    "docs/명세/30-표와-목록.md:146",
     "`border-radius: 9999px`",
   ],
   [

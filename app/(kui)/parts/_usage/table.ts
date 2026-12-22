@@ -15,7 +15,7 @@ export const TABLE: Record<string, Usage> = {
       {
         name: "rows",
         of: "DataTable",
-        note: "행 데이터 — 불러오는 동안은 isLoading(이름 · 읽는 글은 「label — 불러오는 중」, 앱 글은 loadingLabel)",
+        note: "행 데이터 — 불러오는 동안은 isLoading(이름 · 읽는 글은 「label — 불러오는 중」, 앱 글은 loadingLabel). 큰 표는 virtualize(보이는 행 + 앞뒤 여유 overscan 기본 10만 그림 · 행은 그대로 표의 행 · 키보드는 그리지 않은 행으로 넘어감 · 스크린 리더 읽기 모드와 브라우저 찾기는 그린 행만 봄 — 큰 표에서만 · 앱의 검색 · 거름과 함께)",
       },
       {
         name: "sortHref",
