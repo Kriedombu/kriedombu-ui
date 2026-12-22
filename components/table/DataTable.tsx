@@ -72,6 +72,23 @@ export function DataTable<T extends { id: string }>({
     !rowName
   )
     throw new Error("DataTable: 선택이나 행 메뉴가 있으면 rowName이 필요합니다")
+  if (process.env.NODE_ENV !== "production") {
+    // 열 숨김(hideBelow) — 행 머리 열 · 고정 열은 숨기지 않는다(행 이름 · 늘 보이는 동작이 사라짐)
+    const head = columns.find((c) => c.isRowHeader) ?? columns[0]
+    for (const c of columns) {
+      const hide = c.hideBelow
+      if (!hide) continue
+      if (c === head || c.pin)
+        throw new Error(
+          `DataTable: 행 머리 열 · 고정 열(pin)은 hideBelow로 숨기지 않습니다 — ${c.id}`
+        )
+      const below = rest.listBelow ?? 400
+      if ((rest.narrow ?? "list") === "list" && hide <= below)
+        console.warn(
+          `kriedombu-ui DataTable: ${c.id} 열의 hideBelow ${hide}가 리스트로 바뀌는 너비(listBelow ${below}) 이하라 효과가 없습니다.`
+        )
+    }
+  }
   // 함수(cell)는 클라이언트로 전달하지 않는다
   const cols = columns.map(
     (c) =>

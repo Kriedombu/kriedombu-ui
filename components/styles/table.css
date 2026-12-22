@@ -222,6 +222,23 @@
     }
   }
 
+  /* 열 숨김(hideBelow) — 표의 부모 너비가 그 값 아래면 머리 · 셀을 숨긴다. 하이드레이션 전 첫 렌더만 이 규칙으로 —
+     너비를 잰 뒤에는 컴포넌트가 그 열을 표에서 뺀다(화살표 포커스가 숨은 셀로 가지 않게) */
+  @container kui (max-width: 639.98px) {
+    .kui-table .kui-table-wide [data-hide-below="640"] {
+      display: none;
+    }
+  }
+  @container kui (max-width: 799.98px) {
+    .kui-table .kui-table-wide [data-hide-below="800"] {
+      display: none;
+    }
+  }
+  @container kui (max-width: 1023.98px) {
+    .kui-table .kui-table-wide [data-hide-below="1024"] {
+      display: none;
+    }
+  }
   /* 좁은 너비 리스트 — 두 벌을 그리고 하나만(display:none은 화면 읽기에도 없다).
      리스트는 부모 400 아래(폰 — 툴바 · 41의 폰 기준과 같음)만. 400-639(반 화면 너비)는 표 그대로, 넘치는 열은 가로 스크롤 */
   .kui-table-list {

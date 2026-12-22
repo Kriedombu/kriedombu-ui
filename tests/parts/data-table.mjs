@@ -813,6 +813,76 @@ export default [
             "위에 전체 선택 행"
           )
         },
+      "열 숨김(hideBelow) — 799 칸에서 800 아래 숨는 열(거래처)은 머리 · 셀 모두 없음 · → 는 숨은 열을 건너뜀 · 1024 칸은 보임":
+        async (t) => {
+          await t.page.setViewportSize({ width: 1280, height: 900 })
+          await t.open()
+          /** 보이는 머리 셀 글 · 첫 행의 보이는 셀 수 */
+          const seen = (id) =>
+            t.page.locator(W(id)).evaluate((w) => {
+              const on = (e) => e.getBoundingClientRect().width > 0
+              const th = [...w.querySelectorAll('[role="columnheader"]')]
+                .filter(on)
+                .map((e) => e.textContent.trim())
+              const row = w.querySelector("[data-row-id]")
+              const cells = [
+                ...row.querySelectorAll(
+                  '[role="gridcell"], [role="rowheader"]'
+                ),
+              ].filter(on).length
+              return { th, cells }
+            })
+          const narrow = await seen("hide-799")
+          t.ok(
+            !narrow.th.some((x) => x.startsWith("거래처")),
+            `799 거래처 머리 없음 — ${narrow.th.join(" · ")}`
+          )
+          t.eq(narrow.cells, 4, "799 첫 행 셀 넷")
+          const wide = await seen("hide-1024")
+          t.ok(
+            wide.th.some((x) => x.startsWith("거래처")),
+            `1024 거래처 보임 — ${wide.th.join(" · ")}`
+          )
+          t.eq(wide.cells, 5, "1024 첫 행 셀 다섯")
+          await hydrated(t, '[data-testid="hide-799"] .kui-table-grid')
+          await t.page
+            .locator(`${W("hide-799")} [role="columnheader"] >> nth=0`)
+            .focus()
+          await t.page.keyboard.press("ArrowRight")
+          await t.page.keyboard.press("ArrowRight")
+          const label = await t.page.evaluate(() =>
+            document.activeElement?.textContent?.trim()
+          )
+          t.ok(
+            /^상품/.test(label ?? ""),
+            `→ 두 번은 상품(거래처 건너뜀) ${label}`
+          )
+        },
+      "열 숨김(hideBelow) — 정렬 중인 열을 숨겨도 정렬 상태 그대로 · 다시 넓어지면 같은 열 · 같은 방향":
+        async (t) => {
+          await t.page.setViewportSize({ width: 1280, height: 900 })
+          await t.open()
+          const amt = t.page.locator(
+            `${W("hide-sorted")} [role="columnheader"]`,
+            { hasText: "금액" }
+          )
+          t.eq(await amt.getAttribute("aria-sort"), "descending", "넓음 정렬")
+          const order = () =>
+            t.page
+              .locator(`${W("hide-sorted")} [data-row-id]`)
+              .evaluateAll((a) => a.map((r) => r.getAttribute("data-row-id")))
+          const before = await order()
+          await t.page.setViewportSize({ width: 700, height: 900 })
+          await amt.waitFor({ state: "detached" })
+          t.eq(await order(), before, "숨긴 동안 행 차례 그대로")
+          await t.page.setViewportSize({ width: 1280, height: 900 })
+          await amt.waitFor()
+          t.eq(
+            await amt.getAttribute("aria-sort"),
+            "descending",
+            "다시 넓어지면 같은 방향"
+          )
+        },
       "목록 전환 너비(listBelow) — 640이면 639는 목록 · 640은 표 · 800이면 799는 목록 · 800은 표 · 숨은 벌은 화면 읽기에도 없음":
         async (t) => {
           await t.open()
