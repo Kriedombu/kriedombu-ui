@@ -146,6 +146,11 @@ export const CHOICE: Record<string, Usage> = {
       { name: "onChange", of: "Switch", note: "켜고 끌 때 — 앱이 바로 저장" },
       { name: "isPending", of: "Switch", note: "저장 중 — 다시 눌러도 그대로" },
       { name: "description", of: "Switch", note: "아래 도움말" },
+      {
+        name: "aria-label",
+        of: "Switch",
+        note: "보이는 글 없이(표 셀 안 — 열 헤더가 뜻을 알림) 쓸 때의 이름 — 글(children)이 없으면 필수 · 「상품 A 노출」처럼 행까지 담음",
+      },
     ],
     code: `import { Switch } from "kriedombu-ui"
 

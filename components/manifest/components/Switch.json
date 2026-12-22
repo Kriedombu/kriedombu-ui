@@ -20,13 +20,6 @@
         "name": "string"
       }
     },
-    "children": {
-      "required": true,
-      "tsType": {
-        "name": "ReactNode"
-      },
-      "description": "켜짐과 꺼짐이 같은 글(「알림 받기」)"
-    },
     "isSelected": {
       "required": false,
       "tsType": {
@@ -94,6 +87,21 @@
         "name": "string"
       },
       "description": "켜졌을 때 폼에 나갈 값(name과 함께) — 없으면 「on」"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "켜짐과 꺼짐이 같은 글(「알림 받기」) — 보이는 이름",
+      "only": "유니언 멤버 1"
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "보이는 글 없이(표 셀 안 — 열 헤더가 뜻을 알림) 쓸 때의 이름 — 글(children)이 없으면 필수 · 「상품 A 노출」처럼 행까지 담음"
     }
   },
   "passthrough": [
@@ -124,7 +132,7 @@
     {
       "id": "switch--3",
       "name": "데모 앱 /parts/switch",
-      "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch\n  name=\"early\"\n  isSelected={early.on}\n  onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}\n>\n  알림 받기(제어됨)\n</Switch>"
+      "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch aria-label={`${g.name} 노출`} defaultSelected={g.isShown} />"
     }
   ]
 }

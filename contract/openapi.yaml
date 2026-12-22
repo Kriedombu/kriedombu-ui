@@ -3637,7 +3637,6 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        children: { type: "ReactNode", required: true }
         isSelected: { type: "boolean", required: false }
         defaultSelected: { type: "boolean", required: false, default: "false" }
         onChange: { type: "(isSelected: boolean) => void", required: false }
@@ -3648,6 +3647,8 @@ x-kui:
         name: { type: "string", required: false }
         form: { type: "string", required: false }
         value: { type: "string", required: false }
+        children: { type: "ReactNode", required: true, only: "유니언 멤버 1" }
+        aria-label: { type: "string", required: false }
     Tabs:
       entry: "."
       source: "components/nav/Tabs.tsx"

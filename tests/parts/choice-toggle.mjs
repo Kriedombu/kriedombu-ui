@@ -1120,6 +1120,39 @@ const choiceCard = {
 const sw = {
   slug: "switch",
   tests: {
+    "표 셀 안 보이는 글 없는 스위치 — 이름 = aria-label · 글 칸 없음(행 = 트랙 너비) · 터치 영역 24 이상 · 눌러 켬":
+      async (t) => {
+        await t.open()
+        t.eq(
+          await t.page
+            .getByRole("switch", { name: "유기농 쌀 10kg 노출", exact: true })
+            .count(),
+          1,
+          "이름 = aria-label"
+        )
+        const m = await t.$("@cell-brown").evaluate((root) => {
+          const R = (e) => e.getBoundingClientRect()
+          const row = root.querySelector(".kui-choice-row")
+          const track = root.querySelector(".kui-switch-track")
+          return {
+            text: root.querySelectorAll(".kui-choice-text").length,
+            row: [R(row).width, R(row).height],
+            track: R(track).width,
+            root: R(root).width,
+          }
+        })
+        t.eq(m.text, 0, "글 칸 없음")
+        t.near(m.row[0], m.track, 0.5, `행 너비 = 트랙 너비(${m.track})`)
+        t.near(
+          m.root,
+          m.track,
+          0.5,
+          "루트 너비 = 트랙 너비 — 오른쪽 빈 자리 없음"
+        )
+        t.ok(m.row[0] >= 24 && m.row[1] >= 24, `터치 영역 ${m.row}`)
+        await t.$(row("cell-brown")).click()
+        t.ok(await on(t, input("cell-brown")), "눌러 켬")
+      },
     "D8 후속 행 전체가 클릭 영역 — 글 밖 행 끝을 눌러도 켬": async (t) => {
       await t.open()
       await rowEnd(t, row("base"))

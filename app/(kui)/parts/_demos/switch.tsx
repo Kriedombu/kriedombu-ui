@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Switch } from "kriedombu-ui"
+import { DataTable, Switch, type Column } from "kriedombu-ui"
 
 import { EchoForm } from "./_echo-form"
 import { held, useFailingSave } from "./_failing-save"
@@ -37,6 +37,27 @@ function EarlyLocked({
     </>
   )
 }
+
+type Goods = { id: string; name: string; isShown: boolean }
+const GOODS: Goods[] = [
+  { id: "rice", name: "유기농 쌀 10kg", isShown: true },
+  { id: "brown", name: "현미 5kg", isShown: false },
+]
+/** 표 셀 안 — 열 헤더(「노출」)가 뜻을 알리고 셀에는 글을 두지 않는다. 이름은 aria-label(행 이름 + 열) */
+const GOODS_COLUMNS: Column<Goods>[] = [
+  { id: "name", label: "상품", isRowHeader: true, cell: (g) => g.name },
+  {
+    id: "shown",
+    label: "노출",
+    cell: (g) => (
+      <Switch
+        data-testid={`cell-${g.id}`}
+        aria-label={`${g.name} 노출`}
+        defaultSelected={g.isShown}
+      />
+    ),
+  },
+]
 
 export default function SwitchDemo() {
   const [early, setEarly] = useState({ on: false, n: 0 })
@@ -143,6 +164,18 @@ export default function SwitchDemo() {
           </Switch>
           <Switch description={EN60}>{EN60}</Switch>
         </div>
+      </Section>
+      <Section
+        id="in-cell"
+        title="표 셀 안 — 보이는 글 없이 aria-label"
+        note="열 헤더가 뜻을 알리는 셀 — 글 칸을 그리지 않아 오른쪽에 빈 자리가 없음 · 터치 영역 24 이상"
+      >
+        <DataTable
+          data-testid="goods"
+          label="상품 노출"
+          columns={GOODS_COLUMNS}
+          rows={GOODS}
+        />
       </Section>
       <Section id="enter" title="폼 안의 Enter는 제출">
         <form
