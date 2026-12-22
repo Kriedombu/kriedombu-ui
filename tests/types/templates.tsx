@@ -672,4 +672,21 @@ export const cases = [
     // @ts-expect-error 주요 액션은 데이터 — 요소는 받지 않음
     primaryAction={<button />}
   />,
+  // 셸 없는 템플릿의 바닥 — 줄(children) · 데모 밴드(strip — SiteFrame top과 같은 데이터)
+  <PlainFrame
+    key="pf-footer"
+    footer={{
+      children: "x",
+      strip: { label: "사이트 안내", text: "체험판입니다" },
+    }}
+  >
+    x
+  </PlainFrame>,
+  <PlainFrame
+    key="pf-footer-style"
+    // @ts-expect-error 바닥도 style을 받지 않음(DomProps)
+    footer={{ children: "x", style: { padding: 0 } }}
+  >
+    x
+  </PlainFrame>,
 ]

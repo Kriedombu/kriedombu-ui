@@ -488,6 +488,8 @@
     "photo-status",
     "photo-upload",
     "plain-frame",
+    "plain-frame-footer",
+    "plain-frame-strip",
     "popover",
     "popover-body",
     "popover-panel",

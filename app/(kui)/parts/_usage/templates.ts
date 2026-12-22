@@ -112,9 +112,15 @@ export const TEMPLATES: Record<string, Usage> = {
   "plain-frame": {
     when: "셸 없는 화면(로그인 · 안내 한 페이지) — main 하나와 페이지 바탕만",
     avoid: "헤더 · 사이드바가 있는 화면은 SiteFrame · AdminFrame",
-    props: [],
+    props: [
+      {
+        name: "footer",
+        of: "PlainFrame",
+        note: "바닥(고정 크기 화면의 아래 줄) — children(바닥 줄) · strip(데모 밴드 — SiteFrame top과 같은 데이터). 짧은 화면에서도 화면 아래 끝 · 긴 화면은 내용 뒤",
+      },
+    ],
     propsNote:
-      "영역이 main 하나뿐이라 속성은 id · data-* · aria-*(DomProps)뿐 — 안에 FocusPage나 ErrorState page를 둔다",
+      "영역이 main 하나뿐이라 속성은 바닥(footer)과 id · data-* · aria-*(DomProps)뿐 — 안에 FocusPage나 ErrorState page를 둔다",
     code: `import { FocusPage, PlainFrame } from "kriedombu-ui"
 
 <PlainFrame>

@@ -731,4 +731,35 @@
     min-width: 0;
     background: var(--page, var(--background));
   }
+  /* 바닥이 있을 때만 — 짧은 화면에서도 화면 높이(− 앱의 상단 바 = --kui-top-h)를 채워 바닥이 화면 아래 끝에(SiteFrame 셸 높이와 같은 식).
+     바닥이 없으면 지금 그림 그대로 */
+  .kui-plain-frame[data-footer] {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+  }
+  /* 스스로 화면 높이를 채우는 안쪽(FocusPage 칸 · ErrorState page)은 남은 높이만 — 바닥만큼 넘치지 않게. 가운데 놓기는 그대로 */
+  .kui-plain-frame[data-footer] > .kui-focus-page {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .kui-plain-frame[data-footer] > .kui-focus-page > .kui-focus-grid {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+  .kui-plain-frame[data-footer] > .kui-error[data-variant="page"] {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+  .kui-plain-foot {
+    min-width: 0;
+    margin-block-start: auto;
+  }
+  /* 바닥 줄 — 좌우 --kui-gut · 위아래 --kui-k. 데모 밴드(strip)는 칸 끝까지 */
+  .kui-plain-foot-line {
+    min-width: 0;
+    padding: var(--kui-k) var(--kui-gut);
+    overflow-wrap: anywhere;
+  }
 }

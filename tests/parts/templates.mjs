@@ -1537,8 +1537,88 @@ const plainFrame = {
     "plain-frame 영역 순서 main — main 하나 · id=main · 컴포넌트 페이지 main도 하나":
       regionOrder(["main"]),
     "plain-frame 너비 360 — 템플릿 안 가로 넘침 0": narrowNoOverflow,
+    "plain-frame 바닥(footer) 짧은 내용 — 1280×800(FocusPage · 오류 페이지) · 1920×1080: 바닥 아래 끝 = 화면 아래 끝 · 세로 넘침 0 · 밴드는 칸 끝까지 · 줄은 --gut 안":
+      async (t) => {
+        for (const [w, h, bodies] of [
+          [1280, 800, ["footer", "footer-error"]],
+          [1920, 1080, ["footer"]],
+        ]) {
+          await t.page.setViewportSize({ width: w, height: h })
+          for (const body of bodies) {
+            await openReady(
+              t.page,
+              `${t.base}/frame-demo/plain-frame?body=${body}`
+            )
+            const m = await plainFoot(t)
+            const at = `${w}×${h} ${body}`
+            t.near(m.bottom, m.vh, 1, `${at} 바닥 아래 끝 = 화면 아래 끝`)
+            t.ok(m.over <= 0, `${at} 세로 넘침 ${m.over}`)
+            t.ok(
+              m.overlap <= 0.5,
+              `${at} 바닥이 내용과 겹치지 않음 ${m.overlap}`
+            )
+            t.near(m.stripL, 0, 0.5, `${at} 밴드 왼쪽 = 칸 끝`)
+            t.near(m.stripR, m.vw, 0.5, `${at} 밴드 오른쪽 = 칸 끝`)
+            t.near(m.linePad, m.gut, 0.5, `${at} 줄 왼쪽 여백 = --gut`)
+          }
+        }
+      },
+    "plain-frame 바닥(footer) 긴 내용 — 바닥은 내용 뒤(겹침 없음) · 내려야 보임 · 바닥이 없으면 지금 그림 그대로(flex 아님)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await openReady(
+          t.page,
+          `${t.base}/frame-demo/plain-frame?body=footer-long`
+        )
+        const m = await plainFoot(t)
+        t.ok(m.over > 0, `긴 내용은 내림 ${m.over}`)
+        t.ok(m.top >= m.vh, `바닥은 첫 화면 밖 ${m.top} ≥ ${m.vh}`)
+        t.ok(m.overlap <= 0.5, `겹침 없음 ${m.overlap}`)
+        t.near(m.docBottom, m.bottom, 1, "바닥 = 문서 끝")
+        await openReady(t.page, `${t.base}/frame-demo/plain-frame`)
+        t.eq(
+          await t.page
+            .locator('[data-slot="plain-frame"]')
+            .evaluate((e) => [
+              getComputedStyle(e).display,
+              e.hasAttribute("data-footer"),
+            ]),
+          ["block", false],
+          "바닥 없음 — 그대로"
+        )
+      },
   },
 }
+
+/** 셸 없는 템플릿 바닥의 자리 — 문서 기준 위 · 아래(스크롤 0) · 앞 내용과 겹침 · 밴드 좌우 · 줄 여백 · 세로 넘침 */
+const plainFoot = (t) =>
+  t.page.evaluate(() => {
+    const d = document.documentElement
+    const foot = document.querySelector('[data-testid="plain-footer"]')
+    const f = foot.getBoundingClientRect()
+    const prev = foot.previousElementSibling.getBoundingClientRect()
+    const strip = foot.querySelector('[role="region"]').getBoundingClientRect()
+    const line = foot.querySelector(".kui-plain-foot-line")
+    const probe = document.createElement("i")
+    probe.style.cssText =
+      "position:absolute;visibility:hidden;width:var(--kui-gut)"
+    line.append(probe)
+    const gut = probe.getBoundingClientRect().width
+    probe.remove()
+    return {
+      top: f.top + scrollY,
+      bottom: f.bottom + scrollY,
+      docBottom: d.scrollHeight,
+      overlap: prev.bottom - f.top,
+      vh: innerHeight,
+      vw: d.clientWidth,
+      over: d.scrollHeight - d.clientHeight,
+      stripL: strip.left,
+      stripR: strip.right,
+      linePad: parseFloat(getComputedStyle(line).paddingLeft),
+      gut,
+    }
+  })
 
 const listPage = {
   slug: "list-page",

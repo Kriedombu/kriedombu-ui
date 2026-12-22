@@ -73,17 +73,20 @@ export type BannerProps = DomProps &
       }
   )
 
+type StripProps = Extract<BannerProps, { variant: "strip" }>
+
 function Strip({
   text,
   shortText,
   action,
+  isTop = true,
   ...rest
-}: Extract<BannerProps, { variant: "strip" }>) {
+}: StripProps & { isTop?: boolean }) {
   const copy = useCopy()
   const ref = useRef<HTMLDivElement>(null)
   const hintId = useId()
-  // 문서 흐름 안이고 고정하지 않는다 — 셸 밖 최소 높이에서만 뺀다(--kui-top-h)
-  usePageVar("--kui-top-h", ref)
+  // 문서 흐름 안이고 고정하지 않는다 — 셸 밖 최소 높이에서만 뺀다(--kui-top-h). 위 밴드가 아닌 자리(바닥 밴드)는 적지 않는다
+  usePageVar("--kui-top-h", ref, isTop)
   const { variant: _v, ...dom } = rest as typeof rest & { variant?: string }
   void _v
   const hint = action?.hint ?? (action?.isNewTab ? copy.link.newTab : "")
@@ -238,4 +241,12 @@ export function Banner(props: BannerProps) {
       )}
     </div>
   )
+}
+
+/** 템플릿 안쪽(패키지 밖으로 내보내지 않음) — 위 밴드가 아닌 자리의 strip(셸 없는 템플릿 바닥 밴드). 모양 · 읽기는 Banner strip 그대로이고
+ *  셸 밖 최소 높이(--kui-top-h)에 제 높이를 적지 않는다 — 바닥 밴드는 그 최소 높이 안에 든다 */
+export function BottomStrip(
+  props: Omit<StripProps, "variant"> & { "aria-label": string }
+) {
+  return <Strip {...props} variant="strip" isTop={false} />
 }
