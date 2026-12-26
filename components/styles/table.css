@@ -900,6 +900,30 @@
   .kui-rows-badge {
     flex: none;
   }
+  /* 이름 앞 표시(marker) — 87 BulletList 앞 자리 24 = 칸 16 + 사이 8 · 그림은 text.css .kui-list-mark(점 목록과 같은 규칙).
+     칸의 글꼴 · 줄 높이를 이름과 같게 하고 보이지 않는 글(너비 0)을 두어, 칸이 이름과 같은 기준선에 같은 줄 상자로 선다 */
+  .kui-rows-marker {
+    position: relative;
+    flex: none;
+    display: inline-block;
+    inline-size: var(--kui-space-4);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-rows-marker::after {
+    content: "\200b";
+  }
+  .kui-rows-head[data-marker] {
+    flex-wrap: nowrap;
+  }
+  .kui-rows-lead {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--kui-space-1) var(--kui-space-2);
+    min-width: 0;
+  }
   .kui-rows-title {
     min-width: 0;
     font-size: var(--kui-b);

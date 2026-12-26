@@ -48,6 +48,43 @@ export default {
         t.near(c.center, c.line, 1.5, `${d} 가운데 ${c.center} ${c.line}`)
       }
     },
+    "점 목록 mark=disc — 왼쪽 24 자리에 6 원(글 색) · 첫 줄 가운데(밀도 셋) · 읽지 않음(쓰는 앱 요청 K-33)":
+      async (t) => {
+        for (const d of ["compact", "regular", "roomy"]) {
+          await t.open({ density: d })
+          for (const id of ["disc", "disc-two"]) {
+            const m = await t.$(`@${id}`).evaluate((ul) => {
+              const li = ul.querySelector("li")
+              const s = getComputedStyle(li, "::before")
+              return {
+                w: s.width,
+                h: s.height,
+                r: s.borderTopLeftRadius,
+                bg: s.backgroundColor,
+                left: s.left,
+                center: parseFloat(s.top) + parseFloat(s.height) / 2,
+                line: parseFloat(getComputedStyle(li).lineHeight) / 2,
+                pad: getComputedStyle(li).paddingLeft,
+              }
+            })
+            t.eq(
+              [m.w, m.h, m.r, m.pad],
+              ["6px", "6px", "50%", "24px"],
+              `${d} ${id} 꼴`
+            )
+            t.eq(
+              m.bg,
+              await t.token(`@${id}`, "foreground"),
+              `${d} ${id} 글 색`
+            )
+            t.near(m.center, m.line, 0.5, `${d} ${id} 첫 줄 가운데`)
+          }
+          t.ok((await t.rect("@disc-two-text")).h > 30, `${d} 두 줄`)
+        }
+        const snap = await t.$("@disc").ariaSnapshot()
+        t.eq((snap.match(/listitem/g) ?? []).length, 3, "세 항목")
+        t.ok(!/[•·●]/.test(snap), `점은 읽지 않음 ${snap}`)
+      },
     "읽기 — ul 목록 · 체크는 읽지 않음 · 번호 목록은 ol 1 2 3": async (t) => {
       await t.open()
       const snap = await t.$("@bullet").ariaSnapshot()

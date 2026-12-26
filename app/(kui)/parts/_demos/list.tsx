@@ -100,6 +100,47 @@ export default function ListDemo() {
           <ListRow data-testid="bare" title="크라프트 쇼핑백" />
         </List>
       </Section>
+      <Section
+        id="marker"
+        title="이름 앞 표시 marker — 체크(본 것) · 점(안 본 것) · 배지와 함께(표시가 앞) · 두 줄 이름"
+      >
+        <div className="demo-col">
+          <Panel title="안내 읽기" data-testid="marker-panel">
+            <List data-testid="marker" label="안내" variant="flush">
+              <ListRow
+                data-testid="mk-check"
+                href={`${P}?m=1`}
+                marker="check"
+                title="입주 안내"
+                description="읽음"
+              />
+              <ListRow
+                data-testid="mk-disc"
+                href={`${P}?m=2`}
+                marker="disc"
+                title="회의실 예약 규칙"
+                description="읽지 않음"
+              />
+              <ListRow
+                data-testid="mk-badge"
+                href={`${P}?m=3`}
+                marker="disc"
+                badge={<Tag>새 글</Tag>}
+                title="보안 출입 카드 발급"
+              />
+            </List>
+          </Panel>
+          <div style={{ width: 280 }}>
+            <List data-testid="marker-two" label="두 줄 이름" variant="card">
+              <ListRow
+                data-testid="mk-two"
+                marker="check"
+                title="공용 주방 냉장고는 금요일 저녁마다 비웁니다"
+              />
+            </List>
+          </div>
+        </div>
+      </Section>
       <Section id="long" title="긴 글 · 큰 금액">
         <List data-testid="long" label="긴 글" variant="card">
           <ListRow

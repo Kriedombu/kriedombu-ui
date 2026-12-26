@@ -36,6 +36,24 @@ export default function ListsDemo() {
           items={["가격 12,000원 → 14,500원", "재고 30 → 28"]}
         />
       </Section>
+      <Section
+        id="disc"
+        title="점 목록(점) — 6 원 · 글 색 · 첫 줄 가운데(본 것 체크 · 안 본 것 점)"
+      >
+        <BulletList
+          data-testid="disc"
+          mark="disc"
+          items={["반품 안내를 아직 읽지 않았습니다", "교환 기준", "배송 일정"]}
+        />
+        <div style={{ width: 200 }}>
+          <BulletList data-testid="disc-two" mark="disc">
+            <span data-testid="disc-two-text">
+              평일 오후 2시 전에 주문하시면 그날 출고합니다
+            </span>
+            <span>짧은 줄</span>
+          </BulletList>
+        </div>
+      </Section>
       <Section id="number" title="번호 목록 열둘">
         <NumberList data-testid="number" items={TWELVE} />
         <NumberList data-testid="number3" items={["주문", "확인", "출고"]} />

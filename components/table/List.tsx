@@ -76,6 +76,8 @@ export type ListRowProps = DomProps & {
   isUnread?: boolean
   /** 이름 앞(「중요」) */
   badge?: ReactNode
+  /** 이름 앞 표시 — 87 BulletList와 같은 그림 · 크기(check 체크 · disc 점). 장식이라 읽지 않는다(뜻이 있으면 이름 · 설명 글로). badge와 함께 쓰면 표시가 앞 */
+  marker?: "check" | "disc"
 }
 
 export function ListRow({
@@ -89,6 +91,7 @@ export function ListRow({
   noteTone,
   isUnread = false,
   badge,
+  marker,
   ...rest
 }: ListRowProps) {
   const name = (
@@ -107,17 +110,34 @@ export function ListRow({
       )}
     </span>
   )
+  const lead = (
+    <>
+      {badge && (
+        <>
+          <span className="kui-rows-badge">{badge}</span>
+          <SrGap />
+        </>
+      )}
+      {name}
+    </>
+  )
   const body = (
     <>
       <span className="kui-rows-main">
-        <span className="kui-rows-head">
-          {badge && (
+        <span className="kui-rows-head" data-marker={marker ? "" : undefined}>
+          {marker ? (
             <>
-              <span className="kui-rows-badge">{badge}</span>
-              <SrGap />
+              <span
+                className="kui-rows-marker kui-list-mark"
+                data-mark={marker}
+                aria-hidden="true"
+              />
+              {/* 배지 · 이름은 표시 오른쪽 한 칸 안에서 줄바꿈 — 둘째 줄도 이름 시작(점 목록과 같음) */}
+              <span className="kui-rows-lead">{lead}</span>
             </>
+          ) : (
+            lead
           )}
-          {name}
         </span>
         {description && (
           <>

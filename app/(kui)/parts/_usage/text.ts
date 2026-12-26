@@ -81,7 +81,11 @@ export const TEXT: Record<string, Usage> = {
     avoid: "오류 목록은 ErrorSummary · 이름과 값은 DetailList",
     props: [
       { name: "items", of: "BulletList", note: "항목 배열" },
-      { name: "mark", of: "BulletList", note: "앞 표시 — check(기본) · none" },
+      {
+        name: "mark",
+        of: "BulletList",
+        note: "앞 표시 — check(기본) · disc 점(본 것 체크 · 안 본 것 점처럼 가를 때) · none. 표시는 읽지 않으니 뜻이 있으면 항목 글로",
+      },
       { name: "items", of: "NumberList", note: "순서 있는 항목 배열" },
     ],
     code: `import { BulletList } from "kriedombu-ui"

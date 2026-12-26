@@ -11,6 +11,100 @@ export default [
   {
     slug: "list",
     tests: {
+      "이름 앞 표시 marker — BulletList와 같은 그림 · 크기 · 이름 첫 줄과 세로 가운데 · 이름 시작 24 · 배지보다 앞 · 읽지 않음(쓰는 앱 요청 K-33)":
+        async (t) => {
+          for (const d of ["compact", "regular", "roomy"]) {
+            await t.open({ density: d })
+            for (const id of ["mk-check", "mk-disc", "mk-badge", "mk-two"]) {
+              const m = await t.$(`@${id}`).evaluate((li) => {
+                const mk = li.querySelector(".kui-rows-marker")
+                const title = li.querySelector(".kui-rows-title")
+                const head = li.querySelector(".kui-rows-head")
+                const s = getComputedStyle(mk, "::before")
+                const r = mk.getBoundingClientRect()
+                const tr = title.getBoundingClientRect()
+                const lh = parseFloat(getComputedStyle(title).lineHeight)
+                return {
+                  hidden: mk.getAttribute("aria-hidden"),
+                  first: head.firstElementChild === mk,
+                  mark: mk.dataset.mark,
+                  shape: [
+                    s.width,
+                    s.height,
+                    s.borderRightWidth,
+                    s.rotate,
+                    s.left,
+                    s.borderTopLeftRadius,
+                  ],
+                  bg: s.backgroundColor,
+                  color: s.borderRightColor,
+                  // 점 목록과 같은 식 — 점은 6의 반 · 체크는 돌린 상자(11)의 반에 1 위(점 목록 (1lh - 11) / 2 - 1)
+                  drawn:
+                    parseFloat(s.top) +
+                    (mk.dataset.mark === "disc" ? 3 : 11 / 2 + 1),
+                  box: r.height,
+                  markCenter: r.top + r.height / 2,
+                  lineCenter: tr.top + lh / 2,
+                  start: tr.left - head.getBoundingClientRect().left,
+                }
+              })
+              t.eq(m.hidden, "true", `${d} ${id} 장식`)
+              t.ok(m.first, `${d} ${id} 이름 · 배지보다 앞`)
+              t.near(
+                m.markCenter,
+                m.lineCenter,
+                0.5,
+                `${d} ${id} 이름 첫 줄과 세로 가운데`
+              )
+              t.near(
+                m.drawn,
+                m.box / 2,
+                0.5,
+                `${d} ${id} 그림이 표시 칸 가운데`
+              )
+              if (id !== "mk-badge")
+                t.near(
+                  m.start,
+                  24,
+                  0.5,
+                  `${d} ${id} 이름 시작 24(BulletList 글 시작과 같음)`
+                )
+              if (m.mark === "check") {
+                t.eq(
+                  m.shape.slice(0, 5),
+                  ["5px", "9px", "2px", "45deg", "5px"],
+                  `${d} ${id} 체크 꼴`
+                )
+                t.eq(
+                  m.color,
+                  await t.token(`@${id}`, "accent"),
+                  `${d} ${id} 강조색`
+                )
+              } else {
+                t.eq(
+                  [m.shape[0], m.shape[1], m.shape[4], m.shape[5]],
+                  ["6px", "6px", "5px", "50%"],
+                  `${d} ${id} 점 꼴`
+                )
+                t.eq(
+                  m.bg,
+                  await t.token(`@${id}`, "foreground"),
+                  `${d} ${id} 글 색`
+                )
+              }
+            }
+            t.ok((await t.rect("@mk-two")).h > 50, `${d} 두 줄 이름`)
+          }
+          const snap = await t.$("@marker").ariaSnapshot()
+          t.ok(
+            /link "회의실 예약 규칙 읽지 않음"/.test(snap),
+            `이름 그대로 ${snap}`
+          )
+          t.ok(
+            /link "새 글 보안 출입 카드 발급"/.test(snap),
+            `배지 + 이름 ${snap}`
+          )
+        },
       "variant 셋 — plain 위 선 + 행 아래 선 · card 테두리 + radius · flush 테두리 없음 · 글 크기(UC-42-01)":
         async (t) => {
           for (const [d, py, cp] of [

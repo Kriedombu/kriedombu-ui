@@ -1292,7 +1292,7 @@ x-kui:
         id: { type: "string", required: false }
         items: { type: "readonly ReactNode[]", required: false }
         children: { type: "ReactNode", required: false }
-        mark: { type: "\"check\" | \"none\"", required: false, default: "\"check\"" }
+        mark: { type: "\"check\" | \"disc\" | \"none\"", required: false, default: "\"check\"" }
     BusyMark:
       entry: "."
       source: "components/button/BusyMark.tsx"
@@ -2643,6 +2643,7 @@ x-kui:
         noteTone: { type: "\"warning\" | \"danger\"", required: false }
         isUnread: { type: "boolean", required: false, default: "false" }
         badge: { type: "ReactNode", required: false }
+        marker: { type: "\"check\" | \"disc\"", required: false }
     Mark:
       entry: "."
       source: "components/status/Mark.tsx"

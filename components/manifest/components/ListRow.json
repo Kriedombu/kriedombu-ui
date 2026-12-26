@@ -93,6 +93,13 @@
         "name": "ReactNode"
       },
       "description": "이름 앞(「중요」)"
+    },
+    "marker": {
+      "required": false,
+      "tsType": {
+        "name": "\"check\" | \"disc\""
+      },
+      "description": "이름 앞 표시 — check · disc(BulletList와 같은 그림). 읽지 않으니 뜻(읽음 · 안 읽음)은 description 글로 · badge와 함께면 표시가 앞"
     }
   },
   "passthrough": [

@@ -68,6 +68,11 @@ const columns: Column<Order>[] = [
       { name: "title", of: "ListRow", note: "행 제목" },
       { name: "href", of: "ListRow", note: "행 전체가 링크" },
       { name: "meta", of: "ListRow", note: "오른쪽 값(날짜 · 금액)" },
+      {
+        name: "marker",
+        of: "ListRow",
+        note: "이름 앞 표시 — check · disc(BulletList와 같은 그림). 읽지 않으니 뜻(읽음 · 안 읽음)은 description 글로 · badge와 함께면 표시가 앞",
+      },
     ],
     code: `import { List, ListRow } from "kriedombu-ui"
 
