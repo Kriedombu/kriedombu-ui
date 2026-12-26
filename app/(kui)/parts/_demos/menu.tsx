@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { createPortal } from "react-dom"
 import { Copy, Ellipsis, Pencil, Trash2, UserRound } from "lucide-react"
 import {
   Button,
@@ -9,7 +10,9 @@ import {
   Menu,
   Popover,
   Scope,
+  Select,
   StatusBadge,
+  Switch,
   notify,
   type MenuSection,
 } from "kriedombu-ui"
@@ -250,6 +253,98 @@ function DeviceCards() {
   )
 }
 
+/** 비모달 카드 안 컨트롤 — 스위치(누르면 숨은 input에 포커스) · 목록 · 알림(맨 위 층) · 앱이 띄운 층(맨 위 층 표지) */
+function ControlCard() {
+  const [open, setOpen] = useState(false)
+  const [layer, setLayer] = useState(false)
+  const [mode, setMode] = useState<string | null>("auto")
+  return (
+    <div className="demo-row">
+      <Popover
+        isNonModal
+        trigger={
+          <Button variant="outline" data-testid="ctl">
+            회의실 설정
+          </Button>
+        }
+        title="회의실 설정"
+        placement="top"
+        isOpen={open}
+        onOpenChange={setOpen}
+        data-testid="card-ctl"
+      >
+        <div className="demo-col">
+          <Switch data-testid="ctl-light" defaultSelected>
+            조명
+          </Switch>
+          <Switch data-testid="ctl-air">냉난방</Switch>
+          <Select
+            data-testid="ctl-mode"
+            label="운전 방식"
+            options={[
+              { value: "auto", label: "자동" },
+              { value: "cool", label: "냉방" },
+              { value: "heat", label: "난방" },
+            ]}
+            value={mode}
+            onChange={setMode}
+          />
+          <div className="demo-row">
+            <Button
+              variant="outline"
+              size="sm"
+              data-testid="ctl-toast"
+              onPress={() =>
+                notify.success("설정을 저장했습니다", { timeout: 0 })
+              }
+            >
+              알림 띄우기
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              data-testid="ctl-layer"
+              onPress={() => setLayer(true)}
+            >
+              앱 층 띄우기
+            </Button>
+          </div>
+        </div>
+      </Popover>
+      <span data-testid="ctl-blank">빈 곳</span>
+      <TestOut data-testid="ctl-open">{open ? "열림" : "닫힘"}</TestOut>
+      {layer &&
+        // 앱이 카드 위에 띄운 층(어두운 막 · 안내 카드 등) — body 끝 포털 · React Aria 맨 위 층 표지
+        createPortal(
+          <div
+            data-react-aria-top-layer
+            data-testid="app-layer"
+            className="demo-row"
+            style={{
+              position: "fixed",
+              insetInline: 0,
+              bottom: 0,
+              padding: 16,
+              background: "var(--overlay)",
+              zIndex: 100,
+            }}
+          >
+            앱 층
+            <Button
+              variant="outline"
+              size="sm"
+              data-testid="app-layer-close"
+              onPress={() => setLayer(false)}
+            >
+              닫기
+            </Button>
+          </div>,
+          document.body
+        )}
+    </div>
+  )
+}
+
 export default function MenuDemo() {
   return (
     <>
@@ -315,6 +410,12 @@ export default function MenuDemo() {
         title="비모달 제어 카드 — 도면 · 지도 위 대상 하나(isNonModal)"
       >
         <DeviceCards />
+      </Section>
+      <Section
+        id="non-modal-controls"
+        title="비모달 카드 안 컨트롤 — 스위치 · 목록 · 알림 · 앱이 띄운 층(맨 위 층 안 누름은 바깥이 아님)"
+      >
+        <ControlCard />
       </Section>
       <Section id="row" title="행 메뉴 — 위험 항목 · 비활성 · 확인 다이얼로그">
         <Row />

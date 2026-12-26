@@ -28,15 +28,34 @@ export type PopoverProps = DomProps & {
   /**
    * 비모달 — 배경을 가리거나 막지 않아, 열린 채 다른 대상(도면 · 지도 위 기기 등)을 한 번에 누를 수 있다.
    * 바깥 빈 곳을 누르면 닫고 · Esc는 닫고 연 버튼으로 포커스 · 다른 대상을 누르면 그 대상에 포커스가 남는다 · 스크롤하면 닫는다.
+   * 바깥 누름은 React Aria와 같은 규칙 — 맨 위 층(data-react-aria-top-layer — 알림 · 앱이 띄운 층) 안 · 가운데 · 오른쪽 버튼 누름은 세지 않고,
+   * 위에 연 겹침(카드 안 Select 목록 · 메뉴 · 모달)이 있으면 그 겹침만 닫힌다.
    * 하나만 열기는 앱이 isOpen(고른 대상 하나)으로 정한다. 짧은 설명 팝오버는 끄고 쓴다(기본 false)
    */
   isNonModal?: boolean
 }
 
 /**
+ * 바깥 누름인가 — React Aria useInteractOutside의 isValidEvent(react-aria 3.52.1)와 같은 규칙:
+ * 왼쪽 버튼만(가운데 · 오른쪽 버튼은 아님) · 문서에서 빠진 대상은 아님 · 맨 위 층 표지(data-react-aria-top-layer — 알림 영역 ·
+ * 앱이 띄운 층) 안은 아님 · 이벤트 길(composedPath — 열린 섀도 DOM 안 포함)에 카드가 있으면 안쪽
+ */
+function isOutsidePress(e: PointerEvent, el: Element) {
+  if (e.button > 0) return false
+  const t = e.composedPath()[0] ?? e.target
+  if (!(t instanceof Element)) return false
+  if (!t.ownerDocument.documentElement.contains(t)) return false
+  if (t.closest("[data-react-aria-top-layer]")) return false
+  return !e.composedPath().includes(el)
+}
+
+/**
  * 비모달 팝오버의 바깥 누름 닫기 — react-aria는 비모달에서 바깥 누름 닫기를 끈다(isDismissable false).
  * 누름이 끝나기 전(pointerdown)에 닫아, 다른 대상의 누름(pointerup)이 연 것을 뒤에서 닫지 않게 한다.
- * 연 버튼(aria-controls = 이 다이얼로그) · 다른 팝오버(중첩 메뉴 · 목록 — data-trigger) 안의 누름은 세지 않는다
+ * 연 버튼(aria-controls = 이 다이얼로그) · 다른 팝오버(중첩 메뉴 · 목록 — data-trigger) 안의 누름은 세지 않는다.
+ * 맨 위 겹침만 닫는다(React Aria useOverlay 겹침 스택) — 위에 연 겹침(카드 안 Select 목록 · 메뉴 · 모달)이 있으면 그 겹침이 닫힌다:
+ *  ① 맨 위의 닫히는 겹침은 바깥 pointerdown을 document 캡처에서 멈춘다(stopPropagation) — 그래서 <html> 캡처에서 듣는다(document 다음 차례)
+ *  ② 모달이 위에 열리면 카드는 inert · aria-hidden 밖이 된다 — 그동안의 누름은 세지 않는다
  */
 function CloseOnOutsidePress({
   pressingTrigger,
@@ -51,9 +70,11 @@ function CloseOnOutsidePress({
     if (!isOpen) return
     const dialog = ref.current?.closest<HTMLElement>('[role="dialog"]')
     if (!dialog) return
+    const root = dialog.ownerDocument.documentElement
     const onDown = (e: PointerEvent) => {
-      const t = e.target
-      if (!(t instanceof Element) || dialog.contains(t)) return
+      if (!isOutsidePress(e, dialog)) return
+      if (dialog.closest('[inert], [aria-hidden="true"]')) return
+      const t = e.composedPath()[0] as Element
       if (t.closest("[data-trigger]")) return
       if (
         dialog.id &&
@@ -75,8 +96,8 @@ function CloseOnOutsidePress({
       }
       state?.close()
     }
-    document.addEventListener("pointerdown", onDown, true)
-    return () => document.removeEventListener("pointerdown", onDown, true)
+    root.addEventListener("pointerdown", onDown, true)
+    return () => root.removeEventListener("pointerdown", onDown, true)
   }, [isOpen, state, pressingTrigger])
   return <span ref={ref} hidden />
 }
