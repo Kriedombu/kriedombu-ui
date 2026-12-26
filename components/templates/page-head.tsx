@@ -14,7 +14,7 @@ import { Button } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { ButtonLink } from "../button/ButtonLink.tsx"
 import { WithReason } from "../button/with-reason.tsx"
-import { domProps } from "../core/dom-props.ts"
+import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container, type ContainerSize } from "../layout/Container.tsx"
 import { Menu } from "../overlay/Menu.tsx"
 import { Skeleton, SkeletonGroup } from "../status/Skeleton.tsx"
@@ -270,14 +270,16 @@ export function HeadSlot({
   actions?: ReactNode
 }) {
   if (!header) return null
+  // 헤더 데이터의 id · data-* · aria-*는 헤더 루트에 그대로 — 숨은 제목이면 그 h1(쓰는 앱 요청 · 액션 · Toaster와 같은 DomProps)
   if (header.isHidden)
     return (
-      <h1 className="kui-sr-only" data-slot="page-title">
+      <h1 {...domProps(header, "page-title")} className="kui-sr-only">
         {header.title}
       </h1>
     )
   return (
     <PageHead
+      {...(domProps(header) as DomProps)}
       title={header.title}
       size={header.size}
       description={header.description}
@@ -321,7 +323,7 @@ export function BandHead({
           <BackButton variant="link" href={parent.href} label={parent.label} />
         </div>
       )}
-      <h1 className="kui-sr-only" data-slot="page-title">
+      <h1 {...domProps(header, "page-title")} className="kui-sr-only">
         {header.title}
       </h1>
     </>

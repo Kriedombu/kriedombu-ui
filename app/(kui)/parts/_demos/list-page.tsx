@@ -21,6 +21,7 @@ export default function ListPageDemo() {
         <ListPage
           data-testid="lp-basic"
           header={{
+            "data-testid": "lp-basic-head",
             title: "주문 관리",
             description: "거래처의 주문을 확인하고 처리합니다.",
             meta: "전체 3건",

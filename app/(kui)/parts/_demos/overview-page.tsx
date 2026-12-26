@@ -13,7 +13,11 @@ export default function OverviewPageDemo() {
       >
         <OverviewPage
           data-testid="op-basic"
-          header={{ title: "대시보드", description: "오늘 할 일과 매출" }}
+          header={{
+            title: "대시보드",
+            description: "오늘 할 일과 매출",
+            "data-testid": "op-basic-head",
+          }}
           notice={
             <Alert
               tone="danger"

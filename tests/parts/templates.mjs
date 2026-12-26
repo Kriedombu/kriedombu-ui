@@ -1623,6 +1623,31 @@ const plainFoot = (t) =>
 const listPage = {
   slug: "list-page",
   tests: {
+    "헤더 데이터의 data-* — 헤더 루트(page-head)에 그대로 · 하나(쓰는 앱 요청 K-40)":
+      async (t) => {
+        await t.open()
+        for (const [root, id, slot] of [
+          ["lp-basic", "lp-basic-head", "page-head"],
+        ]) {
+          const m = await t.page.evaluate(
+            ([r, x]) => {
+              const els = [...document.querySelectorAll(`[data-testid="${x}"]`)]
+              const box = document.querySelector(`[data-testid="${r}"]`)
+              return {
+                n: els.length,
+                slot: els[0]?.getAttribute("data-slot"),
+                inside: Boolean(els[0] && box?.contains(els[0])),
+                h1: Boolean(els[0]?.querySelector("h1")),
+              }
+            },
+            [root, id]
+          )
+          t.eq(m.n, 1, `${id} 하나`)
+          t.eq(m.slot, slot, `${id} 헤더 루트`)
+          t.ok(m.inside, `${id} 템플릿 안`)
+          t.ok(m.h1, `${id} 안에 제목 h1`)
+        }
+      },
     "list-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("lp-parent", "lp-basic", "내 계정"),
     "list-page 헤더(h1 · 건수) → 본문 · 주요 액션은 링크 버튼 하나 · 너비 page 1200":
@@ -1744,6 +1769,32 @@ const listPage = {
 const detailPage = {
   slug: "detail-page",
   tests: {
+    "헤더 데이터의 data-* — 헤더 루트(page-head)에 그대로 · 하나(쓰는 앱 요청 K-40)":
+      async (t) => {
+        await t.open()
+        for (const [root, id, slot] of [
+          ["dp-more", "dp-more-head", "page-head"],
+          ["dp-aside-head", "dp-ah-header", "page-head"],
+        ]) {
+          const m = await t.page.evaluate(
+            ([r, x]) => {
+              const els = [...document.querySelectorAll(`[data-testid="${x}"]`)]
+              const box = document.querySelector(`[data-testid="${r}"]`)
+              return {
+                n: els.length,
+                slot: els[0]?.getAttribute("data-slot"),
+                inside: Boolean(els[0] && box?.contains(els[0])),
+                h1: Boolean(els[0]?.querySelector("h1")),
+              }
+            },
+            [root, id]
+          )
+          t.eq(m.n, 1, `${id} 하나`)
+          t.eq(m.slot, slot, `${id} 헤더 루트`)
+          t.ok(m.inside, `${id} 템플릿 안`)
+          t.ok(m.h1, `${id} 안에 제목 h1`)
+        }
+      },
     "detail-page 주요 액션 비활성 이유(disabledReason) — aria-disabled · 포커스 받음 · 이유와 잇기(aria-describedby) · 이유는 보이는 글(흐리지 않음) · 눌러도 · Enter도 안 됨 · 이유 없으면 네이티브 비활성":
       async (t) => {
         await t.open()
@@ -2377,6 +2428,31 @@ const detailPage = {
 const formPage = {
   slug: "form-page",
   tests: {
+    "헤더 데이터의 data-* — 헤더 루트(page-head)에 그대로 · 하나(쓰는 앱 요청 K-40)":
+      async (t) => {
+        await t.open()
+        for (const [root, id, slot] of [
+          ["fp-center", "fp-center-head", "page-head"],
+        ]) {
+          const m = await t.page.evaluate(
+            ([r, x]) => {
+              const els = [...document.querySelectorAll(`[data-testid="${x}"]`)]
+              const box = document.querySelector(`[data-testid="${r}"]`)
+              return {
+                n: els.length,
+                slot: els[0]?.getAttribute("data-slot"),
+                inside: Boolean(els[0] && box?.contains(els[0])),
+                h1: Boolean(els[0]?.querySelector("h1")),
+              }
+            },
+            [root, id]
+          )
+          t.eq(m.n, 1, `${id} 하나`)
+          t.eq(m.slot, slot, `${id} 헤더 루트`)
+          t.ok(m.inside, `${id} 템플릿 안`)
+          t.ok(m.h1, `${id} 안에 제목 h1`)
+        }
+      },
     "form-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("fp-two", "fp-center", "상품 목록", false),
     "form-page two — 머리 오른쪽 [취소][저장] · 저장은 type submit · 사이드 영역 320 · 사이드 영역 sticky(asideSticky)":
@@ -2483,6 +2559,31 @@ const formPage = {
 const overviewPage = {
   slug: "overview-page",
   tests: {
+    "헤더 데이터의 data-* — 헤더 루트(page-head)에 그대로 · 하나(쓰는 앱 요청 K-40)":
+      async (t) => {
+        await t.open()
+        for (const [root, id, slot] of [
+          ["op-basic", "op-basic-head", "page-head"],
+        ]) {
+          const m = await t.page.evaluate(
+            ([r, x]) => {
+              const els = [...document.querySelectorAll(`[data-testid="${x}"]`)]
+              const box = document.querySelector(`[data-testid="${r}"]`)
+              return {
+                n: els.length,
+                slot: els[0]?.getAttribute("data-slot"),
+                inside: Boolean(els[0] && box?.contains(els[0])),
+                h1: Boolean(els[0]?.querySelector("h1")),
+              }
+            },
+            [root, id]
+          )
+          t.eq(m.n, 1, `${id} 하나`)
+          t.eq(m.slot, slot, `${id} 헤더 루트`)
+          t.ok(m.inside, `${id} 템플릿 안`)
+          t.ok(m.h1, `${id} 안에 제목 h1`)
+        }
+      },
     "overview-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("op-parent", "op-basic", "홈"),
     "overview-page 헤더 → 얼럿 → 패널 · 패널 사이 --sec": async (t) => {
@@ -2681,6 +2782,31 @@ const overviewPage = {
 const listDetailPage = {
   slug: "list-detail-page",
   tests: {
+    "헤더 데이터의 data-* — 헤더 루트(page-head)에 그대로 · 하나(쓰는 앱 요청 K-40)":
+      async (t) => {
+        await t.open()
+        for (const [root, id, slot] of [
+          ["ld-basic", "ld-basic-head", "page-head"],
+        ]) {
+          const m = await t.page.evaluate(
+            ([r, x]) => {
+              const els = [...document.querySelectorAll(`[data-testid="${x}"]`)]
+              const box = document.querySelector(`[data-testid="${r}"]`)
+              return {
+                n: els.length,
+                slot: els[0]?.getAttribute("data-slot"),
+                inside: Boolean(els[0] && box?.contains(els[0])),
+                h1: Boolean(els[0]?.querySelector("h1")),
+              }
+            },
+            [root, id]
+          )
+          t.eq(m.n, 1, `${id} 하나`)
+          t.eq(m.slot, slot, `${id} 헤더 루트`)
+          t.ok(m.inside, `${id} 템플릿 안`)
+          t.ok(m.h1, `${id} 안에 제목 h1`)
+        }
+      },
     "list-detail-page 1280 — 목록 1fr + 상세 400 · 목록 영역은 Tab에 섬 · 빈 목록은 상세 영역 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -2889,6 +3015,31 @@ const panelGap = (t, sel) =>
 const documentPage = {
   slug: "document-page",
   tests: {
+    "헤더 데이터의 data-* — 헤더 루트(document-bar)에 그대로 · 하나(쓰는 앱 요청 K-40)":
+      async (t) => {
+        await t.open()
+        for (const [root, id, slot] of [
+          ["doc-full", "doc-full-bar", "document-bar"],
+        ]) {
+          const m = await t.page.evaluate(
+            ([r, x]) => {
+              const els = [...document.querySelectorAll(`[data-testid="${x}"]`)]
+              const box = document.querySelector(`[data-testid="${r}"]`)
+              return {
+                n: els.length,
+                slot: els[0]?.getAttribute("data-slot"),
+                inside: Boolean(els[0] && box?.contains(els[0])),
+                h1: Boolean(els[0]?.querySelector("h1")),
+              }
+            },
+            [root, id]
+          )
+          t.eq(m.n, 1, `${id} 하나`)
+          t.eq(m.slot, slot, `${id} 헤더 루트`)
+          t.ok(m.inside, `${id} 템플릿 안`)
+          t.ok(m.h1, `${id} 안에 제목 h1`)
+        }
+      },
     "document-page 위 줄 — 뒤로 → 제목 h1 한 줄 말줄임 → 앞뒤 이동 · phone 최대 480 가운데":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -2981,6 +3132,31 @@ const focusHeadAt = (t, id) =>
 const focusPage = {
   slug: "focus-page",
   tests: {
+    "헤더 데이터의 data-* — 헤더 루트(focus-head)에 그대로 · 하나(쓰는 앱 요청 K-40)":
+      async (t) => {
+        await t.open()
+        for (const [root, id, slot] of [
+          ["fo-center", "fo-center-head", "focus-head"],
+        ]) {
+          const m = await t.page.evaluate(
+            ([r, x]) => {
+              const els = [...document.querySelectorAll(`[data-testid="${x}"]`)]
+              const box = document.querySelector(`[data-testid="${r}"]`)
+              return {
+                n: els.length,
+                slot: els[0]?.getAttribute("data-slot"),
+                inside: Boolean(els[0] && box?.contains(els[0])),
+                h1: Boolean(els[0]?.querySelector("h1")),
+              }
+            },
+            [root, id]
+          )
+          t.eq(m.n, 1, `${id} 하나`)
+          t.eq(m.slot, slot, `${id} 헤더 루트`)
+          t.ok(m.inside, `${id} 템플릿 안`)
+          t.ok(m.h1, `${id} 안에 제목 h1`)
+        }
+      },
     "focus-page center — 한 열 최대 400 · 가운데 · 로고 행(top)과 패널 사이 16":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })

@@ -91,7 +91,7 @@ export function DetailPage({
           <NoticeSlot notice={notice} />
           {/* 불러오는 중이면 사이드 영역(스켈레톤 그룹 — 읽지 않음) 안 헤더 대신 읽는 프로그램만 읽는 h1 하나 */}
           {atAside && loading && (
-            <h1 className="kui-sr-only" data-slot="page-title">
+            <h1 {...domProps(header, "page-title")} className="kui-sr-only">
               {header.title}
             </h1>
           )}

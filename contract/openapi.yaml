@@ -1916,7 +1916,7 @@ x-kui:
       attributes:
         id: { type: "string", required: false }
         width: { type: "\"full\" | \"phone\"", required: false, default: "\"full\"" }
-        bar: { type: "{ back: Required<PageBack> title: string /** 몇 번째 · 전체 · 앞뒤 주소(null이면 그 끝) */ pager?: { total: number value: number prevHref: string | null nextHref: string | null } }", required: true }
+        bar: { type: "DomProps & { back: Required<PageBack> title: string /** 몇 번째 · 전체 · 앞뒤 주소(null이면 그 끝) */ pager?: { total: number value: number prevHref: string | null nextHref: string | null } }", required: true }
         children: { type: "ReactNode", required: true }
     DonutChart:
       entry: "."

@@ -23,7 +23,11 @@ export default function ListDetailPageDemo() {
       >
         <ListDetailPage
           data-testid="ld-basic"
-          header={{ title: "신청서", meta: "전체 3건" }}
+          header={{
+            title: "신청서",
+            meta: "전체 3건",
+            "data-testid": "ld-basic-head",
+          }}
           showDetail={show}
           list={{ label: "신청서 목록", children: <Rows label="신청서" /> }}
           detail={{

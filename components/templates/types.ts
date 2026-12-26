@@ -18,7 +18,8 @@ export type PageBack = { href: string; label?: string }
 export type PageParentLink = { href: string; label: string }
 
 /** 화면 헤더(h1 줄) — 글은 데이터로만. 보이는 헤더가 없는 상태(불러오는 중 · 오류)는 isHidden(스크린 리더만 읽는 h1) */
-export type PageHeader = {
+/** 화면 헤더 데이터 — id · data-* · aria-*는 헤더 루트(83 PageHead page-head · 숨은 제목이면 그 h1)에 그대로 붙는다(액션 · Toaster와 같은 DomProps) */
+export type PageHeader = DomProps & {
   title: string
   /** 화면에 보이지 않는 제목 — 헤더 행을 그리지 않고 숨은 h1 하나 */
   isHidden?: boolean

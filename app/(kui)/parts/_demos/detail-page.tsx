@@ -117,6 +117,7 @@ function ActionRows() {
         <DetailPage
           data-testid="dp-more"
           header={{
+            "data-testid": "dp-more-head",
             title: "김담당",
             badge: { tone: "info", label: "초대 대기", icon: MailPlus },
             meta: `${LONG_EMAIL} · #A-1001`,
@@ -364,6 +365,7 @@ export default function DetailPageDemo() {
           data-testid="dp-aside-head"
           headerAt="aside"
           header={{
+            "data-testid": "dp-ah-header",
             title: "스테인리스 작업대 1200",
             description: "1200 × 600 × 800 mm · 스테인리스 304",
           }}

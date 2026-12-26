@@ -36,6 +36,7 @@ export default function DocumentPageDemo() {
         <DocumentPage
           data-testid="doc-full"
           bar={{
+            "data-testid": "doc-full-bar",
             back: {
               href: "/parts/document-page?from=list",
               label: "신청서 목록",
