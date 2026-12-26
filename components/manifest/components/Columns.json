@@ -28,7 +28,7 @@
       "defaultValue": {
         "value": "2"
       },
-      "description": "열 수 — 부모 너비가 collapseBelow(기본은 kind의 640 · 560 · 760)보다 좁으면 한 열"
+      "description": "열 수 — 부모 너비가 collapseBelow(기본은 kind의 640 · 560 · 760)보다 좁으면 한 열. 한 줄 패널 높이를 맞추려면 align stretch(칸의 패널이 칸 높이를 채움 · 기본 start는 내용 높이)"
     },
     "kind": {
       "required": false,
@@ -56,6 +56,16 @@
         "value": "KIND_COLLAPSE[kind]"
       },
       "description": "부모 너비가 이보다 좁으면 한 열 — 없으면 kind의 값(640 · 560 · 760)"
+    },
+    "align": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"stretch\""
+      },
+      "defaultValue": {
+        "value": "\"start\""
+      },
+      "description": "한 줄 칸의 세로 맞춤 — start 위에서 내용 높이(기본) · stretch 칸이 줄 높이로 늘고 칸의 패널(Panel 등 서피스 — 칸 바로 아래 하나)이 그 높이를 채움(카드 줄 높이 맞춤 · CSS Grid align-items)"
     },
     "children": {
       "required": true,

@@ -5,6 +5,7 @@ import {
   Container,
   FilterToggle,
   LinkCard,
+  Panel,
   Photo,
   ProductCard,
   Split,
@@ -201,6 +202,41 @@ export default function GridDemo() {
             </div>
           ))}
         </Wide>
+      </Section>
+      <Section
+        id="columns-align"
+        title="Columns align — start 내용 높이(기본) · stretch 한 줄 패널 높이를 맞춤(칸 바로 아래 패널 · 감싼 칸 하나 안의 패널)"
+      >
+        <div style={{ display: "grid", gap: 24, width: "min(700px, 100%)" }}>
+          {(["start", "stretch"] as const).map((a) => (
+            <Columns key={a} align={a} data-testid={`cola-${a}`}>
+              <Panel title="짧은 안내">한 줄입니다.</Panel>
+              <Panel title="긴 안내">
+                첫째 줄입니다.
+                <br />
+                둘째 줄입니다.
+                <br />
+                셋째 줄입니다.
+                <br />
+                넷째 줄입니다.
+              </Panel>
+            </Columns>
+          ))}
+          <Columns align="stretch" data-testid="cola-wrap">
+            <div>
+              <Panel title="감싼 칸">한 줄입니다.</Panel>
+            </div>
+            <div>
+              <Panel title="감싼 긴 칸">
+                첫째 줄입니다.
+                <br />
+                둘째 줄입니다.
+                <br />
+                셋째 줄입니다.
+              </Panel>
+            </div>
+          </Columns>
+        </div>
       </Section>
       <Section
         id="split"

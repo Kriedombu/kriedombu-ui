@@ -1552,6 +1552,7 @@ x-kui:
         kind: { type: "\"panel\" | \"field\" | \"section\"", required: false, default: "\"panel\"" }
         gap: { type: "LayoutGap", required: false }
         collapseBelow: { type: "CollapseBelow", required: false, default: "KIND_COLLAPSE[kind]" }
+        align: { type: "\"start\" | \"stretch\"", required: false, default: "\"start\"" }
         children: { type: "ReactNode", required: true }
     ComboBox:
       entry: "."

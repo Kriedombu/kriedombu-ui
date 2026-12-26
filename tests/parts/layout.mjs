@@ -687,6 +687,43 @@ const grid = {
           )
         }
       },
+    "Columns align — stretch는 한 줄 패널 높이가 같고(칸 바로 아래 · 감싼 칸 하나 안) start는 내용 높이 그대로(쓰는 앱 요청 K-29)":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          const m = await t.page.evaluate(() =>
+            Object.fromEntries(
+              ["cola-start", "cola-stretch", "cola-wrap"].map((id) => {
+                const box = document.querySelector(`[data-testid="${id}"]`)
+                const ps = [...box.querySelectorAll('[data-slot="panel"]')]
+                const cells = [...box.firstElementChild.children]
+                return [
+                  id,
+                  {
+                    h: ps.map((p) => p.getBoundingClientRect().height),
+                    cell: cells.map((c) => c.getBoundingClientRect().height),
+                    top: ps.map((p) => p.getBoundingClientRect().top),
+                  },
+                ]
+              })
+            )
+          )
+          const [s0, s1] = m["cola-start"].h
+          t.ok(s1 - s0 > 20, `${d} start 내용 높이 그대로 ${s0} · ${s1}`)
+          for (const id of ["cola-stretch", "cola-wrap"]) {
+            const [a, b] = m[id].h
+            t.near(a, b, 0.5, `${d} ${id} 같은 높이 ${a} · ${b}`)
+            t.near(a, m[id].cell[0], 0.5, `${d} ${id} 패널 = 칸 높이`)
+            t.near(m[id].top[0], m[id].top[1], 0.5, `${d} ${id} 같은 위`)
+          }
+          t.near(
+            m["cola-stretch"].h[1],
+            s1,
+            0.5,
+            `${d} 긴 패널은 제 높이 그대로`
+          )
+        }
+      },
     "UC-94-06 · 05 40-27 Split — aside 799 → 800(320 · 256) · half 759 → 760 · 1024 사이 40 · 빈 사이드 영역 한 열":
       async (t) => {
         await t.open()
