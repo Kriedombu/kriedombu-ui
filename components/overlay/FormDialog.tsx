@@ -51,6 +51,8 @@ type Common = DomProps &
     description?: ReactNode
     /** × 이름 — 없으면 제목이 글이면 「{제목} 닫기」, 아니면 「창 닫기」 */
     closeLabel?: string
+    /** 너비 — default 448(--kui-form-max) · wide 800(--kui-dialog-wide — 그림 · 움직이는 예시를 보이는 안내). 좁은 화면은 둘 다 화면 안 */
+    size?: "default" | "wide"
   }
 export type FormDialogProps = Common &
   (
@@ -239,6 +241,7 @@ export function FormDialog(props: FormDialogProps) {
     returnFocus,
     description,
     closeLabel,
+    size = "default",
     ...rest
   } = props
   const form = props.kind === "info" ? null : props
@@ -316,6 +319,7 @@ export function FormDialog(props: FormDialogProps) {
             {...domProps(rest, "form-dialog")}
             aria-describedby={describedBy}
             data-kind={form ? "form" : "info"}
+            data-size={size}
             className="kui-dialog"
           >
             <DialogLife onElement={overlay.setDialog} />

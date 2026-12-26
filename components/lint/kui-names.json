@@ -358,6 +358,7 @@
     "command-result",
     "command-retry",
     "confirm-action",
+    "confirm-action-reason",
     "confirm-cancel",
     "confirm-dialog",
     "confirm-type",

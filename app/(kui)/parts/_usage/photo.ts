@@ -15,7 +15,7 @@ export const PHOTO: Record<string, Usage> = {
       {
         name: "ratio",
         of: "Photo",
-        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · fill(비율 없이 부모 영역을 채움 — 부모에 높이가 있어야 함)",
+        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10(화면 · 녹화 — 화면 캡처 · 움직이는 예시) · fill(비율 없이 부모 영역을 채움 — 부모에 높이가 있어야 함)",
       },
       {
         name: "placeholder",
@@ -37,13 +37,13 @@ export const PHOTO: Record<string, Usage> = {
 <Photo src={hero.image} alt="" ratio="fill" radius="none" placeholder="stripes" />`,
   },
   "aspect-ratio": {
-    when: "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리 표시자",
+    when: "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10)로 자를 때 — 사진 · 자리 표시자",
     avoid: "그 밖의 비율(지도 · 21:9 동영상)은 앱",
     props: [
       {
         name: "ratio",
         of: "AspectRatio",
-        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9",
+        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10(화면 · 녹화)",
       },
       { name: "radius", of: "AspectRatio", note: "radius — 카드와 같게" },
       { name: "role", of: "AspectRatio", note: "이미지면 img 역할" },

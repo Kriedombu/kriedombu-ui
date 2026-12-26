@@ -37,7 +37,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 | 속성 | 값 |
 | --- | --- |
 | `cardVariant` | `flush`, `inset` |
-| `photoRatio` | `1:1`(기본), `4:5`, `2:3`, `3:4`, `4:3`, `16:9` |
+| `photoRatio` | `1:1`(기본), `4:5`, `2:3`, `3:4`, `4:3`, `16:9`, `16:10` |
 | `orientation` | `"horizontal"` — 그림과 글이 가로로 놓인 가로 카드 목록 |
 
 - 카드에는 비율을 적지 않습니다. 그리드 밖 카드만 `ratio`를 적습니다.

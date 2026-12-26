@@ -15,6 +15,7 @@ import {
 import { focusFirstError } from "../behavior/forms.ts"
 import { Button, type SpinnerPlacement } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
+import { WithReason } from "../button/with-reason.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
@@ -62,7 +63,10 @@ export type ConfirmDialogProps = DomProps &
     abortLabel?: string
     /** 거절 이유 */
     error?: DialogError | null
+    /** 확인 잠금 — 확인 버튼 누름 · Enter 모두 onConfirm을 부르지 않음. 닫기(취소)는 그대로 */
     isConfirmDisabled?: boolean
+    /** 잠근 이유 — 확인 버튼 아래 보이는 글. isConfirmDisabled와 함께일 때만 — 버튼은 흐린 채 포커스를 받고 이유와 함께 읽힘(없으면 비활성) */
+    disabledReason?: string
     /** 이름을 쳐야 하는 삭제 — 다르면 누를 때 오류로 알린다 */
     confirmText?: string
     /** 연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문) */
@@ -155,6 +159,7 @@ function Content({
   abortLabel,
   error,
   isConfirmDisabled = false,
+  disabledReason,
   confirmText,
   bodyId,
   hasText,
@@ -230,6 +235,44 @@ function Content({
   const stop = abortLabel ?? copy.confirm.abort
   const typeLabel =
     confirmText !== undefined ? copy.confirm.typeLabel(confirmText) : undefined
+  // 잠근 이유가 있으면 57 FormDialog 저장 · 페이지 템플릿 주요 액션과 같은 패턴 — 흐린 채 포커스를 받고 이유와 함께 읽힘. 이유가 없으면 비활성
+  const reason =
+    isConfirmDisabled && disabledReason ? disabledReason : undefined
+  const buttons = (reasonId?: string) => (
+    <ButtonGroup>
+      <Button
+        variant="outline"
+        data-slot="confirm-cancel"
+        labels={onAbort ? [close, stop] : undefined}
+        isDisabled={isWorking && !onAbort}
+        isPending={isAborting && isWorking}
+        pendingLabel={copy.confirm.aborting}
+        showPendingLabel={Boolean(onAbort)}
+        spinnerPlacement={spinnerPlacement}
+        onPress={isWorking ? abort : onCancel}
+      >
+        {isWorking && onAbort ? stop : close}
+      </Button>
+      <Button
+        variant={tone === "danger" ? "danger" : "primary"}
+        data-slot="confirm-action"
+        isPending={isWorking}
+        {...(reasonId
+          ? {
+              "aria-disabled": "true",
+              "aria-describedby": reasonId,
+              "data-blocked": "",
+            }
+          : { isDisabled: isConfirmDisabled && !isWorking })}
+        pendingLabel={pendingLabel ?? copy.confirm.pending}
+        showPendingLabel
+        spinnerPlacement={spinnerPlacement}
+        onPress={() => void run()}
+      >
+        {action}
+      </Button>
+    </ButtonGroup>
+  )
   return (
     <>
       <AlertDialog.Header className="kui-dialog-header">
@@ -293,33 +336,15 @@ function Content({
         <DialogAlert error={failure.shown} />
       </DialogBody>
       <AlertDialog.Footer className="kui-dialog-footer">
-        <ButtonGroup>
-          <Button
-            variant="outline"
-            data-slot="confirm-cancel"
-            labels={onAbort ? [close, stop] : undefined}
-            isDisabled={isWorking && !onAbort}
-            isPending={isAborting && isWorking}
-            pendingLabel={copy.confirm.aborting}
-            showPendingLabel={Boolean(onAbort)}
-            spinnerPlacement={spinnerPlacement}
-            onPress={isWorking ? abort : onCancel}
-          >
-            {isWorking && onAbort ? stop : close}
-          </Button>
-          <Button
-            variant={tone === "danger" ? "danger" : "primary"}
-            data-slot="confirm-action"
-            isPending={isWorking}
-            isDisabled={isConfirmDisabled && !isWorking}
-            pendingLabel={pendingLabel ?? copy.confirm.pending}
-            showPendingLabel
-            spinnerPlacement={spinnerPlacement}
-            onPress={() => void run()}
-          >
-            {action}
-          </Button>
-        </ButtonGroup>
+        {reason ? (
+          <WithReason
+            slot="confirm-action-reason"
+            reason={reason}
+            render={buttons}
+          />
+        ) : (
+          buttons()
+        )}
       </AlertDialog.Footer>
     </>
   )

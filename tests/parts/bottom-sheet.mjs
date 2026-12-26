@@ -60,6 +60,39 @@ const suites = [
             "아래 radius"
           )
         }),
+      "넓은 화면 최대 너비(쓰는 앱 요청 · Material bottom sheet) — 834 · 1280에서 --kui-sheet-wide 640 · 가운데(좌우 여백 같음) · 아래 붙음 · radius는 위만 · 640 · 360에서 화면 너비":
+        async (t) => {
+          const wide = FIXED["sheet-wide"][0]
+          for (const [w, want] of [
+            [834, wide],
+            [1280, wide],
+            [640, 640],
+            [360, 360],
+          ]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open({ theme: "web" })
+            await open(t, "filter")
+            const d = await t.rect(DLG)
+            // 위치 컨테이너(HeroUI drawer content — 화면을 덮는 fixed) 안에서 잰다
+            const box = await t.rect(".kui-sheet-content")
+            t.near(box.w, w, 0.5, `${w} 위치 컨테이너 = 화면`)
+            t.near(d.w, want, 0.5, `${w} 너비`)
+            t.near(d.x - box.x, box.right - d.right, 0.5, `${w} 좌우 여백 같음`)
+            t.near(d.bottom, 800, 0.5, `${w} 아래`)
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+            t.ok(
+              parseFloat(await t.css(DLG, "border-top-left-radius")) > 0,
+              `${w} 위 radius`
+            )
+            t.eq(
+              await t.css(DLG, "border-bottom-right-radius"),
+              "0px",
+              `${w} 아래 radius 0`
+            )
+            await t.page.keyboard.press("Escape")
+            await gone(t, S)
+          }
+        },
       "손잡이로 끌기 · × · 바깥 · Esc — 닫히고 트리거로(UC-59-02)": onPhone(
         async (t) => {
           await t.open()

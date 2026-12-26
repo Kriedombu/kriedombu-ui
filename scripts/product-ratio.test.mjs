@@ -11,14 +11,14 @@ import {
 
 const V = "vertical"
 const H = "horizontal"
-const RATIOS = ["1:1", "4:5", "2:3", "3:4", "4:3", "16:9"]
+const RATIOS = ["1:1", "4:5", "2:3", "3:4", "4:3", "16:9", "16:10"]
 
 test("G10-3 아무도 적지 않으면 1:1 — 그리드 밖 · 두 형태", () => {
   assert.equal(frameRatio({ orientation: V, grid: null }), "1:1")
   assert.equal(frameRatio({ orientation: H, grid: null }), "1:1")
 })
 
-test("G10-1 · 2 세로 이미지 영역은 그리드 비율 여섯을 그대로", () => {
+test("G10-1 · 2 세로 이미지 영역은 그리드 비율 일곱을 그대로", () => {
   for (const r of RATIOS)
     assert.equal(frameRatio({ orientation: V, grid: r }), r, r)
 })

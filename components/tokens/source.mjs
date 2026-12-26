@@ -81,8 +81,12 @@ export const FIXED = {
   "phone-max": [480, "px"],
   "column-max": [560, "px"],
   "panel-w": [400, "px"],
+  // 57 넓은 다이얼로그(size wide) — 그림 · 움직이는 예시를 보이는 안내. Atlassian Modal large 800 · Carbon Modal lg(화면 너비 비례 — 값은 Atlassian).
+  //   기본은 form-max 448 그대로. 좁은 화면은 다른 크기처럼 화면 안(다이얼로그 너비 100% · 둘레 16)
+  "dialog-wide": [800, "px"],
   // 58 드로어 너비 — menu 288(데모 컴포넌트.css:292) · panel 320 → 640 위 너비에서 384(HeroUI drawer.css w-80 · sm:w-96) ·
-  //   wide 640(Carbon SidePanel lg 640 · Atlassian Drawer wide 600 근처 — 표 · 긴 상세). 좁은 화면은 모두 화면 85%까지
+  //   wide 640(Carbon SidePanel lg 640 · Atlassian Drawer wide 600 근처 — 표 · 긴 상세). 좁은 화면은 모두 화면 85%까지 ·
+  //   59 bottom sheet 넓은 화면 최대 너비도 640(Material 3 bottom sheet max width 640dp — 가운데)
   "sheet-menu": [288, "px"],
   "sheet-panel": [320, "px"],
   "sheet-panel-up": [384, "px"],

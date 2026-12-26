@@ -270,7 +270,7 @@
       "id": "aspect-ratio",
       "name": "AspectRatio",
       "import": "import { AspectRatio } from \"kriedombu-ui\"",
-      "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리 표시자",
+      "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10)로 자를 때 — 사진 · 자리 표시자",
       "layer": "원자",
       "manifest": "dist/manifest/components/AspectRatio.json"
     },
@@ -350,7 +350,7 @@
       "id": "bottom-sheet",
       "name": "BottomSheet",
       "import": "import { BottomSheet } from \"kriedombu-ui\"",
-      "summary": "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개",
+      "summary": "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개. 태블릿처럼 넓은 화면에서는 640까지 · 가운데",
       "layer": "유기체",
       "manifest": "dist/manifest/components/BottomSheet.json"
     },

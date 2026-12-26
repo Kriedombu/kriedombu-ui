@@ -22,7 +22,7 @@ export const OVERLAY: Record<string, Usage> = {
       {
         name: "onConfirm",
         of: "ConfirmDialog",
-        note: "확인할 때 — 끝날 때까지 버튼이 잠김(닫는 길은 버튼뿐)",
+        note: "확인할 때 — 끝날 때까지 버튼이 잠김(닫는 길은 버튼뿐). 지금 확인할 수 없으면 isConfirmDisabled + disabledReason(확인 버튼 아래 보이는 이유 — 버튼은 흐린 채 포커스를 받음)",
       },
     ],
     code: `import { Button, ConfirmDialog } from "kriedombu-ui"
@@ -41,7 +41,11 @@ export const OVERLAY: Record<string, Usage> = {
       "필드가 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog · cancel에 「닫기」를 쓰지 않음 — 보내지 않고 닫는 것은 「취소」(Carbon Modal · ×의 이름은 「{제목} 닫기」)",
     props: [
       { name: "trigger", of: "FormDialog", note: "다이얼로그를 여는 버튼" },
-      { name: "kind", of: "FormDialog", note: "form(기본) · info(읽기만)" },
+      {
+        name: "kind",
+        of: "FormDialog",
+        note: "form(기본) · info(읽기만). 그림 · 움직이는 예시를 보이는 안내는 size wide(800 — 좁은 화면은 화면 너비까지)",
+      },
       {
         name: "onSubmit",
         of: "FormDialog",
@@ -95,7 +99,7 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
 </Drawer>`,
   },
   "bottom-sheet": {
-    when: "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개",
+    when: "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개. 태블릿처럼 넓은 화면에서는 640까지 · 가운데",
     avoid:
       "넓은 너비는 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음) · 도면 · 지도 위 제어 카드는 Popover(isNonModal) — 시트는 모달이라 배경의 대상을 바로 누를 수 없음",
     props: [

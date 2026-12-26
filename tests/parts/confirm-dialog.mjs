@@ -767,6 +767,73 @@ export default [
         t.eq(await num(t, "pending-n"), "2", "두 번째")
         await focusIsHeld(t, "pending-app")
       },
+      "확인 잠금 이유(쓰는 앱 요청) — 이유 글 · 버튼이 포커스를 받고 이유로 읽힘 · 누름 · Enter 모두 onConfirm 0 · 닫기로 닫힘 · 이유 없으면 비활성 그대로":
+        async (t) => {
+          await t.open({ theme: "web" })
+          await open(t, "locked")
+          const R = `${DLG} [data-slot="confirm-action-reason"]`
+          const why = "다시 맞추는 중이라 지금은 끝낼 수 없습니다."
+          t.ok(await t.$(R).isVisible(), "이유 보임")
+          t.eq((await t.$(R).textContent()).trim(), why, "이유 글")
+          t.eq(await t.$(ACT).getAttribute("aria-disabled"), "true", "흐림")
+          t.eq(
+            await t.$(ACT).evaluate((e) => e.disabled),
+            false,
+            "네이티브 비활성 아님"
+          )
+          const id = await t.$(R).getAttribute("id")
+          t.eq(
+            (await t.$(ACT).getAttribute("aria-describedby")).split(" "),
+            [id],
+            "aria-describedby = 이유"
+          )
+          t.eq((await named(t, ACT)).description, why, "설명")
+          t.ok((await t.rect(R)).y >= (await t.rect(ACT)).bottom, "버튼 아래")
+          // 누름 · 버튼에서 Enter · Space — 확인했으면 닫혀 아래 확인이 실패한다
+          await t.$(ACT).click({ force: true })
+          await t.$(CAN).focus()
+          await t.page.keyboard.press("Tab")
+          t.eq(await focus(t), "confirm-action", "포커스 받음")
+          // 시계무관: 확인은 잠겨 몇 번 눌러도 일이 시작되지 않음 — 「1」은 열린 다이얼로그 수(클릭 사이 시간과 무관)
+          await t.page.keyboard.press("Enter")
+          await t.page.keyboard.press("Space")
+          t.eq(await count(t, S), 1, "열린 채")
+          // 닫기를 울타리로 — 확인이 불렸으면 그 갱신이 닫기보다 먼저 그려진다
+          await t.$(CAN).click()
+          await gone(t, S)
+          t.eq(await num(t, "locked-n"), "0", "onConfirm 0")
+          t.eq(await num(t, "locked-closes"), "1", "닫기로 닫힘")
+          // 이유 없는 잠금은 지금 그대로 — 네이티브 비활성 · 이유 글 없음
+          await open(t, "blocked")
+          t.eq(await t.$(ACT).isDisabled(), true, "이유 없으면 비활성")
+          t.eq(await t.page.locator(R).count(), 0, "이유 글 없음")
+          t.eq(
+            await t.$(ACT).getAttribute("aria-describedby"),
+            null,
+            "설명 없음"
+          )
+          await t.$(CAN).click()
+          await gone(t, S)
+        },
+      "확인 잠금 이유 — 좁은 너비 360에서 버튼 같은 너비 · 버튼 그룹이 너비를 채움 · 넘침 0":
+        Object.assign(
+          async (t) => {
+            await t.open()
+            await open(t, "locked")
+            t.eq(await t.overflow(), 0, "넘침")
+            t.near(
+              (await t.rect(ACT)).w,
+              (await t.rect(CAN)).w,
+              0.6,
+              "같은 너비"
+            )
+            const f = await t.rect(`${DLG} .kui-dialog-footer`)
+            const g = await t.rect(`${DLG} .kui-button-group`)
+            t.near(g.w, f.w, 0.6, "버튼 그룹이 너비를 채움")
+          },
+          { context: { viewport: { width: 360, height: 800 } } }
+        ),
+      "열린 채 axe — 확인 잠금 이유": openAxe((t) => open(t, "locked")),
       "열린 채 axe — 기본": openAxe((t) => open(t, "basic")),
       "열린 채 axe — 처리 중": openAxe(async (t) => {
         await open(t, "abort")
