@@ -236,6 +236,11 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
         of: "Meter",
         note: "default · warning · danger — 한도에 가까우면 주의 색",
       },
+      {
+        name: "layout",
+        of: "Meter",
+        note: 'stack(기본 — 이름 · 값 줄 아래 바) · inline(한 줄 — 이름 왼쪽 · 바 · 값 오른쪽 · 세로 가운데). 표 셀 안은 size="sm"(바 4)과 함께 — 행 높이를 늘리지 않음',
+      },
     ],
     code: `import { Meter } from "kriedombu-ui"
 

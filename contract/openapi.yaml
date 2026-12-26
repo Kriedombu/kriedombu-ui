@@ -2680,6 +2680,8 @@ x-kui:
         valueLabel: { type: "string", required: false }
         tone: { type: "\"default\" | \"warning\" | \"danger\"", required: false, default: "\"default\"" }
         hideLabel: { type: "boolean", required: false, default: "false" }
+        size: { type: "\"md\" | \"sm\"", required: false, default: "\"md\"" }
+        layout: { type: "\"stack\" | \"inline\"", required: false, default: "\"stack\"" }
     MultiSelect:
       entry: "."
       source: "components/choice/MultiSelect.tsx"
