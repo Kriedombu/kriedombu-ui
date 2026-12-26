@@ -139,6 +139,13 @@ const ALLOW = [
     "templates.md ListDetailPage 「상세를 보이면 헤더는 숨은 글로 남아 h1이 읽힙니다」 — 숨은 글 꼴 clip-path inset(50%)(사이드 내비게이션 접힘 사람 글과 같음)",
   ],
   [
+    "표 최소 너비 기본 760",
+    /^\.kui-table-grid\.kui-table-grid$/,
+    /^min-width$/,
+    /^760px$/,
+    "30 표 minWidth 「760 · `ListDetailPage` 목록 칸 안 0」 — 앱이 주는 minWidth(인라인)가 이기는 기본값(쓰는 앱 요청)",
+  ],
+  [
     "대화 버블 최대 너비",
     /^\.kui-msg-bubble$/,
     /^max-width$/,
