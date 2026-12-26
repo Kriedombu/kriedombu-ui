@@ -31,7 +31,7 @@ Node가 다른 버전이면 pnpm은 경고만 냅니다.
 패키지, 피어 의존성 10개(글꼴 `pretendard` · 형 `@types/react` 포함), 코드 예가 쓰는 아이콘, Tailwind PostCSS를 함께 설치합니다.
 
 ```bash
-pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.13.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
+pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.14.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3 @types/react@^19
 ```
 
