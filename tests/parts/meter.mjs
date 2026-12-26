@@ -193,8 +193,9 @@ export default [
           t.eq((await meter(t, "seats")).now, "8", "값")
           t.eq(
             await t.page
+              // 표 셀 안 섹션의 표(rooms)가 가진 건수 읽기 영역은 표의 것 — 미터가 만든 것만 센다
               .locator(
-                '[data-demo] :is([role="status"],[role="alert"],[aria-live])'
+                '[data-demo] :is([role="status"],[role="alert"],[aria-live]):not([data-testid="rooms"] *)'
               )
               .count(),
             0,
@@ -281,6 +282,110 @@ export default [
             t.eq(await axe(t.page), "", `${theme} ${mode}`)
           }
       },
+      "작은 바 · 한 줄(size sm · layout inline) — 바 4 · 이름 왼쪽 · 바 · 값 오른쪽 · 세로 가운데 · 읽기 그대로 · sm 쌓음은 값 아래 바 4":
+        async (t) => {
+          for (const density of ["compact", "regular", "roomy"]) {
+            await t.open({ theme: "web", density })
+            const at = (id, part) =>
+              t.rect(
+                `[data-testid="${id}"]${part ? ` .kui-progress-${part}` : ""}`
+              )
+            const mid = (r) => r.y + r.h / 2
+            const root = await at("inline")
+            const label = await at("inline", "label")
+            const track = await at("inline", "track")
+            const value = await at("inline", "value")
+            t.eq(track.h, 4, `${density} 바 4`)
+            t.near(label.x, root.x, 0.6, `${density} 이름 왼쪽`)
+            t.ok(label.right <= track.x, `${density} 이름 · 바 차례`)
+            t.ok(track.right <= value.x, `${density} 바 · 값 차례`)
+            t.near(value.right, root.right, 0.6, `${density} 값 오른쪽`)
+            t.near(
+              mid(track),
+              mid(value),
+              0.6,
+              `${density} 바 · 값 세로 가운데`
+            )
+            t.near(
+              mid(label),
+              mid(value),
+              0.6,
+              `${density} 이름 · 값 세로 가운데`
+            )
+            t.near(root.h, value.h, 0.6, `${density} 한 줄 높이 = 값 줄`)
+            const hidden = await at("inline-hidden")
+            const hiddenTrack = await at("inline-hidden", "track")
+            t.near(
+              hiddenTrack.x,
+              hidden.x,
+              0.6,
+              `${density} 이름 숨김 — 바가 왼쪽 끝부터`
+            )
+            const sm = await at("sm", "track")
+            const smValue = await at("sm", "value")
+            t.eq(sm.h, 4, `${density} sm 쌓음 바 4`)
+            t.ok(smValue.bottom <= sm.y, `${density} sm 쌓음 값 아래 바`)
+          }
+          t.eq(
+            await meter(t, "inline"),
+            {
+              role: "meter",
+              now: "68",
+              min: "0",
+              max: "100",
+              text: "68%",
+              name: "저장 공간",
+            },
+            "한 줄 읽기 그대로"
+          )
+          t.ok(
+            /meter "저장 공간"/.test(await t.aria("@inline-hidden")),
+            "이름 숨김 읽힘"
+          )
+        },
+      "표 셀 안(size sm · layout inline) — 행 높이는 기본 행 높이 그대로 · 바 위아래 여백 > 0 · 값 텍스트가 바 오른쪽":
+        async (t) => {
+          for (const density of ["compact", "regular", "roomy"]) {
+            await t.open({ theme: "web", density })
+            const rows = await t.$("@rooms").evaluate((table) => {
+              const box = (e) => e.getBoundingClientRect()
+              const rowH = parseFloat(
+                getComputedStyle(table).getPropertyValue("--kui-row-h")
+              )
+              const grid = table.querySelector(".kui-table-wide")
+              return [...grid.querySelectorAll("[data-row-id]")].map((tr) => {
+                const r = box(tr)
+                const tk = box(tr.querySelector(".kui-progress-track"))
+                const v = box(tr.querySelector(".kui-progress-value"))
+                return {
+                  rowH,
+                  h: r.height,
+                  above: tk.top - r.top,
+                  below: r.bottom - tk.bottom,
+                  valueAfter: v.left - tk.right,
+                  name: tr
+                    .querySelector('[role="meter"]')
+                    .getAttribute("aria-label"),
+                }
+              })
+            })
+            t.eq(rows.length, 3, `${density} 행 셋`)
+            for (const r of rows) {
+              t.near(
+                r.h,
+                r.rowH,
+                0.6,
+                `${density} ${r.name} 행 높이 ${r.h} = ${r.rowH}`
+              )
+              t.ok(r.above > 0, `${density} ${r.name} 바 위 여백 ${r.above}`)
+              t.ok(r.below > 0, `${density} ${r.name} 바 아래 여백 ${r.below}`)
+              t.ok(
+                r.valueAfter >= 0,
+                `${density} ${r.name} 값 텍스트가 바 오른쪽 ${r.valueAfter}`
+              )
+            }
+          }
+        },
       "강제 색상 — 채움과 테두리가 보임 · 크기 그대로": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return

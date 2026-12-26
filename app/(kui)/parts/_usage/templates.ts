@@ -311,7 +311,7 @@ import { ListPage } from "kriedombu-ui"
       {
         name: "list",
         of: "ListDetailPage",
-        note: "목록 영역 — 이름 · 내용 · 비었는지",
+        note: "목록 영역 — 이름 · 내용 · 비었는지. 안에 둔 DataTable은 minWidth를 주지 않으면 최소 너비 0(칸을 따름 — 다른 자리 기본 760)",
       },
       {
         name: "detail",

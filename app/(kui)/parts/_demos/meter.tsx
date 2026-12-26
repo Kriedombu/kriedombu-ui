@@ -1,9 +1,35 @@
 "use client"
 
 import { useState } from "react"
-import { Button, Meter } from "kriedombu-ui"
+import { Button, DataTable, Meter, type Column } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+
+type Room = { id: string; name: string; floor: string; used: number }
+const ROOMS: Room[] = [
+  { id: "r1", name: "회의실 A", floor: "3층", used: 100 },
+  { id: "r2", name: "회의실 B", floor: "3층", used: 45 },
+  { id: "r3", name: "집중실", floor: "4층", used: 0 },
+]
+/** 표 셀 안 미터 — 작은 바 · 한 줄(행 높이 그대로 · 칸 안 위아래 여백) */
+const ROOM_COLUMNS: Column<Room>[] = [
+  { id: "name", label: "공간", isRowHeader: true, cell: (r) => r.name },
+  { id: "floor", label: "층", cell: (r) => r.floor },
+  {
+    id: "used",
+    label: "이용률",
+    width: "40%",
+    cell: (r) => (
+      <Meter
+        label={`${r.name} 이용률`}
+        value={r.used}
+        size="sm"
+        layout="inline"
+        hideLabel
+      />
+    ),
+  },
+]
 
 export default function MeterDemo() {
   const [n, setN] = useState(7)
@@ -80,6 +106,37 @@ export default function MeterDemo() {
             hideLabel
           />
         </div>
+      </Section>
+      <Section
+        id="inline"
+        title="작은 바 · 한 줄(size sm · layout inline) — 표 셀 안"
+        note="바 4 · 이름 왼쪽 · 값 오른쪽 · 세로 가운데 — 표 행 높이를 늘리지 않음"
+      >
+        <div style={{ maxWidth: 360 }} className="demo-col">
+          <Meter
+            data-testid="inline"
+            label="저장 공간"
+            value={68}
+            size="sm"
+            layout="inline"
+          />
+          <Meter
+            data-testid="inline-hidden"
+            label="저장 공간"
+            value={68}
+            size="sm"
+            layout="inline"
+            hideLabel
+          />
+          <Meter data-testid="sm" label="이번 달 한도" value={68} size="sm" />
+        </div>
+        <DataTable
+          data-testid="rooms"
+          label="공간 이용률"
+          columns={ROOM_COLUMNS}
+          rows={ROOMS}
+          minWidth={0}
+        />
       </Section>
       <Section id="long" title="긴 글">
         <Meter

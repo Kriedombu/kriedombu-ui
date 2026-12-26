@@ -2703,6 +2703,50 @@ const listDetailPage = {
           "빈 목록 상세 영역 없음"
         )
       },
+    "list-detail-page 목록 칸 안 표 — 최소 너비 기본 0(칸을 따름): 1280 · 768에서 칸 안 가로로 넘쳐 스크롤되는 상자 0 · 표 너비 ≤ 칸 · minWidth 760을 주면 그 값(넘침)":
+      async (t) => {
+        const list = '[data-testid="ld-table"] [data-slot="list-detail-list"]'
+        /** 칸 안(칸 포함) 가로로 넘쳐 스크롤되는 상자 수 · 칸 · 표 너비 · 표 최소 너비 */
+        const measure = () =>
+          t.page.locator(list).evaluate((root) => {
+            const shown = (e) => e.getClientRects().length > 0
+            const scrolls = [root, ...root.querySelectorAll("*")].filter(
+              (e) =>
+                shown(e) &&
+                ["auto", "scroll"].includes(getComputedStyle(e).overflowX) &&
+                e.scrollWidth - e.clientWidth > 1
+            ).length
+            const grid = root.querySelector(".kui-table-grid")
+            const cs = getComputedStyle(root)
+            return {
+              scrolls,
+              // 칸의 내용 너비(좌우 --gut을 뺌)
+              list:
+                root.clientWidth -
+                parseFloat(cs.paddingLeft) -
+                parseFloat(cs.paddingRight),
+              table: grid.getBoundingClientRect().width,
+              min: getComputedStyle(grid).minWidth,
+            }
+          })
+        for (const w of [1280, 768]) {
+          await t.page.setViewportSize({ width: w, height: 900 })
+          await t.open()
+          const m = await measure()
+          t.ok(
+            m.list < 760,
+            `${w} 칸 내용 너비 ${m.list} < 760(기본 760이면 넘칠 너비)`
+          )
+          t.eq(m.min, "0px", `${w} 표 최소 너비 0`)
+          t.eq(m.scrolls, 0, `${w} 가로로 넘쳐 스크롤되는 상자 0`)
+          t.ok(m.table <= m.list + 0.5, `${w} 표 ${m.table} ≤ 칸 ${m.list}`)
+        }
+        // 앱이 minWidth를 주면 그 값이 이김 — 칸보다 넓어 가로 스크롤
+        await t.open({ tablemin: "760" })
+        const app = await measure()
+        t.eq(app.min, "760px", "minWidth 760 — 표 최소 너비 760")
+        t.ok(app.scrolls > 0, `minWidth 760 — 넘쳐 스크롤 ${app.scrolls}`)
+      },
     "list-detail-page 360 — 한 번에 하나(고른 항목 없음: 헤더 · 목록 / showDetail: 상세만)":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })

@@ -17,6 +17,10 @@ export type MeterProps = DomProps & {
   /** 한도에 가까움 · 넘음 — 색만으로 알리지 않게 valueLabel을 함께 */
   tone?: "default" | "warning" | "danger"
   hideLabel?: boolean
+  /** 바 높이 — sm은 4(ProgressBar sm과 같음 · 표 셀처럼 좁은 자리) */
+  size?: "md" | "sm"
+  /** 놓는 꼴 — stack은 이름 · 값 줄 아래 바, inline은 한 줄(이름 왼쪽 · 바가 남은 너비 · 값 오른쪽 · 세로 가운데 — 표 셀 안. Carbon progress bar inline) */
+  layout?: "stack" | "inline"
 }
 
 export function Meter({
@@ -26,6 +30,8 @@ export function Meter({
   valueLabel,
   tone = "default",
   hideLabel = false,
+  size = "md",
+  layout = "stack",
   ...rest
 }: MeterProps) {
   if (
@@ -38,6 +44,8 @@ export function Meter({
     <HeroMeter
       {...domProps(rest, "meter")}
       data-tone={tone}
+      data-size={size}
+      data-layout={layout}
       className="kui-progress kui-meter"
       value={value}
       maxValue={maxValue}

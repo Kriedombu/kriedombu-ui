@@ -588,6 +588,28 @@ export function HideBelowTables() {
   )
 }
 
+/** 좁은 칸용 480 단계(hideBelow 480) — 표의 부모가 479면 480 아래에서 숨는 열(거래처)이 빠지고 480이면 보임.
+ *  목록 · 상세 템플릿 목록 칸(1280에서 약 590)처럼 데스크톱의 좁은 칸에서 덜 중요한 열을 뺄 때(쓰는 앱 요청) */
+export function HideBelow480Tables() {
+  const cols = baseColumns((o) => `${PATH}?current=${o.id}`).map((c) =>
+    c.id === "co" ? { ...c, hideBelow: 480 as const } : c
+  )
+  return (
+    <div className="demo-scroll" data-scroll-x="">
+      {[479, 480].map((w) => (
+        <div key={w} className="demo-box" style={{ width: w }}>
+          <DataTable
+            data-testid={`hide480-${w}`}
+            label={`좁은 칸 열 숨김 · 너비 ${w}`}
+            columns={cols}
+            rows={ORDERS.slice(0, 3)}
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /** 큰 표(1,000행) — 줄바꿈이 있는 행(긴 거래처 · 상품)이 섞여 행 높이가 다르다 */
 const BIG: Order[] = Array.from({ length: 1000 }, (_, i) => {
   const o = ORDERS[i % ORDERS.length]
@@ -708,6 +730,13 @@ export function Sections() {
         note="숨긴 값은 상세 화면에도 있어야 합니다 · 행 머리 열 · 고정 열은 숨기지 않음"
       >
         <HideBelowTables />
+      </Section>
+      <Section
+        id="hide-below-480"
+        title="좁은 칸용 열 숨김 단계 480 — 부모 479는 열이 빠지고 480은 보임"
+        note="목록 · 상세 템플릿 목록 칸처럼 데스크톱의 좁은 칸에서 덜 중요한 열을 뺄 때"
+      >
+        <HideBelow480Tables />
       </Section>
       <Section
         id="virtual"

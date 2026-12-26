@@ -27,7 +27,7 @@
 | `DetailPage` | 한 객체를 보고 그 객체에 액션합니다(헤더, 본문 + 사이드 영역, 액션 바). | 값을 입력해 저장할 때(`FormPage`) |
 | `FormPage` | 값을 입력해 저장하거나 주문합니다(두 열, 한 열, 가운데). | 읽기 위주인 객체(`DetailPage`), 셸 밖 한 가지 일(`FocusPage`) |
 | `OverviewPage` | 패널 여럿을 한 페이지에 놓습니다(대시보드, 설정, 보고서). | 한 종류의 목록(`ListPage`) |
-| `ListDetailPage` | 목록에서 고른 항목의 상세를 옆 영역에서 봅니다(부모 800 아래는 한 번에 하나 — 상세를 보이면 헤더는 숨은 글로 남아 h1이 읽힙니다). 머리 액션 · 얼럿은 다른 페이지 템플릿과 같은 `primaryAction` · `secondaryActions` · `notice`(얼럿은 머리 칸 밖이라 상세만 보여도 남습니다) · 상세 칸 안쪽 여백은 `detail.variant`(`inset` 기본 · `flush`). | 상세가 길어 페이지를 옮겨야 할 때(`DetailPage`) |
+| `ListDetailPage` | 목록에서 고른 항목의 상세를 옆 영역에서 봅니다(부모 800 아래는 한 번에 하나 — 상세를 보이면 헤더는 숨은 글로 남아 h1이 읽힙니다). 머리 액션 · 얼럿은 다른 페이지 템플릿과 같은 `primaryAction` · `secondaryActions` · `notice`(얼럿은 머리 칸 밖이라 상세만 보여도 남습니다) · 상세 칸 안쪽 여백은 `detail.variant`(`inset` 기본 · `flush`). 목록 칸 안 `DataTable`은 `minWidth`를 주지 않으면 최소 너비 0(칸을 따름 — 열 너비는 보이는 열의 내용으로 정해집니다 · 다른 자리 기본 760 · 주면 그 값). 칸이 좁아 덜 중요한 열을 뺄 때는 열의 `hideBelow` 480 단계를 씁니다. | 상세가 길어 페이지를 옮겨야 할 때(`DetailPage`) |
 | `DocumentPage` | 문서 한 장을 앞뒤로 넘기며 봅니다(검토, 미리 보기 — 위 행에 뒤로, 제목, 앞뒤 이동). | 액션이 많은 객체(`DetailPage`) |
 | `FocusPage` | 셸 밖에서 한 가지 일만 합니다(로그인 — 가운데, 둘로 나눔). | 셸 안의 입력(`FormPage`) |
 

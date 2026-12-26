@@ -935,6 +935,17 @@ export default [
             "위에 전체 선택 행"
           )
         },
+      "최소 너비 기본 760 — 목록 · 상세 템플릿 목록 칸 밖 표는 minWidth를 주지 않아도 760 · 주면 그 값":
+        async (t) => {
+          await t.open()
+          const min = (id) =>
+            t.page
+              .locator(`[data-testid="${id}"] .kui-table-grid`)
+              .evaluate((e) => getComputedStyle(e).minWidth)
+          t.eq(await min("hide-1024"), "760px", "기본 760")
+          t.eq(await min("scroll-900"), "640px", "minWidth 640")
+          t.eq(await min("flush"), "320px", "패널 안 minWidth 320")
+        },
       "열 숨김(hideBelow) — 799 칸에서 800 아래 숨는 열(거래처)은 머리 · 셀 모두 없음 · → 는 숨은 열을 건너뜀 · 1024 칸은 보임":
         async (t) => {
           await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -969,6 +980,75 @@ export default [
           await hydrated(t, '[data-testid="hide-799"] .kui-table-grid')
           await t.page
             .locator(`${W("hide-799")} [role="columnheader"] >> nth=0`)
+            .focus()
+          await t.page.keyboard.press("ArrowRight")
+          await t.page.keyboard.press("ArrowRight")
+          const label = await t.page.evaluate(() =>
+            document.activeElement?.textContent?.trim()
+          )
+          t.ok(
+            /^상품/.test(label ?? ""),
+            `→ 두 번은 상품(거래처 건너뜀) ${label}`
+          )
+        },
+      "열 숨김 480 단계 — 자바스크립트 끔(서버 첫 렌더) 479 칸은 480 아래 숨는 열(거래처) 머리 · 셀 없음 · 480 칸은 보임":
+        Object.assign(
+          async (t) => {
+            // 하이드레이션 전: 너비를 재기 전에는 CSS(컨테이너 쿼리)만 숨긴다. 창은 묶음 기본 1280 —
+            // 자바스크립트를 끈 크로뮴에서 setViewportSize가 끝나지 않아 부르지 않는다
+            await t.page.goto(`${t.base}/parts/data-table`, {
+              waitUntil: "load",
+            })
+            const seen = (id) =>
+              t.page.locator(W(id)).evaluate((w) => {
+                const on = (e) => e.getBoundingClientRect().width > 0
+                const th = [...w.querySelectorAll('[role="columnheader"]')]
+                  .filter(on)
+                  .map((e) => e.textContent.trim())
+                const row = w.querySelector("[data-row-id]")
+                const cells = [
+                  ...row.querySelectorAll(
+                    '[role="gridcell"], [role="rowheader"]'
+                  ),
+                ].filter(on).length
+                return { th, cells }
+              })
+            const narrow = await seen("hide480-479")
+            t.ok(
+              !narrow.th.some((x) => x.startsWith("거래처")),
+              `479 거래처 머리 없음 — ${narrow.th.join(" · ")}`
+            )
+            t.eq(narrow.cells, 4, "479 첫 행 셀 넷")
+            const wide = await seen("hide480-480")
+            t.ok(
+              wide.th.some((x) => x.startsWith("거래처")),
+              `480 거래처 보임 — ${wide.th.join(" · ")}`
+            )
+            t.eq(wide.cells, 5, "480 첫 행 셀 다섯")
+          },
+          { context: { javaScriptEnabled: false } }
+        ),
+      "열 숨김 480 단계 — 하이드레이션 뒤 479 칸은 거래처가 표에서 빠지고 → 는 건너뜀 · 480 칸은 보임":
+        async (t) => {
+          await t.page.setViewportSize({ width: 1280, height: 900 })
+          await t.open()
+          await hydrated(t, '[data-testid="hide480-479"] .kui-table-grid')
+          const heads = (id) =>
+            t.page
+              .locator(`${W(id)} [role="columnheader"]`)
+              .evaluateAll((a) => a.map((e) => e.textContent.trim()))
+          const narrow = await heads("hide480-479")
+          t.ok(
+            !narrow.some((x) => x.startsWith("거래처")),
+            `479 거래처 머리 없음 — ${narrow.join(" · ")}`
+          )
+          const wide = await heads("hide480-480")
+          t.ok(
+            wide.some((x) => x.startsWith("거래처")),
+            `480 거래처 보임 — ${wide.join(" · ")}`
+          )
+          await t.page
+            .locator(`${W("hide480-479")} [role="columnheader"] >> nth=0`)
             .focus()
           await t.page.keyboard.press("ArrowRight")
           await t.page.keyboard.press("ArrowRight")
