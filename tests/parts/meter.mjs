@@ -343,7 +343,7 @@ export default [
             "이름 숨김 읽힘"
           )
         },
-      "표 셀 안(size sm · layout inline) — 행 높이는 기본 행 높이 그대로 · 바 위아래 여백 > 0 · 값 텍스트가 바 오른쪽":
+      "표 셀 안(size sm · layout inline) — 행 높이는 기본 행 높이 그대로 · 바 위아래 여백 > 0 · 값 텍스트가 바 오른쪽 · 값 텍스트는 셀 텍스트 크기":
         async (t) => {
           for (const density of ["compact", "regular", "roomy"]) {
             await t.open({ theme: "web", density })
@@ -363,6 +363,10 @@ export default [
                   above: tk.top - r.top,
                   below: r.bottom - tk.bottom,
                   valueAfter: v.left - tk.right,
+                  valueFs: getComputedStyle(
+                    tr.querySelector(".kui-progress-value")
+                  ).fontSize,
+                  cellFs: getComputedStyle(tr.querySelector("td")).fontSize,
                   name: tr
                     .querySelector('[role="meter"]')
                     .getAttribute("aria-label"),
@@ -382,6 +386,11 @@ export default [
               t.ok(
                 r.valueAfter >= 0,
                 `${density} ${r.name} 값 텍스트가 바 오른쪽 ${r.valueAfter}`
+              )
+              t.eq(
+                r.valueFs,
+                r.cellFs,
+                `${density} ${r.name} 값 텍스트 크기 = 셀 텍스트 크기`
               )
             }
           }

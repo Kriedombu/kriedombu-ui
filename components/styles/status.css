@@ -273,6 +273,13 @@
     flex: 0 1 auto;
     order: 2;
   }
+  /* 표 셀 안 한 줄 미터의 이름 · 값은 셀 글(--kui-row-fs · row-lh)을 따른다 — 본문 크기(--kui-b)는 regular에서 셀 글보다 커서 한 행에 두 크기가 섞임 */
+  .kui-table-grid
+    .kui-meter[data-layout="inline"]
+    :is(.kui-progress-label, .kui-progress-value) {
+    font-size: inherit;
+    line-height: inherit;
+  }
   .kui-progress[data-indeterminate] .kui-progress-fill {
     width: 33.34%;
     animation: kui-flow 1.1s ease-in-out infinite;
