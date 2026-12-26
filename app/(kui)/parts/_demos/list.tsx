@@ -141,6 +141,78 @@ export default function ListDemo() {
           </div>
         </div>
       </Section>
+      <Section
+        id="chevron"
+        title="줄 끝 화살표 chevron — 줄 끝 · 세로 가운데 · 부모 400(meta가 다음 줄)에도 줄 끝 · href 없는 줄은 그리지 않음 · 오른쪽에서 왼쪽 글"
+      >
+        <div className="demo-col">
+          <div style={{ width: "min(400px, 100%)" }}>
+            <Panel title="안내" data-testid="chev-panel">
+              <List
+                data-testid="chev-flush"
+                label="안내(flush)"
+                variant="flush"
+              >
+                <ListRow
+                  data-testid="chev-a"
+                  href={`${P}?c=1`}
+                  chevron
+                  title="입주 안내"
+                  description="출입 · 주차 · 우편"
+                  meta="2026.12.01"
+                />
+                <ListRow
+                  data-testid="chev-b"
+                  href={`${P}?c=2`}
+                  chevron
+                  title="회의실 예약 규칙"
+                />
+                <ListRow
+                  data-testid="chev-read"
+                  chevron
+                  title="읽는 줄 — 화살표 없음"
+                />
+              </List>
+            </Panel>
+          </div>
+          <div style={{ width: "min(400px, 100%)" }}>
+            <List data-testid="chev-card" label="안내(card)" variant="card">
+              <ListRow
+                data-testid="chev-c"
+                href={`${P}?c=3`}
+                chevron
+                marker="disc"
+                title="공용 주방 냉장고는 금요일 저녁마다 비웁니다"
+                meta="새 글"
+              />
+            </List>
+          </div>
+          <div className="demo-scroll" data-scroll-x="">
+            <div className="demo-box" style={{ width: 640 }}>
+              <List data-testid="chev-wide" label="안내(넓음)" variant="card">
+                <ListRow
+                  data-testid="chev-d"
+                  href={`${P}?c=4`}
+                  chevron
+                  title="보안 출입 카드 발급"
+                  description="신분증을 지참합니다"
+                  meta="2026.11.20"
+                />
+              </List>
+            </div>
+          </div>
+          <div style={{ width: "min(400px, 100%)" }} dir="rtl">
+            <List data-testid="chev-rtl" label="안내(rtl)" variant="card">
+              <ListRow
+                data-testid="chev-e"
+                href={`${P}?c=5`}
+                chevron
+                title="Right to left"
+              />
+            </List>
+          </div>
+        </div>
+      </Section>
       <Section id="long" title="긴 글 · 큰 금액">
         <List data-testid="long" label="긴 글" variant="card">
           <ListRow

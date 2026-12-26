@@ -2644,6 +2644,7 @@ x-kui:
         isUnread: { type: "boolean", required: false, default: "false" }
         badge: { type: "ReactNode", required: false }
         marker: { type: "\"check\" | \"disc\"", required: false }
+        chevron: { type: "boolean", required: false, default: "false" }
     Mark:
       entry: "."
       source: "components/status/Mark.tsx"

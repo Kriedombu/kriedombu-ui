@@ -66,7 +66,11 @@ const columns: Column<Order>[] = [
     props: [
       { name: "label", of: "List", note: "목록 이름" },
       { name: "title", of: "ListRow", note: "행 제목" },
-      { name: "href", of: "ListRow", note: "행 전체가 링크" },
+      {
+        name: "href",
+        of: "ListRow",
+        note: "행 전체가 링크 — 줄 끝 화살표가 필요하면 chevron(좁은 부모에서도 줄 끝 세로 가운데 · meta에 아이콘을 넣지 않음)",
+      },
       { name: "meta", of: "ListRow", note: "오른쪽 값(날짜 · 금액)" },
       {
         name: "marker",

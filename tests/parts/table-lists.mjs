@@ -11,6 +11,79 @@ export default [
   {
     slug: "list",
     tests: {
+      "줄 끝 화살표 chevron — 줄 끝 = 줄 안 여백 끝 · 세로 가운데 · 부모 400에서 meta가 다음 줄이어도 줄 끝 · 16 · muted · 읽지 않음 · href 없으면 없음 · 오른쪽에서 왼쪽이면 시작 끝 · 뒤집음(쓰는 앱 요청 K-35)":
+        async (t) => {
+          for (const d of ["compact", "regular", "roomy"]) {
+            await t.open({ density: d })
+            for (const id of [
+              "chev-a",
+              "chev-b",
+              "chev-c",
+              "chev-d",
+              "chev-e",
+            ]) {
+              const m = await t.$(`@${id}`).evaluate((li) => {
+                const row = li.querySelector(".kui-rows-row")
+                const ch = row.querySelector(".kui-rows-chevron")
+                if (!ch) return null
+                const cs = getComputedStyle(row)
+                const rr = row.getBoundingClientRect()
+                const c = ch.getBoundingClientRect()
+                const meta = row.querySelector(".kui-rows-meta")
+                const title = row.querySelector(".kui-rows-title")
+                return {
+                  rtl: getComputedStyle(li).direction === "rtl",
+                  end: rr.right - parseFloat(cs.paddingRight) - c.right,
+                  start: c.left - (rr.left + parseFloat(cs.paddingLeft)),
+                  mid: c.top + c.height / 2 - (rr.top + rr.height / 2),
+                  size: [c.width, c.height],
+                  hidden: ch.getAttribute("aria-hidden"),
+                  color: getComputedStyle(ch).color,
+                  scale: getComputedStyle(ch).scale,
+                  metaBelow: meta
+                    ? meta.getBoundingClientRect().top >=
+                      title.getBoundingClientRect().bottom - 0.5
+                    : null,
+                  clear: meta
+                    ? c.left >= meta.getBoundingClientRect().right - 0.5
+                    : true,
+                }
+              })
+              t.ok(m, `${d} ${id} 화살표 있음`)
+              if (m.rtl) {
+                t.near(m.start, 0, 0.5, `${d} ${id} 시작 끝(오른쪽에서 왼쪽)`)
+                t.eq(m.scale, "-1 1", `${d} ${id} 뒤집음`)
+              } else {
+                t.near(m.end, 0, 0.5, `${d} ${id} 줄 끝 = 안 여백 끝`)
+                t.ok(m.clear, `${d} ${id} meta와 겹치지 않음`)
+              }
+              t.near(m.mid, 0, 0.5, `${d} ${id} 세로 가운데`)
+              t.eq(m.size, [16, 16], `${d} ${id} 16`)
+              t.eq(m.hidden, "true", `${d} ${id} 장식`)
+              t.eq(
+                m.color,
+                await t.token(`@${id}`, "muted"),
+                `${d} ${id} muted`
+              )
+              if (id === "chev-a" || id === "chev-c")
+                t.ok(m.metaBelow, `${d} ${id} 부모 400 — meta는 다음 줄`)
+              if (id === "chev-d")
+                t.eq(m.metaBelow, false, `${d} ${id} 부모 640 — meta는 같은 줄`)
+            }
+            t.eq(
+              await t.page
+                .locator('[data-testid="chev-read"] .kui-rows-chevron')
+                .count(),
+              0,
+              `${d} href 없는 줄은 화살표 없음`
+            )
+          }
+          const snap = await t.$("@chev-flush").ariaSnapshot()
+          t.ok(
+            /link "입주 안내 출입 · 주차 · 우편 2026\.12\.01"/.test(snap),
+            `링크 이름 그대로 ${snap}`
+          )
+        },
       "이름 앞 표시 marker — BulletList와 같은 그림 · 크기 · 이름 첫 줄과 세로 가운데 · 이름 시작 24 · 배지보다 앞 · 읽지 않음(쓰는 앱 요청 K-33)":
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
