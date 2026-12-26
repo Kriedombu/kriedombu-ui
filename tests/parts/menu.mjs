@@ -270,6 +270,134 @@ export default [
             "열린 카드 0"
           )
         },
+      "비모달 카드 바깥 누름 — 맨 위 층(알림 · 앱 층) 안 · 가운데 · 오른쪽 누름은 바깥이 아님 · 안 목록을 연 채 바깥을 누르면 목록만 닫힘(React Aria useInteractOutside · 겹침 스택)":
+        async (t) => {
+          await t.open()
+          await hydrated(t, '[data-testid="ctl"]')
+          const card = t.$("@card-ctl")
+          const state = () => num(t, "ctl-open")
+          // 연 버튼을 화면 가운데쯤에 — 카드 안 요소를 누를 때 Playwright가 창을 굴리지 않게(창 스크롤은 비모달 카드를 닫는다)
+          const top = await t
+            .$("@ctl")
+            .evaluate((e) => e.getBoundingClientRect().top + scrollY)
+          await t.scrolledTo(Math.round(top - 500))
+          await t.$("@ctl").click()
+          await card.waitFor()
+          // 들어오는 모션이 끝난 뒤 — 움직이는 카드 안을 누르면 Playwright가 「화면에 들이기」로 창을 굴려 비모달 카드가 닫힌다
+          await settle(t)
+          await t.still(card)
+          t.eq(await state(), "열림", "열림")
+          // 알림 — React Aria 맨 위 층(ToastRegion data-react-aria-top-layer) 안 누름
+          await t.$("@ctl-toast").click()
+          const toast = t.page.locator('[data-slot="toast"]').first()
+          await toast.waitFor()
+          t.ok(
+            await toast.evaluate(
+              (e) => !!e.closest("[data-react-aria-top-layer]")
+            ),
+            "알림은 맨 위 층 안"
+          )
+          await t.still(toast)
+          await toast.locator(".kui-toast-title").click()
+          await t.frames()
+          t.eq(await state(), "열림", "알림 안 누름 — 열린 채")
+          // 알림 닫기 버튼(맨 위 층 안 — 포커스가 가도 React Aria는 닫지 않음 · FocusScope isElementInChildScope)
+          await toast.locator(".kui-toast-close").click()
+          await toast.waitFor({ state: "detached" })
+          t.eq(await state(), "열림", "알림 닫기 — 열린 채")
+          // 앱이 띄운 층(맨 위 층 표지) 안 누름 · 그 안 버튼
+          await t.$("@ctl-layer").click()
+          await t.$("@app-layer").waitFor()
+          await t.$("@app-layer").click({ position: { x: 4, y: 4 } })
+          await t.frames()
+          t.eq(await state(), "열림", "앱 층 안 누름 — 열린 채")
+          await t.$("@app-layer-close").click()
+          await t.$("@app-layer").waitFor({ state: "detached" })
+          t.eq(await state(), "열림", "앱 층 안 버튼 — 열린 채")
+          // 가운데 · 오른쪽 버튼 누름은 바깥 누름이 아님(React Aria isValidEvent — button > 0)
+          // (포커스를 받지 않는 곳 — 문서 안 포커스 가능한 칸을 누르면 포커스가 카드 밖으로 나가 React Aria가 닫는다(useOverlay shouldCloseOnBlur))
+          await t.page.mouse.click(4, 4, { button: "middle" })
+          await t.page.mouse.click(4, 4, { button: "right" })
+          await t.frames()
+          t.eq(await state(), "열림", "가운데 · 오른쪽 누름 — 열린 채")
+          // 안 목록(Select)을 연 채 바깥 — 맨 위 겹침(목록)만 닫힘. 목록이 열린 동안 바깥은 inert라 좌표(목록 · 카드와 먼 왼쪽 위 radius)로 누른다
+          await t.$('[data-testid="ctl-mode"] button').click()
+          const list = t.page.locator('[role="listbox"]')
+          await list.waitFor()
+          await t.page.mouse.click(4, 4)
+          await list.waitFor({ state: "detached" })
+          await t.frames()
+          t.eq(await state(), "열림", "목록 연 채 바깥 — 목록만 닫힘")
+          t.eq(await card.count(), 1, "카드 남음")
+          // 이제 카드가 맨 위 — 바깥 누름으로 닫힘
+          await t.page.mouse.click(4, 4)
+          await card.waitFor({ state: "detached" })
+          t.eq(await state(), "닫힘", "그다음 바깥 누름 — 닫힘")
+        },
+      "비모달 카드 자리 — 머리줄 아래(문서 scroll-padding 안쪽) · 안 스위치를 눌러도 창이 굴러가지 않고 열린 채(좁은 390 · 창을 내린 채) · 머리줄 높이를 따름":
+        async (t) => {
+          await t.page.setViewportSize({ width: 390, height: 700 })
+          await t.open()
+          await hydrated(t, '[data-testid="ctl"]')
+          const card = t.$("@card-ctl")
+          const band = () =>
+            t.page.evaluate(() =>
+              parseFloat(
+                getComputedStyle(document.documentElement).scrollPaddingTop
+              )
+            )
+          const openCard = async () => {
+            await t.$("@ctl").click()
+            await card.waitFor()
+            await t.still(card)
+            return t.rect("@card-ctl")
+          }
+          // 카드 높이를 재고 — 연 버튼을 카드 높이 + 22에 두면 위(placement top)로 연 카드 윗변이 화면 위 14쯤(머리줄 밴드 안)이다
+          await t.scrolledTo(400)
+          const h = (await openCard()).h
+          await t.page.keyboard.press("Escape")
+          await card.waitFor({ state: "detached" })
+          const top = await t
+            .$("@ctl")
+            .evaluate((e) => e.getBoundingClientRect().top + scrollY)
+          await t.scrolledTo(Math.round(top - h - 22))
+          const y0 = await t.page.evaluate(() => scrollY)
+          t.ok(y0 > 0, "창을 내린 채")
+          const r = await openCard()
+          const pad = await band()
+          t.ok(r.y >= pad - 0.5, `카드 윗변 ${r.y} ≥ 머리줄 밴드 ${pad}`)
+          // 연 버튼과의 사이는 그대로 8(React Aria offset 기본) — 위든 아래든
+          const b = await t.rect("@ctl")
+          t.near(
+            Math.min(Math.abs(b.y - r.bottom), Math.abs(r.y - b.bottom)),
+            8,
+            1,
+            "연 버튼과의 사이"
+          )
+          // 스위치 — 누르면 React Aria가 숨은 input에 포커스를 준다(preventScroll 없음)
+          await t.$("@ctl-light").click()
+          await t.settledScroll()
+          t.eq(await t.page.evaluate(() => scrollY), y0, "창 스크롤 그대로")
+          t.eq(await num(t, "ctl-open"), "열림", "카드 열린 채")
+          t.eq(
+            await t.$("@ctl-light").locator("input").isChecked(),
+            false,
+            "스위치 바뀜"
+          )
+          // 머리줄이 높아지면(헤더가 잰 --kui-header-h) 카드도 그 아래
+          await t.page.keyboard.press("Escape")
+          await card.waitFor({ state: "detached" })
+          await t.page.evaluate(() =>
+            document.documentElement.style.setProperty(
+              "--kui-header-h",
+              "120px"
+            )
+          )
+          const r2 = await openCard()
+          const pad2 = await band()
+          t.eq(pad2, 132, "밴드 120 + 12")
+          t.ok(r2.y >= pad2 - 0.5, `카드 윗변 ${r2.y} ≥ ${pad2}`)
+        },
       "키 — ↑ ↓ Home End · 첫 글자 · Enter · Esc · Tab · 상자 테두리 없음(UC-62-03)":
         async (t) => {
           await t.open()

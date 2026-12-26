@@ -1,10 +1,11 @@
 "use client"
 
-import { useState } from "react"
-import { Info } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Info, Search } from "lucide-react"
 import {
   Button,
   ConfirmDialog,
+  Drawer,
   FormDialog,
   IconButton,
   Scope,
@@ -43,6 +44,42 @@ function Rail({ isOpen }: { isOpen: boolean }) {
         </Tooltip>
       ))}
     </nav>
+  )
+}
+
+/** 단축키(/)로 여는 위 드로어 — 연 버튼에 마우스를 둔 채 열면 버튼이 가려진다(드로어 밖은 inert) */
+function ShortcutDrawer() {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.defaultPrevented) return
+      const t = e.target as HTMLElement
+      if (t.closest("input, textarea, [contenteditable]")) return
+      e.preventDefault()
+      setOpen(true)
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [])
+  return (
+    <div className="demo-row">
+      <IconButton
+        label="검색 열기(/)"
+        icon={<Search />}
+        variant="outline"
+        data-testid="search-open"
+        onPress={() => setOpen(true)}
+      />
+      <Drawer
+        placement="top"
+        title="검색"
+        isOpen={open}
+        onOpenChange={setOpen}
+        data-testid="search-drawer"
+      >
+        찾을 말을 넣습니다.
+      </Drawer>
+    </div>
   )
 }
 
@@ -143,6 +180,12 @@ export default function TooltipDemo() {
             />
           </FormDialog>
         </div>
+      </Section>
+      <Section
+        id="shortcut-drawer"
+        title="단축키로 여는 드로어 — 가려진 연 버튼의 툴팁은 곧바로 닫히고 첫 Esc는 드로어가 받음"
+      >
+        <ShortcutDrawer />
       </Section>
       <Section id="scope" title="roomy · 다크 스코프">
         <Scope density="roomy" radius="up" mode="dark">

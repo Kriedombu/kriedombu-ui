@@ -1,6 +1,6 @@
 // 63 Tooltip — 명세 50의 테스트 · UC-63
 import { openAxe } from "../open-axe.mjs"
-import { focus, gone, hydrated, num, openBy } from "../overlay-lib.mjs"
+import { focus, gone, hydrated, num, openBy, shown } from "../overlay-lib.mjs"
 import { ABSENT_MS, WAIT_MS } from "../lib.mjs"
 
 const TIP = '[role="tooltip"]'
@@ -204,6 +204,21 @@ export default [
         await t.page.keyboard.press("Escape")
         await gone(t, "form-dialog")
       },
+      "가려진 연 버튼의 툴팁 — 마우스로 연 채 단축키로 드로어를 열면 곧바로 닫히고 첫 Esc는 드로어가 받음":
+        async (t) => {
+          // 닫힘 기다림(100)은 앱 타이머 — 시계를 쥐어 기다림으로 닫히는 길을 막는다(가려짐으로만 닫혀야 함)
+          await t.openHeld()
+          await hydrated(t, '[data-testid="search-open"]')
+          await t.page.mouse.move(...(await at(t, "search-open")))
+          await t.tick(200)
+          await tipShown(t)
+          // 마우스는 그대로 — 단축키로 드로어(모달 — 밖은 inert)
+          await t.page.keyboard.press("/")
+          await shown(t, "drawer")
+          t.eq(await tips(t), 0, "가려진 버튼의 툴팁 없음")
+          await t.page.keyboard.press("Escape")
+          await gone(t, "drawer")
+        },
       "스크롤되는 사이드바의 아래쪽 항목 — 다음 프레임에 열림(UC-63-06)":
         async (t) => {
           await t.open()
