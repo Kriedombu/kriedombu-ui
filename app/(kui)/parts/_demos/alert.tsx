@@ -90,7 +90,11 @@ export default function AlertDemo() {
             description="남은 한도 320,000원입니다."
           />
         ))}
-        <Alert tone="success" title="주문을 받았습니다" />
+        <Alert
+          tone="success"
+          title="주문을 받았습니다"
+          data-testid="one-line"
+        />
       </Section>
       <Section id="late" title="나중에 생기는 얼럿">
         <div className="demo-row">

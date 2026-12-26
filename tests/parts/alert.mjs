@@ -106,6 +106,47 @@ export default [
           )
         }
       },
+      "아이콘 세로 자리 — 세 밀도에서 아이콘 가운데 = 제목 첫 줄 가운데 · 한 줄 얼럿은 글 위아래 여백이 같음(쓰는 앱 요청 K-31)":
+        async (t) => {
+          for (const d of ["compact", "regular", "roomy"]) {
+            await t.open({ density: d })
+            const m = await t.page.evaluate(() =>
+              [
+                ...document.querySelectorAll('[data-demo="tones"] .kui-alert'),
+              ].map((a) => {
+                const r = (el) => el.getBoundingClientRect()
+                const title = a.querySelector(".kui-alert-title")
+                const icon = r(a.querySelector('[data-slot="status-icon"]'))
+                const lh = parseFloat(getComputedStyle(title).lineHeight)
+                const box = r(a)
+                const tr = r(title)
+                const c = a.querySelector(".kui-alert-content")
+                return {
+                  id: a.dataset.testid,
+                  icon: icon.top + icon.height / 2,
+                  line: tr.top + lh / 2,
+                  above: tr.top - box.top,
+                  below: box.bottom - r(c).bottom,
+                }
+              })
+            )
+            t.eq(m.length, 5, `${d} 얼럿 다섯`)
+            for (const a of m)
+              t.near(
+                a.icon,
+                a.line,
+                0.5,
+                `${d} ${a.id} 아이콘 가운데 = 제목 첫 줄 가운데`
+              )
+            const one = m.find((a) => a.id === "one-line")
+            t.near(
+              one.above,
+              one.below,
+              0.5,
+              `${d} 한 줄 얼럿 글 위 ${one.above} · 아래 ${one.below}`
+            )
+          }
+        },
       "읽기 — 처음부터 있는 것은 역할 없음, 나중의 것은 alert · status 하나":
         async (t) => {
           await t.open()
