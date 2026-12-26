@@ -1624,6 +1624,7 @@ x-kui:
         abortLabel: { type: "string", required: false }
         error: { type: "DialogError | null", required: false }
         isConfirmDisabled: { type: "boolean", required: false }
+        disabledReason: { type: "string", required: false }
         confirmText: { type: "string", required: false }
         returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
     Container:

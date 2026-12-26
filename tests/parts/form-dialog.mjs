@@ -721,12 +721,13 @@ const suites = [
         await t.page.locator(`${DLG} [data-slot="alert"]`).waitFor()
       }),
       "열린 채 axe — 안내 다이얼로그": openAxe((t) => open(t, "info")),
-      "넓은 다이얼로그(size wide · 쓰는 앱 요청) — 1280에서 800 · 그림이 본문 너비 · 360에서 화면 안(둘레 16) · 넘침 0 · 기본은 448 · 너비 토큰":
+      "넓은 다이얼로그(size wide · 쓰는 앱 요청) — 1280에서 800 · 그림이 본문 너비 · 768 · 360에서 화면 안(둘레 16) · 넘침 0 · 기본은 448 · 너비 토큰":
         async (t) => {
           const wide = FIXED["dialog-wide"][0]
           for (const [w, want] of [
             [1280, wide],
-            [768, wide],
+            // 800 + 둘레 16 × 2보다 좁으면 화면 너비 − 둘레
+            [768, 768 - 32],
             [360, 360 - 32],
           ]) {
             await t.page.setViewportSize({ width: w, height: 800 })

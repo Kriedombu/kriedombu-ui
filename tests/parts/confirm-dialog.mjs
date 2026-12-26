@@ -794,6 +794,7 @@ export default [
           await t.$(CAN).focus()
           await t.page.keyboard.press("Tab")
           t.eq(await focus(t), "confirm-action", "포커스 받음")
+          // 시계무관: 확인은 잠겨 몇 번 눌러도 일이 시작되지 않음 — 「1」은 열린 다이얼로그 수(클릭 사이 시간과 무관)
           await t.page.keyboard.press("Enter")
           await t.page.keyboard.press("Space")
           t.eq(await count(t, S), 1, "열린 채")

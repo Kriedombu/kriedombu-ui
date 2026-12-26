@@ -253,7 +253,7 @@ export default [
           t.near(r.h, r.w * h, 0.5, `${id} 높이`)
         }
       },
-      "16:10 화면 · 녹화 비율(쓰는 앱 요청) — 너비 320 높이 200 · 800×500 그림 contain이 빈 띠 없이 영역을 채움(16:9 contain은 양옆 띠) · 자리 표시자 16:10":
+      "16:10 화면 · 녹화 비율(쓰는 앱 요청) — 너비 320 높이 200 · 800×500 그림 contain이 빈 밴드 없이 영역을 채움(16:9 contain은 양옆 밴드) · 자리 표시자 16:10":
         async (t) => {
           await t.open()
           for (const [id, w] of [
@@ -269,9 +269,10 @@ export default [
               `${id} data-ratio`
             )
           }
-          // 그림이 그려진 자리(contain) — 그림 비율 그대로 영역 안에 가장 크게
-          const drawn = (id) =>
-            t.$(`@${id} img`).evaluate(async (img) => {
+          // 그림이 그려진 자리(contain) — 그림 비율 그대로 영역 안에 가장 크게. 그림은 loading="lazy"라 화면에 넣고 받은 뒤에 잰다(화면 밖이면 decode가 끝나지 않음)
+          const drawn = async (id) => {
+            await waitState(t, id, "image")
+            return t.$(`[data-testid="${id}"] img`).evaluate(async (img) => {
               await img.decode()
               const b = img.getBoundingClientRect()
               const s = Math.min(
@@ -286,12 +287,13 @@ export default [
                 nat: [img.naturalWidth, img.naturalHeight],
               }
             })
+          }
           const a = await drawn("r-16-10")
           t.eq(a.nat, [800, 500], "그림 800×500")
-          t.near(a.w, a.bw, 0.5, "16:10 contain 가로 띠 없음")
-          t.near(a.h, a.bh, 0.5, "16:10 contain 세로 띠 없음")
+          t.near(a.w, a.bw, 0.5, "16:10 contain 가로 밴드 없음")
+          t.near(a.h, a.bh, 0.5, "16:10 contain 세로 밴드 없음")
           const b = await drawn("r-16-9-contain")
-          t.ok(b.bw - b.w > 8, `16:9 contain은 양옆 띠 ${b.bw - b.w}`)
+          t.ok(b.bw - b.w > 8, `16:9 contain은 양옆 밴드 ${b.bw - b.w}`)
           t.eq(await t.overflow(), 0, "넘침")
         },
       "UC-89-14 색 플레이스홀더 — 시드 여섯이 색 여섯 · 같은 시드 같은 색 · 값 = 테마 역할(라이트 · 다크 · 다크 스코프) · 글 대비 4.5 이상(D9)":

@@ -195,7 +195,7 @@ export default function PhotoDemo() {
       <Section
         id="ratio-screen"
         title="16:10 — 화면 · 녹화 비율"
-        note="화면 캡처 · 움직이는 예시(800×500 등). contain이어도 빈 띠가 없음 — 16:9 contain과 견줌"
+        note="화면 캡처 · 움직이는 예시(800×500 등). contain이어도 빈 밴드가 없음 — 16:9 contain과 견줌"
       >
         <div className="demo-row">
           <div style={W(320)}>

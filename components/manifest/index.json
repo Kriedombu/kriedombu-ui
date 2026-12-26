@@ -270,7 +270,7 @@
       "id": "aspect-ratio",
       "name": "AspectRatio",
       "import": "import { AspectRatio } from \"kriedombu-ui\"",
-      "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리 표시자",
+      "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10)로 자를 때 — 사진 · 자리 표시자",
       "layer": "원자",
       "manifest": "dist/manifest/components/AspectRatio.json"
     },

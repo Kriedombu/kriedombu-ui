@@ -276,7 +276,7 @@ export default function FormDialogDemo() {
             <Photo
               data-testid="wide-shot"
               src={SCREEN}
-              alt="목록 화면 — 왼쪽 메뉴 · 오른쪽 목록 셋 · 아래 단추"
+              alt="목록 화면 — 왼쪽 메뉴 · 오른쪽 목록 셋 · 아래 버튼"
               ratio="16:10"
               fit="contain"
             />
