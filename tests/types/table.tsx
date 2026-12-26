@@ -6,7 +6,8 @@ type Row = { id: string }
 const cols: Column<Row>[] = [
   { id: "a", label: "번호", isRowHeader: true, cell: (r) => r.id },
   { id: "b", label: "거래처", hideBelow: 800, cell: (r) => r.id },
-  // @ts-expect-error 39 열 숨김 너비는 단계 셋(640 · 800 · 1024)만 — 임의 값은 받지 않음(컨테이너 쿼리)
+  { id: "d", label: "담당", hideBelow: 480, cell: (r) => r.id },
+  // @ts-expect-error 39 열 숨김 너비는 단계 넷(480 · 640 · 800 · 1024)만 — 임의 값은 받지 않음(컨테이너 쿼리)
   { id: "c", label: "메모", hideBelow: 700, cell: (r) => r.id },
 ]
 

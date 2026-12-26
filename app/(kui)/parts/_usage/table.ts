@@ -10,7 +10,7 @@ export const TABLE: Record<string, Usage> = {
       {
         name: "columns",
         of: "DataTable",
-        note: "열 정의 — { id, label, cell(row) }. hideBelow(640 · 800 · 1024)는 표의 부모 너비가 그 값 아래면 그 열을 뺌(덜 중요한 열 — 숨긴 값은 상세에도 있을 것 · 행 머리 열 · 고정 열은 안 됨)",
+        note: "열 정의 — { id, label, cell(row) }. hideBelow(480 · 640 · 800 · 1024 — 480은 목록 · 상세 템플릿 목록 칸 같은 좁은 칸용)는 표의 부모 너비가 그 값 아래면 그 열을 뺌(덜 중요한 열 — 숨긴 값은 상세에도 있을 것 · 행 머리 열 · 고정 열은 안 됨)",
       },
       {
         name: "rows",
