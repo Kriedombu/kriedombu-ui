@@ -15,6 +15,8 @@ type Common = DomProps & OverlayProps & {
     description?: ReactNode;
     /** × 이름 — 없으면 제목이 글이면 「{제목} 닫기」, 아니면 「창 닫기」 */
     closeLabel?: string;
+    /** 너비 — default 448(--kui-form-max) · wide 800(--kui-dialog-wide — 그림 · 움직이는 예시를 보이는 안내). 좁은 화면은 둘 다 화면 안 */
+    size?: "default" | "wide";
 };
 export type FormDialogProps = Common & ({
     kind?: "form";

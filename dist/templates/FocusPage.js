@@ -5,8 +5,8 @@ import { NoticeSlot } from "./page-head.js";
 /** 패널 안 맨 위 헤더 — 숨은 제목이면 읽는 프로그램만 읽는 h1 하나 */
 function FocusHead({ header }) {
     if (header.isHidden)
-        return (_jsx("h1", { className: "kui-sr-only", "data-slot": "page-title", children: header.title }));
-    return (_jsxs("div", { className: "kui-focus-head", "data-slot": "focus-head", children: [_jsx("h1", { className: "kui-page-title", "data-slot": "page-title", children: header.title }), header.description != null && (_jsx("p", { className: "kui-page-sub", children: header.description }))] }));
+        return (_jsx("h1", { ...domProps(header, "page-title"), className: "kui-sr-only", children: header.title }));
+    return (_jsxs("div", { ...domProps(header, "focus-head"), className: "kui-focus-head", children: [_jsx("h1", { className: "kui-page-title", "data-slot": "page-title", children: header.title }), header.description != null && (_jsx("p", { className: "kui-page-sub", children: header.description }))] }));
 }
 /** 가운데 패널 템플릿 — 셸 없는 템플릿(PlainFrame) 안에 둔다 */
 export function FocusPage({ layout = "center", aside, header, top, notice, bottom, children, ...rest }) {

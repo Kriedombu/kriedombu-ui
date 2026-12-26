@@ -90,7 +90,7 @@ function FormContent({ children, footer, onSubmit, isPending, pendingLabel, spin
 }
 /** 폼 다이얼로그 · 안내 다이얼로그(kind="info") */
 export function FormDialog(props) {
-    const { trigger, isOpen, defaultOpen, onOpenChange, title, children, footer, returnFocus, description, closeLabel, ...rest } = props;
+    const { trigger, isOpen, defaultOpen, onOpenChange, title, children, footer, returnFocus, description, closeLabel, size = "default", ...rest } = props;
     const form = props.kind === "info" ? null : props;
     const copy = useCopy();
     const scope = useScopeAttrs();
@@ -147,7 +147,7 @@ export function FormDialog(props) {
     return (_jsx(OverlayTrigger, { trigger: trigger, anchor: overlay.anchor, isOpen: overlay.open, onOpenChange: overlay.request, children: _jsx(Modal.Backdrop, { ...scope, ...(!trigger && {
                 isOpen: overlay.open,
                 onOpenChange: overlay.request,
-            }), isDismissable: true, className: "kui-backdrop", children: _jsx(Modal.Container, { placement: "center", className: "kui-dialog-container", children: _jsxs(Modal.Dialog, { ...domProps(rest, "form-dialog"), "aria-describedby": describedBy, "data-kind": form ? "form" : "info", className: "kui-dialog", children: [_jsx(DialogLife, { onElement: overlay.setDialog }), _jsx(DialogX, { label: xLabel, isDisabled: isWorking }), _jsx(Modal.Header, { className: "kui-dialog-header", "data-close": "", children: _jsx(Modal.Heading, { className: "kui-dialog-title", children: title }) }), description && (_jsx("p", { id: descId, className: "kui-dialog-desc", "data-slot": "dialog-description", children: description })), form ? (_jsx(FormContent, { ...form, isWorking: isWorking, setBusy: setBusy, onDone: overlay.close, onCancel: () => overlay.request(false), onField: (el) => {
+            }), isDismissable: true, className: "kui-backdrop", children: _jsx(Modal.Container, { placement: "center", className: "kui-dialog-container", children: _jsxs(Modal.Dialog, { ...domProps(rest, "form-dialog"), "aria-describedby": describedBy, "data-kind": form ? "form" : "info", "data-size": size, className: "kui-dialog", children: [_jsx(DialogLife, { onElement: overlay.setDialog }), _jsx(DialogX, { label: xLabel, isDisabled: isWorking }), _jsx(Modal.Header, { className: "kui-dialog-header", "data-close": "", children: _jsx(Modal.Heading, { className: "kui-dialog-title", children: title }) }), description && (_jsx("p", { id: descId, className: "kui-dialog-desc", "data-slot": "dialog-description", children: description })), form ? (_jsx(FormContent, { ...form, isWorking: isWorking, setBusy: setBusy, onDone: overlay.close, onCancel: () => overlay.request(false), onField: (el) => {
                                 lastField.current = el;
                             } })) : (_jsxs(_Fragment, { children: [_jsx(DialogBody, { className: "kui-dialog-body", children: _jsx("div", { className: "kui-dialog-text", children: children }) }), footer && (_jsx(Modal.Footer, { className: "kui-dialog-footer", children: _jsx(ButtonGroup, { children: footer }) }))] })), _jsx(ConfirmInner, { "data-leave": "dialog", isOpen: isAsking, onOpenChange: setAsking, icon: "warning", tone: "primary", title: copy.form.leaveTitle, cancel: copy.form.leaveStay, action: copy.form.leaveGo, opener: () => lastField.current, isRefocusOff: () => isLeaving.current, onConfirm: () => {
                                 isLeaving.current = true;

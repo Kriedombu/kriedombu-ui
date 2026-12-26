@@ -69,6 +69,26 @@
       "defaultValue": {
         "value": "false"
       }
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "\"md\" | \"sm\""
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      },
+      "description": "바 높이 — sm은 4(ProgressBar sm과 같음 · 표 셀처럼 좁은 자리)"
+    },
+    "layout": {
+      "required": false,
+      "tsType": {
+        "name": "\"stack\" | \"inline\""
+      },
+      "defaultValue": {
+        "value": "\"stack\""
+      },
+      "description": "stack(기본 — 이름 · 값 줄 아래 바) · inline(한 줄 — 이름 왼쪽 · 바 · 값 오른쪽 · 세로 가운데). 표 셀 안은 size=\"sm\"(바 4)과 함께 — 행 높이를 늘리지 않음"
     }
   },
   "passthrough": [
@@ -96,12 +116,12 @@
     {
       "id": "meter--2",
       "name": "데모 앱 /parts/meter",
-      "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter label=\"정원\" value={n} maxValue={30} valueLabel={`${n} / 30명`} />"
+      "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter\n  label={`${r.name} 이용률`}\n  value={r.used}\n  size=\"sm\"\n  layout=\"inline\"\n  hideLabel\n/>"
     },
     {
       "id": "meter--3",
       "name": "데모 앱 /parts/meter",
-      "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter key={v} label=\"이번 달 한도\" value={v} />"
+      "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter label=\"정원\" value={n} maxValue={30} valueLabel={`${n} / 30명`} />"
     }
   ]
 }

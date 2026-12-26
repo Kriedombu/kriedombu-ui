@@ -30,6 +30,15 @@
   .kui-popover[data-slot="popover-panel"] {
     display: flex;
     flex-direction: column;
+    /* 문서 scroll-padding의 밴드(base.css — 머리줄 · 하단 바 높이, 큰 것) 밖에 놓는다 — React Aria는 바깥 여백을 자리 계산에 넣는다(containerPadding 12는 그 밖).
+       밴드 안에 놓이면 카드 안 컨트롤에 포커스가 갈 때(Switch의 숨은 input.focus() 등) 브라우저가 가렸다며 창을 굴리고(CSS Scroll Snap 1 §4 scroll-padding
+       「optimal viewing region」) 비모달 카드는 스크롤에 닫힌다. 연 버튼과의 사이는 Popover.tsx가 offset에서 이만큼 빼 그대로 둔다 */
+    margin-block: max(
+      var(--kui-header-h),
+      var(--kui-float-h),
+      var(--kui-bottom-h),
+      var(--btt-reach, 0px)
+    );
   }
   .kui-popover-dialog {
     padding: var(--kui-card-p);

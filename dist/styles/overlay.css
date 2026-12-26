@@ -28,6 +28,10 @@
     outline: none;
     overflow: clip;
   }
+  /* 57 넓은 다이얼로그 — 그림 · 움직이는 예시를 보이는 안내(Atlassian Modal large 800 · Carbon Modal lg). 좁은 화면은 위 너비 100% 그대로 */
+  .kui-dialog[data-size="wide"] {
+    max-width: var(--kui-dialog-wide);
+  }
   .kui-dialog-header {
     flex: none;
     display: flex;
@@ -243,8 +247,11 @@
       width: var(--kui-sheet-panel-up);
     }
   }
+  /* 59 넓은 화면은 최대 너비 --kui-sheet-wide 640 · 가운데(Material 3 bottom sheet max width 640dp — 태블릿에서 글 줄이 길어지지 않게). 그보다 좁으면 꽉 참 · 아래는 화면 바닥에 붙음 */
   .kui-sheet[data-place="bottom"] {
     width: 100%;
+    max-width: var(--kui-sheet-wide);
+    margin-inline: auto;
     max-height: min(85dvh, 100%);
     border-radius: var(--kui-dlg-r) var(--kui-dlg-r) 0 0;
   }

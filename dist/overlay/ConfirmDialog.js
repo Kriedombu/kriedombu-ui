@@ -6,6 +6,7 @@ import { useEffect, useEffectEvent, useId, useRef, useState, } from "react";
 import { focusFirstError } from "../behavior/forms.js";
 import { Button } from "../button/Button.js";
 import { ButtonGroup } from "../button/ButtonGroup.js";
+import { WithReason } from "../button/with-reason.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { useScopeAttrs } from "../core/scope.js";
@@ -71,7 +72,7 @@ export function usePendingEnd(isPending) {
 }
 export const isThenable = (r) => typeof r?.then === "function";
 const norm = (s) => s.trim().normalize("NFC");
-function Content({ title, children, notes, icon = "danger", tone = "danger", action, pendingLabel, spinnerPlacement, cancel, onConfirm, isPending, busyNote, onAbort, abortLabel, error, isConfirmDisabled = false, confirmText, bodyId, hasText, isWorking, setBusy, onDone, onCancel, }) {
+function Content({ title, children, notes, icon = "danger", tone = "danger", action, pendingLabel, spinnerPlacement, cancel, onConfirm, isPending, busyNote, onAbort, abortLabel, error, isConfirmDisabled = false, disabledReason, confirmText, bodyId, hasText, isWorking, setBusy, onDone, onCancel, }) {
     const copy = useCopy();
     const content = useRef(null);
     const input = useRef(null);
@@ -137,6 +138,15 @@ function Content({ title, children, notes, icon = "danger", tone = "danger", act
     const close = cancel ?? copy.confirm.close;
     const stop = abortLabel ?? copy.confirm.abort;
     const typeLabel = confirmText !== undefined ? copy.confirm.typeLabel(confirmText) : undefined;
+    // 잠근 이유가 있으면 57 FormDialog 저장 · 페이지 템플릿 주요 액션과 같은 패턴 — 흐린 채 포커스를 받고 이유와 함께 읽힘. 이유가 없으면 비활성
+    const reason = isConfirmDisabled && disabledReason ? disabledReason : undefined;
+    const buttons = (reasonId) => (_jsxs(ButtonGroup, { children: [_jsx(Button, { variant: "outline", "data-slot": "confirm-cancel", labels: onAbort ? [close, stop] : undefined, isDisabled: isWorking && !onAbort, isPending: isAborting && isWorking, pendingLabel: copy.confirm.aborting, showPendingLabel: Boolean(onAbort), spinnerPlacement: spinnerPlacement, onPress: isWorking ? abort : onCancel, children: isWorking && onAbort ? stop : close }), _jsx(Button, { variant: tone === "danger" ? "danger" : "primary", "data-slot": "confirm-action", isPending: isWorking, ...(reasonId
+                    ? {
+                        "aria-disabled": "true",
+                        "aria-describedby": reasonId,
+                        "data-blocked": "",
+                    }
+                    : { isDisabled: isConfirmDisabled && !isWorking }), pendingLabel: pendingLabel ?? copy.confirm.pending, showPendingLabel: true, spinnerPlacement: spinnerPlacement, onPress: () => void run(), children: action })] }));
     return (_jsxs(_Fragment, { children: [_jsxs(AlertDialog.Header, { className: "kui-dialog-header", children: [icon && (_jsx("span", { className: "kui-dialog-icon", "data-kind": icon, children: _jsx(StatusIcon, { kind: icon === "danger" ? "warning" : icon, size: 20 }) })), _jsx(AlertDialog.Heading, { className: "kui-dialog-title", children: title })] }), _jsxs(DialogBody, { className: "kui-dialog-body", bodyRef: content, children: [_jsxs("div", { id: bodyId, className: "kui-dialog-text", children: [!hasText && (_jsx("span", { className: "kui-sr-only", children: copy.confirm.describe(action) })), children, notes && notes.length > 0 && (_jsx("ul", { className: "kui-dialog-notes", children: notes.map((x, i) => (_jsx("li", { children: x }, i))) }))] }), confirmText !== undefined && (
                     // 필드에서 Enter는 확인(05 50-4) — 다이얼로그에는 폼이 없다
                     _jsx("div", { className: "kui-dialog-type", onKeyDown: (e) => {
@@ -147,7 +157,7 @@ function Content({ title, children, notes, icon = "danger", tone = "danger", act
                         }, children: _jsx(Field, { "data-slot": "confirm-type", label: typeLabel, value: typed, onChange: (v) => {
                                 setTyped(v);
                                 setMismatch(false);
-                            }, errorMessage: mismatch ? copy.confirm.typeMismatch : undefined, isPending: isWorking, autoComplete: "off", inputRef: input }) })), _jsx("p", { role: "status", className: "kui-dialog-busy", "data-empty": busyNote === undefined ? "" : undefined, children: isWorking ? busyNote : null }), _jsx(DialogAlert, { error: failure.shown })] }), _jsx(AlertDialog.Footer, { className: "kui-dialog-footer", children: _jsxs(ButtonGroup, { children: [_jsx(Button, { variant: "outline", "data-slot": "confirm-cancel", labels: onAbort ? [close, stop] : undefined, isDisabled: isWorking && !onAbort, isPending: isAborting && isWorking, pendingLabel: copy.confirm.aborting, showPendingLabel: Boolean(onAbort), spinnerPlacement: spinnerPlacement, onPress: isWorking ? abort : onCancel, children: isWorking && onAbort ? stop : close }), _jsx(Button, { variant: tone === "danger" ? "danger" : "primary", "data-slot": "confirm-action", isPending: isWorking, isDisabled: isConfirmDisabled && !isWorking, pendingLabel: pendingLabel ?? copy.confirm.pending, showPendingLabel: true, spinnerPlacement: spinnerPlacement, onPress: () => void run(), children: action })] }) })] }));
+                            }, errorMessage: mismatch ? copy.confirm.typeMismatch : undefined, isPending: isWorking, autoComplete: "off", inputRef: input }) })), _jsx("p", { role: "status", className: "kui-dialog-busy", "data-empty": busyNote === undefined ? "" : undefined, children: isWorking ? busyNote : null }), _jsx(DialogAlert, { error: failure.shown })] }), _jsx(AlertDialog.Footer, { className: "kui-dialog-footer", children: reason ? (_jsx(WithReason, { slot: "confirm-action-reason", reason: reason, render: buttons })) : (buttons()) })] }));
 }
 export function ConfirmInner({ trigger, isOpen, defaultOpen, onOpenChange, returnFocus, opener, isRefocusOff, ...props }) {
     const scope = useScopeAttrs();

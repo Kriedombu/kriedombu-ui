@@ -5,10 +5,10 @@ import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-run
 import { Label, Meter as HeroMeter } from "@heroui/react";
 import { domProps } from "../core/dom-props.js";
 import { withoutRole } from "./bar-role.js";
-export function Meter({ label, value, maxValue = 100, valueLabel, tone = "default", hideLabel = false, ...rest }) {
+export function Meter({ label, value, maxValue = 100, valueLabel, tone = "default", hideLabel = false, size = "md", layout = "stack", ...rest }) {
     if (process.env.NODE_ENV !== "production" &&
         tone !== "default" &&
         !valueLabel)
         console.warn("Meter: tone을 주면 valueLabel로 뜻을 함께 적으십시오.");
-    return (_jsx(HeroMeter, { ...domProps(rest, "meter"), "data-tone": tone, className: "kui-progress kui-meter", value: value, maxValue: maxValue, valueLabel: valueLabel, render: (p) => _jsx("div", { ...withoutRole(p) }), children: ({ valueText }) => (_jsxs(_Fragment, { children: [_jsx(Label, { className: hideLabel ? "kui-sr-only" : "kui-progress-label", children: label }), _jsx(HeroMeter.Output, { "aria-hidden": "true", className: "kui-progress-value" }), _jsx(HeroMeter.Track, { role: "meter", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": maxValue, "aria-valuenow": Math.min(Math.max(value, 0), maxValue), "aria-valuetext": valueText, className: "kui-progress-track", children: _jsx(HeroMeter.Fill, { className: "kui-progress-fill" }) })] })) }));
+    return (_jsx(HeroMeter, { ...domProps(rest, "meter"), "data-tone": tone, "data-size": size, "data-layout": layout, className: "kui-progress kui-meter", value: value, maxValue: maxValue, valueLabel: valueLabel, render: (p) => _jsx("div", { ...withoutRole(p) }), children: ({ valueText }) => (_jsxs(_Fragment, { children: [_jsx(Label, { className: hideLabel ? "kui-sr-only" : "kui-progress-label", children: label }), _jsx(HeroMeter.Output, { "aria-hidden": "true", className: "kui-progress-value" }), _jsx(HeroMeter.Track, { role: "meter", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": maxValue, "aria-valuenow": Math.min(Math.max(value, 0), maxValue), "aria-valuetext": valueText, className: "kui-progress-track", children: _jsx(HeroMeter.Fill, { className: "kui-progress-fill" }) })] })) }));
 }

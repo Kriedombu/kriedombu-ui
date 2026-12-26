@@ -32,7 +32,10 @@ export type ConfirmDialogProps = DomProps & OverlayProps & {
     abortLabel?: string;
     /** 거절 이유 */
     error?: DialogError | null;
+    /** 확인 잠금 — 확인 버튼 누름 · Enter 모두 onConfirm을 부르지 않음. 닫기(취소)는 그대로 */
     isConfirmDisabled?: boolean;
+    /** 잠근 이유 — 확인 버튼 아래 보이는 글. isConfirmDisabled와 함께일 때만 — 버튼은 흐린 채 포커스를 받고 이유와 함께 읽힘(없으면 비활성) */
+    disabledReason?: string;
     /** 이름을 쳐야 하는 삭제 — 다르면 누를 때 오류로 알린다 */
     confirmText?: string;
     /** 연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문) */

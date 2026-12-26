@@ -109,7 +109,7 @@ const pressGuard = (e) => {
 const hideSkeletonRow = (el) => {
     el?.setAttribute("aria-hidden", "true");
 };
-export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, defaultSort, onSortChange, sortHrefs, empty, isLoading = false, loadingLabel, skeletonRows = 10, narrow = "list", listBelow = 400, minWidth = 760, currentId, selectionMode, selectedKeys, defaultSelectedKeys = NONE, onSelectionChange, variant = "card", virtualize = false, ...rest }) {
+export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, defaultSort, onSortChange, sortHrefs, empty, isLoading = false, loadingLabel, skeletonRows = 10, narrow = "list", listBelow = 400, minWidth, currentId, selectionMode, selectedKeys, defaultSelectedKeys = NONE, onSelectionChange, variant = "card", virtualize = false, ...rest }) {
     const copy = useCopy();
     const ready = useReady();
     const root = useRef(null);
@@ -232,7 +232,9 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
                         if (virtual)
                             holdScrollKeys(e, tableWin);
                         rowKey(selection)(e);
-                    }, onFocusCapture: returnFocus, onPointerDownCapture: selection ? pressGuard : undefined, children: wrapRows(_jsxs(Table.Content, { "aria-label": isLoading ? busyLabel : label, className: "kui-table-grid", style: { minWidth }, sortDescriptor: sortNow, onSortChange: isLoading
+                    }, onFocusCapture: returnFocus, onPointerDownCapture: selection ? pressGuard : undefined, children: wrapRows(_jsxs(Table.Content, { "aria-label": isLoading ? busyLabel : label, className: "kui-table-grid", 
+                        // 최소 너비 — 앱 값이 있으면 인라인(놓인 자리 기본보다 이김). 없으면 CSS 기본(760 · 목록 · 상세 템플릿 목록 칸 안은 0 — table.css)
+                        style: minWidth === undefined ? undefined : { minWidth }, sortDescriptor: sortNow, onSortChange: isLoading
                             ? undefined
                             : (d) => changeSort({
                                 column: String(d.column),

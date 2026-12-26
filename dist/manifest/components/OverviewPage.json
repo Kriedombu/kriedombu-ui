@@ -120,7 +120,7 @@
     {
       "id": "overview-page--3",
       "name": "데모 앱 /parts/overview-page",
-      "snippet": "import { Alert, OverviewPage } from \"kriedombu-ui\"\n\n<OverviewPage\n  header={{ title: \"대시보드\", description: \"오늘 할 일과 매출\" }}\n  notice={\n    <Alert\n      tone=\"danger\"\n      title=\"매출 집계를 불러오지 못했습니다\"\n      description=\"잠시 뒤 다시 시도합니다.\"\n    />\n  }\n>\n  <>{/* … */}</>\n</OverviewPage>"
+      "snippet": "import { Alert, OverviewPage } from \"kriedombu-ui\"\n\n<OverviewPage\n  header={{\n    title: \"대시보드\",\n    description: \"오늘 할 일과 매출\",\n  }}\n  notice={\n    <Alert\n      tone=\"danger\"\n      title=\"매출 집계를 불러오지 못했습니다\"\n      description=\"잠시 뒤 다시 시도합니다.\"\n    />\n  }\n>\n  <>{/* … */}</>\n</OverviewPage>"
     }
   ]
 }

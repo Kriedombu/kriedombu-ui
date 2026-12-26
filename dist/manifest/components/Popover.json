@@ -47,7 +47,8 @@
       },
       "defaultValue": {
         "value": "\"bottom\""
-      }
+      },
+      "description": "연 버튼 옆 자리(기본 bottom) — 칸은 문서 scroll-padding 밴드(머리줄 · 하단 바) 밖에 놓이고, 모자라면 반대쪽으로 뒤집힌다"
     },
     "isOpen": {
       "required": false,
@@ -75,7 +76,7 @@
       "defaultValue": {
         "value": "false"
       },
-      "description": "비모달 — 열린 채 다른 대상을 한 번에 누름 · 바깥 빈 곳 · Esc · 스크롤로 닫힘(기본 false)"
+      "description": "비모달 — 열린 채 다른 대상을 한 번에 누름 · 바깥 빈 곳 · Esc · 스크롤로 닫힘 · 맨 위 층(data-react-aria-top-layer — 알림 · 앱이 띄운 층) 안 누름과 위에 연 목록 · 모달은 닫지 않음(기본 false)"
     }
   },
   "passthrough": [

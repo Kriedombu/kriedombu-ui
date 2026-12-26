@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 110 이미지 영역 비율 — 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9. 너비는 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
+  /* 110 이미지 영역 비율 — 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 16:10. 너비는 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
   .kui-aspect {
     position: relative;
     display: block;
@@ -26,6 +26,10 @@
   }
   .kui-aspect[data-ratio="16:9"] {
     aspect-ratio: 16 / 9;
+  }
+  /* 화면 · 녹화 비율(1280×800 · 1440×900 — 화면 캡처 · 움직이는 예시). 16:9 contain이면 양옆에 빈 밴드가 생긴다 */
+  .kui-aspect[data-ratio="16:10"] {
+    aspect-ratio: 16 / 10;
   }
   /* 89 ratio="fill" — 비율 대신 부모 영역을 채움: 너비 100%(위 그대로) · 높이 100%(부모 높이가 정해져 있을 때 — 그리드 · 늘인 flex 항목 · inset-block 0).
      Next.js Image fill과 같은 뜻이나 위치를 빼앗지 않는다(부모에 position을 요구하지 않음) */

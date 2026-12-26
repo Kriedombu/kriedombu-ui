@@ -2,6 +2,41 @@
 
 버전 번호는 메이저.마이너.패치를 따릅니다. 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.14.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.14.0) — 2026-12-26
+
+쓰는 앱 요청으로 속성 여러 가지를 더하고 겹침(`Popover` · `Tooltip`) 동작을 고쳤습니다. 내보내는 이름 · 속성은 더해지기만 했고, 지우거나 이름을 바꾼 것은 없습니다. 모양 · 기본값이 바뀌는 곳은 아래 「Changes」입니다.
+
+출시 2026-12-26 · 마이너 버전(기능) — 0.x에서는 마이너 버전이 호환되지 않는 변경을 담을 수 있음
+
+### Changes
+
+- **촘촘 밀도 `Alert` 아이콘 위치**: 아이콘 영역 높이를 제목 한 줄 높이로 맞췄습니다. 촘촘 밀도에서 아이콘이 제목 줄보다 2px 아래에 놓이던 것이 제목 줄 가운데에 놓입니다(보통 · 넉넉은 그대로).
+- **`ListDetailPage` 목록 칸의 `DataTable` 최소 너비**: 목록 칸 안은 `minWidth`를 주지 않으면 0(칸을 따름)입니다. 다른 자리는 760 그대로이고, 앱이 주면 그 값이 이깁니다. 목록 칸에서 가로 스크롤을 기대한 앱은 `minWidth`를 주십시오.
+- **`BottomSheet` 너비**: 넓은 화면에서 최대 640(`--kui-sheet-wide`)으로 가운데에 놓입니다(좁은 화면 `FilterDrawer`의 bottom sheet도 같음). 화면이 그보다 좁으면 지금처럼 꽉 찹니다.
+- **`Popover` 칸 위치**: 칸이 문서 scroll-padding의 밴드(머리줄 · 하단 바 높이 중 큰 것) 밖에 놓입니다. 좁은 화면에서 머리줄 바로 아래에 있던 카드는 밴드만큼 아래에서 시작합니다. 연 버튼과의 사이(8)는 그대로입니다.
+
+### Features
+
+- **`FormDialog`의 `size`**(`"default"` · `"wide"`): 그림이나 움직이는 예시를 보이는 안내는 800(고정 토큰 `--kui-dialog-wide`)까지 넓힙니다. 좁은 화면은 화면 너비까지입니다.
+- **비율 `16:10`**: `Photo` · `AspectRatio` · `CardGrid` · `ProductCard` · `Gallery`에 화면 · 녹화 비율을 더했습니다.
+- **`ConfirmDialog`의 `disabledReason`**: `isConfirmDisabled`와 함께 주면 확인 버튼 아래 잠근 이유를 보이는 텍스트로 보입니다. 버튼은 흐린 채 포커스를 받고 이유와 함께 읽히며, 누르거나 Enter를 쳐도 확인하지 않습니다.
+- **`DataTable` 열의 `hideBelow` `480` 단계**(`480 | 640 | 800 | 1024`): 목록 칸처럼 데스크톱의 좁은 칸에서 덜 중요한 열을 뺍니다.
+- **`Meter`의 `size`**(`"md" | "sm"` — `sm`은 바 4) **와 `layout`**(`"stack" | "inline"` — 이름 왼쪽 · 바 · 값 오른쪽 한 줄): 표 셀 안은 `size="sm" layout="inline"`으로 행 높이를 늘리지 않고, 텍스트 크기는 셀을 따릅니다.
+- **`Columns`의 `align`**(`"start"` 기본 · `"stretch"`): `stretch`는 칸이 한 줄 높이로 늘고 칸의 패널이 그 높이를 채워 같은 줄 카드 높이가 맞습니다.
+- **`BulletList` `mark="disc"` · `ListRow`의 `marker`**(`"check"` · `"disc"`): 이름 앞 표시 점입니다. 장식이라 읽지 않으니 뜻(읽음 · 안 읽음)은 텍스트로 적습니다.
+- **`ListRow`의 `chevron`**: `href` 줄 끝 화살표(장식)입니다. 좁은 너비에서 `meta`가 다음 줄로 내려가도 줄 끝에 남고, `dir="rtl"` 안에서는 뒤집힙니다.
+- **페이지 템플릿 헤더 데이터의 `id` · `data-*` · `aria-*`**: 일곱 템플릿의 `header`(`DocumentPage`는 `bar`)가 받아 헤더 루트에 그대로 붙입니다. 앱이 `[data-slot="page-head"]` 같은 안쪽 이름을 찾지 않아도 됩니다.
+- **선택 피어 `@types/react` `^19`**: pnpm 모노레포에서 패키지의 형 파일이 다른 `@types/react`를 읽어 설치 순서마다 형 오류가 나던 것을 막습니다. TypeScript 앱은 `pnpm add -D @types/react@^19`(이미 19 줄이면 그대로)입니다.
+
+### Fixes
+
+- **`Popover`(`isNonModal`) 바깥 누름**: React Aria `useInteractOutside`와 같은 규칙입니다. 맨 위 층(`data-react-aria-top-layer` — 알림 영역 · 앱이 카드 위에 띄운 층) 안 누름과 가운데 · 오른쪽 버튼 누름은 바깥으로 세지 않습니다. 카드 안 Select 목록처럼 위에 연 겹침이 있으면 바깥 누름은 맨 위 겹침만 닫습니다.
+- **좁은 화면 `Popover` 안 컨트롤**: 카드가 머리줄 밴드에 겹쳐 놓여 안 Switch를 누를 때 브라우저가 창을 굴려 카드가 닫히던 것을 고쳤습니다.
+- **`Tooltip`과 모달**: 툴팁이 열린 채 단축키나 프로그램으로 `Drawer` · `Dialog`를 열면 툴팁이 모달 위에 남아 첫 Esc를 가로채던 것을 고쳤습니다. 연 요소가 모달 밖이 되면 툴팁은 곧바로 닫히고 첫 Esc에 모달이 닫힙니다.
+- **오른쪽에서 왼쪽 `Stepper` 막대**: `dir="rtl"` 안에서 단계 막대가 오른쪽에서 차오릅니다(앞은 `lang`이 아랍어 · 히브리어일 때만).
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.13.0...v0.14.0
+
 ## [0.13.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.13.0) — 2026-12-22
 
 쓰는 앱 요청으로 새 컴포넌트 둘(`BottomNav` · `RowItem`), 큰 표 창 그리기(`DataTable` `virtualize`)와 속성 여러 가지를 더했습니다. 내보내는 이름 · 속성은 더해지기만 했고, 지우거나 이름을 바꾼 것은 없습니다. 모양 · 기본값이 바뀌는 곳은 아래 「Changes」입니다.

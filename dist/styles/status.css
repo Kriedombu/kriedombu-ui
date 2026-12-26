@@ -254,6 +254,32 @@
   .kui-progress[data-label="hidden"] {
     gap: 0;
   }
+  /* 73 한 줄(layout inline) — 이름 왼쪽 · 바가 남은 너비 · 값 오른쪽 · 세로 가운데(Carbon progress bar inline — 표 셀 안).
+     값 텍스트는 DOM에서 바 앞(읽는 차례 그대로 — 값은 aria-hidden)이라 차례만 바꾼다. 바 최소 48(Carbon 표 안 최소 너비) ·
+     숨긴 이름은 절대 위치라 flex 항목이 아니다(앞 간격 없음) */
+  .kui-meter[data-layout="inline"] {
+    display: flex;
+    align-items: center;
+  }
+  .kui-meter[data-layout="inline"] .kui-progress-label {
+    flex: 0 1 auto;
+  }
+  .kui-meter[data-layout="inline"] .kui-progress-track {
+    flex: 1 1 0;
+    order: 1;
+    min-width: var(--kui-space-8);
+  }
+  .kui-meter[data-layout="inline"] .kui-progress-value {
+    flex: 0 1 auto;
+    order: 2;
+  }
+  /* 표 셀 안 한 줄 미터의 이름 · 값은 셀 글(--kui-row-fs · row-lh)을 따른다 — 본문 크기(--kui-b)는 regular에서 셀 글보다 커서 한 행에 두 크기가 섞임 */
+  .kui-table-grid
+    .kui-meter[data-layout="inline"]
+    :is(.kui-progress-label, .kui-progress-value) {
+    font-size: inherit;
+    line-height: inherit;
+  }
   .kui-progress[data-indeterminate] .kui-progress-fill {
     width: 33.34%;
     animation: kui-flow 1.1s ease-in-out infinite;

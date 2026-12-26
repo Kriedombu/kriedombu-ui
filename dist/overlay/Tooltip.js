@@ -8,6 +8,8 @@ import { useScopeAttrs } from "../core/scope.js";
 let active = null;
 /** 툴팁으로 옮겨 가는 사이(위아래 틈) 닫지 않고 기다리는 때(ms) — WCAG 1.4.13 */
 const GRACE_MS = 100;
+/** 모달 밖이 되어 가려졌나 — 모달(Drawer · Dialog)이 열리면 React Aria가 그 밖을 inert · aria-hidden으로 만든다(ariaHideOutside) */
+const covered = (el) => !!el?.closest('[inert], [aria-hidden="true"]');
 /** 툴팁 요소를 낭독 트리에서 뺀다 — 콜백 ref(그려질 때 한 번) */
 const hideFromReaders = (el) => {
     el?.setAttribute("aria-hidden", "true");
@@ -103,17 +105,31 @@ export function Tooltip({ content, children, placement = "top", offset = 3, dela
     const shown = isOpen && !isDisabled;
     // Esc는 툴팁만 닫는다 — 아래 다이얼로그로 전달하지 않는다. 마우스로 열려 포커스가 다른 곳에 있어도 닫힌다(WCAG 1.4.13).
     // 그리기 전에 건다(useLayoutEffect) — 툴팁이 보인 그때 누른 Esc도 닫는다(useEffect는 그린 뒤라 그 사이의 Esc를 놓친다)
+    // 연 요소가 모달 밖이 되면(마우스를 올린 채 단축키 · 프로그램으로 Drawer를 엶) 곧바로 닫는다 — 닫힘 기다림(GRACE_MS) 동안 모달 위에 남아
+    // 모달의 첫 Esc를 가로채지 않게. 가려진 동안 온 Esc는 가로채지 않는다(모달의 Esc다)
     useLayoutEffect(() => {
         if (!shown)
             return;
         const onKey = (e) => {
-            if (e.key !== "Escape")
+            if (e.key !== "Escape" || covered(trigger.current))
                 return;
             e.stopPropagation();
             close();
         };
         document.addEventListener("keydown", onKey, true);
-        return () => document.removeEventListener("keydown", onKey, true);
+        const watch = new MutationObserver(() => {
+            if (covered(trigger.current))
+                close();
+        });
+        watch.observe(document.body, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["inert", "aria-hidden"],
+        });
+        return () => {
+            document.removeEventListener("keydown", onKey, true);
+            watch.disconnect();
+        };
     }, [shown, close]);
     const child = describes && shown
         ? cloneElement(children, {

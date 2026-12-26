@@ -51,6 +51,7 @@
     width: 1px;
     height: 1px;
     padding: 0;
+    /* kui-allow outer-margin: 흐름 밖(absolute) 1px 숨김 상자를 지우는 표준 숨김 꼴(visually-hidden) — 형제 사이 간격이 아님. 숨은 제목 h1이 헤더 데이터의 data-*를 받아 루트가 됨 */
     margin: -1px;
     overflow: hidden;
     clip-path: inset(50%);

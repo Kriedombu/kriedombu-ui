@@ -109,7 +109,7 @@
     {
       "id": "focus-page--3",
       "name": "데모 앱 /parts/focus-page",
-      "snippet": "import { FocusPage } from \"kriedombu-ui\"\n\n<FocusPage header={HEADER} top={<p>데모 관리</p>}>\n  <>{/* … */}</>\n</FocusPage>"
+      "snippet": "import { FocusPage } from \"kriedombu-ui\"\n\n<FocusPage header={{ ...HEADER }} top={<p>데모 관리</p>}>\n  <>{/* … */}</>\n</FocusPage>"
     }
   ]
 }

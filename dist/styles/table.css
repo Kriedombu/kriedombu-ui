@@ -35,8 +35,10 @@
   .kui-table-keys {
     display: contents;
   }
+  /* 최소 너비 기본 760 — 칸이 좁으면 표 안 가로 스크롤(ScrollShadow). 앱이 minWidth를 주면 인라인이 이김 · 놓인 자리 기본은 아래 kriedombu.context */
   .kui-table-grid.kui-table-grid {
     width: 100%;
+    min-width: 760px;
     border-collapse: separate;
     border-spacing: 0;
     font-size: var(--kui-row-fs);
@@ -230,7 +232,12 @@
   }
 
   /* 열 숨김(hideBelow) — 표의 부모 너비가 그 값 아래면 머리 · 셀을 숨긴다. 하이드레이션 전 첫 렌더만 이 규칙으로 —
-     너비를 잰 뒤에는 컴포넌트가 그 열을 표에서 뺀다(화살표 포커스가 숨은 셀로 가지 않게) */
+     너비를 잰 뒤에는 컴포넌트가 그 열을 표에서 뺀다(화살표 포커스가 숨은 셀로 가지 않게). 480은 목록 · 상세 템플릿 목록 칸 같은 좁은 칸용 */
+  @container kui (max-width: 479.98px) {
+    .kui-table .kui-table-wide [data-hide-below="480"] {
+      display: none;
+    }
+  }
   @container kui (max-width: 639.98px) {
     .kui-table .kui-table-wide [data-hide-below="640"] {
       display: none;
@@ -900,6 +907,30 @@
   .kui-rows-badge {
     flex: none;
   }
+  /* 이름 앞 표시(marker) — 87 BulletList 앞 자리 24 = 칸 16 + 사이 8 · 그림은 text.css .kui-list-mark(점 목록과 같은 규칙).
+     칸의 글꼴 · 줄 높이를 이름과 같게 하고 보이지 않는 글(너비 0)을 두어, 칸이 이름과 같은 기준선에 같은 줄 상자로 선다 */
+  .kui-rows-marker {
+    position: relative;
+    flex: none;
+    display: inline-block;
+    inline-size: var(--kui-space-4);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-rows-marker::after {
+    content: "\200b";
+  }
+  .kui-rows-head[data-marker] {
+    flex-wrap: nowrap;
+  }
+  .kui-rows-lead {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--kui-space-1) var(--kui-space-2);
+    min-width: 0;
+  }
   .kui-rows-title {
     min-width: 0;
     font-size: var(--kui-b);
@@ -976,9 +1007,39 @@
   .kui-rows-note[data-tone="danger"] {
     color: var(--danger-soft-foreground);
   }
+  /* 줄 끝 화살표(chevron · href 줄 — Apple HIG disclosure indicator) — 이름 · 값은 안쪽 한 칸(.kui-rows-body)이 줄의 원래 배치를 받고
+     화살표는 줄 끝 · 세로 가운데 · 사이 8. 16(49 LinkCard 화살표와 같은 크기) · muted · 오른쪽에서 왼쪽 글이면 뒤집음 */
+  .kui-rows-row[data-chevron] {
+    align-items: center;
+    gap: var(--kui-space-2);
+  }
+  .kui-rows-body {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--kui-space-1) var(--kui-space-4);
+    min-width: 0;
+  }
+  .kui-rows-chevron {
+    flex: none;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    color: var(--muted);
+  }
+  /* 방향은 dir 속성으로 — :dir()은 CSS 빌드(lightningcss)가 :lang(ar, he …) 목록으로 바꿔 dir="rtl"에 걸리지 않는다 */
+  [dir="rtl"] .kui-rows-chevron {
+    scale: -1 1;
+  }
   /* 부모 560 아래 — 뒤 값이 다음 줄(사이 4) */
   @container kui (max-width: 559.98px) {
     .kui-rows-row {
+      flex-direction: column;
+    }
+    .kui-rows-row[data-chevron] {
+      flex-direction: row;
+    }
+    .kui-rows-body {
       flex-direction: column;
     }
     .kui-rows-meta {
@@ -1683,5 +1744,14 @@
     padding-inline: var(--kui-space-2);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
+  }
+}
+
+/* 놓인 자리 기본(layout.css 서피스 단계 컨텍스트와 같은 패턴) — 목록 · 상세 템플릿(ListDetailPage)의 목록 칸 안 표는 최소 너비 0(칸을 따름).
+   목록 칸은 상세 400을 뺀 나머지라 데스크톱에서도 760보다 좁아 표가 칸 안에서 옆으로 밀렸다. table-layout auto라 열은 보이는 열의 내용 최소 너비까지 줄고,
+   그보다 좁으면 그때만 넘친다. 앱이 minWidth를 주면 인라인 값이 이긴다. 상세 칸 안 표는 그대로(760) */
+@layer kriedombu.context {
+  .kui-list-detail-list .kui-table-grid.kui-table-grid {
+    min-width: 0;
   }
 }

@@ -30,5 +30,9 @@ export type ListRowProps = DomProps & {
     isUnread?: boolean;
     /** 이름 앞(「중요」) */
     badge?: ReactNode;
+    /** 이름 앞 표시 — 87 BulletList와 같은 그림 · 크기(check 체크 · disc 점). 장식이라 읽지 않는다(뜻이 있으면 이름 · 설명 글로). badge와 함께 쓰면 표시가 앞 */
+    marker?: "check" | "disc";
+    /** href 줄 끝 화살표(Apple HIG disclosure indicator) — 줄 끝 · 세로 가운데 · 부모 560 아래에서 meta가 다음 줄로 가도 줄 끝에 남음. 장식이라 읽지 않음 · href 없으면 그리지 않음 */
+    chevron?: boolean;
 };
-export declare function ListRow({ href, titleHref, title, description, meta, isMetaStrong, note, noteTone, isUnread, badge, ...rest }: ListRowProps): import("react").JSX.Element;
+export declare function ListRow({ href, titleHref, title, description, meta, isMetaStrong, note, noteTone, isUnread, badge, marker, chevron, ...rest }: ListRowProps): import("react").JSX.Element;

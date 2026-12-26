@@ -17,8 +17,8 @@ const KIND_COLLAPSE = {
     section: 760,
 };
 /** 같은 너비 두세 열 — 부모 너비가 임계값보다 좁으면 한 열 */
-export function Columns({ count = 2, kind = "panel", gap, collapseBelow = KIND_COLLAPSE[kind], children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest, "columns"), "data-kind": kind, "data-count": count, className: "kui-grid-box", children: _jsx("div", { className: "kui-columns", "data-kind": kind, "data-count": count, "data-gap": gap, "data-collapse": collapseBelow, children: children }) }));
+export function Columns({ count = 2, kind = "panel", gap, collapseBelow = KIND_COLLAPSE[kind], align = "start", children, ...rest }) {
+    return (_jsx("div", { ...domProps(rest, "columns"), "data-kind": kind, "data-count": count, className: "kui-grid-box", children: _jsx("div", { className: "kui-columns", "data-kind": kind, "data-count": count, "data-gap": gap, "data-collapse": collapseBelow, "data-align": align === "stretch" ? align : undefined, children: children }) }));
 }
 /** 본문과 사이드 영역 · 반반 · 왼쪽 필터 영역 — 영역마다 따로 세로로 쌓이고, 사이드 영역 안의 요약 패널이 sticky로 붙을 공간을 가진다 */
 export function Split({ layout = "aside", asideWidth = 320, asideAt = "end", children, ...rest }) {

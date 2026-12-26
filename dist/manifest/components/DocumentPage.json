@@ -33,7 +33,7 @@
     "bar": {
       "required": true,
       "tsType": {
-        "name": "{ back: Required<PageBack> title: string /** 몇 번째 · 전체 · 앞뒤 주소(null이면 그 끝) */ pager?: { total: number value: number prevHref: string | null nextHref: string | null } }"
+        "name": "DomProps & { back: Required<PageBack> title: string /** 몇 번째 · 전체 · 앞뒤 주소(null이면 그 끝) */ pager?: { total: number value: number prevHref: string | null nextHref: string | null } }"
       },
       "description": "헤더 행 — 뒤로(back) · 제목(h1 · 한 줄 말줄임) · 앞뒤 이동(pager)"
     },

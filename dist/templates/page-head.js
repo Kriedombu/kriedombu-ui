@@ -128,15 +128,16 @@ function actionsRow(primaryAction, secs, fold, printIcon, rowIcons, reasonId) {
 export function HeadSlot({ header, actions, }) {
     if (!header)
         return null;
+    // 헤더 데이터의 id · data-* · aria-*는 헤더 루트에 그대로 — 숨은 제목이면 그 h1(쓰는 앱 요청 · 액션 · Toaster와 같은 DomProps)
     if (header.isHidden)
-        return (_jsx("h1", { className: "kui-sr-only", "data-slot": "page-title", children: header.title }));
-    return (_jsx(PageHead, { title: header.title, size: header.size, description: header.description, meta: header.meta, parentLink: header.parentLink, back: header.parentLink ? undefined : header.back, badge: header.badge ? (_jsx(StatusBadge, { tone: header.badge.tone, icon: header.badge.icon, children: header.badge.label })) : undefined, actions: actions ?? undefined }));
+        return (_jsx("h1", { ...domProps(header, "page-title"), className: "kui-sr-only", children: header.title }));
+    return (_jsx(PageHead, { ...domProps(header), title: header.title, size: header.size, description: header.description, meta: header.meta, parentLink: header.parentLink, back: header.parentLink ? undefined : header.back, badge: header.badge ? (_jsx(StatusBadge, { tone: header.badge.tone, icon: header.badge.icon, children: header.badge.label })) : undefined, actions: actions ?? undefined }));
 }
 /** 밴드 헤더(header.band) — 템플릿 맨 위 화면 너비 밴드(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 페이지 너비(Container)의 헤더 행.
  *  column은 폼 한 열(560)의 위치 — 밴드 안 헤더도 본문 열과 같은 왼쪽 선. 숨은 제목이면 밴드는 남기고(상태가 바뀌어도 밴드 영역 그대로) 상위 링크만 보인다 */
 export function BandHead({ header, actions, width, column, }) {
     const parent = header.parentLink ?? header.back;
-    const head = header.isHidden ? (_jsxs(_Fragment, { children: [parent && (_jsx("div", { className: "kui-page-parent", "data-slot": "page-parent", "data-print-hide": "", children: _jsx(BackButton, { variant: "link", href: parent.href, label: parent.label }) })), _jsx("h1", { className: "kui-sr-only", "data-slot": "page-title", children: header.title })] })) : (_jsx(HeadSlot, { header: header, actions: actions }));
+    const head = header.isHidden ? (_jsxs(_Fragment, { children: [parent && (_jsx("div", { className: "kui-page-parent", "data-slot": "page-parent", "data-print-hide": "", children: _jsx(BackButton, { variant: "link", href: parent.href, label: parent.label }) })), _jsx("h1", { ...domProps(header, "page-title"), className: "kui-sr-only", children: header.title })] })) : (_jsx(HeadSlot, { header: header, actions: actions }));
     return (_jsx("div", { className: "kui-page-band", "data-slot": "page-band", children: _jsx(Container, { size: width, children: column ? (_jsx("div", { className: "kui-form-column", "data-align": column, children: head })) : (head) }) }));
 }
 /** 밴드 헤더가 있으면 [밴드 + 페이지] 두 형제(밴드는 Container 밖 — 화면 너비), 없으면 페이지만 */

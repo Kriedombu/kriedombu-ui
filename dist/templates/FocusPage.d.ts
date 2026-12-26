@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 import type { PageHeader } from "./types.ts";
 /** 가운데 패널 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다 */
-export type FocusPageHeader = Pick<PageHeader, "title" | "description" | "isHidden">;
+/** id · data-* · aria-*는 헤더 루트(focus-head · 숨은 제목이면 그 h1)에 그대로 */
+export type FocusPageHeader = DomProps & Pick<PageHeader, "title" | "description" | "isHidden">;
 export type FocusPageProps = DomProps & {
     /** 페이지 제목 — 주면 템플릿이 패널(48 Panel)을 그리고 패널 안 맨 위에 h1(--kui-t 700) · 설명(--kui-x 보조 텍스트 색)을 둔다. 보이지 않는 제목은 isHidden.
      *  없으면 children이 한 열 그대로(옛 패턴 — 패널을 앱이 그림). 패널 안 네이티브 h1 · SectionHead level 1은 컴포지션 린트 실패 */

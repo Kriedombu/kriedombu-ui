@@ -29,8 +29,9 @@ export type Column<T> = {
     /** 열 너비(CSS 길이) */
     width?: string;
     /** 표의 부모 너비가 이 값 아래면 표에서 뺌 — 덜 중요한 열(AntD Table column responsive · PatternFly 단계). 없으면 늘 보임.
+     *  480은 목록 · 상세 템플릿 목록 칸처럼 좁은 칸용(쓰는 앱 요청).
      *  행 머리 열 · 고정 열(pin)은 숨기지 않는다. 숨긴 값은 상세에도 있어야 한다. 리스트(narrow list)에는 그대로 */
-    hideBelow?: 640 | 800 | 1024;
+    hideBelow?: 480 | 640 | 800 | 1024;
 };
 /** 클라이언트로 전달하는 열 — 함수가 없다 */
 export type ViewColumn = Omit<Column<unknown>, "cell">;

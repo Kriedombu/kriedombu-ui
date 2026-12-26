@@ -33,10 +33,12 @@ export type ColumnsProps = DomProps & {
     gap?: LayoutGap;
     /** 부모 너비가 이보다 좁으면 한 열 — 없으면 kind의 값(640 · 560 · 760) */
     collapseBelow?: CollapseBelow;
+    /** 한 줄 칸의 세로 맞춤 — start 위에서 내용 높이(기본) · stretch 칸이 줄 높이로 늘고 칸의 패널(Panel 등 서피스 — 칸 바로 아래 하나)이 그 높이를 채움(카드 줄 높이 맞춤 · CSS Grid align-items) */
+    align?: "start" | "stretch";
     children: ReactNode;
 };
 /** 같은 너비 두세 열 — 부모 너비가 임계값보다 좁으면 한 열 */
-export declare function Columns({ count, kind, gap, collapseBelow, children, ...rest }: ColumnsProps): import("react").JSX.Element;
+export declare function Columns({ count, kind, gap, collapseBelow, align, children, ...rest }: ColumnsProps): import("react").JSX.Element;
 export type SplitProps = DomProps & {
     /** 사이드 영역 너비 */
     asideWidth?: 256 | 320;

@@ -36,12 +36,12 @@
     "mark": {
       "required": false,
       "tsType": {
-        "name": "\"check\" | \"none\""
+        "name": "\"check\" | \"disc\" | \"none\""
       },
       "defaultValue": {
         "value": "\"check\""
       },
-      "description": "앞 표시 — check(기본) · none"
+      "description": "앞 표시 — check(기본) · disc 점(본 것 체크 · 안 본 것 점처럼 가를 때) · none. 표시는 읽지 않으니 뜻이 있으면 항목 글로"
     }
   },
   "passthrough": [
