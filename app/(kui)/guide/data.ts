@@ -314,12 +314,12 @@ export const INSTALL: readonly {
   {
     id: "add",
     title:
-      "1. 설치 — 패키지와 피어 의존성 9개(next는 Next 앱만) · 코드 예가 import하는 아이콘 · 글꼴 · Tailwind PostCSS",
+      "1. 설치 — 패키지와 피어 의존성 10개(next는 Next 앱만 · @types/react는 TypeScript 앱만) · 코드 예가 import하는 아이콘 · 글꼴 · Tailwind PostCSS",
     kind: "sh",
     lang: "bash",
-    note: "피어 의존성은 패키지가 테스트한 버전 그대로 맞춥니다. Node도 테스트한 버전(26 — package.json engines)으로 적었습니다 — 다른 버전은 테스트하지 않았고, pnpm은 버전이 다르면 경고만 냅니다. lucide-react(아이콘) · pretendard(글꼴 파일 — 패키지의 피어)는 아래 코드 예가 앱에서 직접 쓰므로(import · 글꼴 파일 경로) 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다). 패키지는 비공개 GitHub 레포의 버전 태그(빌드된 패키지 파일만 든 커밋)에서 받으므로 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 버전마다 바뀐 것은 CHANGELOG.md에 있습니다. 패키지 파일(tarball)로 받을 때는 kriedombu-ui 대신 파일 경로를 적습니다.",
+    note: "피어 의존성은 패키지가 테스트한 버전 그대로 맞춥니다. @types/react(^19 — 선택 피어)는 패키지의 형 파일이 앱이 설치한 React 형을 읽게 합니다(적지 않으면 pnpm 모노레포에서 숨은 공용 위치의 다른 버전을 읽어 설치 순서마다 형 오류). Node도 테스트한 버전(26 — package.json engines)으로 적었습니다 — 다른 버전은 테스트하지 않았고, pnpm은 버전이 다르면 경고만 냅니다. lucide-react(아이콘) · pretendard(글꼴 파일 — 패키지의 피어)는 아래 코드 예가 앱에서 직접 쓰므로(import · 글꼴 파일 경로) 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다). 패키지는 비공개 GitHub 레포의 버전 태그(빌드된 패키지 파일만 든 커밋)에서 받으므로 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 버전마다 바뀐 것은 CHANGELOG.md에 있습니다. 패키지 파일(tarball)로 받을 때는 kriedombu-ui 대신 파일 경로를 적습니다.",
     code: `pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.13.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
-pnpm add -D @tailwindcss/postcss@4.3.3`,
+pnpm add -D @tailwindcss/postcss@4.3.3 @types/react@^19`,
   },
   {
     id: "postcss",
