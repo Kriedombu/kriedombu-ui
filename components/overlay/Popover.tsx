@@ -4,6 +4,7 @@ import { Popover as HeroPopover } from "@heroui/react"
 import {
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type MutableRefObject,
@@ -21,6 +22,7 @@ export type PopoverProps = DomProps & {
   trigger: ReactNode
   title?: ReactNode
   children: ReactNode
+  /** 연 버튼 옆 자리(기본 bottom) — 칸은 문서 scroll-padding 밴드(머리줄 · 하단 바) 밖에 놓이고, 모자라면 반대쪽으로 뒤집힌다 */
   placement?: "top" | "bottom" | "start" | "end" | "bottom start" | "bottom end"
   isOpen?: boolean
   defaultOpen?: boolean
@@ -102,6 +104,25 @@ function CloseOnOutsidePress({
   return <span ref={ref} hidden />
 }
 
+/** 카드와 연 버튼 사이(React Aria Popover offset 기본값) */
+const GAP = 8
+
+/**
+ * 밴드 높이 재기 — 칸의 위아래 바깥 여백(overlay-base.css — 문서 scroll-padding의 밴드: 머리줄 · 하단 바 높이)을 읽어 알린다.
+ * React Aria는 칸의 바깥 여백을 자리 계산에 넣는다(calculatePosition getMargins) — 그래서 카드가 밴드 안(scroll-padding 밖)에 놓이지 않는다.
+ * 안쪽 자식이라 React Aria의 자리 잡기(바깥 레이아웃 효과)보다 먼저 돈다 — 값이 바뀌면 같은 그리기 전에 다시 잡는다
+ */
+function BandProbe({ onBand }: { onBand: (px: number) => void }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const panel = ref.current?.closest<HTMLElement>(
+      '[data-slot="popover-panel"]'
+    )
+    if (panel) onBand(parseFloat(getComputedStyle(panel).marginTop) || 0)
+  }, [onBand])
+  return <span ref={ref} hidden />
+}
+
 /** 몸통 — 칸이 react-aria가 준 높이(max-height)를 넘으면 몸통만 스크롤하고 제목은 남는다(Polaris Popover 「안쪽 스크롤은 section으로」).
  *  넘치는 동안만 Tab이 선다 — 키로 스크롤(axe scrollable-region-focusable · WCAG 2.1.1 · SplitPane 칸과 같은 식) */
 function PopoverBody({ children }: { children: ReactNode }) {
@@ -141,6 +162,9 @@ export function Popover({
   const scope = useScopeAttrs()
   // 비모달은 열림을 여기서 쥔다 — 연 버튼을 누르는 동안의 다시 열림을 거른다(CloseOnOutsidePress)
   const pressingTrigger = useRef(false)
+  // 밴드(위아래 바깥 여백) — 위 · 아래 자리에서는 여백만큼 offset을 줄여 연 버튼과의 사이는 그대로 둔다
+  const [band, setBand] = useState(0)
+  const sideways = placement === "start" || placement === "end"
   const [inner, setInner] = useState(defaultOpen ?? false)
   const open = isNonModal ? (isOpen ?? inner) : isOpen
   const change = isNonModal
@@ -162,6 +186,7 @@ export function Popover({
           {...scope}
           data-slot="popover-panel"
           placement={placement}
+          offset={sideways ? GAP : GAP - band}
           isNonModal={isNonModal || undefined}
           className="kui-popover"
         >
@@ -175,6 +200,7 @@ export function Popover({
               </HeroPopover.Heading>
             )}
             <PopoverBody>{children}</PopoverBody>
+            <BandProbe onBand={setBand} />
             {isNonModal && (
               <CloseOnOutsidePress pressingTrigger={pressingTrigger} />
             )}

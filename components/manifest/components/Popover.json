@@ -47,7 +47,8 @@
       },
       "defaultValue": {
         "value": "\"bottom\""
-      }
+      },
+      "description": "연 버튼 옆 자리(기본 bottom) — 칸은 문서 scroll-padding 밴드(머리줄 · 하단 바) 밖에 놓이고, 모자라면 반대쪽으로 뒤집힌다"
     },
     "isOpen": {
       "required": false,
