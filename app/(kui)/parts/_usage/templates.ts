@@ -134,7 +134,7 @@ export const TEMPLATES: Record<string, Usage> = {
       {
         name: "header",
         of: "ListPage",
-        note: '제목 · 설명 · 건수(meta) — 글 데이터(긴 글은 템플릿이 영역 안에서 끊음) · 큰 제목은 size: "display"(디스플레이 스케일) · band: true면 헤더 행을 템플릿 맨 위 화면 너비 밴드에(필터 영역 위)',
+        note: '제목 · 설명 · 건수(meta) — 글 데이터(긴 글은 템플릿이 영역 안에서 끊음) · 큰 제목은 size: "display"(디스플레이 스케일) · band: true면 헤더 행을 템플릿 맨 위 화면 너비 밴드에(필터 영역 위) · id · data-* · aria-*는 헤더 루트(page-head)에 그대로(일곱 페이지 템플릿 같음)',
       },
       {
         name: "primaryAction",

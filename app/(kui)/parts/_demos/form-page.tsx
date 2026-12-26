@@ -77,7 +77,7 @@ export default function FormPageDemo() {
             width="wide"
             layout="one"
             align="center"
-            header={{ title: "주문서" }}
+            header={{ title: "주문서", "data-testid": "fp-center-head" }}
             primaryAction={{ label: "주문하기", type: "submit" }}
           >
             <Basic />

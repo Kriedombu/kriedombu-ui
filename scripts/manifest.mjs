@@ -268,7 +268,7 @@ function parsed(file) {
   return fileCache.get(file)
 }
 const tagRoot = (tag) => tag.split(".")[0]
-// 요소의 글 — data-testid · className을 제거하고, fold가 있으면 깊이 fold-1 요소의 자식을 「<>{/* … */}</>」 하나로 접는다
+// 요소의 글 — data-testid(JSX 속성 · 데이터 객체의 키) · className을 제거하고, fold가 있으면 깊이 fold-1 요소의 자식을 「<>{/* … */}</>」 하나로 접는다
 //  (빈 주석 「{/* … */}」만 두면 자식이 없는 것이 되어 children이 필수인 컴포넌트가 컴파일되지 않는다 — 조각 요소로 둔다)
 function elementText(node, sf, fold) {
   const edits = []
@@ -278,6 +278,20 @@ function elementText(node, sf, fold) {
       if (nm === "data-testid" || nm === "className")
         edits.push([n.getFullStart(), n.getEnd(), ""])
       else if (n.initializer) visit(n.initializer, depth, true)
+      return
+    }
+    // 데이터 속성(헤더 · 액션 데이터 객체)의 "data-testid"도 — 뒤 쉼표까지 지운다(prettier가 다시 맞춤)
+    if (
+      ts.isPropertyAssignment(n) &&
+      ts.isStringLiteral(n.name) &&
+      n.name.text === "data-testid"
+    ) {
+      const after = sf.text.slice(n.getEnd()).match(/^\s*,/)
+      edits.push([
+        n.getFullStart(),
+        n.getEnd() + (after ? after[0].length : 0),
+        "",
+      ])
       return
     }
     if (ts.isJsxElement(n) && fold !== null && !inAttr && depth === fold - 1) {

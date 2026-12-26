@@ -12,10 +12,9 @@ import { NoticeSlot } from "./page-head.tsx"
 import type { PageHeader } from "./types.ts"
 
 /** 가운데 패널 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다 */
-export type FocusPageHeader = Pick<
-  PageHeader,
-  "title" | "description" | "isHidden"
->
+/** id · data-* · aria-*는 헤더 루트(focus-head · 숨은 제목이면 그 h1)에 그대로 */
+export type FocusPageHeader = DomProps &
+  Pick<PageHeader, "title" | "description" | "isHidden">
 
 export type FocusPageProps = DomProps & {
   /** 페이지 제목 — 주면 템플릿이 패널(48 Panel)을 그리고 패널 안 맨 위에 h1(--kui-t 700) · 설명(--kui-x 보조 텍스트 색)을 둔다. 보이지 않는 제목은 isHidden.
@@ -46,12 +45,12 @@ export type FocusPageProps = DomProps & {
 function FocusHead({ header }: { header: FocusPageHeader }) {
   if (header.isHidden)
     return (
-      <h1 className="kui-sr-only" data-slot="page-title">
+      <h1 {...domProps(header, "page-title")} className="kui-sr-only">
         {header.title}
       </h1>
     )
   return (
-    <div className="kui-focus-head" data-slot="focus-head">
+    <div {...domProps(header, "focus-head")} className="kui-focus-head">
       <h1 className="kui-page-title" data-slot="page-title">
         {header.title}
       </h1>

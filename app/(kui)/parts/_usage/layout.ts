@@ -62,7 +62,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "count",
         of: "Columns",
-        note: "열 수 — 부모 너비가 collapseBelow(기본은 kind의 640 · 560 · 760)보다 좁으면 한 열",
+        note: "열 수 — 부모 너비가 collapseBelow(기본은 kind의 640 · 560 · 760)보다 좁으면 한 열. 한 줄 패널 높이를 맞추려면 align stretch(칸의 패널이 칸 높이를 채움 · 기본 start는 내용 높이)",
       },
       {
         name: "layout",

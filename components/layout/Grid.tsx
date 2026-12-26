@@ -87,6 +87,8 @@ export type ColumnsProps = DomProps & {
   gap?: LayoutGap
   /** 부모 너비가 이보다 좁으면 한 열 — 없으면 kind의 값(640 · 560 · 760) */
   collapseBelow?: CollapseBelow
+  /** 한 줄 칸의 세로 맞춤 — start 위에서 내용 높이(기본) · stretch 칸이 줄 높이로 늘고 칸의 패널(Panel 등 서피스 — 칸 바로 아래 하나)이 그 높이를 채움(카드 줄 높이 맞춤 · CSS Grid align-items) */
+  align?: "start" | "stretch"
   children: ReactNode
 }
 
@@ -105,6 +107,7 @@ export function Columns({
   kind = "panel",
   gap,
   collapseBelow = KIND_COLLAPSE[kind],
+  align = "start",
   children,
   ...rest
 }: ColumnsProps) {
@@ -121,6 +124,7 @@ export function Columns({
         data-count={count}
         data-gap={gap}
         data-collapse={collapseBelow}
+        data-align={align === "stretch" ? align : undefined}
       >
         {children}
       </div>

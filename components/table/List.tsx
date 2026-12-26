@@ -1,6 +1,7 @@
 // 42 List — 리스트(명세 30의 42 · 05 30-13 · 30-14). 서버 컴포넌트에서도 그린다. HeroUI 컴포넌트 없음
 // 루트는 테두리 없는 컨테이너(부모 560을 테두리 없이 측정한다) — 모양은 안쪽 ul
 // 원본: 대런 웹 app/(site)/my/page.tsx:126-157 · checkout-form.tsx:340-372 · home/notice-fold.tsx:70-96 · 데모 컴포넌트.css:29 · 170 · 438
+import { ChevronRight } from "lucide-react"
 import { Children, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -76,6 +77,10 @@ export type ListRowProps = DomProps & {
   isUnread?: boolean
   /** 이름 앞(「중요」) */
   badge?: ReactNode
+  /** 이름 앞 표시 — 87 BulletList와 같은 그림 · 크기(check 체크 · disc 점). 장식이라 읽지 않는다(뜻이 있으면 이름 · 설명 글로). badge와 함께 쓰면 표시가 앞 */
+  marker?: "check" | "disc"
+  /** href 줄 끝 화살표(Apple HIG disclosure indicator) — 줄 끝 · 세로 가운데 · 부모 560 아래에서 meta가 다음 줄로 가도 줄 끝에 남음. 장식이라 읽지 않음 · href 없으면 그리지 않음 */
+  chevron?: boolean
 }
 
 export function ListRow({
@@ -89,6 +94,8 @@ export function ListRow({
   noteTone,
   isUnread = false,
   badge,
+  marker,
+  chevron = false,
   ...rest
 }: ListRowProps) {
   const name = (
@@ -107,17 +114,34 @@ export function ListRow({
       )}
     </span>
   )
+  const lead = (
+    <>
+      {badge && (
+        <>
+          <span className="kui-rows-badge">{badge}</span>
+          <SrGap />
+        </>
+      )}
+      {name}
+    </>
+  )
   const body = (
     <>
       <span className="kui-rows-main">
-        <span className="kui-rows-head">
-          {badge && (
+        <span className="kui-rows-head" data-marker={marker ? "" : undefined}>
+          {marker ? (
             <>
-              <span className="kui-rows-badge">{badge}</span>
-              <SrGap />
+              <span
+                className="kui-rows-marker kui-list-mark"
+                data-mark={marker}
+                aria-hidden="true"
+              />
+              {/* 배지 · 이름은 표시 오른쪽 한 칸 안에서 줄바꿈 — 둘째 줄도 이름 시작(점 목록과 같음) */}
+              <span className="kui-rows-lead">{lead}</span>
             </>
+          ) : (
+            lead
           )}
-          {name}
         </span>
         {description && (
           <>
@@ -147,8 +171,21 @@ export function ListRow({
   return (
     <li {...domProps(rest)} className="kui-rows-item">
       {href ? (
-        <AppLink href={href} className="kui-rows-row" data-link="">
-          {body}
+        <AppLink
+          href={href}
+          className="kui-rows-row"
+          data-link=""
+          data-chevron={chevron ? "" : undefined}
+        >
+          {chevron ? (
+            <>
+              {/* 이름 · 값은 안쪽 한 칸 — 부모 560 아래에서 값이 다음 줄로 가도 화살표는 줄 끝 세로 가운데 */}
+              <span className="kui-rows-body">{body}</span>
+              <ChevronRight className="kui-rows-chevron" aria-hidden="true" />
+            </>
+          ) : (
+            body
+          )}
         </AppLink>
       ) : (
         <div className="kui-rows-row">{body}</div>

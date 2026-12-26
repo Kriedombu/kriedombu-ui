@@ -210,9 +210,12 @@
   .kui-alert[data-tone="danger"] {
     --_kind: var(--danger-soft-foreground);
   }
+  /* 아이콘 영역 높이 = 제목 한 줄 높이(--kui-b-lh) · 위아래 안 여백 0 — 16 그림은 가운데(HeroUI indicator flex 가운데).
+     영역이 24(16 + 4 × 2)로 고정이면 줄 높이 20인 촘촘에서 아이콘이 제목 줄보다 2 아래 · 한 줄 얼럿의 글이 위로 쏠림 */
   .kui-alert-icon {
     flex: none;
-    padding: var(--kui-space-1);
+    block-size: var(--kui-b-lh);
+    padding: 0 var(--kui-space-1);
     color: var(--_kind);
   }
   .kui-alert-content {

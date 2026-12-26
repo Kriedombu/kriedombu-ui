@@ -3,6 +3,55 @@
 //   [CSS 파일, 선택자, 속성, 값, 근거(데모 파일:줄), 근거 조각] — 검사가 근거 줄에 조각이 그대로 있는지 · 조각에 값의 수가 있는지 본다
 //   근거를 못 찾은 위치는 여기 넣지 않는다(검사에 위반으로 남는다)
 export const SITES = [
+  // 점 목록 disc · ListRow marker 점 — 42 안 읽음 점(6 원 · 데모 컴포넌트.css:170)과 같은 꼴 · 체크와 같은 시작 5(:140)
+  [
+    "text.css",
+    '.kui-bullet-list[data-mark="disc"] > li::before, .kui-list-mark[data-mark="disc"]::before',
+    "inset-inline-start",
+    "5px",
+    "research/데모/컴포넌트.css:140",
+    "left:5px",
+  ],
+  [
+    "text.css",
+    '.kui-bullet-list[data-mark="disc"] > li::before, .kui-list-mark[data-mark="disc"]::before',
+    "width",
+    "6px",
+    "research/데모/컴포넌트.css:170",
+    "width:6px;height:6px",
+  ],
+  [
+    "text.css",
+    '.kui-bullet-list[data-mark="disc"] > li::before, .kui-list-mark[data-mark="disc"]::before',
+    "height",
+    "6px",
+    "research/데모/컴포넌트.css:170",
+    "width:6px;height:6px",
+  ],
+  [
+    "text.css",
+    '.kui-bullet-list[data-mark="disc"] > li::before, .kui-list-mark[data-mark="disc"]::before',
+    "border-radius",
+    "50%",
+    "research/데모/컴포넌트.css:170",
+    "border-radius:50%",
+  ],
+  [
+    "text.css",
+    '.kui-bullet-list[data-mark="disc"] > li::before, .kui-list-mark[data-mark="disc"]::before',
+    "top",
+    "6px",
+    "research/데모/컴포넌트.css:170",
+    "width:6px;height:6px",
+  ],
+  [
+    "text.css",
+    '.kui-bullet-list[data-mark="disc"] > li::before, .kui-list-mark[data-mark="disc"]::before',
+    "top",
+    "1lh",
+    "관계 값",
+    "(제 줄 높이 − 6) / 2 — 점을 첫 줄 가운데에(밀도 · 글 크기와 함께)",
+  ],
   [
     "button.css",
     '.kui-button[data-size="xs"]',
@@ -690,7 +739,7 @@ export const SITES = [
   ],
   [
     "text.css",
-    '.kui-bullet-list[data-mark="check"] > li::before',
+    '.kui-bullet-list[data-mark="check"] > li::before, .kui-list-mark[data-mark="check"]::before',
     "inset-inline-start",
     "5px",
     "research/데모/컴포넌트.css:140",
@@ -698,7 +747,7 @@ export const SITES = [
   ],
   [
     "text.css",
-    '.kui-bullet-list[data-mark="check"] > li::before',
+    '.kui-bullet-list[data-mark="check"] > li::before, .kui-list-mark[data-mark="check"]::before',
     "top",
     "11px",
     "research/데모/컴포넌트.css:140",
@@ -706,7 +755,7 @@ export const SITES = [
   ],
   [
     "text.css",
-    '.kui-bullet-list[data-mark="check"] > li::before',
+    '.kui-bullet-list[data-mark="check"] > li::before, .kui-list-mark[data-mark="check"]::before',
     "width",
     "5px",
     "research/데모/컴포넌트.css:140",
@@ -714,7 +763,7 @@ export const SITES = [
   ],
   [
     "text.css",
-    '.kui-bullet-list[data-mark="check"] > li::before',
+    '.kui-bullet-list[data-mark="check"] > li::before, .kui-list-mark[data-mark="check"]::before',
     "height",
     "9px",
     "research/데모/컴포넌트.css:140",
@@ -1650,7 +1699,7 @@ export const SITES = [
   ],
   [
     "text.css",
-    '.kui-bullet-list[data-mark="check"] > li::before',
+    '.kui-bullet-list[data-mark="check"] > li::before, .kui-list-mark[data-mark="check"]::before',
     "border-width",
     "2px",
     "research/데모/컴포넌트.css:140",
@@ -1898,7 +1947,7 @@ export const SITES = [
   ],
   [
     "text.css",
-    '.kui-bullet-list[data-mark="check"] > li::before',
+    '.kui-bullet-list[data-mark="check"] > li::before, .kui-list-mark[data-mark="check"]::before',
     "top",
     "1lh",
     "관계 값",

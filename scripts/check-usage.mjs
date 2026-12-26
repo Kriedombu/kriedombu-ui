@@ -26,6 +26,8 @@
 //  ⑯ 설치 줄의 버전 태그(#v<버전>)가 package.json version과 같다 — 패키지 문서 · 가이드(결정 167) · CHANGELOG 맨 위 버전 섹션도 같다(결정 196)
 //  ⑰ 컴포지션 린트 규칙 목록 = 원본 RULES(components/lint/rules.ts) — docs/checks.md 「### N rules」의 N · 표 행 이름 · 가이드 lint 안내의 「규칙 N」과 규칙 이름(결정 198 ③ — 직접 적은 수가 규칙을 더할 때마다 어긋났다) ·
 //     패키지 문서 어디든 「N규칙」 · 「| 컴포지션 린트 규칙 | N |」(결정 208)
+//  ⑲ 피어 = 설치 줄 — package.json peerDependencies마다 가이드 add · 문서 1절 설치 코드의 pnpm add 줄에 「이름@범위」 그대로 · 글의 「피어 의존성 N개」 = 피어 수
+//     (쓰는 앱 요청 K-38 — 피어를 더해도 설치 줄 · 수가 따라오지 않으면 앱이 그 피어를 깔지 않는다)
 //  ⑱ docs/intro.md Scale 표의 「데모 앱 컴포넌트 목록」 · 「템플릿 / 예제 페이지」 행 = 레지스트리 · examples/examples.json에서 센 수(결정 208)
 // 환경: USAGE_FILE · GUIDE_FILE · DOCS_FILE(문서 세트 대신 파일 하나) · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 테스트용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 사용법 블록 · 가이드 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
@@ -501,6 +503,49 @@ const installed = new Set(
     .map((t) => t.replace(/(.)@[^@/]*$/, "$1"))
 )
 if (!installed.size) fail("가이드 사용법 add — pnpm add 줄을 읽지 못했다")
+// ⑲ 피어 = 설치 줄(이름@범위 그대로) · 「피어 의존성 N개」 = 피어 수
+{
+  const peers = Object.entries(
+    JSON.parse(readFileSync(path.resolve(root, "package.json"), "utf8"))
+      .peerDependencies ?? {}
+  )
+  const specsOf = (code) =>
+    new Map(
+      code
+        .split("\n")
+        .filter((l) => /^pnpm add\b/.test(l))
+        .flatMap((l) => l.split(/\s+/).slice(2))
+        .filter((t) => !t.startsWith("-"))
+        .map((t) => {
+          const i = t.lastIndexOf("@")
+          return i > 0 ? [t.slice(0, i), t.slice(i + 1)] : [t, ""]
+        })
+    )
+  const setupCode =
+    setupSection(root, 1).match(/^```bash\n([\s\S]*?)^```/m)?.[1] ?? ""
+  if (!setupCode) fail(`${SETUP_DOC} 「## 1.」 절에 bash 설치 코드가 없다`)
+  for (const [where, code] of [
+    ["가이드 사용법 add", addLine],
+    [`${SETUP_DOC} 1절 설치 코드`, setupCode],
+  ]) {
+    const specs = specsOf(code)
+    for (const [name, range] of peers)
+      if (specs.get(name) !== range)
+        fail(
+          `${where} — 피어 ${name}@${range}가 pnpm add 줄에 없다(${specs.has(name) ? `${name}@${specs.get(name)}로 적힘` : "없음"})`
+        )
+  }
+  const guideAdd = guide.INSTALL.find((c) => c.id === "add")
+  for (const [where, text] of [
+    ["가이드 사용법 add", `${guideAdd?.title ?? ""} ${guideAdd?.note ?? ""}`],
+    ["패키지 문서", README],
+  ])
+    for (const m of text.matchAll(/피어 의존성 (\d+)개/g))
+      if (Number(m[1]) !== peers.length)
+        fail(
+          `${where} — 「피어 의존성 ${m[1]}개」인데 package.json 피어는 ${peers.length}개`
+        )
+}
 const uses = new Map(compiled.modules)
 for (const c of guide.INSTALL.filter((x) => x.kind === "css"))
   for (const m of c.code.matchAll(/@import\s+"([^"]+)"/g)) {

@@ -196,6 +196,15 @@
     align-items: start;
     min-width: 0;
   }
+  /* align="stretch": 칸이 줄 높이로 늘고(CSS Grid align-items: stretch) 칸 바로 아래 패널은 그대로 늘어난다.
+     앱이 칸을 감싼 요소(data-slot 없음) 하나 안의 패널도 칸 높이를 채운다 — 늘어난 그리드 칸은 높이가 정해진 것으로 다뤄 100%가 듣는다(CSS Grid 6.6) */
+  .kui-columns[data-align="stretch"] {
+    align-items: stretch;
+  }
+  .kui-columns[data-align="stretch"] > :not([data-slot]) > :only-child {
+    box-sizing: border-box;
+    block-size: 100%;
+  }
   .kui-columns[data-kind="field"] {
     gap: var(--kui-k);
   }

@@ -25,7 +25,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "행 전체가 링크"
+      "description": "행 전체가 링크 — 줄 끝 화살표가 필요하면 chevron(좁은 부모에서도 줄 끝 세로 가운데 · meta에 아이콘을 넣지 않음)"
     },
     "titleHref": {
       "required": false,
@@ -93,6 +93,23 @@
         "name": "ReactNode"
       },
       "description": "이름 앞(「중요」)"
+    },
+    "marker": {
+      "required": false,
+      "tsType": {
+        "name": "\"check\" | \"disc\""
+      },
+      "description": "이름 앞 표시 — check · disc(BulletList와 같은 그림). 읽지 않으니 뜻(읽음 · 안 읽음)은 description 글로 · badge와 함께면 표시가 앞"
+    },
+    "chevron": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "href 줄 끝 화살표(Apple HIG disclosure indicator) — 줄 끝 · 세로 가운데 · 부모 560 아래에서 meta가 다음 줄로 가도 줄 끝에 남음. 장식이라 읽지 않음 · href 없으면 그리지 않음"
     }
   },
   "passthrough": [

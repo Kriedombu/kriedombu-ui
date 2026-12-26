@@ -24,7 +24,7 @@ export default function FocusPageDemo() {
       >
         <FocusPage
           data-testid="fo-center"
-          header={HEADER}
+          header={{ ...HEADER, "data-testid": "fo-center-head" }}
           top={<p data-testid="fo-name">데모 관리</p>}
         >
           <Form />

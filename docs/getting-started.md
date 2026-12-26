@@ -16,6 +16,7 @@
 | --- | --- |
 | Node | 26 (package.json engines `>=26.13.1 <27`) |
 | React, React DOM | 19.2.8 |
+| React 형(`@types/react` — TypeScript 앱만) | 19 (`^19`) |
 | Next (Next 앱만) | 16.5.0 |
 | HeroUI (`@heroui/react`, `@heroui/styles`) | 3.2.6 |
 | react-aria / react-aria-components | 3.52.1 / 1.21.1 |
@@ -27,16 +28,17 @@ Node가 다른 버전이면 pnpm은 경고만 냅니다.
 
 ## 1. Install
 
-패키지, 피어 의존성 9개(글꼴 `pretendard` 포함), 코드 예가 쓰는 아이콘, Tailwind PostCSS를 함께 설치합니다.
+패키지, 피어 의존성 10개(글꼴 `pretendard` · 형 `@types/react` 포함), 코드 예가 쓰는 아이콘, Tailwind PostCSS를 함께 설치합니다.
 
 ```bash
 pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.13.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
-pnpm add -D @tailwindcss/postcss@4.3.3
+pnpm add -D @tailwindcss/postcss@4.3.3 @types/react@^19
 ```
 
 - **패키지를 받는 곳:** 비공개 GitHub 레포의 버전 태그입니다. 태그 커밋에는 빌드된 패키지 파일만 들어 있습니다. 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 권한이 없으면 레포 소유자(Kriedombu)에게 읽기 권한을 요청합니다.
 - **tarball로 받을 때:** `kriedombu-ui` 위치에 파일 경로를 적습니다.
 - **`next`:** Next 앱에만 필요합니다.
+- **`@types/react`:** TypeScript 앱에만 필요한 선택 피어입니다. 패키지의 형 파일(`.d.ts`)이 앱이 설치한 React 형을 읽게 합니다. 적지 않으면 pnpm 모노레포에서 숨은 공용 위치의 다른 버전을 읽어, 설치 순서에 따라 형 오류가 납니다. 앱이 이미 19 줄을 적었으면 그대로 둡니다.
 - **`lucide-react`:** 아래 코드 예가 앱에서 직접 import하므로 앱에도 적습니다. pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다.
 - **`pretendard`:** 피어 의존성입니다. 앱이 `next/font/local`로 로드하고([5. Root layout](#font-pretendard)), `kriedombu-ui check`가 1.3.9인지 봅니다.
 - 버전마다 바뀐 것은 [변경 기록](../CHANGELOG.md)에 있습니다.

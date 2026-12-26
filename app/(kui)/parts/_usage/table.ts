@@ -66,8 +66,17 @@ const columns: Column<Order>[] = [
     props: [
       { name: "label", of: "List", note: "목록 이름" },
       { name: "title", of: "ListRow", note: "행 제목" },
-      { name: "href", of: "ListRow", note: "행 전체가 링크" },
+      {
+        name: "href",
+        of: "ListRow",
+        note: "행 전체가 링크 — 줄 끝 화살표가 필요하면 chevron(좁은 부모에서도 줄 끝 세로 가운데 · meta에 아이콘을 넣지 않음)",
+      },
       { name: "meta", of: "ListRow", note: "오른쪽 값(날짜 · 금액)" },
+      {
+        name: "marker",
+        of: "ListRow",
+        note: "이름 앞 표시 — check · disc(BulletList와 같은 그림). 읽지 않으니 뜻(읽음 · 안 읽음)은 description 글로 · badge와 함께면 표시가 앞",
+      },
     ],
     code: `import { List, ListRow } from "kriedombu-ui"
 

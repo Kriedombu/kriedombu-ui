@@ -280,8 +280,10 @@
   .kui-bullet-list[data-mark="none"] > li {
     padding-inline-start: 0;
   }
-  /* 첫 줄 가운데 — 줄 높이(1lh)에서 체크 상자(11)의 반을 뺀다(데모 컴포넌트.css:140) */
-  .kui-bullet-list[data-mark="check"] > li::before {
+  /* 첫 줄 가운데 — 줄 높이(1lh)에서 체크 상자(11)의 반을 뺀다(데모 컴포넌트.css:140).
+     42 ListRow marker(.kui-list-mark)도 같은 그림 · 크기(표시 칸의 줄 높이 = 이름 줄 높이) */
+  .kui-bullet-list[data-mark="check"] > li::before,
+  .kui-list-mark[data-mark="check"]::before {
     content: "";
     position: absolute;
     inset-inline-start: 5px;
@@ -292,6 +294,24 @@
     border: solid var(--accent);
     border-width: 0 2px 2px 0;
     rotate: 45deg;
+  }
+  /* 점 — 6 원 · 글 색(42 ListRow 안 읽음 점과 같은 크기 · 색) · 체크와 같은 시작 5 · 첫 줄 가운데 */
+  .kui-bullet-list[data-mark="disc"] > li::before,
+  .kui-list-mark[data-mark="disc"]::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 5px;
+    top: calc((1lh - 6px) / 2);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--foreground);
+  }
+  @media (forced-colors: active) {
+    .kui-bullet-list[data-mark="disc"] > li::before,
+    .kui-list-mark[data-mark="disc"]::before {
+      background: CanvasText;
+    }
   }
   .kui-number-list {
     list-style: decimal;

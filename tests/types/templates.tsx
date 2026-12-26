@@ -682,6 +682,44 @@ export const cases = [
   >
     x
   </PlainFrame>,
+  // 헤더 데이터는 id · data-* · aria-*를 헤더 루트에 그대로(쓰는 앱 요청) — 모양(className · style)은 받지 않음
+  <ListPage key="lp-head-data" header={{ title: "t", "data-testid": "h" }}>
+    x
+  </ListPage>,
+  <OverviewPage key="op-head-data" header={{ title: "t", "data-area": "head" }}>
+    x
+  </OverviewPage>,
+  <FocusPage key="fo-head-data" header={{ title: "t", "data-testid": "h" }}>
+    x
+  </FocusPage>,
+  <DocumentPage
+    key="doc-bar-data"
+    bar={{ back: { href: "/", label: "목록" }, title: "t", "data-testid": "b" }}
+  >
+    x
+  </DocumentPage>,
+  <DetailPage
+    key="dp-aside-data"
+    headerAt="aside"
+    header={{ title: "t", "data-testid": "h" }}
+    aside="x"
+  >
+    x
+  </DetailPage>,
+  <ListPage
+    key="lp-head-class"
+    // @ts-expect-error 헤더 데이터는 className을 받지 않음(DomProps)
+    header={{ title: "t", className: "x" }}
+  >
+    x
+  </ListPage>,
+  <FocusPage
+    key="fo-head-style"
+    // @ts-expect-error 가운데 한 페이지 헤더도 style을 받지 않음
+    header={{ title: "t", style: { padding: 0 } }}
+  >
+    x
+  </FocusPage>,
   <PlainFrame
     key="pf-footer-style"
     // @ts-expect-error 바닥도 style을 받지 않음(DomProps)
