@@ -460,6 +460,7 @@ export async function appServer(root, { log = () => {}, env = {} } = {}) {
   })
   if (b.status !== 0) {
     // 전체 출력은 파일로 — 훅 출력은 끝 몇 줄만 보여 원인을 가르기 어렵다
+    // kui-allow tmpdir: 실패 때 남기는 기록 한 장 — 매일 청소에 지워져도 됨(다음 실패가 다시 씀)
     const logFile = path.join(
       os.tmpdir(),
       "kriedombu-ui",

@@ -9,10 +9,10 @@
 //       ⑤ 폴더를 지움(VISUAL_RESTORE_KEEP=1이면 남김)
 import { execFileSync, spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, rmSync } from "node:fs"
-import os from "node:os"
 import path from "node:path"
 
 import { cmdArgs, extractTar } from "../bin/platform.mjs"
+import { userCache } from "./lib/cache-dir.mjs"
 import { REPO, SHA_FILE } from "./lib/visual.mjs"
 import { readShaList } from "./lib/visual-shots.mjs"
 
@@ -23,7 +23,7 @@ if (!list?.판) {
 }
 const dir = path.resolve(
   process.env.VISUAL_RESTORE_DIR ??
-    path.join(os.tmpdir(), `kriedombu-ui-visual-restore-${list.판.slice(0, 7)}`)
+    userCache(`visual-restore-${list.판.slice(0, 7)}`)
 )
 if (dir === REPO || dir.startsWith(REPO + path.sep)) {
   console.error(`복원 폴더는 레포 밖에 둔다 — ${dir}`)

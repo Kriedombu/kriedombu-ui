@@ -6,7 +6,7 @@
 //   ⑤ package.json = 레포의 dependencies · devDependencies + kriedombu-ui(tgz) · 앱이 읽는 version · peerDependencies(scripts/lib/pack-app-pkg.mjs). 잠금 파일도 레포 것을 옮겨 같은 버전으로 푼다 —
 //      사본과 패키지의 차이가 패키지 경계 하나뿐이게(잠금 없이 새로 풀면 @adobe/react-spectrum 3.47.7이 react-aria-components 1.22.1을
 //      하나 더 들여 check:copies가 실패한다 — 2026-11-27 측정. 빈 앱(W4a)이 볼 일)  ⑥ pnpm install → next build
-// 환경: NEXT_PUBLIC_REVIEW(기본 1 — 검토 빌드. 0이면 일반 빌드) · KUI_PACK_DIR(없으면 레포 경로마다 다른 임시 폴더 — scripts/lib/source.mjs)
+// 환경: NEXT_PUBLIC_REVIEW(기본 1 — 검토 빌드. 0이면 일반 빌드) · KUI_PACK_DIR(없으면 레포 경로마다 다른 사용자 캐시 폴더 — scripts/lib/source.mjs)
 import { execFileSync } from "node:child_process"
 import {
   cpSync,
