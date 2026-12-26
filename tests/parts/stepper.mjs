@@ -138,6 +138,25 @@ export default {
         const e = await t.$("@error").ariaSnapshot()
         t.ok(e.includes("검토 확인 필요"), `확인 필요 ${e}`)
       },
+    "오른쪽에서 왼쪽(dir rtl) — 막대가 오른쪽에서 차오름(dir 속성 · lang과 무관)":
+      async (t) => {
+        await t.open()
+        const origin = () =>
+          t.page.evaluate(
+            () =>
+              getComputedStyle(
+                document.querySelector('[data-testid="basic"] .kui-step-bar'),
+                "::after"
+              ).transformOrigin
+          )
+        const ltr = await origin()
+        t.ok(ltr.startsWith("0px"), `왼쪽에서 왼쪽 기준 ${ltr}`)
+        await t.page.evaluate(() => {
+          document.querySelector('[data-testid="basic"]').dir = "rtl"
+        })
+        const rtl = await origin()
+        t.ok(!rtl.startsWith("0px"), `오른쪽 기준 ${rtl}`)
+      },
     "확인 필요 — 막대 --danger · 원 없는 × 14 · 끝남은 체크 14 · 글 본문색":
       async (t) => {
         await t.open()

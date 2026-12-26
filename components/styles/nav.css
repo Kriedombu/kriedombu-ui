@@ -332,7 +332,8 @@
     scale: 0 1;
     transition: scale var(--kui-motion-slow-01) var(--kui-ease-out);
   }
-  .kui-step-bar:dir(rtl)::after {
+  /* 방향은 dir 속성으로 — :dir()은 CSS 빌드가 :lang() 목록으로 바꿔 dir="rtl"에 걸리지 않는다(check:has) */
+  [dir="rtl"] .kui-step-bar::after {
     transform-origin: right center;
   }
   .kui-step[data-state="done"] .kui-step-bar::after,
